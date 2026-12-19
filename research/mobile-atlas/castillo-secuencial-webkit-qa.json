@@ -1,0 +1,998 @@
+{
+  "productSHA": "9b9b9a418a9de91215b18a48918b397d9e75fb31",
+  "visitsOrdered": 25,
+  "sessions": {
+    "atlas-2d": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "castle",
+          "stop": "conjunto",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/conjunto"
+        },
+        {
+          "place": "castle",
+          "stop": "acceso",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/acceso"
+        },
+        {
+          "place": "castle",
+          "stop": "foro",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/foro"
+        },
+        {
+          "place": "castle",
+          "stop": "templo",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/templo"
+        },
+        {
+          "place": "castle",
+          "stop": "curia",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/curia"
+        },
+        {
+          "place": "castle",
+          "stop": "basilica",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/basilica"
+        },
+        {
+          "place": "castle",
+          "stop": "cisterna-foro",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/cisterna-foro"
+        },
+        {
+          "place": "castle",
+          "stop": "cisterna-norte",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/cisterna-norte"
+        },
+        {
+          "place": "castle",
+          "stop": "inscripcion",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/inscripcion"
+        },
+        {
+          "place": "castle",
+          "stop": "puerta-almenara",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/puerta-almenara"
+        },
+        {
+          "place": "castle",
+          "stop": "almenara",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/almenara"
+        },
+        {
+          "place": "castle",
+          "stop": "almenara-bateria",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/almenara-bateria"
+        },
+        {
+          "place": "castle",
+          "stop": "almenara-aljibes",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/almenara-aljibes"
+        },
+        {
+          "place": "castle",
+          "stop": "almenara-baluarte",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/almenara-baluarte"
+        },
+        {
+          "place": "castle",
+          "stop": "almenara-dependencias",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/almenara-dependencias"
+        },
+        {
+          "place": "castle",
+          "stop": "conejera",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/conejera"
+        },
+        {
+          "place": "castle",
+          "stop": "puerta-san-fernando",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/puerta-san-fernando"
+        },
+        {
+          "place": "castle",
+          "stop": "torre-moneda",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/torre-moneda"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/san-fernando"
+        },
+        {
+          "place": "castle",
+          "stop": "antiquarium",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/antiquarium"
+        },
+        {
+          "place": "castle",
+          "stop": "antiquarium-sala",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/antiquarium-sala"
+        },
+        {
+          "place": "castle",
+          "stop": "antiquarium-tumulos",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/antiquarium-tumulos"
+        },
+        {
+          "place": "castle",
+          "stop": "estudiantes",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/estudiantes"
+        },
+        {
+          "place": "castle",
+          "stop": "ciudadela",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/ciudadela"
+        },
+        {
+          "place": "castle",
+          "stop": "dos-mayo",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/dos-mayo"
+        },
+        {
+          "place": "castle",
+          "stop": "ciudadela",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/ciudadela"
+        },
+        {
+          "place": "castle",
+          "stop": "ciudadela",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#castle/ciudadela"
+        }
+      ]
+    },
+    "atlas-webgl2": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "castle",
+          "stop": "conjunto",
+          "triangles": 2196269,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/conjunto"
+        },
+        {
+          "place": "castle",
+          "stop": "acceso",
+          "triangles": 2101003,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/acceso"
+        },
+        {
+          "place": "castle",
+          "stop": "foro",
+          "triangles": 2057077,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/foro"
+        },
+        {
+          "place": "castle",
+          "stop": "templo",
+          "triangles": 2291865,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/templo"
+        },
+        {
+          "place": "castle",
+          "stop": "curia",
+          "triangles": 2524697,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/curia"
+        },
+        {
+          "place": "castle",
+          "stop": "basilica",
+          "triangles": 3647046,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/basilica"
+        },
+        {
+          "place": "castle",
+          "stop": "cisterna-foro",
+          "triangles": 3561959,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/cisterna-foro"
+        },
+        {
+          "place": "castle",
+          "stop": "cisterna-norte",
+          "triangles": 3450104,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/cisterna-norte"
+        },
+        {
+          "place": "castle",
+          "stop": "inscripcion",
+          "triangles": 3440829,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/inscripcion"
+        },
+        {
+          "place": "castle",
+          "stop": "puerta-almenara",
+          "triangles": 3440829,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/puerta-almenara"
+        },
+        {
+          "place": "castle",
+          "stop": "almenara",
+          "triangles": 3441748,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/almenara"
+        },
+        {
+          "place": "castle",
+          "stop": "almenara-bateria",
+          "triangles": 3464746,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/almenara-bateria"
+        },
+        {
+          "place": "castle",
+          "stop": "almenara-aljibes",
+          "triangles": 3464746,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/almenara-aljibes"
+        },
+        {
+          "place": "castle",
+          "stop": "almenara-baluarte",
+          "triangles": 3513898,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/almenara-baluarte"
+        },
+        {
+          "place": "castle",
+          "stop": "almenara-dependencias",
+          "triangles": 3513898,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/almenara-dependencias"
+        },
+        {
+          "place": "castle",
+          "stop": "conejera",
+          "triangles": 3513898,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/conejera"
+        },
+        {
+          "place": "castle",
+          "stop": "puerta-san-fernando",
+          "triangles": 3513898,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/puerta-san-fernando"
+        },
+        {
+          "place": "castle",
+          "stop": "torre-moneda",
+          "triangles": 3513898,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/torre-moneda"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": 3513898,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/san-fernando"
+        },
+        {
+          "place": "castle",
+          "stop": "antiquarium",
+          "triangles": 3513898,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/antiquarium"
+        },
+        {
+          "place": "castle",
+          "stop": "antiquarium-sala",
+          "triangles": 3513898,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/antiquarium-sala"
+        },
+        {
+          "place": "castle",
+          "stop": "antiquarium-tumulos",
+          "triangles": 3513898,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/antiquarium-tumulos"
+        },
+        {
+          "place": "castle",
+          "stop": "estudiantes",
+          "triangles": 3513898,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/estudiantes"
+        },
+        {
+          "place": "castle",
+          "stop": "ciudadela",
+          "triangles": 3513898,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/ciudadela"
+        },
+        {
+          "place": "castle",
+          "stop": "dos-mayo",
+          "triangles": 3513898,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/dos-mayo"
+        },
+        {
+          "place": "castle",
+          "stop": "ciudadela",
+          "triangles": 3513898,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/ciudadela"
+        },
+        {
+          "place": "castle",
+          "stop": "ciudadela",
+          "triangles": 1300138,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#castle/ciudadela"
+        }
+      ]
+    },
+    "sim-2d": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "castle",
+          "stop": "conjunto",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/conjunto"
+        },
+        {
+          "place": "castle",
+          "stop": "acceso",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/acceso"
+        },
+        {
+          "place": "castle",
+          "stop": "foro",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/foro"
+        },
+        {
+          "place": "castle",
+          "stop": "templo",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/templo"
+        },
+        {
+          "place": "castle",
+          "stop": "curia",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/curia"
+        },
+        {
+          "place": "castle",
+          "stop": "basilica",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/basilica"
+        },
+        {
+          "place": "castle",
+          "stop": "cisterna-foro",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/cisterna-foro"
+        },
+        {
+          "place": "castle",
+          "stop": "cisterna-norte",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/cisterna-norte"
+        },
+        {
+          "place": "castle",
+          "stop": "inscripcion",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/inscripcion"
+        },
+        {
+          "place": "castle",
+          "stop": "puerta-almenara",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/puerta-almenara"
+        },
+        {
+          "place": "castle",
+          "stop": "almenara",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/almenara"
+        },
+        {
+          "place": "castle",
+          "stop": "almenara-bateria",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/almenara-bateria"
+        },
+        {
+          "place": "castle",
+          "stop": "almenara-aljibes",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/almenara-aljibes"
+        },
+        {
+          "place": "castle",
+          "stop": "almenara-baluarte",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/almenara-baluarte"
+        },
+        {
+          "place": "castle",
+          "stop": "almenara-dependencias",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/almenara-dependencias"
+        },
+        {
+          "place": "castle",
+          "stop": "conejera",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/conejera"
+        },
+        {
+          "place": "castle",
+          "stop": "puerta-san-fernando",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/puerta-san-fernando"
+        },
+        {
+          "place": "castle",
+          "stop": "torre-moneda",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/torre-moneda"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/san-fernando"
+        },
+        {
+          "place": "castle",
+          "stop": "antiquarium",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/antiquarium"
+        },
+        {
+          "place": "castle",
+          "stop": "antiquarium-sala",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/antiquarium-sala"
+        },
+        {
+          "place": "castle",
+          "stop": "antiquarium-tumulos",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/antiquarium-tumulos"
+        },
+        {
+          "place": "castle",
+          "stop": "estudiantes",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/estudiantes"
+        },
+        {
+          "place": "castle",
+          "stop": "ciudadela",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/ciudadela"
+        },
+        {
+          "place": "castle",
+          "stop": "dos-mayo",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/dos-mayo"
+        },
+        {
+          "place": "castle",
+          "stop": "ciudadela",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/ciudadela"
+        },
+        {
+          "place": "castle",
+          "stop": "ciudadela",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/castle/ciudadela"
+        }
+      ]
+    },
+    "sim-webgl2": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "castle",
+          "stop": "conjunto",
+          "triangles": 1637561,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/conjunto"
+        },
+        {
+          "place": "castle",
+          "stop": "acceso",
+          "triangles": 2105419,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/acceso"
+        },
+        {
+          "place": "castle",
+          "stop": "foro",
+          "triangles": 2061493,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/foro"
+        },
+        {
+          "place": "castle",
+          "stop": "templo",
+          "triangles": 2061493,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/templo"
+        },
+        {
+          "place": "castle",
+          "stop": "curia",
+          "triangles": 2061493,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/curia"
+        },
+        {
+          "place": "castle",
+          "stop": "basilica",
+          "triangles": 2040170,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/basilica"
+        },
+        {
+          "place": "castle",
+          "stop": "cisterna-foro",
+          "triangles": 2518467,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/cisterna-foro"
+        },
+        {
+          "place": "castle",
+          "stop": "cisterna-norte",
+          "triangles": 3773263,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/cisterna-norte"
+        },
+        {
+          "place": "castle",
+          "stop": "inscripcion",
+          "triangles": 3364442,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/inscripcion"
+        },
+        {
+          "place": "castle",
+          "stop": "puerta-almenara",
+          "triangles": 3190243,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/puerta-almenara"
+        },
+        {
+          "place": "castle",
+          "stop": "almenara",
+          "triangles": 3244788,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/almenara"
+        },
+        {
+          "place": "castle",
+          "stop": "almenara-bateria",
+          "triangles": 3230953,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/almenara-bateria"
+        },
+        {
+          "place": "castle",
+          "stop": "almenara-aljibes",
+          "triangles": 2097689,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/almenara-aljibes"
+        },
+        {
+          "place": "castle",
+          "stop": "almenara-baluarte",
+          "triangles": 2097689,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/almenara-baluarte"
+        },
+        {
+          "place": "castle",
+          "stop": "almenara-dependencias",
+          "triangles": 2156199,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/almenara-dependencias"
+        },
+        {
+          "place": "castle",
+          "stop": "conejera",
+          "triangles": 2156199,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/conejera"
+        },
+        {
+          "place": "castle",
+          "stop": "puerta-san-fernando",
+          "triangles": 2156199,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/puerta-san-fernando"
+        },
+        {
+          "place": "castle",
+          "stop": "torre-moneda",
+          "triangles": 2156199,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/torre-moneda"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": 2156199,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/san-fernando"
+        },
+        {
+          "place": "castle",
+          "stop": "antiquarium",
+          "triangles": 2156199,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/antiquarium"
+        },
+        {
+          "place": "castle",
+          "stop": "antiquarium-sala",
+          "triangles": 2156199,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/antiquarium-sala"
+        },
+        {
+          "place": "castle",
+          "stop": "antiquarium-tumulos",
+          "triangles": 2156199,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/antiquarium-tumulos"
+        },
+        {
+          "place": "castle",
+          "stop": "estudiantes",
+          "triangles": 2156199,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/estudiantes"
+        },
+        {
+          "place": "castle",
+          "stop": "ciudadela",
+          "triangles": 2156199,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/ciudadela"
+        },
+        {
+          "place": "castle",
+          "stop": "dos-mayo",
+          "triangles": 2156199,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/dos-mayo"
+        },
+        {
+          "place": "castle",
+          "stop": "ciudadela",
+          "triangles": 2156199,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/ciudadela"
+        },
+        {
+          "place": "castle",
+          "stop": "ciudadela",
+          "triangles": 638018,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/castle/ciudadela"
+        }
+      ]
+    }
+  }
+}
