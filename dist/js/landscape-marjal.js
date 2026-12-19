@@ -89,6 +89,29 @@ function senillarTower(b,f,base,heightAt){
   for(const [u,v]of[[a,e],[e,d],[d,c]])face(u,v,under(v),under(u),.81);
  }
 }
+function senillarPlaqueRock(item,project,heightAt){
+ // ICV RGB 2025 places the light body, not its NE shadow, here (about 1 m precision).
+ // The 2022–23 field views show a low irregular stone and blankly modelled plaque.
+ const p=project(-.25626372,39.62653397),f=frame(p.x,p.z,item.bearing*Math.PI/180);
+ const y=heightAt(p.x,p.z),b=new Batch();
+ const front=h=>.27-.18*h;
+ const rim=[[-.55,front(-.04)],[-.50,-.16],[-.17,-.27],[.43,-.20],[.59,.08],[.48,front(-.04)]];
+ const crest=[[-.48,.70,.144],[-.40,.63,-.12],[-.13,.73,-.17],[.37,.57,-.11],[.47,.42,.05],[.41,.49,.182]];
+ const lo=rim.map(([u,v])=>f.p(u,y-.04,v));
+ const hi=crest.map(([u,h,v])=>f.p(u,y+h,v));
+ const cap=f.p(-.09,y+.74,-.03);
+ for(let i=0;i<lo.length;i++){
+  const j=(i+1)%lo.length;
+  quad(b,'stone',lo[i],hi[i],hi[j],lo[j],[.91,.84,.83,.88,.90,.96][i]);
+  b.raw('stone',[...cap,...hi[j],...hi[i]],.93+.015*(i%3));
+ }
+ const face=(u,h)=>f.p(u,y+h,front(h)+.008);
+ quad(b,'stone',face(-.22,.47),face(-.22,.29),face(.15,.29),face(.15,.47),'#a6b0bd');
+ const rock=b.finish('Senillar · roca con placa');
+ // Existing decorative-stone channel: no walk barrier or public deck.
+ rock.children[0].userData.materialKind='guijarros';
+ return rock;
+}
 function fotgesHide(b,f,h){
  // The footprint and the long roofline are visible in ICV 2025. The
  // boarding and approximate aperture sizes are from exterior field photos.
@@ -943,6 +966,8 @@ export function createMarshLandscape({heightAt,project,records,data}){
  const obs={};for(const item of s.observatories)obs[item.id]=timberPlatform(b,item,project,heightAt,walkLevels,walks);
  const pan=project(...s.panorama.coordinate),panBase=heightAt(pan.x,pan.z)+.10;panoramaDetails(b,s.panorama,project,heightAt);
  currentGroup.add(b.finish('Carpintería y detalles del humedal'));
+ const senillar=s.observatories.find(o=>o.id==='senillar'&&o.type==='senillar-tower');
+ if(senillar)currentGroup.add(senillarPlaqueRock(senillar,project,heightAt));
  if(s.ceacv.courtyard?.length>=4)currentGroup.add(fraresShell(s.ceacv,project,heightAt));
  if(s.ceacv.historicGarden?.corners?.length===4&&s.ceacv.historicGarden.bands?.length===16)currentGroup.add(historicGarden(s.ceacv.historicGarden,project,heightAt,data.roads||[]));
  const rnd=random(),points={reed:[],cattail:[],rush:[],salt:[]};let blockedWater=0,blockedRoad=0,blockedBuilding=0;const allObs=s.observatories.map(o=>project(...o.coordinate));
