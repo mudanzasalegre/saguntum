@@ -1,6 +1,6 @@
 // Use the shared core directly: the terrain worker has no HTML import map.
 import * as THREE from '../assets/vendor/three.core.js';
-import {MARJAL_ERA_ROOF,MARJAL_SENILLAR_ROOF} from './territory-marjal-era-claim.js';
+import {MARJAL_ERA_ROOF,MARJAL_SENILLAR_ROOF,MARJAL_FOTGES_ROOF} from './territory-marjal-era-claim.js';
 
 // Marjal dels Moros. Geographic alignments from OSM; plant communities and
 // minor timber architecture are explanatory approximations, never a live census.
@@ -19,7 +19,7 @@ class Batch{
  box(key,x,y,z,w,h,d,yaw=0,tint=1){if(Math.min(w,h,d)<=0)return;this.add(key,this.boxGeometry,new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),yaw),new THREE.Vector3(w,h,d)),tint);}
  raw(key,p,tint=1){if(p.length<9)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.add(key,g,new THREE.Matrix4(),tint);g.dispose();}
  beam(key,a,b,r=.055,tint=1,radial=6){const aa=new THREE.Vector3(...a),bb=new THREE.Vector3(...b),d=bb.clone().sub(aa),len=d.length();if(len<.001)return;const g=new THREE.CylinderGeometry(r,r,len,radial);this.add(key,g,new THREE.Matrix4().compose(aa.add(bb).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize()),new THREE.Vector3(1,1,1)),tint);g.dispose();}
- finish(name){const group=new THREE.Group();group.name=name;for(const[k,d]of this.parts){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(d.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(d.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(d.c,3));g.computeBoundingSphere();g.computeBoundingBox();const authoredRoof=k==='eraRoof'?MARJAL_ERA_ROOF:k==='senillarRoof'?MARJAL_SENILLAR_ROOF:null;const mesh=new THREE.Mesh(g,mat(authoredRoof?'woodRoof':k));mesh.castShadow=true;mesh.receiveShadow=true;mesh.name=authoredRoof||name+' · '+k;group.add(mesh);}this.boxGeometry.dispose();return group;}
+ finish(name){const group=new THREE.Group();group.name=name;for(const[k,d]of this.parts){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(d.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(d.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(d.c,3));g.computeBoundingSphere();g.computeBoundingBox();const authoredRoof=k==='eraRoof'?MARJAL_ERA_ROOF:k==='senillarRoof'?MARJAL_SENILLAR_ROOF:k==='fotgesRoof'?MARJAL_FOTGES_ROOF:null;const mesh=new THREE.Mesh(g,mat(authoredRoof?'woodRoof':k));mesh.castShadow=true;mesh.receiveShadow=true;mesh.name=authoredRoof||name+' · '+k;group.add(mesh);}this.boxGeometry.dispose();return group;}
 }
 function frame(x,z,yaw){const c=Math.cos(yaw),s=Math.sin(yaw);return{p:(xx,y,zz)=>[x+xx*c+zz*s,y,z-xx*s+zz*c],point:(xx,zz)=>({x:x+xx*c+zz*s,z:z-xx*s+zz*c}),box:(b,k,xx,y,zz,w,h,d,tint=1)=>b.box(k,x+xx*c+zz*s,y,z-xx*s+zz*c,w,h,d,yaw,tint)};}
 function quad(b,k,a,c,d,e,tint=1){b.raw(k,[...a,...c,...d,...a,...d,...e],tint);}
@@ -145,8 +145,8 @@ function fotgesHide(b,f,h){
  }
  const ext=1.5,rx=3.15,slope=(high-low)/(2*halfD),roofRear=low+.095-(ext-halfD)*slope,roofFront=high+.095+(ext-halfD)*slope;
  const a=f.p(-rx,roofRear,-ext),c=f.p(-rx,roofFront,ext),d=f.p(rx,roofFront,ext),e=f.p(rx,roofRear,-ext),under=v=>[v[0],v[1]-.08,v[2]];
- quad(b,'woodRoof',a,c,d,e,.93);quad(b,'woodRoof',under(e),under(d),under(c),under(a),.73);
- for(const [u,v]of[[a,c],[c,d],[d,e],[e,a]])quad(b,'woodRoof',u,v,under(v),under(u),.81);
+ quad(b,'fotgesRoof',a,c,d,e,.93);quad(b,'fotgesRoof',under(e),under(d),under(c),under(a),.73);
+ for(const [u,v]of[[a,c],[c,d],[d,e],[e,a]])quad(b,'fotgesRoof',u,v,under(v),under(u),.81);
  for(let x=-2.64;x<2.8;x+=.57)beam([x,low-.04,-ext],[x,high-.04,ext],.075);
  const fence=(a,c)=>{
   for(const yy of[floor+.16,floor+1.43])beam([a,yy,halfD+.02],[c,yy,halfD+.02],.085);
@@ -156,6 +156,10 @@ function fotgesHide(b,f,h){
  fence(-halfW-2.44,-halfW);fence(halfW,halfW+1.83);
  f.box(b,'panel',-halfW-1.42,floor+.99,halfD+.085,.72,.56,.035,1);
  f.box(b,'wood',1.80,floor+.46,-halfD+.32,1.50,.095,.34,.80);
+ // Visible support below the existing seat (April 2026 doorway view).
+ // Its section and spacing are interpretative; do not extend to the hidden side.
+ for(const z of[-1.108,-.852])f.box(b,'woodDark',2.39,floor+.2075,z,.075,.415,.072,.85);
+ f.box(b,'woodDark',2.39,floor+.175,-.98,.062,.073,.260,.85);
 }
 function eraShelter(b,f,heightAt){
  // The rebuilding appears in the 2025 orthophoto and in a dated exterior

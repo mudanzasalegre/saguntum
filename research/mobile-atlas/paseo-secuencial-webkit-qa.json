@@ -1,0 +1,458 @@
+{
+  "productSHA": "43a63f10646eeead2ba3403684d72f9ec4d48b5f",
+  "visitsOrdered": 10,
+  "sessions": {
+    "atlas-2d": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-conjunto",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#pantalan-paseo/pantalan-paseo-conjunto"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#pantalan-paseo/pantalan-paseo-acceso"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-pergolas",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#pantalan-paseo/pantalan-paseo-pergolas"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-tolva",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#pantalan-paseo/pantalan-paseo-tolva"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-juegos",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#pantalan-paseo/pantalan-paseo-juegos"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-carril",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#pantalan-paseo/pantalan-paseo-carril"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-mirador",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#pantalan-paseo/pantalan-paseo-mirador"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-escollera",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#pantalan-paseo/pantalan-paseo-escollera"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-recorrido",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#pantalan-paseo/pantalan-paseo-recorrido"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-cinta",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#pantalan-paseo/pantalan-paseo-cinta"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-recorrido",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#pantalan-paseo/pantalan-paseo-recorrido"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-recorrido",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#pantalan-paseo/pantalan-paseo-recorrido"
+        }
+      ]
+    },
+    "atlas-webgl2": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-conjunto",
+          "triangles": 473287,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "location": "#pantalan-paseo/pantalan-paseo-conjunto"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": 1080763,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "location": "#pantalan-paseo/pantalan-paseo-acceso"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-pergolas",
+          "triangles": 1080763,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "location": "#pantalan-paseo/pantalan-paseo-pergolas"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-tolva",
+          "triangles": 1198193,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "location": "#pantalan-paseo/pantalan-paseo-tolva"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-juegos",
+          "triangles": 1198193,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "location": "#pantalan-paseo/pantalan-paseo-juegos"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-carril",
+          "triangles": 1198193,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "location": "#pantalan-paseo/pantalan-paseo-carril"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-mirador",
+          "triangles": 1198193,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "location": "#pantalan-paseo/pantalan-paseo-mirador"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-escollera",
+          "triangles": 1198193,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "location": "#pantalan-paseo/pantalan-paseo-escollera"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-recorrido",
+          "triangles": 1198193,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "location": "#pantalan-paseo/pantalan-paseo-recorrido"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-cinta",
+          "triangles": 1198193,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "location": "#pantalan-paseo/pantalan-paseo-cinta"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-recorrido",
+          "triangles": 1198193,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "location": "#pantalan-paseo/pantalan-paseo-recorrido"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-recorrido",
+          "triangles": 888029,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "location": "#pantalan-paseo/pantalan-paseo-recorrido"
+        }
+      ]
+    },
+    "sim-2d": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-conjunto",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/pantalan-paseo/pantalan-paseo-conjunto"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/pantalan-paseo/pantalan-paseo-acceso"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-pergolas",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/pantalan-paseo/pantalan-paseo-pergolas"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-tolva",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/pantalan-paseo/pantalan-paseo-tolva"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-juegos",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/pantalan-paseo/pantalan-paseo-juegos"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-carril",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/pantalan-paseo/pantalan-paseo-carril"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-mirador",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/pantalan-paseo/pantalan-paseo-mirador"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-escollera",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/pantalan-paseo/pantalan-paseo-escollera"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-recorrido",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/pantalan-paseo/pantalan-paseo-recorrido"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-cinta",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/pantalan-paseo/pantalan-paseo-cinta"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-recorrido",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/pantalan-paseo/pantalan-paseo-recorrido"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-recorrido",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "location": "#simulador/pantalan-paseo/pantalan-paseo-recorrido"
+        }
+      ]
+    },
+    "sim-webgl2": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-conjunto",
+          "triangles": 1142319,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/pantalan-paseo/pantalan-paseo-conjunto"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": 989935,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/pantalan-paseo/pantalan-paseo-acceso"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-pergolas",
+          "triangles": 1214003,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/pantalan-paseo/pantalan-paseo-pergolas"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-tolva",
+          "triangles": 1214003,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/pantalan-paseo/pantalan-paseo-tolva"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-juegos",
+          "triangles": 1214003,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/pantalan-paseo/pantalan-paseo-juegos"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-carril",
+          "triangles": 1214003,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/pantalan-paseo/pantalan-paseo-carril"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-mirador",
+          "triangles": 1214003,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/pantalan-paseo/pantalan-paseo-mirador"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-escollera",
+          "triangles": 1214003,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/pantalan-paseo/pantalan-paseo-escollera"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-recorrido",
+          "triangles": 1214003,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/pantalan-paseo/pantalan-paseo-recorrido"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-cinta",
+          "triangles": 1214003,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/pantalan-paseo/pantalan-paseo-cinta"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-recorrido",
+          "triangles": 1214003,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/pantalan-paseo/pantalan-paseo-recorrido"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-recorrido",
+          "triangles": 414429,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "location": "#simulador/pantalan-paseo/pantalan-paseo-recorrido"
+        }
+      ]
+    }
+  }
+}

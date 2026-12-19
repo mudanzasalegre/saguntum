@@ -75,6 +75,7 @@ const MATERIALS={
  hierroFarol:{color:'#393c3b',roughness:.83,metalness:.16},
  vidrioFarol:{color:'#bdc2c0',roughness:.7},
  vidrioInterior:{color:'#ece0c7',roughness:.48,map:'vidrioInterior'},
+ panoMediodia:{color:'#a08f7e',roughness:.95},juntaMediodia:{color:'#b4aa99',roughness:.95},
  stone:{color:'#bdb4a0',roughness:.96,map:'stone'},trim:{color:'#d5cdb8',roughness:.9},
  brick:{color:'#b47461',roughness:.97,map:'brick'},tiles:{color:'#b78d63',roughness:.95,map:'tiles'},
  losetaCapillaClara:{color:'#dbd4c3',roughness:.80},losetaCapillaOscura:{color:'#504c44',roughness:.84},
@@ -280,7 +281,7 @@ class Batch{
     m=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,transparent:!!def.transparent,opacity:def.opacity??1,alphaTest:def.alphaTest??0,vertexColors:true,side:paleGlass||innerGlass?THREE.FrontSide:THREE.DoubleSide,
      ...(paleGlass?{emissive:'#adc6bf',emissiveIntensity:.15}:innerGlass?{emissive:'#f3d9b1',emissiveIntensity:.52,emissiveMap:textures.vidrioInterior}:{})});
    const g=new THREE.BufferGeometry();for(const[name,a,size]of[['position',arr.p,3],['normal',arr.n,3],['uv',arr.u,2],['color',arr.c,3]])g.setAttribute(name,new THREE.Float32BufferAttribute(a,size));g.computeBoundingBox();g.computeBoundingSphere();
-   const mesh=new THREE.Mesh(g,m);mesh.name='Santa María · '+component+' · '+kind;mesh.castShadow=kind!=='glass'&&kind!=='orlaAltar'&&!innerGlass;mesh.receiveShadow=!innerGlass;
+   const mesh=new THREE.Mesh(g,m);mesh.name='Santa María · '+component+' · '+kind;mesh.castShadow=kind!=='glass'&&kind!=='orlaAltar'&&kind!=='panoMediodia'&&kind!=='juntaMediodia'&&!innerGlass;mesh.receiveShadow=!innerGlass;
    mesh.userData={santaMariaFabric:true,component,period,materialKind:kind,baseColor:m.color.clone(),baseMap:m.map,baseEmissiveMap:m.emissiveMap,sourceKeys:['sm-cabrera-1987','sm-zaragoza-2000','sm-turismo'],dimensionStatus:'Approximate visual / plan registration; not a measured elevation'};
    group.add(mesh);materials.push(m);geometries.push(g);
   }
@@ -334,8 +335,42 @@ function shapeMesh(b,k,s,x,y,z,depth=.7,yaw=0,tint=1,openFloorY=null){
    const tmp=new THREE.BufferGeometry();tmp.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
    tmp.computeVertexNormals();b.geom(key,tmp,m,tint);tmp.dispose();
   }
- }else b.geom(k,g,m,tint);
+ }else{
+  b.geom(k,g,m,tint);
+  if(part==='portada-sur'&&period==='medieval'&&kind==='stone')mediodiaFrontFinish(b,g,m,tint);
+ }
  g.dispose();
+}
+// The southern porch's partly smooth infill is a surface finish, not a
+// substitute for the masonry or an opening (Joanbanjo 2011; photo 246, 2024).
+function mediodiaFrontFinish(b,g,m,tint){
+ const pos=g.attributes.position,n=g.attributes.normal,panel=[],joint=[];
+ const cutoff=(p,y,above)=>{
+  const keep=a=>above?a[1]>=y:a[1]<=y,q=[];
+  for(let i=0;i<p.length;i++){
+   const a=p[(i+p.length-1)%p.length],d=p[i],one=keep(a),two=keep(d);
+   if(one!==two){const w=(y-a[1])/(d[1]-a[1]);q.push([a[0]+w*(d[0]-a[0]),y,a[2]]);}
+   if(two)q.push(d);
+  }
+  return q;
+ };
+ const [head,band,top]=[Math.fround(4.65),5.86,5.97];
+ const add=(out,poly)=>{
+  for(let i=1;i+1<poly.length;i++){
+   const [a,d,e]=[poly[0],poly[i],poly[i+1]];
+   if(Math.abs((d[0]-a[0])*(e[1]-a[1])-(d[1]-a[1])*(e[0]-a[0]))<1e-6)continue;
+   for(const point of[a,d,e])out.push(point[0],point[1],point[2]+.012);
+  }
+ };
+ for(let i=0;i<pos.count;i+=3)if(n.getZ(i)>.99){
+  const tri=Array.from({length:3},(_,j)=>[pos.getX(i+j),pos.getY(i+j),pos.getZ(i+j)]);
+  add(panel,cutoff(cutoff(tri,head,true),band,false));
+  add(joint,cutoff(cutoff(tri,band,true),top,false));
+ }
+ for(const [a,kind]of[[panel,'panoMediodia'],[joint,'juntaMediodia']]){
+  const mesh=new THREE.BufferGeometry();mesh.setAttribute('position',new THREE.Float32BufferAttribute(a,3));mesh.computeVertexNormals();
+  b.geom(b.key('portada-sur','medieval',kind),mesh,m,tint);mesh.dispose();
+ }
 }
 function arch(w,h,pointed=true){
  const r=w/2,spring=pointed?h-w*.78:h-r,p=[[-r,0],[-r,spring]];
