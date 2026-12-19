@@ -1,0 +1,7 @@
+# Paseo del Pantalán · banco con respaldo en el remate de la plaza
+
+La [foto a pie publicada por Víctor J. Cebrián](https://www.elperiodicodeaqui.com/opinion/peatones-pantalan-sierra-menera_100125742_102.html) muestra un banco con bloque claro, asiento y respaldo de lamas frente al extremo del paseo. La [imagen de obra terminada de COMSA](https://www.comsa.com/wp-content/uploads/DJI_0464.jpg) y la ortofoto ICV 2025 permiten situar el banco más cercano al giro, separado de los bancos de la tarima. La fecha de publicación de la foto no acredita la fecha de toma. Sólo se enlazan fotos.
+
+Se reproduce **ese banco**, sobre el pavimento gris existente y fuera de la banda de paso. Sus dimensiones, soportes y altura son interpretativos, no mediciones de obra. No se repiten otros bancos por inferencia ni se cambian el muro, la barandilla, la tarima, el carril, el plano o la reconstrucción de 1984. Sólo se añade una colisión dentro de la propia huella, sin mover las anteriores ni ampliar la superficie transitable.
+
+[Antes y después en Atlas progresivo y Simulador](visita31-paseo-banco-remate-visores.webp). Controles CPU: 231 apoyos sobre el pavimento conservado, 172 puntos libres de la banda y paridad nativo/worker. WebKit emulado: los dos visores 3D y el plano, con tránsito a la visita marítima y la etapa de 1984 y vuelta al remate, sin que aparezca el banco en el estado histórico. No se ha certificado un teléfono físico.

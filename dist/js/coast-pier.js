@@ -213,6 +213,18 @@ function lookoutBench(b,s,y,c,yaw){
  // Timber caps share the observed oblique orientation of each light block.
  for(const offset of [-.22,-.073,.073,.22])b.box('wood',s+offset*dx,y+.51,c+offset*dz,2.3,.055,.13,yaw);
 }
+
+// One backed bench on the paved end, separate from the timber deck. Its
+// placement is read from ICV 2025 and finished-work photos (COMSA/Cebrián).
+// Height, frame and slat dimensions are interpretive, not a survey.
+function terminalLookoutBench(b){
+ const s=462.83,c=-7.65,y=paseoFloor(s);
+ b.tag('banco-remate-mirador','espacios');
+ b.box('edge',s,y+.262,c,.72,.612,2.06,0,1.04);
+ for(const d of [-.23,-.078,.074,.226])b.box('wood',s+d,y+.584,c,.13,.036,1.98);
+ for(const q of [-.70,.70])b.beam('steel',[s-.22,y+.53,c+q],[s-.32,y+.955,c+q],.038);
+ for(let i=0;i<4;i++)b.box('wood',s-.25-i*.022,y+.710+i*.074,c,.046,.057,1.98);
+}
 // Painted finish from ICV true ortho 2025 and COMSA's completed-work
 // photograph. This station is the paint limit, not the end of the route.
 const cycleFinish={redEnd:428.25,stopBar:427.8,word:426.8,dashesFrom:367};
@@ -513,6 +525,7 @@ function promenade({heightAt,project,site,data,f,resources}){
  current.tag('asientos-juegos','espacios');for(const [i,[s,c,kind]] of playBenchSeats.entries())sculpturalSeat(current,kind,s,floor(s),c,i===1?-.10:.12);
  shoreRestFurniture(current);
  current.tag('bancos-mirador','espacios');for(const [s,c,yaw] of lookoutBenches)lookoutBench(current,s,floor(s)+.007,c,yaw);
+ terminalLookoutBench(current);
  // Bicycle arrows and physical drainage on the lower public lane.
  current.tag('carril','entorno');for(const x of[-100,80,260,410]){const y=x<340?2.65:2.65+(x-340)/103*(floor(443)-2.65),z=10.2-(x+136)/570*1.5;for(const sign of[-1,1]){const c=z+sign*.75;current.box('white',x,y+.022,c,1.2,.018,.08);current.raw('white',[x+sign*.9,y+.032,c,x+sign*.3,y+.032,c-.30,x+sign*.3,y+.032,c+.30]);}}
  current.tag('drenaje','construccion');for(let x=0;x<360;x+=18){const z=cc(x)+2.1;current.box('dark',x,5.608,z,1.1,.018,.22);for(let j=0;j<10;j++)current.box('steel',x-.5+j*.11,5.626,z,.035,.022,.22);}
