@@ -11,3 +11,11 @@ La parada `marjal-moros/fotges` mostraba una plataforma baja y abierta. La susti
 ## Comprobaciones
 
 `node research/test-marjal-saladar-boardwalk.mjs --worker` comprueba techo de 6,30 × 3,00 m, el frente izquierdo cerrado y la entrada del extremo NE abierta por rayos, identidad de malla a más de 6 m y paridad exacta entre trabajador y Simulador nativo. `--comparison-fotges <figura.svg>` genera la [comparativa de la geometría](paisajes-marjal-fotges-visores.webp) sin ortofoto ni vegetación. No se trata de una captura del sitio público.
+
+## Una sola caseta al acercarse
+
+El observatorio de les Fotges ya existía en el modelo detallado, pero su huella OSM también aparecía como una caja genérica que tapaba la puerta y la ranura desde parte de los encuadres. El [original visto desde la entrada en abril de 2026](https://s0.wklcdn.com/image_385/11554857/259824677/152055609.400x300.jpg) y la [vista del lado opuesto de 2025](https://s0.wklcdn.com/image_47/1435658/229074823/137253258.700x525.jpg) muestran el mismo refugio con tejado de una vertiente. La caja y el techo de la caseta digital solapan 13,78 m² en planta. No son dos edificios.
+
+Atlas progresivo y Simulador retiran **sólo el dibujo** de la caja `osm-1134646154` cuando el tejado de la caseta original está visible. Vuelve si se oculta Patrimonio, si el modelo detallado no está montado o al alejarse. La madera, cubierta, huecos, cámara, ruta y colisiones no cambian. Tampoco se corrige el banco interior ni se deduce acceso presencial.
+
+[Antes y después desde dos ángulos](paisajes-marjal-fotges-proxy-visores.webp) y [resultados en WebKit emulado](../../research/mobile-atlas/fotges-proxy-qa.json): cuatro sesiones en 3D y dos en plano. Los dos visores comprobados mantienen la puerta, el hueco de observación y el retorno a la caja cuando corresponde. La [prueba CPU](../../research/test-marjal-fotges-proxy.mjs), con `CANDIDATE=1` desde la raíz, verifica los atributos, el traspaso entre representaciones y las sondas de tránsito. No añade llamadas de dibujo; la caja visible tenía 12 triángulos. Atlas clásico y Safari físico no están verificados por esta prueba.
