@@ -1,6 +1,6 @@
 # Marjal dels Moros · qué representa cada contorno de agua
 
-El Atlas clásico interpreta 16 láminas interiores a partir de contornos de OSM; sus cotas son editoriales. El Atlas progresivo y el Simulador representan en 3D únicamente la cubeta piloto `osm-1134806034-0`, al suroeste del observatorio de l’Estany. El resto del agua de la Marjal se lee en la ortofoto. **Este inventario no añade, mueve ni eleva agua**.
+El Atlas clásico interpreta 16 láminas interiores a partir de contornos de OSM; sus cotas son editoriales. El Atlas progresivo y el Simulador representan en 3D únicamente la cubeta piloto `osm-1134806034-0`, al oeste-noroeste del observatorio de l’Estany. No es la lámina de l’Estany, que se lee en la ortofoto, como el resto del agua interior. **Este inventario no añade, mueve ni eleva agua**.
 
 La [ficha de la Generalitat para el humedal](https://mediambient.gva.es/documents/20550900/175086211/Ficha-05.pdf/c69e530d-3561-eff4-05e9-d679a1f0bf75?t=1670930539078#page=1) describe un sistema con aporte subterráneo, retornos de riego y regulación por canales, golas y bombeos. Ver agua en tres vuelos no establece su cota, su profundidad, un borde permanente ni que ocupe todo el contorno. El infrarrojo/rojo ayuda a leer agua y vegetación, pero no se usa como clasificación automática.
 
