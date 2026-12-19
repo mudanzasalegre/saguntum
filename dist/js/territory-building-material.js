@@ -75,7 +75,7 @@ export function architectureScans(){
 export function architecturalMaterial(night,photography,atlasFrame=null){
   const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.88,side:T.DoubleSide});
   mat.defines={USE_UV:''};
-  mat.customProgramCacheKey=()=>atlasFrame?'atlas-regional-architecture-1':'territorial-architecture-realism-45';
+  mat.customProgramCacheKey=()=>atlasFrame?'atlas-regional-architecture-2':'territorial-architecture-realism-46';
   mat.onBeforeCompile=s=>{
     Object.assign(s.uniforms,architectureScans(),{uNight:night,uFacadeWetness:realismUniforms.wetness});
     const varyings=`
@@ -188,6 +188,18 @@ export function architecturalMaterial(night,photography,atlasFrame=null){
         if(index==2.||index==6.)archMetal=archDetail*clamp(.72*(1.-nr.b)+.10,.1,.58);
         microNormal=nr.rg*2.-1.;
         reliefWeight=(1.-smoothstep(34.,170.,vArchRange))*(index==0.?.43:.81);
+        if(abs(vArchData.y+5.)<.1){
+          // Individually modelled panes already have frames, shutters and
+          // bars. Only the glass receives reflections and light after dark.
+          float tone=vArchData.z*.01;
+          vec3 V=normalize(vViewPosition),N=normalize(vNormal);
+          vec3 reflected=inverseTransformDirection(reflect(-V,N),viewMatrix);
+          float rim=1.-clamp(dot(N,V),0.,1.);
+          float exposure=archDetail*(.09+.35*rim*rim)*smoothstep(-.17,.53,reflected.y);
+          diffuseColor.rgb=mix(vColor.rgb,vec3(.30,.45,.54),exposure);
+          glassAmt=archDetail;litWindow=glassAmt*step(.73,tone)*tone*.68;
+          reliefWeight=0.;
+        }
         if(archSides>.5){
           float above=vArchMetric.y,eave=vArchData.w*.1-above;
           float localHeight=above-vArchGrade.x-vArchBay.x*vArchGrade.y;

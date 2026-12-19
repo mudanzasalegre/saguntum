@@ -124,6 +124,20 @@ const gola=json(territory+'b/20_-10.json').buildings.filter(b=>b.id.startsWith('
 const courtyards=buildBuildingBatch(gola,null,()=>2,{fine:true});
 assert.equal(courtyards.rows.reduce((total,row)=>total+(row.study?.courts||0),0),9);
 assert.ok(courtyards.position.every(Number.isFinite));
+// One glass quad per opening, plus two door leaves and the transom in
+// each stairwell. Neither grilles nor lowered blinds should glow at night.
+for(const [batch,panes] of [[result,738+22*3],[courtyards,9*4]]){
+  let total=0,lit=0;
+  for(let i=0;i<batch.archData.length;i+=4){
+    if(batch.archData[i+1]!==-5)continue;
+    const tone=batch.archData[i+2];
+    assert.ok(tone>=0&&tone<=100);
+    if(tone>=73)lit++;
+    total++;
+  }
+  assert.equal(total,panes*4);
+  assert.ok(lit>0&&lit<total*.5);
+}
 for(const k of ['position','color','uv','archMetric'])assert.ok(result[k].every(Number.isFinite),k);
 assert.ok(result.index.every(i=>i<result.position.length/3));
 const mesh=regionalGeometry(result);

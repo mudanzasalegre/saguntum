@@ -156,10 +156,11 @@ export function buildBuildingBatch(buildings,profiles,heightAt,{overview=false,f
         const dormida=block&&ri===0&&dormidaElevation(block,classes,dx,dz);
         const gola=!overview&&ri===0&&b.id===golaTerrace&&nx>.9&&len>52&&len<54;
         if(dormida||gola){
-          const emit=(points,tint)=>{
+          const emit=(points,tint,glazing)=>{
             const start=positions.length/3,colour=new Color(tint);
             for(const [px,py,pz] of points){
-              vertex(px,py,pz,0,0,(px-a[0])*dx/len+(pz-a[1])*dz/len,py-floor,colour,0,-4,style.seed);
+              vertex(px,py,pz,0,0,(px-a[0])*dx/len+(pz-a[1])*dz/len,py-floor,colour,0,
+                glazing==null?-4:-5,glazing??style.seed);
             }
             indices.push(start,start+1,start+2,start,start+2,start+3);
           };

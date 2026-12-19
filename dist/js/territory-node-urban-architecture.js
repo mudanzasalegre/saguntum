@@ -41,6 +41,12 @@ const facade=wgslFn(`fn cadastralFacade(metric:vec4f,data:vec4f,bayIn:vec2f,base
    rough=mix(.88,nr.b,archDetail*.74);
    if(index==2u||index==6u){metal=archDetail*clamp(.72*(1.-nr.b)+.1,.1,.58);}
    perturb=nr.rg*2.-1.; reliefWeight=(1.-smoothstep(34.,170.,range))*select(.81,.43,index==0u);
+   if(abs(data.y+5.)<.1){
+     let tone=data.z*.01;let rim=1.-clamp(dot(N,V),0.,1.);
+     let exposure=archDetail*(.09+.35*rim*rim)*smoothstep(-.17,.53,refl.y);
+     color=mix(base,vec3f(.30,.45,.54),exposure);
+     gl=archDetail;lit=gl*step(.73,tone)*tone*.68;reliefWeight=0.;
+   }
    if(data.y>=-1.5){
      let above=metric.y; let eave=data.w*.1-above; let localHeight=above-metric.z-bayIn.x*metric.w;
      if(index<2u){
