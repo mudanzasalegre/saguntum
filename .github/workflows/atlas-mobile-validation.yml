@@ -6,6 +6,10 @@ on:
       - 'dist/**'
       - 'research/mobile-atlas/**'
       - 'research/test-regional-buildings.mjs'
+      - 'research/test-street-coverage.mjs'
+      - 'research/test-terrain-query.mjs'
+      - 'research/test-territory-collision.mjs'
+      - 'research/site-pack/**'
       - 'research/test-sant-miquel.mjs'
       - 'research/test-town-overviews.mjs'
       - 'research/test-territory-town-overviews.mjs'
@@ -34,6 +38,13 @@ jobs:
           node research/mobile-atlas/validate-v56.mjs
           node research/mobile-atlas/validate-session.mjs
           node research/test-regional-buildings.mjs
+          node research/test-street-coverage.mjs
+          node research/test-terrain-query.mjs
+          node research/test-territory-collision.mjs
+          node research/mobile-atlas/validate-north-visits.mjs
+          node research/mobile-atlas/silhouette-coverage.mjs
+          node research/site-pack/validate-runtime.mjs
+          python3 research/site-pack/pack.py verify
           node research/test-sant-miquel.mjs
           node research/test-town-overviews.mjs
           node research/test-territory-town-overviews.mjs

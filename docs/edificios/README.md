@@ -8,6 +8,8 @@ En un teléfono, la guía ligera ofrece los mismos 18 recortes y acceso a los do
 
 En Carrer Major puedes girar hacia el oeste para ver la [Ermita de San Miguel](sant-miquel.md) en su esquina. Forma parte del callejero de ambos visores.
 
+[A pie de calle](a-pie/README.md) sigue el pavimento de la Vila, los portales y la luz de Ciudad Dormida, las terrazas de la Gola y las dos aceras del Grau Vell.
+
 Compara el zoom libre en [ordenador y tableta](patrimonio/README.md) y en [teléfono](patrimonio/movil/README.md) antes y después de recuperar los exteriores.
 
 ### Recorrer los sectores en el móvil
@@ -91,7 +93,7 @@ El inventario siguiente corresponde a las cinco escenas que se han vinculado al 
 - Los **925 perfiles de cubierta** del Simulador incluyen 152 existentes y 773 adicionales, 538 en el ámbito municipal y 235 en el contexto. El ajuste contrasta los datos de elevación con la parcela. Las cubiertas sin evidencia suficiente conservan una solución estimada.
 - Ciudad Dormida se apoya en el plano y las tipologías del catálogo municipal. Se han modelado 22 cajas de escalera con sus accesos. La fecha del proyecto y la inscripción catastral pueden diferir. En la Gola se reconoce la división del frente en nueve patios a partir de la ortofoto.
 - Las puertas y ventanas de contexto, los colores, los toldos, la vegetación y los vehículos son recreaciones. La ortofoto documenta la planta. No permite conocer por sí sola el estado de cada fachada. Los anchos de acera y la pintura vial se han ajustado visualmente sin cambiar los itinerarios.
-- El Atlas carga geometría de proximidad alrededor de la cámara y usa una malla simplificada del castillo para la vista general. Al entrar en la visita se carga el modelo patrimonial. Los límites de detalle varían según el equipo y el modo de navegación.
+- En escritorio y tableta se conservan los exteriores patrimoniales a escala de calle, incluso al acercarse sin seleccionar la visita. En teléfonos se combinan exteriores compactos con modelos completos para el lugar seleccionado y su entorno inmediato. Los límites de detalle varían según el equipo y el modo de navegación.
 
 ## Fuentes y reproducción
 
