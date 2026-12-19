@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {HORNO_FRAME,HORNO_SECTION_PROFILE} from './horno.js';
+import {hornoOverview} from './horno-overview.js';
 import {atlasProject,registerFrame} from './territory-heritage-catalog.js';
 import {maskRing} from './territory-heritage-models.js';
 import {addCoreSilhouettes} from './territory-heritage-silhouettes.js';
@@ -48,18 +48,8 @@ export function overviewModels({places,records,area,project,heightAt}){
  }
  groups.set('castle',boxes(wall,0xc2a981));
  groups.get('castle').userData.claims=footprints(wall);
- const place=places.find(p=>p.id==='horno'),furnace=new THREE.Group(),centre=material(0x665951);
- furnace.add(new THREE.Mesh(new THREE.LatheGeometry(HORNO_SECTION_PROFILE.map(p=>new THREE.Vector2(p.outerRadius,p.y)),10),centre));
- const beams=[];
- for(const x of [-4.75,4.75])for(const z of [-3.85,3.85])beams.push({x,z,y:26.4,w:.59,h:50.8,d:.59});
- for(const y of [28.4,32.8,38.8,42,47.7,51]){
-  for(const z of [-3.85,3.85])beams.push({x:0,z,y,w:10.1,h:.57,d:.44});
-  for(const x of [-4.75,4.75])beams.push({x,z:0,y,w:.44,h:.57,d:8.1});
- }
- furnace.add(boxes(beams,0x624b3e));furnace.position.set(place.x,heightAt(place.x,place.z),place.z);
- furnace.rotation.y=HORNO_FRAME.yaw;
- groups.set('horno',furnace);
- furnace.userData.claims=[maskRing(Array.from({length:16},(_,i)=>({x:place.x+8.8*Math.cos(i*Math.PI/8),z:place.z+8.8*Math.sin(i*Math.PI/8)})))];
+ const place=places.find(p=>p.id==='horno');
+ groups.set('horno',hornoOverview({place,heightAt,maskRing,frame:registerFrame(place,project)}));
  const pier=records['pantalan-maritimo'].survey;
  if(pier?.axis){
   const p=places.find(p=>p.id==='pantalan-paseo'),frame=registerFrame(p,project);

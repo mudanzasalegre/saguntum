@@ -1,0 +1,2378 @@
+{
+  "environment": "WebKit iPhone-size emulation 375×664, DPR3, cloud WebGL2; no physical Safari",
+  "manifest": {
+    "base": "725e4f5983de09df044bee2c150dc82ac4781071",
+    "baseDistFiles": 2770,
+    "distTree": "23ff4acc9da641b7d933ba7e81c8286f0c9f3ed6",
+    "overlay": {
+      "dist/js/horno-profile.js": "52deb3879c961298042f7505bbb6c992c7e3788c468ea37cf9e5f4a9323ffe67",
+      "dist/js/horno.js": "c7cc12c7f6b98a8a3e8b836932d3943a6ba6858904cb1d1801876ccb967f76fe",
+      "dist/js/horno-overview.js": "399d7bdf6a33f2d586eb4c288d6d855ffe7e20463d654cfbf9a9064a912955ed",
+      "dist/js/territory-heritage-overview.js": "dbac39d3129a704660a7b27d6f06a3537a640d323a98044dbc1f90a02208e2bf"
+    },
+    "fixture": "51955465e73fa101c52a62e2baa985696370def611728fdba523839a47bef116"
+  },
+  "summary": {
+    "cases": 16,
+    "webgl2": 14,
+    "plan": 2,
+    "handoffSamples": {
+      "atlas": 23,
+      "sim": 20
+    }
+  },
+  "cases": [
+    {
+      "label": "atlas-home-base",
+      "preFrameNative": [
+        "js/horno-skip-mesh.js",
+        "js/horno-work-deck-pavers.js",
+        "js/horno.js"
+      ],
+      "preFrameProfiles": [],
+      "home": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 21150,
+        "height": 13518,
+        "triangles": 618551,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            10063.860127360254,
+            13517.746623092706,
+            17427.962492190658
+          ],
+          "target": [
+            5938.911591743587,
+            17.915051983604236,
+            1678.1589925633743
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": -2.1316282072803006e-14,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "atlas-home-base-inicio.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 5857,
+        "sdCrop": 70.59,
+        "luminanceSpanCrop": 152,
+        "captureObservedAtMs": 4743
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "js/horno-overview.js": 0,
+        "js/horno-profile.js": 0,
+        "js/horno-skip-mesh.js": 1,
+        "js/horno-work-deck-pavers.js": 1,
+        "js/horno.js": 1,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "atlas-home-candidate",
+      "preFrameNative": [],
+      "preFrameProfiles": [
+        "js/horno-overview.js",
+        "js/horno-profile.js"
+      ],
+      "home": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": null,
+        "height": null,
+        "triangles": null,
+        "view": null,
+        "visit": null,
+        "modelFailures": null,
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "atlas-home-candidate-inicio.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 5858,
+        "sdCrop": 70.59,
+        "luminanceSpanCrop": 152,
+        "captureObservedAtMs": 3026
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "js/horno-overview.js": 1,
+        "js/horno-profile.js": 1,
+        "js/horno-skip-mesh.js": 0,
+        "js/horno-work-deck-pavers.js": 0,
+        "js/horno.js": 0,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "atlas-far-base",
+      "preFrameNative": [
+        "js/horno-skip-mesh.js",
+        "js/horno-work-deck-pavers.js",
+        "js/horno.js"
+      ],
+      "preFrameProfiles": [],
+      "far": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 441,
+        "height": 148,
+        "triangles": 433422,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            8678,
+            151.00000000000006,
+            1544
+          ],
+          "target": [
+            8483.5,
+            21.783999999999992,
+            1918.6
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 18,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "atlas-far-base-lejos.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 5840,
+        "sdCrop": 30.68,
+        "luminanceSpanCrop": 211,
+        "captureObservedAtMs": 4741
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "js/horno-overview.js": 0,
+        "js/horno-profile.js": 0,
+        "js/horno-skip-mesh.js": 2,
+        "js/horno-work-deck-pavers.js": 2,
+        "js/horno.js": 1,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "atlas-far-candidate",
+      "preFrameNative": [
+        "js/horno.js"
+      ],
+      "preFrameProfiles": [
+        "js/horno-overview.js",
+        "js/horno-profile.js"
+      ],
+      "cameraPrefetch": true,
+      "far": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 441,
+        "height": 148,
+        "triangles": 662621,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            8678,
+            151.00000000000006,
+            1544
+          ],
+          "target": [
+            8483.5,
+            21.783999999999992,
+            1918.6
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 18,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "atlas-far-candidate-lejos.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 6105,
+        "sdCrop": 30.81,
+        "luminanceSpanCrop": 203,
+        "captureObservedAtMs": 4718
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "js/horno-overview.js": 1,
+        "js/horno-profile.js": 1,
+        "js/horno-skip-mesh.js": 2,
+        "js/horno-work-deck-pavers.js": 2,
+        "js/horno.js": 1,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "atlas-native-base",
+      "preFrameNative": [
+        "js/horno-skip-mesh.js",
+        "js/horno-work-deck-pavers.js",
+        "js/horno.js"
+      ],
+      "preFrameProfiles": [],
+      "native": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "horno",
+        "stop": "horno-conjunto",
+        "range": 19344,
+        "height": 12373,
+        "triangles": 615853,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            9951.21653179233,
+            12372.959455462224,
+            16092.918678455851
+          ],
+          "target": [
+            6156.564916252342,
+            19.186706115481368,
+            1698.721539014006
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38.769824,
+          "targetLift": 3.49816432613534,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": {
+          "place": "horno",
+          "stop": "horno-conjunto",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {},
+        "reserve": {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "horno"
+          ],
+          "section": false,
+          "ring": 1,
+          "detailLevel": "patrimonial"
+        }
+      },
+      "world": {
+        "image": "atlas-native-base-detalle.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 6677,
+        "sdCrop": 41.22,
+        "luminanceSpanCrop": 209,
+        "captureObservedAtMs": 6189
+      },
+      "cut": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "horno",
+        "stop": "horno-etalajes",
+        "range": 299,
+        "height": 131,
+        "triangles": 1242558,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            8746.945663649945,
+            134.05826227991747,
+            1819.9867423916712
+          ],
+          "target": [
+            8483.493107231294,
+            32.781939982542276,
+            1918.555392332265
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 47,
+          "targetLift": 29.05999950657087,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": {
+          "place": "horno",
+          "stop": "horno-etalajes",
+          "mode": "current",
+          "section": true,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {},
+        "reserve": {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "horno"
+          ],
+          "section": true,
+          "ring": 1,
+          "detailLevel": "patrimonial"
+        }
+      },
+      "section": {
+        "image": "atlas-native-base-corte.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 5134,
+        "sdCrop": 48.1,
+        "luminanceSpanCrop": 214,
+        "captureObservedAtMs": 10221
+      },
+      "return": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "horno",
+        "stop": "horno-skip",
+        "range": 21,
+        "height": 16,
+        "triangles": 1374494,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            8483.638590026236,
+            18.881939982542278,
+            1898.250005477852
+          ],
+          "target": [
+            8483.493107231294,
+            13.581939982542279,
+            1918.5553923322623
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 52,
+          "targetLift": 9.859999506570864,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": {
+          "place": "horno",
+          "stop": "horno-skip",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {},
+        "reserve": {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "horno"
+          ],
+          "section": false,
+          "ring": 1,
+          "detailLevel": "patrimonial"
+        }
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "js/horno-overview.js": 0,
+        "js/horno-profile.js": 0,
+        "js/horno-skip-mesh.js": 1,
+        "js/horno-work-deck-pavers.js": 1,
+        "js/horno.js": 1,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "atlas-native-candidate",
+      "preFrameNative": [
+        "js/horno-skip-mesh.js",
+        "js/horno-work-deck-pavers.js",
+        "js/horno.js"
+      ],
+      "preFrameProfiles": [
+        "js/horno-overview.js",
+        "js/horno-profile.js"
+      ],
+      "native": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "horno",
+        "stop": "horno-conjunto",
+        "range": 19344,
+        "height": 12373,
+        "triangles": 618573,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            9951.21653179233,
+            12372.959455462224,
+            16092.918678455851
+          ],
+          "target": [
+            6156.564916252342,
+            19.186706115481368,
+            1698.721539014006
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38.769824,
+          "targetLift": 3.49816432613534,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": {
+          "place": "horno",
+          "stop": "horno-conjunto",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {},
+        "reserve": {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "horno"
+          ],
+          "section": false,
+          "ring": 1,
+          "detailLevel": "patrimonial"
+        }
+      },
+      "world": {
+        "image": "atlas-native-candidate-detalle.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 7311,
+        "sdCrop": 42.15,
+        "luminanceSpanCrop": 209,
+        "captureObservedAtMs": 6401
+      },
+      "cut": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "horno",
+        "stop": "horno-etalajes",
+        "range": 292,
+        "height": 128,
+        "triangles": 1883144,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            8740.931203474232,
+            131.4274047260008,
+            1821.7744318470857
+          ],
+          "target": [
+            8483.493107231294,
+            32.34337358254228,
+            1918.555392332265
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 47.11421,
+          "targetLift": 28.62143310657087,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": {
+          "place": "horno",
+          "stop": "horno-etalajes",
+          "mode": "current",
+          "section": true,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {},
+        "reserve": {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "horno"
+          ],
+          "section": true,
+          "ring": 1,
+          "detailLevel": "patrimonial"
+        }
+      },
+      "section": {
+        "image": "atlas-native-candidate-corte.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 5504,
+        "sdCrop": 48.4,
+        "luminanceSpanCrop": 208,
+        "captureObservedAtMs": 10413
+      },
+      "return": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "horno",
+        "stop": "horno-skip",
+        "range": 21,
+        "height": 16,
+        "triangles": 1431008,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            8483.638590026236,
+            18.881939982542278,
+            1898.2500054778527
+          ],
+          "target": [
+            8483.493107231294,
+            13.581939982542279,
+            1918.555392332263
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 52,
+          "targetLift": 9.859999506570869,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": {
+          "place": "horno",
+          "stop": "horno-skip",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {},
+        "reserve": {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "horno"
+          ],
+          "section": false,
+          "ring": 1,
+          "detailLevel": "patrimonial"
+        }
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "js/horno-overview.js": 1,
+        "js/horno-profile.js": 1,
+        "js/horno-skip-mesh.js": 1,
+        "js/horno-work-deck-pavers.js": 1,
+        "js/horno.js": 1,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "sim-home-base",
+      "preFrameNative": [
+        "js/horno-skip-mesh.js",
+        "js/horno-work-deck-pavers.js",
+        "js/horno.js"
+      ],
+      "preFrameProfiles": [],
+      "home": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": null,
+        "height": null,
+        "triangles": null,
+        "view": null,
+        "visit": null,
+        "modelFailures": null,
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "sim-home-base-inicio.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 3049,
+        "sdCrop": 32.24,
+        "luminanceSpanCrop": 137,
+        "captureObservedAtMs": 3129
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "js/horno-overview.js": 0,
+        "js/horno-profile.js": 0,
+        "js/horno-skip-mesh.js": 1,
+        "js/horno-work-deck-pavers.js": 1,
+        "js/horno.js": 1,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "sim-home-candidate",
+      "preFrameNative": [],
+      "preFrameProfiles": [
+        "js/horno-overview.js",
+        "js/horno-profile.js"
+      ],
+      "home": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": null,
+        "height": null,
+        "triangles": null,
+        "view": null,
+        "visit": null,
+        "modelFailures": null,
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "sim-home-candidate-inicio.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 3049,
+        "sdCrop": 32.24,
+        "luminanceSpanCrop": 137,
+        "captureObservedAtMs": 3171
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "js/horno-overview.js": 1,
+        "js/horno-profile.js": 1,
+        "js/horno-skip-mesh.js": 0,
+        "js/horno-work-deck-pavers.js": 0,
+        "js/horno.js": 0,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "sim-far-base",
+      "preFrameNative": [
+        "js/horno-skip-mesh.js",
+        "js/horno-work-deck-pavers.js",
+        "js/horno.js"
+      ],
+      "preFrameProfiles": [],
+      "far": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 441,
+        "height": 148,
+        "triangles": 451636,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            8678,
+            151.00000000000006,
+            1544
+          ],
+          "target": [
+            8483.5,
+            21.783999999999992,
+            1918.6
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 18,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "sim-far-base-lejos.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 7232,
+        "sdCrop": 29.79,
+        "luminanceSpanCrop": 184,
+        "captureObservedAtMs": 4575
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "js/horno-overview.js": 0,
+        "js/horno-profile.js": 0,
+        "js/horno-skip-mesh.js": 2,
+        "js/horno-work-deck-pavers.js": 2,
+        "js/horno.js": 1,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "sim-far-candidate",
+      "preFrameNative": [
+        "js/horno.js"
+      ],
+      "preFrameProfiles": [
+        "js/horno-overview.js",
+        "js/horno-profile.js"
+      ],
+      "cameraPrefetch": true,
+      "far": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 441,
+        "height": 148,
+        "triangles": 665773,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            8678,
+            151.00000000000006,
+            1544
+          ],
+          "target": [
+            8483.5,
+            21.783999999999992,
+            1918.6
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 18,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "sim-far-candidate-lejos.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 7340,
+        "sdCrop": 27.5,
+        "luminanceSpanCrop": 184,
+        "captureObservedAtMs": 4686
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "js/horno-overview.js": 1,
+        "js/horno-profile.js": 1,
+        "js/horno-skip-mesh.js": 2,
+        "js/horno-work-deck-pavers.js": 2,
+        "js/horno.js": 1,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "sim-native-base",
+      "preFrameNative": [
+        "js/horno-skip-mesh.js",
+        "js/horno-work-deck-pavers.js",
+        "js/horno.js"
+      ],
+      "preFrameProfiles": [],
+      "native": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "horno",
+        "stop": "horno-conjunto",
+        "range": 19344,
+        "height": 12373,
+        "triangles": 620269,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            9951.21653179233,
+            12372.959455462224,
+            16092.918678455851
+          ],
+          "target": [
+            6156.564916252342,
+            19.186706115481368,
+            1698.721539014006
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38.769824,
+          "targetLift": 3.49816432613534,
+          "visitPose": true,
+          "untouched": true
+        },
+        "visit": {
+          "place": "horno",
+          "stop": "horno-conjunto",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {},
+        "reserve": {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "horno"
+          ],
+          "section": false,
+          "ring": 1,
+          "detailLevel": "patrimonial"
+        }
+      },
+      "world": {
+        "image": "sim-native-base-detalle.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 7252,
+        "sdCrop": 28.28,
+        "luminanceSpanCrop": 176,
+        "captureObservedAtMs": 5769
+      },
+      "cut": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "horno",
+        "stop": "horno-etalajes",
+        "range": 299,
+        "height": 131,
+        "triangles": 1247657,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            8746.945663649945,
+            134.05826227991747,
+            1819.986742391671
+          ],
+          "target": [
+            8483.493107231294,
+            32.781939982542276,
+            1918.5553923322648
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 47,
+          "targetLift": 29.05999950657086,
+          "visitPose": true,
+          "untouched": true
+        },
+        "visit": {
+          "place": "horno",
+          "stop": "horno-etalajes",
+          "mode": "current",
+          "section": true,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {},
+        "reserve": {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "horno"
+          ],
+          "section": true,
+          "ring": 1,
+          "detailLevel": "patrimonial"
+        }
+      },
+      "section": {
+        "image": "sim-native-base-corte.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 4830,
+        "sdCrop": 32.42,
+        "luminanceSpanCrop": 186,
+        "captureObservedAtMs": 9639
+      },
+      "return": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "horno",
+        "stop": "horno-skip",
+        "range": 21,
+        "height": 16,
+        "triangles": 1512083,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            8483.638590026236,
+            18.881939982542278,
+            1898.2500054778525
+          ],
+          "target": [
+            8483.493107231294,
+            13.581939982542279,
+            1918.5553923322627
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 52,
+          "targetLift": 9.85999950657087,
+          "visitPose": true,
+          "untouched": true
+        },
+        "visit": {
+          "place": "horno",
+          "stop": "horno-skip",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {},
+        "reserve": {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "horno"
+          ],
+          "section": false,
+          "ring": 1,
+          "detailLevel": "patrimonial"
+        }
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "js/horno-overview.js": 0,
+        "js/horno-profile.js": 0,
+        "js/horno-skip-mesh.js": 1,
+        "js/horno-work-deck-pavers.js": 1,
+        "js/horno.js": 1,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "sim-native-candidate",
+      "preFrameNative": [
+        "js/horno-skip-mesh.js",
+        "js/horno-work-deck-pavers.js",
+        "js/horno.js"
+      ],
+      "preFrameProfiles": [
+        "js/horno-overview.js",
+        "js/horno-profile.js"
+      ],
+      "native": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "horno",
+        "stop": "horno-conjunto",
+        "range": 19344,
+        "height": 12373,
+        "triangles": 622989,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            9951.21653179233,
+            12372.959455462224,
+            16092.918678455851
+          ],
+          "target": [
+            6156.564916252342,
+            19.186706115481368,
+            1698.721539014006
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38.769824,
+          "targetLift": 3.49816432613534,
+          "visitPose": true,
+          "untouched": true
+        },
+        "visit": {
+          "place": "horno",
+          "stop": "horno-conjunto",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {},
+        "reserve": {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "horno"
+          ],
+          "section": false,
+          "ring": 1,
+          "detailLevel": "patrimonial"
+        }
+      },
+      "world": {
+        "image": "sim-native-candidate-detalle.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 7286,
+        "sdCrop": 28.29,
+        "luminanceSpanCrop": 176,
+        "captureObservedAtMs": 6063
+      },
+      "cut": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "horno",
+        "stop": "horno-etalajes",
+        "range": 299,
+        "height": 131,
+        "triangles": 1968108,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            8746.945663649945,
+            134.05826227991747,
+            1819.986742391671
+          ],
+          "target": [
+            8483.493107231294,
+            32.781939982542276,
+            1918.5553923322648
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 47,
+          "targetLift": 29.05999950657086,
+          "visitPose": true,
+          "untouched": true
+        },
+        "visit": {
+          "place": "horno",
+          "stop": "horno-etalajes",
+          "mode": "current",
+          "section": true,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {},
+        "reserve": {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "horno"
+          ],
+          "section": true,
+          "ring": 1,
+          "detailLevel": "patrimonial"
+        }
+      },
+      "section": {
+        "image": "sim-native-candidate-corte.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 4830,
+        "sdCrop": 32.42,
+        "luminanceSpanCrop": 186,
+        "captureObservedAtMs": 9693
+      },
+      "return": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "horno",
+        "stop": "horno-skip",
+        "range": 21,
+        "height": 16,
+        "triangles": 984453,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            8483.638590026236,
+            18.881939982542278,
+            1898.2500054778527
+          ],
+          "target": [
+            8483.493107231294,
+            13.581939982542279,
+            1918.555392332263
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 52,
+          "targetLift": 9.859999506570869,
+          "visitPose": true,
+          "untouched": true
+        },
+        "visit": {
+          "place": "horno",
+          "stop": "horno-skip",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {},
+        "reserve": {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "horno"
+          ],
+          "section": false,
+          "ring": 1,
+          "detailLevel": "patrimonial"
+        }
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "js/horno-overview.js": 1,
+        "js/horno-profile.js": 1,
+        "js/horno-skip-mesh.js": 1,
+        "js/horno-work-deck-pavers.js": 1,
+        "js/horno.js": 1,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "atlas-plan-candidate",
+      "plan": {
+        "ready": true,
+        "backend": "2d",
+        "place": "horno",
+        "stop": "horno-etalajes",
+        "range": null,
+        "height": null,
+        "triangles": null,
+        "view": null,
+        "visit": null,
+        "modelFailures": null,
+        "reserve": null
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "js/horno-overview.js": 1,
+        "js/horno-profile.js": 1,
+        "js/horno-skip-mesh.js": 0,
+        "js/horno-work-deck-pavers.js": 0,
+        "js/horno.js": 0,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "atlas-handoff-candidate",
+      "preFrameNative": [],
+      "preFrameProfiles": [
+        "js/horno-overview.js",
+        "js/horno-profile.js"
+      ],
+      "cameraPrefetch": false,
+      "far": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 441,
+        "height": 148,
+        "triangles": 1097443,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            8678,
+            151.00000000000006,
+            1544
+          ],
+          "target": [
+            8483.5,
+            21.783999999999992,
+            1918.6
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 18,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "atlas-handoff-candidate-lejos.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 6105,
+        "sdCrop": 30.81,
+        "luminanceSpanCrop": 203,
+        "captureObservedAtMs": 4560
+      },
+      "awaiting": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "horno",
+        "stop": "horno-gases",
+        "range": 178,
+        "height": 93,
+        "triangles": 1019725,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            8575.654734405422,
+            97.47018334390926,
+            1775.5096669039299
+          ],
+          "target": [
+            8483.495539442716,
+            45.403123020754556,
+            1918.5711327819474
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 44.589851473072,
+          "targetLift": 41.62045613176802,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null
+        }
+      },
+      "high": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "horno",
+        "stop": "horno-gases",
+        "range": 57,
+        "height": 67,
+        "triangles": 1021439,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            8527.236720600875,
+            72.14602802756676,
+            1885.0334263364734
+          ],
+          "target": [
+            8483.493429219807,
+            56.57697671908086,
+            1918.5574761330147
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 51.019006865871994,
+          "targetLift": 52.794940504968025,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": {
+          "place": "horno",
+          "stop": "horno-gases",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {},
+        "reserve": {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "horno"
+          ],
+          "section": false,
+          "ring": 1,
+          "detailLevel": "patrimonial"
+        }
+      },
+      "neighbor": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "begona",
+        "stop": "begona-conjunto",
+        "range": 271,
+        "height": 178,
+        "triangles": 1317794,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            8687.722795993848,
+            181.14366121611727,
+            1739.9807591319975
+          ],
+          "target": [
+            8457.453040244724,
+            44.65925174578082,
+            1779.2485531913358
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 50.818048000000005,
+          "targetLift": 40.65925174578082,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": {
+          "place": "begona",
+          "stop": "begona-conjunto",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 1,
+          "modelIds": [
+            "begona"
+          ],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null
+        }
+      },
+      "transitionSamples": 23,
+      "trace": [
+        {
+          "low": true,
+          "high": false,
+          "slots": 1,
+          "modelIds": [
+            "pantalan"
+          ],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 441
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 441
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 441
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 441
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 441
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 441
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 441
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 178
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 178
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 178
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 57
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 57
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 57
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 57
+        },
+        {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "horno"
+          ],
+          "section": false,
+          "ring": 1,
+          "detailLevel": "patrimonial",
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 57
+        },
+        {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "horno"
+          ],
+          "section": false,
+          "ring": 1,
+          "detailLevel": "patrimonial",
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 41
+        },
+        {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "horno"
+          ],
+          "section": false,
+          "ring": 1,
+          "detailLevel": "patrimonial",
+          "selected": "begona",
+          "focus": "begona-conjunto",
+          "range": 41
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "begona",
+          "focus": "begona-conjunto",
+          "range": 41
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "begona",
+          "focus": "begona-conjunto",
+          "range": 41
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "begona",
+          "focus": "begona-conjunto",
+          "range": 271
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "begona",
+          "focus": "begona-conjunto",
+          "range": 271
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "begona",
+          "focus": "begona-conjunto",
+          "range": 271
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 1,
+          "modelIds": [
+            "begona"
+          ],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "begona",
+          "focus": "begona-conjunto",
+          "range": 271
+        }
+      ],
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [
+        "js/horno.js",
+        "js/horno.js"
+      ],
+      "loads": {
+        "js/horno-overview.js": 1,
+        "js/horno-profile.js": 1,
+        "js/horno-skip-mesh.js": 2,
+        "js/horno-work-deck-pavers.js": 2,
+        "js/horno.js": 2,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "sim-plan-candidate",
+      "plan": {
+        "ready": true,
+        "backend": "2d",
+        "place": "horno",
+        "stop": "horno-etalajes",
+        "range": null,
+        "height": null,
+        "triangles": null,
+        "view": null,
+        "visit": null,
+        "modelFailures": null,
+        "reserve": null
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "js/horno-overview.js": 1,
+        "js/horno-profile.js": 1,
+        "js/horno-skip-mesh.js": 0,
+        "js/horno-work-deck-pavers.js": 0,
+        "js/horno.js": 0,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "sim-handoff-candidate",
+      "preFrameNative": [],
+      "preFrameProfiles": [
+        "js/horno-overview.js",
+        "js/horno-profile.js"
+      ],
+      "cameraPrefetch": false,
+      "far": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 441,
+        "height": 148,
+        "triangles": 636092,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            8678,
+            151.00000000000006,
+            1544
+          ],
+          "target": [
+            8483.5,
+            21.783999999999992,
+            1918.6
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 18,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "sim-handoff-candidate-lejos.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 7340,
+        "sdCrop": 27.5,
+        "luminanceSpanCrop": 184,
+        "captureObservedAtMs": 4477
+      },
+      "awaiting": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "horno",
+        "stop": "horno-gases",
+        "range": 268,
+        "height": 112,
+        "triangles": 1163748,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            8610.746225380977,
+            115.82414497757613,
+            1696.1311109959815
+          ],
+          "target": [
+            8483.497068850107,
+            37.3047489775761,
+            1918.5810305892949
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 39.93025,
+          "targetLift": 33.52162500000002,
+          "visitPose": true,
+          "untouched": true
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null
+        }
+      },
+      "high": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "horno",
+        "stop": "horno-gases",
+        "range": 113,
+        "height": 79,
+        "triangles": 1099207,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            8550.102536038794,
+            84.10557399164189,
+            1833.3099070826438
+          ],
+          "target": [
+            8483.494425790377,
+            51.30003005564186,
+            1918.5639256006705
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 47.982784,
+          "targetLift": 47.51769599999995,
+          "visitPose": true,
+          "untouched": true
+        },
+        "visit": {
+          "place": "horno",
+          "stop": "horno-gases",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {},
+        "reserve": {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "horno"
+          ],
+          "section": false,
+          "ring": 1,
+          "detailLevel": "patrimonial"
+        }
+      },
+      "neighbor": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "begona",
+        "stop": "begona-conjunto",
+        "range": 179,
+        "height": 133,
+        "triangles": 1360450,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            8621.732874917692,
+            136.7786096127876,
+            1803.56905111523
+          ],
+          "target": [
+            8467.689184997667,
+            50.01422294411303,
+            1834.0089718667987
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 51.282664000000004,
+          "targetLift": 46.01422294411303,
+          "visitPose": true,
+          "untouched": true
+        },
+        "visit": {
+          "place": "begona",
+          "stop": "begona-conjunto",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 1,
+          "modelIds": [
+            "begona"
+          ],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null
+        }
+      },
+      "transitionSamples": 20,
+      "trace": [
+        {
+          "low": true,
+          "high": false,
+          "slots": 1,
+          "modelIds": [
+            "pantalan"
+          ],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 441
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 1,
+          "modelIds": [
+            "pantalan"
+          ],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 441
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 441
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 441
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 441
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 268
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 268
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 268
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 113
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 113
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 113
+        },
+        {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "horno"
+          ],
+          "section": false,
+          "ring": 1,
+          "detailLevel": "patrimonial",
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 113
+        },
+        {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "horno"
+          ],
+          "section": false,
+          "ring": 1,
+          "detailLevel": "patrimonial",
+          "selected": "horno",
+          "focus": "horno-gases",
+          "range": 41
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "begona",
+          "focus": "begona-conjunto",
+          "range": 41
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "begona",
+          "focus": "begona-conjunto",
+          "range": 41
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "begona",
+          "focus": "begona-conjunto",
+          "range": 179
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "begona",
+          "focus": "begona-conjunto",
+          "range": 179
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "begona",
+          "focus": "begona-conjunto",
+          "range": 179
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 1,
+          "modelIds": [
+            "begona"
+          ],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "begona",
+          "focus": "begona-conjunto",
+          "range": 179
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 1,
+          "modelIds": [
+            "begona"
+          ],
+          "section": false,
+          "ring": 1,
+          "detailLevel": null,
+          "selected": "begona",
+          "focus": "begona-conjunto",
+          "range": 581
+        }
+      ],
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [
+        "js/horno.js",
+        "js/horno.js"
+      ],
+      "loads": {
+        "js/horno-overview.js": 1,
+        "js/horno-profile.js": 1,
+        "js/horno-skip-mesh.js": 2,
+        "js/horno-work-deck-pavers.js": 2,
+        "js/horno.js": 2,
+        "js/territory-heritage-overview.js": 1
+      }
+    }
+  ]
+}
