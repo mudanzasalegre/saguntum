@@ -4277,6 +4277,14 @@
           "confidence": "documented"
         },
         {
+          "title": "Una cimentación junto al Antiquarium",
+          "text": "El Plan Director registra junto al Museo Epigráfico la cimentación de una torre de planta cuadrada, excavada por Ignacio Hortelano en 1999. No es el basamento excavado junto a la puerta medieval de Estudiantes. No se representa en la maqueta: la fuente no da una planta medida ni confirma que siga a la vista.",
+          "sourceIds": [
+            "plan-director-2000"
+          ],
+          "confidence": "documented"
+        },
+        {
           "text": "En 2016 se recuperó parte del adarve occidental. La intervención repuso merlones con aspillera e incorporó una barandilla al recorrido.",
           "sourceIds": [
             "partal-restauracion-oeste"
@@ -4403,6 +4411,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "El Plan Director documenta la cimentación de San Fernando",
+            "url": "https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=176",
+            "note": "El Plan Director registra junto al Museo Epigráfico la cimentación de una torre de planta cuadrada, excavada por Ignacio Hortelano en 1999. No es el basamento excavado junto a la puerta medieval de Estudiantes. No se representa en la maqueta: la fuente no da una planta medida ni confirma que siga a la vista."
+          },
           {
             "label": "La barandilla de la subida a Ciudadela · 12 de julio de 2025",
             "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgsbFze3dwcEffZBZhcgVV05oUCxIaGP472RbQ8yp7dfKvSGaYKk2VnU8iW6nqBOHrdR9MLWL-hVPBGv9m2tlwi696m7kKJUD-KBiNTxZ2kr8JTCDltNbq-z4YPrngLnNGJcyEI1hjF-zG_h-1ib1lAPjwHKaKJ7p7qvwSykqXQm_ipQIRZdZj-ZphvrBo/s1600/castillo-de-sagunto-plaza-de-la-ciudadela-a.jpg",
@@ -6987,7 +7000,7 @@
       "type": "plan técnico",
       "year": 2000,
       "accessed": "2026-11-27",
-      "locator": "Documento 1: hojas 75–80, foro; 96–98 y 110–111, Almenara y recintos exteriores; 232–234 y 241, propuestas y objetivos de investigación. La hoja 132 sólo contiene un título; no se presenta como plano examinado. Antiquarium y dependencias de San Fernando en el documento 1, hoja 111, y el documento 3, hoja 14.",
+      "locator": "Documento 1: hojas 75–80, foro; 96–98 y 110–111, Almenara y recintos exteriores; 232–234 y 241, propuestas y objetivos de investigación. La hoja 132 sólo contiene un título; no se presenta como plano examinado. Antiquarium y dependencias de San Fernando en el documento 1, hoja 111, y el documento 3, hoja 14. Cimentaciones excavadas en Estudiantes y San Fernando: documento 2 (P-00026-P/02), hoja 22, p. 176 del PDF, nota 2.",
       "note": "Documento histórico fechado en 2000. La fecha informática del PDF no es su fecha de redacción; no representa por sí solo el estado de 2026."
     },
     {
