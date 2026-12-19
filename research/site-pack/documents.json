@@ -90,6 +90,12 @@
       "gzipSha256": "6cb7b668b47559d52be20b6e61064eee66fc02a47f437596be0715eebe23b9cc",
       "sha256": "b7bf5008454c101c06bb964d8a41e592f9c0c40ec14b701a57beb3d2e0e177d5"
     },
+    "sanatorio-plan": {
+      "bytes": 549988,
+      "gzipBytes": 85021,
+      "gzipSha256": "a5c3782758c975d707df2bd64d906eed4d777c954a94221e925231199b1d0aed",
+      "sha256": "ced087d37b5f09cbcd8c1dcaaf51e3edaf1ed8165e5ad3a4b1e71d92e0f6dcda"
+    },
     "talleres-context": {
       "bytes": 782184,
       "gzipBytes": 208938,
