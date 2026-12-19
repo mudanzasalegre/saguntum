@@ -1,0 +1,959 @@
+{
+  "firstRuntime": "ed2605a9644520ad0a2d7a19a0057ba187cc1440",
+  "firstDistTree": "21e03e08926aa61d7d2866479d18379b2c5af99f",
+  "isolatedWithFonts": "2d9e03310818a18d4e91fc270ae81d06a7950dc0",
+  "isolatedDistTree": "a25dccf451c5e052bc1ed7883ddf76e6c5db86f8",
+  "browser": "WebKit WPE emulated 375x664 DPR3; not Safari/iPhone",
+  "data": {
+    "out": {
+      "sim-webgl2": {
+        "error": "TargetClosedError('Page.wait_for_function: Target page, context or browser has been closed')",
+        "errors": [
+          "page crashed"
+        ],
+        "missing": [],
+        "rows": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-campanario",
+            "triangles": 1494831,
+            "loaded": [
+              "plaza-mayor"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-capillas",
+            "triangles": 3132118,
+            "loaded": [
+              "plaza-mayor"
+            ],
+            "mode": "webgl2",
+            "santaGallery": true
+          },
+          {
+            "place": "diana",
+            "stop": "diana-conjunto",
+            "triangles": 2140446,
+            "loaded": [
+              "berenguer"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "castle",
+            "stop": "basilica",
+            "triangles": 682035,
+            "loaded": [
+              "castle"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "castle",
+            "stop": "ciudadela",
+            "triangles": 2357722,
+            "loaded": [
+              "castle"
+            ],
+            "mode": "webgl2",
+            "tresPouets": true
+          },
+          {
+            "place": "theatre",
+            "stop": "teatro-conjunto",
+            "triangles": 1755635,
+            "loaded": [
+              "theatre"
+            ],
+            "mode": "webgl2",
+            "otherEraRestored": true
+          }
+        ]
+      },
+      "atlas-webgl2": {
+        "ok": true,
+        "rows": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-campanario",
+            "triangles": 2498042,
+            "loaded": [
+              "plaza-mayor"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-capillas",
+            "triangles": 3275567,
+            "loaded": [
+              "plaza-mayor"
+            ],
+            "mode": "webgl2",
+            "santaGallery": true
+          },
+          {
+            "place": "diana",
+            "stop": "diana-conjunto",
+            "triangles": 2319453,
+            "loaded": [
+              "berenguer"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "castle",
+            "stop": "basilica",
+            "triangles": 679827,
+            "loaded": [
+              "castle"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "castle",
+            "stop": "ciudadela",
+            "triangles": 3487123,
+            "loaded": [
+              "castle"
+            ],
+            "mode": "webgl2",
+            "tresPouets": true
+          },
+          {
+            "place": "theatre",
+            "stop": "teatro-conjunto",
+            "triangles": 2555493,
+            "loaded": [
+              "theatre"
+            ],
+            "mode": "webgl2",
+            "otherEraRestored": true
+          },
+          {
+            "place": "horno",
+            "stop": "horno-entorno",
+            "triangles": 2079084,
+            "loaded": [
+              "horno"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-juegos",
+            "triangles": 1589746,
+            "loaded": [
+              "pantalan"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "fotges",
+            "triangles": 915204,
+            "loaded": [
+              "marjal-moros"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-campanario",
+            "triangles": 1923576,
+            "loaded": [
+              "plaza-mayor"
+            ],
+            "mode": "webgl2"
+          }
+        ]
+      },
+      "sim-2d": {
+        "ok": true,
+        "rows": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-campanario",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-capillas",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d",
+            "santaGallery": true
+          },
+          {
+            "place": "diana",
+            "stop": "diana-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "castle",
+            "stop": "basilica",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "castle",
+            "stop": "ciudadela",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d",
+            "tresPouets": true
+          },
+          {
+            "place": "theatre",
+            "stop": "teatro-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-entorno",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-juegos",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "fotges",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-campanario",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          }
+        ]
+      },
+      "atlas-2d": {
+        "ok": true,
+        "rows": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-campanario",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-capillas",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d",
+            "santaGallery": true
+          },
+          {
+            "place": "diana",
+            "stop": "diana-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "castle",
+            "stop": "basilica",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "castle",
+            "stop": "ciudadela",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d",
+            "tresPouets": true
+          },
+          {
+            "place": "theatre",
+            "stop": "teatro-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-entorno",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-juegos",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "fotges",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-campanario",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          }
+        ]
+      }
+    },
+    "all": {
+      "sim-2d": {
+        "ok": true,
+        "rows": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "plaza-mayor",
+            "stop": "plaza-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "juderia",
+            "stop": "juderia-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "calvario",
+            "stop": "calvario-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "berenguer",
+            "stop": "berenguer-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "sangre",
+            "stop": "sangre-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "salvador",
+            "stop": "salvador-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "museo",
+            "stop": "museo-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "portic",
+            "stop": "portic-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "domus",
+            "stop": "domus-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "circo",
+            "stop": "circo-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "forum-plaza",
+            "stop": "forum-plaza-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "diana",
+            "stop": "diana-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "necropolis",
+            "stop": "necro-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "theatre",
+            "stop": "teatro-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "castle",
+            "stop": "conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "glorieta",
+            "stop": "glorieta-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "ayuntamiento",
+            "stop": "conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "trinquet-municipal",
+            "stop": "conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "ermita-sant-cristofol",
+            "stop": "conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "alqueria-aigua-fresca",
+            "stop": "conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "talleres",
+            "stop": "talleres-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "museo-industrial",
+            "stop": "museo-industrial-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "gerencia",
+            "stop": "gerencia-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "casino",
+            "stop": "casino-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "begona",
+            "stop": "begona-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "economato",
+            "stop": "economato-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "barrio-obrero",
+            "stop": "barrio-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "sanatorio",
+            "stop": "sanatorio-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "pantalan-maritimo",
+            "stop": "pantalan-maritimo-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "grau-vell",
+            "stop": "grau-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "puerto-antiguo",
+            "stop": "terrestre",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "estany",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "dunas-almarda",
+            "stop": "pasarela",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "rio-palancia",
+            "stop": "urbano",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          }
+        ]
+      },
+      "atlas-2d": {
+        "ok": true,
+        "rows": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "plaza-mayor",
+            "stop": "plaza-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "juderia",
+            "stop": "juderia-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "calvario",
+            "stop": "calvario-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "berenguer",
+            "stop": "berenguer-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "sangre",
+            "stop": "sangre-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "salvador",
+            "stop": "salvador-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "museo",
+            "stop": "museo-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "portic",
+            "stop": "portic-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "domus",
+            "stop": "domus-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "circo",
+            "stop": "circo-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "forum-plaza",
+            "stop": "forum-plaza-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "diana",
+            "stop": "diana-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "necropolis",
+            "stop": "necro-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "theatre",
+            "stop": "teatro-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "castle",
+            "stop": "conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "glorieta",
+            "stop": "glorieta-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "ayuntamiento",
+            "stop": "conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "trinquet-municipal",
+            "stop": "conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "ermita-sant-cristofol",
+            "stop": "conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "alqueria-aigua-fresca",
+            "stop": "conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "talleres",
+            "stop": "talleres-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "museo-industrial",
+            "stop": "museo-industrial-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "gerencia",
+            "stop": "gerencia-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "casino",
+            "stop": "casino-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "begona",
+            "stop": "begona-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "economato",
+            "stop": "economato-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "barrio-obrero",
+            "stop": "barrio-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "sanatorio",
+            "stop": "sanatorio-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "pantalan-maritimo",
+            "stop": "pantalan-maritimo-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "grau-vell",
+            "stop": "grau-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "puerto-antiguo",
+            "stop": "terrestre",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "estany",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "dunas-almarda",
+            "stop": "pasarela",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "rio-palancia",
+            "stop": "urbano",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          }
+        ]
+      }
+    },
+    "fresh": {
+      "sim-webgl2-current": {
+        "ok": true,
+        "rows": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-campanario",
+            "triangles": 1027238,
+            "loaded": [
+              "plaza-mayor"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-capillas",
+            "triangles": 3082704,
+            "loaded": [
+              "plaza-mayor"
+            ],
+            "mode": "webgl2",
+            "santaGallery": true
+          },
+          {
+            "place": "diana",
+            "stop": "diana-conjunto",
+            "triangles": 2238331,
+            "loaded": [
+              "berenguer"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "castle",
+            "stop": "basilica",
+            "triangles": 1364803,
+            "loaded": [
+              "castle"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "castle",
+            "stop": "ciudadela",
+            "triangles": 3395454,
+            "loaded": [
+              "castle"
+            ],
+            "mode": "webgl2",
+            "tresPouets": true
+          },
+          {
+            "place": "theatre",
+            "stop": "teatro-conjunto",
+            "triangles": 1524264,
+            "loaded": [
+              "theatre"
+            ],
+            "mode": "webgl2",
+            "otherEraRestored": true
+          },
+          {
+            "place": "horno",
+            "stop": "horno-entorno",
+            "triangles": 902203,
+            "loaded": [
+              "horno"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-juegos",
+            "triangles": 315840,
+            "loaded": [
+              "pantalan"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "fotges",
+            "triangles": 662640,
+            "loaded": [
+              "marjal-moros"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-campanario",
+            "triangles": 1457210,
+            "loaded": [
+              "plaza-mayor"
+            ],
+            "mode": "webgl2"
+          }
+        ]
+      }
+    }
+  }
+}
