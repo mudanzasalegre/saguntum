@@ -1,5 +1,21 @@
 # Sincronización de Sites a GitHub
 
+## Reparación de la vista libre · 19 de diciembre de 2026
+
+[Abrir el Atlas](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) · [Comparativa con las mismas cámaras](edificios/patrimonio/README.md)
+
+La versión 76 restaura los modelos completos al acercarse libremente en un ordenador o una tableta. Se comprobaron en local y en el dominio público las seis escenas regionales antes de seleccionar una visita, y luego las 37 visitas. En la web pública se contrastaron también los bytes de 80 recursos. La comprobación táctil de Sagunto se hizo en Chromium con una pantalla de tableta emulada.
+
+| Registro | Valor |
+| --- | --- |
+| Versión de Sites | 76 · `appgprj_6afeb5aaef8c8191b0062318fb3a24f1~appgver_47642c0f6084819196abb74fe583a7aa` |
+| Despliegue | `appgdep_6b26a7d5e61c8191bd8053ca19b16881` · `succeeded` |
+| Fuente de Sites | `d6b5484514f1e1a740b58253709ab7c13736ecc5` |
+| Aplicación probada | [b0ad7ad](https://github.com/mudanzasalegre/saguntum/commit/b0ad7ad00c861fcf6e871226567a5f4181d01d8b) |
+| Árbol de `dist/` | `554a65d1eebbf3212271e6ebbd63a2d0155e8134` |
+| Inventario de la aplicación | 2.830 archivos · 265.861.567 bytes · SHA-256 `9ecac9f5f670f8901a989093259b72a9095a062e70b87c5799cb92b16c400c34` |
+| Paquete de Sites, incluida la configuración | 2.831 archivos · 268.052.480 bytes · `sha256:360962067d459c248e5b861f079c8c4cade4a30a23306ad07d0d770cb90cd295` |
+
 ## Edificios y sectores del Atlas · 19 de diciembre de 2026
 
 [Atlas publicado](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) · [Comparativa de las 18 vistas](edificios/README.md) · [Inventario y pruebas](../research/regional-buildings/README.md)
