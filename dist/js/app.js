@@ -258,7 +258,7 @@ function focusEarlierTheatreView(id){
  if(id!=='section-d')sectionD.set(false);
  if(id!=='drain-plan')drainPlan.set(false);
  const d=id==='section-d'?sectionD.set(true):id==='drain-plan'?drainPlan.set(true):null;
- const frame=d??(id==='east-aditus'?eastAditusView():id==='west-aditus'?westAditusView():id==='museum'?museumFacadeView({width:innerWidth,height:innerHeight,frame:castleFrame()}):id==='museum-courtyard'?museumCourtyardView({width:innerWidth,height:innerHeight,frame:castleFrame()}):(id==='stage-cavea'||id==='oblique-cavea')?caveaFromStageView({width:innerWidth,height:innerHeight,frame:castleFrame(),oblique:id==='oblique-cavea'}):id==='early-passage'?caveaPassageView({width:innerWidth,height:innerHeight,frame:castleFrame()}):id==='overview'?{eye:[-65,42,-60],target:[0,5,-3],fov:38}:null);
+ const frame=d??(id==='east-aditus'?eastAditusView({width:innerWidth,height:innerHeight,frames:[castleFrame()]}):id==='west-aditus'?westAditusView():id==='museum'?museumFacadeView({width:innerWidth,height:innerHeight,frame:castleFrame()}):id==='museum-courtyard'?museumCourtyardView({width:innerWidth,height:innerHeight,frame:castleFrame()}):(id==='stage-cavea'||id==='oblique-cavea')?caveaFromStageView({width:innerWidth,height:innerHeight,frame:castleFrame(),oblique:id==='oblique-cavea'}):id==='early-passage'?caveaPassageView({width:innerWidth,height:innerHeight,frame:castleFrame()}):id==='overview'?{eye:[-65,42,-60],target:[0,5,-3],fov:38}:null);
  if(!frame)return;
  theatreEarlierLayer.viewId=id;
  // Close-up is a camera choice in the old model, never a new walking stop.
@@ -272,7 +272,7 @@ function focusEarlierTheatreView(id){
  else if(!theatreEarlierLayer.comparisonFrame)theatreEarlierLayer.comparisonFrame={eye:camera.position.clone(),target:controls.target.clone(),fov:camera.fov};
  const target=frame.target.isVector3?frame.target:sheet.localToWorld(new THREE.Vector3(...frame.target));
  const eye=frame.eye.isVector3?frame.eye:sheet.localToWorld(new THREE.Vector3(...frame.eye));
- if(id==='east-aditus'||id==='west-aditus'||id==='drain-plan'){
+ if(id==='west-aditus'||id==='drain-plan'||id==='east-aditus'&&!frame.fits){
   const screen=castleFrame(),w=Math.max(1,screen.right-screen.left);
   const k=Math.max(1,.70*innerHeight/Math.max(1,screen.bottom-screen.top),
    id==='drain-plan' ? 1.26*innerHeight/w : id==='west-aditus' ? .89*innerHeight/w : 1);

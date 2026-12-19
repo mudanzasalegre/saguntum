@@ -7,6 +7,7 @@ import * as T from '../assets/vendor/three.core.js';
 import {registerPreReformTheatre,PRE_REFORM_CONTROL} from './theatre-pre-reform-registration.js';
 import {createPreReformTheatreStage,createPreReformTheatreForecourt,LEGACY_ORCHESTRA_OUTLINE,LEGACY_ORCHESTRA_LEVEL} from './theatre-pre-reform.js';
 import {createPreReformTheatrePortals,legacyWestPortalGrade} from './theatre-pre-reform-portals.js';
+import {fitHistoricalEastAditus} from './theatre-pre-reform-east-view.js';
 import {createPreReformTheatreCavea,preReformCaveaProfile} from './theatre-pre-reform-cavea.js';
 import {caveaContactSurface} from './theatre-pre-reform-contact.js';
 import {createPreReformTheatreCrown} from './theatre-pre-reform-crown.js';
@@ -72,11 +73,10 @@ export function createPreReformTheatre({project,baseY=PRE_REFORM_CONTROL.histori
  sheet.add(createLegacyMuseumGrove(sheet,(x,z)=>surfaceHeight(x,z)));
  sheet.add(createLegacyVialBlocks(sheet,(x,z)=>surfaceHeight(x,z)));
  const contact=caveaContactSurface(cavea);
- const eastAditusView=()=>({
-  eye:sheet.localToWorld(new T.Vector3(-34,11,-19)),
-  target:sheet.localToWorld(new T.Vector3(-33.15,5.75,-4.8)),
-  fov:59,physicalAccess:false
- });
+ // Capture architectural meshes before the independent cut/plan boards can
+ // be instantiated. Returning from a didactic view must not block a sightline.
+ const eastAditusFabric=[];sheet.traverse(o=>{if(o.isMesh)eastAditusFabric.push(o);});
+ const eastAditusView=(viewport)=>fitHistoricalEastAditus({sheet,fabric:eastAditusFabric,surfaceHeight,viewport});
  // View across the documented western front. The eye is an exterior virtual
  // viewpoint, not a waypoint, doorway or certified position on the ground.
  const westAditusView=()=>({

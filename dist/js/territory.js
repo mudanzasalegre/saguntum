@@ -395,9 +395,22 @@ export async function openSimulator({atlasMode=false}={}){
     }
     showTheatreControls();
   };
+  // The eastern fronts must fit outside the existing information panel.
+  // Read its rectangle once on the user's explicit click. No panel is hidden.
+  function theatreEastAditusViewport(){
+    const width=innerWidth,height=innerHeight,card=$('location').getBoundingClientRect();
+    const portrait=width<=760&&height>width;
+    const top=height<=520?58:86,right=width-(portrait?42:40),bottom=height-(height<=520?70:96);
+    const usable={left:width<=760?16:24,right,top,bottom};
+    const beside={...usable,left:Math.max(usable.left,card.right+12)};
+    const above={...usable,bottom:Math.min(bottom,card.top-8)};
+    const frames=(card.height>0?(portrait?[above,beside]:[beside,above]):[usable])
+      .filter(f=>f.right-f.left>=120&&f.bottom-f.top>=74);
+    return {width,height,frames,shiftAim:true};
+  }
   function focusTheatreHistoricDetail(view){
     if(selected?.id!=='theatre'||theatreEra!=='historical'||!heritage||!nav)return;
-    const pose=view==='early-passage'?heritage.theatreCaveaPassageView({width:innerWidth,height:innerHeight}):(view==='stage-cavea'||view==='oblique-cavea')?heritage.theatreCaveaFromStageView({width:innerWidth,height:innerHeight,oblique:view==='oblique-cavea',reserveLeft:!mobile&&view==='oblique-cavea'?$('location').getBoundingClientRect().right:0}):view==='museum'?heritage.theatreMuseumFacadeView():view==='museum-courtyard'?heritage.theatreMuseumCourtyardView({width:innerWidth,height:innerHeight}):view==='west'?heritage.theatreWestAditusView():heritage.theatreEastAditusView();
+    const pose=view==='early-passage'?heritage.theatreCaveaPassageView({width:innerWidth,height:innerHeight}):(view==='stage-cavea'||view==='oblique-cavea')?heritage.theatreCaveaFromStageView({width:innerWidth,height:innerHeight,oblique:view==='oblique-cavea',reserveLeft:!mobile&&view==='oblique-cavea'?$('location').getBoundingClientRect().right:0}):view==='museum'?heritage.theatreMuseumFacadeView():view==='museum-courtyard'?heritage.theatreMuseumCourtyardView({width:innerWidth,height:innerHeight}):view==='west'?heritage.theatreWestAditusView():heritage.theatreEastAditusView(theatreEastAditusViewport());
     if(!pose)return;
     if(theatreDetailReturn&&theatreDetailView===view){
       pinEraView(theatreDetailReturn);theatreDetailReturn=null;theatreDetailView=null;
@@ -407,7 +420,7 @@ export async function openSimulator({atlasMode=false}={}){
       theatreDetailView=view;theatreSectionReturn=null;theatreDrainReturn=null;
       heritage.setTheatreDrainagePlan(false);
       heritage.setTheatreSectionD(false);
-      const k=view==='early-passage'||view==='stage-cavea'||view==='oblique-cavea'||view==='museum-courtyard'?1:Math.max(1,(view==='west'?1.12:view==='museum'?1.03:1.08)/(innerWidth/Math.max(1,innerHeight)));
+      const k=view==='early-passage'||view==='stage-cavea'||view==='oblique-cavea'||view==='museum-courtyard'||view==='east'&&pose.fits?1:Math.max(1,(view==='west'?1.12:view==='museum'?1.03:1.08)/(innerWidth/Math.max(1,innerHeight)));
       const eye=pose.eye.clone().sub(pose.target).multiplyScalar(k).add(pose.target);
       nav.frame(pose.target,eye,pose.fov,true,true);
     }

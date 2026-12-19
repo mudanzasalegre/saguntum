@@ -1,0 +1,407 @@
+{
+  "pass": true,
+  "poseCpuMedianMs": 0.85,
+  "proof": "historical terrain model + real geometry rays; Sim overlay boxes synthetic; no renderer",
+  "retainedModel": "5675676c7538478527f5dd1a5da6315956f8048911c5e217ca65494885a67eb2",
+  "tests": [
+    {
+      "w": 1280,
+      "h": 740,
+      "mode": "classic-open",
+      "before": {
+        "maxFit": 9,
+        "occlusions": 0
+      },
+      "after": {
+        "maxFit": 12,
+        "occlusions": 0
+      },
+      "eye": [
+        -34,
+        16,
+        -23.45
+      ],
+      "fov": 55
+    },
+    {
+      "w": 1280,
+      "h": 740,
+      "mode": "classic-folded",
+      "before": {
+        "maxFit": 11,
+        "occlusions": 0
+      },
+      "after": {
+        "maxFit": 12,
+        "occlusions": 0
+      },
+      "eye": [
+        -34,
+        16,
+        -23.45
+      ],
+      "fov": 55
+    },
+    {
+      "w": 1280,
+      "h": 740,
+      "mode": "territory",
+      "before": {
+        "maxFit": 7,
+        "occlusions": 0
+      },
+      "after": {
+        "maxFit": 12,
+        "occlusions": 0
+      },
+      "eye": [
+        -34,
+        16,
+        -23.45
+      ],
+      "fov": 55
+    },
+    {
+      "w": 980,
+      "h": 700,
+      "mode": "classic-open",
+      "before": {
+        "maxFit": 7,
+        "occlusions": 0
+      },
+      "after": {
+        "maxFit": 12,
+        "occlusions": 0
+      },
+      "eye": [
+        -35.4,
+        17.7,
+        -33.45
+      ],
+      "fov": 55
+    },
+    {
+      "w": 980,
+      "h": 700,
+      "mode": "classic-folded",
+      "before": {
+        "maxFit": 11,
+        "occlusions": 0
+      },
+      "after": {
+        "maxFit": 12,
+        "occlusions": 0
+      },
+      "eye": [
+        -34,
+        16,
+        -23.45
+      ],
+      "fov": 55
+    },
+    {
+      "w": 980,
+      "h": 700,
+      "mode": "territory",
+      "before": {
+        "maxFit": 5,
+        "occlusions": 0
+      },
+      "after": {
+        "maxFit": 12,
+        "occlusions": 0
+      },
+      "eye": [
+        -35.4,
+        17.7,
+        -33.45
+      ],
+      "fov": 55
+    },
+    {
+      "w": 780,
+      "h": 420,
+      "mode": "classic-open",
+      "before": {
+        "maxFit": 8,
+        "occlusions": 0
+      },
+      "after": {
+        "maxFit": 12,
+        "occlusions": 0
+      },
+      "eye": [
+        -32.6,
+        14.68,
+        -27.45
+      ],
+      "fov": 55
+    },
+    {
+      "w": 780,
+      "h": 420,
+      "mode": "classic-folded",
+      "before": {
+        "maxFit": 10,
+        "occlusions": 0
+      },
+      "after": {
+        "maxFit": 12,
+        "occlusions": 0
+      },
+      "eye": [
+        -32.6,
+        14.68,
+        -27.45
+      ],
+      "fov": 55
+    },
+    {
+      "w": 780,
+      "h": 420,
+      "mode": "territory",
+      "before": {
+        "maxFit": 5,
+        "occlusions": 0
+      },
+      "after": {
+        "maxFit": 12,
+        "occlusions": 0
+      },
+      "eye": [
+        -35.4,
+        17.7,
+        -33.45
+      ],
+      "fov": 55
+    },
+    {
+      "w": 430,
+      "h": 820,
+      "mode": "classic-open",
+      "before": {
+        "maxFit": 9,
+        "occlusions": 1
+      },
+      "after": {
+        "maxFit": 12,
+        "occlusions": 0
+      },
+      "eye": [
+        -34,
+        23.74,
+        -45.45
+      ],
+      "fov": 55
+    },
+    {
+      "w": 430,
+      "h": 820,
+      "mode": "classic-folded",
+      "before": {
+        "maxFit": 2,
+        "occlusions": 0
+      },
+      "after": {
+        "maxFit": 12,
+        "occlusions": 0
+      },
+      "eye": [
+        -34,
+        23.74,
+        -45.45
+      ],
+      "fov": 58
+    },
+    {
+      "w": 430,
+      "h": 820,
+      "mode": "territory",
+      "before": {
+        "maxFit": 4,
+        "occlusions": 1
+      },
+      "after": {
+        "maxFit": 12,
+        "occlusions": 0
+      },
+      "eye": [
+        -34,
+        23.74,
+        -45.45
+      ],
+      "fov": 55
+    },
+    {
+      "w": 390,
+      "h": 680,
+      "mode": "classic-open",
+      "before": {
+        "maxFit": 11,
+        "occlusions": 1
+      },
+      "after": {
+        "maxFit": 12,
+        "occlusions": 0
+      },
+      "eye": [
+        -34,
+        24.42,
+        -49.45
+      ],
+      "fov": 55
+    },
+    {
+      "w": 390,
+      "h": 680,
+      "mode": "classic-folded",
+      "before": {
+        "maxFit": 3,
+        "occlusions": 0
+      },
+      "after": {
+        "maxFit": 12,
+        "occlusions": 0
+      },
+      "eye": [
+        -34,
+        23.74,
+        -45.45
+      ],
+      "fov": 55
+    },
+    {
+      "w": 390,
+      "h": 680,
+      "mode": "territory",
+      "before": {
+        "maxFit": 2,
+        "occlusions": 1
+      },
+      "after": {
+        "maxFit": 12,
+        "occlusions": 0
+      },
+      "eye": [
+        -34,
+        23.74,
+        -45.45
+      ],
+      "fov": 58
+    },
+    {
+      "w": 375,
+      "h": 667,
+      "mode": "classic-open",
+      "before": {
+        "maxFit": 11,
+        "occlusions": 1
+      },
+      "after": {
+        "maxFit": 12,
+        "occlusions": 0
+      },
+      "eye": [
+        -34,
+        23.74,
+        -45.45
+      ],
+      "fov": 61
+    },
+    {
+      "w": 375,
+      "h": 667,
+      "mode": "classic-folded",
+      "before": {
+        "maxFit": 3,
+        "occlusions": 0
+      },
+      "after": {
+        "maxFit": 12,
+        "occlusions": 0
+      },
+      "eye": [
+        -34,
+        23.74,
+        -45.45
+      ],
+      "fov": 55
+    },
+    {
+      "w": 375,
+      "h": 667,
+      "mode": "territory",
+      "before": {
+        "maxFit": 2,
+        "occlusions": 1
+      },
+      "after": {
+        "maxFit": 12,
+        "occlusions": 0
+      },
+      "eye": [
+        -34,
+        24.42,
+        -49.45
+      ],
+      "fov": 55
+    },
+    {
+      "w": 360,
+      "h": 800,
+      "mode": "classic-open",
+      "before": {
+        "maxFit": 9,
+        "occlusions": 1
+      },
+      "after": {
+        "maxFit": 12,
+        "occlusions": 0
+      },
+      "eye": [
+        -34,
+        23.74,
+        -45.45
+      ],
+      "fov": 58
+    },
+    {
+      "w": 360,
+      "h": 800,
+      "mode": "classic-folded",
+      "before": {
+        "maxFit": 1,
+        "occlusions": 0
+      },
+      "after": {
+        "maxFit": 12,
+        "occlusions": 0
+      },
+      "eye": [
+        -34,
+        23.74,
+        -45.45
+      ],
+      "fov": 67
+    },
+    {
+      "w": 360,
+      "h": 800,
+      "mode": "territory",
+      "before": {
+        "maxFit": 3,
+        "occlusions": 1
+      },
+      "after": {
+        "maxFit": 12,
+        "occlusions": 0
+      },
+      "eye": [
+        -34,
+        24.42,
+        -49.45
+      ],
+      "fov": 61
+    }
+  ]
+}
