@@ -1,0 +1,7 @@
+# Santa María · Capilla a los pies de la Epístola
+
+La [galería de Recorriendo Europa](https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html) distingue las vistas **320** («Nave de la Epístola hacia los pies») y **322** («Nave de la Epístola, pies»; busca «Restos retablo»), tomadas el 18 de abril de 2024 según EXIF. La segunda muestra, en el tramo visible, un paño continuo curvo en lugar de diagonales de crucería y, al fondo, relieves del antiguo retablo mayor. No se reutiliza ninguna foto.
+
+La [monografía de restauración IVC+R, II Fase](https://studylib.es/doc/7637999/monograf%C3%ADa-ivc-r-ii-fase) identifica la ubicación de los relieves conservados en una capilla lateral a los pies, distinta de la de los Santos de la Piedra. Eso no sitúa cada crujía en el modelo, ni permite extender la lectura de la bóveda a las otras capillas. Hace falta un encuadre que enlace el acceso, la capilla y el muro occidental, o un plano que marque el recinto. No se modifica la geometría, los arcos, las cámaras ni el acceso.
+
+En la parada 10 (Capillas) se conserva el enlace a la galería y se indica cómo encontrar la foto 322 y distinguirla de las vistas 269/272 del Evangelio. Cambian tres campos de esa parada; las otras 15 se conservan. [Prueba del modo plano](../../research/validation-v22/santa-maria-capilla-pies-webkit.json): enlace y texto verificados en Atlas progresivo y Simulador al abrir la parada, regresar de la siguiente y recargar. Sin prueba en teléfono físico.
