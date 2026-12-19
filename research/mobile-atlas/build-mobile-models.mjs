@@ -2,7 +2,7 @@
 // Node 24. Run from the repository root. No original geometry is modified.
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
-const {MeshoptSimplifier}=createRequire(import.meta.url)('meshoptimizer/simplifier');
+const {MeshoptSimplifier}=createRequire(import.meta.url)('meshoptimizer');
 await MeshoptSimplifier.ready;
 import path from 'node:path';
 import {registerThreeTestLoader} from '../three-test-loader.mjs';
@@ -178,7 +178,8 @@ for(const place of places.filter(p=>!specific.length||specific.includes(p.id))){
  if(place.scene){
   const {instantiateAtlasVisit}=await import('../../dist/js/territory-heritage-registry.js');
   const {exportRegisteredVisit}=await import('./registered-visit.mjs');
-  const built=await instantiateAtlasVisit(inventory.records[place.id],{project,heightAt:terrainHeight});
+  const renderer=place.scene.factory==='createNorthVisit'?{northPortable:true}:undefined;
+  const built=await instantiateAtlasVisit(inventory.records[place.id],{project,heightAt:terrainHeight,renderer});
   const entry=index.find(row=>row.id===place.id);
   const bake=(group,key,anchor,radius,ground,interiorSheet=false)=>{
    const data=simplify(group,anchor,radius,ground,true,interiorSheet);

@@ -68,20 +68,29 @@ export function createEditorialVisibility({onChange = () => {}} = {}) {
 // Only the usable projection rectangle changes; camera position, target, zoom
 // and the selected stop are left untouched when the reader folds the notebook.
 export function editorialSceneFrame(w, h, {collapsed = false, place = null} = {}) {
-  const phone = w <= 700, short = !phone && h <= 540;
+  const phone = w <= 700, short = w >= 541 && h <= 540;
+  const north = ['ermita-sant-cristofol','alqueria-aigua-fresca','trinquet-municipal'].includes(place);
   let left, right, top, bottom;
-  if (collapsed) {
-    left = phone ? 16 : short ? 20 : 24;
-    right = w - (phone || short ? 64 : 80);
-    top = phone ? 184 : short ? 78 : 108;
-    bottom = h - (phone ? 80 : short ? 62 : 80);
-  } else if (place === 'glorieta' && w > 700 && w <= 1000 && h > w) {
-    left = 20; right = w - 64; top = 102; bottom = h * .54;
+  if (short) {
+    left = collapsed ? 16 : phone ? w * .46 + 18 : 372;
+    right = w - 64;
+    top = phone ? 70 : 78;
+    bottom = h - 76;
+  } else if (collapsed) {
+    left = phone ? 16 : 24;
+    right = w - (phone ? 64 : 80);
+    top = phone ? 184 : 108;
+    bottom = h - 80;
+  } else if ((place === 'glorieta' || north) && w > 700 && w <= 1000 && h > w) {
+    left = 20; right = w - 64; top = north ? 157 : 102;
+    bottom = north ? h * .62 - 88 : h * .54;
+  } else if (north && phone && h > 540) {
+    left = 12; right = w - 58; top = 189; bottom = h * (h <= 700 ? .59 : .54) - 7;
   } else {
-    left = phone ? 16 : short ? 372 : 424;
-    right = w - (phone ? 16 : short ? 64 : 80);
-    top = phone ? 124 : short ? 78 : 108;
-    bottom = phone ? h * .5 - 12 : h - (short ? 62 : 80);
+    left = phone ? 16 : 424;
+    right = w - (phone ? 16 : 80);
+    top = phone ? 124 : 108;
+    bottom = phone ? h * .5 - 12 : h - 80;
   }
   return {left, right, top, bottom, width: Math.max(80, right - left), height: Math.max(80, bottom - top),
     offsetX: w / 2 - (left + right) / 2, offsetY: h / 2 - (top + bottom) / 2};

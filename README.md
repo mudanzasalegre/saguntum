@@ -8,6 +8,8 @@ En **Sectores** puedes explorar 18 vistas de detalle, cambiar entre cámara cerc
 
 [Caserío de Sagunto · comparativas de fachadas y cubiertas, controles y resolución](docs/caserio-sagunto/README.md)
 
+[Ermita de Sant Cristòfol y Alquería del Agua Fresca · recorridos, modelos y fuentes](docs/sagunto-norte/README.md)
+
 ## Ayuntamiento de Sagunto
 
 La visita 18 recorre las fachadas de l’Autonomia y la Glorieta, el reloj, el cruce de Camí Reial, la escalinata y el salón de plenos tras la reforma de 2024. Las nueve paradas comparten numeración y encuadres con el Simulador. Los planos interiores indican qué partes se han interpretado a partir de fotografías.

@@ -50,7 +50,9 @@ const scene=new T.Scene(),heritage=await createHeritage({scene,renderer:null,hei
 track=false;
 assert.deepEqual(requests,[],'no new network requests');
 const initial=['plaza-mayor','theatre','berenguer','sangre','salvador','calvario','juderia'];
-assert.deepEqual(heritage.stats.silhouettes,before?initial:[...initial,'museo','ermita-sant-cristofol']);
+// Later releases also register silhouettes outside these two sectors.
+assert.deepEqual(heritage.stats.silhouettes.slice(0,initial.length),initial);
+for(const id of ['museo','ermita-sant-cristofol'])assert.equal(heritage.stats.silhouettes.includes(id),!before);
 assert.deepEqual(heritage.stats.loaded,[]);
 assert.deepEqual(heritage.relief,[]);assert.deepEqual(heritage.walkBarriers,[]);
 const sectors=world.sectors.filter(e=>['6_-2','5_-4','5_-3'].includes(e.id));
@@ -126,30 +128,28 @@ if(!before){
  assert(Math.abs(patio-base-8.14)<.015,patio);
  assert(Math.abs(terrace-base-8.35)<.015,terrace);
  assert(horizontal(museum,at,1.63,base+1.2,-1,.4).length>0,'low-detail facade has no invented through-route');
- const c='ermita-sant-cristofol',part=rec(c).model.parts[0],grid=registerFrame(site(c),project),plane=ll=>{
-  const v=atlasProject(...ll);return [v.x,v.z];
- },p=part.ring.map(plane),a=grid.world(...plane(part.coordinate)),eave=heightAt(a.x,a.z)+part.height;
- const [q0,q1,L]=p.map((a,i)=>{const b=p[(i+1)%p.length];return [a,b,Math.hypot(b[0]-a[0],b[1]-a[1])];}).sort((a,b)=>b[2]-a[2])[0];
- const u=[(q1[0]-q0[0])/L,(q1[1]-q0[1])/L],n=[-u[1],u[0]],v=p.map(q=>(q[0]-q0[0])*n[0]+(q[1]-q0[1])*n[1]);
- const center=(Math.min(...v)+Math.max(...v))/2;
- const ridgeSamples=[];
- // The side sampled by the longest edge ends in a re-entrant elbow.
- // Take the ridge where it actually crosses the polygon, including the other wing.
- for(const t of Array.from({length:61},(_,i)=>(i-22)/24))for(const amount of [-.018,.018]){
-  const roof=grid.world(q0[0]+(q1[0]-q0[0])*t+n[0]*(center+amount),q0[1]+(q1[1]-q0[1])*t+n[1]*(center+amount));
-  const hit=down(chapel,roof)[0];
-  if(hit)ridgeSamples.push(hit.point.y);
- }
- assert(ridgeSamples.length>=4,[eave,ridgeSamples]);
- const ry=Math.max(...ridgeSamples);
+ const c='ermita-sant-cristofol',[part,f1,home]=rec(c).model.parts,grid=registerFrame(site(c),project);
+ const p=part.ring.map(ll=>atlasProject(...ll)),a=p[0],b=p[1],L=Math.hypot(b.x-a.x,b.z-a.z);
+ const u=(b.x-a.x)/L,v=(b.z-a.z)/L,local=(x,z)=>grid.world(a.x+x*u-z*v,a.z+x*v+z*u);
+ const ground=(x,z)=>{const a=local(x,z);return heightAt(a.x,a.z);};
+ const level=Math.max(ground(-7,-5)+1.03,ground(-11,-5)+.94,ground(-2,-6)+.28);
+ const back=atlasProject(...f1.ring[1]),end=(back.x-a.x)*u+(back.z-a.z)*v;
+ const point=(x,z)=>down(chapel,local(x,z))[0].point.y;
+ const eave=level+part.height,ry=point(.508*L,-5);
  assert(Math.abs(ry-eave-part.rise)<.018,[ry,eave]);
- const f1=part.raisedPanel,l=p[f1.edge],r=p[(f1.edge+1)%p.length],length=Math.hypot(r[0]-l[0],r[1]-l[1]),tx=(r[0]-l[0])/length,tz=(r[1]-l[1])/length;
- const cu=l[0]+(r[0]-l[0])*f1.u,cv=l[1]+(r[1]-l[1])*f1.u,y=eave+1.2;
- const local=(u,v)=>grid.world(cu+u*tx-v*tz,cv+u*tz+v*tx);
- assert.equal(horizontal(chapel,local,f1.slotOffset,y,-.55,.55).length,0,'remate slit remains open');
- assert.equal(horizontal(chapel,local,f1.slotOffset,y,.55,-.55).length,0,'remate slit remains open from rear');
- assert(horizontal(chapel,local,f1.slotOffset+.32,y,-.55,.55).length,'the side of the slit is masonry');
- assert(horizontal(chapel,local,f1.slotOffset,eave+1.88,-.55,.55).length,'there is still a crown above the slit');
+ assert(Math.abs(point(.508*L,-1)-ry)<.02);
+ assert(Math.abs(point(.508*L,-8.6)-ry)<.02);
+ assert(point(1,-5)<ry-.8&&point(L-1,-5)<ry-.8,'tile pitches fall to opposite sides');
+ assert(point(end+8.8,-1.7)>point(end+.7,-1.7)+home.rise*.78,'the house roof rises away from the bell');
+ assert(Math.abs(point(-7,-6)-level)<.02,'paved landing');
+ const m=(L+end)/2,y=level+5.51;
+ for(const x of [m-f1.slot*.43,m,m+f1.slot*.43]){
+  assert.equal(horizontal(chapel,local,x,y,-.55,.55).length,0,'remate slit remains open');
+  assert.equal(horizontal(chapel,local,x,y,.55,-.55).length,0,'remate slit remains open from rear');
+ }
+ for(const s of [-1,1])assert(horizontal(chapel,local,m+s*.32,y,-.55,.55).length,'masonry jamb');
+ assert(horizontal(chapel,local,m,level+6.32,-.55,.55).length,'crown over the slit');
+ assert(Math.abs(point(m,-.25)-level-f1.height)<.016,'curved crown');
  const cover={};
  for(const [name,claims] of Object.entries(ids)){
   const m=mesh(name);

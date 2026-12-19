@@ -171,6 +171,9 @@ body.sector-mode :is(#editorial,#editorial-show,#hotspots,.scene-caption,#sim-re
   .sector-browser .sb-tabs {gap:2px;}
   body .view-toolbar .toolbar-divider {margin-inline:2px;}
 }
+@media (max-width:370px), (min-width:541px) and (max-width:760px) and (max-height:540px) {
+  .view-toolbar #sectors-button span {display:none;}
+}
 @media (max-height:670px) and (orientation:portrait) {
   .sector-browser {padding:10px 12px;}
   .sb-grid-copy p,.sb-grid-copy h3,.sb-head small,.sb-credits {display:none;}

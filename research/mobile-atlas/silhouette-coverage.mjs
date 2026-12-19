@@ -49,13 +49,22 @@ const dedicated={
  salvador:['Nave, ábside y torre','siluetas-sang-salvador.md'],
  museo:['Casa del Mestre Penya, cubiertas y lucernario','siluetas-museu-cristofol-qa.json'],
  theatre:['Cávea y edificio escénico actuales; no atribuye igual silueta a la preobra','siluetas-territoriales-piloto.jpg'],
- 'ermita-sant-cristofol':['Tejado y remate lateral','siluetas-museu-cristofol-qa.json'],
+ 'ermita-sant-cristofol':['Nave, espadaña abierta, cubierta inclinada de la casa, patio y explanada','../sagunto-norte/README.md'],
+ ayuntamiento:['Fachada y dependencias del Ayuntamiento','siluetas-gerencia-ayuntamiento-qa.json'],
+ 'trinquet-municipal':['Cubierta a dos aguas y lucernario','siluetas-trinquet-aigua-fresca-qa.json'],
+ 'alqueria-aigua-fresca':['Torre, masía, aljibe y lienzos del recinto','../sagunto-norte/README.md'],
+ talleres:['Volúmenes principales y testeros de las naves','siluetas-talleres-casino-qa.json'],
+ gerencia:['Edificios de la Gerencia','siluetas-gerencia-ayuntamiento-qa.json'],
+ casino:['Edificio del Casino y sus cubiertas','siluetas-talleres-casino-qa.json'],
+ economato:['Pabellón del Economato','siluetas-economato-sanatorio-qa.json'],
+ sanatorio:['Piezas principales del Sanatorio','siluetas-economato-sanatorio-qa.json'],
+ 'grau-vell':['Recinto del fortín actual','silueta-grau-vell-qa.json'],
  'museo-industrial':['Testeros, dos aguas, anexo y dos cuerpos de acceso','siluetas-puerto-begona-museo-industrial-qa.json'],
  begona:['Iglesia, campanario y cuerpos de la Abadía','siluetas-puerto-begona-museo-industrial-qa.json']
 };
 const alias={
  'plaza-mayor':'La reserva compartida dibuja Santa María; plaza, Almudín y entorno no tienen silueta propia aquí',
- diana:'Comparte Berenguer; el muro poligonal merece capa lineal propia, no otra casa'
+ diana:'Comparte Berenguer y añade un tramo visible del muro de Diana'
 };
 const reserve={
  castle:'Reserva antigua de murallas; no equivale a todo el castillo ni al detalle de cada plaza y torre',
@@ -76,17 +85,7 @@ const noMass={
  'dunas-almarda':'Relieve, vegetación y elementos lineales; no edificio para representar un sistema dunar',
  'rio-palancia':'Cauce, vegetación, puentes y desembocadura por tramos, no una masa genérica del río'
 };
-const pending={
- ayuntamiento:'Pendiente: separar dueño visual de la fachada que vuelve a dibujar Glorieta',
- 'trinquet-municipal':'Pendiente: volumen del trinquet, elegir parte exacta y verificar relación patio/cubierta',
- 'alqueria-aigua-fresca':'Pendiente: alquería propia de Sagunto; no confundir con Alqueria dels Frares / CEACV',
- talleres:'Pendiente; no tocar mientras Puerto esté revisando la nave de Talleres',
- gerencia:'Conjunto de varios edificios; no apropiarse de la Casa Gerencia que representa el Casino',
- casino:'Pendiente; definir qué partes de 8338801 son del Casino y verificar estado de patio sin conjeturar cubierta',
- economato:'Pendiente; pabellones diferenciados y pórticos, comprobar la forma de part3 y otros dos cuerpos antes de ocultarlos',
- sanatorio:'Pendiente; edificio principal en T y pabellones por separado, sin reclamar el jardín',
- 'grau-vell':'Siguiente candidato: el fortín actual, no todo el poblado ni la visita arqueológica cercana'
-};
+const pending={};
 const domain={dedicated,alias,reserve,noMass,pending};
 const rows=places.map(place=>{
  const id=place.id,key=modelId(id),bucket=Object.entries(domain).filter(([,data])=>Object.hasOwn(data,id));
@@ -110,7 +109,7 @@ for(const group of Object.values(groups)){
  modelStatus[main.state]=(modelStatus[main.state]||0)+1;
 }
 const visitStatus=Object.fromEntries(Object.keys(domain).map(k=>[k,rows.filter(r=>r.state===k).length]));
-assert.deepEqual(visitStatus,{dedicated:11,alias:2,reserve:4,noMass:11,pending:9});
-assert.deepEqual({...modelStatus},{dedicated:11,reserve:3,noMass:11,pending:9});
-assert.equal(rows.length,37);assert.equal(Object.keys(groups).length,34);assert.equal(low.size,14);
+assert.deepEqual(visitStatus,{dedicated:20,alias:2,reserve:4,noMass:11,pending:0});
+assert.deepEqual({...modelStatus},{dedicated:20,reserve:3,noMass:11});
+assert.equal(rows.length,37);assert.equal(Object.keys(groups).length,34);assert.equal(low.size,23);
 console.log(JSON.stringify({visits:rows.length,models:Object.keys(groups).length,lowModels:low.size,visitStatus,modelStatus,requests,rows},null,2));

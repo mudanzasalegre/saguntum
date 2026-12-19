@@ -284,7 +284,12 @@ export function createMonumentVisit({element, data, monumentId='castle', monumen
   function revealContent() {
     const scroller = element.closest('#editorial'), anchor = element.querySelector('#' + contentId), tabs = element.querySelector('.castle-tabs');
     if (!scroller || !anchor) return;
-    scroller.scrollTop = Math.max(0, scroller.scrollTop + anchor.getBoundingClientRect().top - scroller.getBoundingClientRect().top - (tabs?.getBoundingClientRect().height || 44) - 16);
+    // Both the return controls and the tabs stick above the first line.
+    // Read their resolved inset, including the narrower mobile header.
+    const sticky = tabs && getComputedStyle(tabs);
+    const inset = sticky?.position === 'sticky' ?
+      (parseFloat(sticky.top) || 0) + (parseFloat(getComputedStyle(scroller).paddingTop) || 0) : 0;
+    scroller.scrollTop = Math.max(0, scroller.scrollTop + anchor.getBoundingClientRect().top - scroller.getBoundingClientRect().top - (tabs?.getBoundingClientRect().height || 44) - Math.max(16, inset + 4));
   }
   function choose(id) { if (validIds.has(id)) { tab = 'visit'; complete = false; onSelect(id); } }
   if(scope==='theatre')element.addEventListener('change',event=>{

@@ -432,48 +432,52 @@ function splitRoof(ring,side,keep){
  return out;
 }
 function santCristofol(env,place,record){
- // Same surveyed ring and roof as the one chapel part, not the detached parcel.
- const part=record.model.parts[0],{THREE:T,atlasProject,registerFrame,project,heightAt}=env;
- const f=registerFrame(place,project),at=(x,z)=>f.world(x,z),g=batch(T,at);
- const plane=ll=>{const p=atlasProject(...ll);return [p.x,p.z];},p=open(part.ring).map(plane);
- const pts=p.map(x=>at(...x)),base=Math.min(...pts.map(q=>heightAt(q.x,q.z)))-.23;
- const anchor=at(...plane(part.coordinate)),eave=heightAt(anchor.x,anchor.z)+part.height;
- const [a,b,L]=p.map((a,i)=>{const b=p[(i+1)%p.length];return [a,b,Math.hypot(b[0]-a[0],b[1]-a[1])];}).sort((a,b)=>b[2]-a[2])[0];
- const across=([x,z])=>((a[1]-b[1])*(x-a[0])+(b[0]-a[0])*(z-a[1]))/L;
- const lo=Math.min(...p.map(across)),hi=Math.max(...p.map(across)),half=(hi-lo)/2,side=x=>across(x)-(lo+hi)/2,
-  y=q=>eave+part.rise*Math.max(0,1-Math.abs(side(q))/half);
- const plaster=parseInt(part.wall.slice(1),16),tile=parseInt(part.cover.slice(1),16),plinth=parseInt(part.plinthColor.slice(1),16);
- for(let i=0;i<p.length;i++){
-  const a=p[i],b=p[(i+1)%p.length],u=side(a),v=side(b),t=u/(u-v);
-  const q=u*v<0?[a,[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],b]:[a,b];
-  for(let n=0;n<q.length-1;n++){
-   const h=q[n],j=q[n+1],A=at(...h),B=at(...j);
-   const ha=Math.min(eave-.02,Math.max(base+.03,heightAt(A.x,A.z)+part.plinth)),hb=Math.min(eave-.02,Math.max(base+.03,heightAt(B.x,B.z)+part.plinth));
-   g.quad([h[0],base,h[1]],[j[0],base,j[1]],[j[0],hb,j[1]],[h[0],ha,h[1]],plinth);
-   g.quad([h[0],ha,h[1]],[j[0],hb,j[1]],[j[0],y(j),j[1]],[h[0],y(h),h[1]],plaster);
-  }
-  if(i===part.raisedPanel.edge){
-   const f=part.raisedPanel,dx=b[0]-a[0],dz=b[1]-a[1],n=Math.hypot(dx,dz),cx=a[0]+dx*f.u,cz=a[1]+dz*f.u;
-   const box=(from,to,bottom,top)=>{
-    const d=f.depth/2,p=[[from,-d],[to,-d],[to,d],[from,d]]
-      .map(([u,v])=>[cx+(u*dx-v*dz)/n,cz+(u*dz+v*dx)/n]);
-    g.prism(p,bottom,top,plaster);
-   };
-   const tip=eave+f.height,w=f.width/2,offset=f.slotOffset??0,gap=(f.slot??.28)/2,shoulder=eave+f.height*.35;
-   box(-w,w,eave-.15,shoulder);
-   box(-w,offset-gap,shoulder,tip-.39);box(offset+gap,w,shoulder,tip-.39);
-   box(-w,w,tip-.39,tip-.18);box(-w*.86,w*.86,tip-.18,tip);
-  }
+ // Keep the roof levels and open belfry at territorial distances.
+ const [nave,tower,home,court]=record.model.parts;
+ const {THREE:T,atlasProject,registerFrame,project,heightAt}=env;
+ const q=atlasProject(...nave.ring[0]),r=atlasProject(...nave.ring[1]);
+ const angle=Math.atan2(r.z-q.z,r.x-q.x);
+ const {at,local}=localFrame(place,nave.ring[0],-angle,atlasProject,registerFrame,project);
+ const g=batch(T,at),ground=(x,z)=>{const p=at(x,z);return heightAt(p.x,p.z);};
+ const level=Math.max(ground(-7,-5)+1.03,ground(-11,-5)+.94,ground(-2,-6)+.28);
+ const a=local(nave.ring[1])[0],b=local(tower.ring[1])[0],c=local(home.ring[1])[0];
+ const mid=(a+b)/2,gap=tower.slot/2,ridge=a*.508,plaster=0xf2eee3,tile=0xb88a68;
+ const box=(x0,x1,z0,z1,y0,y1,t=plaster,roof=t)=>
+  g.box((x0+x1)/2,(z0+z1)/2,x1-x0,z1-z0,level+y0,level+y1,t,roof);
+ const pt=(x,y,z)=>[x,level+y,z];
+ const slope=(left,right,lo,hi,depth)=>{
+  g.quad(pt(left,lo,0),pt(right,hi,0),pt(right,hi,-depth),pt(left,lo,-depth),tile);
+  for(const z of [0,-depth])g.tri(pt(left,lo,z),pt(right,hi,z),pt(hi>lo?right:left,Math.min(lo,hi),z),plaster);
+ };
+ box(0,a,-nave.depth,0,-3.3,nave.height);
+ slope(0,ridge,nave.height,nave.height+nave.rise,nave.depth);
+ slope(ridge,a,nave.height+nave.rise,nave.height,nave.depth);
+ box(b,c,-4.77,0,-5,home.height);
+ slope(b,c,home.height,home.height+home.rise,4.77);
+ g.quad(pt(c,home.height,0),pt(c,home.height+home.rise,0),
+    pt(c,home.height+home.rise,-4.77),pt(c,home.height,-4.77),plaster);
+ box(a,b,-4.77,-3.22,-3.36,3.54,0xdad7ca,0xc0ad8e);
+ box(a,b,-3.22,.13,-3.82,4.94,0xebe4d4,0xbdaf97);
+ for(const [x0,x1]of [[a,mid-gap],[mid+gap,b]])box(x0,x1,-.49,.13,4.94,5.91);
+ const peak=x=>tower.height-.59*((x-mid)/(mid-a))**2;
+ for(let i=0;i<8;i++){
+  const u=a+(b-a)*i/8,v=a+(b-a)*(i+1)/8;
+  for(const z of [-.49,.13])g.quad(pt(u,5.91,z),pt(v,5.91,z),pt(v,peak(v),z),pt(u,peak(u),z),plaster);
+  g.quad(pt(u,peak(u),.13),pt(u,peak(u),-.49),pt(v,peak(v),-.49),pt(v,peak(v),.13),plaster);
  }
- for(const ids of T.ShapeUtils.triangulateShape(p.map(x=>new T.Vector2(...x)),[])){
-  const tri=ids.map(i=>p[i]);
-  for(const k of [-1,1]){
-   const poly=splitRoof(tri,side,k);
-   for(let i=0;i+2<poly.length;i++){
-    const [a,b,c]=[poly[0],poly[i+1],poly[i+2]];
-    if(Math.abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))>1e-6)
-     g.tri(...[a,b,c].map(q=>[q[0],y(q),q[1]]),tile);
-   }
+ for(const x of [a,b])g.quad(pt(x,5.91,-.49),pt(x,5.91,.13),pt(x,peak(x),.13),pt(x,peak(x),-.49),plaster);
+ box(-11.2,0,-9.6,.33,-2.36,0,plaster,0xc9bca5);
+ box(-.05,.04,-5.75,-3.85,.02,2.4,0x544536);
+ const rim=court.ring.slice(0,5).map(local),height=[2.5,1.72,1.16,.83,1.03];
+ for(let i=1;i<rim.length;i++){
+  const [x,z]=rim[i-1],[u,v]=rim[i];
+  g.quad(pt(x,-6,z),pt(x,height[i-1],z),pt(u,height[i],v),pt(u,-6,v),0xd6ceba);
+ }
+ for(const [part,x0,x1] of [[nave,0,a],[tower,a,b],[home,b,c]]){
+  const z=part===tower?.17:.052;
+  for(const hole of part.facades.find(w=>w.edge===0).openings){
+   const x=x0+(x1-x0)*hole.u,l=x-hole.width/2,r=x+hole.width/2,t=hole.sill+hole.height;
+   g.quad(pt(l,hole.sill,z),pt(r,hole.sill,z),pt(r,t,z),pt(l,t,z),0x554d43);
   }
  }
  return g.mesh();
@@ -700,8 +704,8 @@ function grauFort(env,place,record){
  return g.mesh();
 }
 
-// Sagunto north: the original authored gross buildings, not the sports plaza
-// or the whole historic alqueria enclosure. All physical paths remain unchanged.
+// Only the primary building can suppress an existing base footprint. The
+// additional rural roofs and thin walls are visual and leave paths intact.
 function onlyNorthPart(record,id,roof){
  const part=record?.model?.parts?.[0];
  return record?.buildingIds?.length===1&&record.buildingIds[0]===id&&part?.roof===roof&&
@@ -754,7 +758,33 @@ function northMassing(env,place,record){
    for(const [from,to,h=high] of part.parapetEdges[i])if(h>low+.015)parapet(from,to,low,h);
   }
  }
- if(!gable)g.cap(p,eave,roof);
+ if(!gable){
+  g.cap(p,eave,roof);
+  if(record.model.site==='aigua-fresca'){
+   const [,house,cistern,vault]=record.model.parts;
+   const rural=(part,pitch)=>{
+    const ring=part.ring.map(plane),base=Math.min(...ring.map(ground))-.34;
+    const y=ground(plane(part.coordinate))+part.height,h=y+part.rise;
+    const corners=ring.map((p,i)=>pt(p,!pitch&&i>1?h:y));
+    for(let i=0;i<4;i++){
+     const j=(i+1)%4;
+     g.quad(pt(ring[i],base),pt(ring[j],base),corners[j],corners[i],color(part.wall));
+    }
+    if(!pitch){g.quad(...corners,color(part.cover));return;}
+    const [a,b,c,d]=corners,l=pt(mix(ring[0],ring[3],.5),h),r=pt(mix(ring[1],ring[2],.5),h);
+    g.tri(a,d,l,color(part.wall));g.tri(b,c,r,color(part.wall));
+    g.quad(a,b,r,l,color(part.cover));g.quad(l,r,c,d,color(part.cover));
+   };
+   rural(house,false);rural(cistern,true);
+   const ramp=vault.ring.map(plane);
+   g.prism(ramp,Math.min(...ramp.map(ground))-.43,ground(ramp[0])+3.04,0xc0ad8e);
+   const boundary=record.model.enclosure.ring.map(plane);
+   for(const i of [0,1,2,5,6,7]){
+    const a=boundary[i],b=boundary[i+1],y=ground(a),h=ground(b);
+    g.quad(pt(a,y-.4),pt(b,h-.4),pt(b,h+2.32),pt(a,y+2.32),0xbfa787);
+   }
+  }
+ }
  else for(const indices of T.ShapeUtils.triangulateShape(p.map(q=>new T.Vector2(...q)),[])){
   const t=indices.map(i=>p[i]),light=part.skylight/2,glazed=color(part.skylightColor);
   for(const sig of [-1,1]){
@@ -1115,9 +1145,10 @@ const catalogue=[
  {key:'museo',make:mestrePenya,footprints:record=>record?.osmIds?.includes('way/203064640')&&record.footprint?.length>=4?[record.footprint]:null,
   visualIds:['cat-3558701YJ3935H_part1-0','cat-3558701YJ3935H_part2-0']},
  {key:'ermita-sant-cristofol',make:santCristofol,footprints:record=>{
-   const part=record?.model?.parts?.[0];
-   return record?.buildingIds?.length===1&&record.buildingIds[0]==='cat-46222A04900125_part1-0'&&part?.ring?.length>=5&&
-     part.roof==='gable'&&part.raisedPanel&&Number.isFinite(part.plinth)?[part.ring]:null;
+   const [nave,tower,home,court]=record?.model?.parts||[];
+   return record?.buildingIds?.length===1&&record.buildingIds[0]==='cat-46222A04900125_part1-0'&&
+     record.model.site==='sant-cristofol'&&nave?.roof==='gable'&&tower?.slot>0&&home?.roof==='shed'&&
+     court?.ring?.length>=5&&record.footprints?.[0]?.length>=5?[record.footprints[0]]:null;
   },visualIds:['cat-46222A04900125_part1-0']},
  {key:'begona',make:begona,footprints:record=>record?.catastroBuildingIds?.length===1&&record.catastroBuildingIds[0]==='8338803YJ3983N'&&
    record.osmBuildingIds?.includes('443618470')&&record.footprint?.length>=6?[record.footprint]:null,visualIds:puertoIds.begona},

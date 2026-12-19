@@ -34,6 +34,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
   for(const sector of index.tiles)indexBounds(sectors,sector,sector.bounds);
 
   const hasDetailedCastleWalks=()=>heritage?.group.visible&&heritage.stats.levels?.castle==='patrimonial';
+  const hasSummitWalk=()=>heritage?.group.visible&&heritage.stats.levels?.['ermita-sant-cristofol']==='patrimonial';
   let shadowRevision=0;
   const rigolaEra=createTheatreRigolaEra(),castellSurfaces=new Set();
   const stream=new SectorStream(index.tiles,async sector=>{
@@ -47,7 +48,15 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     const rigolaTriangles=sector.id==='3_-1'?[]:null;
     const pavers=sector.id==='3_-1'?{indices:[],uv:[]}:null;
     const shelf=sector.id==='3_-1'?data.roads.filter(road=>shelfPathIds.has(road.id)&&!road.deck&&road.kind==='path'):[];
-    const main=shelf.length?{...data,roads:data.roads.filter(road=>!shelf.includes(road))}:data;
+    // Keep the network edges for routing. The narrower paved path and rail
+    // take over this single segment when the hilltop is in full detail.
+    const summit=sector.id==='2_-2'?data.roads.find(road=>road.id==='733358392:0'):null;
+    const main=shelf.length||summit?{...data,roads:data.roads.filter(road=>road!==summit&&!shelf.includes(road))}:data;
+    const summitRoad=summit&&draw(streetGeometry({roads:[summit]},heightAt),rg);
+    if(summitRoad){
+      summitRoad.name='Sant Cristòfol · acceso de reserva';
+      summitRoad.visible=!hasSummitWalk();
+    }
     // Keep the coarse routes at territorial distance; at visit detail the
     // corresponding Castle mesh already provides these exact surfaces.
     const westGravel=/^[23]_-1$/.test(sector.id)?{indices:new Set()}:null;
@@ -111,7 +120,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       const halfX=size[0]*scale,halfZ=size[1]*scale,reach=Math.hypot(halfX,halfZ);
       indexBounds(solids,{...o,y,halfX,halfZ,height:size[2]*scale,c:Math.cos(yaw),s:Math.sin(yaw)},[o.x-reach,o.z-reach,o.x+reach,o.z+reach]);
     });
-    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,setShelf,westDuplicates,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola,castell};
+    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,setShelf,westDuplicates,summitRoad,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola,castell};
   },tile=>{
     if(tile.castell){castellSurfaces.delete(tile.castell);tile.castell.modern.material.dispose();}
     rigolaEra.detach(tile.rearRigola);tile.rearRigola?.material.dispose();
@@ -253,6 +262,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       for(const tile of stream.live.values()){
         tile.setShelf?.(contact);tile.refresh?.(x,z,budget,key);
         if(tile.westDuplicates)tile.westDuplicates.visible=!coveredWest;
+        if(tile.summitRoad)tile.summitRoad.visible=!hasSummitWalk();
       }
       const sources=night>.025&&flags.land&&alt<=125?Array.from(stream.live.values()).flatMap(tile=>tile.lamps||[]):[];
       localLights.update(sources,{x,z,range:alt,budget,night,enabled:flags.land,

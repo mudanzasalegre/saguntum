@@ -1,6 +1,6 @@
 {
   "name": "Alquería fortificada del Agua Fresca",
-  "introduction": "En la montanyeta de l’Aigua Fresca, al norte del Palancia, el recinto reúne torre, masía, aljibe, muralla y espacio intramuros. Se distingue lo conservado de las actuaciones propuestas en el plan especial.",
+  "introduction": "Sobre la huerta se recorta la torre de l’Aigua Fresca. La masía se extiende a sus pies y la tapia baja hasta la casa del aljibe, al otro extremo del bancal.",
   "mapButtonLabel": "Plano de la visita",
   "overviewButtonLabel": "Paradas",
   "regions": [
@@ -52,106 +52,117 @@
       "url": "https://aytosagunto.es/media/nkgnkdtz/borrador_de_plan_especial__-_sefycu_7395007.pdf#page=112",
       "author": "Ajuntament de Sagunt",
       "locator": "Hojas 4.1–4.3, PDF pp. 112–114. Se interpretan los alzados existentes; no se usan las láminas de propuesta."
+    },
+    {
+      "id": "aigua-icv",
+      "title": "Ortofoto de la Comunitat Valenciana de 2025",
+      "url": "https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "Institut Cartogràfic Valencià · CC BY",
+      "locator": "Capa 2025PVAL0015_RGB. Se han contrastado los tejados, los límites del recinto, los árboles y los caminos en ETRS89 / UTM 30N."
     }
   ],
   "stops": [
     {
       "id": "conjunto",
-      "title": "Montanyeta y recinto",
+      "title": "La alquería y el bancal",
       "regionId": "exterior",
       "coordinate": [
-        -0.26697471,
-        39.68742998
+        -0.26726076,
+        39.68730975
       ],
-      "intro": "Al llegar virtualmente desde el entorno norte se distinguen la torre, el volumen anexo y el recinto de la alquería. El plano municipal separa cinco elementos de interés.",
+      "intro": "La tapia encierra un espacio agrícola alargado. El remate alto de la torre y la pequeña chimenea del aljibe señalan sus extremos.",
       "period": "contemporary",
-      "lookFor": "Localiza la torre respecto al espacio abierto.",
-      "modelNote": "El trazado sigue la ficha UTM. La sección de los muros y algunos alzados se simplifican.",
+      "lookFor": "Recorre con la vista el margen de piedra que cruza por delante de la vivienda.",
+      "modelNote": "El perímetro sigue los vértices UTM municipales. Los desniveles, los árboles y la vegetación del bancal son aproximados.",
       "sourceIds": [
-        "aigua-torre",
         "aigua-muralla",
-        "aigua-osm"
+        "aigua-alzados",
+        "aigua-icv"
       ],
-      "targetHeight": 4,
+      "targetHeight": 1.87,
       "eye": [
-        75,
-        54,
-        67
+        -64,
+        97,
+        82
       ],
-      "fov": 50
+      "fov": 51
     },
     {
       "id": "torre",
-      "title": "Torre y pretil",
+      "title": "La torre y el pretil",
       "regionId": "exterior",
       "coordinate": [
         -0.26691114,
         39.6875636
       ],
-      "intro": "El expediente muestra la torre de fábrica de piedra y el pretil con restos de almenas. Las campañas de consolidación y los huecos antiguos se distinguen en los alzados.",
+      "intro": "En la fachada sur se abren tres ventanas a distinta altura. La terraza queda detrás de un pretil de piedra que aún conserva parte de sus almenas.",
       "period": "contemporary",
-      "lookFor": "Compara la vertical de la torre con la masía más baja.",
-      "modelNote": "Los alzados existentes del expediente guían el patrón asimétrico de vanos, el pretil irregular y los dos niveles de la masía. No reproduce su interior ni las obras proyectadas.",
+      "lookFor": "Gira hacia el este para ver el hueco cegado y las esquinas de sillería.",
+      "modelNote": "La huella y los vanos se han contrastado con el estado actual del plan especial. La piedra, las pérdidas del pretil y los remates son interpretaciones.",
       "sourceIds": [
         "aigua-torre",
         "aigua-osm",
-        "aigua-alzados"
+        "aigua-alzados",
+        "aigua-icv"
       ],
-      "targetHeight": 5.5,
+      "targetHeight": 5.81,
       "eye": [
-        21,
-        13,
-        28
+        8.2,
+        5.05,
+        22.7
       ],
-      "fov": 50
+      "fov": 44
     },
     {
       "id": "masia",
-      "title": "La masía adosada",
+      "title": "Los cinco cuerpos de la masía",
       "regionId": "exterior",
       "coordinate": [
-        -0.26711134,
-        39.6876094
+        -0.2671205,
+        39.68759124
       ],
-      "intro": "La ficha distingue cinco cuerpos y una cubierta a un agua. La silueta describe el volumen anexo, sin reproducir sus salas.",
+      "intro": "La entrada y el vano superior ocupan el cuerpo central. Una imposta recorre parte de la fachada y la teja cae hacia el bancal. Dos muros cortos enlazan la casa con la torre.",
       "period": "contemporary",
-      "lookFor": "Observa la diferencia entre las cubiertas de torre y vivienda.",
-      "modelNote": "Los alzados existentes del expediente guían el patrón asimétrico de vanos, el pretil irregular y los dos niveles de la masía. No reproduce su interior ni las obras proyectadas.",
+      "lookFor": "Busca el arco tapiado junto a la torre y la franja horizontal entre las dos plantas.",
+      "modelNote": "Los huecos siguen el alzado municipal. La pendiente, las juntas y las reparaciones se han estimado a partir de las fotos exteriores.",
       "sourceIds": [
         "aigua-masia",
-        "aigua-alzados"
+        "aigua-alzados",
+        "aigua-icv"
       ],
-      "targetHeight": 2.8,
+      "targetHeight": 3.12,
       "eye": [
-        -29,
-        15,
-        34
+        -13.8,
+        4.62,
+        20.15
       ],
-      "fov": 50
+      "fov": 45
     },
     {
       "id": "aljibe",
-      "title": "El extremo del aljibe",
+      "title": "La casa del aljibe",
       "regionId": "exterior",
       "coordinate": [
-        -0.26747377,
-        39.68690126
+        -0.26744135,
+        39.68689948
       ],
-      "intro": "La ficha sitúa el aljibe en un extremo del recinto. Su portada conduce a dos naves abovedadas que no se ven en esta maqueta.",
+      "intro": "La casa de la esquina tiene cubierta a dos aguas y una chimenea alta. El expediente describe dos naves abovedadas bajo el suelo y un acceso de piedra tallada.",
       "period": "contemporary",
-      "lookFor": "Sitúa el aljibe respecto a la torre y los muros del recinto.",
-      "modelNote": "Parada documental. No se dibuja un interior ni se afirma acceso público.",
+      "lookFor": "Compara el dintel de la puerta, el perfil de la cubierta y el volumen más bajo que se adosa a la casa.",
+      "modelNote": "Se representa el exterior de la casa y el arranque de la bóveda lateral. Las cámaras subterráneas quedan fuera de la visita.",
       "sourceIds": [
         "aigua-aljibe",
-        "aigua-muralla"
+        "aigua-alzados",
+        "aigua-muralla",
+        "aigua-icv"
       ],
-      "targetHeight": 1.2,
+      "targetHeight": 2.04,
       "eye": [
-        27,
-        16,
-        24
+        15.9,
+        3.54,
+        12.3
       ],
-      "fov": 50
+      "fov": 39
     }
   ],
   "timelineIntroduction": "Lo que consta en las fuentes de la visita.",

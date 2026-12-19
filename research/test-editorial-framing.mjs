@@ -10,7 +10,12 @@ const cases=[
   {name:'phone portrait',w:375,h:812},
   {name:'small phone portrait',w:320,h:568},
   {name:'phone landscape',w:812,h:375},
-  {name:'tablet square visit',w:768,h:1024,place:'glorieta'}
+  {name:'compact landscape',w:568,h:320,place:'ermita-sant-cristofol'},
+  {name:'compact landscape tower',w:667,h:375,place:'alqueria-aigua-fresca'},
+  {name:'tablet square visit',w:768,h:1024,place:'glorieta'},
+  {name:'tablet hermitage',w:820,h:1180,place:'ermita-sant-cristofol'},
+  {name:'phone tower',w:390,h:844,place:'alqueria-aigua-fresca'},
+  {name:'small phone cistern',w:320,h:568,place:'alqueria-aigua-fresca'}
 ];
 const results=[];
 for(const sample of cases){

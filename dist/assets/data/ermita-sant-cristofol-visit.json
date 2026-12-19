@@ -1,6 +1,6 @@
 {
   "name": "Ermita de Sant Cristòfol",
-  "introduction": "La ermita está en el monte de Sant Cristòfol, al noroeste del núcleo. El recorrido distingue el volumen blanco, su emplazamiento elevado y las vistas sobre Sagunto.",
+  "introduction": "En la Muntanyeta de Sant Cristòfol, el camino rodea la ladera hasta llegar a la explanada de la ermita. La espadaña separa el tejado de la nave del de la casa del ermitaño.",
   "mapButtonLabel": "Plano de la visita",
   "overviewButtonLabel": "Paradas",
   "regions": [
@@ -29,7 +29,7 @@
       "id": "ermita-foto",
       "title": "Exterior de la Ermita de San Cristóbal",
       "url": "https://commons.wikimedia.org/wiki/File:Ermita_de_San_Crist%C3%B3bal_de_Sagunto_01.jpg",
-      "author": "Wikimedia Commons",
+      "author": "19Tarrestnom65 · Wikimedia Commons",
       "locator": "Referencia visual; la fotografía no está incorporada como textura."
     },
     {
@@ -38,6 +38,48 @@
       "url": "https://commons.wikimedia.org/wiki/File:Sant_Crist%C3%B2fol_Sagunto_DSC00251_(5).jpg",
       "author": "Jvinolase · Wikimedia Commons",
       "locator": "Fotografía de referencia de 2017, no aplicada como textura. Orientación y medidas de los huecos aproximadas."
+    },
+    {
+      "id": "ermita-upv",
+      "title": "Las ermitas de Sagunto",
+      "url": "https://riunet.upv.es/server/api/core/bitstreams/131496f8-7ff0-47c8-a8a4-62196dac42fb/content#page=19",
+      "author": "Universitat Politècnica de València · RiuNet",
+      "locator": "Apartado 3.7, página 19. Identifica el templo, la vivienda del ermitaño, la torre y el patio con aljibe."
+    },
+    {
+      "id": "ermita-campana",
+      "title": "Ficha de la campana Sant Cristòfol",
+      "url": "https://campaners.com/php/campanapdf.php?numer=3928#page=1",
+      "author": "Campaners de la Catedral de València",
+      "locator": "Inventario 3928. Diámetro del bronce, fundidor y año de fundición."
+    },
+    {
+      "id": "ermita-portada",
+      "title": "Acceso y empedrado de la explanada",
+      "url": "https://commons.wikimedia.org/wiki/File:Sant_Crist%C3%B2fol_Sagunto_DSC00251_(1).jpg",
+      "author": "Jvinolase · Wikimedia Commons",
+      "locator": "Vista frontal. Muretes de cal, portal, armazón y árboles en la explanada."
+    },
+    {
+      "id": "ermita-monte",
+      "title": "Perfil desde la subida",
+      "url": "https://commons.wikimedia.org/wiki/File:Ermita_de_San_Crist%C3%B3bal_de_Sagunto_09.jpg",
+      "author": "19Tarrestnom65 · Wikimedia Commons",
+      "locator": "Vista de conjunto de 2019. Dos pendientes en la nave, espadaña, tejado ascendente de la casa y cierre del patio."
+    },
+    {
+      "id": "ermita-rampa",
+      "title": "Ermita de San Cristóbal",
+      "url": "https://www.rutasjaumei.com/es/que-ver-en-sagunto/1037/sagunto-ermita-de-san-cristobal.php",
+      "author": "Rutas Jaume I",
+      "locator": "Vistas del acceso. Se observan dos escalinatas, rampa y muretes encalados."
+    },
+    {
+      "id": "ermita-icv",
+      "title": "Ortofoto de la Comunitat Valenciana de 2025",
+      "url": "https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "Institut Cartogràfic Valencià · CC BY",
+      "locator": "Capa 2025PVAL0015_RGB. Se han contrastado los tejados, los límites del recinto, los árboles y los caminos en ETRS89 / UTM 30N."
     }
   ],
   "stops": [
@@ -46,78 +88,92 @@
       "title": "La ermita y el monte",
       "regionId": "exterior",
       "coordinate": [
-        -0.2861969,
-        39.68754781
+        -0.28623273,
+        39.68752469
       ],
-      "intro": "La ermita ocupa un pequeño rellano elevado. La vegetación de la ladera interrumpe la vista según desde dónde nos acerquemos.",
+      "intro": "Desde la ladera se leen tres perfiles. A la izquierda está la nave. La campana marca la unión con la casa, cuyo tejado se levanta hacia el extremo del patio.",
       "period": "contemporary",
-      "lookFor": "Mira cómo cambia la silueta desde la ladera y desde el aire.",
-      "modelNote": "Huella catastral; perfil de cubierta y acabados son aproximados.",
+      "lookFor": "Sigue las pendientes de los dos tejados hasta el hueco de la campana.",
+      "modelNote": "La huella original y la ortofoto guían la planta. Las alturas y el perfil de la espadaña se estiman con las vistas exteriores.",
       "sourceIds": [
         "ermita-osm",
         "ermita-catalogo",
-        "ermita-foto"
+        "ermita-upv",
+        "ermita-monte",
+        "ermita-icv"
       ],
-      "targetHeight": 2.7,
+      "targetHeight": 2.13,
       "eye": [
-        43,
-        36,
-        39
+        -23.08,
+        9.91,
+        31.75
       ],
-      "fov": 50
+      "fov": 46
     },
     {
       "id": "exterior",
-      "title": "Muros claros sobre la ladera",
+      "title": "La explanada de la ermita",
       "regionId": "exterior",
       "coordinate": [
-        -0.28623079,
-        39.68757562
+        -0.28630859,
+        39.68760134
       ],
-      "intro": "El cuerpo blanco contrasta con la roca y el pinar. La visita no reconstruye la capilla por dentro.",
+      "intro": "La rampa y los escalones blancos desembocan en el empedrado. El armazón metálico avanza sobre la explanada desde la fachada de la capilla.",
       "period": "contemporary",
-      "lookFor": "Observa la relación entre el zócalo y la pendiente.",
-      "modelNote": "La fotografía lateral muestra mampostería clara, huecos con rejas y un remate elevado. Los huecos tienen profundidad en la maqueta; el encaje exacto en planta sigue siendo interpretativo.",
+      "lookFor": "Busca el dintel de piedra y los dos faroles junto al alero de teja.",
+      "modelNote": "Los huecos, las piezas de hierro y los peldaños se han ajustado por comparación fotográfica. El recorrido permanece en el exterior.",
       "sourceIds": [
-        "ermita-osm",
-        "ermita-foto",
-        "ermita-foto-lateral"
+        "ermita-portada",
+        "ermita-rampa",
+        "ermita-foto-lateral",
+        "ermita-campana"
       ],
-      "targetHeight": 2.1,
+      "targetHeight": 1.13,
       "eye": [
-        -24,
-        11,
-        24
+        -23.34,
+        6.45,
+        -8.25
       ],
-      "fov": 50
+      "fov": 42
     },
     {
       "id": "paisaje",
-      "title": "De la ermita hacia Sagunto",
+      "title": "El camino sobre la vega",
       "regionId": "exterior",
       "coordinate": [
-        -0.2860384,
-        39.68742699
+        -0.28609262,
+        39.68749682
       ],
-      "intro": "El monte funciona como referencia del perfil urbano. Desde la altura se entiende el enlace entre la ladera y la vega del Palancia.",
+      "intro": "Tras la nave se cierra el patio con aljibe. Al otro lado de la casa, el camino dobla junto al muro de piedra y desciende hacia la vega.",
       "period": "contemporary",
-      "lookFor": "Mira hacia el este, desde el borde del monte en dirección al núcleo.",
-      "modelNote": "La fotografía lateral muestra mampostería clara, huecos con rejas y un remate elevado. Los huecos tienen profundidad en la maqueta; el encaje exacto en planta sigue siendo interpretativo.",
+      "lookFor": "Gira hacia la ladera para seguir el giro del camino entre los pinos.",
+      "modelNote": "El trazado sigue la ortofoto y la cartografía. La vegetación es representativa. No se conoce la distribución interior del aljibe.",
       "sourceIds": [
-        "ermita-catalogo",
-        "ermita-foto-lateral"
+        "ermita-upv",
+        "ermita-foto",
+        "ermita-icv",
+        "ermita-monte"
       ],
-      "targetHeight": 5,
+      "targetHeight": 1.07,
       "eye": [
-        -64,
-        42,
-        -32
+        14.63,
+        31.25,
+        -40.86
       ],
-      "fov": 50
+      "fov": 51
     }
   ],
   "timelineIntroduction": "Lo que consta en las fuentes de la visita.",
   "timeline": [
+    {
+      "date": "1984",
+      "title": "La campana de Sant Cristòfol",
+      "text": "Salvador Manclús fundió la campana de la espadaña. Su boca mide 30 cm de diámetro.",
+      "stopId": "conjunto",
+      "sourceIds": [
+        "ermita-campana"
+      ]
+    },
     {
       "date": "Cartografía actual",
       "title": "La ermita en la montaña",

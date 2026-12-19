@@ -152,7 +152,15 @@ export function terrainColorAndHeight(metric,photo){
       });
       base.assign(mix(base,ground,coverage.mul(float(1).sub(bound(atlasGround).mul(atlasPlate)))));
     });
-    const detail=sectorDetail(metric);
-    return vec4(atlasGrade(mix(base,detail.color,detail.strength.mul(available).mul(.87))),delta);
+    const detail=sectorDetail(metric),localColor=detail.color.toVar();
+    const weight=detail.strength.mul(available).mul(bound(f.uVisitSoil)).mul(bound(grains.uSurfaceGrainsReady))
+      .mul(float(1).sub(smoothstep(.028,.16,area))).toVar();
+    If(weight.greaterThan(.001),()=>{
+      const scan=b=>dot(boundTexture(b).sample(metric.div(3.2)).grad(dx.div(3.2),dy.div(3.2)).rgb,vec3(.69,0,.31)).sub(.5);
+      const tone=scan(grains.uGrainTone),relief=scan(grains.uSurfaceGrains).toVar();
+      localColor.mulAssign(tone.mul(.96).add(relief.mul(.36)).mul(weight).add(1));
+      delta.assign(mix(delta,relief.mul(.021),weight));
+    });
+    return vec4(atlasGrade(mix(base,localColor,detail.strength.mul(available).mul(.87))),delta);
   })();
 }

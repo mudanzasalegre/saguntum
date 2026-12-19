@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {naturalMix,terrainTint} from './atlas-appearance.js';
 import {urbanLighting,urbanBuildingsVisible} from './territory-urban-sky.js';
-import {sectorSheets} from './sector-sheets.js';
+import {sectorSheets,visitSheets} from './sector-sheets.js';
 
 // A four-slot photographic atlas in local ETRS89 metres. A second, smaller
 // atlas carries ground colour under buildings (RGB) and mapped land use (A).
@@ -16,7 +16,7 @@ export function terrainTextureLimits(renderer){
 const cell=256;
 const absent=-100000;
 const uniforms={
-  uSectorPhoto:{value:null},uSectorUV:{value:new T.Vector4()},uSectorGain:{value:0},
+  uSectorPhoto:{value:null},uSectorUV:{value:new T.Vector4()},uSectorGain:{value:0},uVisitSoil:{value:0},
   uSurfacePhoto:{value:null},uSurfaceLand:{value:null},uSurfaceGain:{value:0},
   uSurfaceWindow:{value:new T.Vector2()},uSurfaceTexels:{value:2048},
   uSurfaceCells:{value:Array.from({length:4},()=>new T.Vector2(absent,absent))}
@@ -51,7 +51,7 @@ export function surfacePhotoMetrics(){
 const sampling=`
 uniform sampler2D uSectorPhoto;
 uniform vec4 uSectorUV;
-uniform float uSectorGain;
+uniform float uSectorGain,uVisitSoil;
 vec4 sectorPixel(vec2 p,vec2 dx,vec2 dy){
   if(uSectorGain<=.001)return vec4(0.);
   vec2 uv=(p-uSectorUV.xy)*uSectorUV.zw;
@@ -205,6 +205,19 @@ export function addSurfaceGround(shader,atlasFrame=null){
     if(uSectorGain>.001){
       vec4 sectorDetail=sectorPixel(vTerritory,groundDx,groundDy);
       vec3 localColour=sectorDetail.rgb;
+      // These small ICV plates cover dry hillside and field margins. The
+      // photo fixes their colour. Reapply the scanned soil/gravel grain at
+      // street scale after sampling, without painting over paths or roofs.
+      float weight=sectorDetail.a*sectorGround*uVisitSoil*uSurfaceGrainsReady*
+        (1.-smoothstep(.028,.16,max(length(groundDx),length(groundDy))));
+      if(weight>.001){
+        vec2 st=vTerritory/3.2;
+        vec3 mixSoil=vec3(.69,0.,.31);
+        float tone=dot(textureGrad(uGrainTone,st,groundDx/3.2,groundDy/3.2).rgb,mixSoil)-.5;
+        float relief=dot(textureGrad(uSurfaceGrains,st,groundDx/3.2,groundDy/3.2).rgb,mixSoil)-.5;
+        localColour*=1.+(.96*tone+.36*relief)*weight;
+        surfaceDeltaHeight=mix(surfaceDeltaHeight,.021*relief,weight);
+      }
       ${atlasFrame?terrainGrade.replaceAll('diffuseColor.rgb','localColour'):''}
       diffuseColor.rgb=mix(diffuseColor.rgb,localColour,sectorDetail.a*sectorGround*.87);
     }
@@ -245,7 +258,8 @@ async function bitmap(url,maxSize,signal){
 
 // One detailed ICV sheet at a time, even while crossing from one area to the
 // next. Check ownership on completion so an earlier decode cannot win a race.
-const locations=Object.entries(sectorSheets);
+const surfaceSheets={...sectorSheets,...visitSheets};
+const locations=Object.entries(surfaceSheets);
 export function nearestSheet(x,z,range){
   if(range>=420)return null;
   let best=null,score=Infinity;
@@ -263,12 +277,13 @@ function sheetStream(anisotropy){
     const key=nearestSheet(x,z,range);
     if(key!==requested){
       requested=key;sectorName=null;
+      uniforms.uVisitSoil.value=visitSheets[key]?1:0;
       const ticket=++serial;
       uniforms.uSectorPhoto.value?.dispose();
       uniforms.uSectorPhoto.value=null;
       if(key)new T.TextureLoader().load('./assets/territory/edificios/'+key+'.jpg',image=>{
         if(ticket!==serial){image.dispose();return;}
-        const [left,top,w,h]=sectorSheets[key];
+        const [left,top,w,h]=surfaceSheets[key];
         image.colorSpace=T.SRGBColorSpace;image.anisotropy=anisotropy;
         uniforms.uSectorUV.value.set(left,top,1/w,1/h);
         uniforms.uSectorPhoto.value=image;sectorName=key;

@@ -536,8 +536,12 @@ function preset(name,near=false){
   if((selected==='glorieta'||selected==='ayuntamiento'||northVisits.has(selected)||part?.id==='plaza-carrer-major')&&part?.fitBounds===false){
    // The guide and navigation occupy part of the canvas. Preserve the authored
    // pedestrian viewpoint while the visible part of the image gets its intended angle.
-   const frame=castleFrame(),ratio=Math.min(1,Math.min(frame.width,frame.height)/innerHeight);
-   fov=Math.min(92,THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(fov/2))/ratio)));
+   const frame=castleFrame(),rural=northVisits.has(selected);
+   const wide=rural&&(v.stopId||v.overviewId)!=='torre'&&!editorialVisibility?.collapsed;
+   const ratio=Math.min(1,frame.width/innerHeight/(wide?1.22:1),frame.height/innerHeight);
+   const tangent=Math.tan(THREE.MathUtils.degToRad(fov/2))/ratio;
+   if(rural)off.multiplyScalar(Math.max(1,tangent/Math.tan(THREE.MathUtils.degToRad(46))));
+   fov=Math.min(92,THREE.MathUtils.radToDeg(2*Math.atan(tangent)));
   }
   if(bounds&&!near&&part?.fitBounds!==false){
    if(!part)bounds.getCenter(target);
@@ -1002,7 +1006,7 @@ async function buildRegion(region,ids,place){
    const placeData=mapSites.find(site=>site.id===place),anchor=placeData?.coordinate&&project(...placeData.coordinate);
    options={...options,reserveReplacedBuildings:true,detailBounds:anchor?[{minX:anchor.x-95,maxX:anchor.x+95,minZ:anchor.z-95,maxZ:anchor.z+95}]:[]};
   }else if(atlasSafeMode())options={...options,detailBounds:[],treeLimit:Math.min(options.treeLimit??580,200)};
-  const result=createCity(registeredScenes.city(options,region));
+  const result=createCity(registeredScenes.city(options,region,include));
   if(region!=='sagunto'){
     const surface=regionTerrain(region);
     applySaguntoRoofPhotography(result.buildings,surface.photo,options.data.bounds);
@@ -1048,7 +1052,11 @@ async function buildRegion(region,ids,place){
  const [extended,extension]=await Promise.all([mapReady.north,mapReady.extension]);
  const {cx,cz,rx,rz}=extended.shape;
  saguntoInside=(x,z,m=0)=>((x-cx)/(rx-m))**2+((z-cz)/(rz-m))**2<1;
- const urbanData={...extension.geo,roads:extension.geo.roads.filter(r=>!excludedRoads.has(String(r.osmId||r.id)))};
+ // Only the final approach is redrawn above the hairpin. Keep the two
+ // stretches downhill and the reserve road when the visit isn't loaded.
+ const summit=include('ermita-sant-cristofol');
+ const urbanData={...extension.geo,roads:extension.geo.roads.filter(r=>
+  !(summit&&r.id==='733358392:0')&&!excludedRoads.has(String(r.osmId||r.id)))};
  saguntoBridges=atlasBridgeDecks(extension.decks,project,saguntoInside);
  if(saguntoBridges.segments.length)addToRegion(saguntoBridges.group);
  const {westGround}=await import('./sagunto-west-ground.js');
@@ -1354,7 +1362,7 @@ async function init(){
   camera.position.y=Math.max(camera.position.y,floor+1.55);
   const clearance=camera.position.y-floor;
   const district=regionalCity(activeRegion);
-  horizon(camera.position.distanceTo(controls.target),lightMode,regionalFog(),selected==='overview'&&!glorietaNight);
+  horizon(camera.position.distanceTo(controls.target),lightMode,regionalFog(),(selected==='overview'||northVisits.has(selected))&&!glorietaNight);
   if(district?.updatePhotography)
     district.updatePhotography(now,controls.target,camera.position.distanceTo(controls.target),sun,district.buildings.visible);
   else idleRegionalGround?.();

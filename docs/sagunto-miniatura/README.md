@@ -6,6 +6,8 @@
 
 ## Base cotejada y huecos medidos
 
+Las visitas 20 y 21 cuentan con una [revisión de Sant Cristòfol y la Alquería del Agua Fresca](../sagunto-norte/README.md) con alzados, cartografía, imágenes de la maqueta y pruebas de las siluetas.
+
 Se midió la rama de continuidad, commit `cd3191a1f51a02a76d70f12970c2a6188551c002`. En el Site v70 coinciden byte a byte el paquete aéreo `sagunto.bin` y los módulos `territory-building-aerial.js` y `sagunto-roof-photography.js`. El commit interno de Sites v70 (`4c31028f…`) no se resuelve desde el repositorio público, así que las tres coincidencias no prueban equivalencia de todo `dist/`.
 
 | Zona de trabajo | Partes en el detalle | Partes en las capas aéreas | Perfiles de cubierta aceptados en building-fabric |

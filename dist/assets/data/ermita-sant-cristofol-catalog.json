@@ -6,16 +6,16 @@
   "era": "UNA ERMITA EN LA LADERA",
   "title": "Sant Cristòfol.",
   "region": "sagunto",
-  "description": "La ermita está en el monte de Sant Cristòfol, al noroeste del núcleo. El recorrido distingue el volumen blanco, su emplazamiento elevado y las vistas sobre Sagunto.",
+  "description": "En la Muntanyeta de Sant Cristòfol, el camino rodea la ladera hasta llegar a la explanada de la ermita. La espadaña separa el tejado de la nave del de la casa del ermitaño.",
   "coordinate": [
     -0.2861969,
     39.68754781
   ],
-  "radius": 86,
+  "radius": 49,
   "angle": [
-    61.919999999999995,
-    41.28,
-    63.64
+    -24,
+    13,
+    35
   ],
   "facts": [
     [
@@ -24,9 +24,9 @@
     ]
   ],
   "features": [
-    "Ermita",
-    "Ladera y vegetación",
-    "Relación con el núcleo"
+    "Nave encalada y espadaña",
+    "Casa del ermitaño y patio",
+    "Escalinata, camino y pinar"
   ],
   "buildingIds": [
     "cat-46222A04900125_part1-0"
@@ -75,7 +75,9 @@
   "scene": {
     "module": "./sagunto-north-visits.js",
     "factory": "createNorthVisit",
-    "frame": "atlas"
+    "frame": "atlas",
+    "preloadDistance": 340,
+    "nativeDistance": 195
   },
   "sources": [
     {
@@ -96,7 +98,7 @@
       "id": "ermita-foto",
       "title": "Exterior de la Ermita de San Cristóbal",
       "url": "https://commons.wikimedia.org/wiki/File:Ermita_de_San_Crist%C3%B3bal_de_Sagunto_01.jpg",
-      "author": "Wikimedia Commons",
+      "author": "19Tarrestnom65 · Wikimedia Commons",
       "locator": "Referencia visual; la fotografía no está incorporada como textura."
     },
     {
@@ -105,137 +107,105 @@
       "url": "https://commons.wikimedia.org/wiki/File:Sant_Crist%C3%B2fol_Sagunto_DSC00251_(5).jpg",
       "author": "Jvinolase · Wikimedia Commons",
       "locator": "Fotografía de referencia de 2017, no aplicada como textura. Orientación y medidas de los huecos aproximadas."
+    },
+    {
+      "id": "ermita-upv",
+      "title": "Las ermitas de Sagunto",
+      "url": "https://riunet.upv.es/server/api/core/bitstreams/131496f8-7ff0-47c8-a8a4-62196dac42fb/content#page=19",
+      "author": "Universitat Politècnica de València · RiuNet",
+      "locator": "Apartado 3.7, página 19. Identifica el templo, la vivienda del ermitaño, la torre y el patio con aljibe."
+    },
+    {
+      "id": "ermita-campana",
+      "title": "Ficha de la campana Sant Cristòfol",
+      "url": "https://campaners.com/php/campanapdf.php?numer=3928#page=1",
+      "author": "Campaners de la Catedral de València",
+      "locator": "Inventario 3928. Diámetro del bronce, fundidor y año de fundición."
+    },
+    {
+      "id": "ermita-portada",
+      "title": "Acceso y empedrado de la explanada",
+      "url": "https://commons.wikimedia.org/wiki/File:Sant_Crist%C3%B2fol_Sagunto_DSC00251_(1).jpg",
+      "author": "Jvinolase · Wikimedia Commons",
+      "locator": "Vista frontal. Muretes de cal, portal, armazón y árboles en la explanada."
+    },
+    {
+      "id": "ermita-monte",
+      "title": "Perfil desde la subida",
+      "url": "https://commons.wikimedia.org/wiki/File:Ermita_de_San_Crist%C3%B3bal_de_Sagunto_09.jpg",
+      "author": "19Tarrestnom65 · Wikimedia Commons",
+      "locator": "Vista de conjunto de 2019. Dos pendientes en la nave, espadaña, tejado ascendente de la casa y cierre del patio."
+    },
+    {
+      "id": "ermita-rampa",
+      "title": "Ermita de San Cristóbal",
+      "url": "https://www.rutasjaumei.com/es/que-ver-en-sagunto/1037/sagunto-ermita-de-san-cristobal.php",
+      "author": "Rutas Jaume I",
+      "locator": "Vistas del acceso. Se observan dos escalinatas, rampa y muretes encalados."
+    },
+    {
+      "id": "ermita-icv",
+      "title": "Ortofoto de la Comunitat Valenciana de 2025",
+      "url": "https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "Institut Cartogràfic Valencià · CC BY",
+      "locator": "Capa 2025PVAL0015_RGB. Se han contrastado los tejados, los límites del recinto, los árboles y los caminos en ETRS89 / UTM 30N."
     }
   ],
   "model": {
+    "site": "sant-cristofol",
     "parts": [
       {
-        "label": "Ermita",
+        "label": "Nave",
         "ring": [
           [
-            -0.2863063,
-            39.68755307
+            -0.28630664,
+            39.68755326
           ],
           [
-            -0.28620544,
-            39.68750837
+            -0.28620602,
+            39.68750872
           ],
           [
-            -0.2860725,
-            39.68744941
+            -0.28615041,
+            39.68758372
           ],
           [
-            -0.28604539,
-            39.68748661
-          ],
-          [
-            -0.28617834,
-            39.68754557
-          ],
-          [
-            -0.28615003,
-            39.68758364
-          ],
-          [
-            -0.28623023,
-            39.68761975
-          ],
-          [
-            -0.28624972,
-            39.68762832
-          ],
-          [
-            -0.2862608,
-            39.68761326
+            -0.28625102,
+            39.68762826
           ]
         ],
         "coordinate": [
-          -0.2861969,
-          39.68754781
+          -0.28622847,
+          39.68756847
         ],
-        "height": 5.25,
-        "wall": "#dcd7ca",
-        "cover": "#a7866e",
+        "wall": "#edeadf",
+        "cover": "#b28e72",
         "roof": "gable",
-        "rise": 0.75,
-        "wallRole": "context_stone",
-        "roofRole": "context_tile",
-        "plinth": 0.86,
-        "plinthColor": "#a6967d",
-        "plinthRole": "context_stone",
-        "cornice": [
-          0.18,
-          0.075
-        ],
-        "corniceColor": "#cfc3af",
-        "trimColor": "#cdc5b2",
-        "doorColor": "#494034",
-        "raisedPanel": {
-          "edge": 1,
-          "u": 0.15,
-          "width": 2.7,
-          "depth": 0.62,
-          "height": 2.1,
-          "slot": 0.31,
-          "slotOffset": 0.14
-        },
+        "height": 3.78,
+        "rise": 1.29,
+        "depth": 9.6,
         "facades": [
-          {
-            "edge": 1,
-            "openings": [
-              {
-                "u": 0.31,
-                "sill": 0.43,
-                "width": 0.72,
-                "height": 0.89,
-                "kind": "window",
-                "frame": 0.1,
-                "bars": 4,
-                "depth": 0.24
-              },
-              {
-                "u": 0.41,
-                "sill": 2.82,
-                "width": 1.16,
-                "height": 1.2,
-                "kind": "window",
-                "frame": 0.1,
-                "bars": 5,
-                "depth": 0.24
-              },
-              {
-                "u": 0.74,
-                "sill": 0.37,
-                "width": 1.16,
-                "height": 2.18,
-                "kind": "door",
-                "frame": 0.1,
-                "bars": 0,
-                "depth": 0.24
-              },
-              {
-                "u": 0.86,
-                "sill": 2.86,
-                "width": 1.03,
-                "height": 1.12,
-                "kind": "window",
-                "frame": 0.1,
-                "bars": 5,
-                "depth": 0.24
-              }
-            ]
-          },
           {
             "edge": 0,
             "openings": [
               {
-                "u": 0.72,
-                "sill": 1.01,
-                "width": 0.45,
-                "height": 0.78,
+                "u": 0.69,
+                "sill": 2.19,
+                "width": 0.51,
+                "height": 0.73,
                 "kind": "window",
-                "frame": 0.045,
                 "bars": 3,
+                "frame": 0.045,
+                "depth": 0.24
+              },
+              {
+                "u": 0.9,
+                "sill": 2.07,
+                "width": 0.5,
+                "height": 0.75,
+                "kind": "window",
+                "bars": 3,
+                "frame": 0.045,
                 "depth": 0.24
               }
             ]
@@ -244,29 +214,308 @@
             "edge": 3,
             "openings": [
               {
-                "u": 0.27,
-                "sill": 2.06,
-                "width": 0.53,
-                "height": 0.85,
-                "kind": "window",
-                "frame": 0.1,
-                "bars": 3,
-                "depth": 0.24
-              },
+                "u": 0.5,
+                "sill": 0.015,
+                "width": 1.9,
+                "height": 2.45,
+                "kind": "door",
+                "bars": 11,
+                "frame": 0.16,
+                "depth": 0.28
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Espadaña",
+        "ring": [
+          [
+            -0.28620678,
+            39.6875077
+          ],
+          [
+            -0.2861729,
+            39.68749271
+          ],
+          [
+            -0.28615349,
+            39.68751888
+          ],
+          [
+            -0.28618737,
+            39.68753388
+          ]
+        ],
+        "coordinate": [
+          -0.28618879,
+          39.68750171
+        ],
+        "wall": "#e2dfd2",
+        "roof": "belfry",
+        "height": 6.7,
+        "slot": 0.43,
+        "bellDiameter": 0.3,
+        "facades": [
+          {
+            "edge": 0,
+            "openings": [
               {
-                "u": 0.69,
-                "sill": 1.89,
-                "width": 0.61,
-                "height": 0.83,
+                "u": 0.51,
+                "sill": -0.14,
+                "width": 0.55,
+                "height": 0.72,
                 "kind": "window",
-                "frame": 0.1,
-                "bars": 4,
+                "bars": 3,
+                "frame": 0.043,
                 "depth": 0.24
               }
             ]
           }
         ]
+      },
+      {
+        "label": "Casa del ermitaño",
+        "ring": [
+          [
+            -0.28617215,
+            39.68749373
+          ],
+          [
+            -0.28607325,
+            39.68744995
+          ],
+          [
+            -0.28604561,
+            39.68748722
+          ],
+          [
+            -0.28614451,
+            39.68753099
+          ]
+        ],
+        "coordinate": [
+          -0.28611095,
+          39.68749113
+        ],
+        "wall": "#e1ddd1",
+        "cover": "#b79a7f",
+        "roof": "shed",
+        "height": 3.96,
+        "rise": 2.46,
+        "facades": [
+          {
+            "edge": 0,
+            "openings": [
+              {
+                "u": 0.15,
+                "sill": 1.93,
+                "width": 1.04,
+                "height": 1.1,
+                "kind": "window",
+                "bars": 5,
+                "frame": 0.06,
+                "depth": 0.24
+              },
+              {
+                "u": 0.175,
+                "sill": -0.36,
+                "width": 0.47,
+                "height": 0.69,
+                "kind": "window",
+                "bars": 3,
+                "frame": 0.055,
+                "depth": 0.24
+              },
+              {
+                "u": 0.62,
+                "sill": 2.02,
+                "width": 0.68,
+                "height": 1.02,
+                "kind": "window",
+                "bars": 4,
+                "frame": 0.05,
+                "depth": 0.24
+              },
+              {
+                "u": 0.57,
+                "sill": -2.06,
+                "width": 1.02,
+                "height": 2.05,
+                "kind": "door",
+                "bars": 0,
+                "frame": 0.055,
+                "depth": 0.24
+              },
+              {
+                "u": 0.84,
+                "sill": -0.28,
+                "width": 0.49,
+                "height": 0.59,
+                "kind": "window",
+                "bars": 3,
+                "frame": 0.05,
+                "depth": 0.24
+              }
+            ]
+          },
+          {
+            "edge": 1,
+            "openings": [
+              {
+                "u": 0.46,
+                "sill": 2.23,
+                "width": 0.66,
+                "height": 0.97,
+                "kind": "window",
+                "bars": 4,
+                "frame": 0.07,
+                "depth": 0.24
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Patio",
+        "ring": [
+          [
+            -0.28615041,
+            39.68758372
+          ],
+          [
+            -0.28606115,
+            39.68754017
+          ],
+          [
+            -0.28598151,
+            39.68749361
+          ],
+          [
+            -0.28602086,
+            39.68742967
+          ],
+          [
+            -0.28607325,
+            39.68744995
+          ],
+          [
+            -0.28604561,
+            39.68748722
+          ],
+          [
+            -0.28614451,
+            39.68753099
+          ],
+          [
+            -0.28615349,
+            39.68751888
+          ],
+          [
+            -0.28618737,
+            39.68753388
+          ]
+        ],
+        "wall": "#c5b99d"
+      },
+      {
+        "label": "Explanada",
+        "ring": [
+          [
+            -0.28642193,
+            39.68760065
+          ],
+          [
+            -0.28630867,
+            39.68755052
+          ],
+          [
+            -0.28625044,
+            39.68762904
+          ],
+          [
+            -0.2863637,
+            39.68767917
+          ]
+        ],
+        "wall": "#ceb893"
       }
+    ],
+    "planting": [
+      [
+        [
+          -0.28659279,
+          39.68760209
+        ],
+        [
+          -0.28603661,
+          39.6873559
+        ],
+        [
+          -0.28591379,
+          39.68752154
+        ],
+        [
+          -0.28646997,
+          39.68776772
+        ]
+      ]
+    ],
+    "paths": [
+      [
+        [
+          -0.28658837,
+          39.68766239
+        ],
+        [
+          -0.28648034,
+          39.68759071
+        ],
+        [
+          -0.28641709,
+          39.68754922
+        ],
+        [
+          -0.28628491,
+          39.68748656
+        ],
+        [
+          -0.28619508,
+          39.68745012
+        ],
+        [
+          -0.28609839,
+          39.68741749
+        ],
+        [
+          -0.28600938,
+          39.68739262
+        ],
+        [
+          -0.28596545,
+          39.68737941
+        ],
+        [
+          -0.28601941,
+          39.68735555
+        ],
+        [
+          -0.2861589,
+          39.687354
+        ],
+        [
+          -0.28633295,
+          39.68735113
+        ],
+        [
+          -0.28647776,
+          39.68737683
+        ],
+        [
+          -0.28659777,
+          39.68739612
+        ]
+      ]
     ]
   }
 }

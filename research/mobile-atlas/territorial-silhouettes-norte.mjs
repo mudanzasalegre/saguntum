@@ -134,8 +134,20 @@ if(!before){
    const across=(u,y)=>{const q=s=>grid.world(a[0]+(b[0]-a[0])*u+nx*s,a[1]+(b[1]-a[1])*u+nz*s),P=q(.37),Q=q(-.37);
     return ray(m,[P.x,eave+y,P.z],[Q.x,eave+y,Q.z]).length;};
    assert(across(.14,.20)>0);assert.equal(across(.14,.70),0);assert(across(.045,.70)>0);
-   const masia=grid.world(...plane(record.model.parts[1].coordinate));assert.equal(down(m,masia).length,0,'no replacement conjectural masía');
-   rep.checks[name]={...rep.checks[name],parapetTop:top,openGap:true,masiaUncovered:true};
+   // The measured farmstead and cistern now have their own municipal
+   // elevations. Keep the unbuilt bancal between them completely clear.
+   const [,house,water]=record.model.parts;
+   const sample=(part,t)=>{
+    const [a,b,c,d]=part.ring.map(plane);
+    const v=a.map((x,j)=>.5*((x+b[j])*(1-t)+(c[j]+d[j])*t));
+    return down(m,grid.world(...v))[0].point.y;
+   };
+   const pitch=sample(house,.9)-sample(house,.1);
+   assert(Math.abs(pitch-.8*house.rise)<.005);
+   for(const t of [.1,.9])assert(Math.abs(sample(water,.5)-sample(water,t)-.8*water.rise)<.005);
+   const bancal=plane(house.coordinate).map((a,i)=>(a+plane(water.coordinate)[i])/2);
+   assert.equal(down(m,grid.world(...bancal)).length,0,'uncovered field');
+   rep.checks[name]={...rep.checks[name],parapetTop:top,openGap:true,housePitch:pitch,waterRidge:sample(water,.5)};
   }
  }
  const original=readFileSync(new URL('js/territory-heritage-silhouettes.js',dist)),newModule=readFileSync(overlay);

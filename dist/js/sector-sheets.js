@@ -19,3 +19,7 @@ export const sectorSheets={
   'ribera':[6910,-463,136,102],
   'puig':[4162,-483,160,120]
 };
+export const visitSheets={
+  'ermita-sant-cristofol':[2658,-1650,126,112],
+  'alqueria-aigua-fresca':[4250,-1710,185,173]
+};

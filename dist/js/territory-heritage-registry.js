@@ -70,18 +70,22 @@ export function atlasRegisteredScenes(){
   },
   ids(){return records.map(r=>r.id);},
   visit(id){return active.get(id)?.site?.visit;},
-  city(options,region){
+  city(options,region,include=()=>true){
    const local=records.filter(record=>record.region===region||region==='sagunto'&&!record.region);
    if(!local.length)return options;
    const {project}=options,excludeBuildingIds=new Set(options.excludeBuildingIds),exclusions=[...options.exclusions||[]];
+   const vegetationExclusions=[...options.vegetationExclusions||[]];
    for(const record of local){
+    if(include(record.id))for(const ring of record.model?.planting||[]){
+     vegetationExclusions.push(ring.map(ll=>project(...ll)));
+    }
     for(const id of record.buildingIds||[])excludeBuildingIds.add(id);
     for(const polygon of record.footprints||[record.footprint].filter(Boolean)){
      // Preserve buildings inside courtyards in the Atlas' simple ring mask.
      if(!polygon.holes?.length)exclusions.push((polygon.coordinates||polygon).map(ll=>project(...ll)));
     }
    }
-   return {...options,excludeBuildingIds,exclusions};
+   return {...options,excludeBuildingIds,exclusions,vegetationExclusions};
   },
   async build(region,options,attach,points,include=()=>true){
    for(const record of records){

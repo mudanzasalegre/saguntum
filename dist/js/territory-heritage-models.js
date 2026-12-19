@@ -256,7 +256,8 @@ export async function buildHeritageModel(id,{places,records,area,heightAt,projec
   }).filter(Boolean);
   const ids=(record.buildingIds||[]).map(normalizeBuildingId);
   const decks=new Map();
-  const model={group,claims:[{ids,rings}],relief:{cuts:[]},pavement:null,setDensity:landscapeDetail(group),
+  const green=(record.model?.planting||[]).map(toMask).filter(Boolean);
+  const model={group,claims:[{ids,rings,green}],relief:{cuts:[]},pavement:null,setDensity:landscapeDetail(group),
    setHistorical(on){site.setHistorical?.(on);},
    setVisitStop(place,stop,presentation={}){
     const data=record.guide?.stops?.find(s=>s.id===stop);
