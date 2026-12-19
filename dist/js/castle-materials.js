@@ -65,21 +65,42 @@ function galleryTexture(kind){
 }
 const TAU=2*Math.PI;
 const detailedKinds=new Set(['refectorio-tapia','refectorio-ashlar','gate-stone','gate-brick','plaster','wood','gate-timber','forum-earth','forum-gravel','forum-stone','worn-ashlar','east-masonry','san-fernando-armas-wear','east-render','east-rock','east-earth','east-concrete']);
-function detailedTexture(kind){
+// Every 512 px finish samples the same three fields at the same coordinates.
+// Keep the original double precision and interpolation order, then let the
+// caller drop the working arrays when this castle has been built.
+function castleFields(size){
+ const samples=new Map();
+ function smooth(u,v,frequency){
+  const stride=frequency+1;
+  let grid=samples.get(frequency);
+  if(!grid){
+   grid=new Float64Array(stride*stride);
+   for(let j=0;j<=frequency;j++)for(let i=0;i<=frequency;i++)
+    grid[j*stride+i]=rand(i%frequency+(j%frequency)*71);
+   samples.set(frequency,grid);
+  }
+  const x=u*frequency,y=v*frequency,i=Math.floor(x),j=Math.floor(y),fx=x-i,fy=y-j;
+  const index=(j%frequency)*stride+i%frequency;
+  const a=grid[index],b=grid[index+1],c=grid[index+stride],d=grid[index+stride+1];
+  const sx=fx*fx*(3-2*fx),sy=fy*fy*(3-2*fy);return (a+(b-a)*sx)*(1-sy)+(c+(d-c)*sx)*sy;
+ }
+ const grain=new Float64Array(size*size),weather=new Float64Array(size*size),fine=new Float64Array(size*size);
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  const k=x+y*size;
+  grain[k]=rand(k);weather[k]=smooth(x/size,y/size,8);fine[k]=smooth(x/size,y/size,48);
+ }
+ return {grain,weather,fine,smooth};
+}
+function detailedTexture(kind,batch){
  const size=512,pixels=new Uint8Array(size*size*4),masonry=kind==='gate-stone'||kind==='forum-stone'||kind==='east-masonry'||kind==='san-fernando-armas-wear';
  const cols=14,rows=12,cells=[];
  if(masonry)for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
   const seed=row*83+col*17;
   cells.push({x:(col+.24+rand(seed)*.51)/cols,y:(row+.22+rand(seed+7)*.55)/rows,tone:.76+rand(seed+19)*.15});
  }
- const smooth=(u,v,frequency)=>{
-  const x=u*frequency,y=v*frequency,i=Math.floor(x),j=Math.floor(y),fx=x-i,fy=y-j;
-  const a=rand(mod(i,frequency)+mod(j,frequency)*71),b=rand(mod(i+1,frequency)+mod(j,frequency)*71);
-  const c=rand(mod(i,frequency)+mod(j+1,frequency)*71),d=rand(mod(i+1,frequency)+mod(j+1,frequency)*71);
-  const sx=fx*fx*(3-2*fx),sy=fy*fy*(3-2*fy);return (a+(b-a)*sx)*(1-sy)+(c+(d-c)*sx)*sy;
- };
+ const fields=batch.fields??=castleFields(size),smooth=fields.smooth;
  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
-  const u=x/size,v=y/size,grain=rand(x+y*size),weather=smooth(u,v,8),fine=smooth(u,v,48);
+  const u=x/size,v=y/size,k=x+y*size,grain=fields.grain[k],weather=fields.weather[k],fine=fields.fine[k];
   let value=.87,red=1,green=.995,blue=.98;
   if(masonry){
    const gx=Math.floor(u*cols),gy=Math.floor(v*rows);let d1=Infinity,d2=Infinity,tone=.82;
@@ -164,7 +185,7 @@ function detailedTexture(kind){
  return texture;
 }
 
-export function createCastleTexture(kind){
+export function createCastleTexture(kind,batch={}){
  if(kind==='san-fernando-cover-render'){
   // Fine, low-contrast surface for the pale wall only. The two traces are
   // on the mesh, so they do not recur each time this material repeats.
@@ -207,14 +228,14 @@ export function createCastleTexture(kind){
   texture.generateMipmaps=true;texture.needsUpdate=true;return texture;
  }
 
- if(kind===ANTIQUARIUM_JAMB_FINISH.key)return muteAntiquariumJamb(detailedTexture('gate-brick'));
+ if(kind===ANTIQUARIUM_JAMB_FINISH.key)return muteAntiquariumJamb(detailedTexture('gate-brick',batch));
  if(kind===ANTIQUARIUM_PLAZA_FABRIC.key)return makeAntiquariumPlazaFabric(THREE);
  if(kind===ANTIQUARIUM_WINDOW_TIMBER.key)return galleryTexture('gallery-timber');
  if(kind===ANTIQUARIUM_SOFFIT.key)return makeAntiquariumSoffit(THREE);
  if(kind===ANTIQUARIUM_REAR_FABRIC.key)return makeAntiquariumRearFabric(THREE);
  if(kind===TELEGRAPH_MASONRY.key)return makeTelegraphMasonry(THREE);
  if(kind===ALMENARA_HALL)return makeAlmenaraHallTexture(THREE);
- if(kind===ALMENARA_RENDER)return finishAlmenaraNorthRender(detailedTexture('east-render'));
+ if(kind===ALMENARA_RENDER)return finishAlmenaraNorthRender(detailedTexture('east-render',batch));
  if(kind===EST_TAPIA.key)return makeEstudiantesTapiaTexture(THREE);
  if(kind===MONEDA_PLINTH.key)return makeMonedaPlinthTexture(THREE);
  if(kind===MUSEUM_EAST_COAT.key)return makeMuseumEastCoat(THREE);
@@ -222,7 +243,7 @@ export function createCastleTexture(kind){
  if(kind===MUSEUM_PORCH_WALL.key)return makeMuseumPorchWall(THREE);
  if(kind===SAN_FERNANDO_TRACK.key)return makeSanFernandoTrackTexture(THREE);
  if(galleryPatterns[kind])return galleryTexture(kind);
- if(detailedKinds.has(kind))return detailedTexture(kind);
+ if(detailedKinds.has(kind))return detailedTexture(kind,batch);
  const width=256,height=256,data=new Uint8Array(width*height*4);
  const rubble=kind==='stone'||kind==='rubble';
  // A wrapped, jittered field gives small irregular stones and uneven courses.
