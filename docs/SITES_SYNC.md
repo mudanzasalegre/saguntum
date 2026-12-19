@@ -1,5 +1,23 @@
 # Sincronización de Sites a GitHub
 
+## Agua Fresca, Sant Cristòfol y arranque del Atlas · 19 de diciembre de 2026
+
+[Abrir el Atlas](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) · [El norte de Sagunto](sagunto-norte/README.md) · [Calles y fachadas](edificios/a-pie/README.md) · [Mediciones de carga](edificios/arranque.md)
+
+La Alquería del Agua Fresca y Sant Cristòfol tienen nuevos edificios, terreno, visitas y cámaras en los dos visores. Se han completado portales, arbolado, aceras y calzada en Ciudad Dormida, los patios de la Gola y los encuentros de pavimentos en Grau Vell. Esta edición integra la recopilación hasta `47b92bc6`.
+
+Se revisaron las 37 visitas en cada visor en escritorio y en perfiles emulados de móvil y tableta. Se comprobó el contenido de 213 archivos en el dominio público y se abrieron allí seis vistas del Atlas y seis visitas del Simulador, incluidas Santa María, el Teatro, la Glorieta y el Calvario. Las pruebas de apertura en frío, geometría, pasos y colisiones se detallan en las guías.
+
+| Registro | Valor |
+| --- | --- |
+| Versión de Sites | 81 · `appgprj_6afeb5aaef8c8191b0062318fb3a24f1~appgver_c2dc48df589c81919a0431c1c689d8a7` |
+| Despliegue | `appgdep_6b26f2e5c5688191937aa267882bd465` · `succeeded` |
+| Fuente de Sites | `61da790b3b79a0ea01ca401e6cc24de91b716800` |
+| Aplicación probada | [6f4c975](https://github.com/mudanzasalegre/saguntum/commit/6f4c975e38699bc430b5868bca2abcf8609112e3) |
+| Árbol de `dist/` | `9e681f2375a98fcf6d88cdf3cac110cdc8370e91` |
+| Inventario de la aplicación | 2.880 archivos · 265.165.579 bytes · SHA-256 `5b8b445821b7b649515a1444616869649f48981f859d0b6aaa05343a44210b8f` |
+| Paquete de Sites, incluida la configuración | 2.881 archivos · 267.386.880 bytes · `sha256:145b782bfeef7d9cf3b87b1a52f354176291e1ed87eab3a65f623e28d459ed9f` |
+
 ## Fuentes de Cavallers en Santa María · 19 de diciembre de 2026
 
 [Abrir el Atlas](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) · [Carrer dels Cavallers](https://saguntum-atlas-3d.monmode.chatgpt.site/#santa-maria/santa-maria-cavallers) · [Ermita de San Miguel](edificios/sant-miquel.md)
