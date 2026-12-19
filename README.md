@@ -1,6 +1,10 @@
 # SAGUNTUM · Atlas vivo
 
-Atlas patrimonial y paisajístico de Sagunto, Puerto de Sagunto y su costa en Three.js, con **34 lugares explorables** sobre cartografía real. Reúne monumentos, arqueología, memoria industrial, costa y paisajes en seis ámbitos territoriales, con visitas documentadas y vistas históricas.
+Atlas patrimonial y paisajístico de Sagunto, Puerto de Sagunto y su costa en Three.js, con **37 lugares explorables** sobre cartografía real. Reúne monumentos, arqueología, memoria industrial, costa y paisajes en seis ámbitos territoriales, con visitas documentadas y vistas históricas.
+
+[Abrir el Atlas](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) · [Ciudad Dormida](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/ciudad-dormida) · [Santa Anna](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/santa-anna) · [El carrer de la Gola](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/la-gola)
+
+En **Sectores** puedes explorar 18 vistas de detalle, cambiar entre cámara cercana y aérea y comparar la maqueta con la ortofoto. El Simulador permite recorrer 501 sectores de 500 m. [Ver comparativas, cobertura y fuentes de los edificios](docs/edificios/README.md).
 
 [Caserío de Sagunto · comparativas de fachadas y cubiertas, controles y resolución](docs/caserio-sagunto/README.md)
 
