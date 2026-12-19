@@ -14,6 +14,12 @@ Es un edificio de la capa urbana. El Atlas conserva sus 37 visitas, las paradas,
 - La planta se apoya en la parte catastral `cat-3758309YJ3935H_part1-0`, presente en la [cartografía del Atlas](../../dist/assets/data/cartography.json) y el [sector 7_-2](../../dist/assets/territory/b/7_-2.json). La fachada mide unos 7,74 m entre los extremos ETRS89 / UTM 30N (733615,43 m E, 4395680,59 m N) y (733622,43 m E, 4395677,29 m N). La ubicación se ha contrastado con la [ortofoto ICV de 2025](../../dist/assets/territory/edificios/carrer-major.jpg), con [procedencia y licencia](../../research/regional-buildings/sheets.json).
 - El modelo de superficies del ICV de 2015 en la hoja 0668 sirve de referencia para el volumen. Las alturas de la cúpula, el campanario y los remates son aproximadas. El pavimento sigue el relieve de cada visor. Es una reconstrucción visual a escala de calle, sin precisión de levantamiento arquitectónico.
 
+## La esquina en los dos visores
+
+| Atlas | Simulador | Cubierta desde el Atlas |
+| --- | --- | --- |
+| [![Vista de la portada y el reloj de sol](sant-miquel/atlas.png)](sant-miquel/atlas.png) | [![Vista desde el encuentro de las dos calles](sant-miquel/simulador.png)](sant-miquel/simulador.png) | [![Tejado, cruz y espadaña](sant-miquel/aerea.png)](sant-miquel/aerea.png) |
+
 ## Verificación
 
 La [geometría común](../../dist/js/sagunto-sant-miquel.js) sustituye exclusivamente la parcela indicada. El Simulador conserva su contorno de colisión y retira también las fachadas genéricas cercanas de esa parcela. El móvil usa menos subdivisiones y conserva la volumetría, los huecos y las pinturas.

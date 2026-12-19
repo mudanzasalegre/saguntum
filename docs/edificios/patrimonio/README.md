@@ -1,5 +1,7 @@
 # SAGUNTUM · Los modelos en la vista libre
 
+En un teléfono, consulta la [comparativa de Sagunto y el Puerto](movil/README.md). Incluye el funcionamiento del Simulador.
+
 [Ver la ciudad](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) · [Prueba de los seis ámbitos y sus 37 visitas](../../../research/mobile-atlas/heritage-fidelity.mjs)
 
 En la versión 75, al abrir Sagunto en ordenador o tableta, la escena de partida usaba una malla de distancia para 20 de sus 21 lugares. Al acercarse con el ratón, sin abrir la ficha, seguía viéndose esa malla. La manzana genérica cubría incluso la iglesia. Las visitas directas activaban el modelo detallado, lo que ocultaba el problema durante las pruebas de navegación.

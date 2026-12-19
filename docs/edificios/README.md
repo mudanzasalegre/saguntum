@@ -8,6 +8,8 @@ En un teléfono, la guía ligera ofrece los mismos 18 recortes y acceso a los do
 
 En Carrer Major puedes girar hacia el oeste para ver la [Ermita de San Miguel](sant-miquel.md) en su esquina. Forma parte del callejero de ambos visores.
 
+Compara el zoom libre en [ordenador y tableta](patrimonio/README.md) y en [teléfono](patrimonio/movil/README.md) antes y después de recuperar los exteriores.
+
 ### Recorrer los sectores en el móvil
 
 | Elige una vista | Acércate a la calle | Abre la cuadrícula |
