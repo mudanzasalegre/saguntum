@@ -32,3 +32,9 @@ En un segundo ensayo se refina sólo la ventana local x −475…−452 / z 241�
 - **Pendiente crítica:** la grava en t−4 también sube 0,488 m respecto al clásico móvil de base; sigue 0,443 m por debajo del territorial. No declarar firme, recorrido o posición de cámara invariantes. Comprobar continuidad del firme, puerta de foso y cambio vista/plano de la visita con el candidato exacto en WebKit; antes/después de la misma pose, teléfono y escritorio. Evitar integrarlo hasta que pase esas pruebas y no se formen bordes nuevos.
 
 No se cambia el modelo distribuido. La variante local sólo se estudiará con el Atlas clásico móvil en navegador y un control del paso; no se ha validado en un teléfono físico ni altera el Atlas progresivo o Simulador.
+
+## Comprobación posterior del firme
+
+En el primer metro del brazo sur, cuatro intervalos de unos 24 cm empeoran con el refinamiento inicial. El más acusado pasa de −3,8 a **+38,9 cm** entre sus extremos. Las dos sondas siguen tocando grava: no desaparece ninguna pieza, pero el relieve muestreado debajo de ella cambia y concentra la pendiente. Los cuatro casos pertenecen a la misma celda del Atlas clásico móvil (x −486…−462, z 245…247,5 de su marco local).
+
+Se ensayó otra ventana que no toca esa celda, empezando en z = 247,5. Los **909 intervalos** de los bordes interiores y del centro conservan su cota; sólo dos de 1.585 sondas exteriores cambian más de un milímetro y el máximo es 2,24 cm. Recupera parte de la altura digital del muro (162,417 m en el testigo frente a 162,070 m de base y 163,130 m en territorial), a coste de 574 vértices más. El retorno sigue visualmente sin comprobar: WebKit cerró la prueba de arranque del Atlas clásico móvil antes de mostrar imagen. Se retienen las dos variantes, sin cambiar firme ni muro. [Resumen CPU](visita16-occidente-firme-cpu.json).
