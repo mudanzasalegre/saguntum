@@ -1,0 +1,173 @@
+{
+  "sha": "3d13085897126e88394766fcaff7c229b3c1844e",
+  "ruins": [
+    {
+      "id": "ruin-733215261",
+      "polygon": [
+        {
+          "x": 231.52121447714552,
+          "z": 293.37272800029154
+        },
+        {
+          "x": 236.5760757635111,
+          "z": 297.6251520001543
+        },
+        {
+          "x": 233.47461849967314,
+          "z": 301.30984400050124
+        },
+        {
+          "x": 228.76245967339585,
+          "z": 296.5898759999206
+        }
+      ],
+      "floorY": 136.39571331430466,
+      "roof": false,
+      "functionAssigned": false,
+      "probableAssociation": "cistern beneath Torre Quadrada / Colomer, Civera no.8; identification not established",
+      "profile": "unequal masonry returns, broken front and interior lining; no copied pair of SE-curtain windows",
+      "source": "current mapped footprint; comparative Civera description, elevations approximate",
+      "poly": [
+        [
+          733690.501,
+          4395386.927
+        ],
+        [
+          733695.69,
+          4395382.84
+        ],
+        [
+          733692.697,
+          4395379.072
+        ],
+        [
+          733687.836,
+          4395383.635
+        ]
+      ],
+      "lengths": [
+        6.606,
+        4.816,
+        6.67,
+        4.238
+      ]
+    },
+    {
+      "id": "ruin-733215262",
+      "polygon": [
+        {
+          "x": 218.7555478386907,
+          "z": 292.30405600045856
+        },
+        {
+          "x": 222.81657199078734,
+          "z": 288.9644560001895
+        },
+        {
+          "x": 226.8690285813862,
+          "z": 293.88479999994786
+        },
+        {
+          "x": 224.15311158514936,
+          "z": 296.13346400012375
+        },
+        {
+          "x": 222.57668026872506,
+          "z": 294.20762800055655
+        },
+        {
+          "x": 221.23157311286047,
+          "z": 295.3208280001189
+        }
+      ],
+      "floorY": 136.30078900320592,
+      "roof": false,
+      "functionAssigned": false,
+      "probableAssociation": "adjoining cistern described by Civera no.9, northwest of the tower; current footprint association approximate",
+      "profile": "two unequal open bodies and a modest interpretive internal arch; no gable or restored roof",
+      "source": "Civera 2007 p174, approximate association with mapped shell; not a photogrammetric reconstruction",
+      "poly": [
+        [
+          733677.687,
+          4395387.605
+        ],
+        [
+          733681.652,
+          4395391.059
+        ],
+        [
+          733685.858,
+          4395386.275
+        ],
+        [
+          733683.207,
+          4395383.95
+        ],
+        [
+          733681.57,
+          4395385.823
+        ],
+        [
+          733680.257,
+          4395384.672
+        ]
+      ],
+      "lengths": [
+        5.258,
+        6.374,
+        3.526,
+        2.489,
+        1.746,
+        3.903
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "building": "ruin-733215262",
+      "kind": "interpretive-internal-arch",
+      "center": [
+        223.22142696904447,
+        137.05578900320592,
+        292.8460864386878
+      ],
+      "width": 1.35,
+      "height": 1.47,
+      "physical": true,
+      "photographicEstimate": false,
+      "interpretive": true,
+      "source": "Civera 2007, approximate association with the mapped shell",
+      "utm": [
+        733682.175,
+        4395387.2
+      ]
+    }
+  ],
+  "comps": [
+    {
+      "c": "ruin-733215261-floor",
+      "m": "east-earth",
+      "tri": 2
+    },
+    {
+      "c": "ruin-733215261",
+      "m": "east-masonry",
+      "tri": 174
+    },
+    {
+      "c": "ruin-733215261",
+      "m": "east-render",
+      "tri": 40
+    },
+    {
+      "c": "ruin-733215262-floor",
+      "m": "east-earth",
+      "tri": 4
+    },
+    {
+      "c": "ruin-733215262",
+      "m": "east-masonry",
+      "tri": 344
+    }
+  ]
+}
