@@ -1127,8 +1127,8 @@
         -0.2791034,
         39.67918889
       ],
-      "intro": "Acércate desde la nave lateral a una capilla, manteniendo la cubierta sobre la cabeza. La abertura del arco permite reconocer un espacio más recogido dentro de un conjunto continuo. Compara su escala con el pasillo y con la nave central.",
-      "narrative": "Acércate desde la nave lateral a una capilla, manteniendo la cubierta sobre la cabeza. La abertura del arco permite reconocer un espacio más recogido dentro de un conjunto continuo. Compara su escala con el pasillo y con la nave central.",
+      "intro": "La vista virtual se abre en la nave lateral, frente al arco de una capilla. Compara su escala con la nave central. Para ver la cenefa y los dos peldaños de la capilla junto al portón norte, abre la foto 272 desde «Fotografías y fuentes». El umbral queda fuera de este encuadre.",
+      "narrative": "La vista virtual se abre en la nave lateral, frente al arco de una capilla. Compara su escala con la nave central. Para ver la cenefa y los dos peldaños de la capilla junto al portón norte, abre la foto 272 desde «Fotografías y fuentes». El umbral queda fuera de este encuadre.",
       "facts": [
         {
           "text": "Las capillas se sitúan entre los contrafuertes de los muros laterales.",
@@ -1175,7 +1175,7 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Observa el espesor del arco, los muros entre capillas y la altura de la bóveda. Gira hacia la cabecera para encontrar la cenefa y los dos peldaños de la capilla junto al portón norte. Vuelve después hacia los pies para localizar las soluciones de época moderna.",
+      "lookFor": "Observa el espesor del arco, la separación entre capillas y la altura de la bóveda. En «Ver las capillas del Evangelio y su umbral», la foto 272 muestra también las losetas pequeñas en damero.",
       "modelNote": "La cámara observa un ámbito de la secuencia de capillas. No asigna todas las advocaciones a lugares sin comprobación; los altares e imágenes se omiten cuando falta documentación espacial suficiente. El estudio 3D del retablo se abre por separado: las fotos no sitúan su muro con precisión ni permiten levantar la planta de la capilla. Los escalones y la cenefa del recinto junto al portón norte se ajustan visualmente a las fotos: no se conocen su altura ni despiece exactos.",
       "sourceIds": [
         "sm-turismo",
