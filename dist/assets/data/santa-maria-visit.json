@@ -1507,11 +1507,19 @@
             "sm-crist-rei-1948"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "La ficha municipal sitúa al pie de la torre el Banc de les Mentides, un banco de piedra conocido como lugar de reunión y conversación.",
+          "sourceIds": [
+            "sm-xiuxiueig-banc"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "En el hueco sobre el reloj, busca el yugo de madera roja con herrajes oscuros. En el frente que mira al Calvari, el bronce de Crist Rei es más pequeño. El Cimboriet queda aparte, arriba, en el remate de hierro.",
-      "modelNote": "La altura general procede de bibliografía histórica. El yugo de la plaza se ajusta a la fotografía; el bronce de Crist Rei usa dimensiones publicadas. El resto de ubicaciones y tamaños no se dan por medidos. Las vistas son exteriores, no permiten afirmar un acceso físico por las escaleras.",
+      "modelNote": "La altura general procede de bibliografía histórica. El yugo de la plaza se ajusta a la fotografía; el bronce de Crist Rei usa dimensiones publicadas. El resto de ubicaciones y tamaños no se dan por medidos. Las vistas son exteriores, no permiten afirmar un acceso físico por las escaleras. No se ha reconstruido la forma del Banc de les Mentides.",
       "sourceIds": [
+        "sm-xiuxiueig-banc",
         "sm-campaners",
         "sm-campanas",
         "sm-crist-rei-1948"
@@ -1583,6 +1591,11 @@
             "label": "Consultar las medidas y fotografías de Crist Rei",
             "url": "https://campaners.com/php/campana1.php?numer=1788",
             "note": "Campaners de la Catedral de València, ficha 1788. Son medidas del bronce, no de la fábrica del vano."
+          },
+          {
+            "label": "Leer la historia del Banc de les Mentides",
+            "url": "https://aytosagunto.es/es/ayuntamiento/areas-y-servicios/cultura-y-educacion/campus-abierto-a-la-ciudadania/proyecto-xiuxiueig/esglesia-arxiprestal-de-santa-maria/",
+            "note": "Proyecto municipal Xiuxiueig. Los vecinos se reunían al pie del campanario para conversar; la ficha describe el uso y la tradición, no mide el banco."
           },
           {
             "label": "Ver «Cabecera y torre»",
@@ -2223,6 +2236,17 @@
       "locator": "Ficha de torre 376; descripción material, reconstrucción y referencia a Sarthou Carreres",
       "note": "La altura de 58 m es una medida histórica publicada; no procede de una medición nueva del proyecto.",
       "accessed": "2026-11-19"
+    },
+    {
+      "id": "sm-xiuxiueig-banc",
+      "title": "Església Arxiprestal de Santa María · projecte Xiuxiueig",
+      "author": "Ayuntamiento de Sagunto",
+      "url": "https://aytosagunto.es/es/ayuntamiento/areas-y-servicios/cultura-y-educacion/campus-abierto-a-la-ciudadania/proyecto-xiuxiueig/esglesia-arxiprestal-de-santa-maria/",
+      "type": "ficha municipal de memoria local",
+      "year": null,
+      "locator": "Texto sobre el banco de piedra al pie del campanario y sus usos como punto de reunión",
+      "note": "Documenta el nombre y el uso del lugar; no fija su frente, sus extremos ni las dimensiones del asiento.",
+      "accessed": "2026-12-19"
     },
     {
       "id": "sm-crist-rei-1948",
