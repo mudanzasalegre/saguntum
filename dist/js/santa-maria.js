@@ -314,7 +314,7 @@ class Batch{
    const uv=arr.lowerShellFaceUV?new Float32Array(arr.u.length).fill(.75):arr.u;
    if(arr.lowerShellFaceUV)for(const[i,u,v]of arr.lowerShellFaceUV){uv[i]=u;uv[i+1]=v;}
    const g=new THREE.BufferGeometry();for(const[name,a,size]of[['position',arr.p,3],['normal',arr.n,3],['uv',uv,2],['color',arr.c,3]])g.setAttribute(name,new THREE.Float32BufferAttribute(a,size));g.computeBoundingBox();g.computeBoundingSphere();
-   const mesh=new THREE.Mesh(g,m);mesh.name='Santa María · '+component+' · '+kind;mesh.castShadow=component!=='marca-sagrari-abside'&&kind!=='glass'&&kind!=='vidrioPilar'&&kind!=='orlaAltar'&&kind!=='panoMediodia'&&kind!=='juntaMediodia'&&!innerGlass;mesh.receiveShadow=!innerGlass;
+   const mesh=new THREE.Mesh(g,m);mesh.name='Santa María · '+component+' · '+kind;mesh.castShadow=component!=='marca-sagrari-abside'&&!(component==='campanario-base'&&kind==='vidrioNorteBajo')&&kind!=='glass'&&kind!=='vidrioPilar'&&kind!=='orlaAltar'&&kind!=='panoMediodia'&&kind!=='juntaMediodia'&&!innerGlass;mesh.receiveShadow=!innerGlass;
    mesh.userData={santaMariaFabric:true,component,period,materialKind:kind,baseColor:m.color.clone(),baseMap:m.map,baseEmissiveMap:m.emissiveMap,sourceKeys:['sm-cabrera-1987','sm-zaragoza-2000','sm-turismo'],dimensionStatus:'Approximate visual / plan registration; not a measured elevation'};
    group.add(mesh);materials.push(m);geometries.push(g);
   }
@@ -550,6 +550,31 @@ function evangelioTowerLancet(b,K,{x,y,z,w,h,yaw}){
  ringHead.holes.push(path(Array.from({length:36},(_,i)=>{const a=-i/36*TAU,r=w*(.149+.036*Math.cos(4*a));return[Math.cos(a)*r,Math.sin(a)*r];}),THREE.Path));
  const [px,pz]=onFace(innerX,innerZ,yaw,0,.038);
  shapeMesh(b,rim,ringHead,px,y+h-.84*w,pz,.039,yaw,.90);
+}
+// The narrow window at the foot of the tower, under the Plaça clock,
+// has one pale light with transverse joints and two vertically aligned
+// small heads (Joanbanjo 2011; photograph 224, April 2024). It is not
+// one of the openings opposite the Evangelio portal or a belfry opening.
+function campanarBaseLancet(b,K,{x,y,z,w,h,yaw}){
+ const rim=K('campanario-base','mixed','trim'),pane=K('campanario-base','mixed','vidrioNorteBajo');
+ ring(b,rim,{x,y,z,w,h,t:.18,d:.20,yaw});
+ shapeMesh(b,pane,path(arch(w-.08,h-.08)),x,y+.04,z,.018,yaw);
+ const P=(u,v,d)=>{const [xx,zz]=onFace(x,z,yaw,u*w,d);return[xx,y+v,zz];};
+// Do not change aperture, reveal depth, or outer frame. In this visual
+// reading there is no vertical mullion across the light.
+ const shoulder=h-1.6*w;
+ for(const f of [.31,.62,.97]){
+  const [xx,zz]=onFace(x,z,yaw,0,.022);
+  b.box(rim,xx,y+f*shoulder,zz,w-.096,.019,.023,yaw,.63);
+ }
+ for(const v of [shoulder,h-.91*w]){
+  // Shallow lobed shoulder, not a tracing of the stone decoration.
+  const contour=[[-.42,-.125],[-.34,.005],[-.18,.104],[-.10,.087],
+   [-.104,.202],[0,.275],[.104,.202],[.10,.087],[.18,.104],[.34,.005],[.42,-.125]];
+  const curve=new THREE.CatmullRomCurve3(contour.map(([u,f])=>new THREE.Vector3(...P(u,v+f*w,.031))));
+  const arc=new THREE.TubeGeometry(curve,22,.020*w,6,false);
+  b.geom(rim,arc,ID,.74);arc.dispose();
+ }
 }
 // The low lancet beside the southern portal aligns with the Virgen del Pilar
 // chapel in the parish account. The 2019 and 2024 photos show a single light
@@ -1788,7 +1813,7 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  // Hollow masonry base, with the medieval chapel window still within it.
  wall(b,K('campanario-base','modern','stone'),{x:tmaxX,z:tz,w:tdepth,h:17.25-towerBottom,y:towerBottom,yaw:PI/2,holes:[{u:0,w:.88,h:7.2,y:5.0-towerBottom}]});
  for(const[x,z,w,yaw]of[[tminX,tz,tdepth,-PI/2],[tx,tminZ,twid,PI],[tx,tmaxZ,twid,0]])wall(b,K('campanario-base','modern','stone'),{x,z,w,h:17.25-towerBottom,y:towerBottom,yaw});
- traceriedWindow(b,K('campanario-base','mixed','trim'),{x:tmaxX+.47,y:5,z:tz,w:.88,h:7.2,yaw:PI/2});recordOpening('ventana-base-torre',tmaxX+1.15,8,tz,PI/2,.6,4,2.6);
+ campanarBaseLancet(b,K,{x:tmaxX+.47,y:5,z:tz,w:.88,h:7.2,yaw:PI/2});recordOpening('ventana-base-torre',tmaxX+1.15,8,tz,PI/2,.6,4,2.6);
  const shaftTop=31.15,belfryTop=40.7,shaftBase=17.25;
  // Shift the documented 58 m silhouette down by the street/floor difference.
  const ty=y=>y+towerBottom;
