@@ -1,0 +1,39 @@
+{
+  "fixture": "6578b94ac511066a8578c04a08d36f0c31958fff",
+  "tests": [
+    {
+      "tag": "atlas-test-plano",
+      "steps": [
+        {
+          "place": "horno",
+          "stop": "horno-revestimiento"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-tragante"
+        }
+      ],
+      "href": "https://patrindustrialquitectonico.blogspot.com/2012/11/visita-al-horno-alto-de-puerto-de_5.html#:~:text=Tragante%2C%20por%20donde%20entraba%20la%20carga%20al%20horno.",
+      "ok": true,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "tag": "sim-test-plano",
+      "steps": [
+        {
+          "place": "horno",
+          "stop": "horno-revestimiento"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-tragante"
+        }
+      ],
+      "href": "https://patrindustrialquitectonico.blogspot.com/2012/11/visita-al-horno-alto-de-puerto-de_5.html#:~:text=Tragante%2C%20por%20donde%20entraba%20la%20carga%20al%20horno.",
+      "ok": true,
+      "missing": [],
+      "errors": []
+    }
+  ]
+}
