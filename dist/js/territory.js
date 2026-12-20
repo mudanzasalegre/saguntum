@@ -527,7 +527,7 @@ export async function openSimulator({atlasMode=false}={}){
     const vector=([x,y,z])=>{const v=local.world(x,z);return new T.Vector3(v.x,y+dy,v.z);};
     return {target:vector(sample.target),eye:vector(sample.eye),fov:sample.fov};
   }
-  function framePlace(p,move){
+  function framePlace(p,move,instant=false){
     const views=frames[p.id],which=exterior?views?.exterior:views;
     const sample=which?.[innerWidth/innerHeight<.85?'portrait':'wide'];
     $('frame').hidden=!nav||(!activeStop&&!views?.exterior);
@@ -538,7 +538,7 @@ export async function openSimulator({atlasMode=false}={}){
       const frame=cameras[p.id]?.[activeStop.id];
       if(frame){
         const pose=stopCamera(activeStop,p,{heightAt,project,aspect:innerWidth/innerHeight,frame});
-        nav.frame(pose.target,pose.eye,pose.fov,false,true);
+        nav.frame(pose.target,pose.eye,pose.fov,instant,true);
       }else nav.flyTo(activeStop.x,activeStop.z,65);
       return;
     }
@@ -565,7 +565,7 @@ export async function openSimulator({atlasMode=false}={}){
   function select(p,move=true,stopId=null){
     network?.prepareStreetMaterial();
     if(move)tourPanel?.close('selection',false);
-    const previous=selected;clear(false);panel(null,false);map.close();
+    const previous=selected,previousStop=activeStop?.id;clear(false);panel(null,false);map.close();
     activeStop=p.guide?.stops.find(s=>s.id===stopId)||null;
     focus2D=activeStop||p;
     exterior=!!activeStop&&frames[p.id]?.exterior?.stop===activeStop.id;
@@ -592,7 +592,11 @@ export async function openSimulator({atlasMode=false}={}){
       $('stop-reading').hidden=!activeStop?.intro;$('stop-reading').open=false;$('stop-note').textContent=activeStop?.intro||'';
       refreshRelatedLinks();
 
-      framePlace(p,move);
+      // The refractory viewpoint lies inside the complete vessel. An orbit
+      // interpolated through its closed shell is not part of this visit.
+      const closeFurnaceView=p.id==='horno'&&previous?.id===p.id&&previousStop&&activeStop&&previousStop!==activeStop.id&&
+        (previousStop==='horno-revestimiento'||activeStop.id==='horno-revestimiento');
+      framePlace(p,move,!!closeFurnaceView);
       const phase=requestedVisitMode(p,activeStop,presentation);status.presentationMode=phase;
       const circus=p.id==='circo',wholeCircus=circus&&phase==='historical';
       $('circo-presentation').hidden=!circus;
