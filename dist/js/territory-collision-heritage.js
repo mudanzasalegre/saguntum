@@ -64,8 +64,18 @@ function* segments(group,heightAt,includeMesh=()=>true,westStepsAt) {
   group.traverseVisible(mesh=>{
     if(mesh.isMesh&&!mesh.userData.territoryInstances&&!decoration.test(mesh.userData.materialKind||mesh.name)&&!mesh.userData.component?.startsWith('san-fernando-talud-')&&includeMesh(mesh))meshes.push(mesh);
   });
+  const rails=[];
   let count=0;
   for(const mesh of meshes){
+    // Only expressly declared panel segments on visible meshes. Use the same
+    // transform, walk radius and feet window as the generated wall sections.
+    const authored=mesh.userData.walkingRails;
+    if(Array.isArray(authored)&&!mesh.isInstancedMesh)
+      for(let j=0;j+5<authored.length;j+=6){
+        p.fromArray(authored,j).applyMatrix4(mesh.matrixWorld);
+        q.fromArray(authored,j+3).applyMatrix4(mesh.matrixWorld);
+        rails.push(p.x,p.z,p.y,q.x,q.z,q.y);
+      }
     const geometry=mesh.geometry;
     if(!geometry.boundingBox)geometry.computeBoundingBox();
     if(geometry.boundingBox.isEmpty())continue;
@@ -83,7 +93,7 @@ function* segments(group,heightAt,includeMesh=()=>true,westStepsAt) {
       }else yield* section(geometry,mesh.matrixWorld,support);
     }
   }
-  return new Float32Array(result);
+  return new Float32Array(result.concat(rails));
 }
 
 export function sampleHeritageBarriers(group,heightAt,includeMesh,westStepsAt){

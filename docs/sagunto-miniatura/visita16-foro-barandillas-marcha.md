@@ -16,3 +16,11 @@ Tres estaciones por panel, siete desviaciones de ensayo (eje y ±0,22, ±0,44 y 
 Un **ensayo**, no instalado en el visor, añadió sólo un segmento de colisión por cada panel, sin unir extremos ni cerrar el resto del perímetro. Bloqueó las 171 consultas pegadas al metal (eje y ±0,22 m) y mantuvo libres las 228 exteriores (±0,44 y ±0,85 m). Las 276 consultas al eje del firme de 2025 y a ambos lados hasta 0,50 m conservaron todas la decisión de marcha. Cada cifra describe el modelo y su prueba, no una sección topográfica. El diagnóstico no prueba por sí solo el desplazamiento del jugador con las demás capas de colisión, el Atlas clásico, Safari físico ni la apertura de un itinerario en el monumento. Se conservan el terreno, las barandillas y el recorrido; no se añade una cancela ni se interpreta un paso.
 
 [Resultado numérico de los ensayos del corredor y de las barandillas](visita16-foro-barandillas-marcha-prueba.json).
+
+## Contraste posterior en los visores
+
+Las dos barandillas dibujadas conservan su forma y ahora detienen la marcha virtual. Se añadieron 19 segmentos, uno por panel (diez al sur y nueve al este), sin unir otros extremos ni cambiar los 61.679 segmentos anteriores.
+
+La [prueba de movimiento](visita16-foro-barandillas-contraste-visores.json) cruza un panel de cada barandilla desde ambos lados en la versión anterior; con el ajuste se avanza hasta el límite y se frena sin atravesar el metal. Los dos tramos de grava usados como control siguen siendo transitables. La conducta se conserva al cambiar a Almenara y regresar con el historial. Las pruebas empezaron después de comprobar el Castillo nativo y la tesela de suelo y mobiliario activa; no se deshabilitaron otras colisiones para conseguir el resultado.
+
+Se repitieron ocho paradas en Atlas, Simulador y sus alternativas en plano con el paquete combinado. El Simulador se verificó en dos sesiones consecutivas con una parada común; el intento previo en una sola sesión terminó por cierre de WebKit, sin una causa establecida. Son pruebas en WebKit emulado, no en Safari físico, y no indican por dónde se permite entrar en el Castillo real.

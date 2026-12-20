@@ -1,0 +1,926 @@
+{
+  "base": "e06fd38056d8ff920b4d5451787e04bbcde167bd",
+  "distBase": "84a39b828e529ed31ebdcca9a0c22f6eafd40b6d",
+  "engine": "WebKit WPE emulado",
+  "patchedJsSha256": {
+    "castle.js": "7def4635dd16f46d6f8fc35768c7bf5ae12c8f52a344c376677c1b398225e39a",
+    "castle-forum-furniture.js": "d3a466c4883f98c4d4140b279c35b650280e2d524a47580ae77b64087e6457c2",
+    "territory-collision-heritage.js": "1c939cdc2b318b77c47eddcebca9d22b6ad911d57323457565127956be47e650"
+  },
+  "walk": {
+    "atlas": {
+      "A": {
+        "referencia": "e06fd38056d8ff920b4d5451787e04bbcde167bd",
+        "route": [
+          "#castle/foro",
+          "#castle/puerta-almenara",
+          "#castle/foro"
+        ],
+        "context": {
+          "viewport": {
+            "width": 375,
+            "height": 664
+          },
+          "device_scale_factor": 1,
+          "locale": "es-ES",
+          "is_mobile": true,
+          "has_touch": true,
+          "reduced_motion": "reduce",
+          "service_workers": "block"
+        },
+        "fixtureSHA256": "836a1a78a6272d92dfaa8cf358b2863bb1419f1e764d2ce311d24da121bf732e",
+        "movementHookSHA256": "b0f524192d34ff2f919b7f9e3cfc3eb4be511400324d0bb4b6ec147de31f2523",
+        "initial": [
+          {
+            "id": "foro-proteccion-sur-2025/3/-1",
+            "signedMin": -1.0716423428492812,
+            "travel": 1.9916423428492982,
+            "eye": [
+              3586.572812117319,
+              132.81,
+              -328.11579271854055
+            ]
+          },
+          {
+            "id": "foro-proteccion-sur-2025/3/1",
+            "signedMin": -1.0716423428492812,
+            "travel": 1.9916423428492982,
+            "eye": [
+              3585.9762017076864,
+              133.7272510752566,
+              -330.1743663176786
+            ]
+          },
+          {
+            "id": "foro-proteccion-este-2025/3/-1",
+            "signedMin": -1.0716423428490378,
+            "travel": 1.9916423428491854,
+            "eye": [
+              3592.5799976551702,
+              133.82999999999998,
+              -341.29397114894607
+            ]
+          },
+          {
+            "id": "foro-proteccion-este-2025/3/1",
+            "signedMin": -1.0716423428490378,
+            "travel": 1.9916423428491854,
+            "eye": [
+              3594.696155410055,
+              133.89,
+              -341.6338911401051
+            ]
+          },
+          {
+            "id": "grava/37",
+            "signedMin": null,
+            "travel": 5.59564234266543,
+            "eye": [
+              3591.2722485214226,
+              132.85999999999999,
+              -328.5748124872348
+            ]
+          },
+          {
+            "id": "grava/56",
+            "signedMin": null,
+            "travel": 5.504975675972959,
+            "eye": [
+              3595.5508039010483,
+              133.89,
+              -343.42610687827556
+            ]
+          }
+        ],
+        "returned": [
+          {
+            "id": "foro-proteccion-sur-2025/3/-1",
+            "signedMin": -1.0716423428492812,
+            "travel": 1.9916423428492982,
+            "eye": [
+              3586.572812117319,
+              132.81,
+              -328.11579271854055
+            ]
+          },
+          {
+            "id": "foro-proteccion-sur-2025/3/1",
+            "signedMin": -1.0716423428492812,
+            "travel": 1.9916423428492982,
+            "eye": [
+              3585.9762017076864,
+              133.7272510752566,
+              -330.1743663176786
+            ]
+          },
+          {
+            "id": "foro-proteccion-este-2025/3/-1",
+            "signedMin": -1.0716423428490378,
+            "travel": 1.9916423428491854,
+            "eye": [
+              3592.5799976551702,
+              133.82999999999998,
+              -341.29397114894607
+            ]
+          },
+          {
+            "id": "foro-proteccion-este-2025/3/1",
+            "signedMin": -1.0716423428490378,
+            "travel": 1.9916423428491854,
+            "eye": [
+              3594.696155410055,
+              133.89,
+              -341.6338911401051
+            ]
+          }
+        ]
+      },
+      "B": {
+        "referencia": "e06fd38056d8ff920b4d5451787e04bbcde167bd",
+        "route": [
+          "#castle/foro",
+          "#castle/puerta-almenara",
+          "#castle/foro"
+        ],
+        "context": {
+          "viewport": {
+            "width": 375,
+            "height": 664
+          },
+          "device_scale_factor": 1,
+          "locale": "es-ES",
+          "is_mobile": true,
+          "has_touch": true,
+          "reduced_motion": "reduce",
+          "service_workers": "block"
+        },
+        "fixtureSHA256": "836a1a78a6272d92dfaa8cf358b2863bb1419f1e764d2ce311d24da121bf732e",
+        "movementHookSHA256": "b0f524192d34ff2f919b7f9e3cfc3eb4be511400324d0bb4b6ec147de31f2523",
+        "initial": [
+          {
+            "id": "foro-proteccion-sur-2025/3/-1",
+            "signedMin": 0.31843941050708585,
+            "travel": 0.6015853973771753,
+            "eye": [
+              3586.191112630041,
+              133.43422257032344,
+              -329.45245371891895
+            ]
+          },
+          {
+            "id": "foro-proteccion-sur-2025/3/1",
+            "signedMin": 0.3218883796453312,
+            "travel": 0.5981127854006053,
+            "eye": [
+              3586.3629747426535,
+              133.1,
+              -328.83558482407517
+            ]
+          },
+          {
+            "id": "foro-proteccion-este-2025/3/-1",
+            "signedMin": 0.3191684572356055,
+            "travel": 0.6008550813979218,
+            "eye": [
+              3593.9540488636326,
+              133.82999999999998,
+              -341.5092993733296
+            ]
+          },
+          {
+            "id": "foro-proteccion-este-2025/3/1",
+            "signedMin": 0.32088005278305004,
+            "travel": 0.59917893262426,
+            "eye": [
+              3593.3199243921435,
+              133.82999999999998,
+              -341.4213411699263
+            ]
+          },
+          {
+            "id": "grava/37",
+            "signedMin": null,
+            "travel": 5.59564234266543,
+            "eye": [
+              3591.2722485214226,
+              132.85999999999999,
+              -328.5748124872348
+            ]
+          },
+          {
+            "id": "grava/56",
+            "signedMin": null,
+            "travel": 5.504975675972959,
+            "eye": [
+              3595.5508039010483,
+              133.89,
+              -343.42610687827556
+            ]
+          }
+        ],
+        "returned": [
+          {
+            "id": "foro-proteccion-sur-2025/3/-1",
+            "signedMin": 0.31843941050708585,
+            "travel": 0.6015853973771753,
+            "eye": [
+              3586.191112630041,
+              133.43422257032344,
+              -329.45245371891895
+            ]
+          },
+          {
+            "id": "foro-proteccion-sur-2025/3/1",
+            "signedMin": 0.3218883796453312,
+            "travel": 0.5981127854006053,
+            "eye": [
+              3586.3629747426535,
+              133.1,
+              -328.83558482407517
+            ]
+          },
+          {
+            "id": "foro-proteccion-este-2025/3/-1",
+            "signedMin": 0.3191684572356055,
+            "travel": 0.6008550813979218,
+            "eye": [
+              3593.9540488636326,
+              133.82999999999998,
+              -341.5092993733296
+            ]
+          },
+          {
+            "id": "foro-proteccion-este-2025/3/1",
+            "signedMin": 0.32088005278305004,
+            "travel": 0.59917893262426,
+            "eye": [
+              3593.3199243921435,
+              133.82999999999998,
+              -341.4213411699263
+            ]
+          }
+        ]
+      }
+    },
+    "sim": {
+      "A": {
+        "referencia": "26c6661ad6051d457eeabdadef1039eb874d55cf",
+        "route": [
+          "#simulador/castle/foro",
+          "#simulador/castle/puerta-almenara",
+          "#simulador/castle/foro"
+        ],
+        "context": {
+          "viewport": {
+            "width": 375,
+            "height": 664
+          },
+          "device_scale_factor": 1,
+          "locale": "es-ES",
+          "is_mobile": true,
+          "has_touch": true,
+          "reduced_motion": "reduce",
+          "service_workers": "block"
+        },
+        "fixtureSHA256": "836a1a78a6272d92dfaa8cf358b2863bb1419f1e764d2ce311d24da121bf732e",
+        "movementHookSHA256": "b0f524192d34ff2f919b7f9e3cfc3eb4be511400324d0bb4b6ec147de31f2523",
+        "initial": [
+          {
+            "id": "foro-proteccion-sur-2025/3/-1",
+            "signedMin": -1.0716423428492812,
+            "travel": 1.9916423428492982,
+            "eye": [
+              3586.572812117319,
+              132.81,
+              -328.11579271854055
+            ]
+          },
+          {
+            "id": "foro-proteccion-sur-2025/3/1",
+            "signedMin": -1.0716423428492812,
+            "travel": 1.9916423428492982,
+            "eye": [
+              3585.9762017076864,
+              133.7272510752566,
+              -330.1743663176786
+            ]
+          },
+          {
+            "id": "foro-proteccion-este-2025/3/-1",
+            "signedMin": -1.0716423428490378,
+            "travel": 1.9916423428491854,
+            "eye": [
+              3592.5799976551702,
+              133.82999999999998,
+              -341.29397114894607
+            ]
+          },
+          {
+            "id": "foro-proteccion-este-2025/3/1",
+            "signedMin": -1.0716423428490378,
+            "travel": 1.9916423428491854,
+            "eye": [
+              3594.696155410055,
+              133.89,
+              -341.6338911401051
+            ]
+          },
+          {
+            "id": "grava/37",
+            "signedMin": null,
+            "travel": 5.59564234266543,
+            "eye": [
+              3591.2722485214226,
+              132.85999999999999,
+              -328.5748124872348
+            ]
+          },
+          {
+            "id": "grava/56",
+            "signedMin": null,
+            "travel": 5.504975675972959,
+            "eye": [
+              3595.5508039010483,
+              133.89,
+              -343.42610687827556
+            ]
+          }
+        ],
+        "returned": [
+          {
+            "id": "foro-proteccion-sur-2025/3/-1",
+            "signedMin": -1.0716423428492812,
+            "travel": 1.9916423428492982,
+            "eye": [
+              3586.572812117319,
+              132.81,
+              -328.11579271854055
+            ]
+          },
+          {
+            "id": "foro-proteccion-sur-2025/3/1",
+            "signedMin": -1.0716423428492812,
+            "travel": 1.9916423428492982,
+            "eye": [
+              3585.9762017076864,
+              133.7272510752566,
+              -330.1743663176786
+            ]
+          },
+          {
+            "id": "foro-proteccion-este-2025/3/-1",
+            "signedMin": -1.0716423428490378,
+            "travel": 1.9916423428491854,
+            "eye": [
+              3592.5799976551702,
+              133.82999999999998,
+              -341.29397114894607
+            ]
+          },
+          {
+            "id": "foro-proteccion-este-2025/3/1",
+            "signedMin": -1.0716423428490378,
+            "travel": 1.9916423428491854,
+            "eye": [
+              3594.696155410055,
+              133.89,
+              -341.6338911401051
+            ]
+          }
+        ]
+      },
+      "B": {
+        "referencia": "26c6661ad6051d457eeabdadef1039eb874d55cf",
+        "route": [
+          "#simulador/castle/foro",
+          "#simulador/castle/puerta-almenara",
+          "#simulador/castle/foro"
+        ],
+        "context": {
+          "viewport": {
+            "width": 375,
+            "height": 664
+          },
+          "device_scale_factor": 1,
+          "locale": "es-ES",
+          "is_mobile": true,
+          "has_touch": true,
+          "reduced_motion": "reduce",
+          "service_workers": "block"
+        },
+        "fixtureSHA256": "836a1a78a6272d92dfaa8cf358b2863bb1419f1e764d2ce311d24da121bf732e",
+        "movementHookSHA256": "b0f524192d34ff2f919b7f9e3cfc3eb4be511400324d0bb4b6ec147de31f2523",
+        "initial": [
+          {
+            "id": "foro-proteccion-sur-2025/3/-1",
+            "signedMin": 0.31843941050708585,
+            "travel": 0.6015853973771753,
+            "eye": [
+              3586.191112630041,
+              133.43422257032344,
+              -329.45245371891895
+            ]
+          },
+          {
+            "id": "foro-proteccion-sur-2025/3/1",
+            "signedMin": 0.3218883796453312,
+            "travel": 0.5981127854006053,
+            "eye": [
+              3586.3629747426535,
+              133.1,
+              -328.83558482407517
+            ]
+          },
+          {
+            "id": "foro-proteccion-este-2025/3/-1",
+            "signedMin": 0.3191684572356055,
+            "travel": 0.6008550813979218,
+            "eye": [
+              3593.9540488636326,
+              133.82999999999998,
+              -341.5092993733296
+            ]
+          },
+          {
+            "id": "foro-proteccion-este-2025/3/1",
+            "signedMin": 0.32088005278305004,
+            "travel": 0.59917893262426,
+            "eye": [
+              3593.3199243921435,
+              133.82999999999998,
+              -341.4213411699263
+            ]
+          },
+          {
+            "id": "grava/37",
+            "signedMin": null,
+            "travel": 5.59564234266543,
+            "eye": [
+              3591.2722485214226,
+              132.85999999999999,
+              -328.5748124872348
+            ]
+          },
+          {
+            "id": "grava/56",
+            "signedMin": null,
+            "travel": 5.504975675972959,
+            "eye": [
+              3595.5508039010483,
+              133.89,
+              -343.42610687827556
+            ]
+          }
+        ],
+        "returned": [
+          {
+            "id": "foro-proteccion-sur-2025/3/-1",
+            "signedMin": 0.31843941050708585,
+            "travel": 0.6015853973771753,
+            "eye": [
+              3586.191112630041,
+              133.43422257032344,
+              -329.45245371891895
+            ]
+          },
+          {
+            "id": "foro-proteccion-sur-2025/3/1",
+            "signedMin": 0.3218883796453312,
+            "travel": 0.5981127854006053,
+            "eye": [
+              3586.3629747426535,
+              133.1,
+              -328.83558482407517
+            ]
+          },
+          {
+            "id": "foro-proteccion-este-2025/3/-1",
+            "signedMin": 0.3191684572356055,
+            "travel": 0.6008550813979218,
+            "eye": [
+              3593.9540488636326,
+              133.82999999999998,
+              -341.5092993733296
+            ]
+          },
+          {
+            "id": "foro-proteccion-este-2025/3/1",
+            "signedMin": 0.32088005278305004,
+            "travel": 0.59917893262426,
+            "eye": [
+              3593.3199243921435,
+              133.82999999999998,
+              -341.4213411699263
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "joint": {
+    "atlas-webgl2": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": 2622114,
+          "loaded": [
+            "plaza-mayor"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": 2376093,
+          "loaded": [
+            "berenguer"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": 1156694,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": 2391838,
+          "loaded": [
+            "theatre"
+          ],
+          "mode": "webgl2",
+          "radarLink": true,
+          "otherEraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": 1696819,
+          "loaded": [
+            "horno"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": 948573,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": 1134321,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": 1134321,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2",
+          "linkCurrent": true
+        }
+      ]
+    },
+    "sim-2d": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "radarLink": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "linkCurrent": true
+        }
+      ]
+    },
+    "atlas-2d": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "radarLink": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "linkCurrent": true
+        }
+      ]
+    },
+    "sim-webgl2": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": 813883,
+          "loaded": [
+            "plaza-mayor"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": 2402686,
+          "loaded": [
+            "berenguer"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": 706711,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": 1815323,
+          "loaded": [
+            "theatre"
+          ],
+          "mode": "webgl2",
+          "radarLink": true,
+          "otherEraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": 1707377,
+          "loaded": [
+            "horno"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": 1022737,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": 371149,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": 838977,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2",
+          "linkCurrent": true
+        }
+      ],
+      "separateBrowserSessions": [
+        {
+          "ok": true,
+          "rows": [
+            {
+              "place": "santa-maria",
+              "stop": "santa-maria-portada-sur",
+              "triangles": 813883,
+              "loaded": [
+                "plaza-mayor"
+              ],
+              "mode": "webgl2"
+            },
+            {
+              "place": "diana",
+              "stop": "diana-conjunto",
+              "triangles": 2402686,
+              "loaded": [
+                "berenguer"
+              ],
+              "mode": "webgl2"
+            },
+            {
+              "place": "castle",
+              "stop": "san-fernando",
+              "triangles": 706711,
+              "loaded": [
+                "castle"
+              ],
+              "mode": "webgl2"
+            },
+            {
+              "place": "theatre",
+              "stop": "teatro-orchestra",
+              "triangles": 1815323,
+              "loaded": [
+                "theatre"
+              ],
+              "mode": "webgl2",
+              "radarLink": true,
+              "otherEraRestored": true
+            }
+          ]
+        },
+        {
+          "ok": true,
+          "rows": [
+            {
+              "place": "theatre",
+              "stop": "teatro-orchestra",
+              "triangles": 836263,
+              "loaded": [
+                "theatre"
+              ],
+              "mode": "webgl2",
+              "radarLink": true,
+              "otherEraRestored": true
+            },
+            {
+              "place": "horno",
+              "stop": "horno-puente51",
+              "triangles": 1707377,
+              "loaded": [
+                "horno"
+              ],
+              "mode": "webgl2"
+            },
+            {
+              "place": "pantalan-paseo",
+              "stop": "pantalan-paseo-acceso",
+              "triangles": 1022737,
+              "loaded": [
+                "pantalan"
+              ],
+              "mode": "webgl2"
+            },
+            {
+              "place": "marjal-moros",
+              "stop": "ceacv",
+              "triangles": 371149,
+              "loaded": [
+                "marjal-moros"
+              ],
+              "mode": "webgl2"
+            },
+            {
+              "place": "marjal-moros",
+              "stop": "estany",
+              "triangles": 838977,
+              "loaded": [
+                "marjal-moros"
+              ],
+              "mode": "webgl2",
+              "linkCurrent": true
+            }
+          ]
+        }
+      ],
+      "previousContinuousRun": {
+        "ok": false,
+        "stops": [
+          "santa-maria-portada-sur",
+          "diana-conjunto",
+          "san-fernando"
+        ],
+        "errors": [
+          "page crashed"
+        ]
+      }
+    }
+  },
+  "cpu": {
+    "oldSegmentsExact": 61679,
+    "addedSouth": 10,
+    "addedEast": 9,
+    "geometriesExact": 452,
+    "gravelProbesExact": 276,
+    "nearMetalBlocked": 171,
+    "outsideMetalUnchanged": 228
+  }
+}
