@@ -6,4 +6,12 @@ En los tres constructores del modelo (Atlas clásico y territorio nativo y empaq
 
 ![Sondas de control sobre ejes locales, dibujo sin ortofoto](visita22-ramal-suroeste-sondas.svg)
 
-[Lecturas de las 45 sondas](visita22-ramal-suroeste-sondas.json), reproducidas por CPU con el corte `fa378a0b`. Para corregir la franja sin dejar un parche artificial, falta fijar ambos bordes exteriores hasta el giro inferior y el empalme superior mediante una imagen registrada o un plano reciente corroborado. Esta nota no cambia escena, recorridos ni accesos.
+[Lecturas de las 45 sondas](visita22-ramal-suroeste-sondas.json), reproducidas por CPU con el corte `fa378a0b`.
+
+## Dónde retoma la calzada el modelo
+
+La [ortofoto ICV de 2025, vista amplia](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&CRS=EPSG:25830&BBOX=738362,4392875,738516,4393105&WIDTH=616&HEIGHT=920&STYLES=&FORMAT=image/jpeg&LAYERS=2025PVAL0015_RGB) y [PNOA 2024 en el mismo recorte](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&CRS=EPSG:25830&BBOX=738362,4392875,738516,4393105&WIDTH=616&HEIGHT=920&STYLES=&FORMAT=image/jpeg&LAYERS=PNOA2024) dejan seguir el asfalto desde la rotonda del Horno hasta el enlace curvo que conduce a la segunda rotonda. Las marcas junto al árbol no interrumpen la calzada. Las imágenes no demuestran una acera continua en el margen oriental ni fijan el contacto entre acera y firme.
+
+En el corte `8654c54c`, el Atlas progresivo y el Simulador retoman el centro del ramal con el asfalto de la red territorial; el Atlas clásico lo retoma con pavimento genérico sobre el mismo trazado OSM (vía 77660845). Dos sondas EPSG:25830 distinguen el cambio: en E738414,327/N4392938,1 sigue el asfalto local y el Clásico detecta solape con su base; en E738413,979/N4392937,5 sólo queda el relevo de cada visor. Es el borde **del recorte digital**, no el final de la calle ni una diferencia de cota medida.
+
+Ninguna de las once sondas de falso pavimento oriental tiene calzada de esa red debajo en ninguno de los tres constructores. Retirar sólo ese material dejaría terreno, no una continuación de asfalto. Los veinticuatro controles laterales (a seis metros del eje digital) tampoco tocaron la malla de relevo del ramal. Son rayos y máscaras del modelo, no una verificación visual en navegador ni un levantamiento del borde. Para corregir esta franja sin inventar el límite, falta situar ambos contactos del firme con el margen mediante una vista baja registrada o una sección actual con referencias reconocibles. No se modifican la escena, el recorrido ni los accesos.
