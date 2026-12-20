@@ -1,0 +1,209 @@
+{
+  "sourceCommit": "6236c99f30362864161b7478b1aa133527ed3045",
+  "distTree": "17443aab12231286cf994d3eee921edbbecaaa86",
+  "viewportCss": [
+    375,
+    664
+  ],
+  "screenDpr": 3,
+  "engine": "Playwright WebKit WPE emulated mobile, WebGL2",
+  "singleColdRunPerScenario": true,
+  "sizes": "Local file lengths for resources completed before first measured render; not Web/CDN bytes or blocked duration",
+  "scenarios": [
+    {
+      "case": "atlas",
+      "first": {
+        "at": 7185,
+        "engine": "webgl2",
+        "readyMs": 1777,
+        "webglTriangles": 627895,
+        "renderWidth": 637,
+        "renderHeight": 1128
+      },
+      "completedCount": 230,
+      "completedLocalBytes": 9679592,
+      "heavy": [
+        {
+          "file": "assets/materials/streets/tree-views.webp",
+          "localBytes": 663328
+        },
+        {
+          "file": "assets/territory/atlas-relief/palancia.gz",
+          "localBytes": 606624
+        },
+        {
+          "file": "assets/vendor/three.module.js",
+          "localBytes": 603854
+        },
+        {
+          "file": "assets/materials/streets/tree-crown.webp",
+          "localBytes": 555116
+        },
+        {
+          "file": "assets/vendor/three.core.js",
+          "localBytes": 536411
+        },
+        {
+          "file": "assets/territory/heights-row-delta-8171ac8eb67a0478.gz",
+          "localBytes": 526011
+        },
+        {
+          "file": "assets/territory/landscape/core-mobile.jpg",
+          "localBytes": 419270
+        },
+        {
+          "file": "assets/territory/canopy/crowns.bin",
+          "localBytes": 410396
+        },
+        {
+          "file": "assets/territory/atlas-relief/almarda.gz",
+          "localBytes": 355262
+        },
+        {
+          "file": "assets/territory/landscape/territory-mobile.jpg",
+          "localBytes": 287270
+        },
+        {
+          "file": "assets/territory/atlas-relief/sagunto.gz",
+          "localBytes": 285352
+        },
+        {
+          "file": "assets/territory/heights-core-row-delta-89262405a8035eff.gz",
+          "localBytes": 255409
+        }
+      ]
+    },
+    {
+      "case": "sim",
+      "first": {
+        "at": 7306,
+        "engine": "webgl2",
+        "readyMs": 992,
+        "webglTriangles": 841391,
+        "renderWidth": 637,
+        "renderHeight": 1128
+      },
+      "completedCount": 230,
+      "completedLocalBytes": 9679592,
+      "heavy": [
+        {
+          "file": "assets/materials/streets/tree-views.webp",
+          "localBytes": 663328
+        },
+        {
+          "file": "assets/territory/atlas-relief/palancia.gz",
+          "localBytes": 606624
+        },
+        {
+          "file": "assets/vendor/three.module.js",
+          "localBytes": 603854
+        },
+        {
+          "file": "assets/materials/streets/tree-crown.webp",
+          "localBytes": 555116
+        },
+        {
+          "file": "assets/vendor/three.core.js",
+          "localBytes": 536411
+        },
+        {
+          "file": "assets/territory/heights-row-delta-8171ac8eb67a0478.gz",
+          "localBytes": 526011
+        },
+        {
+          "file": "assets/territory/landscape/core-mobile.jpg",
+          "localBytes": 419270
+        },
+        {
+          "file": "assets/territory/canopy/crowns.bin",
+          "localBytes": 410396
+        },
+        {
+          "file": "assets/territory/atlas-relief/almarda.gz",
+          "localBytes": 355262
+        },
+        {
+          "file": "assets/territory/landscape/territory-mobile.jpg",
+          "localBytes": 287270
+        },
+        {
+          "file": "assets/territory/atlas-relief/sagunto.gz",
+          "localBytes": 285352
+        },
+        {
+          "file": "assets/territory/heights-core-row-delta-89262405a8035eff.gz",
+          "localBytes": 255409
+        }
+      ]
+    },
+    {
+      "case": "theatre",
+      "first": {
+        "at": 5862,
+        "engine": "webgl2",
+        "readyMs": 906,
+        "webglTriangles": 1061907,
+        "renderWidth": 637,
+        "renderHeight": 1128
+      },
+      "completedCount": 249,
+      "completedLocalBytes": 11756815,
+      "heavy": [
+        {
+          "file": "assets/materials/streets/pavements-detail.webp",
+          "localBytes": 678950
+        },
+        {
+          "file": "assets/materials/streets/pavements.webp",
+          "localBytes": 671578
+        },
+        {
+          "file": "assets/materials/streets/tree-views.webp",
+          "localBytes": 663328
+        },
+        {
+          "file": "assets/territory/atlas-relief/palancia.gz",
+          "localBytes": 606624
+        },
+        {
+          "file": "assets/vendor/three.module.js",
+          "localBytes": 603854
+        },
+        {
+          "file": "assets/materials/streets/tree-crown.webp",
+          "localBytes": 555116
+        },
+        {
+          "file": "assets/vendor/three.core.js",
+          "localBytes": 536411
+        },
+        {
+          "file": "assets/territory/heights-row-delta-8171ac8eb67a0478.gz",
+          "localBytes": 526011
+        },
+        {
+          "file": "assets/data/theatre-visit.json",
+          "localBytes": 518309
+        },
+        {
+          "file": "assets/territory/landscape/core-mobile.jpg",
+          "localBytes": 419270
+        },
+        {
+          "file": "assets/territory/canopy/crowns.bin",
+          "localBytes": 410396
+        },
+        {
+          "file": "assets/territory/atlas-relief/almarda.gz",
+          "localBytes": 355262
+        }
+      ],
+      "detailed": {
+        "at": 24280,
+        "place": "theatre",
+        "stop": "teatro-aditus-oriental",
+        "triangles": 1724947
+      }
+    }
+  ]
+}
