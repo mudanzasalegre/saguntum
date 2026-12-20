@@ -855,12 +855,12 @@
       "coordinateConfidence": "approximate",
       "coordinateMethod": "Foco de observación registrado sobre el eje del modelo. Posición de cámara y cotas no levantadas interpretativas.",
       "coordinate": [
-        -0.20758374392818954,
-        39.652839694802964
+        -0.20668818847700654,
+        39.652413255574174
       ],
       "coordinates": [
-        -0.20758374392818954,
-        39.652839694802964
+        -0.20668818847700654,
+        39.652413255574174
       ],
       "coordinateSourceIds": [
         "p-osm",
@@ -875,19 +875,19 @@
       "requiresSection": false,
       "interiorView": false,
       "buildingId": null,
-      "elevation": 5,
+      "elevation": 7.05,
       "localTarget": [
-        336,
-        5,
-        7
+        426.22,
+        7.05,
+        7.97
       ],
       "mode": "current",
       "recommendedMode": "current",
       "order": 6,
       "cameraOffset": [
-        10.83232506660499,
-        23,
-        49.766060057547264
+        7.2727307676618995,
+        4.14,
+        2.271918172184899
       ],
       "gallery": {
         "variant": "phototheque-v1",

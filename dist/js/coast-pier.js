@@ -371,7 +371,9 @@ function paintedCycle(b,route){
  for(const [letter,points] of glyph.entries()){
   let last=null;
   for(const p of points){
-   const transformed=p?[word+(p[1]-.5)*.64,1.43-(letter+p[0])*.31]:null;
+   // Increasing c is right when approaching the plaza from land (IMG_4494).
+   // Reflect across c=.81325 within this lane, preserving the old ink bounds.
+   const transformed=p?[word+(p[1]-.5)*.64,.1965+(letter+p[0])*.31]:null;
    if(last&&transformed)stroke(last,transformed,.049);
    last=transformed;
   }
@@ -687,7 +689,7 @@ function attachVisit(made,f,resources,guide={}){
   ['pergolas','Lamas de madera y hormigón',[160,11.1,centre(160)-3],[-32,22,-46],[121,212,-15,6,5.3,17],'construccion',['pergola-3','pergola-4','pergola-5'],['current']],
   ['tolva','La tolva recuperada',[hp.s,9.1,hp.c],[-20,5.2,-21],[hp.s-5,hp.s+5,hp.c-13.3,hp.c+3.4,5.5,13],'memoria',['tolva'],['current']],
   ['juegos','Estancia y juegos junto al mar',[jp.s,8.2,jp.c],[-26,14,-29],[jp.s-15,Math.max(jp.s+15,237.4),-14,3,5.5,11.2],'espacios',['juegos','estancia','banco-juegos','asientos-juegos'],['current']],
-  ['carril','Dos recorridos a distinta altura',[336,5,7],[35,23,37],[297,389,-4,15,1.5,13],'entorno',['carril','carril-stop','talud','cerramiento'],['current']],
+  ['carril','Dos recorridos a distinta altura',[426.22,7.05,7.97],[7.4,4.14,-1.815],[424.8,429.2,6.2,10.2,6.6,7.5],'entorno',['carril','carril-stop','talud','cerramiento'],['current']],
   ['mirador','El mirador a +8,80 m',[439,8,-7],[46,27,-52],[402,470,-17,11,2.3,11],'entorno',['mirador','asientos-mirador','bancos-mirador'],['current']],
   ['escollera','El paseo y la orilla',[111.1,4.4,-16.3],[-27,18,-36],[99,128,-27,3,0,11],'entorno',['escollera','escalera-mar'],['current']],
   ['recorrido','A la altura del paseo',[106,6.7,centre(106)],[-29,.55,-.10],[102,110,centre(106)-2,centre(106)+2,5.6,7.6],'espacios',['pavimento'],['current']],
@@ -704,7 +706,7 @@ function attachVisit(made,f,resources,guide={}){
   ['tolvas','Las cinco tolvas de la plataforma',[1516,9.5,1.4],[-50,32,62],[1459,1575,-4,7,5.6,13.1],'memoria',['tolvas'],['historical']],
   ['pasarela','Pasarela y duques de alba',[1620,5.7,7.4],[-32,22,45],[1589,1656,3.5,11.5,.08,8.5],'construccion',['pasarela'],['historical']]
  ];
- const focuses=Object.fromEntries(specs.map(([short,label,local,offset,bbox,period,components,modes])=>{const id=prefix+short,target=f.point(...local),low=short==='recorrido'||short==='pilotes',b=focusBounds(f,bbox),delta=f.vector(...offset),close=delta.map(v=>v*(low?1:.7));return[id,{id,label,target,point:target,offset:delta,closeOffset:close,bounds:b,kind:short==='conjunto'?'overview':'feature',coordinates:f.geo(local[0],local[2]),localTarget:local,elevation:local[1],modes,components,readingLayer:period,regionId:period,minDistance:low?.4:.8,fov:low?46:38,closeScale:false,interiorView:false,structuralView:short==='pilotes',pedestrianView:short==='recorrido',sourceConfidence:short==='conjunto'?'documented-section-dimensions-cartographic-registration':'primary-sources-with-interpreted-photographic-details',...(low?{position:target.clone().add(new THREE.Vector3(...delta))}:{})}];}));
+ const focuses=Object.fromEntries(specs.map(([short,label,local,offset,bbox,period,components,modes])=>{const id=prefix+short,target=f.point(...local),low=short==='recorrido'||short==='pilotes',b=focusBounds(f,bbox),delta=f.vector(...offset),close=delta.map(v=>v*(low?1:.7));return[id,{id,label,target,point:target,offset:delta,closeOffset:close,bounds:b,kind:short==='conjunto'?'overview':'feature',coordinates:f.geo(local[0],local[2]),localTarget:local,elevation:local[1],modes,components,readingLayer:period,regionId:period,minDistance:low?.4:.8,fov:short==='carril'?49:low?46:38,closeScale:false,interiorView:false,structuralView:short==='pilotes',pedestrianView:short==='recorrido',sourceConfidence:short==='conjunto'?'documented-section-dimensions-cartographic-registration':'primary-sources-with-interpreted-photographic-details',...(low?{position:target.clone().add(new THREE.Vector3(...delta))}:{})}];}));
  const meshes=[];made.group.traverse(o=>{if(o.isMesh&&o.userData.pantalanFabric)meshes.push(o);});const state={selected:null,readingMode:'realistic'},periodColors=Object.fromEntries(pantalanPeriods.map(p=>[p.id,p.color]));
  const repaint=()=>{const selected=focuses[state.selected];for(const mesh of meshes){const q=mesh.userData,m=mesh.material;m.color.copy(q.baseColor);m.map=q.baseMap;m.bumpMap=q.baseBumpMap;if(state.readingMode==='periods'){m.color.set(periodColors[q.period]||'#b8b6aa');m.map=null;m.bumpMap=null;}m.emissive.set(selected?.components.includes(q.component)?'#987744':'#000000');m.emissiveIntensity=.055;m.needsUpdate=true;}};
  const features=[];const feature=(id,label,kind,a,d,c1,c2,mode='current',elevation=5.6,extra={})=>features.push({id,label,kind,mode,elevation,coordinates:[[a,c1],[d,c1],[d,c2],[a,c2]].map(([s,c])=>f.geo(s,c)),localBounds:[a,d,c1,c2],...extra});

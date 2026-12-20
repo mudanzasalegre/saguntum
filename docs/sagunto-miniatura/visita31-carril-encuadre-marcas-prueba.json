@@ -1,0 +1,1230 @@
+{
+  "baseAB": "cd1d8fea71d1a490988a744d60ef8980a9c9d40a",
+  "baseFinalBrowser": "2479ab420a53d854abcbee79c74e3ddb29240fdd",
+  "engine": "WebKit WPE emulado",
+  "cases": {
+    "carril-3d": [
+      {
+        "tag": "atlas-base",
+        "steps": [
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-carril"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-mirador"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-carril"
+          }
+        ],
+        "probe": {
+          "equal": true,
+          "c": {
+            "mode": "orbit",
+            "eye": [
+              9678.379118703328,
+              187.03189999999998,
+              2435.942017241705
+            ],
+            "target": [
+              9580.295575669423,
+              5,
+              2045.8462672944593
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 2,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "panel": {
+            "top": 489.734375,
+            "left": 14,
+            "bottom": 744,
+            "right": 323
+          },
+          "marks": {
+            "carril-marca-bici": {
+              "meshes": 1,
+              "n": 348,
+              "visible": 0,
+              "clear": 0,
+              "bounds": null
+            },
+            "carril-marca-flecha": {
+              "meshes": 1,
+              "n": 9,
+              "visible": 0,
+              "clear": 0,
+              "bounds": null
+            },
+            "carril-stop": {
+              "meshes": 1,
+              "n": 96,
+              "visible": 0,
+              "clear": 0,
+              "bounds": null
+            }
+          },
+          "layout": [
+            390,
+            844
+          ]
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      {
+        "tag": "atlas-test",
+        "steps": [
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-carril"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-mirador"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-carril"
+          }
+        ],
+        "probe": {
+          "equal": true,
+          "c": {
+            "mode": "orbit",
+            "eye": [
+              9667.839455261554,
+              12.249996930209818,
+              2093.3474251300613
+            ],
+            "target": [
+              9658.614607989428,
+              7.049996930209331,
+              2090.793850178263
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 48.00000000000001,
+            "targetLift": 2.54326,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "panel": {
+            "top": 489.734375,
+            "left": 14,
+            "bottom": 744,
+            "right": 323
+          },
+          "marks": {
+            "carril-marca-bici": {
+              "meshes": 1,
+              "n": 348,
+              "visible": 348,
+              "clear": 348,
+              "bounds": [
+                235.4519247449051,
+                425.11449113102526,
+                331.3175974664054,
+                456.7348345099096
+              ]
+            },
+            "carril-marca-flecha": {
+              "meshes": 1,
+              "n": 9,
+              "visible": 9,
+              "clear": 9,
+              "bounds": [
+                240.51522394645053,
+                375.27146552477916,
+                279.5780317517282,
+                403.44292731933706
+              ]
+            },
+            "carril-stop": {
+              "meshes": 1,
+              "n": 96,
+              "visible": 96,
+              "clear": 96,
+              "bounds": [
+                81.21992426611322,
+                411.8104713431214,
+                212.54403355867015,
+                489.52425228110013
+              ]
+            }
+          },
+          "layout": [
+            390,
+            844
+          ]
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      {
+        "tag": "sim-base",
+        "steps": [
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-carril"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-mirador"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-carril"
+          }
+        ],
+        "probe": {
+          "equal": true,
+          "c": {
+            "mode": "orbit",
+            "eye": [
+              9678.379118703328,
+              187.03189999999998,
+              2435.942017241705
+            ],
+            "target": [
+              9580.295575669423,
+              5,
+              2045.8462672944593
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 2,
+            "visitPose": true,
+            "untouched": true
+          },
+          "panel": {
+            "top": 489.734375,
+            "left": 14,
+            "bottom": 744,
+            "right": 323
+          },
+          "marks": {
+            "carril-marca-bici": {
+              "meshes": 1,
+              "n": 348,
+              "visible": 0,
+              "clear": 0,
+              "bounds": null
+            },
+            "carril-marca-flecha": {
+              "meshes": 1,
+              "n": 9,
+              "visible": 0,
+              "clear": 0,
+              "bounds": null
+            },
+            "carril-stop": {
+              "meshes": 1,
+              "n": 96,
+              "visible": 0,
+              "clear": 0,
+              "bounds": null
+            }
+          },
+          "layout": [
+            390,
+            844
+          ]
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      {
+        "tag": "sim-test",
+        "steps": [
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-carril"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-mirador"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-carril"
+          }
+        ],
+        "probe": {
+          "equal": true,
+          "c": {
+            "mode": "orbit",
+            "eye": [
+              9667.839455261554,
+              12.249996930209818,
+              2093.3474251300613
+            ],
+            "target": [
+              9658.614607989428,
+              7.049996930209331,
+              2090.793850178263
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 48.00000000000001,
+            "targetLift": 2.54326,
+            "visitPose": true,
+            "untouched": true
+          },
+          "panel": {
+            "top": 489.734375,
+            "left": 14,
+            "bottom": 744,
+            "right": 323
+          },
+          "marks": {
+            "carril-marca-bici": {
+              "meshes": 1,
+              "n": 348,
+              "visible": 348,
+              "clear": 348,
+              "bounds": [
+                235.4519247449051,
+                425.11449113102526,
+                331.3175974664054,
+                456.7348345099096
+              ]
+            },
+            "carril-marca-flecha": {
+              "meshes": 1,
+              "n": 9,
+              "visible": 9,
+              "clear": 9,
+              "bounds": [
+                240.51522394645053,
+                375.27146552477916,
+                279.5780317517282,
+                403.44292731933706
+              ]
+            },
+            "carril-stop": {
+              "meshes": 1,
+              "n": 96,
+              "visible": 96,
+              "clear": 96,
+              "bounds": [
+                81.21992426611322,
+                411.8104713431214,
+                212.54403355867015,
+                489.52425228110013
+              ]
+            }
+          },
+          "layout": [
+            390,
+            844
+          ]
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      }
+    ],
+    "stop-final-3d": [
+      {
+        "tag": "atlas-test",
+        "steps": [
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-carril"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-mirador"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-carril"
+          }
+        ],
+        "probe": {
+          "equal": true,
+          "c": {
+            "mode": "orbit",
+            "eye": [
+              9667.839455261554,
+              12.249996930209818,
+              2093.3474251300613
+            ],
+            "target": [
+              9658.614607989428,
+              7.049996930209331,
+              2090.793850178263
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 48.00000000000001,
+            "targetLift": 2.54326,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "panel": {
+            "top": 489.734375,
+            "left": 14,
+            "bottom": 744,
+            "right": 323
+          },
+          "marks": {
+            "carril-marca-bici": {
+              "meshes": 1,
+              "n": 348,
+              "visible": 348,
+              "clear": 348,
+              "bounds": [
+                235.4519247449051,
+                425.11449113102526,
+                331.3175974664054,
+                456.7348345099096
+              ]
+            },
+            "carril-marca-flecha": {
+              "meshes": 1,
+              "n": 9,
+              "visible": 9,
+              "clear": 9,
+              "bounds": [
+                240.51522394645053,
+                375.27146552477916,
+                279.5780317517282,
+                403.44292731933706
+              ]
+            },
+            "carril-stop": {
+              "meshes": 1,
+              "n": 96,
+              "visible": 96,
+              "clear": 96,
+              "bounds": [
+                81.21992426611322,
+                415.0922666421652,
+                212.54403355867015,
+                489.52425228110013
+              ]
+            }
+          },
+          "layout": [
+            390,
+            844
+          ]
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      {
+        "tag": "sim-test",
+        "steps": [
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-carril"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-mirador"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-carril"
+          }
+        ],
+        "probe": {
+          "equal": true,
+          "c": {
+            "mode": "orbit",
+            "eye": [
+              9667.839455261554,
+              12.249996930209818,
+              2093.3474251300613
+            ],
+            "target": [
+              9658.614607989428,
+              7.049996930209331,
+              2090.793850178263
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 48.00000000000001,
+            "targetLift": 2.54326,
+            "visitPose": true,
+            "untouched": true
+          },
+          "panel": {
+            "top": 489.734375,
+            "left": 14,
+            "bottom": 744,
+            "right": 323
+          },
+          "marks": {
+            "carril-marca-bici": {
+              "meshes": 1,
+              "n": 348,
+              "visible": 348,
+              "clear": 348,
+              "bounds": [
+                235.4519247449051,
+                425.11449113102526,
+                331.3175974664054,
+                456.7348345099096
+              ]
+            },
+            "carril-marca-flecha": {
+              "meshes": 1,
+              "n": 9,
+              "visible": 9,
+              "clear": 9,
+              "bounds": [
+                240.51522394645053,
+                375.27146552477916,
+                279.5780317517282,
+                403.44292731933706
+              ]
+            },
+            "carril-stop": {
+              "meshes": 1,
+              "n": 96,
+              "visible": 96,
+              "clear": 96,
+              "bounds": [
+                81.21992426611322,
+                415.0922666421652,
+                212.54403355867015,
+                489.52425228110013
+              ]
+            }
+          },
+          "layout": [
+            390,
+            844
+          ]
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      }
+    ],
+    "stop-final-plan": [
+      {
+        "tag": "atlas-test-plano",
+        "steps": [
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-carril"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-mirador"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-carril"
+          }
+        ],
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      {
+        "tag": "sim-test-plano",
+        "steps": [
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-carril"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-mirador"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-carril"
+          }
+        ],
+        "ok": true,
+        "missing": [],
+        "errors": []
+      }
+    ]
+  },
+  "CPU": {
+    "base": "6742faa52ebc1e2421fffe6cb251ee0de3466d93",
+    "paths": {
+      "source": "dist/js/coast-pier.js",
+      "guide": "dist/assets/data/pantalan-paseo-visit.json",
+      "plan": "dist/assets/data/pantalan-paseo-plan.json",
+      "index": "dist/assets/territory/visit-stops.json",
+      "frames": "dist/assets/territory/visit-cameras.json"
+    },
+    "target": [
+      426.22,
+      7.05,
+      7.97
+    ],
+    "oldTarget": [
+      336,
+      5,
+      7
+    ],
+    "centerDisplacement": 90.24850026454719,
+    "unchangedGeometriesPavementRouteEra": true,
+    "classic": [
+      {
+        "viewport": [
+          1440,
+          900
+        ],
+        "frame": [
+          892.8,
+          837
+        ],
+        "dist": 11.084201142506389,
+        "results": {
+          "carril-marca-bici": {
+            "vertices": 232,
+            "onscreen": 232,
+            "inMargin": 232,
+            "boundsPx": [
+              98.15062,
+              32.3165
+            ]
+          },
+          "carril-marca-flecha": {
+            "vertices": 7,
+            "onscreen": 7,
+            "inMargin": 7,
+            "boundsPx": [
+              40.09614,
+              28.84636
+            ]
+          },
+          "carril-stop": {
+            "vertices": 64,
+            "onscreen": 64,
+            "inMargin": 64,
+            "boundsPx": [
+              134.43755,
+              79.02159
+            ]
+          }
+        }
+      },
+      {
+        "viewport": [
+          768,
+          1024
+        ],
+        "frame": [
+          721.92,
+          593.92
+        ],
+        "dist": 15.078578500455606,
+        "results": {
+          "carril-marca-bici": {
+            "vertices": 232,
+            "onscreen": 232,
+            "inMargin": 232,
+            "boundsPx": [
+              80.47113,
+              26.28518
+            ]
+          },
+          "carril-marca-flecha": {
+            "vertices": 7,
+            "onscreen": 7,
+            "inMargin": 7,
+            "boundsPx": [
+              34.00937,
+              24.91029
+            ]
+          },
+          "carril-stop": {
+            "vertices": 64,
+            "onscreen": 64,
+            "inMargin": 64,
+            "boundsPx": [
+              110.98695,
+              63.58027
+            ]
+          }
+        }
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "frame": [
+          366.59999999999997,
+          489.52
+        ],
+        "dist": 23.037414594492137,
+        "results": {
+          "carril-marca-bici": {
+            "vertices": 232,
+            "onscreen": 232,
+            "inMargin": 232,
+            "boundsPx": [
+              42.61103,
+              13.81495
+            ]
+          },
+          "carril-marca-flecha": {
+            "vertices": 7,
+            "onscreen": 7,
+            "inMargin": 7,
+            "boundsPx": [
+              18.599,
+              13.86235
+            ]
+          },
+          "carril-stop": {
+            "vertices": 64,
+            "onscreen": 64,
+            "inMargin": 64,
+            "boundsPx": [
+              59.50017,
+              33.10668
+            ]
+          }
+        }
+      },
+      {
+        "viewport": [
+          375,
+          664
+        ],
+        "frame": [
+          352.5,
+          385.11999999999995
+        ],
+        "dist": 18.678813148306848,
+        "results": {
+          "carril-marca-bici": {
+            "vertices": 232,
+            "onscreen": 232,
+            "inMargin": 232,
+            "boundsPx": [
+              41.68544,
+              13.55924
+            ]
+          },
+          "carril-marca-flecha": {
+            "vertices": 7,
+            "onscreen": 7,
+            "inMargin": 7,
+            "boundsPx": [
+              17.93792,
+              13.26667
+            ]
+          },
+          "carril-stop": {
+            "vertices": 64,
+            "onscreen": 64,
+            "inMargin": 64,
+            "boundsPx": [
+              57.89103,
+              32.62393
+            ]
+          }
+        }
+      }
+    ],
+    "checks": [
+      {
+        "viewport": [
+          1440,
+          900
+        ],
+        "before": {
+          "carril-marca-bici": {
+            "vertices": 232,
+            "onscreen": 232,
+            "inMargin": 0,
+            "boundsPx": [
+              7.75933,
+              5.63348
+            ]
+          },
+          "carril-marca-flecha": {
+            "vertices": 7,
+            "onscreen": 7,
+            "inMargin": 5,
+            "boundsPx": [
+              9.31949,
+              2.51508
+            ]
+          },
+          "carril-stop": {
+            "vertices": 64,
+            "onscreen": 64,
+            "inMargin": 0,
+            "boundsPx": [
+              21.01741,
+              7.47078
+            ]
+          }
+        },
+        "after": {
+          "carril-marca-bici": {
+            "vertices": 232,
+            "onscreen": 232,
+            "inMargin": 232,
+            "boundsPx": [
+              191.2855,
+              64.58482
+            ]
+          },
+          "carril-marca-flecha": {
+            "vertices": 7,
+            "onscreen": 7,
+            "inMargin": 7,
+            "boundsPx": [
+              69.96235,
+              47.80562
+            ]
+          },
+          "carril-stop": {
+            "vertices": 64,
+            "onscreen": 64,
+            "inMargin": 64,
+            "boundsPx": [
+              276.97801,
+              165.34925
+            ]
+          }
+        },
+        "afterObstruction": {
+          "total": 15,
+          "occluded": 0
+        }
+      },
+      {
+        "viewport": [
+          1250,
+          770
+        ],
+        "before": {
+          "carril-marca-bici": {
+            "vertices": 232,
+            "onscreen": 232,
+            "inMargin": 0,
+            "boundsPx": [
+              6.63854,
+              4.81975
+            ]
+          },
+          "carril-marca-flecha": {
+            "vertices": 7,
+            "onscreen": 7,
+            "inMargin": 7,
+            "boundsPx": [
+              7.97334,
+              2.15179
+            ]
+          },
+          "carril-stop": {
+            "vertices": 64,
+            "onscreen": 64,
+            "inMargin": 26,
+            "boundsPx": [
+              17.98156,
+              6.39166
+            ]
+          }
+        },
+        "after": {
+          "carril-marca-bici": {
+            "vertices": 232,
+            "onscreen": 232,
+            "inMargin": 232,
+            "boundsPx": [
+              163.65537,
+              55.2559
+            ]
+          },
+          "carril-marca-flecha": {
+            "vertices": 7,
+            "onscreen": 7,
+            "inMargin": 7,
+            "boundsPx": [
+              59.85668,
+              40.90036
+            ]
+          },
+          "carril-stop": {
+            "vertices": 64,
+            "onscreen": 64,
+            "inMargin": 64,
+            "boundsPx": [
+              236.97007,
+              141.46547
+            ]
+          }
+        },
+        "afterObstruction": {
+          "total": 15,
+          "occluded": 0
+        }
+      },
+      {
+        "viewport": [
+          768,
+          1024
+        ],
+        "before": {
+          "carril-marca-bici": {
+            "vertices": 232,
+            "onscreen": 0,
+            "inMargin": 0,
+            "boundsPx": [
+              4.41947,
+              2.91683
+            ]
+          },
+          "carril-marca-flecha": {
+            "vertices": 7,
+            "onscreen": 0,
+            "inMargin": 0,
+            "boundsPx": [
+              5.21664,
+              1.31117
+            ]
+          },
+          "carril-stop": {
+            "vertices": 64,
+            "onscreen": 0,
+            "inMargin": 0,
+            "boundsPx": [
+              13.05792,
+              3.79197
+            ]
+          }
+        },
+        "after": {
+          "carril-marca-bici": {
+            "vertices": 232,
+            "onscreen": 232,
+            "inMargin": 232,
+            "boundsPx": [
+              154.60831,
+              51.50711
+            ]
+          },
+          "carril-marca-flecha": {
+            "vertices": 7,
+            "onscreen": 7,
+            "inMargin": 7,
+            "boundsPx": [
+              60.44846,
+              42.6644
+            ]
+          },
+          "carril-stop": {
+            "vertices": 64,
+            "onscreen": 64,
+            "inMargin": 64,
+            "boundsPx": [
+              216.41271,
+              128.42821
+            ]
+          }
+        },
+        "afterObstruction": {
+          "total": 15,
+          "occluded": 0
+        }
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "before": {
+          "carril-marca-bici": {
+            "vertices": 232,
+            "onscreen": 0,
+            "inMargin": 0,
+            "boundsPx": [
+              2.35216,
+              1.44869
+            ]
+          },
+          "carril-marca-flecha": {
+            "vertices": 7,
+            "onscreen": 0,
+            "inMargin": 0,
+            "boundsPx": [
+              2.68936,
+              0.65316
+            ]
+          },
+          "carril-stop": {
+            "vertices": 64,
+            "onscreen": 0,
+            "inMargin": 0,
+            "boundsPx": [
+              7.0176,
+              1.86662
+            ]
+          }
+        },
+        "after": {
+          "carril-marca-bici": {
+            "vertices": 232,
+            "onscreen": 232,
+            "inMargin": 232,
+            "boundsPx": [
+              95.86567,
+              31.62034
+            ]
+          },
+          "carril-marca-flecha": {
+            "vertices": 7,
+            "onscreen": 7,
+            "inMargin": 7,
+            "boundsPx": [
+              39.06281,
+              28.17146
+            ]
+          },
+          "carril-stop": {
+            "vertices": 64,
+            "onscreen": 64,
+            "inMargin": 64,
+            "boundsPx": [
+              131.32411,
+              77.71378
+            ]
+          }
+        },
+        "afterObstruction": {
+          "total": 15,
+          "occluded": 0
+        }
+      },
+      {
+        "viewport": [
+          375,
+          664
+        ],
+        "before": {
+          "carril-marca-bici": {
+            "vertices": 232,
+            "onscreen": 0,
+            "inMargin": 0,
+            "boundsPx": [
+              2.20906,
+              1.40538
+            ]
+          },
+          "carril-marca-flecha": {
+            "vertices": 7,
+            "onscreen": 0,
+            "inMargin": 0,
+            "boundsPx": [
+              2.57249,
+              0.63292
+            ]
+          },
+          "carril-stop": {
+            "vertices": 64,
+            "onscreen": 0,
+            "inMargin": 0,
+            "boundsPx": [
+              6.61058,
+              1.81689
+            ]
+          }
+        },
+        "after": {
+          "carril-marca-bici": {
+            "vertices": 232,
+            "onscreen": 232,
+            "inMargin": 232,
+            "boundsPx": [
+              85.36493,
+              28.26949
+            ]
+          },
+          "carril-marca-flecha": {
+            "vertices": 7,
+            "onscreen": 7,
+            "inMargin": 7,
+            "boundsPx": [
+              34.20592,
+              24.45253
+            ]
+          },
+          "carril-stop": {
+            "vertices": 64,
+            "onscreen": 64,
+            "inMargin": 64,
+            "boundsPx": [
+              117.92909,
+              69.86949
+            ]
+          }
+        },
+        "afterObstruction": {
+          "total": 15,
+          "occluded": 0
+        }
+      }
+    ],
+    "nextFrame": {
+      "target": [
+        6109.68331,
+        7.05,
+        2959.63639
+      ],
+      "ground": 4.50674,
+      "wide": {
+        "eye": [
+          6114.77396,
+          9.95,
+          2961.22716
+        ],
+        "fov": 49
+      },
+      "portrait": {
+        "eye": [
+          6118.80572,
+          12.25,
+          2962.48217
+        ],
+        "fov": 48
+      }
+    }
+  },
+  "glyphCPU": {
+    "base": "08cda6b27bf",
+    "strokes": 15,
+    "triangles": [
+      32,
+      32
+    ],
+    "envelope": {
+      "station": [
+        426.5195007,
+        427.0805054
+      ],
+      "height": [
+        7.1760588,
+        7.2053218
+      ],
+      "c": [
+        0.2026999,
+        1.4238003
+      ]
+    },
+    "letters": [
+      {
+        "shape": "S",
+        "centerC": 0.34685072848671394,
+        "beforeBounds": [
+          1.1354983,
+          1.4238047
+        ],
+        "afterBounds": [
+          0.2026999,
+          0.4910016
+        ]
+      },
+      {
+        "shape": "T",
+        "centerC": 0.6614998526322218,
+        "beforeBounds": [
+          0.8254979,
+          1.1045022
+        ],
+        "afterBounds": [
+          0.5219977,
+          0.801002
+        ]
+      },
+      {
+        "shape": "O",
+        "centerC": 0.9730514044510694,
+        "beforeBounds": [
+          0.5127,
+          0.7942026
+        ],
+        "afterBounds": [
+          0.8323001,
+          1.1138027
+        ]
+      },
+      {
+        "shape": "P",
+        "centerC": 1.2830499357926222,
+        "beforeBounds": [
+          0.2026986,
+          0.4842022
+        ],
+        "afterBounds": [
+          1.1422995,
+          1.4238003
+        ]
+      }
+    ],
+    "authenticWorkerParity": true,
+    "nativeParity": true,
+    "geometryOtherThanStopBitExact": true,
+    "walkBarriersExact": [
+      12937,
+      12937
+    ],
+    "publicDeckPavementClaimsReliefExact": true,
+    "kioskV2Preserved": true,
+    "staticPlanOtherThanCarrilExact": true,
+    "stopLineBicycleArrowHistoricalMaritimeExact": true,
+    "materialsObjectsTexturesUnchanged": [
+      160,
+      159,
+      18
+    ],
+    "nonStopPaintSupports": 239,
+    "stopPaint": {
+      "stopSupported": 64,
+      "oldUnsupported": 0,
+      "newUnsupported": 0,
+      "supportChecks": 128,
+      "liftM": [
+        [
+          0.0143485,
+          0.0372738
+        ],
+        [
+          0.0143485,
+          0.0372738
+        ]
+      ]
+    }
+  }
+}
