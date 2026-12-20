@@ -1,0 +1,665 @@
+{
+  "visits": 37,
+  "models": 34,
+  "lowModels": 23,
+  "visitStatus": {
+    "dedicated": 20,
+    "alias": 2,
+    "reserve": 4,
+    "noMass": 11,
+    "pending": 0
+  },
+  "modelStatus": {
+    "dedicated": 20,
+    "noMass": 11,
+    "reserve": 3
+  },
+  "requests": [],
+  "rows": [
+    {
+      "number": 1,
+      "id": "santa-maria",
+      "name": "Iglesia de Santa María",
+      "area": "sagunto",
+      "model": "plaza-mayor",
+      "state": "dedicated",
+      "note": "Iglesia y torre, no el pavimento de Plaça Major",
+      "evidence": "siluetas-territoriales-piloto.jpg",
+      "overview": {
+        "meshes": 1,
+        "triangles": 347,
+        "visualIds": [
+          "203070952",
+          "1303693357",
+          "cat-3458401YJ3935G_part1-0"
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "id": "plaza-mayor",
+      "name": "Plaça Major y Puerta del Almudín",
+      "area": "sagunto",
+      "model": "plaza-mayor",
+      "state": "alias",
+      "note": "La reserva compartida dibuja Santa María; plaza, Almudín y entorno no tienen silueta propia aquí",
+      "evidence": null,
+      "overview": {
+        "meshes": 1,
+        "triangles": 347,
+        "visualIds": [
+          "203070952",
+          "1303693357",
+          "cat-3458401YJ3935G_part1-0"
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "id": "juderia",
+      "name": "Judería y Portalet de la Sang",
+      "area": "sagunto",
+      "model": "juderia",
+      "state": "dedicated",
+      "note": "Solamente el arco abierto del Portalet, no todas las fachadas",
+      "evidence": "siluetas-soledad-portalet-qa-webkit.json",
+      "overview": {
+        "meshes": 1,
+        "triangles": 106,
+        "visualIds": [
+          "osm-733421700"
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "id": "calvario",
+      "name": "Calvario y ermita",
+      "area": "sagunto",
+      "model": "calvario",
+      "state": "dedicated",
+      "note": "Ermita de la Soledad, no itinerario completo ni ladera",
+      "evidence": "siluetas-soledad-portalet-qa-webkit.json",
+      "overview": {
+        "meshes": 1,
+        "triangles": 283,
+        "visualIds": [
+          "cat-46222A08300042_part1-0"
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "id": "berenguer",
+      "name": "Casa dels Berenguer",
+      "area": "sagunto",
+      "model": "berenguer",
+      "state": "dedicated",
+      "note": "Casa, cuerpos y patio; no reconstruye el muro de Diana",
+      "evidence": "siluetas-territoriales-piloto.jpg",
+      "overview": {
+        "meshes": 1,
+        "triangles": 125,
+        "visualIds": [
+          "733321157",
+          "cat-3558202YJ3935G_part1-0",
+          "cat-3558202YJ3935G_part2-0",
+          "cat-3558202YJ3935G_part3-0",
+          "cat-3558202YJ3935G_part4-0"
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "id": "sangre",
+      "name": "Ermita de la Sangre",
+      "area": "sagunto",
+      "model": "sangre",
+      "state": "dedicated",
+      "note": "Nave, cúpula azul y espadaña",
+      "evidence": "siluetas-sang-salvador.md",
+      "overview": {
+        "meshes": 1,
+        "triangles": 269,
+        "visualIds": [
+          "cat-3657314YJ3935H_part1-0",
+          "cat-3657314YJ3935H_part3-0",
+          "cat-3657314YJ3935H_part4-0",
+          "cat-3657314YJ3935H_part5-0",
+          "cat-3657314YJ3935H_part6-0",
+          "cat-3657314YJ3935H_part9-0"
+        ]
+      }
+    },
+    {
+      "number": 7,
+      "id": "salvador",
+      "name": "Iglesia del Salvador",
+      "area": "sagunto",
+      "model": "salvador",
+      "state": "dedicated",
+      "note": "Nave, ábside y torre",
+      "evidence": "siluetas-sang-salvador.md",
+      "overview": {
+        "meshes": 1,
+        "triangles": 211,
+        "visualIds": [
+          "cat-4056919YJ3945E_part1-0",
+          "cat-4056919YJ3945E_part2-0",
+          "cat-4056919YJ3945E_part4-0",
+          "cat-4056919YJ3945E_part5-0"
+        ]
+      }
+    },
+    {
+      "number": 8,
+      "id": "museo",
+      "name": "Casa del Mestre Penya · Museo Arqueológico",
+      "area": "sagunto",
+      "model": "museo",
+      "state": "dedicated",
+      "note": "Casa del Mestre Penya, cubiertas y lucernario",
+      "evidence": "siluetas-museu-cristofol-qa.json",
+      "overview": {
+        "meshes": 1,
+        "triangles": 109,
+        "visualIds": [
+          "cat-3558701YJ3935H_part1-0",
+          "cat-3558701YJ3935H_part2-0"
+        ]
+      }
+    },
+    {
+      "number": 9,
+      "id": "portic",
+      "name": "Vía del Pòrtic",
+      "area": "sagunto",
+      "model": "portic",
+      "state": "noMass",
+      "note": "Vía bajo rasante: mostrar en sección/estrato, no levantar la vía sobre la calle",
+      "evidence": null,
+      "overview": {
+        "meshes": 0,
+        "triangles": 0,
+        "visualIds": null
+      }
+    },
+    {
+      "number": 10,
+      "id": "domus",
+      "name": "Domus dels Peixos",
+      "area": "sagunto",
+      "model": "domus",
+      "state": "noMass",
+      "note": "Restos bajo la protección actual; conservar corte y cotas",
+      "evidence": null,
+      "overview": {
+        "meshes": 0,
+        "triangles": 0,
+        "visualIds": null
+      }
+    },
+    {
+      "number": 11,
+      "id": "circo",
+      "name": "Puerta del Circo Romano",
+      "area": "sagunto",
+      "model": "circo",
+      "state": "noMass",
+      "note": "Restos arqueológicos, muro/umbral y excavación; una capa baja, no el volumen completo del circo",
+      "evidence": null,
+      "overview": {
+        "meshes": 0,
+        "triangles": 0,
+        "visualIds": null
+      }
+    },
+    {
+      "number": 12,
+      "id": "forum-plaza",
+      "name": "Plaza del Fórum",
+      "area": "sagunto",
+      "model": "forum-plaza",
+      "state": "noMass",
+      "note": "Plaza y lectura arqueológica de piezas; no otro edificio ni duplicar el Foro dentro del Castillo",
+      "evidence": null,
+      "overview": {
+        "meshes": 0,
+        "triangles": 0,
+        "visualIds": null
+      }
+    },
+    {
+      "number": 13,
+      "id": "diana",
+      "name": "Muro del llamado Templo de Diana",
+      "area": "sagunto",
+      "model": "berenguer",
+      "state": "alias",
+      "note": "Comparte Berenguer; el muro poligonal merece capa lineal propia, no otra casa",
+      "evidence": null,
+      "overview": {
+        "meshes": 1,
+        "triangles": 125,
+        "visualIds": [
+          "733321157",
+          "cat-3558202YJ3935G_part1-0",
+          "cat-3558202YJ3935G_part2-0",
+          "cat-3558202YJ3935G_part3-0",
+          "cat-3558202YJ3935G_part4-0"
+        ]
+      }
+    },
+    {
+      "number": 14,
+      "id": "necropolis",
+      "name": "Necrópolis judía e hipogeos",
+      "area": "sagunto",
+      "model": "necropolis",
+      "state": "noMass",
+      "note": "Recinto, tumbas y cavidades parcialmente excavadas: capa baja/estudio, no techos imaginados",
+      "evidence": null,
+      "overview": {
+        "meshes": 0,
+        "triangles": 0,
+        "visualIds": null
+      }
+    },
+    {
+      "number": 15,
+      "id": "theatre",
+      "name": "Teatro Romano",
+      "area": "sagunto",
+      "model": "theatre",
+      "state": "dedicated",
+      "note": "Cávea y edificio escénico actuales; no atribuye igual silueta a la preobra",
+      "evidence": "siluetas-territoriales-piloto.jpg",
+      "overview": {
+        "meshes": 1,
+        "triangles": 1014,
+        "visualIds": [
+          "203140142",
+          "cat-3556901YJ3935N_part1-0",
+          "cat-3556901YJ3935N_part2-0"
+        ]
+      }
+    },
+    {
+      "number": 16,
+      "id": "castle",
+      "name": "Castillo de Sagunto",
+      "area": "sagunto",
+      "model": "castle",
+      "state": "reserve",
+      "note": "Reserva de murallas con piloto Almenara; no cubre todos los detalles de plazas y torres",
+      "evidence": "siluetas-reserva-almenara.md",
+      "overview": {
+        "meshes": 2,
+        "triangles": 13492,
+        "visualIds": null
+      }
+    },
+    {
+      "number": 17,
+      "id": "glorieta",
+      "name": "La Glorieta · Plaza Cronista Chabret",
+      "area": "sagunto",
+      "model": "glorieta",
+      "state": "noMass",
+      "note": "Espacio abierto y jardines; la estatua o un frente sólo podrían tener continuidad como piezas, no volumen de la plaza",
+      "evidence": null,
+      "overview": {
+        "meshes": 0,
+        "triangles": 0,
+        "visualIds": null
+      }
+    },
+    {
+      "number": 18,
+      "id": "ayuntamiento",
+      "name": "Ayuntamiento de Sagunto",
+      "area": "sagunto",
+      "model": "ayuntamiento",
+      "state": "dedicated",
+      "note": "Fachada exterior, arcada, cubierta y reloj; Glorieta no duplica el cuerpo",
+      "evidence": "siluetas-gerencia-ayuntamiento.md",
+      "overview": {
+        "meshes": 1,
+        "triangles": 225,
+        "visualIds": [
+          "cat-3559301YJ3935H_part1-0",
+          "cat-3559301YJ3935H_part2-0",
+          "cat-3559301YJ3935H_part3-0",
+          "cat-3559301YJ3935H_part4-0",
+          "cat-3559301YJ3935H_part5-0",
+          "cat-3559301YJ3935H_part6-0",
+          "cat-3559301YJ3935H_part7-0",
+          "cat-3559301YJ3935H_part8-0",
+          "cat-3559301YJ3935H_part9-0"
+        ]
+      }
+    },
+    {
+      "number": 19,
+      "id": "trinquet-municipal",
+      "name": "Trinquet Municipal de Sagunt",
+      "area": "sagunto",
+      "model": "trinquet-municipal",
+      "state": "dedicated",
+      "note": "Únicamente la nave de pilota con cubierta y franja alta, no el recinto deportivo",
+      "evidence": "siluetas-trinquet-aigua-fresca.md",
+      "overview": {
+        "meshes": 1,
+        "triangles": 182,
+        "visualIds": [
+          "cat-3565901YJ3936N_part3-0"
+        ]
+      }
+    },
+    {
+      "number": 20,
+      "id": "ermita-sant-cristofol",
+      "name": "Ermita de Sant Cristòfol",
+      "area": "sagunto",
+      "model": "ermita-sant-cristofol",
+      "state": "dedicated",
+      "note": "Tejado y remate lateral",
+      "evidence": "siluetas-museu-cristofol-qa.json",
+      "overview": {
+        "meshes": 1,
+        "triangles": 111,
+        "visualIds": [
+          "cat-46222A04900125_part1-0"
+        ]
+      }
+    },
+    {
+      "number": 21,
+      "id": "alqueria-aigua-fresca",
+      "name": "Alquería fortificada del Agua Fresca",
+      "area": "sagunto",
+      "model": "alqueria-aigua-fresca",
+      "state": "dedicated",
+      "note": "Torre, terraza y tramos conservados del pretil; no la masía-posada",
+      "evidence": "siluetas-trinquet-aigua-fresca.md",
+      "overview": {
+        "meshes": 1,
+        "triangles": 221,
+        "visualIds": [
+          "osm-733424509"
+        ]
+      }
+    },
+    {
+      "number": 22,
+      "id": "horno",
+      "name": "Alto Horno nº 2",
+      "area": "puerto",
+      "model": "horno",
+      "state": "reserve",
+      "note": "Reserva del vaso y estructura principal; no equivale al detalle cercano",
+      "evidence": "siluetas-reserva-horno-qa-webkit.json",
+      "overview": {
+        "meshes": 4,
+        "triangles": 1796,
+        "visualIds": null
+      }
+    },
+    {
+      "number": 23,
+      "id": "talleres",
+      "name": "Nave de Talleres Generales",
+      "area": "puerto",
+      "model": "talleres",
+      "state": "dedicated",
+      "note": "Cuatro naves y lucernarios; no anexos ni rotonda",
+      "evidence": "siluetas-talleres-casino.md",
+      "overview": {
+        "meshes": 1,
+        "triangles": 272,
+        "visualIds": [
+          "cat-8437307YJ3983S_part6-0",
+          "cat-8437307YJ3983S_part7-0",
+          "cat-8437307YJ3983S_part8-0",
+          "cat-8437307YJ3983S_part9-0",
+          "cat-8437307YJ3983S_part10-0",
+          "cat-8437307YJ3983S_part11-0",
+          "cat-8437307YJ3983S_part12-0",
+          "cat-8437307YJ3983S_part13-0"
+        ]
+      }
+    },
+    {
+      "number": 24,
+      "id": "museo-industrial",
+      "name": "Nave de Efectos y Repuestos · Museo Industrial y de la Memoria Obrera",
+      "area": "puerto",
+      "model": "museo-industrial",
+      "state": "dedicated",
+      "note": "Testeros, dos aguas, anexo y dos cuerpos de acceso",
+      "evidence": "siluetas-puerto-begona-museo-industrial-qa.json",
+      "overview": {
+        "meshes": 1,
+        "triangles": 170,
+        "visualIds": [
+          "cat-8335601YJ3983S_part1-0",
+          "cat-8335601YJ3983S_part2-0"
+        ]
+      }
+    },
+    {
+      "number": 25,
+      "id": "gerencia",
+      "name": "Gerencia y Ciudad Jardín",
+      "area": "puerto",
+      "model": "gerencia",
+      "state": "dedicated",
+      "note": "Oficinas y ampliación; no los chalés, Casino o jardines",
+      "evidence": "siluetas-gerencia-ayuntamiento.md",
+      "overview": {
+        "meshes": 1,
+        "triangles": 171,
+        "visualIds": [
+          "cat-8338801YJ3983N_part28-0"
+        ]
+      }
+    },
+    {
+      "number": 26,
+      "id": "casino",
+      "name": "Casino Recreativo y Cultural",
+      "area": "puerto",
+      "model": "casino",
+      "state": "dedicated",
+      "note": "Envolvente con patio descubierto del estado documentado; no la reapertura",
+      "evidence": "siluetas-talleres-casino.md",
+      "overview": {
+        "meshes": 1,
+        "triangles": 80,
+        "visualIds": [
+          "cat-8338801YJ3983N_part16-0",
+          "cat-8338801YJ3983N_part35-0"
+        ]
+      }
+    },
+    {
+      "number": 27,
+      "id": "begona",
+      "name": "Iglesia de Nuestra Señora de Begoña y Alameda",
+      "area": "puerto",
+      "model": "begona",
+      "state": "dedicated",
+      "note": "Iglesia, campanario y cuerpos de la Abadía",
+      "evidence": "siluetas-puerto-begona-museo-industrial-qa.json",
+      "overview": {
+        "meshes": 1,
+        "triangles": 584,
+        "visualIds": [
+          "cat-8338803YJ3983N_part1-0"
+        ]
+      }
+    },
+    {
+      "number": 28,
+      "id": "economato",
+      "name": "Antiguo Economato",
+      "area": "puerto",
+      "model": "economato",
+      "state": "dedicated",
+      "note": "Fachada histórica y dos pórticos; no la rehabilitación en marcha",
+      "evidence": "siluetas-economato-sanatorio.md",
+      "overview": {
+        "meshes": 1,
+        "triangles": 200,
+        "visualIds": [
+          "cat-8338804YJ3983N_part3-0"
+        ]
+      }
+    },
+    {
+      "number": 29,
+      "id": "barrio-obrero",
+      "name": "Barrio Obrero",
+      "area": "puerto",
+      "model": "barrio-obrero",
+      "state": "noMass",
+      "note": "Tejido de manzanas y casas independientes; seguir por patios e hileras verificados, sin una gran masa del barrio",
+      "evidence": null,
+      "overview": {
+        "meshes": 0,
+        "triangles": 0,
+        "visualIds": null
+      }
+    },
+    {
+      "number": 30,
+      "id": "sanatorio",
+      "name": "Antiguo Sanatorio y jardines",
+      "area": "puerto",
+      "model": "sanatorio",
+      "state": "dedicated",
+      "note": "Cuatro partes principales, cubiertas y pórtico; no jardín ni anexos",
+      "evidence": "siluetas-economato-sanatorio.md",
+      "overview": {
+        "meshes": 1,
+        "triangles": 206,
+        "visualIds": [
+          "cat-7843601YJ3974D_part13-0",
+          "cat-7843601YJ3974D_part14-0",
+          "cat-7843601YJ3974D_part15-0",
+          "cat-7843601YJ3974D_part16-0"
+        ]
+      }
+    },
+    {
+      "number": 31,
+      "id": "pantalan-paseo",
+      "name": "Paseo del Pantalán",
+      "area": "resto",
+      "model": "pantalan",
+      "state": "reserve",
+      "note": "Reserva compartida con pérgolas y apoyos; el acceso y la rampa no quedan validados por ella",
+      "evidence": "siluetas-reserva-pantalan.md",
+      "overview": {
+        "meshes": 3,
+        "triangles": 3596,
+        "visualIds": null
+      }
+    },
+    {
+      "number": 32,
+      "id": "pantalan-maritimo",
+      "name": "Pantalán marítimo",
+      "area": "resto",
+      "model": "pantalan",
+      "state": "reserve",
+      "note": "La misma malla que el Paseo, no otra visita física ni tramos históricos reconstruidos",
+      "evidence": "siluetas-reserva-pantalan.md",
+      "overview": {
+        "meshes": 3,
+        "triangles": 3596,
+        "visualIds": null
+      }
+    },
+    {
+      "number": 33,
+      "id": "grau-vell",
+      "name": "Fortín y poblado del Grau Vell",
+      "area": "resto",
+      "model": "grau-vell",
+      "state": "dedicated",
+      "note": "Fortín conservado y cuerpos actuales, no toda la visita arqueológica",
+      "evidence": "silueta-grau-vell.md",
+      "overview": {
+        "meshes": 1,
+        "triangles": 245,
+        "visualIds": [
+          "cat-6910216YJ3961S_part5-0",
+          "cat-6910216YJ3961S_part2-0",
+          "cat-6910216YJ3961S_part1-0",
+          "cat-6910203YJ3961S_part1-0"
+        ]
+      }
+    },
+    {
+      "number": 34,
+      "id": "puerto-antiguo",
+      "name": "Antiguo puerto de Arse–Saguntum",
+      "area": "resto",
+      "model": "puerto-antiguo",
+      "state": "noMass",
+      "note": "Restos del Alter y depósitos marítimos; consulta/época separada, no puerto antiguo reconstruido en la escena actual",
+      "evidence": null,
+      "overview": {
+        "meshes": 0,
+        "triangles": 0,
+        "visualIds": null
+      }
+    },
+    {
+      "number": 35,
+      "id": "marjal-moros",
+      "name": "Marjal dels Moros",
+      "area": "resto",
+      "model": "marjal-moros",
+      "state": "noMass",
+      "note": "Humedal, láminas de agua y pasarelas. Alqueria, observatorios y paisaje se tratan como piezas, no masa de la marjal",
+      "evidence": null,
+      "overview": {
+        "meshes": 0,
+        "triangles": 0,
+        "visualIds": null
+      }
+    },
+    {
+      "number": 36,
+      "id": "dunas-almarda",
+      "name": "Dunas de Almardà y Almenara",
+      "area": "resto",
+      "model": "dunas-almarda",
+      "state": "noMass",
+      "note": "Relieve, vegetación y elementos lineales; no edificio para representar un sistema dunar",
+      "evidence": null,
+      "overview": {
+        "meshes": 0,
+        "triangles": 0,
+        "visualIds": null
+      }
+    },
+    {
+      "number": 37,
+      "id": "rio-palancia",
+      "name": "Río Palancia · del casco histórico al mar",
+      "area": "resto",
+      "model": "rio-palancia",
+      "state": "noMass",
+      "note": "Cauce, vegetación, puentes y desembocadura por tramos, no una masa genérica del río",
+      "evidence": null,
+      "overview": {
+        "meshes": 0,
+        "triangles": 0,
+        "visualIds": null
+      }
+    }
+  ]
+}
