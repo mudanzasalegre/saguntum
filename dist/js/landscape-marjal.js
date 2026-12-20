@@ -188,9 +188,17 @@ function eraShelter(b,f,heightAt){
   boarding(x,x,.42,halfD,floor+.82,floor+1.22);
   b.raw('wood',[...f.p(x,back,-halfD),...f.p(x,back,halfD),...f.p(x,front,-halfD)],.83);
  }
- for(const [a,c]of[[-halfW,stairX-stairHalf],[stairX+stairHalf,halfW]]){
-  for(const yy of[floor+.16,floor+.38,floor+.62,floor+.84])beam([a,yy,-halfD],[c,yy,-halfD],.09,.92);
+ const guardY=[floor+.16,floor+.84],longEnd=stairX-stairHalf;
+ // The broad front bay has upright balusters; do not extend them into the
+ // stair opening or infer carpentry in the narrow obscured return.
+ for(const yy of guardY)beam([-halfW,yy,-halfD],[longEnd,yy,-halfD],.09,.92);
+ for(let i=1;i<10;i++){
+  const x=-halfW+(longEnd+halfW)*i/10;
+  if(Math.abs(x)<.092)continue; // existing central structural post
+  beam([x,guardY[0]+.018,-halfD],[x,guardY[1]-.018,-halfD],.046,.92);
  }
+ for(const yy of[floor+.16,floor+.38,floor+.62,floor+.84])
+  beam([stairX+stairHalf,yy,-halfD],[halfW,yy,-halfD],.09,.92);
  const stairTip=-2.78,landing=foot(stairX,stairTip)+.04,n=7;
  for(let i=0;i<n;i++){
   const z=-halfD+(stairTip+halfD)*(i+.5)/n;
