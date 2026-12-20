@@ -21,10 +21,13 @@ export function appendForumFurniture({point,batch,keyFor,heightAt,qa,forumGrade}
    const a1=y(s0,h+thick,v-half),b1=y(s1,h+thick,v-half),c1=y(s1,h+thick,v+half),d1=y(s0,h+thick,v+half);
    quad(out,b,a,a1,b1);quad(out,d,c,c1,d1);quad(out,a1,d1,c1,b1);
   };
-  const face=[],n=Math.max(1,Math.ceil(length/1.76)),kind=key(id,'shelter-grey');
+  const face=[],walkingRails=[],n=Math.max(1,Math.ceil(length/1.76)),kind=key(id,'shelter-grey');
   const baseDo=(x,h,v=0)=>{const q=at(x,v);return base(q)+h;};
   for(let i=0;i<n;i++){
    const l=length*i/n,r=length*(i+1)/n;
+   // Represent only the installed metal between the existing posts. Thin
+   // bars and low rails are too narrow for the generic wall-section sampler.
+   walkingRails.push(...y(l,.36,0),...y(r,.36,0));
    rail(face,l,r,0,.022,.89,.036);
    rail(face,l,r,0,.017,.127,.025);
    const bars=Math.max(1,Math.round((r-l)/.118)-1);
@@ -39,7 +42,7 @@ export function appendForumFurniture({point,batch,keyFor,heightAt,qa,forumGrade}
    batch.box(kind,q.x,baseDo(s,.021),q.z,.10,.018,.105,-Math.atan2(dz,dx),.86);
   }
   batch.raw(kind,face,.98);
-  return {id,panels:n,length,label:caption,source:'segipsa-sagunt-2025',metricSurvey:false};
+  return {id,panels:n,length,walkingRails,label:caption,source:'segipsa-sagunt-2025',metricSurvey:false};
  }
  const south=fence(a,b,metalComponent,'Barandilla sur observada');
  // Far side of the same gravel path along the east edge of the excavation.

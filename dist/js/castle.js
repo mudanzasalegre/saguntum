@@ -2286,7 +2286,9 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  const bindGround=heightAt=>{bindRoadGround(heightAt);bindNorthGround(heightAt);};
  for(const exhibit of museum.exhibits.filter(h=>h.face))attachInscription(THREE,group,resources,exhibit.id,exhibit.face.map(museum.point));
  qa.antiquarium={floor:museum.floor,length:museum.length,exhibits:museum.exhibits.map(h=>h.id),cameras:museum.views};
+ const forumWalkingRails=new Map(qa.features.filter(f=>f.walkingRails).map(f=>[f.id,f.walkingRails]));
  for(const mesh of group.children)if(mesh.isMesh){const d=mesh.userData;
+  if(d.materialKind==='shelter-grey'&&forumWalkingRails.has(d.component))d.walkingRails=forumWalkingRails.get(d.component);
   const westDeck=d.materialKind==='worn-ashlar'&&['san-fernando-muralla-oeste','san-fernando-baluarte-sur'].includes(d.component);
   d.publicWalkingSurface=d.component==='armas-umbral-firme'||westDeck||(d.component==='ciudadela-baluarte'&&d.materialKind==='east-earth')||(d.component==='ciudadela-almacenes'&&d.materialKind==='gallery-ground')||(d.component==='antiquarium'&&d.materialKind==='gallery-floor')||(d.component==='antiquarium-plaza'&&d.materialKind==='forum-gravel')||d.component==='almenara-suelo'&&d.materialKind==='path'||d.component==='foro'&&d.materialKind==='forum-earth'||d.component==='foro-recorrido-2025'&&d.materialKind==='forum-gravel'||(d.component==='almenara-antepuerta-clara'||d.component==='almenara-salida-oriental')&&d.materialKind==='worn-ashlar'||d.component.endsWith('-floor')&&d.materialKind==='east-earth'||d.component==='east-stairs'&&d.materialKind==='worn-ashlar';
  }
