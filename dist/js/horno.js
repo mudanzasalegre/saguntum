@@ -134,7 +134,10 @@ export function createHorno({record,site,project=projectDefault,heightAt=()=>3.8
  for(const side of[0,1])torus(side?fb:b,key('tubo-anular','proceso','silver'),0,blastY,0,blastR,.43,side?-PI/2:PI/2,side?PI/2:3*PI/2,80);
  for(let i=0;i<12;i++){const a=tuyereAngles[i],batch=Math.cos(a)>0?fb:b,at=(r,y)=>[Math.sin(a)*r,y,Math.cos(a)*r],path=[at(blastR,blastY),at(6.2,8.86),at(6.14,8.0),at(5.45,7.25),at(4.16,tuyereY)];pipe(batch,key('toberas','proceso','silver'),path,.24,{segments:16,radial:9});const flange=new THREE.TorusGeometry(.37,.055,6,18);flange.rotateX(PI/2);flange.rotateZ(PI/2);const m=new THREE.Matrix4().makeRotationY(a);m.setPosition(...at(4.25,tuyereY));batch.geom(key('bridas-toberas','proceso','dark'),flange,m);flange.dispose();for(let j=0;j<8;j++){const aa=j*TAU/8,tan=.37*Math.sin(aa),p=at(4.31,tuyereY+.37*Math.cos(aa));p[0]+=Math.cos(a)*tan;p[2]-=Math.sin(a)*tan;batch.box(key('pernos-toberas','proceso','silver'),...p,.065,.065,.065,a);}
   const rInner=rAt(tuyereY,'innerRadius'),g=new THREE.CylinderGeometry(.22,.25,1.0,14,1,true);g.rotateZ(PI/2);g.rotateY(a+PI/2);g.translate(Math.sin(a)*(rInner+.3),tuyereY,Math.cos(a)*(rInner+.3));batch.geom(key('bocas-interiores','proceso','copper'),g);g.dispose();tuyeres.push({index:i,angle:a,center:world3(...at(4.16,tuyereY))});}
- pipe(b,key('entrada-aire','proceso','silver'),[[-8.6,9.2,-2.0],[-7.3,9.2,-2.0],[-6.0,9.2,-1.2]],.43,{segments:16});
+ const airInlet=[[-8.6,9.2,-2.0],[-7.3,9.2,-2.0],[-6.0,9.2,-1.2]];
+ pipe(b,key('entrada-aire','proceso','silver'),airInlet,.43,{segments:16});
+ // Photo-supported broad inner lining at the exposed end only. The existing model axis is unchanged.
+ {const curve=new THREE.CatmullRomCurve3(airInlet.map(p=>new THREE.Vector3(...p)),false,'centripetal'),innerLip=new THREE.RingGeometry(.235,.43-.035,10);b.geom(key('entrada-aire','proceso','refractory'),innerLip,new THREE.Matrix4().compose(curve.getPoint(0),new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),curve.getTangent(0)),new THREE.Vector3(1,1,1)),.88);innerLip.dispose();}
  for(const side of[0,1])annulus(side?fb:b,key('canal-refrigeracion','proceso','dark'),1.94,4.45,4.10,.18,side?-PI/2:PI/2,side?PI/2:3*PI/2,64);
  // Open grated maintenance platforms and diagonally braced brackets.
  const levels=[10.4,13.3,16.4,19.5,22.2,24.9,28.4],platforms=[];

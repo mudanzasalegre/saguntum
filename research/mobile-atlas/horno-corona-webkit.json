@@ -1,0 +1,359 @@
+{
+  "base": "ef0535a1de7df4e8f0eb961e0dce5b62a1e6a7f7",
+  "type": "WebKit WPE emulado en 375×664, WebGL2; no es Safari físico",
+  "literalTransformedSources": {
+    "js/horno.js": {
+      "layer": "geometry",
+      "before_sha256": "a598ed64bb4d4a0e92608b741d059236a76bb20a813027e7118523af40a5594d",
+      "after_sha256": "9aab402166e5be735595326b8f348e281330fa5ce89f4831fe9f08e2743ca54f",
+      "bytes": 47546,
+      "added_bytes": 526
+    },
+    "js/territory-heritage-worker.js": {
+      "layer": "geometry",
+      "before_sha256": "f9dc643559b145f15bdefb3420a605a6fbd8230d76e3750dfa9a582b4ad39d5b",
+      "after_sha256": "65a4bf66035b06cc7e37ac808aedf55115baf839fc1bd20de49466e590fbcf86",
+      "bytes": 2081457,
+      "added_bytes": 405
+    },
+    "assets/data/horno-visit.json": {
+      "layer": "photos",
+      "before_sha256": "e6bc1423c912e0aa3fe67ad1a7ce370aa5503b882c7b326e699bdc96229495d5",
+      "after_sha256": "5c46e325f09eaca199e438c238cf400a2e4b190c22463640aad68f7298017470",
+      "bytes": 117415,
+      "added_bytes": 735
+    }
+  },
+  "cases": {
+    "classic": {
+      "comparison": {
+        "canonicalDrift": 0.0,
+        "viewDrift": 0.0,
+        "rimPairDriftPixels": 0.0,
+        "exactSameCrop": true,
+        "roiPixelsWithChannelDeltaOver10": 4203
+      },
+      "cases": {
+        "base": {
+          "visibleRimSamples": 15,
+          "visibleRingSamples": 16,
+          "visibleApertureSamples": 16,
+          "center": {
+            "x": 200.40922458375422,
+            "y": 206.94036338906955,
+            "z": 0.9599062219231438,
+            "clear": true,
+            "over": null
+          },
+          "repositionedForQaOnly": false,
+          "outerPipeTriangles": 680,
+          "ringTriangles": 0,
+          "gallery": {
+            "localFigures": 1,
+            "verifiedLinkCount": 0
+          },
+          "localLookAt": {
+            "eye": [
+              4952.279830608003,
+              13.546025550264682,
+              2761.71350613281
+            ],
+            "target": [
+              4949.061998137777,
+              12.878742751430863,
+              2756.3555735372884
+            ],
+            "fov": 47.244937690022844
+          },
+          "roi": [
+            148,
+            149,
+            249,
+            264
+          ],
+          "next": "horno-etalajes",
+          "reopen": "horno-anillo"
+        },
+        "test": {
+          "visibleRimSamples": 15,
+          "visibleRingSamples": 16,
+          "visibleApertureSamples": 16,
+          "center": {
+            "x": 200.40922458375422,
+            "y": 206.94036338906955,
+            "z": 0.9599062219231438,
+            "clear": true,
+            "over": null
+          },
+          "repositionedForQaOnly": false,
+          "outerPipeTriangles": 680,
+          "ringTriangles": 20,
+          "gallery": {
+            "localFigures": 1,
+            "verifiedLinkCount": 2
+          },
+          "localLookAt": {
+            "eye": [
+              4952.279830608003,
+              13.546025550264682,
+              2761.71350613281
+            ],
+            "target": [
+              4949.061998137777,
+              12.878742751430863,
+              2756.3555735372884
+            ],
+            "fov": 47.244937690022844
+          },
+          "roi": [
+            148,
+            149,
+            249,
+            264
+          ],
+          "next": "horno-etalajes",
+          "reopen": "horno-anillo"
+        }
+      }
+    },
+    "atlas": {
+      "comparison": {
+        "canonicalDrift": 0.0,
+        "viewDrift": 3.552713678800501e-15,
+        "rimPairDriftPixels": 1.3317657592158557e-10,
+        "exactSameCrop": true,
+        "roiPixelsWithChannelDeltaOver10": 4453
+      },
+      "cases": {
+        "base": {
+          "visibleRimSamples": 16,
+          "visibleRingSamples": 16,
+          "visibleApertureSamples": 16,
+          "center": {
+            "x": 200.68785548481497,
+            "y": 180.77061453733552,
+            "z": 0.9590701875263613,
+            "clear": true,
+            "over": null
+          },
+          "repositionedForQaOnly": true,
+          "outerPipeTriangles": 680,
+          "ringTriangles": 0,
+          "gallery": {
+            "localFigures": 1,
+            "verifiedLinkCount": 0
+          },
+          "localLookAt": {
+            "mode": "orbit",
+            "eye": [
+              8493.28440862712,
+              13.499223274796883,
+              1929.4280643981351
+            ],
+            "target": [
+              8489.896074880991,
+              11.681940475963055,
+              1924.185001917793
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 47.244937690022844,
+            "targetLift": 7.95999998833984,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "roi": [
+            147,
+            120,
+            251,
+            239
+          ],
+          "next": "horno-etalajes",
+          "reopen": "horno-anillo"
+        },
+        "test": {
+          "visibleRimSamples": 16,
+          "visibleRingSamples": 16,
+          "visibleApertureSamples": 16,
+          "center": {
+            "x": 200.68785548481287,
+            "y": 180.770614537359,
+            "z": 0.9590701875263677,
+            "clear": true,
+            "over": null
+          },
+          "repositionedForQaOnly": true,
+          "outerPipeTriangles": 680,
+          "ringTriangles": 20,
+          "gallery": {
+            "localFigures": 1,
+            "verifiedLinkCount": 2
+          },
+          "localLookAt": {
+            "mode": "orbit",
+            "eye": [
+              8493.28440862712,
+              13.499223274796886,
+              1929.4280643981351
+            ],
+            "target": [
+              8489.896074880991,
+              11.681940475963055,
+              1924.185001917793
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 47.244937690022844,
+            "targetLift": 7.95999998833984,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "roi": [
+            147,
+            120,
+            251,
+            239
+          ],
+          "next": "horno-etalajes",
+          "reopen": "horno-anillo"
+        }
+      }
+    },
+    "sim": {
+      "comparison": {
+        "canonicalDrift": 0.0,
+        "viewDrift": 0.0,
+        "rimPairDriftPixels": 0.0,
+        "exactSameCrop": true,
+        "roiPixelsWithChannelDeltaOver10": 4453
+      },
+      "cases": {
+        "base": {
+          "visibleRimSamples": 16,
+          "visibleRingSamples": 16,
+          "visibleApertureSamples": 16,
+          "center": {
+            "x": 200.68785548481497,
+            "y": 180.77061453733552,
+            "z": 0.9590701875263613,
+            "clear": true,
+            "over": null
+          },
+          "repositionedForQaOnly": true,
+          "outerPipeTriangles": 680,
+          "ringTriangles": 0,
+          "gallery": {
+            "localFigures": 1,
+            "verifiedLinkCount": 0
+          },
+          "localLookAt": {
+            "mode": "orbit",
+            "eye": [
+              8493.28440862712,
+              13.499223274796883,
+              1929.4280643981351
+            ],
+            "target": [
+              8489.896074880991,
+              11.681940475963055,
+              1924.185001917793
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 47.244937690022844,
+            "targetLift": 7.95999998833984,
+            "visitPose": true,
+            "untouched": true
+          },
+          "roi": [
+            147,
+            120,
+            251,
+            239
+          ],
+          "next": "horno-etalajes",
+          "reopen": "horno-anillo"
+        },
+        "test": {
+          "visibleRimSamples": 16,
+          "visibleRingSamples": 16,
+          "visibleApertureSamples": 16,
+          "center": {
+            "x": 200.68785548481497,
+            "y": 180.77061453733552,
+            "z": 0.9590701875263613,
+            "clear": true,
+            "over": null
+          },
+          "repositionedForQaOnly": true,
+          "outerPipeTriangles": 680,
+          "ringTriangles": 20,
+          "gallery": {
+            "localFigures": 1,
+            "verifiedLinkCount": 2
+          },
+          "localLookAt": {
+            "mode": "orbit",
+            "eye": [
+              8493.28440862712,
+              13.499223274796883,
+              1929.4280643981351
+            ],
+            "target": [
+              8489.896074880991,
+              11.681940475963055,
+              1924.185001917793
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 47.244937690022844,
+            "targetLift": 7.95999998833984,
+            "visitPose": true,
+            "untouched": true
+          },
+          "roi": [
+            147,
+            120,
+            251,
+            239
+          ],
+          "next": "horno-etalajes",
+          "reopen": "horno-anillo"
+        }
+      }
+    }
+  },
+  "navigationPlan": {
+    "atlas": {
+      "ok": true,
+      "score": {},
+      "individual": [
+        true,
+        true
+      ]
+    },
+    "sim": {
+      "ok": true,
+      "score": {},
+      "individual": [
+        true,
+        true
+      ]
+    }
+  },
+  "previousFrame": {
+    "atlasAndSimOcclusion": "sim-location",
+    "centerY": 316.9273,
+    "testingTargetOffsetMetres": -1.15,
+    "realUIOpen": true
+  },
+  "camerasInProduct": "Sin cambios"
+}
