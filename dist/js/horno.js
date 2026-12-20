@@ -194,6 +194,10 @@ export function createHorno({record,site,project=projectDefault,heightAt=()=>3.8
  {const upper=bridges[1],end=upper.extents[1],depth=upper.extents[2];
   b.box(key('puente51','estructura','frame'),end-.10,upper.elevation-.25,0,.20,.38,depth);
  }
+ // Two primary longitudinal girders under the short bridge, from tower beam to end girder.
+ {const upper=bridges[1],end=upper.extents[1],halfGauge=upper.extents[2]*.18,y=upper.elevation-.24;
+  for(const z of[-halfGauge,halfGauge])iBeam(b,key('puente51','estructura','frame'),[HORNO_TOWER.x,y,z],[end-.10,y,z],.17,.45,.027);
+ }
  // A transverse profile joins the two existing middle joints of the lower cantilever.
  {const lower=bridges[0],x=(4.75+lower.extents[1]-.12)/2,y=lower.elevation-(9+.32)/2,z=lower.extents[2]/2;
   iBeam(b,key('mensulas-puentes','estructura','frame'),[x,y,-z],[x,y,z],.20,.28,.04);}
