@@ -2,7 +2,7 @@ import {loadAtlasContext,originalSurroundings,settleSourceClaims} from './territ
 import * as THREE from 'three';
 import {atlasProject,documentData,prewarmDocument,registerFrame} from './territory-heritage-catalog.js';
 import {heritageRelief,reliefDelta} from './territory-heritage-relief.js';
-import {heightOnPavement,sampleAtlasPavement,samplePublicDeck} from './territory-heritage-paving.js';
+import {heightOnPavement,sampleAtlasPavement,samplePublicDeck,sampleSantaMariaWestSteps} from './territory-heritage-paving.js';
 import {prepareWalkingBarriers,sampleHeritageBarriers} from './territory-collision-heritage.js';
 import {instantiateAtlasVisit,preloadAtlasVisit} from './territory-heritage-registry.js';
 import {createCastleGround} from './castle-ground.js';
@@ -451,8 +451,9 @@ export async function buildHeritageModel(id,{places,records,area,heightAt,projec
   if(sites.diana){sites.diana.remains.visible=!on;sites.diana.reconstruction.visible=on;}
  }};
  model.publicDeck=samplePublicDeck(outer);
+ if(id==='plaza-mayor')model.westStepsAt=sampleSantaMariaWestSteps(model.contextGroup);
  const floorAt=(x,z)=>heightOnPavement(model.publicDeck,x,z)??heightOnPavement(pavement,x,z)??(heightAt(x,z)+reliefDelta(relief,x,z));
- model.walkBarriers=bindVisit?await prepareWalkingBarriers(outer,floorAt,needed):sampleHeritageBarriers(outer,floorAt);
+ model.walkBarriers=bindVisit?await prepareWalkingBarriers(outer,floorAt,needed,model.westStepsAt):sampleHeritageBarriers(outer,floorAt,undefined,model.westStepsAt);
  if(!model.walkBarriers){releaseModel(outer);return null;}
  bindVisit?.({model,sites,options,frame,heightAt:adjusted,renderer});
  return model;

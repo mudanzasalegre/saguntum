@@ -345,6 +345,35 @@ export function streetActors(parent,maxCars,maxPeople){
   return {cars,walkers,stride,setNight(n){carMat.userData.night.value=n;}};
 }
 
+// Carrer d'en Pere Cartagena, behind the theatre. PNOA 2024 resolves the
+// three plan-view marks around OSM 11166861807; two ground photographs resolve
+// the open baskets and the lower third arm. Pole position, existing lighting
+// proxy and obstacle data stay untouched. Heights are visual, not a survey.
+const rearTheatreLamp=(o)=>(o.kind==='street_lamp'||o.kind==='lamp')&&
+ o.id===11166861807&&o.x===3458.67&&o.z===-481.27;
+function theatreRearLamp(){
+ const m=model(),iron='#303332',edge='#3b3e39',shade='#62645d';
+ m.beam([0,0,0],[0,.54,0],.085,.065,edge);
+ m.beam([0,.52,0],[0,5.08,0],.058,.046,iron);
+ m.add(new T.CylinderGeometry(.065,.057,.085,7),edge,0,5.06,0);
+ for(const [x,z,y] of [[-.844,-.102,5.175],[.352,-.769,5.175],[.408,.452,4.745]]){
+  const at=(t,h)=>[t*x,h,t*z];
+  m.beam(at(.02,y-.59),at(.91,y-.215),.036,.025,iron);
+  m.beam(at(.05,y-.46),at(.75,y-.275),.026,.018,edge);
+  m.beam(at(.36,y-.46),at(.36,y-.41),.018,.015,iron);
+  m.add(new T.CylinderGeometry(.067,.043,.075,8),iron,x,y-.22,z);
+  for(let i=0;i<3;i++){
+   const a=i*Math.PI*2/3,c=Math.cos(a),s=Math.sin(a);
+   m.beam([x+.027*c,y-.188,z+.027*s],[x+.255*c,y-.028,z+.255*s],.012,.013,iron);
+  }
+  m.add(new T.CylinderGeometry(.255,.285,.038,12),edge,x,y-.018,z);
+  m.add(new T.CylinderGeometry(.146,.255,.041,12),shade,x,y+.019,z);
+  // One existing light pool, not three. Only add the visible underside panes.
+  m.box(x,y-.04,z,.138,.014,.096,'#ddd7bc',0,0,.33);
+ }
+ return m.finish();
+}
+
 function structures(){
   const prototypes={},metal='#536065',timber='#92734f';
   let m=model();
@@ -416,11 +445,11 @@ export async function streetFurniture(){
   const projected=new Set(['crossing','treeContact','treePit']);
   function build(group,objects,roads,areas,heightAt,heritage,onSolid,avenues){
     const pooled=new Map();
-    const add=(kind,x,y,z,yaw,sx=1,sy=sx,sz=sx)=>{
+    const add=(kind,x,y,z,yaw,sx=1,sy=sx,sz=sx,era)=>{
       if(!pooled.has(kind))pooled.set(kind,[]);
       const slopeX=projected.has(kind)?(heightAt(x+.5,z)-heightAt(x-.5,z)):0;
       const slopeZ=projected.has(kind)?(heightAt(x,z+.5)-heightAt(x,z-.5)):0;
-      pooled.get(kind).push({x,y,z,yaw,sx,sy,sz,pitch:-Math.atan(slopeX*Math.sin(yaw)+slopeZ*Math.cos(yaw)),
+      pooled.get(kind).push({x,y,z,yaw,sx,sy,sz,era,pitch:-Math.atan(slopeX*Math.sin(yaw)+slopeZ*Math.cos(yaw)),
         roll:Math.atan(slopeX*Math.cos(yaw)-slopeZ*Math.sin(yaw))});
     };
     const direction=(o)=>{
@@ -455,7 +484,11 @@ export async function streetFurniture(){
         }
       }else if(prototypes[o.kind]){
         const yaw=direction(o)+(o.kind==='bench'?Math.PI/2:0);
-        add(o.kind,o.x,y,o.z,yaw);
+        if(rearTheatreLamp(o)){
+          prototypes.theatreRearLamp??=theatreRearLamp();
+          add('theatreRearLamp',o.x,y,o.z,-.5027,1,1,1,'current');
+          add(o.kind,o.x,y,o.z,yaw,1,1,1,'historical');
+        }else add(o.kind,o.x,y,o.z,yaw);
         if(!projected.has(o.kind))onSolid?.(o,y,yaw,1);
       }
     }
@@ -468,14 +501,17 @@ export async function streetFurniture(){
         if(kind==='crown')mesh.customDepthMaterial=tree.crownDepth;
       mesh.castShadow=!projected.has(kind)&&kind!=='treeView';mesh.receiveShadow=true;group.add(mesh);
       let previous='';
+      const eraSensitive=items.some(row=>row.era);
       const apply=(x,z,budget,heritageKey)=>{
         const isTree=isCeacvPalm||Boolean(tree.material[kind])||kind==='treeContact'||kind==='treePit';
         const key=heritageKey+(isTree&&!isCeacvPalm?'/'+Math.round(x/12)+'/'+Math.round(z/12)+'/'+budget:
           kind==='crossing'?'/'+(avenues?.stats?.revision||0):'');
-        if(key===previous)return;previous=key;
+        const era=heritage?.stats?.theatreEra==='historical'?'historical':'current',revision=eraSensitive?key+'/'+era:key;
+        if(revision===previous)return;previous=revision;
         const radius=[38,58,85][budget];
         let i=0;
         for(const row of items){
+          if(row.era&&row.era!==era)continue;
           if(row.centre&&avenues?.covers(row.centre.x,row.centre.z))continue;
           if(isTree&&!isCeacvPalm){
             const near=Math.hypot(row.x-x,row.z-z)<radius;

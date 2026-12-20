@@ -1,0 +1,348 @@
+{
+  "metadata": "already extracted ICV Norte v2025 visual I3S; EPSG:3855, no absolute datum conversion",
+  "sha256": "099a796fff9a990dbe25f598d9dca5fc7117bb1e37dcd8374c3cc67a84f9cce8",
+  "obsband": {
+    "points": 1872,
+    "p10_50_90": [
+      7.05,
+      7.32,
+      7.548
+    ],
+    "maxLayers": 0.0
+  },
+  "sweep": [
+    {
+      "s": 424,
+      "med": {
+        "portsafe": 6.939,
+        "inside": 6.965,
+        "paintaxis": 6.957
+      },
+      "ranges": {
+        "portsafe": {
+          "points": 99,
+          "p10_50_90": [
+            6.861,
+            6.939,
+            6.953
+          ],
+          "maxLayers": 0.0
+        },
+        "inside": {
+          "points": 187,
+          "p10_50_90": [
+            6.953,
+            6.965,
+            6.977
+          ],
+          "maxLayers": 0.0
+        },
+        "paintaxis": {
+          "points": 143,
+          "p10_50_90": [
+            6.945,
+            6.957,
+            6.969
+          ],
+          "maxLayers": 0.0
+        }
+      }
+    },
+    {
+      "s": 428.25,
+      "med": {
+        "portsafe": 7.02,
+        "inside": 6.886,
+        "paintaxis": 6.982
+      },
+      "ranges": {
+        "portsafe": {
+          "points": 90,
+          "p10_50_90": [
+            6.957,
+            7.02,
+            7.072
+          ],
+          "maxLayers": 0.0
+        },
+        "inside": {
+          "points": 170,
+          "p10_50_90": [
+            6.867,
+            6.886,
+            6.916
+          ],
+          "maxLayers": 0.0
+        },
+        "paintaxis": {
+          "points": 130,
+          "p10_50_90": [
+            6.951,
+            6.982,
+            7.013
+          ],
+          "maxLayers": 0.0
+        }
+      }
+    },
+    {
+      "s": 431,
+      "med": {
+        "portsafe": 7.049,
+        "inside": 6.984,
+        "paintaxis": 7.086
+      },
+      "ranges": {
+        "portsafe": {
+          "points": 99,
+          "p10_50_90": [
+            6.995,
+            7.049,
+            7.111
+          ],
+          "maxLayers": 0.0
+        },
+        "inside": {
+          "points": 187,
+          "p10_50_90": [
+            6.941,
+            6.984,
+            7.02
+          ],
+          "maxLayers": 0.0
+        },
+        "paintaxis": {
+          "points": 143,
+          "p10_50_90": [
+            7.054,
+            7.086,
+            7.117
+          ],
+          "maxLayers": 0.0
+        }
+      }
+    },
+    {
+      "s": 435,
+      "med": {
+        "portsafe": 7.252,
+        "inside": 7.336,
+        "paintaxis": 7.312
+      },
+      "ranges": {
+        "portsafe": {
+          "points": 99,
+          "p10_50_90": [
+            7.202,
+            7.252,
+            7.278
+          ],
+          "maxLayers": 0.0
+        },
+        "inside": {
+          "points": 187,
+          "p10_50_90": [
+            7.32,
+            7.336,
+            7.353
+          ],
+          "maxLayers": 0.0
+        },
+        "paintaxis": {
+          "points": 143,
+          "p10_50_90": [
+            7.297,
+            7.312,
+            7.328
+          ],
+          "maxLayers": 0.0
+        }
+      }
+    },
+    {
+      "s": 440,
+      "med": {
+        "portsafe": 7.362,
+        "inside": 7.505,
+        "paintaxis": 7.481
+      },
+      "ranges": {
+        "portsafe": {
+          "points": 99,
+          "p10_50_90": [
+            7.266,
+            7.362,
+            7.435
+          ],
+          "maxLayers": 0.0
+        },
+        "inside": {
+          "points": 187,
+          "p10_50_90": [
+            7.489,
+            7.505,
+            7.522
+          ],
+          "maxLayers": 0.0
+        },
+        "paintaxis": {
+          "points": 143,
+          "p10_50_90": [
+            7.466,
+            7.481,
+            7.497
+          ],
+          "maxLayers": 0.0
+        }
+      }
+    },
+    {
+      "s": 445,
+      "med": {
+        "portsafe": 7.468,
+        "inside": 7.638,
+        "paintaxis": 7.631
+      },
+      "ranges": {
+        "portsafe": {
+          "points": 99,
+          "p10_50_90": [
+            7.408,
+            7.468,
+            7.528
+          ],
+          "maxLayers": 0.0
+        },
+        "inside": {
+          "points": 187,
+          "p10_50_90": [
+            7.633,
+            7.638,
+            7.642
+          ],
+          "maxLayers": 0.0
+        },
+        "paintaxis": {
+          "points": 143,
+          "p10_50_90": [
+            7.624,
+            7.631,
+            7.651
+          ],
+          "maxLayers": 0.0
+        }
+      }
+    },
+    {
+      "s": 449,
+      "med": {
+        "portsafe": 7.632,
+        "inside": 7.769,
+        "paintaxis": 7.769
+      },
+      "ranges": {
+        "portsafe": {
+          "points": 99,
+          "p10_50_90": [
+            7.572,
+            7.632,
+            7.687
+          ],
+          "maxLayers": 0.0
+        },
+        "inside": {
+          "points": 187,
+          "p10_50_90": [
+            7.699,
+            7.769,
+            7.785
+          ],
+          "maxLayers": 0.0
+        },
+        "paintaxis": {
+          "points": 143,
+          "p10_50_90": [
+            7.755,
+            7.769,
+            7.783
+          ],
+          "maxLayers": 0.0
+        }
+      }
+    },
+    {
+      "s": 454,
+      "med": {
+        "portsafe": 7.754,
+        "inside": 7.876,
+        "paintaxis": 7.847
+      },
+      "ranges": {
+        "portsafe": {
+          "points": 99,
+          "p10_50_90": [
+            7.694,
+            7.754,
+            7.77
+          ],
+          "maxLayers": 0.0
+        },
+        "inside": {
+          "points": 187,
+          "p10_50_90": [
+            7.866,
+            7.876,
+            7.885
+          ],
+          "maxLayers": 0.0
+        },
+        "paintaxis": {
+          "points": 143,
+          "p10_50_90": [
+            7.785,
+            7.847,
+            7.882
+          ],
+          "maxLayers": 0.0
+        }
+      }
+    },
+    {
+      "s": 460,
+      "med": {
+        "portsafe": 7.786,
+        "inside": 7.924,
+        "paintaxis": 7.911
+      },
+      "ranges": {
+        "portsafe": {
+          "points": 99,
+          "p10_50_90": [
+            7.694,
+            7.786,
+            7.829
+          ],
+          "maxLayers": 0.0
+        },
+        "inside": {
+          "points": 187,
+          "p10_50_90": [
+            7.914,
+            7.924,
+            7.935
+          ],
+          "maxLayers": 0.0
+        },
+        "paintaxis": {
+          "points": 143,
+          "p10_50_90": [
+            7.901,
+            7.911,
+            7.922
+          ],
+          "maxLayers": 0.0
+        }
+      }
+    }
+  ]
+}

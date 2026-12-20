@@ -168,10 +168,25 @@ export function createHorno({record,site,project=projectDefault,heightAt=()=>3.8
   g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),curve.getTangent(t)));
   g.translate(...curve.getPoint(t).toArray());b.geom(key('tubos-pantalon','proceso','silver'),g,ID,.86);g.dispose();
  }
+ // Paired collars on the lower vertical run of the photographed near fork only.
+ for(const {points} of gasPaths.filter(p=>p.points[0][2]===2)){
+  const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)),false,'centripetal');
+  let lo=.25,hi=.50;
+  for(let i=0;i<24;i++){const t=(lo+hi)/2;if(curve.getPoint(t).y<31.8)lo=t;else hi=t;}
+  const t=(lo+hi)/2,pos=curve.getPoint(t),axis=curve.getTangent(t),q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),axis);
+  for(const off of[-.085,.085]){
+   const g=new THREE.TorusGeometry(.623,.051,6,16);
+   g.applyQuaternion(q);g.translate(...pos.clone().addScaledVector(axis,off).toArray());
+   b.geom(key('tubos-pantalon','proceso','silver'),g,ID,.9);g.dispose();
+  }
+ }
  for(const z of HORNO_BLEEDERS.z){const {bottom,joint,cap:capY,radius}=HORNO_BLEEDERS,axis=[[0,bottom,z],[0,joint,z],[0,capY,z]];gasPaths.push({id:'purga-'+z,role:'bleeder',points:axis,radius},{id:'salida-'+z,role:'outlet',points:[[0,56.0,z],[1.0,55.4,z],[6.7,52.7,z]],radius:.65});pipe(b,key('purgas-gas','proceso','silver'),axis,radius,{segments:22,radial:16});const cap=new THREE.SphereGeometry(radius,18,10,0,TAU,0,PI/2);cap.translate(0,capY,z);b.geom(key('valvulas-gas','proceso','silver'),cap);cap.dispose();b.cylinder(key('valvulas-gas','proceso','frame'),0,63.25,z,.07,.07,1.55,10);b.box(key('balancines-valvula','proceso','frame'),0,64.10,z,3.72,.20,.15);b.beam(key('tirantes-valvula','proceso','dark'),[-1.72,64.05,z],[1.63,63.80,z],.035);for(const y of[51.2,55.6,60.5])torus(b,key('bridas-gas','proceso','dark'),0,y,z,.835,.055,0,TAU,32);pipe(b,key('salida-gas','proceso','silver'),[[0,56.0,z],[1.0,55.4,z],[6.7,52.7,z]],.65,{segments:22,radial:12});
   const poly=[{x:-1.6,z:z-1.5},{x:1.6,z:z-1.5},{x:1.6,z:z+1.5},{x:-1.6,z:z+1.5}];grating(b,key('plataformas-valvulas','estructura','dark'),poly,60.5,.19,.035);for(let i=0;i<4;i++){const a=poly[i],c=poly[(i+1)%4];rail(b,'barandillas-valvulas','estructura',[a.x,a.z],[c.x,c.z],60.5,1.05,1.6);}}
  // Reconstructed crane decks with visible cantilever triangles, rails and lifting trolley.
  const bridges=[];for(const [index,y,end]of[[0,42,16.45],[1,51,11.1]]){const start=-5.2,depth=8.1,poly=[{x:start,z:-depth/2},{x:end,z:-depth/2},{x:end,z:depth/2},{x:start,z:depth/2}];grating(b,key('puente'+(index?51:42),'estructura','dark'),poly,y,.24,.04);for(const z of[-depth/2,depth/2]){iBeam(b,key('puente'+(index?51:42),'estructura','frame'),[start,y-.23,z],[end,y-.23,z],.34,.62,.06);rail(b,'barandilla-puentes','estructura',[start,z],[end,z],y,1.08,1.35);iBeam(b,key('mensulas-puentes','estructura','frame'),[4.75,y-(index?6.0:9.0),z],[end-.12,y-.32,z],.28,.38,.05);iBeam(b,key('mensulas-puentes','estructura','frame'),[4.75,y-.35,z],[(4.75+end-.12)/2,y-((index?6.0:9.0)+.32)/2,z],.20,.28,.04);}if(index===0)b.box(key('puente42','estructura','frame'),end-.18,y-.26,0,.24,.42,depth);rail(b,'barandilla-puentes','estructura',[end,-depth/2],[end,depth/2],y,1.08,1.4);for(const z of[-2.65,2.65])iBeam(b,key('carriles-puentes','estructura','silver'),[start+.2,y+.12,z],[end-.3,y+.12,z],.12,.16,.025);const trolleyX=index?7.7:12.9;b.box(key('carros-grua','estructura','frame'),trolleyX,y+.48,0,1.25,.64,6.2);for(const z of[-2.65,2.65])b.cylinder(key('ruedas-grua','estructura','dark'),trolleyX,y+.29,z,.22,.22,.16,16);b.beam(key('cables-grua','estructura','cable'),[trolleyX,y+.25,0],[trolleyX,y-3.8,0],.022);bridges.push({id:index?'puente51':'puente42',elevation:y,extents:[start,end,depth]});}
+ // A transverse profile joins the two existing middle joints of the lower cantilever.
+ {const lower=bridges[0],x=(4.75+lower.extents[1]-.12)/2,y=lower.elevation-(9+.32)/2,z=lower.extents[2]/2;
+  iBeam(b,key('mensulas-puentes','estructura','frame'),[x,y,-z],[x,y,z],.20,.28,.04);}
  // Reconstructed inclined loading structure. Registration follows the SE footprint.
  const {start:skipStart,end:skipEnd}=HORNO_SKIP,rise=skipEnd[1]-skipStart[1],run=skipEnd[0]-skipStart[0],skipLength=Math.hypot(rise,run),skipDir=new THREE.Vector3(run,rise,0).normalize();
  for(const z of[-1.90,1.90]){iBeam(b,key('skip-estructura','estructura','frame'),[skipStart[0],skipStart[1],z],[skipEnd[0],skipEnd[1],z],.25,.34,.045);iBeam(b,key('skip-estructura','estructura','frame'),[skipStart[0],skipStart[1]+2.05,z],[skipEnd[0],skipEnd[1]+2.05,z],.21,.28,.04);for(const [a,diagonal,tie] of hornoSkipSideWeb(skipStart,skipEnd,HORNO_SKIP.topChordOffset,z)){iBeam(b,key('skip-celosia','estructura','frame'),a,diagonal,.12,.16,.026);iBeam(b,key('skip-celosia','estructura','frame'),a,tie,.12,.16,.026);}}

@@ -1,0 +1,192 @@
+{
+  "mode": "WebGL2 con WebKit WPE emulado; no Safari físico ni WebGPU nativo",
+  "scope": "Atlas progresivo y Simulador; WebGPU sin cambios en su material",
+  "baseRuntime": "501b53b114cd76166e99cfb3032588b42588cf39",
+  "assets": {
+    "shaderSha256": "cf44991432169c53b890a12ff854f3764a5bf712bc557330d728fdd6b6f6327c",
+    "indexSha256": "dcf8aec2da5b33d93d4eee1598ce951c5d4f2b7ecc4ec1a9595d0e1200791182",
+    "addedBytesRaw": 8933,
+    "addedBytesGzip": 5081
+  },
+  "paseo": {
+    "atlas": {
+      "grainLanes": 1,
+      "equalsFixedThreePng": true,
+      "rasterSha256": "57de2ccad8d08e2a3fb4a3a27438d44eb8f62680e87ca236e7bbe43e510f9f00",
+      "equalAtCutoff": true,
+      "viewport": [
+        637,
+        1128
+      ],
+      "plan": true
+    },
+    "sim": {
+      "grainLanes": 1,
+      "equalsFixedThreePng": true,
+      "rasterSha256": "678d3479012ddeb7dd6bd481a0d3aefbfcb89e5505b75e948584878046eafaa7",
+      "equalAtCutoff": true,
+      "viewport": [
+        637,
+        1128
+      ],
+      "plan": true
+    }
+  },
+  "mixedSoilGravel": {
+    "pose0": {
+      "equalsFixedThreePng": true,
+      "sha256": "b9704e5fa241fdbccdd63bacf7db0fc195488d63ab0f74cee6c2cce3f40a2c86",
+      "photo": {
+        "cells": [
+          [
+            12,
+            -6
+          ],
+          [
+            11,
+            -6
+          ],
+          [
+            12,
+            -5
+          ],
+          [
+            11,
+            -5
+          ]
+        ],
+        "requestedCells": 4,
+        "sheetCount": 2,
+        "sampleMetres": 0.5,
+        "sourceMetres": [
+          0.25,
+          0.5
+        ],
+        "photographedCoverage": 1,
+        "grains": true,
+        "grainLanes": 2,
+        "atlasUploads": 4
+      }
+    },
+    "pose1": {
+      "equalsFixedThreePng": true,
+      "sha256": "42dc48afd443562282c19178a191589ae81801580b527f0b5692bbecf2aaf41e",
+      "photo": {
+        "cells": [
+          [
+            12,
+            -6
+          ],
+          [
+            11,
+            -6
+          ],
+          [
+            12,
+            -5
+          ],
+          [
+            11,
+            -5
+          ]
+        ],
+        "requestedCells": 4,
+        "sheetCount": 2,
+        "sampleMetres": 0.5,
+        "sourceMetres": [
+          0.25,
+          0.5
+        ],
+        "photographedCoverage": 1,
+        "grains": true,
+        "grainLanes": 2,
+        "atlasUploads": 4
+      }
+    }
+  },
+  "zoomAtlas": {
+    "baseline": [
+      2748,
+      0
+    ],
+    "pose0": [
+      4745,
+      0
+    ],
+    "pose1": [
+      1799,
+      0
+    ],
+    "pose2": [
+      138,
+      0
+    ],
+    "pose3": [
+      0,
+      0
+    ],
+    "pose4": [
+      0,
+      0
+    ],
+    "pose5": [
+      1799,
+      0
+    ]
+  },
+  "loader": {
+    "cases": [
+      {
+        "label": "pending verification",
+        "lanes": 3
+      },
+      {
+        "label": "clear keeps published identity",
+        "lanes": 3
+      },
+      {
+        "label": "new identity not yet painted despite same coordinates",
+        "lanes": 3
+      },
+      {
+        "label": "verified painted first sheet",
+        "lanes": 1
+      },
+      {
+        "label": "replacement starts conservative",
+        "lanes": 3
+      },
+      {
+        "label": "two active classes",
+        "lanes": 2
+      },
+      {
+        "label": "stale bytes default to three",
+        "lanes": 3
+      },
+      {
+        "label": "late mismatch cannot mutate released atlas",
+        "lanes": 3
+      },
+      {
+        "label": "native does not use phase budgeting",
+        "lanes": 3
+      }
+    ],
+    "calls": {
+      "index": 2,
+      "land": 5,
+      "photo": 5,
+      "hash": 4
+    }
+  },
+  "firstNavigation": {
+    "atlas-base": {
+      "error": "TimeoutError('Page.wait_for_function: Timeout 65000ms exceeded.')",
+      "fineRequests": [],
+      "servedIndex": [],
+      "missing": [],
+      "errors": []
+    }
+  }
+}

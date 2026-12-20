@@ -537,17 +537,31 @@ function westernDoorLeaves(b,K,{id,x,z,y,yaw,w,h}){
 }
 function doorLeaves(b,K,{id,x,z,y=.12,yaw,w,h,finish='wood'}){
  const leaf=K(id,'mixed',finish),detail=K(id,'mixed',finish==='wood'?'metal':'brass');
+ const leafStart=b.parts.get(leaf)?.p.length??0;
  b.box(leaf,x,y+h/2,z,w,h,.14,yaw);
+ if(id==='portada-norte'){
+  // Joanbanjo (2011) and politronko (published 2025) distinguish a
+  // muted ochre/olive exterior from the inner face (photo 264, 2024).
+  // Change only the colour of the six exterior vertices of the same slab.
+  // This is a visual approximation, not an identification of its alloy.
+  const part=b.parts.get(leaf),wood=new THREE.Color(MATERIALS[finish].color),skin=new THREE.Color('#a59865');
+  const nx=Math.sin(yaw),nz=Math.cos(yaw);
+  for(let i=leafStart;i<part.n.length;i+=3)if(part.n[i]*nx+part.n[i+2]*nz>.999){
+   part.c[i]*=skin.r/wood.r;part.c[i+1]*=skin.g/wood.g;part.c[i+2]*=skin.b/wood.b;
+  }
+ }
  if(id==='portada-principal'){
   const west=westernDoorLeaves(b,K,{id,x,z,y,yaw,w,h});
   const [xx,zz]=onFace(x,z,yaw,0,.086);b.box(detail,xx,y+h/2,zz,.038,h,.025,yaw,.65);
   return west;
  }
- // The photographs show two metal-clad leaves, divided into four panels.
- // Relief, studs and borders convey their scale; no figurative image is invented.
+ // Generic lower borders remain unchanged. The northern outer upper
+ // fields read as continuous in the two photographs: retain the middle
+ // seam, not the invented upper frames and studs from the common routine.
+ // Do not open the dark rectangles at the foot or add undetermined relief.
  for(const side of[-1,1]){
   const u=side*w*.25,pw=w*.46;
-  for(const f of[.25,.75]){
+  for(const f of(id==='portada-norte'?[.25]:[.25,.75])){
    const cy=y+h*f,ph=h*.46;
    for(const edge of[-1,1]){const[qx,qz]=onFace(x,z,yaw,u+edge*pw/2,.091);b.box(detail,qx,cy,qz,.045,ph,.035,yaw,.86);}
    for(const edge of[-1,1]){const[qx,qz]=onFace(x,z,yaw,u,.091);b.box(detail,qx,cy+edge*ph/2,qz,pw,.045,.035,yaw,.86);}
@@ -1404,7 +1418,21 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  for(let i=0;i<lintel.length-1;i++)for(let j=1;j<rails.length;j++)quad(surround,atRail(i,rails[j-1]),atRail(i+1,rails[j-1]),atRail(i+1,rails[j]),atRail(i,rails[j]));
  for(const i of[0,lintel.length-1])for(let j=1;j<rails.length;j++)surround.push(-1.1+lintel[i][0],lintel[i][1],faceZ-.02,...atRail(i,rails[j-1]),...atRail(i,rails[j]));
  b.raw(west,surround,.92);
- for(const[y,w]of[[7.55,10.1],[7.88,10.6]]){b.box(west,-1.1,y,faceZ,w,.27,.80);b.box(west,-1.1,y+.20,faceZ,w+.20,.15,.95);}
+ // Joanbanjo (2011) and politronko (published 2025) show the same
+ // horizontal cornice returning behind the two paired pilasters.
+ // Only its middle face recedes: retain the course levels, backs,
+ // original end limits and pilaster contacts. Depth is interpretive.
+ const westCorniceStage=(y,w,h,d,returnDepth)=>{
+  const x=-1.1,end=w*.5,shoulder=2.28,front=faceZ-d*.5,back=faceZ+d*.5,inset=front+returnDepth;
+  flatSolid(b,west,[
+   [x-end,back],[x-end,front],[x-shoulder,front],[x-shoulder,inset],
+   [x+shoulder,inset],[x+shoulder,front],[x+end,front],[x+end,back]
+  ],y-h*.5,h);
+ };
+ for(const[y,w]of[[7.55,10.1],[7.88,10.6]]){
+  westCorniceStage(y,w,.27,.80,.154);
+  westCorniceStage(y+.20,w+.20,.15,.95,.188);
+ }
  // Empty, physically recessed shell niche. A dark plate over an uncut wall
  // cannot describe its concavity and used to read as a painted black opening.
  ring(b,west,{x:-1.1,y:nicheY,z:faceZ,w:nicheW,h:nicheH,t:.20,d:.38,yaw:PI,pointed:false});
