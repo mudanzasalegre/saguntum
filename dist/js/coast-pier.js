@@ -5,12 +5,33 @@ import {paseoCentre,paseoFloor,roofTrace,canopyHalfWidth,atSpine,tripodProfile,t
 // a disclosed interpretation of ca. 1984–1987, not a proposal for future works.
 const UP=new THREE.Vector3(0,1,0),IDENTITY=new THREE.Matrix4(),TAU=Math.PI*2;
 const rand=n=>{const v=Math.sin(n*71.31+83.17)*43813.51;return v-Math.floor(v);};
-const colors={concrete:'#d2ccba',edge:'#e2ddce',aged:'#aaa795',pile:'#544c3e',rust:'#915d3e',steel:'#748783',rail:'#c6ceca',dark:'#34433e',wood:'#8e6743',shoreGrey:'#b7bcc7',paving:'#b99d8f',grey:'#b2b8b0',cycle:'#a8493c',soil:'#8d8b63',leaf:'#697a43',rock:'#a8a597',orange:'#d96b28',machine:'#a99672',rubber:'#333d37',white:'#ede8d9',yellow:'#d8b533',bio:'#53614b',tactile:'#c8b997',lampBlack:'#262629',lampLens:'#b9c8c8'};
-const SURFACES={concrete:'concrete',edge:'concrete',aged:'weathered',pile:'metal',rust:'metal',steel:'metal',rail:'metal',wood:'wood',shoreGrey:'shore-grey-tiles',paving:'paving',grey:'grey',cycle:'asphalt',rock:'stone',soil:'soil',orange:'paint',machine:'paint',rubber:'asphalt',tactile:'tactile'};
+const colors={concrete:'#d2ccba',edge:'#e2ddce',aged:'#aaa795',pile:'#544c3e',rust:'#915d3e',steel:'#748783',rail:'#c6ceca',dark:'#34433e',wood:'#8e6743',shoreGrey:'#b7bcc7',paving:'#b99d8f',grey:'#b2b8b0',cycle:'#a8493c',soil:'#8d8b63',leaf:'#697a43',rock:'#a8a597',tolvaGravel:'#e3c9b8',orange:'#d96b28',machine:'#a99672',rubber:'#333d37',white:'#ede8d9',yellow:'#d8b533',bio:'#53614b',tactile:'#c8b997',lampBlack:'#262629',lampLens:'#b9c8c8'};
+const SURFACES={concrete:'concrete',edge:'concrete',aged:'weathered',pile:'metal',rust:'metal',steel:'metal',rail:'metal',wood:'wood',shoreGrey:'shore-grey-tiles',paving:'paving',grey:'grey',cycle:'asphalt',rock:'stone',tolvaGravel:'tolva-gravel',soil:'soil',orange:'paint',machine:'paint',rubber:'asphalt',tactile:'tactile'};
 export const pantalanPeriods=[{id:'edificio',label:'Conjunto y plataforma',color:'#cbb889'},{id:'espacios',label:'Recorridos y espacios',color:'#98bfc1'},{id:'construccion',label:'Estructura y materiales',color:'#c59377'},{id:'memoria',label:'Memoria industrial',color:'#b49dc0'},{id:'entorno',label:'Costa y entorno',color:'#9aac78'}];
+// The installed hopper sits on pale, angular gravel (IMG 4474 and 4478).
+// Periodic procedural grain only: stone size and colour are illustrative.
+function fillTolvaGravel(pixels,size){
+ const period=27,wrap=x=>(x+period)%period;
+ const seeds=Array.from({length:period*period},(_,i)=>[
+  .16+.68*rand(i*3+1602),.16+.68*rand(i*3+1603),rand(i*3+1604)]);
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  const u=(x+.5)*period/size,v=(y+.5)*period/size,bx=Math.floor(u),by=Math.floor(v);
+  let nearest=Infinity,next=Infinity,tone=.5,dx=0,dz=0;
+  for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++){
+   const ix=bx+k,iy=by+j,[lx,ly,t]=seeds[wrap(iy)*period+wrap(ix)];
+   const a=u-ix-lx,b=v-iy-ly,d=a*a+b*b;
+   if(d<nearest){next=nearest;nearest=d;tone=t;dx=a;dz=b;}else if(d<next)next=d;
+  }
+  const shade=Math.min(1,(next-nearest)*8);
+  const grain=182+tone*63+(.49*dx-.67*dz)*30;
+  const g=Math.min(255,Math.max(0,126+(grain-126)*shade+(rand(x*2.7+y*13.97+101)-.5)*7));
+  const i=(y*size+x)*4;pixels[i]=g;pixels[i+1]=g;pixels[i+2]=g;pixels[i+3]=255;
+ }
+}
 function surfaceTexture(kind){
  const size=kind==='shore-grey-tiles'?256:128,pixels=new Uint8Array(size*size*4),fract=x=>x-Math.floor(x),value=(x,y)=>rand(x*1.37+y*113.71);
- for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+ if(kind==='tolva-gravel')fillTolvaGravel(pixels,size);
+ else for(let y=0;y<size;y++)for(let x=0;x<size;x++){
   const n=value(x,y),wide=value(Math.floor(x/15),Math.floor(y/15));let v=231+(n-.5)*16;
   if(kind==='concrete')v=234+(n-.5)*15+(wide-.5)*8;
   if(kind==='weathered')v=216+(n-.5)*24+(wide-.5)*27-14*Math.max(0,Math.sin(x*.055)*Math.cos(y*.043));
@@ -564,7 +585,7 @@ function promenade({heightAt,project,site,data,f,resources}){
  current.box('white',across?s:s-1.15,y+6.60,across?c-1.15:c,.6,.04,.16,yaw);
  const low=s+10,lowC=cc(s)-11.5;if(illustratedPaseoLamps.has(low))documentedLowLamp(current,low,y,lowC);else if(low!==112){current.cylinder('dark',low,y+1.6,lowC,.055,.055,3.2,1,8);current.cylinder('white',low,y+3.2,lowC,.13,.13,.28,1,10);}}
  // Hopper position is an OSM feature, not a convenient free placement.
- current.tag('tolva','memoria');const hp=f.local(project(...(site.hopperCoordinate??[-.2079099,39.6531477])));current.box('rock',hp.s,floor(hp.s)+.03,hp.c,8.0,.06,6.1);hopper(current,hp.s,floor(hp.s)+.05,hp.c);
+ current.tag('tolva','memoria');const hp=f.local(project(...(site.hopperCoordinate??[-.2079099,39.6531477])));current.box('tolvaGravel',hp.s,floor(hp.s)+.03,hp.c,8.0,.06,6.1);hopper(current,hp.s,floor(hp.s)+.05,hp.c);
  // Seven modest play elements. Their exact commercial shapes are interpreted.
  current.tag('juegos','espacios');const play=f.local(project(-.2087403,39.6535287)),py=floor(play.s);current.box('soil',play.s,py+.025,play.c,20,.05,7);for(const [i,ds,dc]of [[0,-6,-1],[1,-3,2],[2,0,-1],[3,4,2],[4,7,-1],[5,9,2],[6,-8,2]]){const x=play.s+ds,z=play.c+dc;if(i===2){
  // Cylindrical metal play tower and closed curved slide seen in the 2024 municipal photo.
