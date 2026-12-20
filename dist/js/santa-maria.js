@@ -1418,7 +1418,21 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  for(let i=0;i<lintel.length-1;i++)for(let j=1;j<rails.length;j++)quad(surround,atRail(i,rails[j-1]),atRail(i+1,rails[j-1]),atRail(i+1,rails[j]),atRail(i,rails[j]));
  for(const i of[0,lintel.length-1])for(let j=1;j<rails.length;j++)surround.push(-1.1+lintel[i][0],lintel[i][1],faceZ-.02,...atRail(i,rails[j-1]),...atRail(i,rails[j]));
  b.raw(west,surround,.92);
- for(const[y,w]of[[7.55,10.1],[7.88,10.6]]){b.box(west,-1.1,y,faceZ,w,.27,.80);b.box(west,-1.1,y+.20,faceZ,w+.20,.15,.95);}
+ // Joanbanjo (2011) and politronko (published 2025) show the same
+ // horizontal cornice returning behind the two paired pilasters.
+ // Only its middle face recedes: retain the course levels, backs,
+ // original end limits and pilaster contacts. Depth is interpretive.
+ const westCorniceStage=(y,w,h,d,returnDepth)=>{
+  const x=-1.1,end=w*.5,shoulder=2.28,front=faceZ-d*.5,back=faceZ+d*.5,inset=front+returnDepth;
+  flatSolid(b,west,[
+   [x-end,back],[x-end,front],[x-shoulder,front],[x-shoulder,inset],
+   [x+shoulder,inset],[x+shoulder,front],[x+end,front],[x+end,back]
+  ],y-h*.5,h);
+ };
+ for(const[y,w]of[[7.55,10.1],[7.88,10.6]]){
+  westCorniceStage(y,w,.27,.80,.154);
+  westCorniceStage(y+.20,w+.20,.15,.95,.188);
+ }
  // Empty, physically recessed shell niche. A dark plate over an uncut wall
  // cannot describe its concavity and used to read as a painted black opening.
  ring(b,west,{x:-1.1,y:nicheY,z:faceZ,w:nicheW,h:nicheH,t:.20,d:.38,yaw:PI,pointed:false});
