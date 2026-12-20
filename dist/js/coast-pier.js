@@ -615,7 +615,7 @@ function promenade({heightAt,project,site,data,f,resources}){
  for(let s=-25;s<425;s+=2.5){const d=Math.min(s+2.5,425),ca=cc(s)+3.35,cb=cc(d)+3.35,ea=10.2-(s+136)/570*1.5-1.575,eb=10.2-(d+136)/570*1.5-1.575,ya=s<340?2.65:2.65+(s-340)/103*(floor(443)-2.65),yb=d<340?2.65:2.65+(d-340)/103*(floor(443)-2.65);current.raw('soil',quad([s,floor(s)-.08,ca],[d,floor(d)-.08,cb],[d,yb-.03,eb],[s,ya-.03,ea]));for(let j=0;j<3;j++){const x=s+.4+j*.65,t=.25+.55*rand(s+j+70),near=cc(x)+3.35,far=10.2-(x+136)/570*1.5-1.575,z=near+(far-near)*t,h=(x<340?2.65:2.65+(x-340)/103*(floor(443)-2.65)),y=floor(x)-.08+(h-floor(x)+.05)*t;for(let k=0;k<3;k++){const a=k*Math.PI/3,r=.13+.15*rand(s+j+k);current.raw('leaf',[x-Math.cos(a)*r,y,z-Math.sin(a)*r,x+Math.cos(a)*r,y,z+Math.sin(a)*r,x,y+.25+rand(s+j)*.25,z],.78+rand(s+j)*.3);}}}
 
  // Cartographic kiosk owned by this promenade footprint; heights are interpreted.
- if(site.promenadeKiosk?.coordinates?.length){current.tag('quiosco','entorno');const ring=site.promenadeKiosk.coordinates.map(q=>f.local(project(...q))),pts=ring.slice(0,-1),y=floor(pts.reduce((a,q)=>a+q.s,0)/pts.length),h=site.promenadeKiosk.height||2.8,shape=new THREE.Shape(pts.map(q=>new THREE.Vector2(q.s,-q.c))),g=new THREE.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false}),m=new THREE.Matrix4().makeRotationX(-Math.PI/2);m.setPosition(0,y,0);current.add('edge',g,m);g.dispose();const roof=new THREE.ExtrudeGeometry(shape,{depth:.16,bevelEnabled:false}),rm=new THREE.Matrix4().makeRotationX(-Math.PI/2);rm.setPosition(0,y+h,0);current.add('grey',roof,rm);roof.dispose();const cx=pts.reduce((a,q)=>a+q.s,0)/pts.length,cz=Math.max(...pts.map(q=>q.c));current.box('steel',cx,y+1.55,cz+.012,3.1,1.25,.04);for(let j=0;j<13;j++)current.box('grey',cx,y+.96+j*.095,cz+.041,3.07,.025,.03);current.box('steel',cx,y+.91,cz+.09,3.35,.09,.2);}
+ if(site.promenadeKiosk?.coordinates?.length){current.tag('quiosco','entorno');const ring=site.promenadeKiosk.coordinates.map(q=>f.local(project(...q))),pts=ring.slice(0,-1),y=floor(pts.reduce((a,q)=>a+q.s,0)/pts.length),h=site.promenadeKiosk.height||2.8,shape=new THREE.Shape(pts.map(q=>new THREE.Vector2(q.s,-q.c))),g=new THREE.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false}),m=new THREE.Matrix4().makeRotationX(-Math.PI/2);m.setPosition(0,y,0);current.add('edge',g,m);g.dispose();const roof=new THREE.ExtrudeGeometry(shape,{depth:.16,bevelEnabled:false}),rm=new THREE.Matrix4().makeRotationX(-Math.PI/2);rm.setPosition(0,y+h,0);current.add('white',roof,rm);roof.dispose();const cx=pts.reduce((a,q)=>a+q.s,0)/pts.length,cz=Math.max(...pts.map(q=>q.c));current.box('steel',cx,y+1.55,cz+.012,3.1,1.25,.04);for(let j=0;j<13;j++)current.box('grey',cx,y+.96+j*.095,cz+.041,3.07,.025,.03);current.box('steel',cx,y+.91,cz+.09,3.35,.09,.2);}
  // Podotactile orientation at the ramp and before the final sloping plaza.
  current.tag('accesibilidad','espacios');for(const [x,z,w,d]of[[-125,cc(-125),1.8,.65],[-27,cc(-27),2.8,.6],[366.9,cc(366.9)+1.8,.85,.85]])current.box('tactile',x,floor(x)+.018,z,w,.028,d);
  for(let s=-123;s< -30;s+=2)current.box('tactile',s,floor(s)+.015,cc(s)+1.52,1.98,.025,.34);
@@ -652,7 +652,9 @@ function promenade({heightAt,project,site,data,f,resources}){
  currentGroup.traverse(mesh=>{
   if(!mesh.isMesh)return;
   const {component,materialKind}=mesh.userData;
+  // Splitting the light kiosk cap from the grey batch must not alter deck sampling.
   mesh.userData.publicWalkingSurface=['paving','grey','cycle','shoreGrey'].includes(materialKind)||
+   (component==='quiosco'&&materialKind==='white')||
    (materialKind==='edge'&&['acceso','escalera-mar'].includes(component))||
    (materialKind==='wood'&&component==='mirador');
  });

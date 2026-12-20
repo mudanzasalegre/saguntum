@@ -1,0 +1,11 @@
+# Visita 31 · La cubierta clara del quiosco
+
+La [ortofoto verdadera ICV 2025](https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion) distingue junto a la Escollera un rectángulo claro con sombra separada. El rectángulo coincide con la huella ya cartografiada, OSM 1430889843, en s≈103,97…110,13 m y c≈−6,47…−2,68 m. En la ortofoto ICV de 25 cm de 2024 no se distingue el volumen en esa huella; no se ha fijado la fecha de colocación. La [imagen de obra terminada de Montalbán y Rodríguez, publicada por FHECOR](https://www.fhecor.com/multimedia/proyectos/images/000000011000/VALENCIA_Puerto-de-Sagunto_Paseo-maritimo-15-scaled%20copia_11311.jpg), lo muestra desde el graderío mirando hacia el mar, delante de las pérgolas y cerca del cambio de pavimento. El remate es claro. Una palmera tapa parte del frente y no permite completar huecos ni atribuir actividad.
+
+El cambio separa los 12 triángulos de la cubierta existente para aplicar el acabado blanco liso que ya usa el modelo. Conserva todas las posiciones, normales y coordenadas de textura; no añade texturas ni altera las paredes ni el cierre modelado. El blanco es aproximado, no una calibración. El primer ensayo anulaba las coordenadas de textura y daba franjas en el render: se descartó. Aquí la cubierta no tiene mapa ni relieve aplicado por textura. Se añade una malla y un material al modelo, no geometría nueva; no se ha medido el coste en fotogramas.
+
+Sobre `6c7fb0c`: nativo y segundo plano conservan la misma geometría; la rasante, las superficies y las 12.937 líneas de colisión se mantienen byte a byte. En 13.608 consultas de paso alrededor de la huella no cambia ninguna decisión virtual. No atribuye ese quiosco al antiguo pantalán.
+
+![Antes y después de la cubierta desde el mismo encuadre](visita31-quiosco-cubierta-clara-visores.webp)
+
+Pasaron cuatro sesiones de comparación WebGL2 en Atlas progresivo y Simulador, con dos encuadres reproducidos por sesión, y dos sesiones de plano. Se comprobó el salto Escollera → Juegos → Escollera. La cubierta lisa no muestra las franjas descartadas del ensayo inicial. [Pruebas](visita31-quiosco-cubierta-clara-prueba.json). No son pruebas en el Atlas clásico, WebGPU ni Safari físico.

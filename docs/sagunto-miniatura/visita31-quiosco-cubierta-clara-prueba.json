@@ -1,0 +1,415 @@
+{
+  "distBaseline": "cd1d8fea71d1a490988a744d60ef8980a9c9d40a",
+  "render": "WebKit WPE WebGL2; no dispositivo físico",
+  "evidence": {
+    "atlas-base": {
+      "tag": "atlas-base",
+      "steps": [
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-escollera"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-juegos"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-escollera"
+        }
+      ],
+      "views": [
+        {
+          "probe": {
+            "n": 168,
+            "plain": false,
+            "stop": "pantalan-paseo-escollera",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                9373.688,
+                9.7,
+                1913.032
+              ],
+              "target": [
+                9385.943,
+                8.35,
+                1923.898
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 42,
+              "targetLift": 4.409759999999977,
+              "visitPose": true,
+              "untouched": true,
+              "look": {
+                "aimed": false,
+                "bank": 0
+              }
+            }
+          },
+          "sha256": "e1242ed9a373f9343a977826e1f490cf4a124f6a9cf4e6194e2b33e101fdb684"
+        },
+        {
+          "probe": {
+            "n": 168,
+            "plain": false,
+            "stop": "pantalan-paseo-escollera",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                9389.764,
+                16,
+                1937.484
+              ],
+              "target": [
+                9385.943,
+                8.35,
+                1923.898
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 43,
+              "targetLift": 4.409759999999977,
+              "visitPose": true,
+              "untouched": true,
+              "look": {
+                "aimed": false,
+                "bank": 0
+              }
+            }
+          },
+          "sha256": "26facf3678635d9207d4d1783e502a6805b8e031b49b8acb1aa2ee020fdf08e8"
+        }
+      ],
+      "ok": true,
+      "missing": [],
+      "errors": []
+    },
+    "atlas-test": {
+      "tag": "atlas-test",
+      "steps": [
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-escollera"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-juegos"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-escollera"
+        }
+      ],
+      "views": [
+        {
+          "probe": {
+            "n": 168,
+            "plain": true,
+            "stop": "pantalan-paseo-escollera",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                9373.688,
+                9.7,
+                1913.032
+              ],
+              "target": [
+                9385.943,
+                8.35,
+                1923.898
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 42,
+              "targetLift": 4.409759999999977,
+              "visitPose": true,
+              "untouched": true,
+              "look": {
+                "aimed": false,
+                "bank": 0
+              }
+            }
+          },
+          "sha256": "f29e5c368ec7d5807fe8011d439b0144965c134d574a7bd1a8a7abd5c56b473a"
+        },
+        {
+          "probe": {
+            "n": 168,
+            "plain": true,
+            "stop": "pantalan-paseo-escollera",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                9389.764,
+                16,
+                1937.484
+              ],
+              "target": [
+                9385.943,
+                8.35,
+                1923.898
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 43,
+              "targetLift": 4.409759999999977,
+              "visitPose": true,
+              "untouched": true,
+              "look": {
+                "aimed": false,
+                "bank": 0
+              }
+            }
+          },
+          "sha256": "a1bdc5e3d7fae448af6e304b8bb95b90cc24ef7a2615ffc5124e876b68057c47"
+        }
+      ],
+      "ok": true,
+      "missing": [],
+      "errors": []
+    },
+    "sim-base": {
+      "tag": "sim-base",
+      "steps": [
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-escollera"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-juegos"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-escollera"
+        }
+      ],
+      "views": [
+        {
+          "probe": {
+            "n": 168,
+            "plain": false,
+            "stop": "pantalan-paseo-escollera",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                9373.688,
+                9.7,
+                1913.032
+              ],
+              "target": [
+                9385.943,
+                8.35,
+                1923.898
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 42,
+              "targetLift": 4.409759999999977,
+              "visitPose": true,
+              "untouched": true
+            }
+          },
+          "sha256": "594bd5b972a76c4ec65d5dadcb147e67bceffc5e6d5e09b8faa1d75d94038681"
+        },
+        {
+          "probe": {
+            "n": 168,
+            "plain": false,
+            "stop": "pantalan-paseo-escollera",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                9389.764,
+                16,
+                1937.484
+              ],
+              "target": [
+                9385.943,
+                8.35,
+                1923.898
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 43,
+              "targetLift": 4.409759999999977,
+              "visitPose": true,
+              "untouched": true
+            }
+          },
+          "sha256": "99e657b5e82d403b0ed11821bdb06c7216c8b8731db8f3d005494761a814c568"
+        }
+      ],
+      "ok": true,
+      "missing": [],
+      "errors": []
+    },
+    "sim-test": {
+      "tag": "sim-test",
+      "steps": [
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-escollera"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-juegos"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-escollera"
+        }
+      ],
+      "views": [
+        {
+          "probe": {
+            "n": 168,
+            "plain": true,
+            "stop": "pantalan-paseo-escollera",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                9373.688,
+                9.7,
+                1913.032
+              ],
+              "target": [
+                9385.943,
+                8.35,
+                1923.898
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 42,
+              "targetLift": 4.409759999999977,
+              "visitPose": true,
+              "untouched": true
+            }
+          },
+          "sha256": "c52795bf2293b8dc88554c3d9a9bb80b256e314dfdf93dc7bd5b70d7cc28515f"
+        },
+        {
+          "probe": {
+            "n": 168,
+            "plain": true,
+            "stop": "pantalan-paseo-escollera",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                9389.764,
+                16,
+                1937.484
+              ],
+              "target": [
+                9385.943,
+                8.35,
+                1923.898
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 43,
+              "targetLift": 4.409759999999977,
+              "visitPose": true,
+              "untouched": true
+            }
+          },
+          "sha256": "c08e422d3d0293d87bb47538f490a5bf1c10480af921aece33b21369c7e2edc0"
+        }
+      ],
+      "ok": true,
+      "missing": [],
+      "errors": []
+    },
+    "plan": [
+      {
+        "tag": "atlas-test-plano",
+        "steps": [
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-escollera"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-juegos"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-escollera"
+          }
+        ],
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      {
+        "tag": "sim-test-plano",
+        "steps": [
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-escollera"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-juegos"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-escollera"
+          }
+        ],
+        "ok": true,
+        "missing": [],
+        "errors": []
+      }
+    ]
+  },
+  "CPU": {
+    "base": "6c7fb0c",
+    "nativeAndWorkerGeometryBothExact": true,
+    "originalCapTriangles": 12,
+    "nonDegenerateCapUV": [
+      0.14978808058117465,
+      5.73996798150165
+    ],
+    "roofMaterialHasTextures": false,
+    "counts": {
+      "old": [
+        159,
+        158,
+        18
+      ],
+      "smooth": [
+        160,
+        159,
+        18
+      ],
+      "fields": [
+        "objects",
+        "materials",
+        "uniqueTextures"
+      ]
+    },
+    "terrain": [
+      781,
+      1001,
+      6
+    ],
+    "unchangedOtherMeshesPublicDeckPavementClaimsRelief": true,
+    "barrierLines": [
+      12937,
+      12937
+    ],
+    "deduplicatedLimits": {
+      "onlyBefore": 0,
+      "onlyAfter": 0
+    },
+    "queries": {
+      "all": 13608,
+      "delta": 0,
+      "opened": 0,
+      "closed": 0
+    }
+  }
+}
