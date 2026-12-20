@@ -1,0 +1,20 @@
+# Alto Horno n.º 2 · unión transversal de las ménsulas exteriores
+
+**Visita 22, parada 16 («El gran voladizo inferior»).** Un travesaño enlaza las dos diagonales principales que sostienen el voladizo del puente grúa inferior, en la zona donde llegan las diagonales secundarias. Es una pieza distinta del [remate exterior del tablero](visita22-alto-horno-remate-puente-inferior.md), de los travesaños del emparrillado y de [la cruz central de la torre](visita22-alto-horno-cruz-puente-inferior.md). La maqueta ya modela ambos laterales enganchados a la torre y los dos nudos intermedios, pero carece de la conexión entre ellos.
+
+## Qué se ve y qué no se deduce
+
+- [Fotografía contrapicada de María Sanz, IMG_20250725_185933](https://media.traveler.es/photos/68da9f0b42fb25723ce26600/master/w_1600,c_limit/IMG_20250725_185933.jpg), [reportaje publicado el 23 de octubre de 2025](https://www.traveler.es/articulos/en-el-interior-del-unico-alto-horno-de-espana-que-puede-visitarse-por-dentro). Original servido de 1600 × 2844; recorte para lectura [860,485,1599,1090]. En y≈835–860 se ve el perfil contra el cielo, de un cordón diagonal al otro, separado del emparrillado del tablero. Esta perspectiva abierta permite descartar que sea sólo el solape aparente de dos diagonales vistas de lado. SHA-256 `8ff4f590023a30d4040ef40cf467ac0529dbc47c077e9d9fe3a7e650107a64bc`. El 25 de julio aparece en el nombre del archivo, no en un EXIF de este derivado.
+- [Mariela Apollonio, fotografía 14 del reportaje de la restauración](https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/a8491c71-4f73-4ecc-9c3e-56230741fc4e.jpg), 1920 × 1369, recorte [735,512,1005,708], confirma la estructura por el lado opuesto, aunque la superposición oculta parte de los nudos. Las [fotos 05](https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_05.jpg), [07](https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_07.jpg) y [02](https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_02.jpg) de 19Tarrestnom65, 2 de junio de 2023, permiten comprobar que se trata del puente inferior y ubicar los pares de diagonales. No se usa un único cruce en la imagen como prueba del travesaño.
+- La [sección 3.2 de la rehabilitación](https://www.contrastapips.com/IHACM/IBP/Port/HORNO-03-2.pdf) rotula el puente inferior como nivel 10, cota **de proyecto** +42,50. No proporciona el perfil real del travesaño ni una altitud medida de obra. Las imágenes se enlazan, no se adjuntan ni se usan como texturas.
+
+## Modelo y comprobaciones
+
+El travesaño se añade sólo entre nudos existentes del modelo: `[10.54,37.34,-4.05]` y `[10.54,37.34,4.05]` en coordenadas locales. El perfil simple que usa el material ya existente interpreta su forma general, no la sección laminada, soldaduras, refuerzos interiores ni un ancho medido. No se altera el tablero, las otras ménsulas (incluidas las del puente superior), el recorrido, la percepción de acceso ni las cámaras.
+
+Control CPU sobre Git congelado: 44 triángulos añadidos en el lote existente de ménsulas (352→396), con sus atributos anteriores exactos y los otros 119 lotes intactos. En 23 puntos el perfil aparece donde el vano antes estaba libre; 69 puntos exteriores/superiores siguen libres. Se comprueba contacto volumétrico en tres posiciones junto a cada nudo. Nativo y worker local producen exactamente los mismos atributos; plan, puertas, encuadres y 5460 escalares de barrera local se mantienen. La comparación visual en Atlas progresivo y Simulador se hizo por ambos lados a la misma cámara (WebKit emulado, 390 × 844). También se comprobó la ida y vuelta al puente superior en el modo plano. No se validó Safari físico ni WebGPU.
+
+Para la comparación se usó la vista inferior desde `[23,35,11]` y `[23,35,-11]` con diana `[10.54,37.34,0]`, a idéntica cámara entre versiones. Cada ojo tiene 15/15 muestras de perfil sin oclusión en el cuerpo del Horno. Son encuadres virtuales, no instrucciones de acceso al puente.
+
+
+![Antes y después de la unión transversal, desde los dos lados](visita22-horno-travesano-visores.webp)
