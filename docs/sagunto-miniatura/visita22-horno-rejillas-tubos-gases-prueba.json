@@ -1,0 +1,1906 @@
+{
+  "base": "3e4ac41b3141acc7b2b7482cf5a9661d06f00606",
+  "loadFromGit": true,
+  "probesAreNotRealCoordinates": true,
+  "rows": [
+    {
+      "builder": "native",
+      "band": {
+        "rejilla-plataformas": [
+          [
+            10.33001,
+            28.4
+          ],
+          [
+            24.705,
+            24.945
+          ],
+          [
+            10.33,
+            28.4
+          ],
+          [
+            24.705,
+            24.945
+          ]
+        ],
+        "plataformas-valvulas": [
+          [
+            60.42,
+            60.4925
+          ]
+        ],
+        "puente42": [
+          [
+            41.92,
+            41.9925
+          ],
+          [
+            41.46,
+            42.08
+          ]
+        ],
+        "puente51": [
+          [
+            50.92,
+            50.9925
+          ],
+          [
+            50.46,
+            51.08
+          ]
+        ],
+        "tubos-pantalon": [
+          [
+            26.94336,
+            51.27534
+          ]
+        ]
+      },
+      "verticalRays": 40,
+      "byComponent": {
+        "torre": 8
+      },
+      "vert": [
+        [
+          -4.85,
+          2.78,
+          "torre",
+          38.985
+        ],
+        [
+          -4.85,
+          3.04,
+          "torre",
+          38.985
+        ],
+        [
+          -4.85,
+          3.3,
+          "torre",
+          38.985
+        ],
+        [
+          -4.85,
+          3.56,
+          "torre",
+          38.985
+        ],
+        [
+          4.85,
+          2.78,
+          "torre",
+          38.985
+        ],
+        [
+          4.85,
+          3.04,
+          "torre",
+          38.985
+        ],
+        [
+          4.85,
+          3.3,
+          "torre",
+          38.985
+        ],
+        [
+          4.85,
+          3.56,
+          "torre",
+          38.985
+        ]
+      ],
+      "cases": [
+        {
+          "id": "horno-tragante",
+          "size": "desktop",
+          "variant": "classic-focus",
+          "eye": [
+            12,
+            35.7,
+            16
+          ],
+          "target": [
+            0,
+            29.4,
+            0
+          ],
+          "fov": 54,
+          "section": true,
+          "perSide": {
+            "1": {
+              "inF": 30,
+              "clear": 18,
+              "blocked": {
+                "torre": 12
+              },
+              "examples": [
+                {
+                  "x": 3.65,
+                  "y": 34,
+                  "z": 2.78,
+                  "screen": [
+                    0.10031,
+                    0.39154
+                  ]
+                },
+                {
+                  "x": 3.65,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    0.10335,
+                    0.59198
+                  ]
+                }
+              ],
+              "total": 40
+            },
+            "-1": {
+              "inF": 40,
+              "clear": 38,
+              "blocked": {
+                "arriostramiento": 2
+              },
+              "examples": [
+                {
+                  "x": -4.85,
+                  "y": 34,
+                  "z": 2.78,
+                  "screen": [
+                    -0.33758,
+                    0.44641
+                  ]
+                },
+                {
+                  "x": -4.85,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    -0.3453,
+                    0.59878
+                  ]
+                }
+              ],
+              "total": 40
+            }
+          }
+        },
+        {
+          "id": "horno-tragante",
+          "size": "desktop",
+          "variant": "territorial-frame",
+          "eye": [
+            11.99999,
+            35.7,
+            16.00002
+          ],
+          "target": [
+            0,
+            29.4,
+            0.00003
+          ],
+          "fov": 54,
+          "section": true,
+          "perSide": {
+            "1": {
+              "inF": 30,
+              "clear": 18,
+              "blocked": {
+                "torre": 12
+              },
+              "examples": [
+                {
+                  "x": 3.65,
+                  "y": 34,
+                  "z": 2.78,
+                  "screen": [
+                    0.10031,
+                    0.39154
+                  ]
+                },
+                {
+                  "x": 3.65,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    0.10335,
+                    0.59198
+                  ]
+                }
+              ],
+              "total": 40
+            },
+            "-1": {
+              "inF": 40,
+              "clear": 38,
+              "blocked": {
+                "arriostramiento": 2
+              },
+              "examples": [
+                {
+                  "x": -4.85,
+                  "y": 34,
+                  "z": 2.78,
+                  "screen": [
+                    -0.33758,
+                    0.44641
+                  ]
+                },
+                {
+                  "x": -4.85,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    -0.3453,
+                    0.59878
+                  ]
+                }
+              ],
+              "total": 40
+            }
+          }
+        },
+        {
+          "id": "horno-tragante",
+          "size": "phone",
+          "variant": "classic-focus",
+          "eye": [
+            12,
+            35.7,
+            16
+          ],
+          "target": [
+            0,
+            29.4,
+            0
+          ],
+          "fov": 54,
+          "section": true,
+          "perSide": {
+            "1": {
+              "inF": 30,
+              "clear": 18,
+              "blocked": {
+                "torre": 12
+              },
+              "examples": [
+                {
+                  "x": 3.65,
+                  "y": 34,
+                  "z": 2.78,
+                  "screen": [
+                    0.34733,
+                    0.39154
+                  ]
+                },
+                {
+                  "x": 3.65,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    0.35787,
+                    0.59198
+                  ]
+                }
+              ],
+              "total": 40
+            },
+            "-1": {
+              "inF": 0,
+              "clear": 0,
+              "blocked": {},
+              "examples": [],
+              "total": 40
+            }
+          }
+        },
+        {
+          "id": "horno-tragante",
+          "size": "phone",
+          "variant": "territorial-frame",
+          "eye": [
+            11.99999,
+            35.7,
+            16.00002
+          ],
+          "target": [
+            0,
+            29.4,
+            0.00003
+          ],
+          "fov": 54,
+          "section": true,
+          "perSide": {
+            "1": {
+              "inF": 30,
+              "clear": 18,
+              "blocked": {
+                "torre": 12
+              },
+              "examples": [
+                {
+                  "x": 3.65,
+                  "y": 34,
+                  "z": 2.78,
+                  "screen": [
+                    0.34734,
+                    0.39154
+                  ]
+                },
+                {
+                  "x": 3.65,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    0.35787,
+                    0.59198
+                  ]
+                }
+              ],
+              "total": 40
+            },
+            "-1": {
+              "inF": 0,
+              "clear": 0,
+              "blocked": {},
+              "examples": [],
+              "total": 40
+            }
+          }
+        },
+        {
+          "id": "horno-gases",
+          "size": "desktop",
+          "variant": "classic-focus",
+          "eye": [
+            -24,
+            64.5,
+            32
+          ],
+          "target": [
+            0,
+            54.5,
+            0
+          ],
+          "fov": 52,
+          "section": false,
+          "perSide": {
+            "1": {
+              "inF": 40,
+              "clear": 29,
+              "blocked": {
+                "arriostramiento": 7,
+                "torre": 4
+              },
+              "examples": [
+                {
+                  "x": 3.65,
+                  "y": 34,
+                  "z": 2.78,
+                  "screen": [
+                    0.12696,
+                    -0.88231
+                  ]
+                },
+                {
+                  "x": 3.65,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    0.12797,
+                    -0.82424
+                  ]
+                }
+              ],
+              "total": 40
+            },
+            "-1": {
+              "inF": 29,
+              "clear": 14,
+              "blocked": {
+                "torre": 12,
+                "uniones-torre": 1,
+                "arriostramiento": 2
+              },
+              "examples": [
+                {
+                  "x": -4.85,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    -0.0692,
+                    -0.98682
+                  ]
+                },
+                {
+                  "x": -4.85,
+                  "y": 37,
+                  "z": 2.78,
+                  "screen": [
+                    -0.06982,
+                    -0.92204
+                  ]
+                }
+              ],
+              "total": 40
+            }
+          }
+        },
+        {
+          "id": "horno-gases",
+          "size": "desktop",
+          "variant": "territorial-frame",
+          "eye": [
+            -24,
+            64.5,
+            32.00001
+          ],
+          "target": [
+            0,
+            54.5,
+            0.00003
+          ],
+          "fov": 52,
+          "section": false,
+          "perSide": {
+            "1": {
+              "inF": 40,
+              "clear": 29,
+              "blocked": {
+                "arriostramiento": 7,
+                "torre": 4
+              },
+              "examples": [
+                {
+                  "x": 3.65,
+                  "y": 34,
+                  "z": 2.78,
+                  "screen": [
+                    0.12696,
+                    -0.88231
+                  ]
+                },
+                {
+                  "x": 3.65,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    0.12797,
+                    -0.82424
+                  ]
+                }
+              ],
+              "total": 40
+            },
+            "-1": {
+              "inF": 29,
+              "clear": 14,
+              "blocked": {
+                "torre": 12,
+                "uniones-torre": 1,
+                "arriostramiento": 2
+              },
+              "examples": [
+                {
+                  "x": -4.85,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    -0.0692,
+                    -0.98682
+                  ]
+                },
+                {
+                  "x": -4.85,
+                  "y": 37,
+                  "z": 2.78,
+                  "screen": [
+                    -0.06983,
+                    -0.92204
+                  ]
+                }
+              ],
+              "total": 40
+            }
+          }
+        },
+        {
+          "id": "horno-gases",
+          "size": "phone",
+          "variant": "classic-focus",
+          "eye": [
+            -24,
+            64.5,
+            32
+          ],
+          "target": [
+            0,
+            54.5,
+            0
+          ],
+          "fov": 52,
+          "section": false,
+          "perSide": {
+            "1": {
+              "inF": 40,
+              "clear": 29,
+              "blocked": {
+                "arriostramiento": 7,
+                "torre": 4
+              },
+              "examples": [
+                {
+                  "x": 3.65,
+                  "y": 34,
+                  "z": 2.78,
+                  "screen": [
+                    0.43962,
+                    -0.88231
+                  ]
+                },
+                {
+                  "x": 3.65,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    0.4431,
+                    -0.82424
+                  ]
+                }
+              ],
+              "total": 40
+            },
+            "-1": {
+              "inF": 29,
+              "clear": 14,
+              "blocked": {
+                "torre": 12,
+                "uniones-torre": 1,
+                "arriostramiento": 2
+              },
+              "examples": [
+                {
+                  "x": -4.85,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    -0.23962,
+                    -0.98682
+                  ]
+                },
+                {
+                  "x": -4.85,
+                  "y": 37,
+                  "z": 2.78,
+                  "screen": [
+                    -0.24177,
+                    -0.92204
+                  ]
+                }
+              ],
+              "total": 40
+            }
+          }
+        },
+        {
+          "id": "horno-gases",
+          "size": "phone",
+          "variant": "territorial-frame",
+          "eye": [
+            -24,
+            64.5,
+            32.00001
+          ],
+          "target": [
+            0,
+            54.5,
+            0.00003
+          ],
+          "fov": 52,
+          "section": false,
+          "perSide": {
+            "1": {
+              "inF": 40,
+              "clear": 29,
+              "blocked": {
+                "arriostramiento": 7,
+                "torre": 4
+              },
+              "examples": [
+                {
+                  "x": 3.65,
+                  "y": 34,
+                  "z": 2.78,
+                  "screen": [
+                    0.43962,
+                    -0.88231
+                  ]
+                },
+                {
+                  "x": 3.65,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    0.4431,
+                    -0.82424
+                  ]
+                }
+              ],
+              "total": 40
+            },
+            "-1": {
+              "inF": 29,
+              "clear": 14,
+              "blocked": {
+                "torre": 12,
+                "uniones-torre": 1,
+                "arriostramiento": 2
+              },
+              "examples": [
+                {
+                  "x": -4.85,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    -0.23963,
+                    -0.98682
+                  ]
+                },
+                {
+                  "x": -4.85,
+                  "y": 37,
+                  "z": 2.78,
+                  "screen": [
+                    -0.24177,
+                    -0.92204
+                  ]
+                }
+              ],
+              "total": 40
+            }
+          }
+        },
+        {
+          "id": "horno-puente42",
+          "size": "desktop",
+          "variant": "classic-focus",
+          "eye": [
+            30,
+            54,
+            25
+          ],
+          "target": [
+            8,
+            42,
+            0
+          ],
+          "fov": 52,
+          "section": false,
+          "perSide": {
+            "1": {
+              "inF": 40,
+              "clear": 23,
+              "blocked": {
+                "torre": 15,
+                "pernos-estructura": 1,
+                "arriostramiento": 1
+              },
+              "examples": [
+                {
+                  "x": 3.65,
+                  "y": 34,
+                  "z": 3.3,
+                  "screen": [
+                    -0.18193,
+                    -0.39413
+                  ]
+                },
+                {
+                  "x": 3.65,
+                  "y": 35.5,
+                  "z": 3.3,
+                  "screen": [
+                    -0.18437,
+                    -0.32314
+                  ]
+                }
+              ],
+              "total": 40
+            },
+            "-1": {
+              "inF": 40,
+              "clear": 31,
+              "blocked": {
+                "arriostramiento": 4,
+                "torre": 5
+              },
+              "examples": [
+                {
+                  "x": -4.85,
+                  "y": 34,
+                  "z": 2.78,
+                  "screen": [
+                    -0.33449,
+                    -0.24879
+                  ]
+                },
+                {
+                  "x": -4.85,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    -0.3384,
+                    -0.1853
+                  ]
+                }
+              ],
+              "total": 40
+            }
+          }
+        },
+        {
+          "id": "horno-puente42",
+          "size": "desktop",
+          "variant": "territorial-frame",
+          "eye": [
+            30.00002,
+            54.06769,
+            24.99998
+          ],
+          "target": [
+            8,
+            42.06769,
+            0.00003
+          ],
+          "fov": 52,
+          "section": false,
+          "perSide": {
+            "1": {
+              "inF": 40,
+              "clear": 23,
+              "blocked": {
+                "torre": 15,
+                "pernos-estructura": 1,
+                "arriostramiento": 1
+              },
+              "examples": [
+                {
+                  "x": 3.65,
+                  "y": 34,
+                  "z": 3.3,
+                  "screen": [
+                    -0.18182,
+                    -0.39729
+                  ]
+                },
+                {
+                  "x": 3.65,
+                  "y": 35.5,
+                  "z": 3.3,
+                  "screen": [
+                    -0.18426,
+                    -0.32638
+                  ]
+                }
+              ],
+              "total": 40
+            },
+            "-1": {
+              "inF": 40,
+              "clear": 31,
+              "blocked": {
+                "arriostramiento": 4,
+                "torre": 5
+              },
+              "examples": [
+                {
+                  "x": -4.85,
+                  "y": 34,
+                  "z": 2.78,
+                  "screen": [
+                    -0.33431,
+                    -0.25162
+                  ]
+                },
+                {
+                  "x": -4.85,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    -0.33822,
+                    -0.1882
+                  ]
+                }
+              ],
+              "total": 40
+            }
+          }
+        },
+        {
+          "id": "horno-puente42",
+          "size": "phone",
+          "variant": "classic-focus",
+          "eye": [
+            30,
+            54,
+            25
+          ],
+          "target": [
+            8,
+            42,
+            0
+          ],
+          "fov": 52,
+          "section": false,
+          "perSide": {
+            "1": {
+              "inF": 40,
+              "clear": 23,
+              "blocked": {
+                "torre": 15,
+                "pernos-estructura": 1,
+                "arriostramiento": 1
+              },
+              "examples": [
+                {
+                  "x": 3.65,
+                  "y": 34,
+                  "z": 3.3,
+                  "screen": [
+                    -0.62994,
+                    -0.39413
+                  ]
+                },
+                {
+                  "x": 3.65,
+                  "y": 35.5,
+                  "z": 3.3,
+                  "screen": [
+                    -0.63841,
+                    -0.32314
+                  ]
+                }
+              ],
+              "total": 40
+            },
+            "-1": {
+              "inF": 0,
+              "clear": 0,
+              "blocked": {},
+              "examples": [],
+              "total": 40
+            }
+          }
+        },
+        {
+          "id": "horno-puente42",
+          "size": "phone",
+          "variant": "territorial-frame",
+          "eye": [
+            30.00002,
+            54.06769,
+            24.99998
+          ],
+          "target": [
+            8,
+            42.06769,
+            0.00003
+          ],
+          "fov": 52,
+          "section": false,
+          "perSide": {
+            "1": {
+              "inF": 40,
+              "clear": 23,
+              "blocked": {
+                "torre": 15,
+                "pernos-estructura": 1,
+                "arriostramiento": 1
+              },
+              "examples": [
+                {
+                  "x": 3.65,
+                  "y": 34,
+                  "z": 3.3,
+                  "screen": [
+                    -0.62957,
+                    -0.39729
+                  ]
+                },
+                {
+                  "x": 3.65,
+                  "y": 35.5,
+                  "z": 3.3,
+                  "screen": [
+                    -0.63802,
+                    -0.32638
+                  ]
+                }
+              ],
+              "total": 40
+            },
+            "-1": {
+              "inF": 0,
+              "clear": 0,
+              "blocked": {},
+              "examples": [],
+              "total": 40
+            }
+          }
+        }
+      ]
+    },
+    {
+      "builder": "worker",
+      "band": {
+        "rejilla-plataformas": [
+          [
+            10.33001,
+            28.4
+          ],
+          [
+            24.705,
+            24.945
+          ],
+          [
+            10.33,
+            28.4
+          ],
+          [
+            24.705,
+            24.945
+          ]
+        ],
+        "plataformas-valvulas": [
+          [
+            60.42,
+            60.4925
+          ]
+        ],
+        "puente42": [
+          [
+            41.92,
+            41.9925
+          ],
+          [
+            41.46,
+            42.08
+          ]
+        ],
+        "puente51": [
+          [
+            50.92,
+            50.9925
+          ],
+          [
+            50.46,
+            51.08
+          ]
+        ],
+        "tubos-pantalon": [
+          [
+            26.94336,
+            51.27534
+          ]
+        ]
+      },
+      "verticalRays": 40,
+      "byComponent": {
+        "torre": 8
+      },
+      "vert": [
+        [
+          -4.85,
+          2.78,
+          "torre",
+          38.985
+        ],
+        [
+          -4.85,
+          3.04,
+          "torre",
+          38.985
+        ],
+        [
+          -4.85,
+          3.3,
+          "torre",
+          38.985
+        ],
+        [
+          -4.85,
+          3.56,
+          "torre",
+          38.985
+        ],
+        [
+          4.85,
+          2.78,
+          "torre",
+          38.985
+        ],
+        [
+          4.85,
+          3.04,
+          "torre",
+          38.985
+        ],
+        [
+          4.85,
+          3.3,
+          "torre",
+          38.985
+        ],
+        [
+          4.85,
+          3.56,
+          "torre",
+          38.985
+        ]
+      ],
+      "cases": [
+        {
+          "id": "horno-tragante",
+          "size": "desktop",
+          "variant": "classic-focus",
+          "eye": [
+            12,
+            35.7,
+            16
+          ],
+          "target": [
+            0,
+            29.4,
+            0
+          ],
+          "fov": 54,
+          "section": true,
+          "perSide": {
+            "1": {
+              "inF": 30,
+              "clear": 18,
+              "blocked": {
+                "torre": 12
+              },
+              "examples": [
+                {
+                  "x": 3.65,
+                  "y": 34,
+                  "z": 2.78,
+                  "screen": [
+                    0.10031,
+                    0.39154
+                  ]
+                },
+                {
+                  "x": 3.65,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    0.10335,
+                    0.59198
+                  ]
+                }
+              ],
+              "total": 40
+            },
+            "-1": {
+              "inF": 40,
+              "clear": 38,
+              "blocked": {
+                "arriostramiento": 2
+              },
+              "examples": [
+                {
+                  "x": -4.85,
+                  "y": 34,
+                  "z": 2.78,
+                  "screen": [
+                    -0.33758,
+                    0.44641
+                  ]
+                },
+                {
+                  "x": -4.85,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    -0.3453,
+                    0.59878
+                  ]
+                }
+              ],
+              "total": 40
+            }
+          }
+        },
+        {
+          "id": "horno-tragante",
+          "size": "desktop",
+          "variant": "territorial-frame",
+          "eye": [
+            11.99999,
+            35.7,
+            16.00002
+          ],
+          "target": [
+            0,
+            29.4,
+            0.00003
+          ],
+          "fov": 54,
+          "section": true,
+          "perSide": {
+            "1": {
+              "inF": 30,
+              "clear": 18,
+              "blocked": {
+                "torre": 12
+              },
+              "examples": [
+                {
+                  "x": 3.65,
+                  "y": 34,
+                  "z": 2.78,
+                  "screen": [
+                    0.10031,
+                    0.39154
+                  ]
+                },
+                {
+                  "x": 3.65,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    0.10335,
+                    0.59198
+                  ]
+                }
+              ],
+              "total": 40
+            },
+            "-1": {
+              "inF": 40,
+              "clear": 38,
+              "blocked": {
+                "arriostramiento": 2
+              },
+              "examples": [
+                {
+                  "x": -4.85,
+                  "y": 34,
+                  "z": 2.78,
+                  "screen": [
+                    -0.33758,
+                    0.44641
+                  ]
+                },
+                {
+                  "x": -4.85,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    -0.3453,
+                    0.59878
+                  ]
+                }
+              ],
+              "total": 40
+            }
+          }
+        },
+        {
+          "id": "horno-tragante",
+          "size": "phone",
+          "variant": "classic-focus",
+          "eye": [
+            12,
+            35.7,
+            16
+          ],
+          "target": [
+            0,
+            29.4,
+            0
+          ],
+          "fov": 54,
+          "section": true,
+          "perSide": {
+            "1": {
+              "inF": 30,
+              "clear": 18,
+              "blocked": {
+                "torre": 12
+              },
+              "examples": [
+                {
+                  "x": 3.65,
+                  "y": 34,
+                  "z": 2.78,
+                  "screen": [
+                    0.34733,
+                    0.39154
+                  ]
+                },
+                {
+                  "x": 3.65,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    0.35787,
+                    0.59198
+                  ]
+                }
+              ],
+              "total": 40
+            },
+            "-1": {
+              "inF": 0,
+              "clear": 0,
+              "blocked": {},
+              "examples": [],
+              "total": 40
+            }
+          }
+        },
+        {
+          "id": "horno-tragante",
+          "size": "phone",
+          "variant": "territorial-frame",
+          "eye": [
+            11.99999,
+            35.7,
+            16.00002
+          ],
+          "target": [
+            0,
+            29.4,
+            0.00003
+          ],
+          "fov": 54,
+          "section": true,
+          "perSide": {
+            "1": {
+              "inF": 30,
+              "clear": 18,
+              "blocked": {
+                "torre": 12
+              },
+              "examples": [
+                {
+                  "x": 3.65,
+                  "y": 34,
+                  "z": 2.78,
+                  "screen": [
+                    0.34734,
+                    0.39154
+                  ]
+                },
+                {
+                  "x": 3.65,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    0.35787,
+                    0.59198
+                  ]
+                }
+              ],
+              "total": 40
+            },
+            "-1": {
+              "inF": 0,
+              "clear": 0,
+              "blocked": {},
+              "examples": [],
+              "total": 40
+            }
+          }
+        },
+        {
+          "id": "horno-gases",
+          "size": "desktop",
+          "variant": "classic-focus",
+          "eye": [
+            -24,
+            64.5,
+            32
+          ],
+          "target": [
+            0,
+            54.5,
+            0
+          ],
+          "fov": 52,
+          "section": false,
+          "perSide": {
+            "1": {
+              "inF": 40,
+              "clear": 29,
+              "blocked": {
+                "arriostramiento": 7,
+                "torre": 4
+              },
+              "examples": [
+                {
+                  "x": 3.65,
+                  "y": 34,
+                  "z": 2.78,
+                  "screen": [
+                    0.12696,
+                    -0.88231
+                  ]
+                },
+                {
+                  "x": 3.65,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    0.12797,
+                    -0.82424
+                  ]
+                }
+              ],
+              "total": 40
+            },
+            "-1": {
+              "inF": 29,
+              "clear": 14,
+              "blocked": {
+                "torre": 12,
+                "uniones-torre": 1,
+                "arriostramiento": 2
+              },
+              "examples": [
+                {
+                  "x": -4.85,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    -0.0692,
+                    -0.98682
+                  ]
+                },
+                {
+                  "x": -4.85,
+                  "y": 37,
+                  "z": 2.78,
+                  "screen": [
+                    -0.06982,
+                    -0.92204
+                  ]
+                }
+              ],
+              "total": 40
+            }
+          }
+        },
+        {
+          "id": "horno-gases",
+          "size": "desktop",
+          "variant": "territorial-frame",
+          "eye": [
+            -24,
+            64.5,
+            32.00001
+          ],
+          "target": [
+            0,
+            54.5,
+            0.00003
+          ],
+          "fov": 52,
+          "section": false,
+          "perSide": {
+            "1": {
+              "inF": 40,
+              "clear": 29,
+              "blocked": {
+                "arriostramiento": 7,
+                "torre": 4
+              },
+              "examples": [
+                {
+                  "x": 3.65,
+                  "y": 34,
+                  "z": 2.78,
+                  "screen": [
+                    0.12696,
+                    -0.88231
+                  ]
+                },
+                {
+                  "x": 3.65,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    0.12797,
+                    -0.82424
+                  ]
+                }
+              ],
+              "total": 40
+            },
+            "-1": {
+              "inF": 29,
+              "clear": 14,
+              "blocked": {
+                "torre": 12,
+                "uniones-torre": 1,
+                "arriostramiento": 2
+              },
+              "examples": [
+                {
+                  "x": -4.85,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    -0.0692,
+                    -0.98682
+                  ]
+                },
+                {
+                  "x": -4.85,
+                  "y": 37,
+                  "z": 2.78,
+                  "screen": [
+                    -0.06983,
+                    -0.92204
+                  ]
+                }
+              ],
+              "total": 40
+            }
+          }
+        },
+        {
+          "id": "horno-gases",
+          "size": "phone",
+          "variant": "classic-focus",
+          "eye": [
+            -24,
+            64.5,
+            32
+          ],
+          "target": [
+            0,
+            54.5,
+            0
+          ],
+          "fov": 52,
+          "section": false,
+          "perSide": {
+            "1": {
+              "inF": 40,
+              "clear": 29,
+              "blocked": {
+                "arriostramiento": 7,
+                "torre": 4
+              },
+              "examples": [
+                {
+                  "x": 3.65,
+                  "y": 34,
+                  "z": 2.78,
+                  "screen": [
+                    0.43962,
+                    -0.88231
+                  ]
+                },
+                {
+                  "x": 3.65,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    0.4431,
+                    -0.82424
+                  ]
+                }
+              ],
+              "total": 40
+            },
+            "-1": {
+              "inF": 29,
+              "clear": 14,
+              "blocked": {
+                "torre": 12,
+                "uniones-torre": 1,
+                "arriostramiento": 2
+              },
+              "examples": [
+                {
+                  "x": -4.85,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    -0.23962,
+                    -0.98682
+                  ]
+                },
+                {
+                  "x": -4.85,
+                  "y": 37,
+                  "z": 2.78,
+                  "screen": [
+                    -0.24177,
+                    -0.92204
+                  ]
+                }
+              ],
+              "total": 40
+            }
+          }
+        },
+        {
+          "id": "horno-gases",
+          "size": "phone",
+          "variant": "territorial-frame",
+          "eye": [
+            -24,
+            64.5,
+            32.00001
+          ],
+          "target": [
+            0,
+            54.5,
+            0.00003
+          ],
+          "fov": 52,
+          "section": false,
+          "perSide": {
+            "1": {
+              "inF": 40,
+              "clear": 29,
+              "blocked": {
+                "arriostramiento": 7,
+                "torre": 4
+              },
+              "examples": [
+                {
+                  "x": 3.65,
+                  "y": 34,
+                  "z": 2.78,
+                  "screen": [
+                    0.43962,
+                    -0.88231
+                  ]
+                },
+                {
+                  "x": 3.65,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    0.4431,
+                    -0.82424
+                  ]
+                }
+              ],
+              "total": 40
+            },
+            "-1": {
+              "inF": 29,
+              "clear": 14,
+              "blocked": {
+                "torre": 12,
+                "uniones-torre": 1,
+                "arriostramiento": 2
+              },
+              "examples": [
+                {
+                  "x": -4.85,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    -0.23963,
+                    -0.98682
+                  ]
+                },
+                {
+                  "x": -4.85,
+                  "y": 37,
+                  "z": 2.78,
+                  "screen": [
+                    -0.24177,
+                    -0.92204
+                  ]
+                }
+              ],
+              "total": 40
+            }
+          }
+        },
+        {
+          "id": "horno-puente42",
+          "size": "desktop",
+          "variant": "classic-focus",
+          "eye": [
+            30,
+            54,
+            25
+          ],
+          "target": [
+            8,
+            42,
+            0
+          ],
+          "fov": 52,
+          "section": false,
+          "perSide": {
+            "1": {
+              "inF": 40,
+              "clear": 23,
+              "blocked": {
+                "torre": 15,
+                "pernos-estructura": 1,
+                "arriostramiento": 1
+              },
+              "examples": [
+                {
+                  "x": 3.65,
+                  "y": 34,
+                  "z": 3.3,
+                  "screen": [
+                    -0.18193,
+                    -0.39413
+                  ]
+                },
+                {
+                  "x": 3.65,
+                  "y": 35.5,
+                  "z": 3.3,
+                  "screen": [
+                    -0.18437,
+                    -0.32314
+                  ]
+                }
+              ],
+              "total": 40
+            },
+            "-1": {
+              "inF": 40,
+              "clear": 31,
+              "blocked": {
+                "arriostramiento": 4,
+                "torre": 5
+              },
+              "examples": [
+                {
+                  "x": -4.85,
+                  "y": 34,
+                  "z": 2.78,
+                  "screen": [
+                    -0.33449,
+                    -0.24879
+                  ]
+                },
+                {
+                  "x": -4.85,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    -0.3384,
+                    -0.1853
+                  ]
+                }
+              ],
+              "total": 40
+            }
+          }
+        },
+        {
+          "id": "horno-puente42",
+          "size": "desktop",
+          "variant": "territorial-frame",
+          "eye": [
+            30.00002,
+            54.06769,
+            24.99998
+          ],
+          "target": [
+            8,
+            42.06769,
+            0.00003
+          ],
+          "fov": 52,
+          "section": false,
+          "perSide": {
+            "1": {
+              "inF": 40,
+              "clear": 23,
+              "blocked": {
+                "torre": 15,
+                "pernos-estructura": 1,
+                "arriostramiento": 1
+              },
+              "examples": [
+                {
+                  "x": 3.65,
+                  "y": 34,
+                  "z": 3.3,
+                  "screen": [
+                    -0.18182,
+                    -0.39729
+                  ]
+                },
+                {
+                  "x": 3.65,
+                  "y": 35.5,
+                  "z": 3.3,
+                  "screen": [
+                    -0.18426,
+                    -0.32638
+                  ]
+                }
+              ],
+              "total": 40
+            },
+            "-1": {
+              "inF": 40,
+              "clear": 31,
+              "blocked": {
+                "arriostramiento": 4,
+                "torre": 5
+              },
+              "examples": [
+                {
+                  "x": -4.85,
+                  "y": 34,
+                  "z": 2.78,
+                  "screen": [
+                    -0.33431,
+                    -0.25162
+                  ]
+                },
+                {
+                  "x": -4.85,
+                  "y": 35.5,
+                  "z": 2.78,
+                  "screen": [
+                    -0.33822,
+                    -0.1882
+                  ]
+                }
+              ],
+              "total": 40
+            }
+          }
+        },
+        {
+          "id": "horno-puente42",
+          "size": "phone",
+          "variant": "classic-focus",
+          "eye": [
+            30,
+            54,
+            25
+          ],
+          "target": [
+            8,
+            42,
+            0
+          ],
+          "fov": 52,
+          "section": false,
+          "perSide": {
+            "1": {
+              "inF": 40,
+              "clear": 23,
+              "blocked": {
+                "torre": 15,
+                "pernos-estructura": 1,
+                "arriostramiento": 1
+              },
+              "examples": [
+                {
+                  "x": 3.65,
+                  "y": 34,
+                  "z": 3.3,
+                  "screen": [
+                    -0.62994,
+                    -0.39413
+                  ]
+                },
+                {
+                  "x": 3.65,
+                  "y": 35.5,
+                  "z": 3.3,
+                  "screen": [
+                    -0.63841,
+                    -0.32314
+                  ]
+                }
+              ],
+              "total": 40
+            },
+            "-1": {
+              "inF": 0,
+              "clear": 0,
+              "blocked": {},
+              "examples": [],
+              "total": 40
+            }
+          }
+        },
+        {
+          "id": "horno-puente42",
+          "size": "phone",
+          "variant": "territorial-frame",
+          "eye": [
+            30.00002,
+            54.06769,
+            24.99998
+          ],
+          "target": [
+            8,
+            42.06769,
+            0.00003
+          ],
+          "fov": 52,
+          "section": false,
+          "perSide": {
+            "1": {
+              "inF": 40,
+              "clear": 23,
+              "blocked": {
+                "torre": 15,
+                "pernos-estructura": 1,
+                "arriostramiento": 1
+              },
+              "examples": [
+                {
+                  "x": 3.65,
+                  "y": 34,
+                  "z": 3.3,
+                  "screen": [
+                    -0.62957,
+                    -0.39729
+                  ]
+                },
+                {
+                  "x": 3.65,
+                  "y": 35.5,
+                  "z": 3.3,
+                  "screen": [
+                    -0.63802,
+                    -0.32638
+                  ]
+                }
+              ],
+              "total": 40
+            },
+            "-1": {
+              "inF": 0,
+              "clear": 0,
+              "blocked": {},
+              "examples": [],
+              "total": 40
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "note": "CPU own model, actual terrain registration. Empty sample volumes only denote optical opportunity. No browser, viewport chrome, actual feet, permissible physical route."
+}
