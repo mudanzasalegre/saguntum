@@ -263,7 +263,10 @@ class Batch{
    const sideUV=wrappedColumn&&ay<.2?wrappedColumn.getX(i)*2:undefined;
    if(key.endsWith('|dameroNaves')){
     const [lx,lz,rx,rz]=naveFloor.texture;
-    out.u.push((v.x-lx)/(rx-lx),1-(v.z-lz)/(rz-lz));
+    // Reuse a complete coloured portion of the nave tile map for the
+    // presbytery top. Whole diagonal repeats preserve the grid's phase.
+    const z=key.startsWith('presbiterio|')?v.z-6*naveFloor.tile*Math.SQRT2:v.z;
+    out.u.push((v.x-lx)/(rx-lx),1-(z-lz)/(rz-lz));
    }else out.u.push(sideUV??(ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/scale,(ay>ax&&ay>az?v.z:v.y)/scale);
    out.c.push(tint,tint,tint);
   }
@@ -1196,7 +1199,19 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  // The low modern sanctuary screen visible in both 2011 and the published
  // 2026 photographs, not a reconstruction of the pre-1936 altarpiece.
  const screenFloor=.36,sx=-1.2,pres=(k)=>K('presbiterio','interpretation',k);
- b.box(pres('paving'),sx,.24,13.3,11.4,.24,5.6);
+ // EGA26, figs. 3 and 6: the checker pattern continues around the altar.
+ // Separate the two upward-facing triangles of the existing platform.
+ // No second slab, new step, re-drawn border, or altered surface height.
+ const altarDeck=b.boxGeo,altarDeckMatrix=new THREE.Matrix4().makeScale(11.4,.24,5.6).setPosition(sx,.24,13.3);
+ for(const face of altarDeck.groups){
+  const g=new THREE.BufferGeometry();
+  for(const name of ['position','normal','uv']){
+   const a=altarDeck.attributes[name],i=face.start*a.itemSize;
+   g.setAttribute(name,new THREE.BufferAttribute(a.array.slice(i,i+face.count*a.itemSize),a.itemSize));
+  }
+  b.geom(pres(face.materialIndex===2?'dameroNaves':'paving'),g,altarDeckMatrix);
+  g.dispose();
+ }
  const screen=[[-4.86,14.64],[-2.13,15.56],[2.13,15.56],[4.86,14.64]];
  for(let i=0;i<3;i++){
   const [u0,z0]=screen[i],[u1,z1]=screen[i+1],x=sx+(u0+u1)/2,z=(z0+z1)/2;

@@ -1,0 +1,9 @@
+# Santa María · damero en el presbiterio
+
+**Visita 01, Naves (#08).** En la [vista panorámica de la cabecera](https://upcommons.upc.edu/bitstreams/40f09b52-d8a2-411e-bf0a-83f43d1c418d/download#page=139) de Ruggieri, Gil Piqueras y Rodríguez-Navarro, EGA26, figura 6 (p. 140 impresa), se distinguen losas claras y oscuras alrededor del altar exento y en la zona que queda detrás. La [ortoimagen de la figura 3](https://upcommons.upc.edu/bitstreams/40f09b52-d8a2-411e-bf0a-83f43d1c418d/download#page=137) comprueba esa continuidad en planta. Son dos representaciones del mismo levantamiento, no dos campañas independientes. No se copian sus imágenes ni se reproducen alfombras o muebles que puedan cambiar de sitio.
+
+La plataforma del modelo era gris uniforme. Se separan sólo sus dos triángulos superiores y se les aplica el damero procedimental ya existente, reutilizando la textura y conservando la fase de la trama. No se añade otra plataforma ni se cambian color de los cantos, altura, contorno, ubicación de altar o retablo, corte, cámaras o recorrido. La banda oscura se distingue en la fuente, pero **no se dibuja un borde nuevo ni se interpreta como peldaño**: ni los límites de la banda ni las contrahuellas están registrados a escala utilizable.
+
+Comparación CPU: mismos 12 triángulos y normales, misma altura (+0,36 m en el modelo) en 42 rayos a la cara superior, resto de mallas y barreras sin cambios al abrir y cerrar el corte. Sin textura descargada ni carga nueva por red. El acabado de cada baldosa, su tamaño y la geometría del presbiterio no están medidos.
+
+[Comparativa mirando al altar y de vuelta hacia las naves](visita01-santa-maria-damero-presbiterio-visores.webp). Cuatro sesiones 3D A/B de Atlas progresivo y Simulador, más dos recorridos en plano, completaron la vuelta entre Naves y Bóvedas en WebKit emulado. No se ha medido el patrón de la piedra real ni probado Safari físico.
