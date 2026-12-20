@@ -155,6 +155,12 @@ export function createHorno({record,site,project=projectDefault,heightAt=()=>3.8
   for(const side of[-1,1]){iBeam(b,key('zancas','estructura','frame'),[stairX+side*.60,low-.1,start],[stairX+side*.60,low+flight-.1,end],.105,.16,.026);b.beam(key('pasamanos-escalera','estructura','white'),[stairX+side*.63,low+1.0,start],[stairX+side*.63,low+flight+1.0,end],.025);for(let st=0;st<=steps;st+=4){const z=start+(end-start)*st/steps,y=low+flight*st/steps;b.box(key('montantes-escalera','estructura',st%8?'white':'red'),stairX+side*.63,y+.5,z,.035,1.0,.035);}}
   b.box(key('descansillos','estructura','dark'),stairX,low+flight-.07,end+dir*.40,1.55,.12,1.10);rail(b,'barandilla-escalera','estructura',[stairX-.76,end+dir*.94],[stairX+.76,end+dir*.94],low+flight,1.05,1.5);
  }
+ // Two documented intermediate bars on the lower service flight. Stop at existing posts.
+ {const low=stairLevels[2],rise=stairLevels[3]-low,steps=Math.ceil(rise/.18),t=Math.floor(steps/4)*4/steps;
+  for(const side of[-1,1])for(const h of[.35,.67]){const x=stairX+side*.63;
+   b.beam(key('pasamanos-escalera','estructura','white'),[x,low+h,-2.75],[x,low+rise*t+h,-2.75+5.5*t],.019);
+  }
+ }
  // Throat, real pair of closing bells, and the preserved mechanical crown.
  const throatBottom=26.15;for(const side of[0,1]){const batch=side?fb:b;const p=[];for(let i=0;i<48;i++){const a=(side?-PI/2:PI/2)+PI*i/48,c=a+PI/48,at=(angle,r,y)=>[Math.sin(angle)*r,y,Math.cos(angle)*r];quad(p,at(a,2.78,throatBottom),at(c,2.78,throatBottom),at(c,2.23,28.6),at(a,2.23,28.6));quad(p,at(a,2.23,28.6),at(c,2.23,28.6),at(c,1.45,31.8),at(a,1.45,31.8));}batch.raw(key('tragante','estructura','silver'),p);}
  b.cylinder(key('campanas','proceso','dark'),0,27.45,0,0,1.53,1.14,48);b.cylinder(key('campanas','proceso','dark'),0,30.10,0,0,1.16,.90,48);b.cylinder(key('eje-campanas','proceso','silver'),0,35.9,0,.08,.08,17.2,16);
