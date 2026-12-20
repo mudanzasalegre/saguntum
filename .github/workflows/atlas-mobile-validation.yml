@@ -53,6 +53,7 @@ jobs:
           node research/test-excavation-batch.mjs
           node research/test-phone-excavations.mjs
           node research/test-visible-programs.mjs
+          node --test research/test-coast-reflection.mjs research/test-atlas-interior-light.mjs research/test-territory-contact.mjs
           node research/test-castle-material-batch.mjs
       - name: Verify deployable TAR size
         run: |

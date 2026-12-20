@@ -14,6 +14,12 @@ export function polygonDistance(x,z,p) {
   if(pointInPolygon(x,z,p))return 0;
   let d=Infinity;for(let i=0;i<p.length;i++)d=Math.min(d,segmentDistance(x,z,p[i],p[(i+1)%p.length]).distance);return d;
 }
+// For fixed polygons used only inside a finite terrain blend. Outside
+// the padded box the blend is exactly zero regardless of the edge distance.
+export function distanceInMargin(p,margin){
+  const b=bounds(p),l=b.minX-margin-1e-8,r=b.maxX+margin+1e-8,t=b.minZ-margin-1e-8,bottom=b.maxZ+margin+1e-8;
+  return (x,z)=>x<l||x>r||z<t||z>bottom?Infinity:polygonDistance(x,z,p);
+}
 // The projected towns fit comfortably in these integer cells. Preserve a
 // disjoint key space for any source ways far outside the working area.
 export const metricCell=(x,z)=>Math.abs(z)<32768&&Math.abs(x)<1e10?x*65536+z:x+','+z;

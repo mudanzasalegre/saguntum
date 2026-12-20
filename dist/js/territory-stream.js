@@ -17,6 +17,7 @@ export const distanceTo=(x,z,[l,t,r,b])=>Math.hypot(Math.max(l-x,0,x-r),Math.max
 export class SectorStream {
   constructor(index,load,drop,limit=3){
     this.index=index;this.load=load;this.drop=drop;this.limit=limit;
+    this.revision=0;
     this.live=new Map();this.pending=new Set();this.retry=new Map();this.wanted=new Set();
   }
   dispose(){
@@ -34,7 +35,7 @@ export class SectorStream {
       if(this.live.has(s.id)||this.pending.has(s.id)||performance.now()<(this.retry.get(s.id)||0))continue;
       this.pending.add(s.id);
       Promise.resolve().then(()=>this.load(s)).then(v=>{
-        if(this.wanted.has(s.id))this.live.set(s.id,v);else this.drop(v);
+        if(this.wanted.has(s.id)){this.live.set(s.id,v);this.revision++;}else this.drop(v);
         this.retry.delete(s.id);
       }).catch(e=>{console.warn('Sector',s.id,e);this.retry.set(s.id,performance.now()+12000);})
         .finally(()=>this.pending.delete(s.id));

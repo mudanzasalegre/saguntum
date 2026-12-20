@@ -3,7 +3,7 @@
 // individual archaeological rooms. Relative levels below are photographic
 // estimates, anchored to the existing south/east edge of the central forum.
 // They are not excavation survey elevations and do not modify the source MDT.
-import {polygonDistance} from './urban-surface.js';
+import {polygonDistance,distanceInMargin} from './urban-surface.js';
 import {FORUM_SURFACE_DEFS} from './castle-forum.js';
 import {ALMENARA_SPEC} from './castle-almenara.js';
 import {createAlmenaraLowStrip} from './castle-almenara-low-strip.js';
@@ -61,10 +61,14 @@ export function createCastleGround({project,heightAt}){
  const central=createCentralGround(project,heightAt);
  const bounds={minX:Math.min(central.bounds.minX,eastBounds.minX,west.bounds.minX),maxX:Math.max(central.bounds.maxX,eastBounds.maxX,west.bounds.maxX),
   minZ:Math.min(central.bounds.minZ,eastBounds.minZ,west.bounds.minZ),maxZ:Math.max(central.bounds.maxZ,eastBounds.maxZ,west.bounds.maxZ)};
+ const distanceToPlaza=distanceInMargin(polygon,4.5);
+ const distances=sectors.map(s=>distanceInMargin(s.polygon,margin));
  function forumTarget(x,z){
   let sum=0,total=0,distance=Infinity;
-  for(const sector of sectors){
-   const d=polygonDistance(x,z,sector.polygon);distance=Math.min(distance,d);
+  for(let i=0;i<sectors.length;i++){
+   const sector=sectors[i],d=distances[i](x,z);
+   if(d>=margin)continue;
+   distance=Math.min(distance,d);
    const w=d===0?1:Math.max(0,1-d/margin)**2;
    sum+=sector.height*w;total+=w;
   }
@@ -80,7 +84,7 @@ export function createCastleGround({project,heightAt}){
   // Protect the central walking terrace all the way to its mapped edge. A
   // shallow collar also supports neighbouring terrain vertices: otherwise a
   // 2.5 m triangle pulls the edge down into the western excavation.
-  const plazaDistance=polygonDistance(x,z,polygon);
+  const plazaDistance=distanceToPlaza(x,z);
   if(plazaDistance<4.5)raw=Math.max(raw,level-plazaDistance*.45);
   const dx=x-gp.x,dz=z-gp.z,u=dx*c-dz*s,v=dx*s+dz*c;
   const du=Math.max(0,Math.abs(u)-gateHalf),dv=Math.max(0,v-approach,-departure-v),distance=Math.hypot(du,dv);

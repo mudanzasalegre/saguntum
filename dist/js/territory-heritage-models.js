@@ -243,7 +243,7 @@ export function releaseModel(group){
  group.removeFromParent();
 }
 
-export async function buildHeritageModel(id,{places,records,area,heightAt,project,needed,bindVisit,renderer}){
+export async function buildHeritageModel(id,{places,records,area,heightAt,project,needed,bindVisit,renderer,takeFinishes}){
  if(records[id]?.scene){
   const record=records[id],created=await instantiateAtlasVisit(record,{project,heightAt,renderer,needed});
   if(!created)return null;
@@ -284,6 +284,7 @@ export async function buildHeritageModel(id,{places,records,area,heightAt,projec
  if(castleGround)options.heightAt=castleGround.sample;
  const get=async(name,key)=>{options[key]=await documentData(name,false);};
  const requests=[loadFactory(),loadAtlasContext(id)];
+ if(castleGround&&takeFinishes)requests.push(takeFinishes().then(result=>{options.finishes=result;}));
  if(!archiveOnly.has(id)){
   requests.push(get(file+'-visit','visitData'));
   if(id!=='castle'&&id!=='theatre')requests.push(get(file+'-context','contextData'));
@@ -306,7 +307,22 @@ export async function buildHeritageModel(id,{places,records,area,heightAt,projec
  if(options.santaMariaVisit)options.santaMariaVisit.plan=options.santaMariaPlan;
  if(!needed())return null;
  if(sector)options.buildings=sector.resolve(options.buildings,sector.data.frontageCorrections);
+ // Adjacent steps, paving and ruins request the same corners repeatedly.
+ // Cache exact pairs only for this synchronous build. Discard the whole
+ // cache before walking queries or a subsequent terrain change.
+ let cornerCache;
+ if(castleGround){
+  cornerCache=new Map();
+  options.heightAt=(x,z)=>{
+   if(!cornerCache)return castleGround.sample(x,z);
+   let column=cornerCache.get(x);
+   if(!column)cornerCache.set(x,column=new Map());
+   if(!column.has(z))column.set(z,castleGround.sample(x,z));
+   return column.get(z);
+  };
+ }
  const made=module[func](options);
+ cornerCache=null;
  const sites=made.sites||{[id]:made.isObject3D?{group:made}:made};
  const local=made.isObject3D?made:made.group;
  if(castleGround){

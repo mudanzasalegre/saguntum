@@ -51,7 +51,7 @@ export function createTerritorySea({polygons,bounds,shorelines=[],project,height
  env.water.onBeforeRender=function(renderer,scene,camera,...rest){
    const now=performance.now();
    if(now-previous>=interval){
-     previous=now;reflect.call(this,renderer,scene,camera,...rest);
+     previous=reflect.call(this,renderer,scene,camera,...rest)===false?-Infinity:now;
    }else u.eye.value.setFromMatrixPosition(camera.matrixWorld);
  };
  return {group:env.group,water:env.water,stats:env.stats,mask,

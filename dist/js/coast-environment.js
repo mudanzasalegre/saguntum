@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {Water} from '../assets/vendor/Water.js';
 import {createShoreField,createWaveNormals,installCoastalWaterShader} from './coast-water.js';
+import {waterInView} from './coast-reflection.js';
 
 function inside(x,z,ring){let yes=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++)if((ring[i].z>z)!==(ring[j].z>z)&&x<(ring[j].x-ring[i].x)*(z-ring[i].z)/(ring[j].z-ring[i].z)+ring[i].x)yes=!yes;return yes;}
 export function createWaterMask(data,project){
@@ -19,10 +20,12 @@ export function createCoastEnvironment({data,project,heightAt,mask,mobile=false,
  installCoastalWaterShader(water,shore);
  water.name='Mediterráneo · superficie costera';water.rotation.x=-Math.PI/2;water.position.y=data.waterLevelM??.08;water.userData.water=true;water.userData.bathymetry='Surface colour varies by distance from the mapped shore, not measured depth. Display seabed remains illustrative.';group.add(water);
  const nativeRender=water.onBeforeRender,reflectionTargets=new Set(),lastCamera=new THREE.Matrix4(),lastProjection=new THREE.Matrix4();let lastReflection=-Infinity,force=true,disposed=false;
+ const inView=waterInView();
  water.onBeforeRender=function(renderer,scene,camera){
   if(disposed)return;const now=performance.now();water.material.uniforms.eye.value.setFromMatrixPosition(camera.matrixWorld);
   const moving=!lastCamera.equals(camera.matrixWorld)||!lastProjection.equals(camera.projectionMatrix);
   if(force||now-lastReflection>(moving?(mobile?50:33):(mobile?220:160))){
+   if(!inView(water,camera)){force=true;return false;}
    const setTarget=renderer.setRenderTarget,previous=renderer.getRenderTarget(),xr=renderer.xr.enabled,shadows=renderer.shadowMap.autoUpdate,visible=water.visible;
    renderer.setRenderTarget=function(target,...rest){if(target?.texture===water.material.uniforms.mirrorSampler.value)reflectionTargets.add(target);return setTarget.call(this,target,...rest);};
    try{nativeRender.call(this,renderer,scene,camera);force=false;lastReflection=now;lastCamera.copy(camera.matrixWorld);lastProjection.copy(camera.projectionMatrix);}finally{renderer.setRenderTarget=setTarget;setTarget.call(renderer,previous);renderer.xr.enabled=xr;renderer.shadowMap.autoUpdate=shadows;water.visible=visible;}

@@ -38,7 +38,6 @@ import {setTerritoryWeather,weatherState} from './territory-realism.js';
 import {guidedTourPanel} from './territory-tour-panel.js';
 import {modelId} from './territory-heritage-models.js';
 import {cameraNearPlane} from './camera-depth.js';
-import {queueVisiblePrograms} from './visible-programs.js';
 import {requestedVisitMode} from './visit-presentation.js';
 import {santaMariaSectionControls} from './santa-maria-section-control.js';
 import {atlasLink,progressiveRoute,compatibilityUrl,detailedPlanLink} from './atlas-render-policy.js';
@@ -550,16 +549,19 @@ export async function openSimulator({atlasMode=false}={}){
     $('frame').textContent=activeStop?'Vista del conjunto':(views?.exterior?.label||'Vista cercana');
     const hash=p.href+(activeStop?'/'+activeStop.id:'');$('visit').href=atlasMode?detailedPlanLink(location.href,hash):atlasLink(location.href,'auto',hash);
     if(!move||!nav)return;
+    // At a direct link no panorama has been shown. Start on its own frame,
+    // including the right road and parcel tiles. Keep flights within a visit.
+    const instant=!presentationReady;
     if(activeStop){
       const frame=cameras[p.id]?.[activeStop.id];
       if(frame){
         const pose=stopCamera(activeStop,p,{heightAt,project,aspect:innerWidth/innerHeight,frame});
-        nav.frame(pose.target,pose.eye,pose.fov,false,true);
-      }else nav.flyTo(activeStop.x,activeStop.z,65);
+        nav.frame(pose.target,pose.eye,pose.fov,instant,true);
+      }else nav.flyTo(activeStop.x,activeStop.z,65,instant);
       return;
     }
-    if(!sample){nav.flyTo(p.x,p.z,100);return;}
-    const pose=placePose(p,sample);nav.frame(pose.target,pose.eye,pose.fov);
+    if(!sample){nav.flyTo(p.x,p.z,100,instant);return;}
+    const pose=placePose(p,sample);nav.frame(pose.target,pose.eye,pose.fov,instant);
   }
   function foldPlaceCard(folded){
     $('location').classList.toggle('folded',folded);
@@ -1070,7 +1072,6 @@ export async function openSimulator({atlasMode=false}={}){
   }
   let last=performance.now(),lastUpdate=-Infinity,prevStats=last,samples=[],slow=0,speed=0,lastFov=camera.fov;
   const previousEye=camera.position.clone();
-  let preparedPlaces=null;
   let previousFocus=null;
   await buildings.ready;status.ready=true;status.loadMs=Math.round(performance.now()-start);
   document.addEventListener('visibilitychange',()=>{
@@ -1114,12 +1115,8 @@ export async function openSimulator({atlasMode=false}={}){
     const contact=lighting==='solar'&&tier>=2&&peripheralPenalty<2&&(!mobile||tier===3)&&detail.range<520&&speed<65;
     renderer.info.reset();gpuTimer.begin();
     try{
-      if(!native&&preparedPlaces!==heritage.stats.loaded){
-        preparedPlaces=heritage.stats.loaded;
-        queueVisiblePrograms(renderer,scene,camera);
-      }
       if(native)native.materials.draw(scene,()=>render(scene,camera,contact,tier));
-      else render(scene,camera,contact,tier);
+      else render(scene,camera,contact,tier,heritage.stats.loaded,buildings.stream.revision+network.stream.revision);
     }catch(error){console.error('Render territorial',error);failRender(error.message);return;}
     finally{gpuTimer.end();}
     markRendered();if(ms>0)samples.push(ms);

@@ -18,13 +18,30 @@ export function territorialWindow(cut,frame){
 
 export function reliefDelta(p,x,z,includeRefinement=true){
  const base=reliefGridDelta(p,x,z);
- const refined=includeRefinement?reliefGridDelta(p.refinement??{},x,z)+reliefGridDelta(p.neckRefinement??{},x,z)+reliefGridDelta(p.coneRefinement??{},x,z)+reliefGridDelta(p.apronRefinement??{},x,z)+reliefGridDelta(p.forumNorthRefinement??{},x,z)+reliefGridDelta(p.sanFernandoToeRefinement??{},x,z)+reliefGridDelta(p.ciudadelaEastApronRefinement??{},x,z)+reliefGridDelta(p.almenaraLowStripRefinement??{},x,z)+reliefGridDelta(p.dosMayoSouthRockRefinement??{},x,z)+reliefGridDelta(p.tresCastelletsRefinement??{},x,z)+reliefGridDelta(p.tresCastelletsLowerRefinement??{},x,z)+reliefGridDelta(p.fosoInnerRefinement??{},x,z):0;
+ // A house or a stretch of pavement has none of the Castle's twelve
+ // fine corrections. Do not allocate a blank grid per absent correction
+ // at every ground sample. Preserve addition order at common boundaries.
+ let refined=0;
+ if(includeRefinement){
+  if(p.refinement)refined+=reliefGridDelta(p.refinement,x,z);
+  if(p.neckRefinement)refined+=reliefGridDelta(p.neckRefinement,x,z);
+  if(p.coneRefinement)refined+=reliefGridDelta(p.coneRefinement,x,z);
+  if(p.apronRefinement)refined+=reliefGridDelta(p.apronRefinement,x,z);
+  if(p.forumNorthRefinement)refined+=reliefGridDelta(p.forumNorthRefinement,x,z);
+  if(p.sanFernandoToeRefinement)refined+=reliefGridDelta(p.sanFernandoToeRefinement,x,z);
+  if(p.ciudadelaEastApronRefinement)refined+=reliefGridDelta(p.ciudadelaEastApronRefinement,x,z);
+  if(p.almenaraLowStripRefinement)refined+=reliefGridDelta(p.almenaraLowStripRefinement,x,z);
+  if(p.dosMayoSouthRockRefinement)refined+=reliefGridDelta(p.dosMayoSouthRockRefinement,x,z);
+  if(p.tresCastelletsRefinement)refined+=reliefGridDelta(p.tresCastelletsRefinement,x,z);
+  if(p.tresCastelletsLowerRefinement)refined+=reliefGridDelta(p.tresCastelletsLowerRefinement,x,z);
+  if(p.fosoInnerRefinement)refined+=reliefGridDelta(p.fosoInnerRefinement,x,z);
+ }
  if(p.supplemental?.length)return base+refined+p.supplemental.reduce((y,r)=>y+reliefGridDelta(r,x,z),0);
  return base+refined;
 }
 function reliefGridDelta(p,x,z){
  if(!p.bounds)return 0;
- const [l,t,r,b]=p.bounds;
+ const bounds=p.bounds,l=bounds[0],t=bounds[1],r=bounds[2],b=bounds[3];
  if(x<l||x>r||z<t||z>b)return 0;
  const u=(x-l)*(p.width-1)/(r-l),v=(z-t)*(p.height-1)/(b-t);
  const i=Math.min(p.width-2,Math.floor(u)),j=Math.min(p.height-2,Math.floor(v)),k=j*p.width+i;

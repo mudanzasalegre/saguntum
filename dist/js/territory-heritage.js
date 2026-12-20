@@ -4,6 +4,7 @@ import {buildHeritageModel,inRing,maskRing,modelId,normalizeBuildingId,overlapsR
 import {overviewModels} from './territory-heritage-overview.js';
 import {townExteriors} from './territory-town-overviews.js';
 import {heritageWorker} from './territory-heritage-loader.js';
+import {prepareCastleFinishes} from './atlas-castle-finishes.js';
 import {dressHeritageSurfaces} from './territory-heritage-surface.js';
 import {heightOnPavement} from './territory-heritage-paving.js';
 import {atlasRoadMasks,maxLocalHeritage} from './territory-heritage-roadmask.js';
@@ -55,7 +56,14 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   }
   return best;
  }
- let background=null,workerRequest=null;
+ let background=null,workerRequest=null,castleFinishes;
+ function releaseFinishes(){
+  castleFinishes?.();castleFinishes=null;
+ }
+ function takeFinishes(){
+  const task=castleFinishes??=prepareCastleFinishes();
+  return task.wait();
+ }
  for(const [id,group] of low){group.name='Silueta territorial · '+id;root.add(group);}
  const exteriors=townExteriors({places,project,root,low,mobile});
  scene.add(root);
@@ -240,7 +248,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
      // A completed worker model is a useful bridge while the source
      // constructor prepares the interactive version. Swap atomically below;
      // missing(id) will request the native model on the next pass.
-     if(!item&&needed())item=await buildHeritageModel(id,{...options,needed,renderer,bindVisit:bindHeritageVisit});
+     if(!item&&needed())item=await buildHeritageModel(id,{...options,needed,renderer,bindVisit:bindHeritageVisit,takeFinishes});
      if(!item)continue;
      if(!needed()){item.disposeVisit?.();releaseModel(item.group);continue;}
      dressHeritageSurfaces(item.group,atlasLighting);
@@ -278,7 +286,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
      failedUntil.set(id,performance.now()+30000);
      status.failures[id]=String(error.message||error);
       onError(new Error('Patrimonio · '+id+' · '+status.failures[id],{cause:error}));
-    }
+    }finally{if(id==='castle')releaseFinishes();}
    }
   }finally{pending=false;if(!disposed)notify();}
  }
@@ -333,6 +341,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   return pose;
  }
  function clear(){
+  releaseFinishes();
   exteriors.pause();
   clearTheatreEarlier(false);
   desired=[];nearNative.clear();historical=null;requestedStop=null;status.visit=null;lastApproach=status.approach=null;lastKey='';
@@ -494,6 +503,9 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
    nearNative=native;
    const limit=mobile?1:quality===2?maxLocalHeritage:2;
    desired=[...nearest].sort((a,b)=>a[1]-b[1]).slice(0,limit).map(([id])=>id);
+   if(desired.includes('castle')&&!(failedUntil.get('castle')>now)){
+    if(!loaded.has('castle')&&!castleFinishes)castleFinishes=prepareCastleFinishes();
+   }else if(castleFinishes)releaseFinishes();
    status.approach=approach&&desired.includes(approach.id)?{id:approach.id,site:approach.site,
     distanceM:approach.distanceM,projectedM:approach.projectedM,rangeM:approach.rangeM,
     projectedRangeM:approach.projectedRangeM,level:approach.full?'patrimonial':'urbano'}:null;
