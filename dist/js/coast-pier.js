@@ -350,6 +350,14 @@ function lookoutBench(b,s,y,c,yaw){
  for(const offset of [-.22,-.073,.073,.22])b.box('wood',s+offset*dx,y+.51,c+offset*dz,2.3,.055,.13,yaw);
 }
 
+function lookoutTimberBack(b,s,y,c,yaw){
+ // The endward bench in each pair has a timber back, seen from the
+ // completed-work aerial and the opening photo. Simplified profile, not surveyed.
+ const dx=Math.sin(yaw),dz=Math.cos(yaw),x=s+.255*dx,z=c+.255*dz,ux=dz,uz=-dx;
+ for(const d of [-.75,.75])b.box('wood',x+d*ux,y+.700,z+d*uz,.070,.37,.056,yaw,.80);
+ for(const h of [.781,.893])b.box('wood',x,y+h,z,2.12,.103,.052,yaw,1.04);
+}
+
 // One backed bench on the paved end, separate from the timber deck. Its
 // placement is read from ICV 2025 and finished-work photos (COMSA/Cebrián).
 // Height, frame and slat dimensions are interpretive, not a survey.
@@ -694,6 +702,7 @@ function promenade({heightAt,project,site,data,f,resources}){
  current.tag('asientos-juegos','espacios');for(const [i,[s,c,kind]] of playBenchSeats.entries())sculpturalSeat(current,kind,s,floor(s),c,i===1?-.10:.12);
  shoreRestFurniture(current);
  current.tag('bancos-mirador','espacios');for(const [s,c,yaw] of lookoutBenches)lookoutBench(current,s,floor(s)+.007,c,yaw);
+ for(const i of [1,3]){const [s,c,yaw]=lookoutBenches[i];lookoutTimberBack(current,s,floor(s)+.007,c,yaw);}
  terminalLookoutBench(current);
  // One cylindrical bin appears beside the grey-paving corner of the deck
  // in the APV opening photograph and the COMSA oblique. Its dimensions and
