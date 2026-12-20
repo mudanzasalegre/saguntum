@@ -1,0 +1,116 @@
+{
+  "scope": "Atlas progresivo / Simulador, WebKit emulado, 375×664, DPR3, sin service worker. Se interviene sólo el catálogo de foto cercana y la comprobación de su imagen; no se intervienen los controles del relieve.",
+  "proof": [
+    {
+      "tag": "atlas-test",
+      "ok": true,
+      "far": {
+        "draws": 21,
+        "range": 21150,
+        "lanes": 3,
+        "atlasUploads": 0,
+        "fineRequests": [
+          "index.json"
+        ],
+        "png": "9f6e0f5afedd0b9c763cf1d955ff346256f8abbb5f08c1b889348cf112326aaf"
+      },
+      "catalogResponses": [
+        200
+      ],
+      "nearWaiting": {
+        "lanes": 3,
+        "digests": 2
+      },
+      "nearAccepted": {
+        "lanes": 1,
+        "requestsBefore": [
+          "index.json",
+          "grains.png",
+          "grain-tone.png",
+          "17_3.half.webp",
+          "17_3-land.webp",
+          "18_3.half.webp",
+          "18_3-land.webp"
+        ],
+        "requestsAfter": [
+          "index.json",
+          "grains.png",
+          "grain-tone.png",
+          "17_3.half.webp",
+          "17_3-land.webp",
+          "18_3.half.webp",
+          "18_3-land.webp"
+        ]
+      },
+      "errors": [],
+      "missing": []
+    },
+    {
+      "tag": "atlas-503",
+      "ok": true,
+      "far": {
+        "draws": 21,
+        "range": 21150,
+        "lanes": 3,
+        "atlasUploads": 0,
+        "fineRequests": [
+          "index.json"
+        ],
+        "png": "9f6e0f5afedd0b9c763cf1d955ff346256f8abbb5f08c1b889348cf112326aaf"
+      },
+      "catalogResponses": [
+        503
+      ],
+      "nearWaiting": null,
+      "nearAccepted": null,
+      "errors": [],
+      "missing": []
+    },
+    {
+      "tag": "sim-test",
+      "ok": true,
+      "far": {
+        "draws": 20,
+        "range": 21150,
+        "lanes": 3,
+        "atlasUploads": 0,
+        "fineRequests": [
+          "index.json"
+        ],
+        "png": "8c44d13f1d81ed5fa79f30b7a0933617b841cc4e63ff95fd7792098abebdc351"
+      },
+      "catalogResponses": [
+        200
+      ],
+      "nearWaiting": {
+        "lanes": 3,
+        "digests": 2
+      },
+      "nearAccepted": {
+        "lanes": 1,
+        "requestsBefore": [
+          "index.json",
+          "grains.png",
+          "grain-tone.png",
+          "17_3.half.webp",
+          "17_3-land.webp",
+          "18_3.half.webp",
+          "18_3-land.webp"
+        ],
+        "requestsAfter": [
+          "index.json",
+          "grains.png",
+          "grain-tone.png",
+          "17_3.half.webp",
+          "17_3-land.webp",
+          "18_3.half.webp",
+          "18_3-land.webp"
+        ]
+      },
+      "errors": [],
+      "missing": []
+    }
+  ],
+  "referenceDist": "1febe2f877ef85ac0af6da9d1d42b8e938c3dd67",
+  "revisionNote": "El primer Atlas se ejecutó sobre 65aec316579b95f60d06cbbc2120066f107e4349. La única diferencia de aplicación con el paquete de referencia son dos módulos del Alto Horno, que no se cargan en estos encuadres. Los módulos de suelo, fotografía y carga son exactos en ambos."
+}
