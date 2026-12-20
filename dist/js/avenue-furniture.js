@@ -1,11 +1,12 @@
 import * as T from 'three';
-import {fixturePool} from './territory-props.js';
+import {fixturePool,vehicleContact} from './territory-props.js';
 import {leafPrint} from './context-trees.js';
 import {profiles,planting,lamps as luminaires} from './avenue-models.js';
 
 import {corintRow,island} from './corint-boat.js';
 import {borders} from './coastal-borders.js';
 Object.assign(profiles,island,borders);
+const vehicle=k=>k==='park'||k==='bay'||k==='estate';
 const fencing=new Set(['lattice','bars','reedFence']);
 const grasses=new Set(['strand','cane','sedge','bankGrass']);
 const sand=['#c4c6a9','#dee1bd','#e7d0ac','#fbfbce','#ffffed'];
@@ -19,11 +20,11 @@ const placement=new T.Object3D(),colour=new T.Color();
 export function avenueFurniture({parent,heightAt,projectUtm,compact,atlas,gradeAt}){
   const objects=new T.Group(),pools=new Map(),solids=[],lamps=[];
   objects.name='Viario · arbolado, alumbrado y mobiliario';parent.add(objects);
-  let canopy,night=0;
+  let canopy,night=0,contact;
   function pool(kind){
     if(pools.has(kind))return pools.get(kind);
-    const [label,prototype]=profiles[kind],tree=planting[kind];
-    const capacity=island[kind]?10:kind==='park'||kind==='bay'?(compact?65:134):tree?(compact?68:128):kind.startsWith('light-')?96:138;
+    const [label,prototype]=profiles[kind==='estate'?'park':kind],tree=planting[kind];
+    const capacity=island[kind]?10:vehicle(kind)?(compact?65:134):tree?(compact?68:128):kind.startsWith('light-')?96:138;
     const batch={};
     const leaves=geo=>{
       if(!canopy)canopy=new T.MeshStandardMaterial({map:leafPrint(),vertexColors:true,roughness:.957,alphaTest:.39,alphaToCoverage:true});
@@ -31,7 +32,11 @@ export function avenueFurniture({parent,heightAt,projectUtm,compact,atlas,gradeA
       mesh.name='Copas · '+kind;mesh.count=0;mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
       mesh.receiveShadow=true;mesh.castShadow=!compact;objects.add(mesh);batch.crown=mesh;
     };
-    batch.body=fixturePool(label,prototype?m=>prototype(m,leaves):null,capacity);
+    batch.body=fixturePool(label,prototype?m=>prototype(m,leaves):null,capacity,kind==='estate');
+    if(vehicle(kind)&&!contact){
+      contact=vehicleContact(2*capacity);contact.count=0;
+      contact.instanceMatrix.setUsage(T.DynamicDrawUsage);objects.add(contact);
+    }
     batch.body.material.userData.night.value=night;
     if(miniatures.has(kind)||grasses.has(kind))batch.body.castShadow=false;
     objects.add(batch.body);
@@ -45,6 +50,10 @@ export function avenueFurniture({parent,heightAt,projectUtm,compact,atlas,gradeA
     placement.scale.set(scale,scale*sy,scale*sz);
     placement.updateMatrix();colour.set(tint);
     body.setMatrixAt(body.count,placement.matrix);body.setColorAt(body.count++,colour);
+    if(vehicle(kind)&&contact.count<contact.instanceMatrix.count){
+      placement.matrix.elements[13]+=.023;
+      contact.setMatrixAt(contact.count++,placement.matrix);
+    }
     if(crown){
       crown.setMatrixAt(crown.count,placement.matrix);
       crown.setColorAt(crown.count++,colour);
@@ -126,7 +135,8 @@ export function avenueFurniture({parent,heightAt,projectUtm,compact,atlas,gradeA
         const rise=gradeAt(x+Math.cos(a),z+Math.sin(a),q.x,q.z)-street+grade;
         tilt=-Math.atan(rise);sy=.975+.105*rand;sz=.93+(seed%19)*.0063;
       }
-      if(!put(kind,px,y,pz,az,scale,tint,tilt,sy,sz))continue;
+      const draw=vehicle(kind)?(seed%5===1||seed%5===3?'estate':'park'):kind;
+      if(!put(draw,px,y,pz,az,scale,tint,tilt,sy,sz))continue;
       count++;
       if(kind.startsWith('light-')){
         const type=kind.slice(6),[reach,bulb]=luminaires[type];
@@ -165,6 +175,7 @@ export function avenueFurniture({parent,heightAt,projectUtm,compact,atlas,gradeA
       m.dispose();m.geometry.dispose();
       if(m.material!==canopy)m.material.dispose();
     }
+    contact?.material.map.dispose();
     canopy?.map.dispose();canopy?.dispose();objects.removeFromParent();pools.clear();
   }
   return {lamps,clear,rebuild,setNight,dispose,collides};

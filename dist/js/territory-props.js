@@ -40,44 +40,114 @@ function model(){
   }};
 }
 
-function carGeometry(){
-  const m=model(),rim='#aeb2b0', rubber='#232627',glass='#486069';
-  const stations=[[-1.93,.69,.43,.76],[-1.70,.845,.32,.91],[-.73,.89,.29,.93],[.66,.89,.29,.90],[1.56,.835,.32,.78],[1.92,.69,.39,.70]];
-  // Taper the bonnet and both bumpers. The shoulders catch daylight as the
-  // vehicle turns, and all windows sit inside the painted pillars.
-  const rings=stations.map(([z,w,lower,upper])=>[[-w*.88,lower,z],[-w,lower+.12,z],[-w,upper-.09,z],[-w*.90,upper,z],
-    [w*.90,upper,z],[w,upper-.09,z],[w,lower+.12,z],[w*.88,lower,z]]);
-  for(let i=1;i<rings.length;i++)for(let j=0;j<8;j++){
-    const k=(j+1)%8,a=rings[i-1],b=rings[i];
-    m.faces([a[j],b[j],a[k],a[k],b[j],b[k]],j===7?'#3c3d3f':'#ffffff',j===7?0:1);
+// A compact and an estate, each instanced as a single mesh. +Z is the
+// front of the vehicle. Only the paintwork takes the instance colour.
+function carGeometry(estate=false){
+  const m=model(),groups=new Map();
+  const panel='#fefefe',waist='#dadbd9',skirt='#a7acac',frame='#2a3033',
+    bumper='#32373b',chrome='#b9c1c3',glass='#35505c',tread='#26292b',hub='#5b6669';
+  const face=(colour,points,paint=0,glow=0)=>{
+    const key=colour+'/'+paint+'/'+glow;
+    if(!groups.has(key))groups.set(key,{colour,paint,glow,triangles:[]});
+    groups.get(key).triangles.push(...points);
+  };
+  const quad=(colour,a,b,c,d,paint=0,glow=0)=>face(colour,[a,b,c,a,c,d],paint,glow);
+  const height=estate?.105:0;
+  // Sills, shoulder, bonnet and the rolled edges of the bumper.
+  const stations=[[-1.95,.676,.29,.88],[-1.849,.826,.24,.971],[-1.602,.891,.214,1.016],
+    [-1.22,.903,.192,1.01],[-.65,.893,.188,.973],[.428,.898,.188,.933],[1.19,.903,.197,.836],
+    [1.579,.887,.214,.804],[1.883,.784,.246,.727],[1.96,.622,.284,.678]];
+  const rings=stations.map(([z,w,b,y])=>[
+    [-w*.88,b,z],[-w*.982,b+.079,z],[-w,b+.206,z],[-w,y-.141,z],[-w*.944,y-.047,z],
+    [-w*.824,y,z],[0,y+.021,z],[w*.824,y,z],[w*.944,y-.047,z],[w,y-.141,z],
+    [w,b+.206,z],[w*.982,b+.079,z],[w*.88,b,z]
+  ]);
+  for(let i=1;i<rings.length;i++)for(let j=0;j<13;j++){
+    const a=rings[i-1],b=rings[i],k=(j+1)%13;
+    quad(j===12?frame:j===11||j===0?skirt:j===10||j===1?waist:panel,a[j],b[j],b[k],a[k],j===12?0:1);
   }
   for(const i of [0,rings.length-1]){
-    const r=rings[i];for(let j=1;j<r.length-1;j++)m.faces(i?[r[0],r[j],r[j+1]]:[r[0],r[j+1],r[j]],'#ffffff',1);
+    const r=rings[i];
+    for(let j=1;j<r.length-1;j++)face(panel,i?[r[0],r[j],r[j+1]]:[r[0],r[j+1],r[j]],1);
   }
-  const side=(sign,pts,color,paint=0)=>{
-    const [a,b,c,d]=pts.map(([x,y,z])=>[x*sign,y,z]);
-    m.faces(sign>0?[a,b,c,c,b,d]:[a,c,b,c,d,b],color,paint);
-  };
-  for(const sign of [-1,1]){
-    side(sign,[[.78,.88,-1.42],[.64,1.42,-1.15],[.78,.88,.94],[.62,1.41,.22]],'#eeeeeb',1);
-    side(sign,[[.79,.945,-1.32],[.647,1.344,-1.102],[.79,.945,-.42],[.651,1.35,-.45]],glass);
-    side(sign,[[.79,.945,-.34],[.65,1.35,-.36],[.79,.945,.79],[.642,1.34,.20]],glass);
-    m.box(sign*.894,.80,-.52,.025,.035,.145,'#c4c5be');
-    m.box(sign*.894,.77,.44,.025,.035,.145,'#c4c5be');
-    m.box(sign*.91,1.015,.54,.16,.095,.14,'#353f43');
-    for(const z of [-1.22,1.19]){
-      const wheel=new T.CylinderGeometry(.293,.293,.15,14).rotateZ(Math.PI/2);
-      m.add(wheel,rubber,sign*.826,.30,z);
-      m.add(new T.CylinderGeometry(.174,.174,.018,12).rotateZ(Math.PI/2),rim,sign*.906,.30,z);
-      m.add(new T.CylinderGeometry(.069,.069,.021,8).rotateZ(Math.PI/2),'#656b6c',sign*.917,.30,z);
+  // Wrap the windscreen, roof and rear window continuously into the
+  // window line. Glass is inset between the two painted A/C pillars.
+  const top=1.472+height,tail=estate?-1.479:-1.145;
+  const roof=[[-1.803,.76,.972],[-1.718,.744,1.054],[tail,.643,top-.041],
+    [tail+.103,.632,top],[-.532,.63,top+.035],[.007,.616,top-.034],
+    [.149,.637,top-.102],[.901,.771,.947],[1.033,.798,.83]];
+  const strips=roof.map(([z,w,y])=>[-1,-.944,0,.944,1].map(k=>[k*w,y-.039*k*k,z-.022*(1-k*k)]));
+  for(let i=1;i<strips.length;i++){
+    const a=strips[i-1],b=strips[i];
+    for(let j=0;j<4;j++){
+      const pane=(i===2||i===7)&&(j===1||j===2);
+      quad(pane?(i===2?glass:'#425b67'):panel,a[j],b[j],b[j+1],a[j+1],pane?0:1);
     }
-    m.box(sign*.516,.639,1.928,.31,.10,.026,'#dbe4d7',0,0,.65);
-    m.box(sign*.548,.693,-1.936,.26,.114,.026,'#ae4338',0,0,.25);
   }
-  m.faces([[-.62,1.406,.23],[.62,1.406,.23],[-.775,.90,.92],[-.775,.90,.92],[.62,1.406,.23],[.775,.90,.92]],glass);
-  m.faces([[-.64,1.393,-1.15],[-.775,.915,-1.415],[.64,1.393,-1.15],[.64,1.393,-1.15],[-.775,.915,-1.415],[.775,.915,-1.415]],glass);
-  m.box(0,1.421,-.45,1.27,.05,1.37,'#f3f2ee',1);
-  m.box(0,.47,1.936,.62,.095,.018,'#30383d');m.box(0,.545,-1.94,.36,.075,.018,'#e1e0cd');
+  for(const sign of [-1,1]){
+    const right=sign>0;
+    const side=(points,c,paint=0,glow=0)=>{
+      const [a,b,d,e]=points.map(([x,y,z])=>[x*sign,y,z]);
+      quad(c,a,right?b:e,d,right?e:b,paint,glow);
+    };
+    const edge=strips.map(a=>a[4]);
+    for(let j=1;j<edge.length;j++){
+      const a=edge[j-1],b=edge[j];
+      side([[.815,.808,a[2]],a,b,[.814,.799,b[2]]],panel,1);
+    }
+    const edgeHigh=top-.105;
+    side([[.795,1.019,-1.647],[.687,edgeHigh,tail+.078],[.678,edgeHigh+.025,-.405],[.803,.978,-.361]],frame);
+    side([[.803,.978,-.363],[.678,edgeHigh+.025,-.409],[.681,edgeHigh-.039,.139],[.803,.932,.892]],frame);
+    side([[.809,1.048,-1.532],[.695,edgeHigh-.026,tail+.123],[.689,edgeHigh-.003,-.475],[.816,.999,-.425]],glass);
+    side([[.815,.997,-.322],[.688,edgeHigh+.001,-.335],[.696,edgeHigh-.053,.104],[.814,.954,.799]],'#3e5863');
+    side([[.835,.993,-1.64],[.832,1.011,-1.64],[.824,.935,.843],[.828,.921,.843]],chrome);
+    // Door gaps, recessed handles and mirrors.
+    for(const z of [-.357,.784])side([[.91,.261,z],[.905,.851,z-.017],[.905,.851,z-.006],[.91,.261,z+.012]],skirt,1);
+    for(const z of [-1.133,-.194])side([[.905,.814,z],[.905,.84,z],[.907,.836,z+.169],[.907,.811,z+.169]],chrome);
+    m.box(sign*.897,.991,.628,.232,.053,.083,frame);
+    m.box(sign*.989,1.029,.629,.171,.09,.147,waist,1);
+    for(const z of [-1.22,1.19]){
+      const arc=(r,x,t)=>[x,.305+r*Math.cos(t),z+r*Math.sin(t)];
+      // Shallow flared arches above the tyres and the shadowed wheel well.
+      for(let j=-5;j<5;j++){
+        const a=j*.358,b=a+.358;
+        side([arc(.318,.928,a),arc(.353,.918,a),arc(.353,.918,b),arc(.318,.928,b)],waist,1);
+        side([arc(.28,.92,a),arc(.319,.924,a),arc(.319,.924,b),arc(.28,.92,b)],tread);
+      }
+      for(let j=0;j<16;j++){
+        const a=j*Math.PI/8,b=(j+1)*Math.PI/8;
+        side([arc(.31,.711,a),arc(.31,.912,a),arc(.31,.912,b),arc(.31,.711,b)],tread);
+        side([arc(.197,.922,a),arc(.31,.912,a),arc(.31,.912,b),arc(.197,.922,b)],'#202224');
+        side([arc(.061,.931,a),arc(.197,.922,a),arc(.197,.922,b),arc(.061,.931,b)],j%2?hub:chrome);
+        const point=t=>[sign*.711,.305+.31*Math.cos(t),z+.31*Math.sin(t)];
+        face(tread,[[sign*.711,.305,z],point(a),point(b)]);
+        face(chrome,[[sign*.931,.305,z],...[a,b].map(t=>[sign*.931,.305+.061*Math.cos(t),z+.061*Math.sin(t)])]);
+      }
+    }
+    // Light clusters wrap around the corners. The white reflectors and
+    // rear position lamps have separate gains in the night shader.
+    for(const [a,b] of [[[.321,.589,1.966],[.616,.562,1.968]],[[.616,.562,1.968],[.78,.6,1.898]],[[.78,.6,1.898],[.868,.658,1.637]]]){
+      const up=([x,y,z])=>[x,y+.073,z];
+      side([a,up(a),up(b),b],'#f4f1d8',0,.87);
+    }
+    side([[.331,.717,-1.961],[.347,.814,-1.963],[.694,.827,-1.959],[.733,.719,-1.934]],'#ad2723',0,.47);
+    side([[.712,.719,-1.946],[.687,.826,-1.962],[.834,.852,-1.861],[.843,.738,-1.852]],'#ad2723',0,.47);
+    side([[.843,.738,-1.852],[.834,.852,-1.861],[.892,.886,-1.644],[.894,.791,-1.658]],'#a8332c',0,.34);
+    side([[.467,.335,1.97],[.48,.445,1.97],[.681,.461,1.954],[.662,.356,1.965]],bumper);
+    side([[.437,.303,-1.959],[.418,.346,-1.96],[.673,.375,-1.96],[.655,.33,-1.963]],'#b43124');
+  }
+  m.box(0,.429,1.968,.827,.194,.027,bumper);
+  m.box(0,.551,1.969,.596,.039,.028,frame);
+  for(const d of [-1,1]){
+    const z=d<0?-1.963:1.992,y=d<0?.575:.434;
+    m.box(0,y,z,.462,.093,.017,'#eee9d9');
+    m.box(d*-.21,y,z+d*.011,.039,.093,.01,'#31538a');
+  }
+  if(estate)for(const s of [-1,1]){
+    m.box(.532*s,top+.029,-.745,.047,.046,1.339,frame);
+    for(const z of [-1.324,-.187])m.box(.532*s,top-.026,z,.052,.096,.141,frame);
+  }
+  for(const {colour,paint,glow,triangles} of groups.values())m.faces(triangles,colour,paint,glow);
   return m.finish();
 }
 
@@ -126,10 +196,10 @@ function modelMaterial(dynamic=false){
 
 // Small authored furniture groups use the same material as streamed props.
 // The caller supplies placements and owns the geometry and material.
-export function fixturePool(name,draw,limit){
+export function fixturePool(name,draw,limit,estate=false){
   const shape=draw?model():null;
   if(shape)draw(shape);
-  const mesh=new T.InstancedMesh(shape?shape.finish():carGeometry(),modelMaterial(),limit);
+  const mesh=new T.InstancedMesh(shape?shape.finish():carGeometry(estate),modelMaterial(),limit);
   mesh.name=name;mesh.castShadow=mesh.receiveShadow=true;
   mesh.count=0;mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
   return mesh;
@@ -167,6 +237,15 @@ export function parkedVehicles(slots,project,heightAt){
   mesh.computeBoundingSphere();group.add(mesh);
   // Soft contact under the chassis also reads on mobile without a shadow
   // map. All vehicles share one small falloff and a single instanced draw.
+  const foot=vehicleContact(slots.length);
+  for(let i=0;i<slots.length;i++){
+    mesh.getMatrixAt(i,pose.matrix);pose.matrix.elements[13]+=.014;foot.setMatrixAt(i,pose.matrix);
+  }
+  foot.computeBoundingSphere();group.add(foot);
+  return group;
+}
+
+export function vehicleContact(limit){
   const pixels=new Uint8Array(32*32*4);
   for(let i=0;i<32*32;i++){
     const x=(i%32-15.5)/15.5,y=((i>>5)-15.5)/15.5;
@@ -175,13 +254,9 @@ export function parkedVehicles(slots,project,heightAt){
   const map=new T.DataTexture(pixels,32,32);
   map.magFilter=map.minFilter=T.LinearFilter;map.needsUpdate=true;
   const foot=new T.InstancedMesh(new T.PlaneGeometry(2.42,4.76).rotateX(-Math.PI/2),
-    new T.MeshBasicMaterial({map,transparent:true,depthWrite:false}),slots.length);
+    new T.MeshBasicMaterial({map,transparent:true,depthWrite:false}),limit);
   foot.name='Contacto de los vehículos';
-  for(let i=0;i<slots.length;i++){
-    mesh.getMatrixAt(i,pose.matrix);pose.matrix.elements[13]+=.014;foot.setMatrixAt(i,pose.matrix);
-  }
-  foot.computeBoundingSphere();group.add(foot);
-  return group;
+  return foot;
 }
 
 export function streetActors(parent,maxCars,maxPeople){
