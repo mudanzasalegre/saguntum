@@ -271,7 +271,46 @@ function landSupport(b,s){
  b.raw('concrete',quad(...slices[0]));b.raw('concrete',quad(...slices.at(-1).slice().reverse()));
 }
 function transitionSupport(b,s,{current=false,c=0}={}){const {mainOffset,pairOffset,pairHead,pairFoot}=transitionProfile,{top,bottom,radius}=tripodProfile;tripod(b,s,c+mainOffset,{current,cap:s>=1260?'steel':'concrete'});const k=s>=1260?'steel':'concrete';for(const sign of [-1,1])b.tube(current?'pile':'steel',[s+sign*pairFoot,bottom,c+pairOffset],[s+sign*pairHead,top,c+pairOffset],radius,.88,16);b.box(k,s,3.8,c+pairOffset,1.8,.7,4.4);b.box(k,s,3.25,c+pairOffset,1.7,.4,1.8);}
-function concreteSpan(b,a,d,width=7.2,wide=false){const cs=wide?[-6.25,-4.94,-3.09,-.79,1.06,3.36,5.21,7.06].map(v=>v-.4):[-3,-1.15,1.15,3];for(const c of cs){b.box('aged',(a+d)/2,4.25,c,d-a-.08,.2,.6);b.box('concrete',(a+d)/2,4.9,c,d-a-.08,1.1,.2);b.box('concrete',(a+d)/2,5.55,c,d-a-.08,.2,1.2);}b.box('aged',(a+d)/2,5.71,0,d-a-.08,.12,width);for(const c of [-width/2+.13,width/2-.13]){b.box('concrete',(a+d)/2,5.84,c,d-a,.26,.24);rail(b,[a,5.97,c],[d,5.97,c],{kind:'steel',height:1.04});}b.box('dark',(a+d)/2,5.785,width/2-1.78,d-a-.05,.025,3.15);}
+// The historic land spans only. Fundació diagnosis, pp. 5–7: these are
+// the two dimensioned cross-sections, not a reconstruction of hidden steel.
+// The short transition between the two profiles is a visual approximation.
+function archiveLandBeam(b,a,d,c){
+ const section=full=>[
+  [-.60,0],[-.60,.20],[-.30,.235],[-full,.295],[-full,1.20],[-.30,1.40],[-.30,1.50],
+  [ .30,1.50],[ .30,1.40],[ full,1.20],[ full,.295],[ .30,.235],[ .60,.20],[ .60,0]
+ ];
+ const center=section(.10),support=section(.30),hi=5.65;
+ const slices=[[a+.04,support],[a+1,center],[d-1,center],[d-.04,support]]
+   .map(([s,shape])=>shape.map(([w,h])=>[s,hi-h,c+w]));
+ const faces=[];
+ for(let i=1;i<slices.length;i++){
+  const p=slices[i-1],q=slices[i];
+  for(let j=0;j<p.length;j++){
+   const k=(j+1)%p.length;
+   faces.push(...quad(p[j],q[j],q[k],p[k]));
+  }
+ }
+ for(const [which,sign] of [[0,-1],[slices.length-1,1]]){
+  const ring=slices[which],tri=THREE.ShapeUtils.triangulateShape(ring.map(p=>new THREE.Vector2(p[2],p[1])),[]);
+  for(const [i,j,k] of tri){
+   const p=ring[i],q=ring[j],z=ring[k],nx=(q[1]-p[1])*(z[2]-p[2])-(q[2]-p[2])*(z[1]-p[1]);
+   faces.push(...(nx*sign>0?[...p,...q,...z]:[...p,...z,...q]));
+  }
+ }
+ b.raw('concrete',faces);
+}
+function concreteSpan(b,a,d,width=7.2,wide=false,archiveLand=false){const cs=wide?[-6.25,-4.94,-3.09,-.79,1.06,3.36,5.21,7.06].map(v=>v-.4):[-3,-1.15,1.15,3];for(const c of cs){if(archiveLand){archiveLandBeam(b,a,d,c);continue;}b.box('aged',(a+d)/2,4.25,c,d-a-.08,.2,.6);b.box('concrete',(a+d)/2,4.9,c,d-a-.08,1.1,.2);b.box('concrete',(a+d)/2,5.55,c,d-a-.08,.2,1.2);}b.box('aged',(a+d)/2,5.71,0,d-a-.08,.12,width);for(const c of [-width/2+.13,width/2-.13]){const serviceOuter=!wide&&width===7.2&&a>=360&&d<=480&&c>0;b.box('concrete',(a+d)/2,5.84,serviceOuter?3.51:c,d-a,.26,serviceOuter?.18:.24);rail(b,[a,5.97,c],[d,5.97,c],{kind:'steel',height:1.04});}// The first four Tramo 1 spans (360–480) still belong to Paseo 31.
+ if(!wide&&width===7.2&&a>=360&&d<=480)archiveServiceDeck(b,a,d);
+ else b.box('dark',(a+d)/2,5.785,width/2-1.78,d-a-.05,.025,3.15);
+}
+function archiveServiceDeck(b,a,d){
+ // Fundació, p. 14: asphalt c=.18…3.42; documented .56 m sidewalk
+ // and .18 m rim of cable channel. Modelled rise only, no service access.
+ const mid=(a+d)*.5,length=d-a-.08;
+ b.box('dark',mid,5.785,1.8,d-a-.05,.025,3.24);
+ b.box('concrete',mid,5.865,-.28,length,.19,.56);
+ b.box('concrete',mid,5.855,.09,length,.17,.18);
+}
 function coveredConveyor(b,start,end,{cross=-1.65,y=6.8}={}){for(let s=start;s<end-.01;s+=5){const d=Math.min(s+5,end),mid=(s+d)/2;b.box('rubber',mid,y,cross,d-s,.09,1.15);for(const c of [cross-.88,cross+.88]){b.box('steel',s,6.35,c,.075,1.14,.075);b.box('steel',mid,y-.20,c,d-s,.12,.12);}b.box('steel',s,y-.17,cross,.10,.11,1.85);const profile=[[-1.20,0],[-1.20,.75],[-.88,1.20],[0,1.45],[.88,1.20],[1.20,.75],[1.20,0]];for(let j=1;j<profile.length;j++){const A=profile[j-1],D=profile[j];b.raw('steel',quad([s,y+A[1],cross+A[0]],[d,y+A[1],cross+A[0]],[d,y+D[1],cross+D[0]],[s,y+D[1],cross+D[0]]),.87+rand(Math.floor(s)+j)*.14);b.beam('dark',[s,y+A[1],cross+A[0]],[s,y+D[1],cross+D[0]],.03,.03);}}
 }
 function terminalPlatform(b,{current=false}={}){const a=1320,d=1592,c=1.4,y=5.78;b.box(current?'aged':'concrete',(a+d)/2,y-.20,c,d-a,.4,20);for(const cross of [-8,0,8]){b.box('concrete',(a+d)/2,y-1.15,c+cross,d-a,1.5,cross===0?2.5:1.1);for(let s=a+3;s<d;s+=cross===0?12:6){if(cross===0)for(const side of [-1,1])b.tube(current?'pile':'steel',[s,-11,c+side*3.6],[s,y-1.88,c+side*.5],.381,.88,16);else b.tube(current?'pile':'steel',[s,-11,c+cross],[s,y-1.88,c+cross],.381,.9,16);}}
@@ -631,7 +670,7 @@ function promenade({heightAt,project,site,data,f,resources}){
    for(let j=1;j<=4;j++){const h=y+1.7*j/5,w=.006;wire(s,h-w,s+3,h+w);}
    const grid=new THREE.BufferGeometry();grid.setAttribute('position',new THREE.Float32BufferAttribute(position,3));grid.setIndex(indices);current.add('rail',grid);grid.dispose();
   }else for(let j=0;j<5;j++)current.beam('rail',[s+j*.6,y,z],[s+j*.6+.6,y+1.7,z],.012,.012);}
- historic.tag('tablero','construccion');for(let a=0;a<480;a+=30)concreteSpan(historic,a,a+30);historic.tag('apoyos','construccion');for(let s=0;s<480;s+=30)s<360?landSupport(historic,s):tripod(historic,s);historic.tag('cinta','memoria');coveredConveyor(historic,0,480);
+ historic.tag('tablero','construccion');for(let a=0;a<480;a+=30)concreteSpan(historic,a,a+30,7.2,false,a<360);historic.tag('apoyos','construccion');for(let s=0;s<480;s+=30)s<360?landSupport(historic,s):tripod(historic,s);historic.tag('cinta','memoria');coveredConveyor(historic,0,480);
 
  // The planted embankment physically joins promenade and lower cycleway.
  current.tag('talud','entorno');

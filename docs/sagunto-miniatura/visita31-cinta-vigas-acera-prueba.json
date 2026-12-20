@@ -1,0 +1,1551 @@
+{
+  "base": "26c6661ad6051d457eeabdadef1039eb874d55cf",
+  "distBase": "180bb27a9232b48142eb6840c0d7b8ef38389f8e",
+  "engine": "WebKit WPE emulado",
+  "scope": "Sólo lectura histórica; costa y accesos actuales no cambian",
+  "cpu": {
+    "vigas": {
+      "base": "HEAD",
+      "landSpans": 12,
+      "beams": 48,
+      "sectionRayCount": 240,
+      "exactEndControls": 960,
+      "oldVsNewCentralSection": [
+        {
+          "height": 4.2,
+          "afterWidth": 0.6000000953674318,
+          "beforeWidth": 0.6000000953674318
+        },
+        {
+          "height": 4.3,
+          "afterWidth": 0.49999997615777847,
+          "beforeWidth": 0.6000000953674318
+        },
+        {
+          "height": 4.65,
+          "afterWidth": 0.20000000000090967,
+          "beforeWidth": 0.20000000000090967
+        },
+        {
+          "height": 5.39,
+          "afterWidth": 0.4333334843324339,
+          "beforeWidth": 0.20000000000090967
+        },
+        {
+          "height": 5.52,
+          "afterWidth": 1.2000000000000002,
+          "beforeWidth": 1.2000000000000002
+        }
+      ],
+      "qaEntry": {
+        "id": "pantalan-paseo-cinta",
+        "mode": "historical",
+        "focus": [
+          272,
+          7.1,
+          0
+        ],
+        "archiveLinks": 3,
+        "nativeAndWorker": true,
+        "browser": false
+      },
+      "allOtherMeshesAndMaterialsExact": true,
+      "unchangedOutsideLandPlusTopDeckSlab": true,
+      "planAndShapesOutsideLandExact": true,
+      "walkBarriersExact": [
+        12937,
+        12937
+      ],
+      "publicDeckPavementClaimsReliefExact": true,
+      "texturesAdded": 0,
+      "triangles": {
+        "beforeDeck": 2976,
+        "afterDeck": 6432,
+        "delta": 3456
+      },
+      "localPoses": [
+        {
+          "label": "rasante del lado de la playa",
+          "eye": [
+            279,
+            4.9,
+            -9
+          ],
+          "target": [
+            273,
+            4.85,
+            -1.4
+          ],
+          "fov": 48
+        },
+        {
+          "label": "oblicua baja para el vano",
+          "eye": [
+            291,
+            5,
+            -11
+          ],
+          "target": [
+            282,
+            4.65,
+            0
+          ],
+          "fov": 44
+        }
+      ],
+      "clearance": [
+        {
+          "groundClearanceAlongSight": [
+            2.395,
+            2.348,
+            2.3,
+            2.243,
+            2.178,
+            2.13,
+            2.09,
+            2.049,
+            2.008,
+            1.967,
+            1.938
+          ]
+        },
+        {
+          "groundClearanceAlongSight": [
+            2.734,
+            2.773,
+            2.812,
+            2.85,
+            2.831,
+            2.722,
+            2.613,
+            2.505,
+            2.38,
+            2.245,
+            2.109
+          ]
+        }
+      ],
+      "territoryPoses": [
+        {
+          "label": "rasante del lado de la playa",
+          "eye": [
+            9538.3729586,
+            4.9,
+            2004.0663905
+          ],
+          "target": [
+            9529.3995018,
+            4.85,
+            2007.743128
+          ],
+          "fov": 48
+        },
+        {
+          "label": "oblicua baja para el vano",
+          "eye": [
+            9549.8358321,
+            5,
+            2008.1931526
+          ],
+          "target": [
+            9536.572133,
+            4.65,
+            2013.3603727
+          ],
+          "fov": 44
+        }
+      ]
+    },
+    "acera": {
+      "base": "HEAD",
+      "part": "s360–480, only first four of Tramo 1 now inside paseo plan",
+      "historicalOnly": true,
+      "asphaltWidth": 3.24,
+      "sidewalkWidth": 0.56,
+      "rimWidth": 0.18,
+      "outerCurbWidth": 0.18,
+      "deckAndBarrierGeometryAndGroundUnchanged": true,
+      "historicServiceNotAVisitorPath": true,
+      "tests": {
+        "workerAndNative": true,
+        "asphaltEdges": 16,
+        "sidewalkLandmarks": 16,
+        "crossSectionRays": 40
+      },
+      "qaEntry": {
+        "id": "pantalan-paseo-cinta",
+        "mode": "historical",
+        "focus": [
+          272,
+          7.1,
+          0
+        ],
+        "archiveLinks": 3,
+        "nativeAndWorker": true,
+        "browser": false
+      },
+      "planAndShapesOutsideWorkExact": true,
+      "walkBarriersExact": [
+        12937,
+        12937
+      ],
+      "publicDeckPavementClaimsReliefExact": true,
+      "texturesAdded": 0,
+      "triangles": {
+        "beforeDeck": 6144,
+        "afterDeck": 6240,
+        "delta": 96
+      },
+      "reads": [
+        {
+          "span": 360,
+          "width": [
+            0.18,
+            3.4200001
+          ],
+          "samples": [
+            [
+              -0.55,
+              5.77,
+              5.96
+            ],
+            [
+              -0.28,
+              5.77,
+              5.96
+            ],
+            [
+              -0.01,
+              5.77,
+              5.96
+            ],
+            [
+              0.01,
+              5.77,
+              5.94
+            ],
+            [
+              0.17,
+              5.77,
+              5.94
+            ],
+            [
+              0.19,
+              5.77,
+              5.7975
+            ],
+            [
+              1.8,
+              5.7975,
+              5.7975
+            ],
+            [
+              3.41,
+              5.97,
+              5.7975
+            ],
+            [
+              3.43,
+              5.97,
+              5.97
+            ],
+            [
+              3.59,
+              5.77,
+              5.97
+            ]
+          ]
+        },
+        {
+          "span": 390,
+          "width": [
+            0.18,
+            3.4200001
+          ],
+          "samples": [
+            [
+              -0.55,
+              5.77,
+              5.96
+            ],
+            [
+              -0.28,
+              5.77,
+              5.96
+            ],
+            [
+              -0.01,
+              5.77,
+              5.96
+            ],
+            [
+              0.01,
+              5.77,
+              5.94
+            ],
+            [
+              0.17,
+              5.77,
+              5.94
+            ],
+            [
+              0.19,
+              5.77,
+              5.7975
+            ],
+            [
+              1.8,
+              5.7975,
+              5.7975
+            ],
+            [
+              3.41,
+              5.97,
+              5.7975
+            ],
+            [
+              3.43,
+              5.97,
+              5.97
+            ],
+            [
+              3.59,
+              5.77,
+              5.97
+            ]
+          ]
+        },
+        {
+          "span": 420,
+          "width": [
+            0.18,
+            3.4200001
+          ],
+          "samples": [
+            [
+              -0.55,
+              5.77,
+              5.96
+            ],
+            [
+              -0.28,
+              5.77,
+              5.96
+            ],
+            [
+              -0.01,
+              5.77,
+              5.96
+            ],
+            [
+              0.01,
+              5.77,
+              5.94
+            ],
+            [
+              0.17,
+              5.77,
+              5.94
+            ],
+            [
+              0.19,
+              5.77,
+              5.7975
+            ],
+            [
+              1.8,
+              5.7975,
+              5.7975
+            ],
+            [
+              3.41,
+              5.97,
+              5.7975
+            ],
+            [
+              3.43,
+              5.97,
+              5.97
+            ],
+            [
+              3.59,
+              5.77,
+              5.97
+            ]
+          ]
+        },
+        {
+          "span": 450,
+          "width": [
+            0.18,
+            3.4200001
+          ],
+          "samples": [
+            [
+              -0.55,
+              5.77,
+              5.96
+            ],
+            [
+              -0.28,
+              5.77,
+              5.96
+            ],
+            [
+              -0.01,
+              5.77,
+              5.96
+            ],
+            [
+              0.01,
+              5.77,
+              5.94
+            ],
+            [
+              0.17,
+              5.77,
+              5.94
+            ],
+            [
+              0.19,
+              5.77,
+              5.7975
+            ],
+            [
+              1.8,
+              5.7975,
+              5.7975
+            ],
+            [
+              3.41,
+              5.97,
+              5.7975
+            ],
+            [
+              3.43,
+              5.97,
+              5.97
+            ],
+            [
+              3.59,
+              5.77,
+              5.97
+            ]
+          ]
+        }
+      ],
+      "localPoses": [
+        {
+          "label": "rasante oblicua del corredor de servicio",
+          "eye": [
+            407,
+            9,
+            6.8
+          ],
+          "target": [
+            424,
+            5.92,
+            0.1
+          ],
+          "fov": 48
+        },
+        {
+          "label": "sobre el tablero, desde el lado portuario",
+          "eye": [
+            445,
+            13,
+            9
+          ],
+          "target": [
+            434,
+            6.35,
+            0
+          ],
+          "fov": 44
+        }
+      ],
+      "territoryPoses": [
+        {
+          "label": "rasante oblicua del corredor de servicio",
+          "eye": [
+            9642.4031538,
+            9,
+            2080.3805992
+          ],
+          "target": [
+            9660.5415899,
+            5.92,
+            2082.8639478
+          ],
+          "fov": 48
+        },
+        {
+          "label": "sobre el tablero, desde el lado portuario",
+          "eye": [
+            9674.5105507,
+            13,
+            2100.8702462
+          ],
+          "target": [
+            9669.3244141,
+            6.35,
+            2087.6654695
+          ],
+          "fov": 44
+        }
+      ]
+    }
+  },
+  "visual": {
+    "atlas": {
+      "base": {
+        "tag": "atlas-base",
+        "steps": [
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-cinta"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-conjunto"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-cinta"
+          }
+        ],
+        "dpr": 2,
+        "views": {
+          "vigas-rasante": {
+            "probe": {
+              "g": {
+                "aged": 960,
+                "concrete": 1920,
+                "steel": 8448,
+                "dark": 192
+              },
+              "stop": "pantalan-paseo-cinta",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  9538.3729586,
+                  4.8999999999999995,
+                  2004.0663905
+                ],
+                "target": [
+                  9529.3995018,
+                  4.85,
+                  2007.743128
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 48,
+                "targetLift": 1.9379900360000075,
+                "visitPose": true,
+                "untouched": true,
+                "look": {
+                  "aimed": false,
+                  "bank": 0
+                }
+              },
+              "reading": "historical",
+              "barriers": [
+                6283
+              ]
+            },
+            "sha256": "cd646016e85593e971e21024c28f04465006aea9600c59977f23f93fe1a4171d"
+          },
+          "vigas-oblicua": {
+            "probe": {
+              "g": {
+                "aged": 960,
+                "concrete": 1920,
+                "steel": 8448,
+                "dark": 192
+              },
+              "stop": "pantalan-paseo-cinta",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  9549.8358321,
+                  5.000000000000001,
+                  2008.1931526
+                ],
+                "target": [
+                  9536.572133,
+                  4.65,
+                  2013.3603727
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 44,
+                "targetLift": 2.108563185999975,
+                "visitPose": true,
+                "untouched": true,
+                "look": {
+                  "aimed": false,
+                  "bank": 0
+                }
+              },
+              "reading": "historical",
+              "barriers": [
+                6283
+              ]
+            },
+            "sha256": "4bcb6aade51283fc5a5729a851d68c212895a5a95a435584d58a3a8be2bb414b"
+          },
+          "acera-rasante": {
+            "probe": {
+              "g": {
+                "aged": 960,
+                "concrete": 1920,
+                "steel": 8448,
+                "dark": 192
+              },
+              "stop": "pantalan-paseo-cinta",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  9642.4031538,
+                  9,
+                  2080.3805992
+                ],
+                "target": [
+                  9660.5415899,
+                  5.92,
+                  2082.8639478
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 48,
+                "targetLift": 1.0840380960000298,
+                "visitPose": true,
+                "untouched": true,
+                "look": {
+                  "aimed": false,
+                  "bank": 0
+                }
+              },
+              "reading": "historical",
+              "barriers": [
+                6283
+              ]
+            },
+            "sha256": "0cb3fadf001f522a73b882d376f3b37c1f0375d4039b0c7b03e69afb92ee948d"
+          }
+        },
+        "present": {
+          "g": {
+            "aged": 960,
+            "concrete": 1920,
+            "steel": 8448,
+            "dark": 192
+          },
+          "stop": "pantalan-paseo-conjunto",
+          "pose": {
+            "mode": "orbit",
+            "eye": [
+              9642.4031538,
+              9,
+              2080.3805992
+            ],
+            "target": [
+              9660.5415899,
+              5.92,
+              2082.8639478
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 48,
+            "targetLift": 1.0840380960000298,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "reading": "current",
+          "barriers": [
+            12937
+          ]
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      "test": {
+        "tag": "atlas-test",
+        "steps": [
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-cinta"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-conjunto"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-cinta"
+          }
+        ],
+        "dpr": 2,
+        "views": {
+          "vigas-rasante": {
+            "probe": {
+              "g": {
+                "concrete": 6048,
+                "aged": 384,
+                "steel": 8448,
+                "dark": 192
+              },
+              "stop": "pantalan-paseo-cinta",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  9538.3729586,
+                  4.8999999999999995,
+                  2004.0663905
+                ],
+                "target": [
+                  9529.3995018,
+                  4.85,
+                  2007.743128
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 48,
+                "targetLift": 1.9379900360000075,
+                "visitPose": true,
+                "untouched": true,
+                "look": {
+                  "aimed": false,
+                  "bank": 0
+                }
+              },
+              "reading": "historical",
+              "barriers": [
+                6576
+              ]
+            },
+            "sha256": "91627c3edfe2b3eb4b3b6bca5168bfdcac72a2f2ee261e84244a0c827368a813"
+          },
+          "vigas-oblicua": {
+            "probe": {
+              "g": {
+                "concrete": 6048,
+                "aged": 384,
+                "steel": 8448,
+                "dark": 192
+              },
+              "stop": "pantalan-paseo-cinta",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  9549.8358321,
+                  5.000000000000001,
+                  2008.1931526
+                ],
+                "target": [
+                  9536.572133,
+                  4.65,
+                  2013.3603727
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 44,
+                "targetLift": 2.108563185999975,
+                "visitPose": true,
+                "untouched": true,
+                "look": {
+                  "aimed": false,
+                  "bank": 0
+                }
+              },
+              "reading": "historical",
+              "barriers": [
+                6576
+              ]
+            },
+            "sha256": "a440a381fb0f29024da5ab9c329942cd9a1fd3c90b28cf3c7f6253896cfa4b6a"
+          },
+          "acera-rasante": {
+            "probe": {
+              "g": {
+                "concrete": 6048,
+                "aged": 384,
+                "steel": 8448,
+                "dark": 192
+              },
+              "stop": "pantalan-paseo-cinta",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  9642.4031538,
+                  9,
+                  2080.3805992
+                ],
+                "target": [
+                  9660.5415899,
+                  5.92,
+                  2082.8639478
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 48,
+                "targetLift": 1.0840380960000298,
+                "visitPose": true,
+                "untouched": true,
+                "look": {
+                  "aimed": false,
+                  "bank": 0
+                }
+              },
+              "reading": "historical",
+              "barriers": [
+                6576
+              ]
+            },
+            "sha256": "b191d2cf11c45c3dcd1cb13eab8c2a91fb7ac77ae211d64759f757f22b95f9a6"
+          }
+        },
+        "present": {
+          "g": {
+            "concrete": 6048,
+            "aged": 384,
+            "steel": 8448,
+            "dark": 192
+          },
+          "stop": "pantalan-paseo-conjunto",
+          "pose": {
+            "mode": "orbit",
+            "eye": [
+              9642.4031538,
+              9,
+              2080.3805992
+            ],
+            "target": [
+              9660.5415899,
+              5.92,
+              2082.8639478
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 48,
+            "targetLift": 1.0840380960000298,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "reading": "current",
+          "barriers": [
+            12937
+          ]
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      }
+    },
+    "sim": {
+      "base": {
+        "tag": "sim-base",
+        "steps": [
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-cinta"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-conjunto"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-cinta"
+          }
+        ],
+        "dpr": 2,
+        "views": {
+          "vigas-rasante": {
+            "probe": {
+              "g": {
+                "aged": 960,
+                "concrete": 1920,
+                "steel": 8448,
+                "dark": 192
+              },
+              "stop": "pantalan-paseo-cinta",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  9538.3729586,
+                  4.8999999999999995,
+                  2004.0663905
+                ],
+                "target": [
+                  9529.3995018,
+                  4.85,
+                  2007.743128
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 48,
+                "targetLift": 1.9379900360000075,
+                "visitPose": true,
+                "untouched": true
+              },
+              "reading": "historical",
+              "barriers": [
+                6283
+              ]
+            },
+            "sha256": "41c9d96ee70a6d07bfa138adf9e1a75345796aa6f3f080748cd6cfd177392aba"
+          },
+          "vigas-oblicua": {
+            "probe": {
+              "g": {
+                "aged": 960,
+                "concrete": 1920,
+                "steel": 8448,
+                "dark": 192
+              },
+              "stop": "pantalan-paseo-cinta",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  9549.8358321,
+                  5.000000000000001,
+                  2008.1931526
+                ],
+                "target": [
+                  9536.572133,
+                  4.65,
+                  2013.3603727
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 44,
+                "targetLift": 2.108563185999975,
+                "visitPose": true,
+                "untouched": true
+              },
+              "reading": "historical",
+              "barriers": [
+                6283
+              ]
+            },
+            "sha256": "fea8738f26e6d1808cb2b00ceb5ed08b81e04176a11b301ba4026157233fee9e"
+          },
+          "acera-rasante": {
+            "probe": {
+              "g": {
+                "aged": 960,
+                "concrete": 1920,
+                "steel": 8448,
+                "dark": 192
+              },
+              "stop": "pantalan-paseo-cinta",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  9642.4031538,
+                  9,
+                  2080.3805992
+                ],
+                "target": [
+                  9660.5415899,
+                  5.92,
+                  2082.8639478
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 48,
+                "targetLift": 1.0840380960000298,
+                "visitPose": true,
+                "untouched": true
+              },
+              "reading": "historical",
+              "barriers": [
+                6283
+              ]
+            },
+            "sha256": "48559b11a7ae5a3448af3568fc323d4c5b13fd45b56b1aacb6074c7cc1613b18"
+          }
+        },
+        "present": {
+          "g": {
+            "aged": 960,
+            "concrete": 1920,
+            "steel": 8448,
+            "dark": 192
+          },
+          "stop": "pantalan-paseo-conjunto",
+          "pose": {
+            "mode": "orbit",
+            "eye": [
+              9642.4031538,
+              9,
+              2080.3805992
+            ],
+            "target": [
+              9660.5415899,
+              5.92,
+              2082.8639478
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 48,
+            "targetLift": 1.0840380960000298,
+            "visitPose": true,
+            "untouched": true
+          },
+          "reading": "current",
+          "barriers": [
+            12937
+          ]
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      "test": {
+        "tag": "sim-test",
+        "steps": [
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-cinta"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-conjunto"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-cinta"
+          }
+        ],
+        "dpr": 2,
+        "views": {
+          "vigas-rasante": {
+            "probe": {
+              "g": {
+                "concrete": 6048,
+                "aged": 384,
+                "steel": 8448,
+                "dark": 192
+              },
+              "stop": "pantalan-paseo-cinta",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  9538.3729586,
+                  4.8999999999999995,
+                  2004.0663905
+                ],
+                "target": [
+                  9529.3995018,
+                  4.85,
+                  2007.743128
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 48,
+                "targetLift": 1.9379900360000075,
+                "visitPose": true,
+                "untouched": true
+              },
+              "reading": "historical",
+              "barriers": [
+                6576
+              ]
+            },
+            "sha256": "e852dd56d29763ce444f5b95c6a4e510593320f142feef2923bf1f9694d29384"
+          },
+          "vigas-oblicua": {
+            "probe": {
+              "g": {
+                "concrete": 6048,
+                "aged": 384,
+                "steel": 8448,
+                "dark": 192
+              },
+              "stop": "pantalan-paseo-cinta",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  9549.8358321,
+                  5.000000000000001,
+                  2008.1931526
+                ],
+                "target": [
+                  9536.572133,
+                  4.65,
+                  2013.3603727
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 44,
+                "targetLift": 2.108563185999975,
+                "visitPose": true,
+                "untouched": true
+              },
+              "reading": "historical",
+              "barriers": [
+                6576
+              ]
+            },
+            "sha256": "686d5dab03ff0be30f031bc2f6a140a7682573780968bf1c483df85136aa347e"
+          },
+          "acera-rasante": {
+            "probe": {
+              "g": {
+                "concrete": 6048,
+                "aged": 384,
+                "steel": 8448,
+                "dark": 192
+              },
+              "stop": "pantalan-paseo-cinta",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  9642.4031538,
+                  9,
+                  2080.3805992
+                ],
+                "target": [
+                  9660.5415899,
+                  5.92,
+                  2082.8639478
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 48,
+                "targetLift": 1.0840380960000298,
+                "visitPose": true,
+                "untouched": true
+              },
+              "reading": "historical",
+              "barriers": [
+                6576
+              ]
+            },
+            "sha256": "3152375b08223e264bb0b27259a1423b0570ffdc445515fcb628bfe3817221e1"
+          }
+        },
+        "present": {
+          "g": {
+            "concrete": 6048,
+            "aged": 384,
+            "steel": 8448,
+            "dark": 192
+          },
+          "stop": "pantalan-paseo-conjunto",
+          "pose": {
+            "mode": "orbit",
+            "eye": [
+              9642.4031538,
+              9,
+              2080.3805992
+            ],
+            "target": [
+              9660.5415899,
+              5.92,
+              2082.8639478
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 48,
+            "targetLift": 1.0840380960000298,
+            "visitPose": true,
+            "untouched": true
+          },
+          "reading": "current",
+          "barriers": [
+            12937
+          ]
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      }
+    }
+  },
+  "visualDiff": {
+    "atlas": {
+      "vigas-rasante": [
+        0,
+        594,
+        780,
+        1062
+      ],
+      "vigas-oblicua": [
+        0,
+        629,
+        780,
+        999
+      ],
+      "acera-rasante": [
+        0,
+        663,
+        780,
+        1573
+      ]
+    },
+    "sim": {
+      "vigas-rasante": [
+        0,
+        594,
+        780,
+        1062
+      ],
+      "vigas-oblicua": [
+        0,
+        629,
+        780,
+        999
+      ],
+      "acera-rasante": [
+        0,
+        663,
+        780,
+        1573
+      ]
+    }
+  },
+  "plans": [
+    {
+      "tag": "atlas-test-plano",
+      "steps": [
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-cinta"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-conjunto"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-cinta"
+        }
+      ],
+      "dpr": 2,
+      "ok": true,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "tag": "sim-test-plano",
+      "steps": [
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-cinta"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-conjunto"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-cinta"
+        }
+      ],
+      "dpr": 2,
+      "ok": true,
+      "missing": [],
+      "errors": []
+    }
+  ],
+  "joint": {
+    "sim-webgl2": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": 2186847,
+          "loaded": [
+            "plaza-mayor"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": 2139790,
+          "loaded": [
+            "berenguer"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": 1868610,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": 1856980,
+          "loaded": [
+            "theatre"
+          ],
+          "mode": "webgl2",
+          "radarLink": true,
+          "otherEraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": 1706657,
+          "loaded": [
+            "horno"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": 473190,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": 802237,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": 802237,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2",
+          "linkCurrent": true
+        }
+      ]
+    },
+    "atlas-webgl2": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": 2181565,
+          "loaded": [
+            "plaza-mayor"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": 2229827,
+          "loaded": [
+            "berenguer"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": 704503,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": 2337502,
+          "loaded": [
+            "theatre"
+          ],
+          "mode": "webgl2",
+          "radarLink": true,
+          "otherEraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": 1711619,
+          "loaded": [
+            "horno"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": 2034705,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": 500782,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": 843661,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2",
+          "linkCurrent": true
+        }
+      ]
+    },
+    "sim-2d": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "radarLink": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "linkCurrent": true
+        }
+      ]
+    },
+    "atlas-2d": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "radarLink": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "linkCurrent": true
+        }
+      ]
+    }
+  }
+}
