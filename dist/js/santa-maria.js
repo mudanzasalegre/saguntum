@@ -26,7 +26,7 @@ const COMPONENTS={
  'santa-maria-naves':['pilares','arcadas','pavimento','bancos'],
  'santa-maria-bovedas':['nervios','bovedas','boveda-abside','revestimiento-bovedas','revestimiento-abside'],
  'santa-maria-capillas':['capillas','pilares-capillas','cupula','linterna-epistola'],
- 'santa-maria-abside':['abside','traceria-abside','contrafuertes-abside','faja-sagrari-abside'],
+ 'santa-maria-abside':['abside','traceria-abside','contrafuertes-abside','faja-sagrari-abside','faja-central-abside'],
  'santa-maria-contrafuertes':['puentes-agua','contrafuertes','gargolas','gargola-cavallers-baja'],
  'santa-maria-campanario':['campanario-base','campanario','campanas','corona-hierro'],
  'santa-maria-reloj':['reloj','campanario'],
@@ -949,6 +949,21 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
   const zz=z===bayEnds[0]?z+.92:z; // west supports remain inside the later facade
   b.cylinder(K('pilares','medieval','sillarNaves'),x,7.9,zz,.89,.96,15.8,8);b.cylinder(K('pilares','medieval','dovelaNaves'),x,.31,zz,1.12,1.19,.62,8);b.cylinder(K('pilares','mixed','dovelaNaves'),x,15.72,zz,1.02,.92,.36,8);
  }
+ // Open brackets on the aisle-facing, footward faces of the two eastern
+ // Evangelio piers (Joanbanjo 2011; April 2024 oblique). Only the visible
+ // low metal frames are registered; no bulbs, uplight, wiring or fittings
+ // inferred on unseen faces. Heights and hardware profile are approximate.
+ {
+  const fix=K('pilares','contemporary','metal'),angle=PI+PI/8,y=2.90;
+  const normX=Math.sin(angle),normZ=Math.cos(angle),apothem=(.96+(.89-.96)*y/15.8)*Math.cos(PI/8);
+  for(const z of[-3.45,8.8]){
+   const at=(u,dy,depth,w,h,l)=>b.box(fix,5.8+normX*(apothem+depth)+Math.cos(angle)*u,y+dy,
+    z+normZ*(apothem+depth)-Math.sin(angle)*u,w,h,l,angle,.92);
+   for(const u of[-.29,.29])at(u,0,.048,.041,.19,.156);
+   for(const dy of[-.064,.061])at(0,dy,.112,.54,.033,.036);
+   for(const u of[-.185,0,.185])at(u,-.001,.109,.029,.108,.028);
+  }
+ }
  for(const x of[-8.2,5.8])for(let i=0;i<bayEnds.length-1;i++){
   const z0=bayEnds[i],z1=bayEnds[i+1],z=(z0+z1)/2,w=z1-z0,pointed=i===3,openH=pointed?16.8:18.65,period=i===0?'modern':'mixed',holes=[{u:0,w:w-1.55,h:openH,y:.12,pointed}];
   if(i===1||i===2)holes.push({u:0,w:1.30,h:2.10,y:21.2,rect:true});
@@ -1071,6 +1086,18 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
    const mark=[],s=(u,y)=>at(u,[.487,y]);
    quad(mark,s(-1.61,6.25),s(-1.43,6.25),s(-1.43,6.41),s(-1.61,6.41));
    b.raw(K('marca-sagrari-abside','medieval','dark'),mark,.82);
+  }
+  if(i===2){
+   // A narrow weather course crosses the central face immediately under
+   // the five-point lancet (Joanbanjo 2011; 2024 view from Sagrari; Gomis).
+   // Its exposed profile is interpretive. The back is sunk into the stone;
+   // no copied ashlar, continuation on the buttresses or altered opening.
+   const run=w/2-.16,profile=[[.438,3.151],[.628,3.151],[.628,3.214],[.561,3.273],[.438,3.308]];
+   const at=(u,[depth,y])=>{const [px,pz]=onFace(x,z,yaw,u,depth);return[px,y,pz];};
+   const a=profile.map(p=>at(-run,p)),c=profile.map(p=>at(run,p)),strip=[];
+   for(let j=0;j<a.length;j++){const k=(j+1)%a.length;quad(strip,a[j],c[j],c[k],a[k]);}
+   for(let j=1;j<a.length-1;j++)strip.push(...a[0],...a[j],...a[j+1],...c[0],...c[j+1],...c[j]);
+   b.raw(K('faja-central-abside','mixed','stone'),strip,.92);
   }
   b.box(K('abside','mixed','trim'),x,25.02,z,w+.12,.28,1.12,yaw);
  }

@@ -1,0 +1,1509 @@
+{
+  "base": "b12402d28d76aeb208b84df3ef2190578b8612c4",
+  "baseDist": "d17ebd405c46b14492dbc0ac76544dcc4df42ffd",
+  "format": "WebKit WPE emulado, no Safari físico",
+  "candidateModuleSHA256": "adeacef4b192aeed52ed537fc4e08906f2b3c0f9bbe89fdd4dcd23cdfbc476c9",
+  "targetedViewport": [
+    390,
+    844
+  ],
+  "targetedDpr": 2,
+  "targeted": {
+    "atlas": {
+      "base": {
+        "tag": "atlas-base",
+        "steps": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-abside"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-naves"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-capillas"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-abside"
+          }
+        ],
+        "dpr": 2,
+        "views": {
+          "faja-axial": {
+            "probe": {
+              "wood": 2688,
+              "trim": 384,
+              "arm": null,
+              "axial": null,
+              "stop": "santa-maria-abside",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  3386.5306837009225,
+                  74.02790720382957,
+                  -656.1439431048399
+                ],
+                "target": [
+                  3371.6884487890275,
+                  63.52790720382958,
+                  -665.4356882447145
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 50,
+                "targetLift": 7.040320907203771,
+                "visitPose": true,
+                "untouched": true,
+                "look": {
+                  "aimed": false,
+                  "bank": 0
+                }
+              },
+              "section": false
+            },
+            "sha256": "ab3c212b70b4472cb410af146f60a4d77ad979086e1a36c5995f02d2364820b7"
+          },
+          "soporte-1": {
+            "probe": {
+              "wood": 2688,
+              "trim": 384,
+              "arm": null,
+              "axial": null,
+              "stop": "santa-maria-naves",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  3343.1040514557635,
+                  61.727907203829545,
+                  -677.0661464049069
+                ],
+                "target": [
+                  3352.402768008495,
+                  62.22790720382957,
+                  -679.9376271656313
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 52,
+                "targetLift": 5.3449269625358795,
+                "visitPose": true,
+                "untouched": true,
+                "look": {
+                  "aimed": false,
+                  "bank": 0
+                }
+              },
+              "section": false
+            },
+            "sha256": "98765bf9613289f0efe920b36f9f9c2b95f0674c0236f6cae9ab3982f7fb0b95"
+          },
+          "soporte-2": {
+            "probe": {
+              "wood": 2688,
+              "trim": 384,
+              "arm": null,
+              "axial": null,
+              "stop": "santa-maria-naves",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  3357.485297940331,
+                  61.42790720382958,
+                  -674.012502920983
+                ],
+                "target": [
+                  3363.8530437878962,
+                  62.227907203829574,
+                  -675.548603361049
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 52,
+                "targetLift": 5.883293940066466,
+                "visitPose": true,
+                "untouched": true,
+                "look": {
+                  "aimed": false,
+                  "bank": 0
+                }
+              },
+              "section": false
+            },
+            "sha256": "7df287449699b8d3f2180e1c1ed237d0255fb20538c24b336a86c311f83823b8"
+          }
+        },
+        "sectionRoundTrip": true,
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      "test": {
+        "tag": "atlas-test",
+        "steps": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-abside"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-naves"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-capillas"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-abside"
+          }
+        ],
+        "views": {
+          "faja-axial": {
+            "probe": {
+              "wood": 2688,
+              "trim": 384,
+              "arm": 168,
+              "axial": 16,
+              "stop": "santa-maria-abside",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  3386.5306837009225,
+                  74.02790720382957,
+                  -656.1439431048399
+                ],
+                "target": [
+                  3371.6884487890275,
+                  63.52790720382958,
+                  -665.4356882447145
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 50,
+                "targetLift": 7.040320907203771,
+                "visitPose": true,
+                "untouched": true,
+                "look": {
+                  "aimed": false,
+                  "bank": 0
+                }
+              },
+              "section": false
+            },
+            "sha256": "ca276fbf2d09c539d2d4c171909417e1e5a98e7bb37a1e991c398379828fb51b",
+            "changedPixelsBounds": [
+              95,
+              901,
+              693,
+              958
+            ]
+          },
+          "soporte-1": {
+            "probe": {
+              "wood": 2688,
+              "trim": 384,
+              "arm": 168,
+              "axial": 16,
+              "stop": "santa-maria-naves",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  3343.1040514557635,
+                  61.727907203829545,
+                  -677.0661464049069
+                ],
+                "target": [
+                  3352.402768008495,
+                  62.22790720382957,
+                  -679.9376271656313
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 52,
+                "targetLift": 5.3449269625358795,
+                "visitPose": true,
+                "untouched": true,
+                "look": {
+                  "aimed": false,
+                  "bank": 0
+                }
+              },
+              "section": false
+            },
+            "sha256": "d00b194ee0efb3b8279e4a17e07020de6fe9325f0b7b113fb58fa974b25c58c0",
+            "changedPixelsBounds": [
+              337,
+              826,
+              449,
+              863
+            ]
+          },
+          "soporte-2": {
+            "probe": {
+              "wood": 2688,
+              "trim": 384,
+              "arm": 168,
+              "axial": 16,
+              "stop": "santa-maria-naves",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  3357.485297940331,
+                  61.42790720382958,
+                  -674.012502920983
+                ],
+                "target": [
+                  3363.8530437878962,
+                  62.227907203829574,
+                  -675.548603361049
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 52,
+                "targetLift": 5.883293940066466,
+                "visitPose": true,
+                "untouched": true,
+                "look": {
+                  "aimed": false,
+                  "bank": 0
+                }
+              },
+              "section": false
+            },
+            "sha256": "ce5173b360bf3635ee90b646105200b3589ca04451fdb89d7cb5613f7326b66b",
+            "changedPixelsBounds": [
+              310,
+              816,
+              476,
+              874
+            ]
+          }
+        },
+        "sectionRoundTrip": true,
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      "plan": {
+        "tag": "atlas-test-plano",
+        "steps": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-abside"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-naves"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-capillas"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-abside"
+          }
+        ],
+        "ok": true,
+        "missing": [],
+        "errors": []
+      }
+    },
+    "sim": {
+      "base": {
+        "tag": "sim-base",
+        "steps": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-abside"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-naves"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-capillas"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-abside"
+          }
+        ],
+        "views": {
+          "faja-axial": {
+            "probe": {
+              "wood": 2688,
+              "trim": 384,
+              "arm": null,
+              "axial": null,
+              "stop": "santa-maria-abside",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  3386.5306837009225,
+                  74.02790720382957,
+                  -656.1439431048399
+                ],
+                "target": [
+                  3371.6884487890275,
+                  63.52790720382958,
+                  -665.4356882447145
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 50,
+                "targetLift": 7.040320907203771,
+                "visitPose": true,
+                "untouched": true
+              },
+              "section": false
+            },
+            "sha256": "ab3c212b70b4472cb410af146f60a4d77ad979086e1a36c5995f02d2364820b7"
+          },
+          "soporte-1": {
+            "probe": {
+              "wood": 2688,
+              "trim": 384,
+              "arm": null,
+              "axial": null,
+              "stop": "santa-maria-naves",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  3343.1040514557635,
+                  61.727907203829545,
+                  -677.0661464049069
+                ],
+                "target": [
+                  3352.402768008495,
+                  62.22790720382957,
+                  -679.9376271656313
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 52,
+                "targetLift": 5.3449269625358795,
+                "visitPose": true,
+                "untouched": true
+              },
+              "section": false
+            },
+            "sha256": "98765bf9613289f0efe920b36f9f9c2b95f0674c0236f6cae9ab3982f7fb0b95"
+          },
+          "soporte-2": {
+            "probe": {
+              "wood": 2688,
+              "trim": 384,
+              "arm": null,
+              "axial": null,
+              "stop": "santa-maria-naves",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  3357.485297940331,
+                  61.42790720382958,
+                  -674.012502920983
+                ],
+                "target": [
+                  3363.8530437878962,
+                  62.227907203829574,
+                  -675.548603361049
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 52,
+                "targetLift": 5.883293940066466,
+                "visitPose": true,
+                "untouched": true
+              },
+              "section": false
+            },
+            "sha256": "7df287449699b8d3f2180e1c1ed237d0255fb20538c24b336a86c311f83823b8"
+          }
+        },
+        "sectionRoundTrip": true,
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      "test": {
+        "tag": "sim-test",
+        "steps": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-abside"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-naves"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-capillas"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-abside"
+          }
+        ],
+        "views": {
+          "faja-axial": {
+            "probe": {
+              "wood": 2688,
+              "trim": 384,
+              "arm": 168,
+              "axial": 16,
+              "stop": "santa-maria-abside",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  3386.5306837009225,
+                  74.02790720382957,
+                  -656.1439431048399
+                ],
+                "target": [
+                  3371.6884487890275,
+                  63.52790720382958,
+                  -665.4356882447145
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 50,
+                "targetLift": 7.040320907203771,
+                "visitPose": true,
+                "untouched": true
+              },
+              "section": false
+            },
+            "sha256": "ca276fbf2d09c539d2d4c171909417e1e5a98e7bb37a1e991c398379828fb51b",
+            "changedPixelsBounds": [
+              95,
+              901,
+              693,
+              958
+            ]
+          },
+          "soporte-1": {
+            "probe": {
+              "wood": 2688,
+              "trim": 384,
+              "arm": 168,
+              "axial": 16,
+              "stop": "santa-maria-naves",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  3343.1040514557635,
+                  61.727907203829545,
+                  -677.0661464049069
+                ],
+                "target": [
+                  3352.402768008495,
+                  62.22790720382957,
+                  -679.9376271656313
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 52,
+                "targetLift": 5.3449269625358795,
+                "visitPose": true,
+                "untouched": true
+              },
+              "section": false
+            },
+            "sha256": "d00b194ee0efb3b8279e4a17e07020de6fe9325f0b7b113fb58fa974b25c58c0",
+            "changedPixelsBounds": [
+              337,
+              826,
+              449,
+              863
+            ]
+          },
+          "soporte-2": {
+            "probe": {
+              "wood": 2688,
+              "trim": 384,
+              "arm": 168,
+              "axial": 16,
+              "stop": "santa-maria-naves",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  3357.485297940331,
+                  61.42790720382958,
+                  -674.012502920983
+                ],
+                "target": [
+                  3363.8530437878962,
+                  62.227907203829574,
+                  -675.548603361049
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 52,
+                "targetLift": 5.883293940066466,
+                "visitPose": true,
+                "untouched": true
+              },
+              "section": false
+            },
+            "sha256": "ce5173b360bf3635ee90b646105200b3589ca04451fdb89d7cb5613f7326b66b",
+            "changedPixelsBounds": [
+              310,
+              816,
+              476,
+              874
+            ]
+          }
+        },
+        "sectionRoundTrip": true,
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      "plan": {
+        "tag": "sim-test-plano",
+        "steps": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-abside"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-naves"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-capillas"
+          },
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-abside"
+          }
+        ],
+        "ok": true,
+        "missing": [],
+        "errors": []
+      }
+    }
+  },
+  "initialAtlasBaseAttempt": {
+    "tag": "atlas-base",
+    "steps": [
+      {
+        "place": "santa-maria",
+        "stop": "santa-maria-abside"
+      }
+    ],
+    "views": {},
+    "error": "Error('ElementHandle.evaluate: Target crashed ')",
+    "missing": [],
+    "errors": [
+      "page crashed"
+    ]
+  },
+  "cpu": {
+    "faja": {
+      "triangleCount": 16,
+      "unchangedMeshes": 538,
+      "stableMeshDigest": "c97dc3c63a862c56e1b2b50d0402bc7eaaf549b92b190cf70f8a98eee6ba1c6e",
+      "states": [
+        {
+          "id": "santa-maria-abside",
+          "section": false,
+          "n": 16987,
+          "digest": "00645e9b0fd6d3910d5db8798f4c165ab5d6f47c93263dace5e73488a96188c4"
+        },
+        {
+          "id": "santa-maria-abside",
+          "section": true,
+          "n": 16613,
+          "digest": "ec62abd33b574b6f66b4e50e55d6d95389984d1c5955a7982b1ece76245c9edd"
+        },
+        {
+          "id": "santa-maria-abside",
+          "section": false,
+          "n": 16987,
+          "digest": "00645e9b0fd6d3910d5db8798f4c165ab5d6f47c93263dace5e73488a96188c4"
+        },
+        {
+          "id": "santa-maria-sagrario",
+          "section": false,
+          "n": 16987,
+          "digest": "00645e9b0fd6d3910d5db8798f4c165ab5d6f47c93263dace5e73488a96188c4"
+        }
+      ],
+      "controlsCount": 36,
+      "poses": [
+        {
+          "label": "santa-maria-abside",
+          "W": 1440,
+          "H": 900,
+          "E": [
+            3409.050322460548,
+            105.80209830745389,
+            -604.189815948197
+          ],
+          "Q": [
+            3370.0306807907346,
+            72.78479830745388,
+            -666.2103361347266
+          ],
+          "F": 38,
+          "onScreen": 27,
+          "unoccluded": 27,
+          "hits": 27,
+          "occluded": {},
+          "bbox": [
+            701,
+            597,
+            774,
+            621
+          ]
+        },
+        {
+          "label": "santa-maria-sagrario",
+          "W": 1440,
+          "H": 900,
+          "E": [
+            3374.3786490685075,
+            105.13254498567531,
+            -640.4053807169679
+          ],
+          "Q": [
+            3377.1788376730015,
+            57.90824498567532,
+            -666.3781313067461
+          ],
+          "F": 38,
+          "onScreen": 27,
+          "unoccluded": 24,
+          "hits": 24,
+          "occluded": {
+            "contrafuertes-abside": 3
+          },
+          "bbox": [
+            560,
+            371,
+            614,
+            480
+          ]
+        },
+        {
+          "label": "east-oblique-mid",
+          "W": 1440,
+          "H": 900,
+          "E": [
+            3394.6585523858625,
+            76.32790720382957,
+            -660.5119097034342
+          ],
+          "Q": [
+            3371.599037689073,
+            63.327907203829575,
+            -665.4806865603589
+          ],
+          "F": 49,
+          "onScreen": 27,
+          "unoccluded": 12,
+          "hits": 12,
+          "occluded": {
+            "santa-maria-sagrario": 15
+          },
+          "bbox": [
+            623,
+            468,
+            681,
+            479
+          ]
+        },
+        {
+          "label": "east-modest",
+          "W": 1440,
+          "H": 900,
+          "E": [
+            3386.5306837009225,
+            74.02790720382957,
+            -656.1439431048399
+          ],
+          "Q": [
+            3371.688403487156,
+            63.52790720382958,
+            -665.4356516913809
+          ],
+          "F": 50,
+          "onScreen": 27,
+          "unoccluded": 27,
+          "hits": 27,
+          "occluded": {},
+          "bbox": [
+            595,
+            489,
+            846,
+            505
+          ]
+        },
+        {
+          "label": "east-near",
+          "W": 1440,
+          "H": 900,
+          "E": [
+            3386.741920952189,
+            71.12790720382958,
+            -662.7980992407033
+          ],
+          "Q": [
+            3371.599037689073,
+            63.327907203829575,
+            -665.4806865603589
+          ],
+          "F": 53,
+          "onScreen": 27,
+          "unoccluded": 0,
+          "hits": 0,
+          "occluded": {
+            "santa-maria-sagrario": 27
+          },
+          "bbox": null
+        },
+        {
+          "label": "santa-maria-abside",
+          "W": 390,
+          "H": 844,
+          "E": [
+            3457.646704942231,
+            146.92289830745386,
+            -526.9472631001913
+          ],
+          "Q": [
+            3370.0306807907346,
+            72.78479830745388,
+            -666.2103361347266
+          ],
+          "F": 38,
+          "onScreen": 27,
+          "unoccluded": 27,
+          "hits": 27,
+          "occluded": {},
+          "bbox": [
+            187,
+            485,
+            218,
+            494
+          ]
+        },
+        {
+          "label": "santa-maria-sagrario",
+          "W": 390,
+          "H": 844,
+          "E": [
+            3370.9436775630047,
+            163.05984498567534,
+            -608.5461777590133
+          ],
+          "Q": [
+            3377.1788376730015,
+            57.90824498567532,
+            -666.3781313067461
+          ],
+          "F": 38,
+          "onScreen": 27,
+          "unoccluded": 21,
+          "hits": 21,
+          "occluded": {
+            "contrafuertes-abside": 6
+          },
+          "bbox": [
+            134,
+            390,
+            152,
+            428
+          ]
+        },
+        {
+          "label": "east-oblique-mid",
+          "W": 390,
+          "H": 844,
+          "E": [
+            3394.6585523858625,
+            76.32790720382957,
+            -660.5119097034342
+          ],
+          "Q": [
+            3371.599037689073,
+            63.327907203829575,
+            -665.4806865603589
+          ],
+          "F": 49,
+          "onScreen": 27,
+          "unoccluded": 12,
+          "hits": 12,
+          "occluded": {
+            "santa-maria-sagrario": 15
+          },
+          "bbox": [
+            104,
+            439,
+            159,
+            449
+          ]
+        },
+        {
+          "label": "east-modest",
+          "W": 390,
+          "H": 844,
+          "E": [
+            3386.5306837009225,
+            74.02790720382957,
+            -656.1439431048399
+          ],
+          "Q": [
+            3371.688403487156,
+            63.52790720382958,
+            -665.4356516913809
+          ],
+          "F": 50,
+          "onScreen": 27,
+          "unoccluded": 27,
+          "hits": 27,
+          "occluded": {},
+          "bbox": [
+            77,
+            459,
+            313,
+            474
+          ]
+        },
+        {
+          "label": "east-near",
+          "W": 390,
+          "H": 844,
+          "E": [
+            3386.741920952189,
+            71.12790720382958,
+            -662.7980992407033
+          ],
+          "Q": [
+            3371.599037689073,
+            63.327907203829575,
+            -665.4806865603589
+          ],
+          "F": 53,
+          "onScreen": 27,
+          "unoccluded": 0,
+          "hits": 0,
+          "occluded": {
+            "santa-maria-sagrario": 27
+          },
+          "bbox": null
+        }
+      ]
+    },
+    "soportes": {
+      "triangleCount": 168,
+      "unchangedMeshes": 538,
+      "stableMeshDigest": "49d85cc71b86e192802cd7f1cc1a69c08ab76e9d00646e017ca9ecc87bb72a13",
+      "states": [
+        {
+          "id": "santa-maria-naves",
+          "section": false,
+          "n": 16987,
+          "digest": "00645e9b0fd6d3910d5db8798f4c165ab5d6f47c93263dace5e73488a96188c4"
+        },
+        {
+          "id": "santa-maria-naves",
+          "section": true,
+          "n": 16613,
+          "digest": "ec62abd33b574b6f66b4e50e55d6d95389984d1c5955a7982b1ece76245c9edd"
+        },
+        {
+          "id": "santa-maria-naves",
+          "section": false,
+          "n": 16987,
+          "digest": "00645e9b0fd6d3910d5db8798f4c165ab5d6f47c93263dace5e73488a96188c4"
+        }
+      ],
+      "controlsCount": 8,
+      "poses": [
+        {
+          "label": "santa-maria-naves",
+          "W": 1440,
+          "H": 900,
+          "E": [
+            3331.052817141891,
+            61.26055494738294,
+            -681.1510706110676
+          ],
+          "Q": [
+            3350.9624094094697,
+            66.51055494738293,
+            -673.5194972142905
+          ],
+          "F": 70,
+          "onScreen": 26,
+          "unoccluded": 26,
+          "hits": 26,
+          "byZ": {
+            "-3.45": 13,
+            "8.8": 13
+          },
+          "boxes": {
+            "-3.45": [
+              501,
+              574,
+              521,
+              578
+            ],
+            "8.8": [
+              583,
+              587,
+              595,
+              590
+            ]
+          },
+          "bbox": [
+            501,
+            574,
+            595,
+            590
+          ]
+        },
+        {
+          "label": "santa-maria-capillas",
+          "W": 1440,
+          "H": 900,
+          "E": [
+            3352.0137420047163,
+            61.31436095173004,
+            -685.6780371999183
+          ],
+          "Q": [
+            3354.5362666371234,
+            63.464360951730036,
+            -690.5375238012614
+          ],
+          "F": 67,
+          "onScreen": 0,
+          "unoccluded": 0,
+          "hits": 0,
+          "byZ": {},
+          "boxes": {},
+          "bbox": null
+        },
+        {
+          "label": "central-lateral",
+          "W": 1440,
+          "H": 900,
+          "E": [
+            3343.1040514557635,
+            61.727907203829574,
+            -677.0661464049069
+          ],
+          "Q": [
+            3352.4031280899912,
+            62.227907203829574,
+            -679.9366437480508
+          ],
+          "F": 52,
+          "onScreen": 26,
+          "unoccluded": 26,
+          "hits": 26,
+          "byZ": {
+            "-3.45": 13,
+            "8.8": 13
+          },
+          "boxes": {
+            "-3.45": [
+              694,
+              444,
+              746,
+              456
+            ],
+            "8.8": [
+              1066,
+              471,
+              1095,
+              477
+            ]
+          },
+          "bbox": [
+            694,
+            444,
+            1095,
+            477
+          ]
+        },
+        {
+          "label": "near-cabecera",
+          "W": 1440,
+          "H": 900,
+          "E": [
+            3357.485297940331,
+            61.42790720382958,
+            -674.012502920983
+          ],
+          "Q": [
+            3363.8534038693924,
+            62.227907203829574,
+            -675.5476199434685
+          ],
+          "F": 52,
+          "onScreen": 13,
+          "unoccluded": 13,
+          "hits": 13,
+          "byZ": {
+            "8.8": 13
+          },
+          "boxes": {
+            "8.8": [
+              680,
+              440,
+              760,
+              460
+            ]
+          },
+          "bbox": [
+            680,
+            440,
+            760,
+            460
+          ]
+        },
+        {
+          "label": "santa-maria-naves",
+          "W": 390,
+          "H": 844,
+          "E": [
+            3331.052817141891,
+            61.26055494738294,
+            -681.1510706110676
+          ],
+          "Q": [
+            3350.9624094094697,
+            66.51055494738293,
+            -673.5194972142905
+          ],
+          "F": 70,
+          "onScreen": 19,
+          "unoccluded": 19,
+          "hits": 19,
+          "byZ": {
+            "-3.45": 6,
+            "8.8": 13
+          },
+          "boxes": {
+            "-3.45": [
+              5,
+              539,
+              8,
+              542
+            ],
+            "8.8": [
+              67,
+              550,
+              78,
+              553
+            ]
+          },
+          "bbox": [
+            5,
+            539,
+            78,
+            553
+          ]
+        },
+        {
+          "label": "santa-maria-capillas",
+          "W": 390,
+          "H": 844,
+          "E": [
+            3352.0137420047163,
+            61.31436095173004,
+            -685.6780371999183
+          ],
+          "Q": [
+            3354.5362666371234,
+            63.464360951730036,
+            -690.5375238012614
+          ],
+          "F": 67,
+          "onScreen": 0,
+          "unoccluded": 0,
+          "hits": 0,
+          "byZ": {},
+          "boxes": {},
+          "bbox": null
+        },
+        {
+          "label": "central-lateral",
+          "W": 390,
+          "H": 844,
+          "E": [
+            3343.1040514557635,
+            61.727907203829574,
+            -677.0661464049069
+          ],
+          "Q": [
+            3352.4031280899912,
+            62.227907203829574,
+            -679.9366437480508
+          ],
+          "F": 52,
+          "onScreen": 13,
+          "unoccluded": 13,
+          "hits": 13,
+          "byZ": {
+            "-3.45": 13
+          },
+          "boxes": {
+            "-3.45": [
+              170,
+              416,
+              220,
+              428
+            ]
+          },
+          "bbox": [
+            170,
+            416,
+            220,
+            428
+          ]
+        },
+        {
+          "label": "near-cabecera",
+          "W": 390,
+          "H": 844,
+          "E": [
+            3357.485297940331,
+            61.42790720382958,
+            -674.012502920983
+          ],
+          "Q": [
+            3363.8534038693924,
+            62.227907203829574,
+            -675.5476199434685
+          ],
+          "F": 52,
+          "onScreen": 13,
+          "unoccluded": 13,
+          "hits": 13,
+          "byZ": {
+            "8.8": 13
+          },
+          "boxes": {
+            "8.8": [
+              158,
+              413,
+              232,
+              431
+            ]
+          },
+          "bbox": [
+            158,
+            413,
+            232,
+            431
+          ]
+        }
+      ]
+    }
+  },
+  "jointViewport": [
+    375,
+    664
+  ],
+  "jointDpr": 3,
+  "joint": {
+    "atlas-2d": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "radarLink": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "linkCurrent": true
+        }
+      ]
+    },
+    "sim-2d": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "radarLink": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "linkCurrent": true
+        }
+      ]
+    },
+    "atlas-webgl2": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": 1036453,
+          "loaded": [
+            "plaza-mayor"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": 901613,
+          "loaded": [
+            "berenguer"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": 3348095,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": 2349355,
+          "loaded": [
+            "theatre"
+          ],
+          "mode": "webgl2",
+          "radarLink": true,
+          "otherEraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": 1719035,
+          "loaded": [
+            "horno"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": 2038780,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": 1250415,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": 1250415,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2",
+          "linkCurrent": true
+        }
+      ]
+    },
+    "sim-webgl2": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": 1542119,
+          "loaded": [
+            "plaza-mayor"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": 2411435,
+          "loaded": [
+            "berenguer"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": 707124,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": 1392716,
+          "loaded": [
+            "theatre"
+          ],
+          "mode": "webgl2",
+          "radarLink": true,
+          "otherEraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": 1320207,
+          "loaded": [
+            "horno"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": 775395,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": 220819,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": 465012,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2",
+          "linkCurrent": true
+        }
+      ]
+    }
+  }
+}
