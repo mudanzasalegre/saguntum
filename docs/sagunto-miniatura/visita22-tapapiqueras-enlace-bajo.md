@@ -1,0 +1,7 @@
+# Alto Horno · Unión baja del tapapiqueras expuesto
+
+En la parada 19, **Entorno**, la pieza expuesta junto al pabellón tiene un perfil bajo entre la carcasa suspendida y el montante del pedestal. Se aprecia desde dos direcciones en las [fotos](https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_26.jpg) [de 19Tarrestnom65](https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_28.jpg), tomadas el 2 de junio de 2023. El [croquis de Patricia Cerezo González, UPV, p. 29](https://riunet.upv.es/server/api/core/bitstreams/c246f44b-3313-4f19-a5c4-8df7cd000496/content#page=29) distingue el enlace inferior del brazo principal. Ninguna referencia fija las dimensiones del perfil; su sección en maqueta es aproximada.
+
+Solo se añade ese perfil en la maqueta, con 12 triángulos. No cambian el pedestal, el voladizo, el pavimento, las barreras, la posición de observación ni las cámaras de las paradas. No se afirma un funcionamiento mecánico de la pieza. Las fotos no se copian.
+
+El [antes y después](visita22-tapapiqueras-enlace-bajo-visores.webp) muestra la unión desde el lado donde es visible. La vista del revestimiento interior se mantiene píxel por píxel en ambas comparaciones, y las pruebas de CPU conservan también el tono del crisol y el travesaño alto. Las [pruebas](visita22-tapapiqueras-enlace-bajo-prueba.json) incluyen la ida y vuelta Entorno–Revestimiento, las vistas en plano y ocho paradas conjuntas en cuatro baterías WebKit emuladas. Sin prueba en Safari físico.

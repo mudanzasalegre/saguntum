@@ -67,4 +67,7 @@ export function emitHornoTapapiqueras(p, y, yaw, {box,face}) {
  drum('across',-.86,.82,0,.404,.430,.254,.254,light,{n:16});
  drum('across',1.49,1.99,0,.33,.41,.275,.275,metal,{n:16});
  drum('across',1.49,1.99,0,.41,.42,.242,.242,light,{n:16});
+ // Photographed tie below the overhang, registered to the existing supports.
+ // Its section and exact dimensions are not determined; display only.
+ putBox('rust-steel',.435,1.15,0,1.97,.108,.152,rim);
 }
