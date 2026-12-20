@@ -95,7 +95,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
     const deck=id===historical?null:item.publicDeck;
     const floor=(x,z)=>historicalDeckAt(x,z)??heightOnPavement(deck,x,z)??heightOnPavement(item.pavement,x,z)??(heightAt(x,z)+reliefDelta(item.relief,x,z));
     const context=new Set();if(circus)item.contextGroup?.traverse(o=>context.add(o));
-    item.otherBarriers=sampleHeritageBarriers(item.group,floor,circus?mesh=>!context.has(mesh):undefined);
+    item.otherBarriers=sampleHeritageBarriers(item.group,floor,circus?mesh=>!context.has(mesh):undefined,item.westStepsAt);
     if(circus&&item.contextGroup)item.contextBarriers=sampleHeritageBarriers(item.contextGroup,floor);
     item.barrierPhase=barrierPhase;
    }
@@ -420,9 +420,9 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   walkSurface(x,z){
    if(status.visit?.place==='circo'&&status.visit.mode==='historical'&&excavation.contains(x,z))return historicalDeckAt(x,z);
    let height=this.publicDeckAt(x,z);
-   if(root.visible)for(const [id,{pavement}] of loaded){
+   if(root.visible)for(const [id,{pavement,westStepsAt}] of loaded){
     if(theatreEarlierMode()&&id==='theatre')continue;
-    const h=heightOnPavement(pavement,x,z);if(h!==null&&(height===null||h>height))height=h;
+    const h=westStepsAt?.(x,z)??heightOnPavement(pavement,x,z);if(h!==null&&(height===null||h>height))height=h;
    }
    return height;
   },

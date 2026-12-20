@@ -6,7 +6,7 @@ import {indexBounds,nearCell,segmentFraction} from './territory-collision.js';
 // The source mesh is only read when the model loads; walking uses these lines.
 const levels=[.55,1.35,2.2];
 const decoration=/foliage|leaves|grass|planting|flower|canopy-leaf|copa|hojas|matorral|guijarros|tornillería|^leaf(?:Light|Dark|Red)?$/i;
-function* segments(group,heightAt,includeMesh=()=>true) {
+function* segments(group,heightAt,includeMesh=()=>true,westStepsAt) {
   const result=[],a=group.position.clone(),b=a.clone(),c=a.clone(),p=a.clone(),q=a.clone();
   const local=group.matrix.clone(),matrix=local.clone(),terrain=new Map();
   function ground(x,z){
@@ -18,7 +18,7 @@ function* segments(group,heightAt,includeMesh=()=>true) {
     if(height===undefined){height=heightAt(i,j);column.set(j,height);}
     return height;
   }
-  function* section(geometry,transform){
+  function* section(geometry,transform,ground){
     const pos=geometry.attributes.position,ids=geometry.index,box=geometry.boundingBox;
     if(!pos||pos.count<3)return;
     const min=box.min,max=box.max;
@@ -69,29 +69,33 @@ function* segments(group,heightAt,includeMesh=()=>true) {
     const geometry=mesh.geometry;
     if(!geometry.boundingBox)geometry.computeBoundingBox();
     if(geometry.boundingBox.isEmpty())continue;
+    // The local tread heights only classify faces in that same staircase.
+    // Neighbouring walls must still be sliced against their original floor.
+    const support=westStepsAt&&mesh.userData.santaMariaWestApproach===true?
+      (x,z)=>westStepsAt(x,z)??ground(x,z):ground;
     const instances=mesh.isInstancedMesh?mesh.count:1;
     for(let i=0;i<instances;i++){
       if(++count%32===0)yield;
       if(mesh.isInstancedMesh){
         mesh.getMatrixAt(i,local);
         matrix.multiplyMatrices(mesh.matrixWorld,local);
-        yield* section(geometry,matrix);
-      }else yield* section(geometry,mesh.matrixWorld);
+        yield* section(geometry,matrix,support);
+      }else yield* section(geometry,mesh.matrixWorld,support);
     }
   }
   return new Float32Array(result);
 }
 
-export function sampleHeritageBarriers(group,heightAt,includeMesh){
-  const work=segments(group,heightAt,includeMesh);
+export function sampleHeritageBarriers(group,heightAt,includeMesh,westStepsAt){
+  const work=segments(group,heightAt,includeMesh,westStepsAt);
   let step;
   do{step=work.next();}while(!step.done);
   return step.value;
 }
 
 // The live model stays off scene until its floors and walls are both ready.
-export async function prepareWalkingBarriers(group,heightAt,needed){
-  const work=segments(group,heightAt);
+export async function prepareWalkingBarriers(group,heightAt,needed,westStepsAt){
+  const work=segments(group,heightAt,undefined,westStepsAt);
   let start=performance.now();
   let step;
   while(!(step=work.next()).done){

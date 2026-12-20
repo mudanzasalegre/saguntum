@@ -1,0 +1,456 @@
+{
+  "revisionBefore": "df02b47a8164470be0ea90d1181db6d71ff551fe",
+  "viewport": [
+    390,
+    844
+  ],
+  "emulated": "WebKit WebGL2; deterministic forward input through live navigation and collision",
+  "cases": [
+    {
+      "tag": "atlas-base",
+      "ok": true,
+      "walk": {
+        "mode": "orbit",
+        "section": true,
+        "ready": true,
+        "paths": [
+          {
+            "dir": 1,
+            "x": -1.1,
+            "start": -31.05,
+            "end": -29.859780047446748,
+            "extreme": -29.859780047446748,
+            "levels": [
+              -0.478
+            ]
+          },
+          {
+            "dir": 1,
+            "x": -1.55,
+            "start": -31.05,
+            "end": -29.859780047447202,
+            "extreme": -29.859780047447202,
+            "levels": [
+              -0.478
+            ]
+          },
+          {
+            "dir": 1,
+            "x": -0.65,
+            "start": -31.05,
+            "end": -29.859780047446748,
+            "extreme": -29.859780047446748,
+            "levels": [
+              -0.478
+            ]
+          },
+          {
+            "dir": -1,
+            "x": -1.1,
+            "start": -28.2,
+            "end": -28.64015692868952,
+            "extreme": -28.64015692868952,
+            "levels": [
+              -0.478
+            ]
+          },
+          {
+            "dir": -1,
+            "x": -1.55,
+            "start": -28.2,
+            "end": -28.640156928689066,
+            "extreme": -28.640156928689066,
+            "levels": [
+              -0.478
+            ]
+          },
+          {
+            "dir": -1,
+            "x": -0.65,
+            "start": -28.2,
+            "end": -28.64015692868952,
+            "extreme": -28.64015692868952,
+            "levels": [
+              -0.478
+            ]
+          }
+        ],
+        "heights": [
+          -0.478,
+          -0.478,
+          -0.478,
+          -0.478
+        ],
+        "sectionAfter": false,
+        "interiorClosed": true,
+        "outside": false,
+        "stepSafe": true
+      },
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-principal"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-norte"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-principal"
+        }
+      ],
+      "missing": [],
+      "errors": []
+    },
+    {
+      "tag": "atlas-test",
+      "ok": true,
+      "walk": {
+        "mode": "orbit",
+        "section": true,
+        "ready": true,
+        "paths": [
+          {
+            "dir": 1,
+            "x": -1.1,
+            "start": -31.05,
+            "end": -28.016439123043256,
+            "extreme": -28.016439123043256,
+            "levels": [
+              -0.478,
+              -0.28,
+              -0.08,
+              0.12
+            ]
+          },
+          {
+            "dir": 1,
+            "x": -1.55,
+            "start": -31.05,
+            "end": -28.06790257616285,
+            "extreme": -28.06790257616285,
+            "levels": [
+              -0.478,
+              -0.28,
+              -0.08,
+              0.12
+            ]
+          },
+          {
+            "dir": 1,
+            "x": -0.65,
+            "start": -31.05,
+            "end": -28.06790257616285,
+            "extreme": -28.06790257616285,
+            "levels": [
+              -0.478,
+              -0.28,
+              -0.08,
+              0.12
+            ]
+          },
+          {
+            "dir": -1,
+            "x": -1.1,
+            "start": -28.2,
+            "end": -34.44298315185915,
+            "extreme": -34.44298315185915,
+            "levels": [
+              0.12,
+              -0.08,
+              -0.28,
+              -0.478,
+              -0.488,
+              -0.498,
+              -0.508,
+              -0.528
+            ]
+          },
+          {
+            "dir": -1,
+            "x": -1.55,
+            "start": -28.2,
+            "end": -34.44298315185915,
+            "extreme": -34.44298315185915,
+            "levels": [
+              0.12,
+              -0.08,
+              -0.28,
+              -0.478,
+              -0.488,
+              -0.508,
+              -0.518,
+              -0.548
+            ]
+          },
+          {
+            "dir": -1,
+            "x": -0.65,
+            "start": -28.2,
+            "end": -34.44298315185915,
+            "extreme": -34.44298315185915,
+            "levels": [
+              0.12,
+              -0.08,
+              -0.28,
+              -0.478,
+              -0.488,
+              -0.508,
+              -0.538
+            ]
+          }
+        ],
+        "heights": [
+          -0.478,
+          -0.28,
+          -0.08,
+          0.12
+        ],
+        "sectionAfter": false,
+        "interiorClosed": true,
+        "outside": false,
+        "stepSafe": true
+      },
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-principal"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-norte"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-principal"
+        }
+      ],
+      "missing": [],
+      "errors": []
+    },
+    {
+      "tag": "sim-base",
+      "ok": true,
+      "walk": {
+        "mode": "orbit",
+        "section": true,
+        "ready": true,
+        "paths": [
+          {
+            "dir": 1,
+            "x": -1.1,
+            "start": -31.05,
+            "end": -29.859780047446748,
+            "extreme": -29.859780047446748,
+            "levels": [
+              -0.478
+            ]
+          },
+          {
+            "dir": 1,
+            "x": -1.55,
+            "start": -31.05,
+            "end": -29.859780047447202,
+            "extreme": -29.859780047447202,
+            "levels": [
+              -0.478
+            ]
+          },
+          {
+            "dir": 1,
+            "x": -0.65,
+            "start": -31.05,
+            "end": -29.859780047446748,
+            "extreme": -29.859780047446748,
+            "levels": [
+              -0.478
+            ]
+          },
+          {
+            "dir": -1,
+            "x": -1.1,
+            "start": -28.2,
+            "end": -28.64015692868952,
+            "extreme": -28.64015692868952,
+            "levels": [
+              -0.478
+            ]
+          },
+          {
+            "dir": -1,
+            "x": -1.55,
+            "start": -28.2,
+            "end": -28.640156928689066,
+            "extreme": -28.640156928689066,
+            "levels": [
+              -0.478
+            ]
+          },
+          {
+            "dir": -1,
+            "x": -0.65,
+            "start": -28.2,
+            "end": -28.64015692868952,
+            "extreme": -28.64015692868952,
+            "levels": [
+              -0.478
+            ]
+          }
+        ],
+        "heights": [
+          -0.478,
+          -0.478,
+          -0.478,
+          -0.478
+        ],
+        "sectionAfter": false,
+        "interiorClosed": true,
+        "outside": false,
+        "stepSafe": true
+      },
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-principal"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-norte"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-principal"
+        }
+      ],
+      "missing": [],
+      "errors": []
+    },
+    {
+      "tag": "sim-test",
+      "ok": true,
+      "walk": {
+        "mode": "orbit",
+        "section": true,
+        "ready": true,
+        "paths": [
+          {
+            "dir": 1,
+            "x": -1.1,
+            "start": -31.05,
+            "end": -28.016439123043256,
+            "extreme": -28.016439123043256,
+            "levels": [
+              -0.478,
+              -0.28,
+              -0.08,
+              0.12
+            ]
+          },
+          {
+            "dir": 1,
+            "x": -1.55,
+            "start": -31.05,
+            "end": -28.06790257616285,
+            "extreme": -28.06790257616285,
+            "levels": [
+              -0.478,
+              -0.28,
+              -0.08,
+              0.12
+            ]
+          },
+          {
+            "dir": 1,
+            "x": -0.65,
+            "start": -31.05,
+            "end": -28.06790257616285,
+            "extreme": -28.06790257616285,
+            "levels": [
+              -0.478,
+              -0.28,
+              -0.08,
+              0.12
+            ]
+          },
+          {
+            "dir": -1,
+            "x": -1.1,
+            "start": -28.2,
+            "end": -34.44298315185915,
+            "extreme": -34.44298315185915,
+            "levels": [
+              0.12,
+              -0.08,
+              -0.28,
+              -0.478,
+              -0.488,
+              -0.498,
+              -0.508,
+              -0.528
+            ]
+          },
+          {
+            "dir": -1,
+            "x": -1.55,
+            "start": -28.2,
+            "end": -34.44298315185915,
+            "extreme": -34.44298315185915,
+            "levels": [
+              0.12,
+              -0.08,
+              -0.28,
+              -0.478,
+              -0.488,
+              -0.508,
+              -0.518,
+              -0.548
+            ]
+          },
+          {
+            "dir": -1,
+            "x": -0.65,
+            "start": -28.2,
+            "end": -34.44298315185915,
+            "extreme": -34.44298315185915,
+            "levels": [
+              0.12,
+              -0.08,
+              -0.28,
+              -0.478,
+              -0.488,
+              -0.508,
+              -0.538
+            ]
+          }
+        ],
+        "heights": [
+          -0.478,
+          -0.28,
+          -0.08,
+          0.12
+        ],
+        "sectionAfter": false,
+        "interiorClosed": true,
+        "outside": false,
+        "stepSafe": true
+      },
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-principal"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-norte"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-principal"
+        }
+      ],
+      "missing": [],
+      "errors": []
+    }
+  ]
+}

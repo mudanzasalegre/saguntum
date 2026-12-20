@@ -236,12 +236,17 @@ export function createSantaMariaPublicRealm({frame,sourceSurfaces=[],project,hei
   }
   // The three visible tread fronts widen toward Tarongers. Keep the terrace
   // surface beneath the solid stair, and keep the doorway threshold unchanged.
+  const westStairBatch=new Batch();
   for(const [i,t] of westApproach.entries()){
    const depth=t.z1-t.z0;
-   box(b,'stone',westDoorX,(base-1+t.y)/2,t.z0+depth/2,t.width,t.y-(base-1),depth,i%2?'#d8ceb9':'#dbd1bc');
+   box(westStairBatch,'stone',westDoorX,(base-1+t.y)/2,t.z0+depth/2,t.width,t.y-(base-1),depth,i%2?'#d8ceb9':'#dbd1bc');
   }
   const churchFootprint=frame.footprintLocal||[],floorTriangles=THREE.ShapeUtils.triangulateShape(churchFootprint.map(p=>new THREE.Vector2(p.x,-p.z)),[]).map(t=>worldPoly(t.map(i=>churchFootprint[i])));
-  polygonFloor(b,rect(westLanding.x0,westLanding.z1,westLanding.x1,westDoorZ),threshold,base-1,'#c7bfad',floorTriangles);
+  polygonFloor(westStairBatch,rect(westLanding.x0,westLanding.z1,westLanding.x1,westDoorZ),threshold,base-1,'#c7bfad',floorTriangles);
+  // Stable sampler identity, independent of the display name for the square.
+  // Only the already drawn exterior treads and landing, not an interior route.
+  const westStair=westStairBatch.finish('Escalerilla occidental · tres huellas y rellano','santa-maria-cervantes','mixed',resources,textures);
+  westStair.traverse(mesh=>{if(mesh.isMesh)mesh.userData.santaMariaWestApproach=true;});
   const rail=(a,c)=>{
    const count=Math.max(1,Math.ceil(Math.hypot(c.x-a.x,c.z-a.z)/1.5)),tops=[];
    for(let i=0;i<=count;i++){const t=i/count,x=a.x+(c.x-a.x)*t,z=a.z+(c.z-a.z)*t,y=plazaHeight(x,z);box(furniture,'iron',x,y+.46,z,.045,.92,.045,'#3b4644');tops.push([x,y+.94,z]);}
@@ -255,6 +260,7 @@ export function createSantaMariaPublicRealm({frame,sourceSurfaces=[],project,hei
   }
   benchAt(9.45,-29.15);benchAt(-15.1,-28.85);benchAt(-17.4,-35.4);
   add(b.finish('Plaça dels Tarongers · terrazas y escaleras de Cervantes','santa-maria-cervantes','mixed',resources,textures));
+  add(westStair);
   add(furniture.finish('Plaza occidental · bancos y pasamanos','santa-maria-cervantes','contemporary',resources,textures));
  }
  return {patches,exclusions,components,qa,build,clipPaving:(a,b,c)=>without([a,b,c],cuts),replacedSurfaceIds:new Set(source?[source.id]:[]),replacedRoadIds:new Set(plaza.length?flights.map(f=>f.sourceId):[]),selectionAliases:{'santa-maria-portada-principal':'santa-maria-cervantes','santa-maria-portada-sur':'santa-maria-atrio-sur'}};

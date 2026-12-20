@@ -80,6 +80,35 @@ export function sampleAtlasPavement(context,arcade,select=pavement,maxDimension=
 export function samplePublicDeck(group){
  return sampleAtlasPavement({group},null,m=>m.isMesh&&m.userData.publicWalkingSurface===true,2048,m=>m.userData.publicDeckGridOrigin===true);
 }
+// Read the tops of the authored Tarongers stair only. A coarse raster would
+// shift the narrow tread edges and would also reclassify neighbouring walls.
+export function sampleSantaMariaWestSteps(context){
+ const triangles=[],bounds=new Box3(),a=new Vector3(),b=new Vector3(),c=new Vector3();
+ context?.traverseVisible(mesh=>{
+  if(mesh.userData.santaMariaWestApproach!==true)return;
+  const pos=mesh.geometry.attributes.position,index=mesh.geometry.index;
+  for(let i=0;i<(index?.count??pos.count);i+=3){
+   a.fromBufferAttribute(pos,index?index.getX(i):i).applyMatrix4(mesh.matrixWorld);
+   b.fromBufferAttribute(pos,index?index.getX(i+1):i+1).applyMatrix4(mesh.matrixWorld);
+   c.fromBufferAttribute(pos,index?index.getX(i+2):i+2).applyMatrix4(mesh.matrixWorld);
+   if(Math.max(a.y,b.y,c.y)-Math.min(a.y,b.y,c.y)>.001)continue;
+   const ux=b.x-a.x,uz=b.z-a.z,vx=c.x-a.x,vz=c.z-a.z,det=ux*vz-uz*vx;
+   if(det>=-1e-8)continue; // upward faces only; ignore the underside
+   triangles.push([a.x,a.y,a.z,ux,uz,vx,vz,1/det]);bounds.expandByPoint(a).expandByPoint(b).expandByPoint(c);
+  }
+ });
+ if(!triangles.length)return null;
+ const eps=1e-5;
+ return (x,z)=>{
+  if(x<bounds.min.x-eps||x>bounds.max.x+eps||z<bounds.min.z-eps||z>bounds.max.z+eps)return null;
+  let height=null;
+  for(const [ax,y,az,ux,uz,vx,vz,inverse] of triangles){
+   const dx=x-ax,dz=z-az,s=(dx*vz-dz*vx)*inverse,t=(ux*dz-uz*dx)*inverse;
+   if(s>=-eps&&t>=-eps&&s+t<=1+eps&&(height===null||y>height))height=y;
+  }
+  return height;
+ };
+}
 export function heightOnPavement(grid,x,z){
  if(!grid)return null;
  const col=Math.floor((x-grid.left)/grid.metres),row=Math.floor((z-grid.top)/grid.metres);
