@@ -1465,13 +1465,21 @@
             "sm-zaragoza-2000"
           ],
           "confidence": "interpretive"
+        },
+        {
+          "text": "En la vista de 2012 se distinguen tres bandas inclinadas sobre los arcos altos de la Epístola. Las bandas llegan al muro de la nave mayor, por encima de los bordes de las cubiertas laterales.",
+          "sourceIds": [
+            "sm-cubiertas-epistola-filpoc-2012"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Localiza la salida del agua sobre el borde exterior y compara los arcos semicirculares con los contrafuertes.",
       "modelNote": "Se adopta la interpretación funcional del estudio arquitectónico de Zaragozá. La geometría no sustituye un cálculo estructural ni un levantamiento de las conducciones.",
       "sourceIds": [
         "sm-zaragoza-2000",
-        "sm-cabrera-1987"
+        "sm-cabrera-1987",
+        "sm-cubiertas-epistola-filpoc-2012"
       ],
       "confidence": "interpretive",
       "coordinateConfidence": "approximate",
@@ -1512,6 +1520,11 @@
             "label": "Ver «Contrafuertes y ventanales lado de la Epístola»",
             "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
             "note": "Galería publicada en 2026; no consta fecha exacta de cada toma"
+          },
+          {
+            "label": "Ver los puentes de agua y los bordes de cubierta en 2012",
+            "url": "https://commons.wikimedia.org/wiki/File:Vista_de_la_Iglesia_de_Santa_Mar%C3%ADa,_Sagunto.jpg",
+            "note": "Jl FilpoC, 13 de diciembre de 2012, CC BY-SA 4.0. Amplía el original entre la linterna azul y el campanario: tres bandas inclinadas sobre los arcos y dos bordes exteriores a distinta altura. La vista no permite medir las bóvedas."
           }
         ]
       }
@@ -2733,6 +2746,17 @@
       "type": "transcripción de un protocolo notarial",
       "locator": "Cabanilles 33, documento VI, PDF pp. 32–34; Arxiu del Regne de València, Protocols 3862, fol. 422r y ss.",
       "note": "Contrato del 20 de julio de 1787 con Vicent Esteve para la caja. Toma la puerta principal como referencia del cancel; no se aporta la traza a escala para reproducirlo."
+    },
+    {
+      "id": "sm-cubiertas-epistola-filpoc-2012",
+      "title": "Vista de la Iglesia de Santa María, Sagunto",
+      "author": "Jl FilpoC",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Vista_de_la_Iglesia_de_Santa_Mar%C3%ADa,_Sagunto.jpg",
+      "year": 2012,
+      "type": "fotografía exterior",
+      "locator": "Original de 3648 × 2736 px, 13 de diciembre de 2012. Paño entre la linterna azul y el campanario.",
+      "note": "CC BY-SA 4.0. Enlace al original sin copiarlo. Contraste visual de aleros y bandas inclinadas, no sección de los intradoses ni cota del arranque."
     }
   ],
   "methodology": [

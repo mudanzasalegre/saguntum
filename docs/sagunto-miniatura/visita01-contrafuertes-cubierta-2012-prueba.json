@@ -1,0 +1,180 @@
+{
+  "base": "663ac0db10a0592387ee4b2b7d1d2fe17dadfa5c",
+  "tree": "4b49d48029ab629394bdb7e3074e270e44da1dc2",
+  "verifiedObjects": 2790,
+  "onlyRuntimeChange": "dist/assets/data/santa-maria-visit.json",
+  "candidateSha256": "834a32a9ab5cb92216dd2604438dc84039b6f50bd41fc6abdade186a5072c4e3",
+  "engine": "WebKit emulado; no Safari físico ni WebGPU",
+  "sessions": {
+    "sim-webgl2-all": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "webgl2",
+          "triangles": 2271919
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-contrafuertes",
+          "engine": "webgl2",
+          "triangles": 2271919,
+          "verifiedLink": "https://commons.wikimedia.org/wiki/File:Vista_de_la_Iglesia_de_Santa_Mar%C3%ADa,_Sagunto.jpg"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-campanario",
+          "engine": "webgl2",
+          "triangles": 2274310
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-naves",
+          "engine": "webgl2",
+          "triangles": 2109113,
+          "verifiedLink": "https://avamus.org/wp-content/uploads/2021/03/Cabanilles-033-033-Val-1990-01-a-1990-03-Els-Orgues-de-Santa-Maria-de-Morvedre-Valencia-i-el-mon-musical-de-llurs-voltants.pdf#page=32"
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    },
+    "atlas-webgl2-all": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "webgl2",
+          "triangles": 711655
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-contrafuertes",
+          "engine": "webgl2",
+          "triangles": 711655,
+          "verifiedLink": "https://commons.wikimedia.org/wiki/File:Vista_de_la_Iglesia_de_Santa_Mar%C3%ADa,_Sagunto.jpg"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-campanario",
+          "engine": "webgl2",
+          "triangles": 2313086
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-naves",
+          "engine": "webgl2",
+          "triangles": 2345748,
+          "verifiedLink": "https://avamus.org/wp-content/uploads/2021/03/Cabanilles-033-033-Val-1990-01-a-1990-03-Els-Orgues-de-Santa-Maria-de-Morvedre-Valencia-i-el-mon-musical-de-llurs-voltants.pdf#page=32"
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    },
+    "sim-2d-all": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-contrafuertes",
+          "engine": "2d",
+          "triangles": null,
+          "verifiedLink": "https://commons.wikimedia.org/wiki/File:Vista_de_la_Iglesia_de_Santa_Mar%C3%ADa,_Sagunto.jpg"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-campanario",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-naves",
+          "engine": "2d",
+          "triangles": null,
+          "verifiedLink": "https://avamus.org/wp-content/uploads/2021/03/Cabanilles-033-033-Val-1990-01-a-1990-03-Els-Orgues-de-Santa-Maria-de-Morvedre-Valencia-i-el-mon-musical-de-llurs-voltants.pdf#page=32"
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    },
+    "atlas-2d-all": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-contrafuertes",
+          "engine": "2d",
+          "triangles": null,
+          "verifiedLink": "https://commons.wikimedia.org/wiki/File:Vista_de_la_Iglesia_de_Santa_Mar%C3%ADa,_Sagunto.jpg"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-campanario",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-naves",
+          "engine": "2d",
+          "triangles": null,
+          "verifiedLink": "https://avamus.org/wp-content/uploads/2021/03/Cabanilles-033-033-Val-1990-01-a-1990-03-Els-Orgues-de-Santa-Maria-de-Morvedre-Valencia-i-el-mon-musical-de-llurs-voltants.pdf#page=32"
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    }
+  },
+  "cpu": {
+    "checks": [
+      {
+        "name": "Atlas plan-panel markup",
+        "untouchedStops": 15,
+        "linksPerSource": 2,
+        "recognizedPhoto": true
+      },
+      {
+        "name": "Atlas mounted-panel markup",
+        "untouchedStops": 15,
+        "linksPerSource": 2,
+        "recognizedPhoto": true
+      },
+      {
+        "name": "Simulador shared plan/3D gallery path",
+        "untouchedStops": 15,
+        "linksPerSource": 1,
+        "recognizedPhoto": true
+      }
+    ],
+    "bytes": 1289,
+    "simSingleGuide": true,
+    "safeExternalLinks": true,
+    "nextStop": "santa-maria-campanario"
+  }
+}
