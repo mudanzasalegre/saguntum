@@ -537,17 +537,31 @@ function westernDoorLeaves(b,K,{id,x,z,y,yaw,w,h}){
 }
 function doorLeaves(b,K,{id,x,z,y=.12,yaw,w,h,finish='wood'}){
  const leaf=K(id,'mixed',finish),detail=K(id,'mixed',finish==='wood'?'metal':'brass');
+ const leafStart=b.parts.get(leaf)?.p.length??0;
  b.box(leaf,x,y+h/2,z,w,h,.14,yaw);
+ if(id==='portada-norte'){
+  // Joanbanjo (2011) and politronko (published 2025) distinguish a
+  // muted ochre/olive exterior from the inner face (photo 264, 2024).
+  // Change only the colour of the six exterior vertices of the same slab.
+  // This is a visual approximation, not an identification of its alloy.
+  const part=b.parts.get(leaf),wood=new THREE.Color(MATERIALS[finish].color),skin=new THREE.Color('#a59865');
+  const nx=Math.sin(yaw),nz=Math.cos(yaw);
+  for(let i=leafStart;i<part.n.length;i+=3)if(part.n[i]*nx+part.n[i+2]*nz>.999){
+   part.c[i]*=skin.r/wood.r;part.c[i+1]*=skin.g/wood.g;part.c[i+2]*=skin.b/wood.b;
+  }
+ }
  if(id==='portada-principal'){
   const west=westernDoorLeaves(b,K,{id,x,z,y,yaw,w,h});
   const [xx,zz]=onFace(x,z,yaw,0,.086);b.box(detail,xx,y+h/2,zz,.038,h,.025,yaw,.65);
   return west;
  }
- // The photographs show two metal-clad leaves, divided into four panels.
- // Relief, studs and borders convey their scale; no figurative image is invented.
+ // Generic lower borders remain unchanged. The northern outer upper
+ // fields read as continuous in the two photographs: retain the middle
+ // seam, not the invented upper frames and studs from the common routine.
+ // Do not open the dark rectangles at the foot or add undetermined relief.
  for(const side of[-1,1]){
   const u=side*w*.25,pw=w*.46;
-  for(const f of[.25,.75]){
+  for(const f of(id==='portada-norte'?[.25]:[.25,.75])){
    const cy=y+h*f,ph=h*.46;
    for(const edge of[-1,1]){const[qx,qz]=onFace(x,z,yaw,u+edge*pw/2,.091);b.box(detail,qx,cy,qz,.045,ph,.035,yaw,.86);}
    for(const edge of[-1,1]){const[qx,qz]=onFace(x,z,yaw,u,.091);b.box(detail,qx,cy+edge*ph/2,qz,pw,.045,.035,yaw,.86);}
