@@ -1918,9 +1918,16 @@
             "ha-upv-fondo-cuchara"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "Según el arquitecto Carmel Gradolí, las inclinaciones de los dos cuerpos del pabellón responden a sus distintas funciones. La horizontalidad del conjunto contrasta con la vertical del horno.",
+          "sourceIds": [
+            "ha-gradoli2013-entorno"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "El perfil inclinado del pabellón, el corredor de acceso y el límite del recinto. Junto al pabellón se distingue el gran disco horizontal del tapapiqueras y el cuerpo suspendido al otro lado de su pedestal.",
+      "lookFor": "Compara las distintas inclinaciones de los dos cuerpos del pabellón con la vertical del horno. Fíjate también en el corredor y el límite del recinto. Junto al pabellón se distingue el gran disco horizontal del tapapiqueras y el cuerpo suspendido al otro lado de su pedestal.",
       "modelNote": "Las huellas urbanas se contrastan con OSM y PNOA. Fachadas de contexto, alturas y mobiliario se aproximan y no reconstruyen la factoría desaparecida. Los raíles de la maqueta todavía siguen un eje aproximado; los vuelos muestran la curva más exterior y una prolongación hacia el norte que no está representada. El tapapiqueras se reproduce por su contorno documentado de 4,50 m de largo y 2,55 m de alto; su orientación y los pequeños detalles de la malla son aproximados. La altura exterior del pabellón se ajusta con la sección del proyecto y un recorte de elevaciones IGN; no se ha medido el techo interior en el estado actual. Bajo el voladizo norte se ven franjas escalonadas de lado a lado. La maqueta lo representa liso mientras no se conozcan la profundidad y la extensión de esos escalones.",
       "sourceIds": [
         "ha-boe2024",
@@ -1928,7 +1935,8 @@
         "ha-casa",
         "ha-upv-tapapiqueras",
         "ha-memoria2008",
-        "ha-upv-fondo-cuchara"
+        "ha-upv-fondo-cuchara",
+        "ha-gradoli2013-entorno"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -2065,6 +2073,11 @@
             "label": "Bancos y gradas en el congreso de 2025",
             "url": "https://aytosagunto.es/es/actualidad/2025-11-06-inaugurado-el-i-congreso-de-archivos-historicos-industriales-en-el-horno-alto-2-de-puerto-de-sagunto/",
             "note": "Ayuntamiento de Sagunto · encuadre lateral del graderío en uso, 6 de noviembre. Enlace al reportaje, sin copiar fotografías."
+          },
+          {
+            "label": "Por qué se inclinan los dos cuerpos del pabellón",
+            "url": "https://patrindustrialquitectonico.blogspot.com/2013/10/entrevista-al-arquitecto-carmel-gradoli.html?m=0",
+            "note": "Carmel Gradolí, entrevistado por Diana Sánchez Mustieles en 2013. En la respuesta 8 explica las distintas inclinaciones y el contraste del pabellón con la vertical del horno."
           }
         ]
       }
@@ -2369,6 +2382,17 @@
       "locator": "Galería de imágenes; Planos y bocetos: sección por el eje del puente grúa y la boca de colada, y planta del recinto.",
       "note": "La sección identifica niveles de referencia del proyecto: semisótano +3,70; tragante y skip +36,50; puentes +42,50 y +51,40; plataforma de válvulas +64,20. Su origen vertical no se confunde con una altura medida desde la calle. Fotografías usadas como referencia visual, sin redistribuirlas como texturas.",
       "accessed": "2026-11-20"
+    },
+    {
+      "id": "ha-gradoli2013-entorno",
+      "title": "Entrevista a Carmel Gradolí sobre la restauración del Alto Horno nº 2",
+      "author": "Carmel Gradolí · entrevista de Diana Sánchez Mustieles",
+      "url": "https://patrindustrialquitectonico.blogspot.com/2013/10/entrevista-al-arquitecto-carmel-gradoli.html?m=0",
+      "type": "entrevista a uno de los autores de la intervención",
+      "year": 2013,
+      "locator": "24 de octubre, respuesta 8, sobre el pabellón de recepción.",
+      "note": "Testimonio del arquitecto sobre el diseño de los dos cuerpos. Explica su intención, no mide las pendientes de la obra.",
+      "accessed": "2026-12-20"
     },
     {
       "id": "ha-coacv",

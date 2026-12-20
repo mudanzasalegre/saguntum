@@ -1075,11 +1075,11 @@
       "narrative": "Desde el interior, mira hacia arriba sin retirar la cubierta. La estructura gótica conserva acabados posteriores: los paños claros, las bandas de moldura y las claves contrastan con la sillería de los muros. Corte permite comparar después ese acabado con las nervaduras.",
       "facts": [
         {
-          "text": "Navarro Fajardo analiza las crucerías de Santa María como bóvedas de rampante llano.",
+          "text": "Navarro Fajardo describe una línea de cumbre horizontal (rampante llano) en las bóvedas laterales. En la nave central y el ábside lo considera probable, porque la fábrica está oculta por el revestimiento.",
           "sourceIds": [
             "sm-navarro-2004"
           ],
-          "confidence": "documented"
+          "confidence": "interpretive"
         },
         {
           "text": "Zaragozá describe plementería de ladrillo colocada a rosca.",
@@ -1106,7 +1106,7 @@
         }
       ],
       "lookFor": "Sigue las diagonales y las bandas del revestimiento hasta las claves. Compara las bóvedas de la nave central con las laterales y con los paños que se abren sobre las ventanas del ábside.",
-      "modelNote": "Se distinguen nervios y acabado: las bandas claras y doradas resumen la decoración fotografiada, sin reproducir su talla ni sus imágenes. Corte retira también el revestimiento y mantiene los apoyos y nervios.",
+      "modelNote": "Se distinguen nervios y acabado: las bandas claras y doradas resumen la decoración fotografiada, sin reproducir su talla ni sus imágenes. Corte retira también el revestimiento y mantiene los apoyos y nervios. Es una lectura de la maqueta, no una cata del revestimiento ni una comprobación de la pendiente real.",
       "sourceIds": [
         "sm-navarro-2004",
         "sm-zaragoza-2000",
@@ -1160,6 +1160,11 @@
             "label": "Abrir la galería de referencia (linterna en la foto 10)",
             "url": "https://www.rutasconhistoria.es/loc/iglesia-de-santa-maria-sagunto",
             "note": "Rutas con Historia. Se ve el hueco y tres vanos iluminados desde abajo. La foto no permite saber en cuál de los dos óvalos se tomó. Fecha de toma no confirmada."
+          },
+          {
+            "label": "La traza de las bóvedas según Navarro Fajardo",
+            "url": "https://www.academia.edu/78069190/B%C3%B3vedas_valencianas_de_cruceria_de_los_siglos_XIV_al_XVI_Traza_y_montea",
+            "note": "Tesis, tomo I, tabla comparativa, n.º 14 (Santa María de Sagunto). Distingue la descripción de las bóvedas laterales de la hipótesis para la nave central y el ábside bajo su revestimiento. No certifica una pendiente medida."
           }
         ]
       }
@@ -2187,7 +2192,7 @@
       "url": "https://www.academia.edu/78069190/B%C3%B3vedas_valencianas_de_cruceria_de_los_siglos_XIV_al_XVI_Traza_y_montea",
       "type": "tesis doctoral",
       "year": 2004,
-      "locator": "Tomo I, pp. 79, 93 y 136; referencia al levantamiento de Juan Gomis",
+      "locator": "Tomo I, pp. 79, 93 y 136; referencia al levantamiento de Juan Gomis; tabla comparativa, n.º 14 (Sagunto), columna Santa María",
       "note": "Se cita el texto de la tesis, cuya portada fecha la defensa en junio de 2004. El modelo sintetiza su descripción geométrica sin reproducir una montea exhaustiva.",
       "accessed": "2026-11-19",
       "repositoryUrl": "https://roderic.uv.es/items/773aaced-943d-4e07-aaf3-2202a72f6594"
