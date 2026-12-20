@@ -1,0 +1,516 @@
+{
+  "base": "501b53b114cd76166e99cfb3032588b42588cf39",
+  "scope": "Sólo dos rebordes dobles en los montantes existentes, sin nuevo lote o cámaras de producto",
+  "browser": "WebKit WPE emulado, 375 × 664 (CSS); no Safari físico",
+  "cases": {
+    "classic": {
+      "summary": {
+        "ok": true,
+        "score": {
+          "canonicalDrift": 0.0,
+          "viewDrift": 4.547473508864641e-13,
+          "rimPairDriftPixels": 7.389644451905042e-13,
+          "exactSameCrop": true,
+          "roiChangedPixelsOver10": [
+            111,
+            125
+          ]
+        },
+        "individual": [
+          true,
+          true
+        ]
+      },
+      "base": {
+        "rois": [
+          [
+            62,
+            213,
+            102,
+            231
+          ],
+          [
+            273,
+            213,
+            312,
+            231
+          ]
+        ],
+        "camera": {
+          "eye": [
+            4955.3489872863665,
+            36.82874275143086,
+            2728.8661889052973
+          ],
+          "target": [
+            4943.8489872863665,
+            35.62874275143086,
+            2748.7847731923393
+          ],
+          "fov": 62.73846172887833
+        },
+        "canonical": {
+          "eye": [
+            4979.633596977192,
+            68.32874275143087,
+            2734.804011078807
+          ],
+          "target": [
+            4942.848987286366,
+            58.32874275143086,
+            2750.516823999909
+          ],
+          "fov": 52
+        },
+        "gasTris": 8640,
+        "gallery": {
+          "localFigures": 0,
+          "verifiedLinkCount": 2
+        },
+        "next": "horno-puente42",
+        "returnStop": "horno-gases",
+        "joints": [
+          {
+            "centerClear": true,
+            "rimSamplesClear": 32
+          },
+          {
+            "centerClear": true,
+            "rimSamplesClear": 32
+          }
+        ]
+      },
+      "test": {
+        "rois": [
+          [
+            62,
+            213,
+            102,
+            231
+          ],
+          [
+            273,
+            213,
+            312,
+            231
+          ]
+        ],
+        "camera": {
+          "eye": [
+            4955.3489872863665,
+            36.82874275143086,
+            2728.866188905298
+          ],
+          "target": [
+            4943.8489872863665,
+            35.62874275143086,
+            2748.78477319234
+          ],
+          "fov": 62.73846172887833
+        },
+        "canonical": {
+          "eye": [
+            4979.633596977192,
+            68.32874275143087,
+            2734.804011078807
+          ],
+          "target": [
+            4942.848987286366,
+            58.32874275143086,
+            2750.516823999909
+          ],
+          "fov": 52
+        },
+        "gasTris": 9408,
+        "gallery": {
+          "localFigures": 0,
+          "verifiedLinkCount": 2
+        },
+        "next": "horno-puente42",
+        "returnStop": "horno-gases",
+        "joints": [
+          {
+            "centerClear": true,
+            "rimSamplesClear": 32
+          },
+          {
+            "centerClear": true,
+            "rimSamplesClear": 32
+          }
+        ]
+      }
+    },
+    "atlas": {
+      "summary": {
+        "ok": true,
+        "score": {
+          "canonicalDrift": 0.0,
+          "viewDrift": 0.0,
+          "rimPairDriftPixels": 0.0,
+          "exactSameCrop": true,
+          "roiChangedPixelsOver10": [
+            130,
+            128
+          ]
+        },
+        "individual": [
+          true,
+          true
+        ]
+      },
+      "base": {
+        "rois": [
+          [
+            59,
+            198,
+            99,
+            217
+          ],
+          [
+            275,
+            198,
+            316,
+            217
+          ]
+        ],
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            8495.343388795662,
+            36.781940475963054,
+            1896.5775484568276
+          ],
+          "target": [
+            8484.441118724108,
+            30.253461945881018,
+            1916.7971872032422
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 62.73846172887833,
+          "targetLift": 26.53152146944413,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "canonical": {
+          "mode": "orbit",
+          "eye": [
+            8519.848854511409,
+            68.28193998254208,
+            1901.7451169805572
+          ],
+          "target": [
+            8483.493107231294,
+            58.28193998254227,
+            1918.5553923322632
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 52,
+          "targetLift": 54.55999950657087,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "gasTris": 8640,
+        "gallery": {
+          "localFigures": 0,
+          "verifiedLinkCount": 2
+        },
+        "next": "horno-puente42",
+        "returnStop": "horno-gases",
+        "joints": [
+          {
+            "centerClear": true,
+            "rimSamplesClear": 32
+          },
+          {
+            "centerClear": true,
+            "rimSamplesClear": 32
+          }
+        ]
+      },
+      "test": {
+        "rois": [
+          [
+            59,
+            198,
+            99,
+            217
+          ],
+          [
+            275,
+            198,
+            316,
+            217
+          ]
+        ],
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            8495.343388795662,
+            36.781940475963054,
+            1896.5775484568276
+          ],
+          "target": [
+            8484.441118724108,
+            30.253461945881018,
+            1916.7971872032422
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 62.73846172887833,
+          "targetLift": 26.53152146944413,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "canonical": {
+          "mode": "orbit",
+          "eye": [
+            8519.848854511409,
+            68.28193998254208,
+            1901.7451169805572
+          ],
+          "target": [
+            8483.493107231294,
+            58.28193998254227,
+            1918.5553923322632
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 52,
+          "targetLift": 54.55999950657087,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "gasTris": 9408,
+        "gallery": {
+          "localFigures": 0,
+          "verifiedLinkCount": 2
+        },
+        "next": "horno-puente42",
+        "returnStop": "horno-gases",
+        "joints": [
+          {
+            "centerClear": true,
+            "rimSamplesClear": 32
+          },
+          {
+            "centerClear": true,
+            "rimSamplesClear": 32
+          }
+        ]
+      }
+    },
+    "sim": {
+      "summary": {
+        "ok": true,
+        "score": {
+          "canonicalDrift": 0.0,
+          "viewDrift": 0.0,
+          "rimPairDriftPixels": 0.0,
+          "exactSameCrop": true,
+          "roiChangedPixelsOver10": [
+            130,
+            128
+          ]
+        },
+        "individual": [
+          true,
+          true
+        ]
+      },
+      "base": {
+        "rois": [
+          [
+            59,
+            198,
+            99,
+            217
+          ],
+          [
+            275,
+            198,
+            316,
+            217
+          ]
+        ],
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            8495.343388795662,
+            36.781940475963054,
+            1896.5775484568276
+          ],
+          "target": [
+            8484.441118724108,
+            30.253461945881018,
+            1916.7971872032422
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 62.73846172887833,
+          "targetLift": 26.53152146944413,
+          "visitPose": true,
+          "untouched": true
+        },
+        "canonical": {
+          "mode": "orbit",
+          "eye": [
+            8519.848854511409,
+            68.28193998254208,
+            1901.7451169805572
+          ],
+          "target": [
+            8483.493107231294,
+            58.28193998254227,
+            1918.5553923322632
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 52,
+          "targetLift": 54.55999950657087,
+          "visitPose": true,
+          "untouched": true
+        },
+        "gasTris": 8640,
+        "gallery": {
+          "localFigures": 0,
+          "verifiedLinkCount": 2
+        },
+        "next": "horno-puente42",
+        "returnStop": "horno-gases",
+        "joints": [
+          {
+            "centerClear": true,
+            "rimSamplesClear": 32
+          },
+          {
+            "centerClear": true,
+            "rimSamplesClear": 32
+          }
+        ]
+      },
+      "test": {
+        "rois": [
+          [
+            59,
+            198,
+            99,
+            217
+          ],
+          [
+            275,
+            198,
+            316,
+            217
+          ]
+        ],
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            8495.343388795662,
+            36.781940475963054,
+            1896.5775484568276
+          ],
+          "target": [
+            8484.441118724108,
+            30.253461945881018,
+            1916.7971872032422
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 62.73846172887833,
+          "targetLift": 26.53152146944413,
+          "visitPose": true,
+          "untouched": true
+        },
+        "canonical": {
+          "mode": "orbit",
+          "eye": [
+            8519.848854511409,
+            68.28193998254208,
+            1901.7451169805572
+          ],
+          "target": [
+            8483.493107231294,
+            58.28193998254227,
+            1918.5553923322632
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 52,
+          "targetLift": 54.55999950657087,
+          "visitPose": true,
+          "untouched": true
+        },
+        "gasTris": 9408,
+        "gallery": {
+          "localFigures": 0,
+          "verifiedLinkCount": 2
+        },
+        "next": "horno-puente42",
+        "returnStop": "horno-gases",
+        "joints": [
+          {
+            "centerClear": true,
+            "rimSamplesClear": 32
+          },
+          {
+            "centerClear": true,
+            "rimSamplesClear": 32
+          }
+        ]
+      }
+    }
+  },
+  "plan": {
+    "atlas": {
+      "ok": true,
+      "score": {},
+      "individual": [
+        true,
+        true
+      ]
+    },
+    "sim": {
+      "ok": true,
+      "score": {},
+      "individual": [
+        true,
+        true
+      ]
+    }
+  },
+  "patch": {
+    "base": "501b53b114cd76166e99cfb3032588b42588cf39",
+    "layer": "geometry only",
+    "files": {
+      "js/horno.js": {
+        "before_sha256": "9aab402166e5be735595326b8f348e281330fa5ce89f4831fe9f08e2743ca54f",
+        "after_sha256": "dfda2ea77713a3289eb8e98151cdaee8aefb1dd85d7b684caf9fb3d9dcf1a5fd",
+        "bytes": 48298
+      },
+      "js/territory-heritage-worker.js": {
+        "before_sha256": "65a4bf66035b06cc7e37ac808aedf55115baf839fc1bd20de49466e590fbcf86",
+        "after_sha256": "35dbd981ae1254244cb523bf43cb072155b167414e2fac0237ed9ea9b943ece5",
+        "bytes": 2082047
+      }
+    }
+  }
+}
