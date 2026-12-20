@@ -1,0 +1,17 @@
+# Castillo, visita 16 · La rampa y el umbral de la puerta norte del Refectorio
+
+En la parada **El paso a San Fernando**, el gran arco de ladrillo del corredor entre Armas y San Fernando no es el vano adintelado de [la puerta norte del Refectorio](visita16-refectorio-gliptograma.md). [Carruana Martínez y Civera i Gómez, *Arse* 34 (2000), pp. 17–19](https://www.centroarqueologicosaguntino.es/uploads/descargas/545_17%20El%20critograma%20de%20la%20porta%20nord%20de%20la%20placa%20del%20refectori%20del%20castell%20de%20Sagunt%2034.pdf#page=2) describen dos llegadas al patio elevado: escaleras junto al muro que llaman de Mahoma y una rampa pegada al lienzo norte hacia la puerta secundaria. Estiman unos dos metros de subida para la rampa y explican que entonces se evitaba el tránsito al patio por el depósito de restos. La fotografía del artículo permite identificar el vano, pero no es una sección de la entrega. La [oblicua del 29 de julio de 2014 de Mike1979 Russia](https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Porta_de_Sant_Ferran_03.jpg) distingue el paño del Refectorio, el arco de paso y la Torre de la Moneda; vegetación y perspectiva no permiten leer la junta junto al umbral secundario. Ninguna de las dos fuentes prueba un acceso público actual.
+
+## Qué entrega la maqueta
+
+Se abrió `castle/puerta-san-fernando` por el constructor territorial nativo y se seleccionó la parada en modo actual con su controlador, sin corte ni solicitud de interior. El centro del vano adintelado en el modelo está en **E733437,43 / N4395326,73**, ETRS89 / UTM 30N. La rampa dibujada discurre paralela al muro desde las proximidades de **E733454,61 / N4395329,94**. Son anclas digitales, no coordenadas tomadas en campo.
+
+- En el perfil longitudinal, a 1,40 m del eje del muro, la geometría de la rampa aparece en 95 de los 98 rayos (paso 0,20 m; los demás corresponden a los extremos). Pasa de 136,90 a 139,51 m. El arco principal queda en otro punto, con cota digital de base 136,54 m.
+- En el centro del hueco, bajo la cota nominal del umbral de **139,51 m**, una sonda intercepta la rampa a 139,47 m a +0,425 m del eje del muro. La siguiente, a +0,350 m, ya no encuentra su superficie: el terreno digital queda a 138,65 m. El corte en la maqueta cambia de superficie en unos **0,83 m**. Dos perfiles paralelos a ±0,55 m repiten el patrón (0,87 y 0,74 m). No se interpreta como peldaño real ni como diferencia topográfica medida.
+- Las 210 sondas transversales no registran firme de paseo ni superficie pública del motor en este encuentro. En el eje del hueco, seis rayos a menos de 2,50 m de la cota nominal no encuentran una cara de cierre hasta 7 m; el de 2,57 m sí alcanza la fábrica superior. El vano está representado; eso no habilita una ruta por él.
+
+![Perfil longitudinal de la rampa y sección perpendicular del terreno y el umbral](visita16-refectorio-rampa-umbral.webp)
+
+Banco con fuente territorial `historic-context.json`, relieve aplicado y selección real de parada, en el corte `b0e4a40895a17994741ee7aa65e03ac3aca6791d`. Es una prueba geométrica en CPU, no una prueba de navegación física ni una captura WebKit. Falta una vista reciente y directa de la entrega y del interior inmediato, o una sección con sus dos niveles, antes de tocar el firme. No se mueve el muro, la rampa, la ruta, el vano, las cámaras ni el Site.
+
+[Perfiles y puntos de la comprobación CPU](visita16-refectorio-rampa-umbral-prueba.json).
