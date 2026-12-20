@@ -48,7 +48,7 @@ La geometría procede de la red de [© colaboradores de OpenStreetMap](https://w
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Sagunto | 15.280,4 m | 157 | 499 | 125 | 59 |
 | Puerto | 22.482,9 m | 177 | 634 | 1.256 | 57 |
-| Almardà y costa norte | 9.765,8 m | 9 | 327 | 64 | 451 |
+| Almardà y costa norte | [10.683,3 m](../paisajes/README.md) | 9 | 336 | 75 | 451 |
 
 Son recuentos del [modelo](../../../research/regional-buildings/avenues.json). La suma incluye sentidos separados, variantes del nombre en la misma vía y ramales. No mide la longitud de calles únicas ni constituye un censo municipal. La malla de 160 m agrupa el pavimento, los alcorques, las tapas, las franjas ciclistas, los rebajes y el mobiliario. El navegador pide la zona al aproximarse. Los tramos que ya tenían su propio levantamiento conservan su pavimento y se enlazan por cota. Las tres capas comprimidas de calle ocupan en conjunto 761.752 bytes.
 
@@ -56,7 +56,7 @@ Se asigna la calle a cada tramo de fachada por distancia y orientación. Al gira
 
 En las 10.104 partes del índice de fachadas de Sagunto, 7.068 son candidatas residenciales de las dos familias que antes compartían el bajo acristalado. De ellas, 4.805 pasan a tratamiento doméstico y 2.178 tienen algún tramo expuesto a la calle. Son partes de edificio. En una misma parcela puede haber varias, y en los ámbitos de monumentos prevalece la fachada propia.
 
-En el Simulador se conservan 1.445 coches estacionados fuera de las trayectorias calculadas de tráfico y peatones. [La comprobación](../../../research/regional-buildings/parking.mjs) usa la posición y el giro de los actores durante el recorrido. La vista estática del Atlas admite más coches. La disposición de las plazas es aproximada.
+En el Simulador se conservan 1.456 coches estacionados fuera de las trayectorias calculadas de tráfico y peatones. [La comprobación](../../../research/regional-buildings/parking.mjs) usa la posición y el giro de los actores durante el recorrido. La vista estática del Atlas admite más coches. La disposición de las plazas es aproximada.
 
 Del [fichero municipal de edificios de Sagunt](https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/46/46222-SAGUNTO%20SAGUNT/A.ES.SDGC.BU.46222.zip) se conservaron 577 contornos de piscina después del primer filtro. Se apartaron otras diez al detectar cruces con viario o mobiliario. Los 567 vasos restantes tienen un plano horizontal de agua y un borde que se adapta al terreno. El dato de catastro no indica si tienen agua hoy.
 

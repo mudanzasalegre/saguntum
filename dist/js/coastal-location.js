@@ -6,7 +6,7 @@ import {grove} from './planted-grove.js';
 // keeps the long stretch of coast registered without projecting every stone.
 export function coastalLocation({project,heightAt,random,instances,details,vegetation}){
  const solids=[],rails=[],rocks=[],lamps=[],trees=grove(),rng=random(203619);
- const floorVertices=[],tints=[],tone=new T.Color();
+ const floorVertices=[],tints=[],tone=new T.Color(),faces=[],faceTints=[];
  const timber=new T.Vector3(),yAxis=new T.Vector3(0,1,0),q=new T.Quaternion(),mid=new T.Vector3(),dim=new T.Vector3();
  let count=0;
  function frame(x,z,dx=1,dz=0){
@@ -36,6 +36,10 @@ export function coastalLocation({project,heightAt,random,instances,details,veget
   const tree=(u,v,h,r,kind='palm',offset=0)=>{
    trees.tree({i:count++,p:point(u,v),base:height(u,v)+offset,h,r,kind});
   };
+  const shrub=(u,v,h,r,offset=0)=>{
+   trees.shrub({...point(u,v),y:height(u,v)+offset+h*.51,rx:r,ry:h*.57,rz:r*.9,
+    count:15,seed:Math.round(rng()*65536),colours:['#728353','#8a944e','#4d744c','#4f633f']});
+  };
   // Emit the same top for rendering and the public walking surface.
   const floor=(u0,v0,u1,v1,y,color)=>{
    const at=(u,v)=>xyz(u,v,typeof y==='function'?y(u,v):y);
@@ -44,7 +48,15 @@ export function coastalLocation({project,heightAt,random,instances,details,veget
    tone.set(color);
    for(let i=0;i<6;i++)tints.push(tone.r,tone.g,tone.b);
   };
-  return {point,height,xyz,angle,block,beam,rock,tree,floor};
+  // Graded surfaces and roof planes are independent of the public
+  // walking grid of the seafront terrace, several kilometres away.
+  const face=(color,a,b,c,d)=>{
+   tone.set(color);
+   for(const p of d?[a,b,c,a,c,d]:[a,b,c]){
+    faces.push(...xyz(...p));faceTints.push(tone.r,tone.g,tone.b);
+   }
+  };
+  return {point,height,xyz,angle,block,beam,rock,tree,shrub,floor,face};
  }
  function finish(){
   const cube=new T.BoxGeometry(1,1,1),base=new T.MeshStandardMaterial({roughness:.89});
@@ -58,14 +70,27 @@ export function coastalLocation({project,heightAt,random,instances,details,veget
   add(new T.CylinderGeometry(.5,.5,1,7),base,rails,'Protección litoral · postes, cuerdas y pasamanos',details);
   const shell=add(cube,new T.MeshStandardMaterial({roughness:.48,emissive:0xffe6bd,emissiveIntensity:0}),lamps,'Paseo marítimo · difusores de farola',details,false);
   if(shell)shell.userData.coastalLanterns=true;
-  const stone=new T.IcosahedronGeometry(1,0),v=stone.attributes.position;
+  const stone=new T.IcosahedronGeometry(1,1),v=stone.attributes.position,grain=[];
   // Warp the same vertex identically on every facet, preserving closed edges.
   for(let i=0;i<v.count;i++){
    const x=v.getX(i),z=v.getZ(i),y=v.getY(i);
-   v.setXYZ(i,x+.165*y*z,y-.09*x+.19*x*z,z+.174*y+.062*x);
+   const k=1+.088*Math.sin(13*y-18*x+11*z);
+   v.setXYZ(i,k*(x+.165*y*z),k*(y-.09*x+.19*x*z),k*(z+.174*y+.062*x));
+   const light=(.77+.27*y)*(1+.068*Math.cos(x*13+z*28));
+   grain.push(light,light,light*.97);
   }
+  stone.setAttribute('color',new T.Float32BufferAttribute(grain,3));
   stone.computeVertexNormals();
-  add(stone,new T.MeshStandardMaterial({roughness:.97}),rocks,'Escolleras · bloques de piedra',details,false);
+  add(stone,new T.MeshStandardMaterial({roughness:.97,vertexColors:true}),rocks,'Escolleras · bloques de piedra',details,false);
+  if(faces.length){
+   const g=new T.BufferGeometry();
+   g.setAttribute('position',new T.Float32BufferAttribute(faces,3));
+   g.setAttribute('color',new T.Float32BufferAttribute(faceTints,3));
+   g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();
+   const shell=new T.Mesh(g,new T.MeshStandardMaterial({roughness:.9,vertexColors:true,side:T.DoubleSide}));
+   shell.name='Las golas · pavimentos, márgenes y faldones de teja';
+   shell.castShadow=true;shell.receiveShadow=true;details.add(shell);
+  }
   if(floorVertices.length){
     const g=new T.BufferGeometry();
     g.setAttribute('position',new T.Float32BufferAttribute(floorVertices,3));

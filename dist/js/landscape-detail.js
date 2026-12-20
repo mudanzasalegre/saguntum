@@ -3,7 +3,7 @@
 export function prepareLandscape(site){
  site.group.traverse(o=>{
   if(!o.isInstancedMesh)return;
-  const decoration=site.vegetation?.getObjectById(o.id)||/cantos|grava|tornillería|guijarros/i.test(o.name);
+  const decoration=site.vegetation?.getObjectById(o.id)||/cantos|grava|tornillería|guijarros|^Escolleras · bloques/i.test(o.name);
   if(!decoration||o.count<2)return;
   const cost=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;
   if(cost*o.count<=14000)return;

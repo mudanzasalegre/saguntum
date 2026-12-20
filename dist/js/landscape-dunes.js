@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {coastalLocation} from './coastal-location.js';
 import {casablanca} from './coastal-promenade.js';
+import {tidalOutlets} from './coastal-outlets.js';
 import {duneGroundCover,duneApproaches,slatSurface} from './coastal-dunes.js';
 
 // Almardà–Corinto–Malvarrosa and Casablanca (Almenara). The coastal vegetation
@@ -188,14 +189,15 @@ export function createDunesLandscape({ heightAt, project, records, data = {} }) 
   instances(cube, material('#bcb7a5'), pads, 'Lavapiés · apoyo', details);
 
   const terrace=casablanca(coast);
-  const shore=coast.finish();
+  const outlets=tidalOutlets(coast);
+  const shore={...coast.finish(),outlets};
   const p = project(...record.coordinate), point = new THREE.Vector3(p.x, heightAt(p.x, p.z) + 1.2, p.z), focuses = {};
   for (const focus of survey.focalPoints) {
     const c = project(...focus.coordinate), cam = project(...focus.cameraCoordinate), target = project(...focus.targetCoordinate);
     const low = focus.id === 'pasarela' || focus.id === 'barron' || focus.id === 'microrreserva' || focus.id === 'casablanca';
     focuses[focus.id] = { label: focus.label, note: focus.note, point: new THREE.Vector3(c.x, heightAt(c.x, c.z) + .65, c.z), offset: focus.offset,
       ...(low ? { position: new THREE.Vector3(cam.x, heightAt(cam.x, cam.z) + focus.cameraHeight, cam.z), target: new THREE.Vector3(target.x, heightAt(target.x, target.z) + focus.targetHeight, target.z) } : {}),
-      bounds: new THREE.Box3(new THREE.Vector3(c.x - 70, Math.min(0, heightAt(c.x, c.z)), c.z - 70), new THREE.Vector3(c.x + 70, heightAt(c.x, c.z) + 12, c.z + 70)) };
+      bounds: low ? new THREE.Box3(new THREE.Vector3(c.x - 70, Math.min(0, heightAt(c.x, c.z)), c.z - 70), new THREE.Vector3(c.x + 70, heightAt(c.x, c.z) + 12, c.z + 70)) : null };
   }
   const spec=survey.focalPoints.find(a=>a.id==='casablanca');
   if(spec?.levelReference==='plataforma'){

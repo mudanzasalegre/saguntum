@@ -10,6 +10,7 @@ import {setSurfaceBuildings,terrainTextureLimits} from './territory-surface-phot
 import {describeGroundEffect} from './territory-ground-effects.js';
 import {fetchTerritoryHeightBytes} from './territory-height-transport.js';
 import {marjalPanoramaApronGeometry,marjalPanoramaApronMaterial} from './territory-marjal-panoramica-ground.js';
+import {channelsInTile,channelBed,tidalSheet,releaseTidalSheet} from './channel-bed.js';
 
 export async function resource(url, type='json') {
   const response=await fetch(url);
@@ -132,6 +133,7 @@ export async function buildGround(scene,grids,heightAt,renderer) {
     }
     for(const {p,want} of changes.sort((a,b)=>a.d-b.d).slice(0,2)){
       if(p.panorama){p.panorama.removeFromParent();p.panorama.geometry.dispose();p.panorama=null;}
+      if(p.tidal){releaseTidalSheet(p.tidal);p.tidal=null;}
       if(p.mesh){p.mesh.removeFromParent();p.mesh.geometry.dispose();p.mesh=null;}
       if(p.x<lower.minX-1&&p.z<lower.minZ-1&&p.x+p.w>lower.maxX+1&&p.z+p.h>lower.maxZ+1)lowerCutSample=null;
       if(want!==coarseDiv){
@@ -139,6 +141,10 @@ export async function buildGround(scene,grids,heightAt,renderer) {
         // Cast the measured hills close to the camera. The depth pass observes
         // the same excavation and pavement masks as the visible ground.
         p.mesh.castShadow=want>=60;p.mesh.customDepthMaterial=heritageGround.depth;group.add(p.mesh);
+        const reaches=channelsInTile(p.x,p.z,p.w,p.h,want);
+        if(reaches.length&&channelBed(p.mesh.geometry,reaches)){
+          p.tidal=tidalSheet(reaches);p.mesh.add(p.tidal);
+        }
         const apron=marjalPanoramaApronGeometry(p.mesh.geometry,p.x,p.z,p.w,p.h,want);
         if(apron){
           panoramaMaterial??=marjalPanoramaApronMaterial();

@@ -1231,7 +1231,7 @@ async function buildRegion(region,ids,place){
  }else if(isLandscape(region)){
  const land=await ensureLandscapeData(region),cfg=landscapeConfig[region],record=Object.values(landscapeRecords).find(r=>r.region===region);
  $('loading-status').textContent='Dibujando el relieve de '+cfg.title+'…';await pause();
- land.mask=createLandscapeWaterMask(land.water,project);const excludedRoads=landscapeRoadExclusions(record),ground=land.mask.groundHeight(land.height);
+ land.mask=createLandscapeWaterMask(land.water,project);const excludedRoads=landscapeRoadExclusions(record),ground=land.mask.groundHeight(land.height,region==='almarda');
  if(region==='palancia'&&!ids){
   land.context=createMonuments({heightAt:ground,project,data:historicContext,castleVisit:castleData,theatreVisit:theatreData,deferCastle:true});addToRegion(land.context.group);
   for(const id of [...theatreRoadIds,...land.context.castleRoadIds])excludedRoads.add(String(id));
@@ -1239,6 +1239,10 @@ async function buildRegion(region,ids,place){
  const cityData={...land.geo,castlePolygon:region==='palancia'?historicContext.castlePolygon:[],theatrePolygon:region==='palancia'?historicContext.theatrePolygon:[],roads:land.geo.roads.filter(r=>!excludedRoads.has(String(r.osmId||r.id)))};
  land.urban=createUrbanSurface({data:cityData,project,heightAt:land.context?(x,z)=>land.context.surfaceHeight(x,z,ground(x,z)):ground,roadSampleStep:5});
  land.terrain=await createTerrain({data:land.elevation,heightAt:land.urban.groundHeight,renderer,shape:cfg.shape,meshOptions:{core:cfg.core,coreStep:cfg.coreStep,outerStep:cfg.outerStep},photoUrl:`./assets/data/${region}-orthophoto.jpg`});addToRegion(land.terrain.group);
+ if(region==='almarda'){
+  const {channelBed,channelReaches}=await import('./channel-bed.js');
+  channelBed(land.terrain.mesh.geometry,channelReaches(project));
+ }
  if(land.context){land.context.buildCastle(land.terrain.meshHeightAt);land.context.theatre.userData.visit.bindGround(land.terrain.meshHeightAt);}
  $('loading-status').textContent='Preparando la vegetación y los puntos de observación…';await pause();
  land.heritage=createLandscapeHeritage(region,{heightAt:land.terrain.meshHeightAt,project,records:landscapeRecords,data:land.geo});addToRegion(land.heritage.group);Object.assign(points,land.heritage.points);Object.assign(views,land.heritage.views);Object.assign(modelBounds,land.heritage.bounds);
@@ -1452,7 +1456,7 @@ async function init(){
   if(activeAvenues!==district?.avenues){activeAvenues?.suspend();activeAvenues=district?.avenues;}
   if(activeAvenues?.update(camera.position.x,camera.position.z,clearance,lightMode==='night'?1:0)&&renderer.shadowMap.enabled)
     renderer.shadowMap.needsUpdate=true;
-  horizon(camera.position.distanceTo(controls.target),lightMode,regionalFog(),(selected==='overview'||northVisits.has(selected))&&!glorietaNight);
+  horizon(camera.position.distanceTo(controls.target),lightMode,regionalFog(),!glorietaNight);
   if(district?.updatePhotography)
     district.updatePhotography(now,controls.target,camera.position.distanceTo(controls.target),sun,district.buildings.visible);
   else idleRegionalGround?.();

@@ -89,6 +89,74 @@ def clipped(tree, extent):
     hits = tree.query(extent, predicate='intersects')
     return union_all([p for i in hits for p in polygonal(tree.geometries[i].intersection(extent))],grid_size=.04)
 
+def reserve_channels(root=OUT):
+    """Clip the two inferred urban bands and their kerbs, never a bridge.
+
+    Run after simplification and decimetre quantisation, also when the
+    revision is applied to an already published set of parcels.
+    """
+    file = root/'index.json'
+    manifest = json.loads(file.read_bytes())
+    source = (ROOT/'dist/js/coastal-channels-data.js').read_text(encoding='utf8')
+    channels = json.loads(source.split('export const channels=')[1].strip().removesuffix(';'))
+    masks = []
+    for channel in channels:
+        rows = channel['sections']
+        masks.append(Polygon([a for a, _ in rows] + [b for _, b in reversed(rows)]))
+    water = union_all(masks)
+    reserve = water.buffer(.49,quad_segs=2)
+    saved = [0.,0.,0.,0.]
+    for name in manifest['tiles']:
+        x,z = [1000*int(n) for n in name.split('_')]
+        if not box(x,z,x+1000,z+1000).intersects(reserve):
+            continue
+        path = root/(name+'.bin')
+        original = path.read_bytes()
+        data = json.loads(gzip.decompress(original))
+
+        def pack(coords,closed=False):
+            a = np.rint((np.asarray(coords)-[x,z])*10).astype(np.int32)
+            return (a[:-1] if closed else a).ravel().tolist()
+
+        def unpack(a):
+            return np.reshape(a,(-1,2))*.1+[x,z]
+
+        for i,entries in enumerate(data):
+            out=[]
+            for entry in entries:
+                obj = (LineString(unpack(entry)) if i==2 else
+                       Polygon(unpack(entry[0]),[unpack(t) for t in entry[1:]]))
+                if obj.disjoint(water.buffer(.35)):
+                    out.append(entry)
+                    continue
+                assert obj.is_valid
+                clipped = obj.difference(reserve,grid_size=.1)
+                assert clipped.disjoint(water)
+                if i==2:
+                    saved[i]+=obj.length
+                    for segment in linear(clipped):
+                        if segment.length<1.6: continue
+                        out.append(pack(segment.coords))
+                        saved[i]-=segment.length
+                else:
+                    saved[i]+=obj.area
+                    for patch in polygonal(clipped):
+                        if patch.area<1.8 or patch.length*.23>patch.area: continue
+                        out.append([pack(r.coords,True) for r in [patch.exterior,*patch.interiors]])
+                        saved[i]-=patch.area
+            data[i]=out
+        payload=gzip.compress(json.dumps(data,separators=(',',':')).encode(),compresslevel=9,mtime=0)
+        if gzip.decompress(payload)!=gzip.decompress(original):
+            saved[3]+=len(original)-len(payload)
+            path.write_bytes(payload)
+    if not any(saved):return
+    for key,delta in zip(['areaPaved','areaShoulder','kerbMetres','bytes'],saved):
+        manifest['counts'][key]-=round(delta)
+    manifest['channelReserve']='Golas de Queralt y Quartell. Se dejan libres las trazas ICV de 2025 y PNOA del Atlas.'
+    file.write_bytes(json.dumps(manifest,ensure_ascii=False,indent=2).encode())
+    print('Removed shoulder, sidewalk and kerb overlap', [round(n,2) for n in saved])
+
+
 def prepare(source):
     OUT.mkdir(parents=True,exist_ok=True)
     cp = parcels(source)
@@ -166,6 +234,7 @@ def prepare(source):
             manifest['tiles'].append(name); stats['bytes']+=len(payload)
     manifest['counts']={key:round(value) for key,value in stats.items()}
     (OUT/'index.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf8')
+    reserve_channels()
     print(len(manifest['tiles']),manifest['counts'],flush=True)
 
 if __name__=='__main__':

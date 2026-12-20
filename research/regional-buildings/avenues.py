@@ -24,6 +24,7 @@ from shapely.geometry import Polygon, Point, LineString, box
 from sources import ASSETS, TERRITORY, HERE
 import cavallers
 import placa_arse
+import golas
 from coastal_edges import signed_spacing, margins
 from coastal_marsh import corner, south_bays, corint_paving, corner_furniture, marsh
 from courtyards import pack_water
@@ -35,6 +36,9 @@ EMPTY = Polygon()
 # Nominal half width to kerb, half width to private space, luminaire,
 # spacing, tree or planting type and number of parking lanes.
 PROFILES = {
+    'moncofa': (2.71, 3.58, '', 0, '', 0),
+    'teuladi': (2.86, 3.45, '', 0, '', 0),
+    'almenara': (2.84, 4.12, 'coast', 26, '', 0),
     'arse': (2.98, 6.42, 'elbow', 26, 'small', 0),
     'cronista': (3.3, 7.64, 'high', 27, 'plane', 0),
     'cami': (2.05, 6.55, 'globe', 21, 'small', 0),
@@ -206,6 +210,12 @@ class Section:
 
 def section(r, area):
     kind = 'circle' if r['osm'] in CIRCLES else NAMES.get(r.get('name'))
+    if r['osm'] in (169208939, 1355416938, 169208937, 169208942):
+        kind = 'moncofa'
+    if r['osm'] == 89457083:
+        kind = 'teuladi'
+    if r['osm'] == 167009486:
+        kind = 'almenara'
     line = LineString(r['points'])
     x, z = list(line.coords)[0]
     if not kind or r.get('bridge') or r.get('deck') or line.length < .05 or not area.covers(Point(x, z)):
@@ -436,7 +446,7 @@ def build_surfaces(rows, walls, plans, terrain, other):
     layers['cycle'] = bike
     flats = clean(flats.difference(bike))
     for key,kinds in [('cream',['nou','mediterrani','cami','major','sants','corint','salines','jardines']),
-                      ('apricot',['pais','gola','marjal']),('dust',['assagador','alts'])]:
+                      ('apricot',['pais','gola','marjal']),('dust',['assagador','alts','teuladi'])]:
         keep = union(r.cover(r.total) for r in rows if r.style in kinds)
         layers[key] = clean(flats.intersection(keep))
         flats = clean(flats.difference(keep))
@@ -950,6 +960,8 @@ def register_joins(data,plans,layers,region):
 
 
 def survey(region, area, roads, objects, terrain, plans):
+    if region=='almarda':
+        plans=union([plans,golas.banks()])
     rows = [s for r in roads if (s := section(r,area))]
     touched = {r.road['id'] for r in rows}
     nearby = area.buffer(90)
@@ -982,6 +994,7 @@ def survey(region, area, roads, objects, terrain, plans):
     if region=='almarda':
         corner_furniture(items)
         marsh(layers,items,local,plans,blocks,clean,union)
+        golas.aprons(layers,items,blocks,plans,clean,union,rect)
     check_parking(items)
     print(region, 'packing',len(items),'placements')
     for k,g in layers.items():
@@ -1013,7 +1026,7 @@ def main():
     types = ['water','garden','grass','park','wetland','riverbed','beach','forest','basin','orchard']
     terrain = [Polygon(g['rings'][0],g['rings'][1:]).buffer(0) for d in net for g in d.get('areas',[]) if g['kind'] in types]
     plans = protected()
-    regions = dict(sagunto=box(2090,-1990,4840,723),puerto=box(5300,30,9760,3200),almarda=box(8700,-5840,10900,-1010))
+    regions = dict(sagunto=box(2090,-1990,4840,723),puerto=box(5300,30,9760,3200),almarda=box(8700,-5840,10964,-1010))
     indices = json.loads(REPORT.read_bytes()) if args.region and REPORT.exists() else {}
     for key,area in regions.items():
         if not args.region or args.region == key:

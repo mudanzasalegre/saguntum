@@ -53,9 +53,10 @@
   "licence": "DGC INSPIRE, datos abiertos; red y zonas OSM, ODbL 1.0.",
   "precision": "Límites de parcela y vías cartográficos; partición y material del margen estimados.",
   "counts": {
-    "areaPaved": 252086,
-    "areaShoulder": 204357,
-    "kerbMetres": 157604,
-    "bytes": 333697
-  }
+    "areaPaved": 252009,
+    "areaShoulder": 203912,
+    "kerbMetres": 157521,
+    "bytes": 333593
+  },
+  "channelReserve": "Golas de Queralt y Quartell. Se dejan libres las trazas ICV de 2025 y PNOA del Atlas."
 }

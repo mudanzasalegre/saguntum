@@ -3,6 +3,7 @@ import * as T from 'three';
 import {SectorStream} from './territory-stream.js';
 import {resource,networkBase} from './territory-ground.js';
 import {streetMaterial,streetGeometry,streetAreas} from './territory-street-surfaces.js';
+import {rampToQueralt} from './queralt-access.js';
 import {clipSectorPaving} from './sector-streets-cut.js';
 import {createTheatreRigolaEra,theatreRigolaMesh} from './theatre-road-rigola.js';
 import {createPalmeraPavement} from './sagunto-sector21-palmera-pavement.js';
@@ -52,6 +53,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
   const stream=new SectorStream(index.tiles,async sector=>{
     const surface=prepareStreetMaterial();
     const [data,prepared,fronts]=await Promise.all([resource(networkBase+sector.url),propsReady.catch(()=>null),loadStreetFronts(sector)]);
+    if(sector.id==='10_-6')rampToQueralt(data.roads,heightAt);
     const rg=new T.Group(),vg=new T.Group(),solids=new MetricGrid(12),decks=new MetricGrid(16),publicWays=new MetricGrid(48),lamps=[];
     const draw=(geometry,parent)=>{
       if(!geometry.index.count){geometry.dispose();return;}

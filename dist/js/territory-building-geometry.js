@@ -22,6 +22,7 @@ import {roofFabric} from './territory-building-roof.js';
 import {recessedBay} from './territory-building-openings.js';
 import {dormidaPart,dormidaElevation,emitDormida} from './puerto-ciudad-dormida.js';
 import {golaTerrace,emitGola} from './almarda-gola.js';
+import {moncofaFront,emitMoncofa} from './almarda-moncofa.js';
 import {riberaFarm,hippedFarm,roofLights} from './sector-roof-studies.js';
 
 function ridge(outer,building,roofColor) {
@@ -156,7 +157,8 @@ export function buildBuildingBatch(buildings,profiles,heightAt,{overview=false,f
         }
         const dormida=block&&ri===0&&dormidaElevation(block,classes,dx,dz);
         const gola=!overview&&ri===0&&b.id===golaTerrace&&nx>.9&&len>52&&len<54;
-        if(dormida||gola){
+        const moncofa=!overview&&ri===0&&moncofaFront(b.id,nx,nz,len);
+        if(dormida||gola||moncofa){
           const emit=(points,tint,glazing)=>{
             const start=positions.length/3,colour=new Color(tint);
             for(const [px,py,pz] of points){
@@ -165,7 +167,8 @@ export function buildBuildingBatch(buildings,profiles,heightAt,{overview=false,f
             }
             indices.push(start,start+1,start+2,start,start+2,start+3);
           };
-          if(gola)study=emitGola({a,b:c,sign,heightAt,floor,roof,emit});
+          if(moncofa)emitMoncofa({kind:moncofa,a,b:c,sign,heightAt,roofAt:(x,z)=>cover.at([x,z]),emit});
+          else if(gola)study=emitGola({a,b:c,sign,heightAt,floor,roof,emit});
           else{
             const result=emitDormida({
               block,kind:dormida,a,b:c,sign,origin:[x,z],floor,roof,ground:(y0+y1)*.5+1.2,emit

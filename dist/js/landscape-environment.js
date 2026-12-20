@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {waveNormals} from './landscape-ripples.js';
 import {Water} from '../assets/vendor/Water.js';
 
 // Only supplied open-water polygons become water. Neither river centerlines nor
@@ -66,9 +67,9 @@ export function createLandscapeWaterMask(data, project) {
   };
   return{
     surfaces,surfaceAt,isWater:(x,z)=>surfaceAt(x,z)!==null,
-    groundHeight:(heightAt)=>(x,z)=>{
+    groundHeight:(heightAt,preserveChannels=false)=>(x,z)=>{
       const original=heightAt(x,z),surface=surfaceAt(x,z);
-      return surface?Math.min(original,surface.levelM-surface.depthM):original;
+      return surface&&!(preserveChannels&&surface.channel)?Math.min(original,surface.levelM-surface.depthM):original;
     },
     stats:{surfaces:surfaces.length,skippedSurfaces,levelNote:data.levelNote||'Individual display levels; not live measurements.',bathymetry:data.seabedNote||'Display-only depressions under opaque water; original elevation data retained.'}
   };
@@ -86,20 +87,6 @@ export function createLandscapeWaterGeometry(surfaces) {
   for(let i=0;i<position.count;i++)uv.setXY(i,position.getX(i)/18,position.getY(i)/18);
   geometry.computeBoundingBox();geometry.computeBoundingSphere();
   return geometry;
-}
-function waveNormals(size,strength) {
-  const bytes=new Uint8Array(size*size*4),n=new THREE.Vector3();
-  for(let y=0;y<size;y++)for(let x=0;x<size;x++) {
-    const u=x/size*Math.PI*2,v=y/size*Math.PI*2;
-    const dx=strength*(.65*Math.cos(7*u+3*v)+.27*Math.cos(17*u-5*v)+.12*Math.cos(31*u+19*v));
-    const dy=strength*(.56*Math.cos(3*u+9*v)+.23*Math.cos(11*u-21*v)+.10*Math.cos(29*u+23*v));
-    n.set(-dx,-dy,1).normalize();const i=(y*size+x)*4;
-    bytes[i]=Math.round((n.x*.5+.5)*255);bytes[i+1]=Math.round((n.y*.5+.5)*255);bytes[i+2]=Math.round((n.z*.5+.5)*255);bytes[i+3]=255;
-  }
-  const texture=new THREE.DataTexture(bytes,size,size,THREE.RGBAFormat);
-  texture.name='Ondulación procedural del paisaje';texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
-  texture.magFilter=THREE.LinearFilter;texture.minFilter=THREE.LinearMipmapLinearFilter;
-  texture.generateMipmaps=true;texture.needsUpdate=true;return texture;
 }
 
 export function createLandscapeEnvironment({data,project,mask,mobile=false,reduced=false}) {

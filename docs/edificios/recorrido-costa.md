@@ -31,3 +31,14 @@ Lectura de diciembre de 2026. Las referencias enlazadas permiten volver al lugar
 - [Tramo del camping](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=39.7207437,-0.1937324&heading=21&pitch=-4&fov=95) y [puente junto a Les Cases de Queralt](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=39.723345,-0.191703&heading=191&pitch=-6&fov=95), septiembre de 2026. Cañar alto, cableado, asfalto de borde irregular, biondas cortas sobre la acequia y pinar. La calzada vuelve a tener carácter rural.
 
 [Mapa del Cigne y la marjal en OpenStreetMap](https://www.openstreetmap.org/#map=16/39.71738/-0.19533)
+
+
+### Pasarelas, canales y límite de Almenara
+
+- [Calle Finlandia junto a la arena](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=39.7066497,-0.1964869&heading=81&pitch=-16&fov=75), agosto de 2022. Farolas de globo blanco, firme claro, papelera azul y palmeras bajas entre casas. La cuerda del borde cuelga entre las estacas.
+- [Carrer del Teuladí](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=39.7124774,-0.193605&heading=168&pitch=-9&fov=80), abril de 2019. Se aprecian el doble husillo de cada compuerta, los volantes, un pilar central, las gradas y una viga de hormigón corriente arriba. Dos barreras azules entre el asfalto y el paso. La maquinaria de playa era temporal. Esta estructura está junto a la desembocadura, separada del paso de la Casa Penya.
+- [Final de calle Moncofa](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=39.7220029,-0.1890772&heading=17&pitch=-6&fov=86), septiembre de 2016. Una caseta crema con faldones de teja, cabios, extremo oeste elevado, rejas pequeñas y marquesina sobre dos soportes visibles. Casas bajas con huecos de ventilación calados, portón metálico, porche blanco abierto y pared verde con remate rojizo. Luminaria sobre poste al borde de la calzada. Los detalles de la cara posterior se han interpretado.
+- [Almenara mirando al sur](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=39.7226444,-0.1894649&heading=152&pitch=-6&fov=86), abril de 2019. Pérgola de madera en arco con tornapuntas, palmeras, farolas oscuras con disco y un jardín de tapizantes en la pendiente del aparcamiento. La foto permite ver el otro extremo de la caseta.
+- [Calle d’Aranda](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=39.7439612,-0.1752854&heading=109&pitch=-7&fov=50), mayo de 2014. Dos filas de palmeras, tres bolardos blancos, chalés con rejas, tapia rosa sobre piedra y pérgola de listones hacia el paseo y la escollera. La geometría del mirador se ha contrastado con la ortofoto del IGN.
+
+Las vistas del modelo y las comprobaciones del agua se recogen en el [cuaderno de paisajes](paisajes/README.md).
