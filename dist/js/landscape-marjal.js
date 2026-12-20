@@ -303,6 +303,21 @@ function marHide(b,f,heightAt){
  // Bare header and pale board only: their copyrighted print is not copied.
  f.box(b,'panelMap',1.05,y+.90,-d+.058,1.94,.29,.020,.96);
  f.box(b,'panelGold',1.05,y+1.065,-d+.058,1.94,.042,.020,.99);
+ // Low open-sided timber assembly in the left bay, documented from the
+ // doorway and inside (Oct/Nov 2026). Only the visible tiered form is inferred;
+ // no change to the floor, threshold or standing-height sightlines.
+ const x0=-2.065,x1=-.15,wx=x1-x0,cx=(x0+x1)/2;
+ for(const [back,front,top,n]of[[-d+.09,-.74,.139,4],[-d+.09,-.98,.296,3]]){
+  const pitch=(front-back)/n;
+  for(let j=0;j<n;j++)
+   f.box(b,'marWood',cx,y+top-.025,back+(j+.5)*pitch,wx,.05,pitch-.008,.75+j*.055);
+ }
+ // Short blocks expose the two dark gaps in the photographed cut end.
+ // Keep the entire prop inside the documented bay; no construction claim.
+ for(const x of[x1-.06,-1.27]){
+  f.box(b,'woodDark',x,y+.045,-1.035,.10,.09,.57,.72);
+  f.box(b,'woodDark',x,y+.195,-1.155,.10,.112,.29,.69);
+ }
  // Tiled eave sampled at a low polycount; the images do not fix the slope.
  const rx=2.49,rz=1.67,tileCount=29;
  const roof=(x,z,h=0)=>f.p(x,frameTop(z)+.095+h,z);
