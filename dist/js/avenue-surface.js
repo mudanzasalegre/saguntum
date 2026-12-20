@@ -1,6 +1,7 @@
 // Local metres in each tile. A common height grid keeps the rims, tactile
 // crossings and painted marks on exactly the same planes as the roadway.
 import {createPavingTessellator} from './conforming-paving.js';
+import {drawBasins} from './courtyard-water.js';
 import {Color} from '../assets/vendor/three.core.js';
 
 // Monochrome relief, sRGB base, rise (m) relative to traffic, metric period.
@@ -67,7 +68,7 @@ export function avenueGrade(raw,steps,atlas){
   return out;
 }
 
-export function drawAvenueTile({size,grid:raw,steps,frame,cells,layers,resolution,base,origin,atlas}){
+export function drawAvenueTile({size,grid:raw,steps,frame,cells,layers,resolution,base,origin,atlas,basins}){
   const grid=avenueGrade(raw,steps,atlas);
   const step=size/steps,width=steps+1;
   const address=x=>Math.max(0,Math.min(steps,Math.round(x/step)));
@@ -114,6 +115,7 @@ export function drawAvenueTile({size,grid:raw,steps,frame,cells,layers,resolutio
       }
     }
   }
+  drawBasins(buffers,basins,frame,origin);
   for(const batch of Object.values(buffers)){
     batch.positions=new Float32Array(batch.positions);
     batch.uv=new Float32Array(batch.uv);

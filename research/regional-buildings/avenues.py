@@ -22,6 +22,7 @@ from shapely.geometry import Polygon, Point, LineString, box
 
 from sources import ASSETS, TERRITORY, HERE
 from coastal_edges import signed_spacing, margins
+from courtyards import pack_water
 
 STEP = 160
 DEST = TERRITORY / 'streets'
@@ -880,13 +881,14 @@ def survey(region, area, roads, objects, terrain, plans):
         assert not g.intersects(plans) or g.intersection(plans).area < max(.27,g.area*.002), (k,g.intersection(plans).area)
         assert not g.intersects(blocks) or g.intersection(blocks).area < max(.27,g.area*.002), (k,g.intersection(blocks).area)
     data = pack_surfaces(rows,axes,layers,items)
+    baths = pack_water(region,data["tiles"],layers,items,STEP)
     payload = gzip.compress(json.dumps(data,separators=(',',':')).encode(),compresslevel=9,mtime=0)
     (DEST/(region+'.bin')).write_bytes(payload)
     paths = Counter()
     for r in rows:
         paths[r.road.get('name') or 'rotonda'] += r.line.length
     print(region,'bytes',len(payload))
-    return dict(tiles=len(data['tiles']), bytes=len(payload), crossings=crossings,
+    return dict(tiles=len(data['tiles']), bytes=len(payload), crossings=crossings, waterCourts=baths,
                 streets={k:round(v,1) for k,v in sorted(paths.items())}, fixtures=dict(sorted(Counter(a[0] for a in items).items())),
                 surfaces={k:round(v.area,1) for k,v in layers.items()})
 

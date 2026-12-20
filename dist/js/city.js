@@ -21,6 +21,7 @@ import {createBonSuccesAtlasSidewalk} from './sagunto-bon-succes-sidewalk.js';
 import {createGiletSidewalk} from './sagunto-gilet-sidewalk.js';
 import {PALANCIA_RAMP_CONTACT,palanciaRampWeight,drapePalanciaRamp} from './sagunto-palancia-ramp.js';
 import {SANTS_RING,createSantsRing,replacesSantsRing,santsApproachAsphalt} from './sagunto-sants-ring.js';
+import {gardenWater} from './courtyard-margins.js';
 import {atlasToUtm,utmToAtlas} from './sagunto-urban-extension.js';
 import {SANT_RAMON_REAR_PART,santRamonRearRoof} from './sagunto-sector21-sant-ramon-roof.js';
 import {sector20VisualBuilding,createGiletFrontage} from './sagunto-sector20-continuidad.js';
@@ -740,6 +741,16 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
     if(!excludeBuildingIds.has(String(b.id)))continue;
     const p=cleanPolygon(b.coordinates,project);
     if(p.length>2)buildingGrid.add(bounds(p),{p},7);
+  }
+  // Protect the pools from procedural vegetation, even when the street tile
+  // is still out of view. The water and coping are built only on approach.
+  const centre=atlasToUtm((crop.minX+crop.maxX)*.5,(crop.minZ+crop.maxZ)*.5);
+  const reach=24+Math.hypot(crop.maxX-crop.minX,crop.maxZ-crop.minZ)*.508;
+  for(const rows of Object.values(gardenWater))for(const [x,z,u,v] of rows){
+    if(u<centre.x-reach||x>centre.x+reach||v<centre.z-reach||z>centre.z+reach)continue;
+    const p=[ringProject(x,z),ringProject(u,z),ringProject(u,v),ringProject(x,v)],box=bounds(p);
+    if(box.minX<=crop.maxX&&box.maxX>=crop.minX&&box.minZ<=crop.maxZ&&box.maxZ>=crop.minZ)
+      buildingGrid.add(box,{p},7);
   }
   const naturalPolys=(data.landcover||[]).filter(l=>['wood','forest','scrub','park','garden','orchard','grass'].includes(l.kind)).map(l=>({kind:l.kind,p:cleanPolygon(l.coordinates,project)})).filter(l=>l.p.length>2);
   const natureGrid=new SpatialGrid(80);

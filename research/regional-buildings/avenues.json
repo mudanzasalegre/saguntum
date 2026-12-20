@@ -1,8 +1,9 @@
 {
   "sagunto": {
-    "tiles": 65,
-    "bytes": 168014,
+    "tiles": 87,
+    "bytes": 172358,
     "crossings": 148,
+    "waterCourts": 62,
     "streets": {
       "Avinguda Agermanats": 757.9,
       "Avinguda Doctor Palos": 495.9,
@@ -64,9 +65,10 @@
     }
   },
   "puerto": {
-    "tiles": 110,
-    "bytes": 301374,
+    "tiles": 126,
+    "bytes": 305969,
     "crossings": 156,
+    "waterCourts": 58,
     "streets": {
       "Avinguda Alts Forns": 1293.6,
       "Avinguda de Ojos Negros": 863.5,
@@ -129,9 +131,10 @@
     }
   },
   "almarda": {
-    "tiles": 73,
-    "bytes": 99325,
+    "tiles": 114,
+    "bytes": 144844,
     "crossings": 8,
+    "waterCourts": 451,
     "streets": {
       "Avinguda Corinto": 374.3,
       "Avinguda Itàlia": 843.6,

@@ -3,6 +3,9 @@ import {decodeAtlasPayload} from './atlas-runtime-json.js';
 import {pavingTexture} from './street-materials.js';
 import {avenueFurniture} from './avenue-furniture.js';
 
+import {basinColliders,registerBasins,rippleMap} from './courtyard-water.js';
+import {touchesFootprint} from './territory-collision.js';
+
 const cache=new Map();
 function read(region){
   if(!cache.has(region)){
@@ -14,6 +17,7 @@ function read(region){
         return plan;
       });
     cache.set(region,request);
+    request.catch(()=>{if(cache.get(region)===request)cache.delete(region);});
   }
   return cache.get(region);
 }
@@ -64,13 +68,13 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
   image.minFilter=image.magFilter=T.NearestFilter;image.needsUpdate=true;
   const stats={tiles:0,triangles:0,ready:false,sector:null,errors:0,placements:0,revision:0};
   let region,plan,ix,iz,currentJob,version=0,ended=false,dirty=false,queue=[],nextTile=null,night=0;
-  let lastX=Infinity,lastZ=Infinity;
+  let lastX=Infinity,lastZ=Infinity,retryAt=0;
 
   function material(kind){
     if(!finishes.has(kind)){
-      const map=pavingTexture(kind);
-      const m=new T.MeshStandardMaterial({roughness:kind==='asphalt'?.914:.954,side:T.DoubleSide,
-        vertexColors:true,map,bumpMap:map,bumpScale:kind==='asphalt'?.0028:.009});
+      const pool=kind==='pool',map=pool?rippleMap():pavingTexture(kind);
+      const m=new T.MeshStandardMaterial({roughness:pool?.192:kind==='asphalt'?.914:.954,side:T.DoubleSide,
+        vertexColors:true,map,bumpMap:map,bumpScale:pool?.014:kind==='asphalt'?.0028:.009});
       m.name='Calle · '+kind;
       finishes.set(kind,m);
     }
@@ -93,11 +97,12 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
       }
     }
     if(!valid)return;
-    const [cells]=plan.tiles[key];
-    return {size,grid,steps,frame,cells,layers:plan.layers,resolution:res,atlas,base:atlas?.166:.206,origin:[x,z]};
+    const [cells,,water]=plan.tiles[key];
+    const basins=registerBasins(water,x,z,projectUtm,heightAt,inside);
+    return {size,basins,grid,steps,frame,cells,layers:plan.layers,resolution:res,atlas,base:atlas?.166:.206,origin:[x,z]};
   }
 
-  function install({key,i,j},result){
+  function install({key,i,j,basins},result){
     const group=new T.Group();
     group.name='Viario · '+key;
     let triangles=0;
@@ -120,7 +125,7 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
       items.push({kind:plan.items[type],x,z,a:a*.001,px:p.x,pz:p.z});
     }
     const {grid,steps,visibility,mask}=result;
-    const tile={i,j,grid,steps,visibility,mask,group,triangles,items};
+    const tile={i,j,grid,steps,visibility,mask,group,triangles,items,water:basinColliders(basins,i*size,j*size)};
     live.set(key,tile);geometry.add(group);
     stats.triangles+=triangles;
   }
@@ -158,6 +163,15 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
     const hit=covers(x,z);
     return hit?gradeAt(x,z,x,z)-heightAt(x,z)+(hit-100)*.001+.006:0;
   }
+  function collides(x,z,radius,feetY){
+    if(furnishing.collides(x,z,radius,feetY))return true;
+    if(!root.visible||!parent.visible)return false;
+    for(const tile of live.values())for(const h of tile.water){
+      if(feetY>h.y+1.24||x<h.minX-radius||x>h.maxX+radius||z<h.minZ-radius||z>h.maxZ+radius)continue;
+      if(touchesFootprint(x,z,radius,h.rings))return true;
+    }
+    return false;
+  }
   function evict(key){
     const tile=live.get(key);
     if(!tile)return;
@@ -167,7 +181,7 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
   }
   function suspend(){
     if(!region)return;
-    version++;queue=[];nextTile=currentJob=plan=region=ix=iz=null;
+    version++;queue=[];retryAt=0;failed.clear();nextTile=currentJob=plan=region=ix=iz=null;
     worker.close();
     for(const key of live.keys())evict(key);
     projection.axisX.value.set(0,0,-1);projection.axisZ.value.set(0,0,-1);
@@ -186,10 +200,15 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
     const result=!!region&&region!==next;
     if(result)suspend();
     if(!next)return result;
-    if(!region){
+    if(!region||(retryAt&&performance.now()>=retryAt)){
+      retryAt=0;
       const epoch=++version;
       region=next;stats.sector=region;
-      read(next).then(data=>{if(epoch===version)plan=data;}).catch(fail);
+      read(next).then(data=>{if(epoch===version)plan=data;}).catch(e=>{
+        if(epoch!==version)return;
+        retryAt=performance.now()+8000;
+        fail(e);
+      });
     }
     if(!plan)return result;
     root.visible=true;
@@ -216,6 +235,7 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
     if(!currentJob&&queue.length){
       const job=currentJob=queue.shift(),epoch=version;
       const data=build(job.i*size,job.j*size,job.key);
+      job.basins=data?.basins||[];
       const complete=item=>{if(version===epoch)nextTile={job,item};};
       if(data)worker.run(data,complete,error=>{failed.add(job.key);fail(error);complete(null);});
       else complete(null);
@@ -231,7 +251,7 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
     return result;
   }
   function setNight(value){night=value;furnishing.setNight(value);}
-  return {update,stats,setNight,collides:furnishing.collides,lift,covers,suspend,
+  return {update,stats,setNight,collides,lift,covers,suspend,
     get lamps(){return furnishing.lamps;},
     dispose(){
       ended=true;suspend();worker.close();furnishing.dispose();
