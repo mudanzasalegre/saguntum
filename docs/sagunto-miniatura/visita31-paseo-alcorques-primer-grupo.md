@@ -1,0 +1,12 @@
+# Visita 31 · Dos zonas plantadas tras el primer grupo de pérgolas
+
+Entre el primer grupo de cubiertas y el quiosco próximo a la Escollera se distinguen **dos rectángulos de plantación separados**, al lado de playa pero más cerca del pavimento rosado que de la barandilla. La [captura aérea de obra terminada de APV, publicada el 19.07.2024](https://www.valenciaport.com/wp-content/uploads/Paseo-Pto-Sagunrto-3.jpg) y la [foto municipal IMG 4457 de la misma apertura](https://aytosagunto.es/media/d05ow3ue/img_4457-c.jpg) documentan el aspecto de las jardineras, las palmeras entutoradas y su relación con las dos bandas de pavimento en el paseo. En estas vistas no quedan identificadas inequívocamente las cuatro esquinas de cada pieza del recorte.
+
+La [ortofoto ICV 2024, 25 cm](https://terramapas.icv.gva.es/0202_2024CVAL0025?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities) separa las dos posiciones, pero no todos los bordes; en la [ortofoto verdadera ICV 2025, 15 cm](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities) se distinguen las zonas de tierra y, por separado, las sombras de las copas. Se usa el [mismo recorte y eje que en el estudio de las pérgolas](visita31-paseo-pantalan-pergolas.md#fuentes-primarias), `s` aumenta hacia el mar y `c<0` hacia la playa. Las ventanas son aproximadas, no límites de obra ni un inventario de especies.
+
+| Recorte | Ventana aproximada (m) | Superficie pública de la maqueta bajo la ventana (paso 0,25 m) |
+| --- | --- | --- |
+| Primera zona plantada | s=78,65…82,80; c=−5,35…−3,65 | 119/119 apoyos a y=5,60 m: 102 grises, 17 rosados |
+| Segunda zona plantada | s=86,70…91,00; c=−5,35…−3,70 | 126/126 apoyos a y=5,60 m: 92 grises, 34 rosados |
+
+En la malla nativa `9f5f714`, ninguna de las dos ventanas intercepta una jardinera o un árbol antes del firme. En cambio, la repetición de jardineras cada 24 m coloca una cerca de **s=81, c=−12,23**, en otro borde. El límite de la banda rosada de la maqueta cae en c≈−4,07…−4,12 m; trasladar las jardineras completas sin más invadiría hasta **unos 0,4 m de esa banda digital**. No basta con copiar las cajas ni conviene extrapolar una hilera completa a partir de este recorte. Para corregirlo, primero hay que ajustar o descartar ese encuentro de pavimentos con una vista a pie identificada entre el fin de las pérgolas y el quiosco, y comprobar en ambos visores que no se introduce una barrera ficticia en el itinerario. No se modifican la malla, la circulación, las cotas ni la fase industrial; sólo se enlazan las fuentes.

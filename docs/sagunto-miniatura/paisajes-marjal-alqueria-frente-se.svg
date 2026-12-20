@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="335" viewBox="0 0 900 335" font-family="system-ui,sans-serif">
+<rect width="900" height="335" rx="8" fill="#121e24"/>
+<text x="44" y="46" font-size="24" font-weight="700" fill="#f3f5ef">Alqueria dels Frares · frente largo SE</text>
+<text x="44" y="73" font-size="14" fill="#a5b3b0">Proporciones editoriales desde ambos extremos · no es un alzado métrico</text>
+<rect x="102" y="116" width="696" height="98" rx="2" fill="#303c3b" stroke="#adad90"/><rect x="102" y="112" width="696" height="8" fill="#b68e64"/>
+<text x="103" y="236" font-size="14" fill="#e1dfbe">SO · testero con reloj</text><text x="798" y="236" font-size="14" fill="#e1dfbe" text-anchor="end">NE · extremo opuesto</text>
+<path d="M 159.68 186 V 157 Q 168.68 148 177.68 157 V 186 Z" fill="#e3c18f"/>
+<path d="M 161.32 198 H 176.05" stroke="#d3a9dc" stroke-width="2"/>
+<text x="168.68" y="218" fill="#f6eee1" font-size="12" text-anchor="middle">1</text>
+<path d="M 253.25 186 V 157 Q 262.25 148 271.25 157 V 186 Z" fill="#e3c18f"/>
+<path d="M 254.74 198 H 269.79" stroke="#d3a9dc" stroke-width="2"/>
+<text x="262.25" y="218" fill="#f6eee1" font-size="12" text-anchor="middle">2</text>
+<path d="M 337.48 186 V 157 Q 346.48 148 355.48 157 V 186 Z" fill="#e3c18f"/>
+<path d="M 338.83 198 H 354.15" stroke="#d3a9dc" stroke-width="2"/>
+<text x="346.48" y="218" fill="#f6eee1" font-size="12" text-anchor="middle">3</text>
+<path d="M 420.06 186 V 157 Q 429.06 148 438.06 157 V 186 Z" fill="#e3c18f"/>
+<path d="M 421.27 198 H 436.87" stroke="#d3a9dc" stroke-width="2"/>
+<text x="429.06" y="218" fill="#f6eee1" font-size="12" text-anchor="middle">4</text>
+<path d="M 512.47 186 V 157 Q 521.47 148 530.47 157 V 186 Z" fill="#e3c18f"/>
+<path d="M 513.53 198 H 529.44" stroke="#d3a9dc" stroke-width="2"/>
+<text x="521.47" y="218" fill="#f6eee1" font-size="12" text-anchor="middle">5</text>
+<path d="M 611.67 186 V 157 Q 620.67 148 629.67 157 V 186 Z" fill="#e3c18f"/>
+<path d="M 612.56 198 H 628.80" stroke="#d3a9dc" stroke-width="2"/>
+<text x="620.67" y="218" fill="#f6eee1" font-size="12" text-anchor="middle">6</text>
+<path d="M 707.35 186 V 157 Q 716.35 148 725.35 157 V 186 Z" fill="#e3c18f"/>
+<path d="M 708.08 198 H 724.65" stroke="#d3a9dc" stroke-width="2"/>
+<text x="716.35" y="218" fill="#f6eee1" font-size="12" text-anchor="middle">7</text>
+<line x1="102" y1="253" x2="798" y2="253" stroke="#4d6565"/>
+<text x="44" y="282" font-size="15" fill="#ffcd9d">7 huecos en la foto · 21/21 rayos sobre muro liso en cada constructor</text>
+<text x="44" y="307" font-size="13" fill="#a5b3b0">No se modelan el piso bajo, la campana ni la altura exacta de las ventanas.</text>
+</svg>
