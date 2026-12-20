@@ -72,6 +72,7 @@ const MATERIALS={
  dovelaNaves:{color:'#8d8980',roughness:.94},
  fileteCabecera:{color:'#b49a65',roughness:.84,metalness:.06},
  sombraClave:{color:'#63513b',roughness:.88},
+ rematePortadaEvangelio:{color:'#d5cdb8',roughness:.94},
  hierroFarol:{color:'#393c3b',roughness:.83,metalness:.16},
  vidrioFarol:{color:'#bdc2c0',roughness:.7},
  vidrioInterior:{color:'#ece0c7',roughness:.48,map:'vidrioInterior'},
@@ -658,7 +659,53 @@ function portal(b,K,{id,x,z,y=.12,yaw,w=3.5,h=4.8,archH=7.4,rings=4,period='medi
  if(id==='portada-sur')southPortalCorbels(b,K,{x,y,z,yaw,outerW,archH,rings});
  else for(const side of[-1,1]){const[xx,zz]=onFace(x,z,yaw,side*(outerW/2+.94),.32);b.box(k,xx,y+3.75,zz,.42,.48,.5);}
  const[dX,dZ]=onFace(x,z,yaw,0,-.30);doorLeaves(b,K,{id,x:dX,z:dZ,y,yaw,w:w-.08,h,finish});
- if(id==='portada-norte')northPortalRemnants(b,K,{x,y,z,yaw,w,h,archH});
+ if(id==='portada-norte'){
+  northPortalRemnants(b,K,{x,y,z,yaw,w,h,archH});
+  // Seen externally in the Joanbanjo (2011) and politronko (2025) views.
+  // Distinguish the narrow foot and wider crest from the tympanum canopy.
+  // The foot is angular and continues the archivolt's stone tone; the crown
+  // keeps the darker, uncarved silhouette. Proportions are interpretive.
+  const key=K(id,'mixed','rematePortadaEvangelio'),back=-.052;
+  const spring=y+archH+(rings-1)*.29+.105;
+  // Rise peaks at the centre of the shallow chevron moulding.
+  // Rows: v, half-span, front depth, rise and angular mix.
+  const rows=[[-.120,.103,.615,0,.92],[-.026,.111,.628,0,.96],
+   [.048,.122,.631,.010,.96],[.099,.140,.623,.060,.96],
+   [.130,.170,.640,.062,.96],[.158,.165,.624,.058,.88],
+   [.197,.121,.590,.048,.88],[.257,.121,.580,.018,.82],
+   [.305,.172,.603,.007,.38],[.325,.268,.632],[.415,.379,.624],[.552,.361,.622],
+   [.675,.289,.583],[.779,.192,.513],[.868,.113,.419],[.958,.050,.348],[1.010,.018,.284]];
+  const n=14,p=[];
+  const point=([v,w,f,rise=0,angular=0],a)=>{
+   const sin=Math.sin(a),cos=Math.cos(a);
+   if(!angular){
+    const [px,pz]=onFace(x,z,yaw,w*sin,back+(f-back)*(.5+.5*cos));
+    return[px,spring+v,pz];
+   }
+   const shape=(num,power)=>(1-angular)*num+angular*Math.sign(num)*Math.pow(Math.abs(num),power);
+   const u=shape(sin,.73),d=shape(cos,.47);
+   const [px,pz]=onFace(x,z,yaw,w*u,back+(f-back)*(.5+.5*d));
+   return[px,spring+v+rise*(1-Math.abs(u))*Math.max(0,cos),pz];
+  };
+  for(let j=1;j<rows.length;j++)for(let i=0;i<n;i++){
+   const a=TAU*i/n,c=TAU*(i+1)/n;
+   quad(p,point(rows[j-1],a),point(rows[j-1],c),point(rows[j],c),point(rows[j],a));
+  }
+  for(const [j,sign]of[[0,-1],[rows.length-1,1]]){
+   const f=rows[j],[px,pz]=onFace(x,z,yaw,0,(back+f[2])/2);
+   for(let i=0;i<n;i++)p.push(px,spring+f[0],pz,...point(f,(i+(sign<0?1:0))*TAU/n),...point(f,(i+(sign>0?1:0))*TAU/n));
+  }
+  b.raw(key,p);
+  // Preserve the original linear colour of the upper silhouette while the
+  // foot takes the stone tone of the existing archivolt. No image texture.
+  const colors=b.parts.get(key).c,rim=new THREE.Color('#d5cdb8'),crown=new THREE.Color('#aaa396').multiplyScalar(.94);
+  for(let i=0;i<colors.length;i+=3){
+   const t=THREE.MathUtils.smoothstep(p[i+1]-spring,.269,.325);
+   colors[i]=THREE.MathUtils.lerp(1,crown.r/rim.r,t);
+   colors[i+1]=THREE.MathUtils.lerp(1,crown.g/rim.g,t);
+   colors[i+2]=THREE.MathUtils.lerp(1,crown.b/rim.b,t);
+  }
+ }
 }
 function roof(b,k,{x0,x1,z0,z1,y0,y1}){
  const p=[];quad(p,[x0,y0,z0],[x1,y1,z0],[x1,y1,z1],[x0,y0,z1]);b.raw(k,p);
