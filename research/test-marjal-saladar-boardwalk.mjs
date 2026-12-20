@@ -294,7 +294,15 @@ assert.equal(normalDirections.size,2,'La cubierta alta debe tener dos faldones, 
 const sampleSE=roofTop(443,505)-roofGround;
 assert.ok(sampleSE>8.38&&sampleSE<10.01);
 
-close(roofTop(276,388)-roofGround,5);
+// The low western wing pitches toward the gallery. These samples are at
+// 24.0, 29.6 and 32.0 metres across the site, in the same transect of
+// the 1 m normalized ICV surface. Retain the distinct lower rear wing.
+close(roofTop(276,388)-roofGround,4.29554);
+const westInner=roofTop(300.469,426.417)-roofGround,westOuter=roofTop(255.195,382.206)-roofGround;
+assert.ok(westInner>3.5&&westInner<3.64&&westOuter>4.55&&westOuter<4.67);
+assert.ok(westOuter-westInner>.965);
+close(roofTop(410.529,301.7)-roofGround,4);
+assert.ok(roofTop(488.827,414.096)-roofGround>9.44,'El hastial alto llega a la crujía posterior');
 close(roofTop(398,343)-roofGround,5.5);
 // Approach the four photographed NE openings from the open patio. Within
 // an aperture the physical hit is the recessed glazing; beside it the hit

@@ -45,6 +45,7 @@ import {registerCoastHeritage,createCoastHeritage,coastEvidence,coastShape,coast
 import {createCoastEnvironment,createWaterMask} from './coast-environment.js';
 import {registerLandscapes,createLandscapeHeritage,landscapeEvidence,landscapeRegions,isLandscape,inLandscapeBounds,landscapeRoadExclusions} from './landscapes.js';
 import {prepareLandscape,landscapeDetail} from './landscape-detail.js';
+import {ceacvVisualClaims} from './territory-marjal-ceacv-claim.js';
 import {eraVisualClaim,senillarVisualClaim,fotgesVisualClaim} from './territory-marjal-era-claim.js';
 import {createLandscapeWaterMask,createLandscapeEnvironment} from './landscape-environment.js';
 import {registerPortHeritage,createPortHeritage,industrialEvidence,portShape,portMeshOptions,inPortBounds} from './port.js';
@@ -463,6 +464,10 @@ function applyRegionVisibility(){
  if(coastEnvironment){coastEnvironment.group.visible=activeRegion==='coast';coastEnvironment.vegetation.visible=visible('vegetation');coastEnvironment.invalidate();}
  for(const[region,land]of Object.entries(landscapes)){const active=region===activeRegion;if(land.terrain)land.terrain.group.visible=active;if(land.city){land.city.group.visible=active;land.city.buildings.visible=land.city.roads.visible=visible('city');land.city.vegetation.visible=visible('vegetation');}if(land.heritage){land.heritage.group.visible=active;for(const site of Object.values(land.heritage.sites)){site.currentGroup.visible=visible('monuments');if(site.vegetation)site.vegetation.visible=visible('vegetation');}}if(land.context)land.context.group.visible=active&&visible('monuments');if(land.environment){land.environment.group.visible=active;land.environment.invalidate();}}
  const marjal=landscapes.marjal,marjalModel=marjal?.heritage?.sites?.['marjal-moros']?.group;
+ if(marjal?.city?.fraresFallback){
+  const mounted=ceacvVisualClaims(marjalModel);
+  for(const [id,reserve] of marjal.city.fraresFallback)reserve.visible=!mounted.includes(id);
+ }
  if(marjal?.city?.eraFallback)marjal.city.eraFallback.visible=!eraVisualClaim(marjalModel);
  if(marjal?.city?.senillarFallback)marjal.city.senillarFallback.visible=!senillarVisualClaim(marjalModel);
  if(marjal?.city?.fotgesFallback)marjal.city.fotgesFallback.visible=!fotgesVisualClaim(marjalModel);

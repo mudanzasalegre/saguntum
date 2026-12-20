@@ -1,5 +1,7 @@
 # Marjal dels Moros · el frente largo y la espadaña de la Alqueria dels Frares
 
+> **Revisión posterior.** La fotografía de Vicent Soler i Alba permite colocar una espadaña aproximada junto al último vano. Los huecos inferiores que tapan las plantas se han interpretado. El [cuaderno de paisajes](../edificios/paisajes/README.md#la-alqueria-dels-frares) recoge el resultado actual. Se conserva debajo la prueba inicial.
+
 La visita a la Alqueria incorpora tres referencias de campo: una vista amplia del frente largo, la ficha de su espadaña y una toma de la pasarela del jardín. Sólo se enlazan: no se empaquetan fotografías externas ni se atribuyen edificios o accesos nuevos a estas imágenes.
 
 - [Vista de Toniagustí, marzo de 2026](https://s2.wklcdn.com/image_203/6119967/253200803/148932107.400x300.jpg), [itinerario y fecha](https://www.wikiloc.com/hiking-trails/grau-vell-zona-arqueologica-marjal-dels-moros-alqueria-dels-frares-sagunto-253200776). Se distinguen siete vanos bajo el alero, una ventana más baja con un pequeño tejadillo y la espadaña de un solo hueco hacia el extremo derecho de la imagen. Los árboles ocultan gran parte de la base; no se completa la serie de ventanas de abajo.

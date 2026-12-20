@@ -43,6 +43,7 @@ import {CRIST_REI_CONTACTS,cristReiContactWeight,drapeCristReiContact} from './s
 import {GILET_CONTACT_ANCHOR,giletContactWeight,drapeGiletContact,giletJunctionWeight,drapeGiletJunction} from './sagunto-gilet-contact.js';
 import {applyContextFinish} from './heritage-context-finish.js';
 import * as THREE from 'three';
+import {fraresReserveHeight} from './territory-marjal-ceacv-claim.js';
 import {shelterFor,shelterFrame} from './marjal-shelters.js';
 import {plantAtlas} from './planted-grove.js';
 import {roofCourse} from './roof-finish.js';
@@ -309,6 +310,22 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
     else measuredHeights++;
     h=Math.min(data.title?75:42,Math.max(2.5,h));
     if(b.kind==='ruins')h=2.5;
+    const alqueria=shelters&&fraresReserveHeight(b.id);
+    if(alqueria){
+      const shape=buffers(256),top=base+alqueria;
+      const roof=p.map(v=>[v.x,top,v.z]);
+      const low=p.map(v=>[v.x,(terrainHeightAt||heightAt)(v.x,v.z)-.48,v.z]);
+      for(const [a,c,d] of THREE.ShapeUtils.triangulateShape(p.map(v=>new THREE.Vector2(v.x,-v.z)),[])){
+        tri(shape,roof[a],roof[c],roof[d],color('#b78e66'));
+      }
+      for(let j=0;j<p.length;j++){
+        const k=(j+1)%p.length;
+        quad(shape,low[j],low[k],roof[k],roof[j],color('#dac6a4'));
+      }
+      shelters.set(b.id,{shape,name:'Alqueria dels Frares · '+b.id});
+      buildingGrid.add(box,{p},7);buildingCount++;outlines.add(b.id);
+      continue;
+    }
     // Resolve these mapped canopies before the regional height estimator.
     const hut=shelters&&!holes.length&&shelterFor(b,p,surface);
     if(hut){
@@ -522,6 +539,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
     const mesh=meshFrom(shed.shape,wallMat,shed.name+' · reserva urbana');
     buildings.add(mesh);return mesh;
   }
+  const fraresFallback=shelters?[...shelters.keys()].filter(fraresReserveHeight).map(key=>[key,fallbackReserve(key)]):null;
   const eraFallback=fallbackReserve('era'),senillarFallback=fallbackReserve('senillar'),fotgesFallback=fallbackReserve('fotges');
   if(brickWalls.p.length){
     const mesh=meshFrom(brickWalls,wallMat,'Caserío · fábrica · brick');
@@ -806,5 +824,5 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
     !roadGrid.get(x,z).some(s=>distanceSegment(x,z,s.a,s.b)<Math.max(.7,s.margin-1.6)),
     terrainHeightAt||heightAt);
   group.userData={source:data.buildingFootprintProvenance?'Edificación derivada de Dirección General del Catastro · calles © OpenStreetMap contributors':'© OpenStreetMap contributors · ODbL',description:'Plantas y trazados cartográficos; cubiertas, alturas no registradas y vegetación interpretativas.'};
-  return {group,buildings,roads,vegetation,avenues,eraFallback,senillarFallback,fotgesFallback,updateFacades,updateCanopy,castellMountHeight:castellMountTriangles.length?castellMountSampler(castellMountTriangles):null};
+  return {group,buildings,roads,vegetation,avenues,eraFallback,senillarFallback,fotgesFallback,fraresFallback,updateFacades,updateCanopy,castellMountHeight:castellMountTriangles.length?castellMountSampler(castellMountTriangles):null};
 }

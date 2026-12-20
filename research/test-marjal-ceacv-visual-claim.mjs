@@ -39,7 +39,7 @@ globalThis.fetch=async input=>{
 };
 const js=name=>import(new URL('js/'+name+'.js',dist));
 const [{createBuildings},{createHeritage},{footprintGrid,touchesFootprint},{project},{loadElevation,makeSampler},
- {ceacvVisualClaim},{heritageWorker},{releaseModel},{progressiveRoute},T]=await Promise.all([
+ {ceacvVisualClaim,ceacvVisualClaims},{heritageWorker},{releaseModel},{progressiveRoute},T]=await Promise.all([
  js('territory-stream'),js('territory-heritage'),js('territory-collision'),js('territory-coordinates'),
  js('territory-ground'),js('territory-marjal-ceacv-claim'),js('territory-heritage-loader'),
  js('territory-heritage-models'),js('atlas-render-policy'),import('three')
@@ -72,11 +72,14 @@ const baseline=canWalk();
 assert.deepEqual(baseline,{duplicate:false,sibling:false,neighbour:false,stop:true,exterior:true});
 const masked=(r,visual)=>heritage.isReplaced(r.id,r.x,r.z,r.rings,{visual});
 const asserts=[];
-function expectLocalMask(flag,label){
+const [middle,low]=[2,3].map(i=>'cat-002000100YJ39A_part'+i+'-0');
+assert.equal(rows.filter(n=>[middle,low,alias].includes(n.id)).length,3);
+function expectLocalMask(flag,label,ne=flag,so=flag){
  assert.equal(masked(row,true),flag,label);
  assert.equal(masked(row,false),false,label+' / collider');
  for(const neighbour of rows.filter(r=>r.id!==alias)){
-  assert.equal(masked(neighbour,true),false,neighbour.id+' / '+label);
+  const visible=neighbour.id===middle?ne:neighbour.id===low?so:false;
+  assert.equal(masked(neighbour,true),visible,neighbour.id+' / '+label);
   assert.equal(masked(neighbour,false),false,neighbour.id+' / '+label);
  }
  assert.equal(heritage.isReplaced('cat-002000100YJ39A_part1-00',row.x,row.z,row.rings),false);
@@ -101,7 +104,7 @@ const barrier=heritage.walkBarriers;
 wall.visible=false;
 heritage.setVisitStop(site,'era',entry);
 assert.equal(heritage.stats.visit.stop,'era');
-expectLocalMask(false,'Testero no dibujado');
+expectLocalMask(false,'Testero no dibujado',true,true);
 wall.visible=true;
 heritage.setVisitStop(site,'ceacv',entry);
 assert.equal(heritage.stats.visit.stop,'ceacv');
@@ -130,6 +133,13 @@ globalThis.Worker=class {postMessage(msg){if(msg.id)queueMicrotask(()=>this.onme
 const worker=heritageWorker(grids);
 const unpacked=await worker.load(site);
 assert.equal(ceacvVisualClaim(unpacked.group),alias);
+assert.deepEqual(ceacvVisualClaims(unpacked.group),[alias,middle,low]);
+const so=unpacked.group.getObjectByName('Alqueria dels Frares · so');so.visible=false;
+assert.deepEqual(ceacvVisualClaims(unpacked.group),[alias,middle]);
+so.visible=true;
+const ne=unpacked.group.getObjectByName('Alqueria dels Frares · ne');ne.visible=false;
+assert.deepEqual(ceacvVisualClaims(unpacked.group),[alias]);
+ne.visible=true;
 const sw=unpacked.group.getObjectByName(testero);sw.visible=false;
 assert.equal(ceacvVisualClaim(unpacked.group),null);
 releaseModel(unpacked.group);worker.dispose();

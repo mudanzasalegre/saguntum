@@ -1,4 +1,4 @@
-import * as T from 'three';
+import * as T from '../assets/vendor/three.core.js';
 
 // Architectural drawing in a local right / up / outward frame. Absolute
 // vertices use either the Atlas projection or the Simulator's UTM grid.
