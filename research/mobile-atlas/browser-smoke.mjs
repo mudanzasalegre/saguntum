@@ -8,12 +8,11 @@ import {atlasArea,atlasPlaceIds} from '../../dist/js/atlas-order.js';
 const base=process.argv[2]||'http://127.0.0.1:8000/';
 const browser=await chromium.launch({headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const townIds=atlasPlaceIds.filter(id=>atlasArea({id}).id==='sagunto').sort();
-async function assertTown(page,full=false){
+async function assertTown(page){
  const {native,street}=await page.evaluate(()=>({
   native:window.atlasStatus.nativePlaces,street:window.atlasStatus.streetPlaces
  }));
  assert.deepEqual([...native,...street].sort(),townIds,'missing or duplicated place before opening a visit');
- if(full)assert.deepEqual([...native].sort(),townIds,'tablet must keep the original regional models');
 }
 async function assertDiagnosticStop(page,place,stop){
  const diagnostic=await page.evaluate(async()=>(await import('./js/atlas-diagnostic.js')).atlasDiagnostic());
@@ -43,7 +42,7 @@ try{
  const phone=devices['iPhone 13'],android=devices['Pixel 7'],ipad=devices['iPad Pro 11 landscape'];
  assert(ipad,'Playwright iPad profile missing');
  const mini={...phone,viewport:{width:375,height:812},screen:{width:375,height:812}};
- await check('iPhone 13 mini · interrupted startup returns to the editorial plan',mini,true,'#castle/almenara','',async page=>{
+ await check('iPhone 13 mini · unavailable WebGL keeps the editorial plan',mini,true,'#castle/almenara','',async page=>{
   await page.waitForFunction(()=>window.atlasStatus?.mode==='2d'&&window.atlasStatus.stop==='almenara',null,{timeout:120000});
   assert.equal(new URL(page.url()).searchParams.get('vista'),'plano');
   assert.equal(await page.locator('#editorial').count(),1);
@@ -76,6 +75,19 @@ try{
    const nativeResources=()=>performance.getEntriesByType('resource').map(r=>r.name);
    const home=await page.evaluate(nativeResources);
    assert(!home.some(n=>/\/domus-context\.json(\.gz)?$/.test(n)||/\/barrio-plan\.json(\.gz)?$/.test(n)||n.endsWith('/mobile-atlas.js')||n.endsWith('/territory.js')||/\/mobile\/[^/]+\.mesh(\?|$)/.test(n)));
+   const builds=()=>page.evaluate(()=>atlasStatus.memoryPolicy.modelBuilds);
+   const first=await builds();
+   for(const place of ['theatre','atlas']){
+    await page.evaluate(id=>location.hash=id,place);
+    await rendered(place==='atlas'?'overview':place);
+    assert.equal(await builds(),first);
+   }
+   for(const place of ['santa-maria','plaza-mayor','santa-maria','atlas']){
+    await page.evaluate(id=>location.hash=id,place);
+    await rendered(place==='atlas'?'overview':place);
+    assert.equal(await builds(),first+1);
+    await assertTown(page);
+   }
    await page.evaluate(()=>location.hash='castle/almenara');await rendered('castle');
    assert.equal(await page.evaluate(()=>!!window.atlasStatus.castle.geometry),true);
    await assertDiagnosticStop(page,'castle','almenara');
@@ -93,7 +105,9 @@ try{
     assert.equal(new URL(page.url()).hash,'#castle/almenara');
     assert.equal(new URL(page.url()).searchParams.get('atlas3d'),new URLSearchParams(query).get('atlas3d'));
     await assertDiagnosticStop(page,'castle','almenara');
-    await assertTown(page,profile===ipad);
+    await assertTown(page);
+    assert(await page.evaluate(()=>atlasStatus.nativePlaces.includes('castle')));
+    if(profile===ipad)assert(await page.evaluate(()=>atlasStatus.streetPlaces.length>0),'safe tablet bounds simultaneous visits');
     assert.equal(await page.evaluate(()=>window.atlasStatus.places),atlasPlaceIds.length);
     assert.equal(await page.evaluate(()=>window.atlasStatus.graphics.mobile),true);
     assert.equal(await page.evaluate(()=>window.atlasStatus.memoryPolicy.maximumBuiltRegions),1);

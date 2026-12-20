@@ -3,17 +3,18 @@ export function atlasProfile({width=1,height=1,dpr=1,coarse=false,memory,threads
  const mobile=coarse||Math.min(width,height)<=760;
  const constrained=(Number.isFinite(memory)&&memory<=4)||(Number.isFinite(threads)&&threads<=4)||maxTextureSize<4096;
  const tablet=coarse&&Math.min(width,height)>=600;
- // The framebuffer budget is independent of model and texture memory. A
- // wide desktop can draw 3840 × 2160 at 1:1, and phones keep their old cap.
+ // Budget pixels separately from model memory. A small Retina screen can
+ // reach native resolution without allocating a tablet-sized framebuffer.
  let maxPixels=8294400,maxRatio=2;
  if(mobile){
-  maxPixels=tablet?4400000:2300000;
-  if(constrained){maxPixels=1450000;maxRatio=1.45;}
+  maxPixels=tablet?(constrained?3200000:4400000):(constrained?2250000:3000000);
+  maxRatio=tablet?2:3;
+  if((Number.isFinite(memory)&&memory<=2)||maxTextureSize<4096)maxPixels=1450000;
  }else if(constrained){maxPixels=4400000;maxRatio=1.6;}
- if(safe){maxPixels=750000;maxRatio=1;}
+ if(safe){maxPixels=mobile?1200000:750000;maxRatio=mobile?2:1;}
  const ceiling=Math.min(Math.max(.1,dpr),maxRatio,Math.sqrt(maxPixels/Math.max(1,width*height)));
- const initialRatio=Math.min(ceiling,safe?.8:mobile?(tablet&&!constrained?1.35:1):1.6);
- const minRatio=Math.min(ceiling,.55);
+ const initialRatio=Math.min(ceiling,safe?1:mobile?(tablet?1.35:constrained?1.5:1.75):1.6);
+ const minRatio=Math.min(ceiling,mobile?.85:.55);
  const textureSize=Math.max(1,Math.min(maxTextureSize,safe?1024:mobile?(Number.isFinite(memory)&&memory>=6&&!constrained?4096:2048):4096));
  const shadowSize=Math.min(maxTextureSize,safe?512:mobile?1024:2048);
  return {mobile,constrained,safe,maxPixels,ceiling,initialRatio,minRatio,textureSize,shadowSize,shadows:!safe,concurrency:safe?2:mobile?4:8};

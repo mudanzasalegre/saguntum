@@ -2,7 +2,7 @@ import {readAtlasDocument} from './atlas-runtime-json.js';
 import * as THREE from 'three';
 import {atlasProfile,contextAttempts,nextAtlasRatio,boundedMap} from './atlas-render-policy.js';
 import {atlasSafeMode,startingBackend} from './render-session.js';
-const options=()=>({width:innerWidth,height:innerHeight,dpr:devicePixelRatio,coarse:matchMedia('(pointer:coarse), (any-pointer:coarse)').matches,memory:navigator.deviceMemory,threads:navigator.hardwareConcurrency,safe:atlasSafeMode()});
+const options=()=>({width:innerWidth,height:innerHeight,dpr:devicePixelRatio,coarse:navigator.maxTouchPoints>0||matchMedia('(pointer:coarse), (any-pointer:coarse)').matches,memory:navigator.deviceMemory,threads:navigator.hardwareConcurrency,safe:atlasSafeMode()});
 export const deviceProfile=()=>atlasProfile(options());
 export const loadAtlasFiles=names=>boundedMap(names,deviceProfile().concurrency,readAtlasDocument);
 export function openAtlasRenderer(){
@@ -54,7 +54,7 @@ export function atlasResolution(renderer){
   // Inspect fine details at rest even when CPU-heavy navigation had to use
   // a smaller buffer. Only sustained severe load backs off the still image.
   else if(slow>=2){
-   stillRatio=Math.max(Math.min(profile.ceiling,1),stillRatio*.85);slow=0;
+   stillRatio=Math.max(Math.min(profile.ceiling,profile.mobile?1.75:1),stillRatio*.85);slow=0;
   }else if(stable>=3){stillRatio=Math.min(profile.ceiling,stillRatio+.12);}
   if(stable>=3)stable=0;
   started=now;frames=0;
@@ -70,7 +70,7 @@ export function atlasResolution(renderer){
   },
   tick(now,camera){
    // Switching tabs and building another visit can interrupt the frame clock.
-   if(lastFrame!==null&&now-lastFrame>1200)reset();
+   if(lastFrame!==null&&now-lastFrame>1200)clearSample();
    const moved=lastMotion===null||camera.position.distanceToSquared(position)>.000004||
     1-Math.abs(camera.quaternion.dot(orientation))>1e-10||Math.abs(camera.fov-fov)>.002;
    if(moved){lastMotion=now;position.copy(camera.position);orientation.copy(camera.quaternion);fov=camera.fov;}

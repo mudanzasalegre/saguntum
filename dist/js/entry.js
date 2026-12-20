@@ -1,8 +1,10 @@
 import {startRenderSession,wantsPlan,retry3D,atlasSafeMode,chooseAtlasProfile,chooseProgressiveAtlas,recoverAtlas3D,goToPlan} from './render-session.js';
 import {atlasEngine,atlasLink} from './atlas-render-policy.js';
 import {attachAtlasDiagnostic,noteAtlasFailure} from './atlas-diagnostic.js';
-import {useMobileAtlas,mobileAtlasUrl,phoneScreen} from './mobile-entry-policy.js';
+import {useMobileAtlas,mobileAtlasUrl,stageVisits} from './mobile-entry-policy.js';
 const mobileBoot=useMobileAtlas();
+// Recovery may change the selected engine. Resolve it before preloading any data.
+if(!mobileBoot)startRenderSession();
 // Keep the individually editable modules on a local HTTP server. The published
 // edition sends the same constructors together, without waterfall requests.
 const modules=new URL(location.href).searchParams.get('modules');
@@ -21,7 +23,7 @@ if(packedAtlas&&!mobileBoot&&atlasEngine(location.href)==='atlas'){
    preload('../assets/data/cartography.json',true);
    preload('../assets/data/elevation.json',true);
   }
-  const phone=phoneScreen();
+  const phone=stageVisits();
   const touch=matchMedia('(pointer:coarse), (any-pointer:coarse)').matches;
   import('./atlas-opening.js').then(api=>api.beginOpening(phone,phone||touch?4:8)).catch(()=>{});
  }
@@ -38,7 +40,6 @@ if(mobileBoot){
  openEditorialAtlas();
 }
 function openEditorialAtlas(){
-startRenderSession();
 // Each reading of the atlas owns the single WebGL context of its document.
 // A full transition also releases GPU resources on memory-constrained Safari.
 const engine=atlasEngine(location.href),simulator=engine==='simulator',progressive=engine==='progressive';

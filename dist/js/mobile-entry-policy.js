@@ -6,6 +6,12 @@ export function phoneScreen(){
  return isPhone({touch:navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches,
   shortSide:Math.min(screen.width||innerWidth,screen.height||innerHeight,Math.max(innerWidth,innerHeight))});
 }
+// Touch tablets keep their own layout. Stage the 3D visits on memory-limited
+// devices, including WebKit where deviceMemory is deliberately unavailable.
+export function stageVisits(safe=false){
+ const touch=navigator.maxTouchPoints>0||matchMedia('(any-pointer:coarse)').matches;
+ return phoneScreen()||touch&&(safe||!navigator.deviceMemory||navigator.deviceMemory<=4||navigator.hardwareConcurrency<=4);
+}
 // v57 shared ?vista=movil as the normal phone link. It now opens the editorial Atlas.
 export function mobileAtlasUrl(href){
  const url=new URL(href);

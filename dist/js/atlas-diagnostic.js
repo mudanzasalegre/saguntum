@@ -2,14 +2,14 @@
 const key='saguntum-atlas-diagnostics-v56';
 let events=[];
 try{const old=JSON.parse(sessionStorage.getItem(key)||'[]');if(Array.isArray(old))events=old.slice(-7);}catch{}
-export function noteAtlasFailure(stage,reason){
- events.push({stage:String(stage).slice(0,80),reason:String(reason?.message||reason||'Sin detalle').slice(0,240)});events=events.slice(-8);
+export function noteAtlasFailure(stage,reason,detail){
+ events.push({stage:String(stage).slice(0,80),reason:String(reason?.message||reason||'Sin detalle').slice(0,240),...detail});events=events.slice(-8);
  try{sessionStorage.setItem(key,JSON.stringify(events));}catch{}
 }
 export function atlasDiagnostic(){
  const atlas=window.atlasStatus,territory=window.territoryStatus,active=atlas||territory;
  const g=active?.graphics||{};
- return {release:'59',presentation:active?.presentation||'atlas',mode:active?.mode||'inicio',ready:!!active?.ready,place:active?.selected||null,stop:active?.stop??null,
+ return {release:document.documentElement.dataset.atlasRelease,presentation:active?.presentation||'atlas',mode:active?.mode||'inicio',ready:!!active?.ready,place:active?.selected||null,stop:active?.stop??null,
   viewport:[innerWidth,innerHeight],dpr:devicePixelRatio,touch:matchMedia('(any-pointer:coarse)').matches,deviceMemory:navigator.deviceMemory??null,threads:navigator.hardwareConcurrency??null,
   graphics:{backend:g.backend||atlas?.renderer||null,profile:g.profile??null,resolution:g.mode??null,bufferWidth:g.bufferWidth??null,bufferHeight:g.bufferHeight??null,pixelRatio:g.pixelRatio??territory?.pixelRatio??null,textureLimit:g.textureLimit??g.limits?.maxTextureDimension2D??null,geometries:g.geometries??territory?.geometries??null,textures:g.textures??territory?.textures??null,triangles:g.triangleCount??territory?.triangles??null,fps:g.fpsSample??null,frameMs:territory?.frameMs??null,orthoWarning:g.orthoWarning??null,reason:g.fallbackReason??active?.reason??null},
   events:[...events]};

@@ -7,7 +7,7 @@ function harness(href,entries={},phone=false){
  let current=new URL(href),now=0;const store=new Map(Object.entries(entries)),replaces=[],issues=[];
  const context={atlasEngine,atlasLink,atlasRecoveryLink,noteAtlasFailure:(...x)=>issues.push(x),URL,Date,console:{warn(){}},performance:{now:()=>now},window:{addEventListener(){}},sessionStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},location:{get href(){return current.href},get pathname(){return current.pathname},replace(v){current=new URL(v,current);replaces.push(current.href);},reload(){replaces.push(current.href);}},history:{state:null,replaceState(_,__,v){current=new URL(v,current);}}};
  if(phone){context.screen={};context.phoneScreen=()=>true;}
- const api=vm.runInNewContext(source+'\n({startRenderSession,startingBackend,markRendered,goToPlan,recoverAtlas3D,retry3D,chooseProgressiveAtlas,wantsPlan})',context);
+ const api=vm.runInNewContext(source+'\n({startRenderSession,startingBackend,armAtlasVisit,markRendered,goToPlan,recoverAtlas3D,retry3D,chooseProgressiveAtlas,wantsPlan})',context);
  return {api,store,replaces,issues,get url(){return current},time(t){now=t}};
 }
 const origin='https://example.org/',route=origin+'#castle/almenara';
@@ -22,6 +22,22 @@ h=harness(atlasLink(route,'progressive'),{'saguntum-atlas-progressive-start-v1':
 h=harness(atlasLink(route,'progressive'),{'saguntum-atlas-progressive-start-v1':crash('/#atlas-progressive',false,'webgpu')});h.api.startRenderSession();assert(h.store.has('saguntum-renderer-failure-v4'));assert(!h.api.wantsPlan());
 h=harness(origin+'#simulador/castle/almenara',{'saguntum-render-start-v1':crash('/#simulador',false,'webgpu')});h.api.startRenderSession();assert(h.store.has('saguntum-renderer-failure-v4'));assert(!h.api.wantsPlan());
 h=harness(route);h.api.startRenderSession();h.api.markRendered();h.time(10001);h.api.markRendered();assert(!h.store.has('saguntum-atlas-render-start-v2'));
-h=harness(route,{'saguntum-atlas-render-start-v2':crash('/#atlas-document')},true);h.api.startRenderSession();assert.equal(h.url.searchParams.get('vista'),'plano');assert.equal(h.url.hash,'#castle/almenara');
-h=harness(route,{},true);h.api.startRenderSession();h.api.recoverAtlas3D('lost');assert.equal(h.url.searchParams.get('vista'),'plano');assert.equal(atlasEngine(h.url.href),'atlas');
-console.log('PASS: 12 recovery and session scenarios (mock browser, no GPU).');
+h=harness(route,{'saguntum-atlas-render-start-v2':crash('/#atlas-document')},true);h.api.startRenderSession();
+assert.equal(h.url.searchParams.get('atlas3d'),'seguro');assert.equal(h.url.hash,'#castle/almenara');assert.equal(h.replaces.length,0);
+const key='saguntum-atlas-render-start-v2';
+h=harness(origin+'#santa-maria',{},true);h.api.startRenderSession();h.api.armAtlasVisit('santa-maria');
+h.api.markRendered({domElement:{width:562,height:996}});
+const state=JSON.parse(h.store.get(key));
+assert.equal(state.visit,'santa-maria');assert.deepEqual(state.frame,[562,996]);
+h=harness(h.url.href,{[key]:JSON.stringify(state)},true);h.api.startRenderSession();
+assert.equal(h.url.href,origin+'?atlas3d=seguro#santa-maria');
+assert.equal(h.issues[0][2].visit,'santa-maria');
+h=harness(h.url.href,Object.fromEntries(h.store),true);h.api.startRenderSession();
+assert.equal(h.url.href,origin+'?atlas3d=progresivo#santa-maria');
+h=harness(h.url.href,Object.fromEntries(h.store),true);h.api.startRenderSession();
+assert(h.api.wantsPlan());assert.equal(h.url.hash,'#santa-maria');
+h=harness(route,{},true);h.api.startRenderSession();h.api.recoverAtlas3D('lost');assert.equal(h.url.searchParams.get('atlas3d'),'seguro');
+h=harness(route,{},true);h.api.startRenderSession();h.api.recoverAtlas3D('no context',{unavailable:true});assert(h.api.wantsPlan());
+h=harness(origin+'?vista=plano#theatre',{[key]:crash('/#atlas-document')},true);h.api.startRenderSession();
+assert(h.api.wantsPlan());assert(!h.store.has(key));h.api.retry3D();assert.equal(h.url.href,origin+'?atlas3d=seguro#theatre');
+console.log('PASS: sessions, explicit plans, interrupted visits and bounded 3D recovery.');

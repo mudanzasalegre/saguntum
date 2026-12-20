@@ -1,6 +1,9 @@
 /* Shared between the editorial Atlas and the continuous territory. */
 #sectors-button { color:var(--atlas-accent); }
 #sectors-button span { display:block; }
+@media (max-width: 480px) {
+  body.detail-mode .view-toolbar #sectors-button span {display:none}
+}
 :is(.sector-browser,section:where(#sector-strip)) {
   font:500 14px/1.45 var(--sans); color:var(--atlas-text);
   background:var(--atlas-surface); border:1px solid var(--atlas-border);

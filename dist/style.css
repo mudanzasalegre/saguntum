@@ -600,6 +600,27 @@ details.castle-sources .castle-source { margin: 0 0 10px; }
   box-shadow:0 0 0 2px var(--atlas-glass),0 2px 6px #102e3788;
 }
 .compact-pins .hotspot:after {height:13px;bottom:-6px;}
+/* The Castle pointer ends on the hill at every zoom, including short screens. */
+#hotspots:not(.compact-pins) #spot-castle::after {height:20px;bottom:-21px}
+/* Keep the last presented frame while changing a local model. */
+#loading.visit-loading {
+  justify-content:flex-end;
+  padding:0 12px max(16vh,calc(92px + env(safe-area-inset-bottom)));
+  background:transparent;
+  transition:opacity .2s,visibility .2s;
+}
+#loading.visit-loading > :not(#loading-status) {display:none}
+#loading.visit-loading #loading-status {
+  max-width:min(100%,26rem);
+  color:var(--atlas-text);
+  background:var(--atlas-surface-raised);
+  border:1px solid var(--atlas-border-strong);
+  border-radius:8px;
+  box-shadow:0 4px 18px #0003;
+  padding:12px 18px;
+  text-align:center;
+  font:500 14px/1.35 system-ui,sans-serif;
+}
 .compact-pins .hotspot>span:last-child {
   display:none;position:absolute;left:100%;top:50%;transform:translateY(-50%);
   max-width:min(36vw,240px);padding:8px 11px;background:var(--atlas-glass);
