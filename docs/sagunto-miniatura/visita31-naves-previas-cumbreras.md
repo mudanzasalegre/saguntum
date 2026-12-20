@@ -1,0 +1,14 @@
+# Visita 31 · Las dos cubiertas antes de la nave blanca
+
+Al mirar desde el paseo hacia el recinto portuario, antes de la cubierta blanca se ven dos naves de unos 70 m, separadas por un paso portuario. Las [ortofotos ICV 2024 y 2025](visita31-paseo-pantalan-pergolas.md#fuentes-primarias) separan los dos faldones y la cumbrera de cada huella. La [aérea de COMSA de obra terminada](https://www.comsa.com/wp-content/uploads/DJI_0464.jpg) y la [foto municipal IMG 4459 de la apertura del 19.07.2024](https://aytosagunto.es/media/x0qpgoj0/img_4459-c.jpg) ayudan a identificar esta pareja entre la nave blanca y la nave larga más próxima a la glorieta. No se asigna un uso a ninguna nave.
+
+La [malla I3S del ICV de 2025](https://gvagis.icv.gva.es/server/rest/services/Malla3D_Norte/SceneServer/layers/0), teselas 33704, 33705 y 33978, se lee sobre ventanas centrales en el eje del paseo: s=−120…−65 y s=−43…16. Los sondeos de tres controles por faldón y dos mitades longitudinales muestran dos planos con inclinaciones semejantes en cada nave. En las medianas de cada ventana, los planos se encuentran cerca de c=38,0 y c=37,6 m, z=14,05 y 13,64 m (EGM2008). Los patios adyacentes dan medianas entre 3,05 y 3,37 m. La arista mediana de la malla en el recorte es 2,23 m. La cota relativa se redondea para el visor; no es una medición de fachada, puertas, encuentros de cubierta o cimientos.
+
+| Parte catastral | Cadena aproximada en planta | Canto de cubierta anterior | Perfil interpretado: alero playa / cumbrera / alero puerto (m sobre suelo de la maqueta) |
+| --- | --- | ---: | --- |
+| `cat-8526165YJ3982N_part1-0` | −126,4…−55,9 m | 1,4 m | 8,5 / 10,8 / 8,3 |
+| `cat-8526165YJ3982N_part2-0` | −47,4…22,9 m | 1,4 m | 8,4 / 10,5 / 8,0 |
+
+Se ajustan los dos faldones, los hastiales y el encuentro con los remates ya dibujados, conservando las huellas, la base de las fachadas, las demás naves, los colores y el tránsito. No se añaden triángulos, interiores, accesos al recinto portuario ni dos versiones históricas de estos edificios modernos. Pruebas CPU en la base `a175bda`: quince puntos de cubierta por nave antes y después de volver a muestrear el terreno en pendiente; posiciones, normales y UV de las demás partes coinciden byte a byte. [Antes y después en Atlas y Simulador](visita31-naves-previas-cumbreras-visores.webp), cuatro sesiones A/B y dos en plano en WebKit emulado. No se redistribuye la malla ni las fotografías.
+
+Con el terreno distribuido, las mallas de los dos perfiles coinciden entre el constructor local y el de segundo plano. De 12.937 segmentos internos de colisión, 75 se recalculan sólo tras el cerramiento de las naves. [Control numérico](visita31-naves-previas-cumbreras-qa.json): los 98.649 sondeos de la zona pública dan la misma decisión de paso; tres sondeos puntuales cambian junto a dos paredes en el recinto portuario. No se habilita ningún acceso. El ensayo no mide cotas sobre el terreno ni valida Safari físico.

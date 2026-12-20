@@ -1,0 +1,175 @@
+{
+  "mode": "narrow",
+  "d": {
+    "Pantalán · contexto · buildings · concrete": {
+      "old": [
+        60,
+        426
+      ],
+      "new": [
+        60,
+        426
+      ],
+      "diff": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "localMatch": true
+    },
+    "Pantalán · contexto · buildings · roof": {
+      "old": [
+        24,
+        153
+      ],
+      "new": [
+        24,
+        153
+      ],
+      "diff": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "localMatch": true
+    },
+    "Pantalán · contexto · surfaces · asphalt": {
+      "old": [
+        0,
+        91971
+      ],
+      "new": [
+        0,
+        91971
+      ],
+      "diff": [],
+      "localMatch": true
+    },
+    "Pantalán · contexto · surfaces · paving": {
+      "old": [
+        0,
+        20043
+      ],
+      "new": [
+        0,
+        20043
+      ],
+      "diff": [],
+      "localMatch": true
+    },
+    "Pantalán · contexto · details · metal": {
+      "old": [
+        7452,
+        15588
+      ],
+      "new": [
+        7452,
+        15588
+      ],
+      "diff": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "localMatch": true
+    },
+    "Pantalán · contexto · details · concrete": {
+      "old": [
+        72,
+        106740
+      ],
+      "new": [
+        72,
+        106740
+      ],
+      "diff": [],
+      "localMatch": true
+    },
+    "Pantalán · contexto · vegetation · wood": {
+      "old": [
+        0,
+        720
+      ],
+      "new": [
+        0,
+        720
+      ],
+      "diff": [],
+      "localMatch": true
+    },
+    "Pantalán · contexto · vegetation · leaf": {
+      "old": [
+        0,
+        10080
+      ],
+      "new": [
+        0,
+        10080
+      ],
+      "diff": [],
+      "localMatch": true
+    }
+  },
+  "barriers": {
+    "old": 12937,
+    "new": 12937,
+    "oldOnly": 75,
+    "newOnly": 75,
+    "extent": [
+      -126.34736230441902,
+      22.873326076074925,
+      25.381246388632043,
+      51.42938263427506
+    ]
+  },
+  "counts": {
+    "public": {
+      "N": 98649,
+      "delta": 0
+    },
+    "shed": {
+      "N": 115425,
+      "delta": 3
+    }
+  },
+  "changedSamples": [
+    {
+      "s": -87.24999999999991,
+      "c": 26.599999999999994,
+      "y": 3.919743554081498,
+      "world": {
+        "x": 9201.013837615763,
+        "z": 1855.9871777040748
+      },
+      "baseSafe": false,
+      "nextSafe": true
+    },
+    {
+      "s": -87.24999999999991,
+      "c": 26.599999999999994,
+      "y": 4.4197435540814975,
+      "world": {
+        "x": 9201.013837615763,
+        "z": 1855.9871777040748
+      },
+      "baseSafe": false,
+      "nextSafe": true
+    },
+    {
+      "s": 1.790000000000231,
+      "c": 25.2,
+      "y": 5.597803221241207,
+      "world": {
+        "x": 9279.466427700045,
+        "z": 1898.2967203540202
+      },
+      "baseSafe": false,
+      "nextSafe": true
+    }
+  ],
+  "loadLog": [
+    "file:///workspace/scratch/5ca5d862cbe5/saguntum-root-check/dist/js/pantalan-context.js"
+  ],
+  "nonContextGeometryIdentical": true,
+  "publicMeshClaimsAndReliefUnchanged": true
+}
