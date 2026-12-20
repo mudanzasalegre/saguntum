@@ -666,7 +666,11 @@ function promenade({heightAt,project,site,data,f,resources}){
  // APV's opening aerial and both ICV flights leave exposed sand in front
  // of the calisthenics group. Do not scatter boulders through this core.
  current.tag('escollera','entorno');for(let i=0;i<770;i++){const s=-5+rand(i+22)*483;const c=cc(s)-14-rand(i+840)*8,r=.55+rand(i+23)*1.0;
-  if((s>=8&&s<=32&&c>=-24&&c<=-14.5)||nearShoreSteps(s,c,r))continue;const p=f.point(s,0,c),base=Math.max(-.25,Math.min(3.8,heightAt(p.x,p.z)));current.ball('rock',s,base+.2,c,r,.78+rand(i)*.3,[1.5,.7,1.15]);}
+  // The adjoining sand seen in both ICV flights continues seaward of
+  // the calisthenics core, before the first fixed riprap. Keep a margin
+  // from that toe and from the deck; this does not add a path or equipment.
+  const exposedSandAfterCalisthenics=s>=36&&s<=62&&c>=-24&&c<=-18;
+  if((s>=8&&s<=32&&c>=-24&&c<=-14.5)||exposedSandAfterCalisthenics||nearShoreSteps(s,c,r))continue;const p=f.point(s,0,c),base=Math.max(-.25,Math.min(3.8,heightAt(p.x,p.z)));current.ball('rock',s,base+.2,c,r,.78+rand(i)*.3,[1.5,.7,1.15]);}
  // Port enclosure south of the cycleway; no invented port access.
  current.tag('cerramiento','entorno');for(let s=-120;s<400;s+=3){const y=2.7,z=13.8;current.box('edge',s,y-.15,z,3,.3,.28);current.box('rail',s,y+.85,z,.055,1.7,.055);for(const h of [.12,.95,1.7])current.box('rail',s+1.5,y+h,z,3,.025,.025);if(s>=24&&s+3<=93){
    // Visible example in the photographed central port frontage. A simplified
