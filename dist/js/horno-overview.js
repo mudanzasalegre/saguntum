@@ -72,6 +72,12 @@ export function hornoOverview({place,heightAt,maskRing,frame}){
  lips.forEach(([y,r],i)=>rims.setMatrixAt(i,new THREE.Matrix4()
   .makeScale(r,y===24.9?.24:.08,r).setPosition(0,y-.045,0)));
  rims.computeBoundingSphere();group.add(rims);
+ // Preserve the main air ring below the maintenance tiers. These are the
+ // detailed model's local dimensions, with no small outlets or access geometry.
+ const airRing=new THREE.TorusGeometry(6,.43,6,24);
+ airRing.rotateX(-Math.PI/2);airRing.translate(0,9.20,0);
+ const air=new THREE.Mesh(airRing,material(0xb4bebd));
+ air.name='Tubo anular de aire · silueta';group.add(air);
  // The detail constructor rotates in the older drawing grid before
  // projecting to UTM. Register the extended skip in that exact local
  // frame as well, or the end of the incline slides sideways.
