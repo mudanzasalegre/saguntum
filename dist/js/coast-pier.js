@@ -598,7 +598,16 @@ function promenade({heightAt,project,site,data,f,resources}){
  current.tag('escollera','entorno');for(let i=0;i<770;i++){const s=-5+rand(i+22)*483;const c=cc(s)-14-rand(i+840)*8,r=.55+rand(i+23)*1.0;
   if((s>=8&&s<=32&&c>=-24&&c<=-14.5)||nearShoreSteps(s,c,r))continue;const p=f.point(s,0,c),base=Math.max(-.25,Math.min(3.8,heightAt(p.x,p.z)));current.ball('rock',s,base+.2,c,r,.78+rand(i)*.3,[1.5,.7,1.15]);}
  // Port enclosure south of the cycleway; no invented port access.
- current.tag('cerramiento','entorno');for(let s=-120;s<400;s+=3){const y=2.7,z=13.8;current.box('edge',s,y-.15,z,3,.3,.28);current.box('rail',s,y+.85,z,.055,1.7,.055);for(const h of [.12,.95,1.7])current.box('rail',s+1.5,y+h,z,3,.025,.025);for(let j=0;j<5;j++)current.beam('rail',[s+j*.6,y,z],[s+j*.6+.6,y+1.7,z],.012,.012);}
+ current.tag('cerramiento','entorno');for(let s=-120;s<400;s+=3){const y=2.7,z=13.8;current.box('edge',s,y-.15,z,3,.3,.28);current.box('rail',s,y+.85,z,.055,1.7,.055);for(const h of [.12,.95,1.7])current.box('rail',s+1.5,y+h,z,3,.025,.025);if(s>=24&&s+3<=93){
+   // Visible example in the photographed central port frontage. A simplified
+   // grid, not a reconstruction of mesh apertures, attachment or security.
+   const position=[],indices=[],wire=(left,bottom,right,top)=>{
+    const i=position.length/3;position.push(left,bottom,z,right,bottom,z,right,top,z,left,top,z);indices.push(i,i+1,i+2,i,i+2,i+3);
+   };
+   for(let j=1;j<25;j++){const x=s+3*j/25,w=.007;wire(x-w,y,x+w,y+1.7);}
+   for(let j=1;j<=4;j++){const h=y+1.7*j/5,w=.006;wire(s,h-w,s+3,h+w);}
+   const grid=new THREE.BufferGeometry();grid.setAttribute('position',new THREE.Float32BufferAttribute(position,3));grid.setIndex(indices);current.add('rail',grid);grid.dispose();
+  }else for(let j=0;j<5;j++)current.beam('rail',[s+j*.6,y,z],[s+j*.6+.6,y+1.7,z],.012,.012);}
  historic.tag('tablero','construccion');for(let a=0;a<480;a+=30)concreteSpan(historic,a,a+30);historic.tag('apoyos','construccion');for(let s=0;s<480;s+=30)s<360?landSupport(historic,s):tripod(historic,s);historic.tag('cinta','memoria');coveredConveyor(historic,0,480);
 
  // The planted embankment physically joins promenade and lower cycleway.

@@ -1,0 +1,43 @@
+{
+  "base": "437f1e0ce504d29512cfa69087c8e9e17d8a46d2",
+  "native": {
+    "stable": [
+      "619f95529719e5dc105cad83e8abb037fc4444699f3b03b4806d4ae4898a10c7",
+      "b6b77d614014843a72ab8e95d7f50346bdb4df6a6888a26a6d28e32280b9ba87",
+      "bb7d4b60e80749fe0857c9ccfeb4b068187d5040b6d784630de1debc9b4d663b",
+      "e97fc2858c316435a48ffd7b00d3e3aeacd8f1537b58f862f4d4e6ad448cda7b",
+      "91492573e7fff60910504b8059ae2a3dc83bcc662c6467ca0dc331fd1665e4f5"
+    ],
+    "walk": "5cac967d130fe772356b4ce29dfdae693a906ecaf8fbbdf87f0f97b8dd2971ae",
+    "lines": 12937,
+    "focusSameAsWorker": true
+  },
+  "terrain": [
+    781,
+    1001,
+    6
+  ],
+  "unchangedNonFenceMeshesPublicDeckPavementClaimsRelief": true,
+  "tri": [
+    18792,
+    18700
+  ],
+  "vertices": [
+    37584,
+    37400
+  ],
+  "barrierLines": [
+    12937,
+    12937
+  ],
+  "deduplicatedLimits": {
+    "onlyBefore": 0,
+    "onlyAfter": 0
+  },
+  "queries": {
+    "all": 79542,
+    "delta": 0,
+    "opened": 0,
+    "closed": 0
+  }
+}
