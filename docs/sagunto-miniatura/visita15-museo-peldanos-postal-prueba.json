@@ -1,0 +1,21 @@
+{
+  "fixture": "6578b94ac511066a8578c04a08d36f0c31958fff",
+  "tests": [
+    {
+      "tag": "atlas-test-plano",
+      "steps": [],
+      "href": "https://cloud10.todocoleccion.online/postales-comunidad-valenciana/tc/2021/05/17/16/263300375.jpg",
+      "ok": true,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "tag": "sim-test-plano",
+      "steps": [],
+      "href": "https://cloud10.todocoleccion.online/postales-comunidad-valenciana/tc/2021/05/17/16/263300375.jpg",
+      "ok": true,
+      "missing": [],
+      "errors": []
+    }
+  ]
+}
