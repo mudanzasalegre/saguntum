@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {registerHooks} from 'node:module';
 import {resolve} from 'node:path';
+import {realpathSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
-const dist=new URL(pathToFileURL(resolve(process.argv[2]||'dist')+'/').href);
+const dist=new URL(pathToFileURL(realpathSync(resolve(process.argv[2]||'dist'))+'/').href);
 const aliases={
  three:'three.module.js',
  'three/webgpu':'three.webgpu.js','three/tsl':'three.tsl.js',
@@ -60,17 +61,26 @@ const dedicated={
  sanatorio:['Piezas principales del Sanatorio','siluetas-economato-sanatorio-qa.json'],
  'grau-vell':['Recinto del fortín actual','silueta-grau-vell-qa.json'],
  'museo-industrial':['Testeros, dos aguas, anexo y dos cuerpos de acceso','siluetas-puerto-begona-museo-industrial-qa.json'],
- begona:['Iglesia, campanario y cuerpos de la Abadía','siluetas-puerto-begona-museo-industrial-qa.json']
+ begona:['Iglesia, campanario y cuerpos de la Abadía','siluetas-puerto-begona-museo-industrial-qa.json'],
+ ayuntamiento:['Fachada exterior, arcada, cubierta y reloj; Glorieta no duplica el cuerpo','siluetas-gerencia-ayuntamiento.md'],
+ 'trinquet-municipal':['Únicamente la nave de pilota con cubierta y franja alta, no el recinto deportivo','siluetas-trinquet-aigua-fresca.md'],
+ 'alqueria-aigua-fresca':['Torre, terraza y tramos conservados del pretil; no la masía-posada','siluetas-trinquet-aigua-fresca.md'],
+ talleres:['Cuatro naves y lucernarios; no anexos ni rotonda','siluetas-talleres-casino.md'],
+ gerencia:['Oficinas y ampliación; no los chalés, Casino o jardines','siluetas-gerencia-ayuntamiento.md'],
+ casino:['Envolvente con patio descubierto del estado documentado; no la reapertura','siluetas-talleres-casino.md'],
+ economato:['Fachada histórica y dos pórticos; no la rehabilitación en marcha','siluetas-economato-sanatorio.md'],
+ sanatorio:['Cuatro partes principales, cubiertas y pórtico; no jardín ni anexos','siluetas-economato-sanatorio.md'],
+ 'grau-vell':['Fortín conservado y cuerpos actuales, no toda la visita arqueológica','silueta-grau-vell.md']
 };
 const alias={
  'plaza-mayor':'La reserva compartida dibuja Santa María; plaza, Almudín y entorno no tienen silueta propia aquí',
  diana:'Comparte Berenguer y añade un tramo visible del muro de Diana'
 };
 const reserve={
- castle:'Reserva antigua de murallas; no equivale a todo el castillo ni al detalle de cada plaza y torre',
- horno:'Reserva antigua del vaso y estructura principal; aún no es la nueva silueta del entorno y las pasarelas',
- 'pantalan-paseo':'Reserva antigua compartida del tablero longitudinal; sin comprobación equivalente de las piezas actuales',
- 'pantalan-maritimo':'Misma reserva longitudinal entre las dos visitas; no cuenta como malla distinta ni reconstruye tramos desaparecidos'
+ castle:['Reserva de murallas con piloto Almenara; no cubre todos los detalles de plazas y torres','siluetas-reserva-almenara.md'],
+ horno:['Reserva del vaso y estructura principal; no equivale al detalle cercano','siluetas-reserva-horno-qa-webkit.json'],
+ 'pantalan-paseo':['Reserva compartida con pérgolas y apoyos; el acceso y la rampa no quedan validados por ella','siluetas-reserva-pantalan.md'],
+ 'pantalan-maritimo':['La misma malla que el Paseo, no otra visita física ni tramos históricos reconstruidos','siluetas-reserva-pantalan.md']
 };
 const noMass={
  portic:'Vía bajo rasante: mostrar en sección/estrato, no levantar la vía sobre la calle',
@@ -111,5 +121,6 @@ for(const group of Object.values(groups)){
 const visitStatus=Object.fromEntries(Object.keys(domain).map(k=>[k,rows.filter(r=>r.state===k).length]));
 assert.deepEqual(visitStatus,{dedicated:20,alias:2,reserve:4,noMass:11,pending:0});
 assert.deepEqual({...modelStatus},{dedicated:20,reserve:3,noMass:11});
+assert.equal(rows.filter(row=>row.overview.meshes>0).length,26);
 assert.equal(rows.length,37);assert.equal(Object.keys(groups).length,34);assert.equal(low.size,23);
 console.log(JSON.stringify({visits:rows.length,models:Object.keys(groups).length,lowModels:low.size,visitStatus,modelStatus,requests,rows},null,2));

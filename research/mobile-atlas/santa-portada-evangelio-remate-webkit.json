@@ -1,0 +1,162 @@
+{
+  "base": "97d2f1f01bd956e0b405087258006915e75bdcb7",
+  "resource": "dist/js/santa-maria.js",
+  "approximateGeometry": true,
+  "front": "WebKit WPE emulado, 390 × 844 CSS, DPR2; no Safari físico",
+  "cases": {
+    "atlas": {
+      "base": {
+        "tag": "atlas-base",
+        "probe": {
+          "tri": 0,
+          "box": null,
+          "visibleCount": 0,
+          "centerClear": false,
+          "over": null,
+          "eye": [
+            3417.05048245788,
+            90.03881419965546,
+            -694.0818229287906
+          ],
+          "quaternion": [
+            -0.14630432979640973,
+            0.7082658011133092,
+            0.15391369933335286,
+            0.6732497094048152
+          ],
+          "fov": 38
+        },
+        "route": true,
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      "candidate": {
+        "tag": "atlas-test",
+        "probe": {
+          "tri": 476,
+          "box": [
+            201.59400827573089,
+            346.6160061097148,
+            215.87475412458818,
+            370.92583231428614
+          ],
+          "visibleCount": 1,
+          "centerClear": true,
+          "over": null,
+          "eye": [
+            3417.05048245788,
+            90.03881419965546,
+            -694.0818229287906
+          ],
+          "quaternion": [
+            -0.14630432979640973,
+            0.7082658011133092,
+            0.15391369933335286,
+            0.6732497094048152
+          ],
+          "fov": 38
+        },
+        "route": true,
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      "crop": [
+        163,
+        316,
+        255,
+        413
+      ],
+      "pixelsOver8": 903
+    },
+    "sim": {
+      "base": {
+        "tag": "sim-base",
+        "probe": {
+          "tri": 0,
+          "box": null,
+          "visibleCount": 0,
+          "centerClear": false,
+          "over": null,
+          "eye": [
+            3417.05048245788,
+            90.03881419965546,
+            -694.0818229287906
+          ],
+          "quaternion": [
+            -0.14630432979640973,
+            0.7082658011133092,
+            0.15391369933335286,
+            0.6732497094048152
+          ],
+          "fov": 38
+        },
+        "route": true,
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      "candidate": {
+        "tag": "sim-test",
+        "probe": {
+          "tri": 476,
+          "box": [
+            201.59400827573089,
+            346.6160061097148,
+            215.87475412458818,
+            370.92583231428614
+          ],
+          "visibleCount": 1,
+          "centerClear": true,
+          "over": null,
+          "eye": [
+            3417.05048245788,
+            90.03881419965546,
+            -694.0818229287906
+          ],
+          "quaternion": [
+            -0.14630432979640973,
+            0.7082658011133092,
+            0.15391369933335286,
+            0.6732497094048152
+          ],
+          "fov": 38
+        },
+        "route": true,
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      "crop": [
+        163,
+        316,
+        255,
+        413
+      ],
+      "pixelsOver8": 867
+    }
+  },
+  "plan": {
+    "atlas": {
+      "tag": "atlas-test-plano",
+      "route": true,
+      "ok": true,
+      "missing": [],
+      "errors": []
+    },
+    "sim": {
+      "tag": "sim-test-plano",
+      "route": true,
+      "ok": true,
+      "missing": [],
+      "errors": []
+    }
+  },
+  "classic": {
+    "status": "no certificado en navegador",
+    "baselineClosure": true,
+    "candidateReached": false,
+    "scope": "Arranque de referencia sin candidato detenido por TargetClosed en WebKit WPE, móvil y escritorio; no diagnóstico de la causa."
+  }
+}

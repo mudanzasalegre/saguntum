@@ -397,13 +397,14 @@ export function createSantaMariaContext({data={},landmarks={},project=projectDef
     const angle=-Math.atan2(dz,dx);b.box('stone',mx+nx*.09,eave-.15,mz+nz*.09,length,.18,.24,angle,scaleColor(facade,1.03));
     const columns=Math.max(1,Math.min(8,Math.floor(length/3.25))),floors=Math.min(5,Math.max(1,Math.floor((eave-Math.min(...groundSamples))/3.05)));
     const cavallers6=r.id==='cat-3459232YJ3935G_part1-0';
+    const cavallers8Front=r.id==='cat-3459233YJ3935G_part1-0'&&i===6&&columns===1&&floors===3&&length>4.5&&length<5;
     let cavallersLowest=null;
-    if(!cavallers6){
+    if(!cavallers6&&!cavallers8Front){
      quarters.plan({b,row:r,mx,mz,nx,nz,length,seed:seed+31*i,eave,floors,columns});
      continue;
     }
     for(let f=0;f<floors;f++)for(let n=0;n<columns;n++){
-     const t=(n+1)/(columns+1),x=a.x+(c.x-a.x)*t,z=a.z+(c.z-a.z)*t,y=eave-1.05-f*3.05,low=y-1.45,gy=ground(x,z);if(low<gy+1.9)continue;
+     const t=(n+1)/(columns+1),x=a.x+(c.x-a.x)*t,z=a.z+(c.z-a.z)*t,y=eave-1.05-f*3.05,low=y-1.45,gy=ground(x,z);if(low<gy+1.9||(cavallers8Front&&f===floors-1))continue;
      const half=.48,at=(u,v,offset)=>[x+dx*u+nx*offset,v,z+dz*u+nz*offset];
      b.quad('glass',at(-half,low,.042),at(half,low,.042),at(half,y,.042),at(-half,y,.042),'#3c4947');
      for(const side of[-1,1]){const u=side*(half+.05);b.quad('plaster',at(u-.055,low-.07,.08),at(u+.055,low-.07,.08),at(u+.055,y+.09,.08),at(u-.055,y+.09,.08),scaleColor(facade,1.08));}
@@ -424,6 +425,23 @@ export function createSantaMariaContext({data={},landmarks={},project=projectDef
      for(const side of[-1,1])rail(side*.55,y+.61,.225,.045,.045,.43);
      for(let k=0;k<8;k++)rail((k/7-.5)*1.10,y+.255,.441,.027,.70,.033);
      for(const side of[-1,1])rail(side*.55,y+.255,.225,.030,.70,.045);
+    }
+    // Cavallers 8: the municipal archive frontage and the oblique image of
+    // No. 6 both show this balcony above the doorway. The shelf is roughly
+    // one third up the archive elevation, not a surveyed height. The dark
+    // door panel is a surface reading, not an opening into the building.
+    if(cavallers8Front){
+     const gy=ground(mx,mz),y=gy+(eave-gy)*.315,upper=Math.min(y+1.47,eave-5.67);
+     const at=(u,v,n)=>[mx+dx*u+nx*n,v,mz+dz*u+nz*n];
+     if(y>gy+2.55&&upper>y+1.1){
+      b.quad('glass',at(-.59,y,.041),at(.59,y,.041),at(.59,upper,.041),at(-.59,upper,.041),'#3c4947');
+      const rail=(u,v,n,w,h,d)=>b.box('iron',mx+dx*u+nx*n,v,mz+dz*u+nz*n,w,h,d,angle,'#4c554f');
+      b.box('stone',mx+nx*.218,y-.0525,mz+nz*.218,1.42,.105,.48,angle,'#c2b8a4');
+      rail(0,y+.61,.432,1.35,.043,.045);
+      for(const side of[-1,1])rail(side*.65,y+.61,.24,.043,.043,.405);
+      for(let k=0;k<8;k++)rail((k/7-.5)*1.30,y+.305,.432,.026,.61,.033);
+      for(const side of[-1,1])rail(side*.65,y+.305,.227,.027,.61,.043);
+     }
     }
     // Only the low visible corner courses on the owner's return, ending at their own edge A.
     if(cavallers6&&i===3&&length>5.5&&length<7.5){

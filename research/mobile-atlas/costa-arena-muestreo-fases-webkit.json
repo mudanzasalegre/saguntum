@@ -1,0 +1,100 @@
+{
+  "base": "ef0535a1de7df4e8f0eb961e0dce5b62a1e6a7f7",
+  "browser": "WebKit WPE emulado, WebGL2; no equivalencia con Safari físico",
+  "method": "Máscara fija de arena en cada vista; mediana 21x21 menos luminancia Rec.709 en niveles de 8 bits. Cámara, luz y malla local idénticas. La vista rasante puede contener bordes reales de objetos dentro de la máscara.",
+  "cases": {
+    "aerial-atlas": {
+      "baseline": {
+        "mask": 61210,
+        "black": 526,
+        "contrast30": 2795,
+        "contrast80": 1983,
+        "oldBlack": 526,
+        "oldContrast30": 526
+      },
+      "footprint": {
+        "mask": 61210,
+        "black": 0,
+        "contrast30": 0,
+        "contrast80": 0,
+        "oldBlack": 526,
+        "oldContrast30": 0
+      }
+    },
+    "aerial-sim": {
+      "baseline": {
+        "mask": 61210,
+        "black": 526,
+        "contrast30": 2810,
+        "contrast80": 2008,
+        "oldBlack": 526,
+        "oldContrast30": 526
+      },
+      "footprint": {
+        "mask": 61210,
+        "black": 0,
+        "contrast30": 0,
+        "contrast80": 0,
+        "oldBlack": 526,
+        "oldContrast30": 0
+      }
+    },
+    "low-atlas": {
+      "baseline": {
+        "mask": 127250,
+        "black": 818,
+        "contrast30": 3375,
+        "contrast80": 2488,
+        "oldBlack": 818,
+        "oldContrast30": 818
+      },
+      "footprint": {
+        "mask": 127250,
+        "black": 0,
+        "contrast30": 25,
+        "contrast80": 9,
+        "oldBlack": 818,
+        "oldContrast30": 0
+      }
+    }
+  },
+  "plan": {
+    "atlas": true,
+    "sim": true
+  },
+  "desktop": {
+    "resolution": [
+      1280,
+      769
+    ],
+    "localContrastOver30": [
+      358,
+      0
+    ],
+    "blackInMask": [
+      355,
+      0
+    ],
+    "frameTimeNotComparable": "Estaban pendientes distintas cargas de sector. El temporizador GPU no estaba disponible."
+  },
+  "classCensus": {
+    "sheets": 115,
+    "countsByClassCount": [
+      6593649,
+      825395,
+      296,
+      0
+    ],
+    "countsByUnion": [
+      6593649,
+      564305,
+      62262,
+      0,
+      198828,
+      296,
+      0,
+      0
+    ]
+  },
+  "wgsl": "Se ensambló el material estándar real de Three.js con textura y normal. No se inicializó navegador, dispositivo ni controlador WebGPU."
+}

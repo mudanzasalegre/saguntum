@@ -1,7 +1,10 @@
 """Prepare bounded PNOA photo sheets and surface masks for the territory renderer.
 
 Run from any directory: python research/terrain-visual.py [--cache PATH]
-Requires requests, Pillow, numpy, scipy, rasterio and shapely 2.
+Offline: --grain-budget print emits a new index to stdout without changing assets;
+--grain-budget check verifies an existing index against the local mask bytes.
+Offline validation uses Pillow and numpy; full production also needs requests,
+scipy, rasterio and shapely 2.
 """
 import argparse
 import hashlib
@@ -13,14 +16,7 @@ from datetime import date
 from pathlib import Path
 
 import numpy as np
-import requests
 from PIL import Image
-from rasterio.features import rasterize
-from rasterio.transform import Affine
-from scipy import ndimage
-from shapely.geometry import Polygon, box
-from shapely.ops import unary_union
-from shapely.strtree import STRtree
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'dist/assets'
@@ -44,10 +40,21 @@ CLASS = {'orchard':224,'farmland':224,'forest':218,'scrub':218,'grass':218,'gard
          'park':218,'beach':176,'riverbed':160,'wetland':200}
 BUILDING = 112
 
+# Wire contract with the four-tap categorical decoder in WebGL2 and WebGPU.
+# Any unrecognized raw alpha forces three lanes; the decoder version must
+# change if these class meanings or the clamped footprint change.
+GRAIN_SCHEMA = 1
+GRAIN_DECODER = 'class-weight-1'
+GRAIN_BITS = {112: 0, 160: 4, 176: 2, 200: 0, 218: 1, 224: 1, 255: 0}
+GRAIN_POPCOUNT = np.array([0, 1, 1, 2, 1, 2, 2, 3], dtype=np.uint8)
+
 def read(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
 def source_indexes():
+    from shapely.geometry import Polygon
+    from shapely.strtree import STRtree
+
     polygons, codes = [], []
     for path in sorted((ASSETS / 'network').glob('*.json')):
         for area in read(path).get('areas', []):
@@ -65,6 +72,8 @@ def source_indexes():
     return STRtree(polygons), polygons, codes
 
 def get_cached(session, params, cache, suffix):
+    import requests
+
     url = requests.Request('GET', WMS, params=params).prepare().url
     key = hashlib.sha256(url.encode()).hexdigest()[:24]
     path = cache / (key + suffix)
@@ -88,6 +97,11 @@ def parameters(x,z,width):
                 HEIGHT=width,FORMAT='image/jpeg')
 
 def surface_mask(photo,x,z,index):
+    from rasterio.features import rasterize
+    from rasterio.transform import Affine
+    from scipy import ndimage
+    from shapely.geometry import box
+
     # Build the two-metre auxiliary samples for the entire source block before
     # slicing it into four sheets. This preserves context on sheet interiors.
     tree, shapes, codes = index
@@ -141,6 +155,49 @@ def scanned_height(cache,session):
     Image.merge('RGB',channels['diff']).save(OUT/'grain-tone.png',optimize=True)
     return sources
 
+def grain_slot_maxima(alpha):
+    if alpha.shape != (MASK, MASK):
+        raise ValueError(f'Unexpected land mask dimensions: {alpha.shape}')
+    if not np.isin(alpha, list(GRAIN_BITS)).all():
+        return [3, 3, 3, 3]
+    lut = np.zeros(256, dtype=np.uint8)
+    for code, bit in GRAIN_BITS.items():
+        lut[code] = bit
+    seen = lut[alpha]
+    half = MASK // 2
+
+    def maximum(slot):
+        # A clamped boundary footprint is a subset of an interior 2x2.
+        footprint = slot[:-1, :-1] | slot[:-1, 1:] | slot[1:, :-1] | slot[1:, 1:]
+        return max(1, int(GRAIN_POPCOUNT[footprint].max()))
+
+    return [maximum(seen[z:z + half, x:x + half])
+            for z in (0, half) for x in (0, half)]
+
+
+def grain_budget(catalog, surface_dir):
+    if not isinstance(catalog, dict) or not catalog:
+        raise ValueError('Missing surface sheets in index')
+    sheets = {}
+    for key in sorted(catalog):
+        if not re.fullmatch(r'-?[0-9]+_-?[0-9]+', key):
+            raise ValueError(f'Invalid surface sheet key: {key!r}')
+        path = surface_dir / (key + '-land.webp')
+        blob = path.read_bytes()
+        with Image.open(io.BytesIO(blob)) as image:
+            if image.format != 'WEBP' or image.size != (MASK, MASK) or image.n_frames != 1:
+                raise ValueError(f'Invalid fixed-size land WebP: {path.name}')
+            alpha = np.asarray(image.convert('RGBA').getchannel('A'))
+            maxima = grain_slot_maxima(alpha)
+        # Bind the maxima to the same compressed bytes that are decoded above.
+        sheets[key] = dict(sha256=hashlib.sha256(blob).hexdigest(), max=maxima)
+    return dict(schema=GRAIN_SCHEMA, decoder=GRAIN_DECODER, sheets=sheets)
+
+
+def index_text(registry):
+    return json.dumps(registry, ensure_ascii=False, separators=(',', ':'))+'\n'
+
+
 def mobile_photos(registry):
     for key,spacing in registry['sheets'].items():
         if spacing>=.5:
@@ -149,9 +206,14 @@ def mobile_photos(registry):
             half=full.resize((1024,1024),Image.Resampling.LANCZOS)
             half.save(OUT/(key+'.half.webp'),'WEBP',quality=69,method=3)
     registry['mobileNativeSuffix']='.half.webp'
-    (OUT/'index.json').write_text(json.dumps(registry,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
 
 def produce(cache):
+    import requests
+    from rasterio.features import rasterize
+    from rasterio.transform import Affine
+    from shapely.geometry import Polygon, box
+    from shapely.ops import unary_union
+
     cache.mkdir(parents=True,exist_ok=True)
     OUT.mkdir(parents=True,exist_ok=True)
     session = requests.Session()
@@ -205,8 +267,32 @@ def produce(cache):
               sourceSha256=hashlib.sha256(path.read_bytes()).hexdigest()))
         print(f'{bx},{bz} {spacing} m/px',flush=True)
     mobile_photos(registry)
+    registry['grainBudget'] = grain_budget(registry['sheets'], OUT)
+    (OUT/'index.json').write_text(index_text(registry),encoding='utf-8')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('--cache',type=Path,default=Path(tempfile.gettempdir())/'saguntum-pnoa-surface-v1')
-    produce(parser.parse_args().cache)
+    parser.add_argument('--cache',type=Path)
+    parser.add_argument('--grain-budget', choices=['print', 'check'],
+                        help='work offline from already encoded land WebPs')
+    parser.add_argument('--index', type=Path,
+                        help='alternative index for --grain-budget; masks remain in the project')
+    args = parser.parse_args()
+    if args.grain_budget:
+        try:
+            registry = read(args.index or OUT/'index.json')
+            expected = grain_budget(registry.get('sheets'), OUT)
+            if args.grain_budget == 'check':
+                actual = registry.get('grainBudget')
+                if json.dumps(actual, sort_keys=True) != json.dumps(expected, sort_keys=True):
+                    parser.error('grainBudget is missing, stale or invalid for these land WebPs')
+                print(f"Verified grainBudget on {len(expected['sheets'])} land WebPs")
+            else:
+                registry['grainBudget'] = expected
+                print(index_text(registry), end='')
+        except (OSError, ValueError, AttributeError) as error:
+            parser.error(str(error))
+    elif args.index is not None:
+        parser.error('--index requires --grain-budget')
+    else:
+        produce(args.cache or Path(tempfile.gettempdir())/'saguntum-pnoa-surface-v1')

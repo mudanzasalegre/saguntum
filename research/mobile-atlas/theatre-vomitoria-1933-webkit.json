@@ -1,0 +1,54 @@
+{
+  "base": "97d2f1f01bd956e0b405087258006915e75bdcb7",
+  "scope": "Sólo texto de la fuente histórica del Teatro; plano WebKit WPE emulado, sin enlaces externos cargados.",
+  "cases": {
+    "atlas": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "theatre",
+          "stop": "teatro-vomitoria",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "historicalLinks": [
+            {
+              "href": "https://www.coam.org/media/Default%20Files/fundacion/biblioteca/revista-arquitectura-100/1932-1936/docs/revista-completa/revista-arquitectura-1933-n172.pdf#page=20",
+              "label": "Otra época: consolidación de pilares y bóvedas · 1933",
+              "target": "_blank",
+              "rel": "noopener noreferrer"
+            }
+          ],
+          "clearedAndReselected": true,
+          "returnedCurrentSameStop": true
+        }
+      ]
+    },
+    "sim": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "theatre",
+          "stop": "teatro-vomitoria",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "historicalLinks": [
+            {
+              "href": "https://www.coam.org/media/Default%20Files/fundacion/biblioteca/revista-arquitectura-100/1932-1936/docs/revista-completa/revista-arquitectura-1933-n172.pdf#page=20",
+              "label": "Otra época: consolidación de pilares y bóvedas · 1933",
+              "target": "_blank",
+              "rel": "noopener noreferrer"
+            }
+          ],
+          "clearedAndReselected": true,
+          "returnedCurrentSameStop": true
+        }
+      ]
+    }
+  }
+}

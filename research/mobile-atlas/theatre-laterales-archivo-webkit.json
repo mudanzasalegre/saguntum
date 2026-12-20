@@ -1,0 +1,67 @@
+{
+  "base": "afc8693d6e1de89c7df6e19ddf584ff47c5a0551",
+  "browser": "WebKit WPE emulado en plano; no Safari físico",
+  "scope": "Sólo la ficha histórica Laterales; selección, borrado del selector y vuelta a la misma parada actual. Sin render 3D ni carga de enlaces externos.",
+  "cases": {
+    "atlas": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "theatre",
+          "stop": "teatro-basilicas",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "historicalLinks": [
+            {
+              "href": "https://fundacion.arquia.com/files/public/media/NmdNhaVFnqAh8SgaS4cCRV69rKs/MzU1NjE/MA/f_pdf.pdf#page=6",
+              "label": "Museo y aseos junto a las torres · estudio posterior en Fundación Arquia",
+              "target": "_blank",
+              "rel": "noopener noreferrer"
+            },
+            {
+              "href": "https://divisare.com/projects/317637-giorgio-grassi-chen-hao-sagunto-roman-theatre-1985-86-1990-93",
+              "label": "Qué se proponía retirar de la plaza baja · texto del proyecto de Grassi y Portaceli",
+              "target": "_blank",
+              "rel": "noopener noreferrer"
+            }
+          ],
+          "clearedAndReselected": true,
+          "returnedCurrentSameStop": true
+        }
+      ]
+    },
+    "sim": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "theatre",
+          "stop": "teatro-basilicas",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "historicalLinks": [
+            {
+              "href": "https://fundacion.arquia.com/files/public/media/NmdNhaVFnqAh8SgaS4cCRV69rKs/MzU1NjE/MA/f_pdf.pdf#page=6",
+              "label": "Museo y aseos junto a las torres · estudio posterior en Fundación Arquia",
+              "target": "_blank",
+              "rel": "noopener noreferrer"
+            },
+            {
+              "href": "https://divisare.com/projects/317637-giorgio-grassi-chen-hao-sagunto-roman-theatre-1985-86-1990-93",
+              "label": "Qué se proponía retirar de la plaza baja · texto del proyecto de Grassi y Portaceli",
+              "target": "_blank",
+              "rel": "noopener noreferrer"
+            }
+          ],
+          "clearedAndReselected": true,
+          "returnedCurrentSameStop": true
+        }
+      ]
+    }
+  }
+}

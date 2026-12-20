@@ -1,0 +1,45 @@
+{
+  "base": "19d54ba3015c9c3e4e3b54a6ef05a5f8bc786ccc",
+  "stop": "santa-maria-naves",
+  "checks": "Una lectura editorial, un enlace al original, fotografías previas presentes, cambio de parada y retorno. No malla ni cambio de acceso; WebKit emulado en plano.",
+  "tested": {
+    "atlas": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-naves",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-naves",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        }
+      ]
+    },
+    "sim": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-naves",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-naves",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        }
+      ]
+    }
+  }
+}

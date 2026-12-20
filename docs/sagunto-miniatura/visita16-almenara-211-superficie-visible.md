@@ -1,0 +1,21 @@
+# Castillo · Almenara: la coronación digital no cae sobre la banda alta del tramo 211
+
+Base exacta b5353e89085fe7576c914c55f95b77d94113c81e. Tramo 211, entre la torre redonda y el saliente cuadrangular, **25,81 m** de E733668,591 / N4395439,688 a E733642,785 / N4395439,315, ETRS89 / UTM 30N. s desde el este; n positivo hacia el interior (sur). No extrapolar al 201, la torre o el saliente.
+
+![Dos ortofotos y corte de control](visita16-almenara-211-perfil.webp)
+
+| Banda | Comparación de campañas 2009–2015 | Qué intercepta el constructor exacto |
+| --- | --- | --- |
+| Exterior, n −4,5 a −1 m | 12 pares de clase suelo en ambas campañas, mediana 128,45 m. | 12/12 terreno; mediana +0,51 m respecto a las parejas, rango +0,23…+1,61 m. |
+| Junto al eje, n −1 a +0,4 m | 5 pares de clase suelo en ambas campañas, 128,77–129,51 m. | 3/5 impactan la tapa del cuerpo de muro a 135,765 m y exceden la referencia en 6,26–7,00 m. Los otros dos interceptan terreno. No implica que el pie esté 6 m fuera de cota. |
+| Banda alta, n +0,55 a +2,4 m | Cinco pares a +0,797…+1,530 m, a s6,50…20,48, 134,83–135,86 m. Uno es clase 6/6, cuatro clase 6 frente a 4/5. La clase automática no identifica fábrica sola. | 5/5 sólo terreno, mediana −5,076 m. El máximo de la fábrica propia está en otro lugar: cuerpo 135,765, almenas hasta 136,89 m en el eje. No es un muro cinco metros demasiado bajo. |
+
+La ortofoto de 2015 y la de 2025 conservan la línea recta entre la torre y el saliente. Los pares altos caen en el borde de la banda clara, mientras gran parte de los pares de suelo próximos al eje cae bajo la sombra exterior. Es un **indicio reproducible de desalineación de planta del borde superior**, no la identificación métrica de todo el lienzo. El contacto con el pie y el espesor no se distinguen en la sombra. No se habla de escalones ni de paso practicable. El ajuste del saliente 212–217 no se reabre. La toma exterior citada en el [contraste previo](visita16-almenara-norte-perfiles.md) es orientativa; no aporta una cota independiente del pie.
+
+Ejemplos: E733656,355 / N4395438,405, n+1,106 m: banda alta 135,860 m, terreno digital 130,784 m. E733653,830 / N4395440,065, n−0,590 m: suelo observado 128,960 m, muro digital 135,765 m sobre terreno propio 129,832 m. En 8 cortes horizontales verificados a 135,75 m el primer paño visible llega entre n−0,620 y −0,619 m; en ese nivel no hay impacto de terreno delante. La geometría no está sólo tapada por el relieve en los cinco testigos del borde alto: la cara digital está más hacia fuera.
+
+**Decisión:** conservar el modelo. Bajar la corona no resuelve el doble signo. Tampoco se sabe si debe retranquearse sólo la coronación, inclinar el paño o desplazar su pie. Los extremos de torre y saliente son anclas de planta y se deben conservar. Cualquier ensayo posterior requiere vista oblicua registrable de ambos encuentros (o sección de campo) que fije al menos un punto bajo y uno superior en el mismo corte, y volver a comprobar apoyos, continuidad y recorridos. No se propuso otro acceso.
+
+**Método CPU:** parejas 3D separadas hasta 0,59 m, con diferencia de cota hasta 0,18 m, sin repetir retorno por campaña. En la banda exterior y junto al eje se usan pares de clase suelo; en la alta, se recortan ecos por encima de 133,5 m para aislar el borde, no para fijar una cota constructiva. Rayos por los centroides exactos, terreno y fábrica por separado, y ocho vistas laterales a cota fija. [Controles y resultados](visita16-almenara-211-cpu.json).
+
+Fuentes: [LiDAR ICV 2009](https://datos.gob.es/es/catalogo/a10002983-lidar-2009-de-05-puntos-por-metro-cuadrado-de-la-comunitat-valenciana1), [LiDAR ICV 2015](https://datos.gob.es/es/catalogo/a10002983-lidar-2015-de-05-puntos-por-metro-cuadrado-de-la-provincia-de-valencia), teselas 732–4396; [PNOA/ICV 2015](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2015-pnoa-de-la-provincia-de-castellon-y-valencia-en-rgb-y-25-cm-de-resolucion), [ICV 2025](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion), ventanas registradas E733420–733800 / N4395300–4395520 con 0,25 m por píxel de trabajo, no de resolución nativa. ICV/IGN–SCNE, CC BY 4.0. No se reprodujeron fotografías de terceros. Atlas progresivo y Simulador usan el constructor nativo. No se cambió producto, Site ni publicación.

@@ -1,0 +1,34 @@
+{
+  "base": "3b37df057c1051038e4f3b676ab96d4f8ebaa314",
+  "samples": 1585,
+  "interiorIntervals": 909,
+  "nonzeroChangesAbove1mmLimited": [
+    [
+      [
+        "sur",
+        0,
+        0,
+        -0.65
+      ],
+      0.022369999999995116
+    ],
+    [
+      [
+        "sur",
+        0,
+        1,
+        -0.65
+      ],
+      0.010420000000010532
+    ]
+  ],
+  "warningsFullRefinement": 4,
+  "warningsLimitedRefinement": 0,
+  "largestNewShortStepMBeforeAfter": [
+    -0.03834000000000515,
+    0.3887399999999843
+  ],
+  "probeStepM": 0.24314000267339755,
+  "castilloClassicCompleteEmulated": "closed before a frame; root did not apply either patch",
+  "limitedRangeMinimumZ": 247.5
+}

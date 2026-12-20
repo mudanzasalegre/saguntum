@@ -1257,6 +1257,11 @@
             "note": "Grassi y Portaceli. El alzado oeste dibuja también un anillo alrededor de la boca baja; no se copia alzado ni se igualan todas las fábricas."
           },
           {
+            "label": "Cómo se midió el muro del aditus oeste · UPV, EXCO 2020",
+            "url": "https://exco.webs.upv.es/exco20/068_Poster_EXCO20.pdf#page=1",
+            "note": "Lucas Sfeir y Fernando Cos-Gayón. Las figuras 2 y 3 sitúan el paño y muestran el análisis por capas a partir de un escaneo láser. El estudio es anterior a las obras de 2026 y no prueba cotas ni accesos actuales."
+          },
+          {
             "label": "Detalle de las juntas del arco lateral · 2011",
             "url": "https://commons.wikimedia.org/wiki/File:Teatre_rom%C3%A0_de_Sagunt%2C_arc.JPG",
             "note": "Joanbanjo. Vista de las juntas radiales y el intradós; no se extrapola su número ni su despiece al otro lado."
@@ -2755,7 +2760,7 @@
           {
             "label": "Otra época: consolidación de pilares y bóvedas · 1933",
             "url": "https://www.coam.org/media/Default%20Files/fundacion/biblioteca/revista-arquitectura-100/1932-1936/docs/revista-completa/revista-arquitectura-1933-n172.pdf#page=20",
-            "note": "Arquitectura, revista del COAM, n.º 172, p. 213. Dos vistas de la infraestructura documentan otro frente de obra; no se usan para datar ni situar las dos bocas de la cávea de esta lámina."
+            "note": "Leopoldo Torres Balbás, Arquitectura, n.º 172, agosto de 1933, p. 214 (PDF 20). Dos fotos muestran los refuerzos de bóvedas y pilares; el texto indica rellenos de hormigón y mampostería, sobre todo al oeste. No identifican las dos bocas ni qué refuerzos seguían visibles en 1979."
           },
           {
             "label": "Ver restauraciones de galerías antes de 1990 · imágenes publicadas en 1988",
@@ -4890,9 +4895,14 @@
             "note": "Llueca, p. 55. La foto muestra una hilera de piezas expuestas contra la pared, con algunas placas giradas en rombo. Es el montaje del museo, no una restitución del pabellón antiguo."
           },
           {
-            "label": "Qué eliminó la intervención y dónde estaba el museo · memoria de los arquitectos",
+            "label": "Museo y aseos junto a las torres · estudio posterior en Fundación Arquia",
             "url": "https://fundacion.arquia.com/files/public/media/NmdNhaVFnqAh8SgaS4cCRV69rKs/MzU1NjE/MA/f_pdf.pdf#page=6",
-            "note": "La memoria lo sitúa junto a la torre este y separa ese derribo de las actuaciones en la torre oeste. No convierte las plantas de proyecto en un levantamiento de los accesos del museo."
+            "note": "Cortés Cotino, Ibáñez Paricio y Llop Martínez, p. 6 del PDF. El estudio resume el proyecto de Grassi y Portaceli; no es la memoria original de los arquitectos ni un plano de lo ejecutado."
+          },
+          {
+            "label": "Qué se proponía retirar de la plaza baja · texto del proyecto de Grassi y Portaceli",
+            "url": "https://divisare.com/projects/317637-giorgio-grassi-chen-hao-sagunto-roman-theatre-1985-86-1990-93",
+            "note": "En «Altre questioni del progetto», Grassi distingue el museo adosado a la torre este y los aseos junto a la torre oeste. No indica la planta o altura de los aseos ni cuándo se retiraron."
           },
           {
             "label": "Ver los dos resaltes bajos junto al arco · foto publicada en 1986",
@@ -4908,6 +4918,11 @@
             "label": "Planta del Teatro antes de la reforma · lado oriental",
             "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_02",
             "note": "Antonio Almagro Gorbea, 1979, Real Academia de Bellas Artes de San Fernando. Sitúa los dos pasos orientales; no mide el despiece de su fábrica."
+          },
+          {
+            "label": "Distinguir las dos estancias de la basílica oriental · p. 34",
+            "url": "https://revistas.um.es/car/article/download/68181/65651/283861#page=10",
+            "note": "Hernández, López, Pascual y Aranegui (1993). Identifican el recinto norte como cisterna por su revestimiento hidráulico. Es una lectura de los cimientos; no muestra qué se veía antes de la reforma ni señala una entrada visitable."
           },
           {
             "label": "El pie de la jamba oriental desde la grada · postal circulada en 1976",
@@ -5221,6 +5236,11 @@
             "label": "Corredor del postcenio y salida de la cloaca · lámina VII",
             "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=22",
             "note": "La foto inferior muestra la salida baja de la cloaca en el corredor. No acredita su profundidad, continuidad ni que sea un paso."
+          },
+          {
+            "label": "La huella de un sillar junto a la cloaca central · lámina II",
+            "url": "https://roderic.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content#page=9",
+            "note": "Emilia Hernández Hervás, 1986, pp. 251–252. La foto muestra una huella en el muro de cierre; la autora describe improntas de sillares que ya no se conservaban. No es otra boca ni indica sus cotas."
           },
           {
             "label": "Frente abovedado del desagüe · Hernández Hervás, lámina I",
@@ -7512,7 +7532,7 @@
     {
       "label": "Otra época: consolidación de pilares y bóvedas · 1933",
       "url": "https://www.coam.org/media/Default%20Files/fundacion/biblioteca/revista-arquitectura-100/1932-1936/docs/revista-completa/revista-arquitectura-1933-n172.pdf#page=20",
-      "note": "Arquitectura, revista del COAM, n.º 172, p. 213. Dos vistas de la infraestructura documentan otro frente de obra; no se usan para datar ni situar las dos bocas de la cávea de esta lámina."
+      "note": "Leopoldo Torres Balbás, Arquitectura, n.º 172, agosto de 1933, p. 214 (PDF 20). Dos fotos muestran los refuerzos de bóvedas y pilares; el texto indica rellenos de hormigón y mampostería, sobre todo al oeste. No identifican las dos bocas ni qué refuerzos seguían visibles en 1979."
     },
     {
       "label": "Baranda trasera de la plataforma · foto del dossier de visita",

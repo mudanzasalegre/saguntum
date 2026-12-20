@@ -29,3 +29,9 @@ Procede ensayar una corrección de terreno en el tramo bajo de 24–36 m, con tr
 Pruebas: visita de Conejera en Atlas 3D y Simulador 3D con WebKit emulado y alternativa de visita en plano a 375 px. No son pruebas en un teléfono físico.
 
 Fuentes: [Instituto Cartográfico Valenciano, LiDAR PNOA 2015](https://dadesobertes.gva.es/es/dataset/lidar-2015-de-05-puntos-por-metro-cuadrado-de-la-provincia-de-valencia), MDT/MDS de 1 m, hoja 0668; ortofotos IGN/SCNE, PNOA 2021 y 2024, recortes anotados (CC BY 4.0); [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), trazas cartográficas.
+
+### Dos repisas y los bloques del tramo VII
+
+Martínez López distingue dos repisas en la ladera oriental (C1 ≈122 m y C2 ≈117 m) y anota seis bloques visibles en unos cuatro metros junto a C2. Véase [*Arse* 46, pp. 158–159, PDF de la separata completa](https://www.centroarqueologicosaguntino.es/uploads/descargas/594_SEPARATA%202.pdf#page=54). La [foto 6](https://www.centroarqueologicosaguntino.es/uploads/descargas/594_SEPARATA%202.pdf#page=77) no muestra juntos los extremos y el giro de la roca; la [figura 1](https://www.centroarqueologicosaguntino.es/uploads/descargas/594_SEPARATA%202.pdf#page=78) ubica el sector, pero no aporta un alzado. Son observaciones de aquella campaña, no cotas de detalle actuales.
+
+No se puede asociar ese tramo a [los huecos cartográficos A y B](visita16-tres-castellets-portillo-posicion.md) ni al [saliente central](visita16-tres-castellets-saliente-lectura.md). Para registrarlo hacen falta dos extremos visibles junto al mismo giro de roca o un plano acotado. No se añade ni se abre un paso.

@@ -1,0 +1,72 @@
+{
+  "runtimeBase": "79f627e0806b45ccb5fba774cecd7beec3fdbc8e",
+  "tested": {
+    "atlas": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-abside",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-abside",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-crisol",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-crisol",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        }
+      ]
+    },
+    "sim": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-abside",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-abside",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-crisol",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-crisol",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        }
+      ]
+    }
+  },
+  "checks": "Retablo y piquera: un enlace por álbum y parada, imágenes previas presentes, siguiente parada elimina el enlace y al volver reaparece. Sólo modo plano WebKit WPE emulado."
+}

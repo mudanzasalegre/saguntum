@@ -1,0 +1,163 @@
+{
+  "base": "3b37df057c1051038e4f3b676ab96d4f8ebaa314",
+  "sameBarriersAndWalkProbes": true,
+  "meshesAndTriangleRecordsUnchanged": [
+    2399,
+    "ca7068f095e16c90b42f962f181a20cd8ec905ee50cb10fb735111e58bf1519a"
+  ],
+  "trianglesBefore": 146730,
+  "trianglesAfter": 146900,
+  "unchangedPortalAndWindow": [
+    [
+      "Caserío · cavallers · wood",
+      "308ab560f6c78aecf5c5f500e7058dce4ac95c5b18703f611fab29c05f1ba5b9"
+    ]
+  ],
+  "opaqueInnerRays": 21,
+  "barriers": [
+    {
+      "visit": "santa-maria",
+      "stop": "santa-maria-cavallers",
+      "cut": false,
+      "segments": 16996,
+      "digest": "b1287ae746b41e259bbd9c442da0d6d8d251086146e670ac0a4054fa8baf36a8",
+      "samples": [
+        128,
+        1042
+      ],
+      "walk": "e3b07eb31e57b5c8cde14b3243f51ea37f34b7f5aaa08b54e2139198511addb5"
+    },
+    {
+      "visit": "santa-maria",
+      "stop": "santa-maria-capillas",
+      "cut": true,
+      "segments": 16622,
+      "digest": "a8c2e1c9ebec6301172d58d88f76bbe832f246db6233719f3624d573bb1bce86",
+      "samples": [
+        128,
+        1042
+      ],
+      "walk": "e3b07eb31e57b5c8cde14b3243f51ea37f34b7f5aaa08b54e2139198511addb5"
+    },
+    {
+      "visit": "plaza-mayor",
+      "stop": null,
+      "cut": false,
+      "segments": 16996,
+      "digest": "b1287ae746b41e259bbd9c442da0d6d8d251086146e670ac0a4054fa8baf36a8",
+      "samples": [
+        128,
+        1042
+      ],
+      "walk": "e3b07eb31e57b5c8cde14b3243f51ea37f34b7f5aaa08b54e2139198511addb5"
+    }
+  ],
+  "viewRaysBefore": [
+    {
+      "mode": "wide",
+      "ndc": [
+        0.020181743061850294,
+        0.7400481762146757
+      ],
+      "near": true,
+      "expected": 73.533,
+      "hits": []
+    },
+    {
+      "mode": "portrait",
+      "ndc": [
+        0.034007802472113026,
+        0.41941000360748676
+      ],
+      "near": true,
+      "expected": 127.029,
+      "hits": []
+    },
+    {
+      "mode": "street",
+      "u": -1.42,
+      "n": 2.4,
+      "expected": 2.902,
+      "hits": []
+    },
+    {
+      "mode": "street",
+      "u": 0.88,
+      "n": 2.4,
+      "expected": 2.679,
+      "hits": []
+    }
+  ],
+  "viewRaysAfter": [
+    {
+      "mode": "wide",
+      "ndc": [
+        0.020181743061850294,
+        0.7400481762146757
+      ],
+      "near": true,
+      "expected": 73.533,
+      "hits": [
+        [
+          "Caserío · cavallers · iron",
+          73.626
+        ],
+        [
+          "Caserío · cavallers · iron",
+          73.656
+        ]
+      ]
+    },
+    {
+      "mode": "portrait",
+      "ndc": [
+        0.034007802472113026,
+        0.41941000360748676
+      ],
+      "near": true,
+      "expected": 127.029,
+      "hits": [
+        [
+          "Caserío · cavallers · iron",
+          127.129
+        ],
+        [
+          "Caserío · cavallers · iron",
+          127.161
+        ]
+      ]
+    },
+    {
+      "mode": "street",
+      "u": -1.42,
+      "n": 2.4,
+      "expected": 2.902,
+      "hits": [
+        [
+          "Caserío · cavallers · stone",
+          2.888
+        ],
+        [
+          "Caserío · cavallers · stone",
+          3.027
+        ]
+      ]
+    },
+    {
+      "mode": "street",
+      "u": 0.88,
+      "n": 2.4,
+      "expected": 2.679,
+      "hits": [
+        [
+          "Caserío · cavallers · stone",
+          2.666
+        ],
+        [
+          "Caserío · cavallers · stone",
+          2.795
+        ]
+      ]
+    }
+  ]
+}

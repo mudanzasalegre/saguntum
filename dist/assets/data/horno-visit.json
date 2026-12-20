@@ -432,6 +432,11 @@
             "label": "Descripción técnica del bien protegido",
             "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-9526",
             "note": "BOE · Decreto 26/2024 del Consell · apoyo para diferenciar componentes industriales y añadidos de visita"
+          },
+          {
+            "label": "Piquera de arrabio · fotografía de 2012",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi4BD7LEMwtIOYbI2K3qWGVhAb3ca_qh8ZsVnOfXSv0iVoYAjfa40b7SpPkEyuwl8COCMVUdvXbYF9iPpQcgBWbbfwVxK6C6ECifVYiADNW3CdC3hAb6ubab6fFMoZ9-z9OedQOT4ngIIE/s1600/17.JPG",
+            "note": "Diana Sánchez Mustieles · 23 de octubre de 2012 · la boca de arrabio y su canal, distintos de la boca de escoria que muestra la galería. Enlace al original."
           }
         ]
       }
@@ -929,6 +934,16 @@
             "label": "Descripción técnica del bien protegido",
             "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-9526",
             "note": "BOE · Decreto 26/2024 del Consell · apoyo para diferenciar componentes industriales y añadidos de visita"
+          },
+          {
+            "label": "Boca del conducto · fotografía de junio de 2023",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_22.jpg",
+            "note": "19Tarrestnom65 · 2 de junio de 2023 · se distinguen el borde metálico, la corona interior y la rejilla. Enlace al original."
+          },
+          {
+            "label": "Boca del conducto · vista municipal publicada en 2025",
+            "url": "https://aytosagunto.es/media/2zfhu25f/img_2876_c.jpg?height=566.6666666666666&width=850",
+            "note": "Ayuntamiento de Sagunto · publicada el 6 de noviembre de 2025 · vista oblicua para situar la embocadura junto al cuerpo del horno. Enlace al original."
           }
         ]
       }
@@ -1123,8 +1138,8 @@
       "label": "Las cajas de refrigeración",
       "regionId": "proceso",
       "period": "industrial",
-      "intro": "El agua pertenecía al funcionamiento del horno tanto como el combustible. Recorre visualmente las filas de cajas y busca la recogida inferior para entender este circuito independiente del aire caliente.",
-      "narrative": "El agua pertenecía al funcionamiento del horno tanto como el combustible. Recorre visualmente las filas de cajas y busca la recogida inferior para entender este circuito independiente del aire caliente.",
+      "intro": "Las cajas refrigeraban parte de la cuba. El agua de mar formaba una lámina en la cuba alta y en el etalaje; en el crisol se aplicaba a presión. Un canal exterior recogía el sobrante más abajo.",
+      "narrative": "Las hileras de cajas de la cuba sólo eran parte de la refrigeración con agua de mar. Este circuito era distinto del que inyectaba aire por las toberas.",
       "facts": [
         {
           "text": "La documentación oficial identifica 315 cajas distribuidas en 21 filas.",
@@ -1134,15 +1149,15 @@
           "confidence": "documented"
         },
         {
-          "text": "El sistema utilizaba agua de mar y combinaba distintos modos de refrigerar cuba, etalaje y crisol.",
+          "text": "El agua se repartía en una capa fina por lo alto de la cuba y por el etalaje. En el resto de la cuba se usaban las cajas abiertas; en el crisol, el agua se aplicaba a presión. Un canal exterior más abajo recogía el sobrante.",
           "sourceIds": [
             "ha-boe2024"
           ],
           "confidence": "documented"
         }
       ],
-      "lookFor": "Las veintiuna filas, los salientes y el canal de recogida inferior.",
-      "modelNote": "La repetición reproduce el recuento publicado; posición individual, tubería menor y pátina se resuelven de forma gráfica. El agua no se representa circulando hoy.",
+      "lookFor": "Las hileras de cajas y sus salientes entre las plataformas. Esta vista se centra en la cuba; el canal de recogida quedaba más abajo.",
+      "modelNote": "El modelo sigue el recuento publicado. La posición de cada caja, los tubos menores y la pátina son aproximados; la maqueta no reproduce los cuatro recorridos del agua ni los muestra funcionando.",
       "sourceIds": [
         "ha-boe2024"
       ],

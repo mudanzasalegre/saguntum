@@ -1,0 +1,9 @@
+# Santa María · el balcón de Cavallers 8
+
+En el entorno de la parada de Carrer dels Cavallers, el portal del número 8 quedaba bajo un paño casi liso. El [alzado y la foto de la ficha municipal, PEPCHAS, tomo I, p. 118](https://aytosagunto.es/media/y1zhyqmy/04-95pl_tomoi_opt.pdf#page=118), identifican un balcón principal sobre su propio portal. Se distingue también en el lateral izquierdo de una [foto catastral del número 6](https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=3459232YJ3935G), tomada en 2014: la medianera separa ambos balcones y las arcadas de la izquierda corresponden a Pallarés. La foto no confirma el estado actual. No se incorpora ninguna de las dos imágenes al modelo.
+
+Se dibujan sólo la repisa, el hierro simplificado y la lectura plana de la puerta elevada del balcón. La elevación gráfica sitúa la repisa cerca del 31,5 % de la altura modelada; no es una altura medida en el edificio. No se perfora el muro, no se mueve el portal ni se modifica el número 6, la cornisa o la calle.
+
+En CPU son 170 triángulos añadidos a tres lotes de Cavallers: 12 de piedra, 156 de hierro y 2 de lectura de la puerta. Se conservan las superficies de suelo, los segmentos de barrera y los 3.510 controles de paso en los tres estados comprobados. Los rayos desde dentro siguen encontrando el muro opaco. La prueba no mide dimensiones reales ni certifica ningún acceso.
+
+[Atlas y Simulador, dos ángulos iguales por visor](visita01-cavallers-8-balcon-visores.webp) · [Registro WebKit emulado](../../research/mobile-atlas/santa-cavallers8-balcon-webkit.json) · [Controles CPU](../../research/mobile-atlas/santa-cavallers8-balcon-cpu.json). Los cuatro pares de tomas 3D A/B y las dos comprobaciones en plano pasaron con la misma pestaña de visita. No es una prueba en Safari físico.

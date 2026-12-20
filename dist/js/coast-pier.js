@@ -165,6 +165,12 @@ function hopper(b,s,y,c,{historic=false,conveyor=true}={}){
   for(let j=0;j<18;j++){const u=(j+.55)/19;b.tube('steel',Q(u,-.58,.025),Q(u,.58,.025),.067,.85,8);}
   b.tube(k,Q(.979,-.73,.02),Q(.979,.73,.02),.155,1,16);
   b.box(k,...Q(.93,.45,.43),.36,.40,.48);b.box(k,...Q(.95,.58,.48),.17,.23,.26);
+  // Orange upright ties are visible between the rings in the two
+  // inauguration views. Add only the exterior profile to the current hopper.
+  if(!historic)for(const j of [2,4,6,8]){
+   const a=j*Math.PI/9,x=2.9+Math.cos(a)*.47,z=2.6+Math.sin(a)*.47;
+   b.beam(k,P(x,3,z),P(x,6.6,z),.023,.023);
+  }
  }
 }
 function palm(b,s,y,c,seed){const h=5.5+rand(seed)*1.8;b.cylinder('wood',s,y+h/2,c,.15,.25,h,.83,10);for(let j=0;j<Math.ceil(h/.27);j++)b.cylinder('wood',s,y+j*.27,c,.2,.22,.045,1.1,8);for(let i=0;i<11;i++){const a=i*TAU/11+.4*rand(seed),len=2.2+rand(seed+i)*1.0,dx=Math.cos(a),dz=Math.sin(a);const points=[[s,y+h,c],[s+dx*len*.48,y+h+.75,c+dz*len*.48],[s+dx*len,y+h-.3,c+dz*len]];for(let j=1;j<points.length;j++){b.beam('leaf',points[j-1],points[j],.1,.10,.9+rand(i)*.2);const p=points[j-1],q=points[j],nx=-dz*.42,nz=dx*.42;b.raw('leaf',[...p,q[0]+nx,q[1],q[2]+nz,...q,...p,...q,q[0]-nx,q[1],q[2]-nz],.9+rand(i)*.2);}}
@@ -523,7 +529,13 @@ function promenade({heightAt,project,site,data,f,resources}){
  // Neutral interpretation panels: historical photographs are not embedded.
  current.tag('interpretacion','memoria');for(const s of [48,170,316]){const c=cc(s)-10.4;current.box('steel',s,floor(s)+1.15,c,.16,2.3,2.4);current.box('aged',s+.1,floor(s)+1.2,c,.035,1.5,2.0);}
  current.tag('estancia','espacios');for(let s=-15;s<360;s+=24){const c=cc(s)-10.5;current.box('edge',s,floor(s)+.18,c,3.8,.36,1.2);current.box('soil',s,floor(s)+.38,c,3.45,.06,1);current.tag('vegetacion','entorno');palm(current,s,floor(s)+.4,c,Math.floor(s));current.tag('estancia','espacios');if(s!==225&&s+7!==112)bench(current,s+7,floor(s),c-.25);}
- current.tag('iluminacion','espacios');for(let s=-30;s<458;s+=22){const c=cc(s)+2.9,y=floor(s);current.box('rust',s,y+3.5,c,.14,7,.14);current.box('rust',s-.65,y+6.68,c,1.45,.09,.13);current.box('white',s-1.15,y+6.60,c,.6,.04,.16);const low=s+10,lowC=cc(s)-11.5;if(illustratedPaseoLamps.has(low))documentedLowLamp(current,low,y,lowC);else if(low!==112){current.cylinder('dark',low,y+1.6,lowC,.055,.055,3.2,1,8);current.cylinder('white',low,y+3.2,lowC,.13,.13,.28,1,10);}}
+ current.tag('iluminacion','espacios');for(let s=-30;s<458;s+=22){const c=cc(s)+2.9,y=floor(s);current.box('rust',s,y+3.5,c,.14,7,.14);
+ // At Tolva, two opening photographs from opposite angles show the
+ // bracket over the promenade, not along it. Retain the mast and bracket span.
+ const across=s===278,yaw=across?-Math.PI/2:0;
+ current.box('rust',across?s:s-.65,y+6.68,across?c-.65:c,1.45,.09,.13,yaw);
+ current.box('white',across?s:s-1.15,y+6.60,across?c-1.15:c,.6,.04,.16,yaw);
+ const low=s+10,lowC=cc(s)-11.5;if(illustratedPaseoLamps.has(low))documentedLowLamp(current,low,y,lowC);else if(low!==112){current.cylinder('dark',low,y+1.6,lowC,.055,.055,3.2,1,8);current.cylinder('white',low,y+3.2,lowC,.13,.13,.28,1,10);}}
  // Hopper position is an OSM feature, not a convenient free placement.
  current.tag('tolva','memoria');const hp=f.local(project(...(site.hopperCoordinate??[-.2079099,39.6531477])));current.box('rock',hp.s,floor(hp.s)+.03,hp.c,8.0,.06,6.1);hopper(current,hp.s,floor(hp.s)+.05,hp.c);
  // Seven modest play elements. Their exact commercial shapes are interpreted.
@@ -556,7 +568,10 @@ function promenade({heightAt,project,site,data,f,resources}){
   }
  }for(let j=0;j<6;j++){const s=438+j*.85,y=floor(s),c=cc(s)+1.3;current.beam('steel',[s,y,c],[s,y+.85,c],.045);current.beam('steel',[s,y+.85,c],[s,y+.85,c+1.1],.045);current.beam('steel',[s,y+.85,c+1.1],[s,y,c+1.1],.045);}
  // Riprap is schematic surface detail on the documented breakwater footprint.
- current.tag('escollera','entorno');for(let i=0;i<770;i++){const s=-5+rand(i+22)*483;const c=cc(s)-14-rand(i+840)*8,r=.55+rand(i+23)*1.0;if(nearShoreSteps(s,c,r))continue;const p=f.point(s,0,c),base=Math.max(-.25,Math.min(3.8,heightAt(p.x,p.z)));current.ball('rock',s,base+.2,c,r,.78+rand(i)*.3,[1.5,.7,1.15]);}
+ // APV's opening aerial and both ICV flights leave exposed sand in front
+ // of the calisthenics group. Do not scatter boulders through this core.
+ current.tag('escollera','entorno');for(let i=0;i<770;i++){const s=-5+rand(i+22)*483;const c=cc(s)-14-rand(i+840)*8,r=.55+rand(i+23)*1.0;
+  if((s>=8&&s<=32&&c>=-24&&c<=-14.5)||nearShoreSteps(s,c,r))continue;const p=f.point(s,0,c),base=Math.max(-.25,Math.min(3.8,heightAt(p.x,p.z)));current.ball('rock',s,base+.2,c,r,.78+rand(i)*.3,[1.5,.7,1.15]);}
  // Port enclosure south of the cycleway; no invented port access.
  current.tag('cerramiento','entorno');for(let s=-120;s<400;s+=3){const y=2.7,z=13.8;current.box('edge',s,y-.15,z,3,.3,.28);current.box('rail',s,y+.85,z,.055,1.7,.055);for(const h of [.12,.95,1.7])current.box('rail',s+1.5,y+h,z,3,.025,.025);for(let j=0;j<5;j++)current.beam('rail',[s+j*.6,y,z],[s+j*.6+.6,y+1.7,z],.012,.012);}
  historic.tag('tablero','construccion');for(let a=0;a<480;a+=30)concreteSpan(historic,a,a+30);historic.tag('apoyos','construccion');for(let s=0;s<480;s+=30)s<360?landSupport(historic,s):tripod(historic,s);historic.tag('cinta','memoria');coveredConveyor(historic,0,480);
@@ -584,6 +599,18 @@ function promenade({heightAt,project,site,data,f,resources}){
  shoreRestFurniture(current);
  current.tag('bancos-mirador','espacios');for(const [s,c,yaw] of lookoutBenches)lookoutBench(current,s,floor(s)+.007,c,yaw);
  terminalLookoutBench(current);
+ // One cylindrical bin appears beside the grey-paving corner of the deck
+ // in the APV opening photograph and the COMSA oblique. Its dimensions and
+ // inset are visual approximations, not catalogue or setting-out dimensions.
+ {
+  const s=454.30,c=-2.43,y=floor(s)-.009;
+  const section=[[0,0],[.190,0],[.215,.041],[.215,.695],[.225,.711],
+   [.222,.742],[.185,.742],[.175,.725],[.175,.54],[0,.54]];
+  const shell=new THREE.LatheGeometry(section.map(([r,h])=>new THREE.Vector2(r,h)),16);
+  current.tag('papelera-mirador','espacios');
+  current.add('pile',shell,new THREE.Matrix4().makeTranslation(s,y,c),.86);
+  shell.dispose();
+ }
  // Bicycle arrows and physical drainage on the lower public lane.
  current.tag('carril','entorno');for(const x of[-100,80,260,410]){const y=x<340?2.65:2.65+(x-340)/103*(floor(443)-2.65),z=10.2-(x+136)/570*1.5;for(const sign of[-1,1]){const c=z+sign*.75;current.box('white',x,y+.022,c,1.2,.018,.08);current.raw('white',[x+sign*.9,y+.032,c,x+sign*.3,y+.032,c-.30,x+sign*.3,y+.032,c+.30]);}}
  current.tag('drenaje','construccion');for(let x=0;x<360;x+=18){const z=cc(x)+2.1;current.box('dark',x,5.608,z,1.1,.018,.22);for(let j=0;j<10;j++)current.box('steel',x-.5+j*.11,5.626,z,.035,.022,.22);}

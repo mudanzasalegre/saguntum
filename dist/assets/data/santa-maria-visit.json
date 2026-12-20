@@ -944,21 +944,37 @@
           "confidence": "documented"
         },
         {
+          "text": "Perales documenta una tracería con una estrella de seis puntas en el ventanal alto del lado sur de la nave central, el más cercano al ábside. No es uno de los tres ventanales del ábside.",
+          "sourceIds": [
+            "sm-perales-2023"
+          ],
+          "confidence": "documented"
+        },
+        {
           "text": "En las naves se distingue un damero de baldosas claras y oscuras en diagonal. Una banda oscura marca el borde visible junto a la nave lateral.",
           "sourceIds": [
             "sm-interior-gomez-2023"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "Según Cabrera (p. 643), el púlpito de madera se hizo tras la Guerra Civil sobre un pie de mármol anterior. Se distingue al fondo, del lado del Evangelio, en la fotografía de 2011.",
+          "sourceIds": [
+            "sm-cabrera-1987",
+            "sm-interior-photo-east"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Busca el pasillo central, las dos filas de pilares octogonales y los arcos que dejan pasar la vista a las naves laterales. Puedes abrir Corte para estudiar después la planta. Mira cómo cambia el ritmo del suelo entre el damero y el borde oscuro.",
-      "modelNote": "La vista conserva las cubiertas. El mobiliario sólo proporciona escala y deja libres los pasillos; su cantidad y disposición son esquemáticas. Las alturas secundarias y las posiciones de observación no son un levantamiento métrico. El damero recrea el contraste fotografiado en 2023. Su escala y el límite de la banda son aproximados; no se modifican el suelo, las cotas ni los pasos.",
+      "modelNote": "La vista conserva las cubiertas. El mobiliario sólo proporciona escala y deja libres los pasillos; su cantidad y disposición son esquemáticas. Las alturas secundarias y las posiciones de observación no son un levantamiento métrico. El damero recrea el contraste fotografiado en 2023. Su escala y el límite de la banda son aproximados; no se modifican el suelo, las cotas ni los pasos. El púlpito está documentado en las fotografías, pero aún no se representa en la maqueta. Los ventanales altos de la nave se representan de forma esquemática; la tracería de seis puntas se puede comparar en las dos fotografías enlazadas.",
       "sourceIds": [
         "sm-zaragoza-2000",
         "sm-cabrera-1987",
         "sm-interior-photo-east",
         "sm-interior-photo-west",
-        "sm-interior-gomez-2023"
+        "sm-interior-gomez-2023",
+        "sm-perales-2023"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -991,7 +1007,7 @@
             "dateLabel": "31 de agosto de 2011",
             "author": "Joanbanjo",
             "alt": "Nave central de Santa María mirando hacia el altar, con arcos, columnas y una hilera de bancos a cada lado.",
-            "caption": "Desde el eje de la nave se distinguen los pilares octogonales y el altar adelantado ante los ventanales.",
+            "caption": "Desde el eje de la nave se distinguen los pilares octogonales y el altar adelantado. A la izquierda, junto al arranque de la cabecera, se ve el púlpito de madera y la baranda de su escalerilla.",
             "url": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_de_santa_Maria_de_Sagunt%2C_vista_cap_a_l%27altar.JPG",
             "license": "CC BY-SA 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
@@ -1014,14 +1030,24 @@
         ],
         "archiveLinks": [
           {
-            "label": "Ver las naves y el retablo actual",
+            "label": "Ver las naves, el retablo actual y el púlpito",
             "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
-            "note": "Galería publicada en 2026; no consta fecha exacta de cada toma"
+            "note": "En «Nave central hacia nave del Evangelio», la foto 264 (18 de abril de 2024, EXIF) muestra el púlpito a la derecha del encuadre, junto al apoyo del lado del Evangelio y a un lado del altar. No fija la huella ni las medidas de la pieza."
           },
           {
             "label": "Girar el panorama interior de Santa María, noviembre de 2023",
             "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgICllruQNA&viewpoint=39.6791374,-0.2790167&heading=278&pitch=6",
             "note": "Martín Gómez · Google Maps. No se reutilizan sus imágenes."
+          },
+          {
+            "label": "Leer la placa conmemorativa de las Cortes",
+            "url": "https://commons.wikimedia.org/wiki/File:Placa_a_l%27esgl%C3%A9sia_de_santa_Maria_de_Sagunt.JPG",
+            "note": "Joanbanjo, 31 de agosto de 2011. La placa moderna lleva fecha de 2 de octubre de 2007 y recuerda las Cortes de 1428. La foto de detalle no permite localizarla en la maqueta ni confirmar dónde está hoy."
+          },
+          {
+            "label": "Ver por dentro y por fuera el ventanal alto de la Epístola",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2024/05/arse_57-107-150.pdf#page=25",
+            "note": "Pablo Perales Cabrejas, ARSE 57 (2023), pp. 131–132. Las dos fotografías distinguen las luces apuntadas y la estrella sobre ellas. No aportan un alzado acotado."
           }
         ]
       }
@@ -1321,7 +1347,8 @@
       "sourceIds": [
         "sm-cabrera-1987",
         "sm-perales-2023",
-        "sm-interior-photo-east"
+        "sm-interior-photo-east",
+        "sm-isla-retablo-c1920"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1362,6 +1389,11 @@
             "label": "Ver «Cabecera y torre» y «Ábside»",
             "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
             "note": "Galería publicada en 2026; no consta fecha exacta de cada toma"
+          },
+          {
+            "label": "Ver el antiguo retablo mayor en el lienzo de P. Isla",
+            "url": "https://semanasantasagunto.com/wp-content/libros/llibre_2001_opt.pdf#page=1",
+            "note": "Lienzo de hacia 1920, publicado en color por la Cofradía en 2001. Muestra la cabecera antes de que el retablo se destruyera en 1936. Es una pintura, no una fotografía ni un plano."
           }
         ]
       }
@@ -1499,11 +1531,19 @@
             "sm-crist-rei-1948"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "La ficha municipal sitúa al pie de la torre el Banc de les Mentides, un banco de piedra conocido como lugar de reunión y conversación.",
+          "sourceIds": [
+            "sm-xiuxiueig-banc"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "En el hueco sobre el reloj, busca el yugo de madera roja con herrajes oscuros. En el frente que mira al Calvari, el bronce de Crist Rei es más pequeño. El Cimboriet queda aparte, arriba, en el remate de hierro.",
-      "modelNote": "La altura general procede de bibliografía histórica. El yugo de la plaza se ajusta a la fotografía; el bronce de Crist Rei usa dimensiones publicadas. El resto de ubicaciones y tamaños no se dan por medidos. Las vistas son exteriores, no permiten afirmar un acceso físico por las escaleras.",
+      "modelNote": "La altura general procede de bibliografía histórica. El yugo de la plaza se ajusta a la fotografía; el bronce de Crist Rei usa dimensiones publicadas. El resto de ubicaciones y tamaños no se dan por medidos. Las vistas son exteriores, no permiten afirmar un acceso físico por las escaleras. No se ha reconstruido la forma del Banc de les Mentides.",
       "sourceIds": [
+        "sm-xiuxiueig-banc",
         "sm-campaners",
         "sm-campanas",
         "sm-crist-rei-1948"
@@ -1575,6 +1615,11 @@
             "label": "Consultar las medidas y fotografías de Crist Rei",
             "url": "https://campaners.com/php/campana1.php?numer=1788",
             "note": "Campaners de la Catedral de València, ficha 1788. Son medidas del bronce, no de la fábrica del vano."
+          },
+          {
+            "label": "Leer la historia del Banc de les Mentides",
+            "url": "https://aytosagunto.es/es/ayuntamiento/areas-y-servicios/cultura-y-educacion/campus-abierto-a-la-ciudadania/proyecto-xiuxiueig/esglesia-arxiprestal-de-santa-maria/",
+            "note": "Proyecto municipal Xiuxiueig. Los vecinos se reunían al pie del campanario para conversar; la ficha describe el uso y la tradición, no mide el banco."
           },
           {
             "label": "Ver «Cabecera y torre»",
@@ -1925,10 +1970,12 @@
     },
     {
       "id": "cortes",
-      "date": "1428 y 1448",
-      "title": "Un espacio de representación",
-      "text": "La ruta histórica institucional recoge reuniones de las Cortes del Reino en el templo.",
+      "date": "9 de diciembre de 1428",
+      "title": "Las Cortes del Reino en Santa María",
+      "text": "Los fueros de las Cortes de Alfonso el Magnánimo se publicaron en la iglesia de Santa María de Morvedre el 9 de diciembre de 1428. La ruta turística cita también 1448, fecha que no figura en el cuadro publicado por Les Corts Valencianes.",
       "sourceIds": [
+        "sm-corts-1428-biteca",
+        "sm-corts-cuadro",
         "sm-ruta-iglesia"
       ],
       "period": "medieval",
@@ -2174,6 +2221,25 @@
       "accessed": "2026-11-19"
     },
     {
+      "id": "sm-corts-1428-biteca",
+      "title": "Fueros y actos de las Cortes de Morvedre de 1428",
+      "author": "Alfonso el Magnánimo; ficha BITECA",
+      "url": "https://philobiblon.upf.edu/xtf/servlet/org.cdlib.xtf.dynaXML.DynaXML?gobk=&source=%2Funified%2FDisplay%2F2824BITECA.MsEd.xml&style=MsEd.xsl",
+      "type": "transcripción de la datación del manuscrito",
+      "year": 1428,
+      "locator": "Arxiu Històric Municipal de València, Caja 8, núm. 6, f. xiii v (BITECA manid 2824)",
+      "note": "La datación nombra la iglesia de Santa María de Morvedre como lugar de celebración y de publicación el 9 de diciembre de 1428."
+    },
+    {
+      "id": "sm-corts-cuadro",
+      "title": "Las Cortes forales valencianas",
+      "author": "María José Carbonell Boria",
+      "url": "https://www.cortsvalencianes.es/sites/default/files/media/file_author/61_las_cortes.pdf#page=6",
+      "type": "cronología de las Cortes",
+      "locator": "Corts. Anuario de Derecho Parlamentario, p. 66 (p. 6 del PDF)",
+      "note": "El cuadro registra Valencia–Sagunto para 1428, pero no una reunión de 1448. Esto no demuestra por sí solo que ninguna reunión tuviera lugar."
+    },
+    {
       "id": "sm-pretil-wikiloc-2025",
       "title": "Portada del Evangelio con el remate conservado",
       "author": "politronko",
@@ -2215,6 +2281,17 @@
       "locator": "Ficha de torre 376; descripción material, reconstrucción y referencia a Sarthou Carreres",
       "note": "La altura de 58 m es una medida histórica publicada; no procede de una medición nueva del proyecto.",
       "accessed": "2026-11-19"
+    },
+    {
+      "id": "sm-xiuxiueig-banc",
+      "title": "Església Arxiprestal de Santa María · projecte Xiuxiueig",
+      "author": "Ayuntamiento de Sagunto",
+      "url": "https://aytosagunto.es/es/ayuntamiento/areas-y-servicios/cultura-y-educacion/campus-abierto-a-la-ciudadania/proyecto-xiuxiueig/esglesia-arxiprestal-de-santa-maria/",
+      "type": "ficha municipal de memoria local",
+      "year": null,
+      "locator": "Texto sobre el banco de piedra al pie del campanario y sus usos como punto de reunión",
+      "note": "Documenta el nombre y el uso del lugar; no fija su frente, sus extremos ni las dimensiones del asiento.",
+      "accessed": "2026-12-19"
     },
     {
       "id": "sm-crist-rei-1948",
@@ -2429,7 +2506,7 @@
       "type": "fotografía original del autor",
       "year": 2011,
       "locator": "31 de agosto de 2011; pilares, arcos laterales, revestimiento del ábside y tres ventanales",
-      "note": "Evidencia visual fechada. Se usa para la organización arquitectónica, sin afirmar que documente el inventario o estado exacto de 2026. Referencia bajo CC BY-SA 3.0; no se incorpora la fotografía a la app.",
+      "note": "Evidencia visual fechada. La parada Naves incluye una versión reducida en WebP, sin recorte y acreditada con CC BY-SA 3.0. No representa por sí sola el inventario o el estado exacto de 2026.",
       "accessed": "2026-11-26"
     },
     {
@@ -2594,6 +2671,16 @@
       "url": "https://commons.wikimedia.org/wiki/File:Capella_lateral_de_l%27esgl%C3%A9sia_de_santa_Maria_de_Sagunt.JPG",
       "locator": "Ventanal estrecho, sillería, crucería y portón de madera en el borde de la toma",
       "note": "CC BY-SA 3.0. Contraste independiente de la posición relativa; no muestra el pavimento en detalle ni identifica la advocación."
+    },
+    {
+      "id": "sm-isla-retablo-c1920",
+      "title": "El retablo mayor de Santa María antes de 1936",
+      "author": "P. Isla (lienzo de hacia 1920)",
+      "publisher": "Majoralia de la Puríssima Sang, 2001",
+      "type": "pintura reproducida en publicación de la cofradía",
+      "url": "https://semanasantasagunto.com/wp-content/libros/llibre_2001_opt.pdf#page=1",
+      "locator": "Primera página del PDF: reproducción en color. La página 61 impresa reproduce el mismo lienzo en blanco y negro.",
+      "note": "Comparación visual con la cabecera actual. No permite medir el interior ni reconstruir el retablo desaparecido."
     }
   ],
   "methodology": [
