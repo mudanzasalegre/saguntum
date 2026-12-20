@@ -9,7 +9,7 @@ export function createCanopy(scene,heightAt,heritage){
   const stats={source:0,visible:0,near:0,excluded:0,narrowed:0,ready:false};
   const tiles=[],dummy=new T.Object3D(),color=new T.Color();
   const reducedMotion=matchMedia('(prefers-reduced-motion:reduce)');
-  let trees,dirty=0,lastStamp=-1,lastX=Infinity,lastZ=Infinity,lastRange=-1,lastBudget=-1;
+  let trees,dirty=0,lastStamp=-1,lastX=Infinity,lastZ=Infinity,lastRange=-1,lastBudget=-1,lastCrownReady=null;
   function batch(kind,capacity){
     const m=new T.InstancedMesh(trees.geometry[kind],trees.material[kind],capacity);
     if(kind==='crown')m.customDepthMaterial=trees.crownDepth;
@@ -65,12 +65,13 @@ export function createCanopy(scene,heightAt,heritage){
     if(trees)trees.wind.value.set(time,quality>=2&&group.visible&&!reducedMotion.matches?1:0);
   },update(p,range,budget,show){
     group.visible=show;if(!show||!stats.ready)return;
-    if(lastStamp===dirty&&lastBudget===budget&&Math.abs(range-lastRange)<Math.max(8,range*.12)&&Math.hypot(p.x-lastX,p.z-lastZ)<(range<100?12:95))return;
-    lastStamp=dirty;lastBudget=budget;lastX=p.x;lastZ=p.z;lastRange=range;
+    const crownReady=trees.crownReady();
+    if(lastCrownReady===crownReady&&lastStamp===dirty&&lastBudget===budget&&Math.abs(range-lastRange)<Math.max(8,range*.12)&&Math.hypot(p.x-lastX,p.z-lastZ)<(range<100?12:95))return;
+    lastCrownReady=crownReady;lastStamp=dirty;lastBudget=budget;lastX=p.x;lastZ=p.z;lastRange=range;
     const nearRadius=[25,40,55][budget],near=[],farRadius=range>1800?Math.min(19000,range*2.3+1200):[1600,2800,3700][budget]+range;
     let total=0;
     // Fill near geometry from nearest measured crowns first. Far silhouettes retain the rest.
-    if(range<130)for(const t of tiles){
+    if(crownReady&&range<130)for(const t of tiles){
       if(Math.abs(t.x-p.x)>500+nearRadius||Math.abs(t.z-p.z)>500+nearRadius)continue;
       for(const r of t.rows){
         const d=Math.hypot(r.x-p.x,r.z-p.z);

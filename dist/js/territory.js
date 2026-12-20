@@ -33,6 +33,7 @@ import {modelId} from './territory-heritage-models.js';
 import {cameraNearPlane} from './camera-depth.js';
 import {requestedVisitMode} from './visit-presentation.js';
 import {santaMariaSectionControls} from './santa-maria-section-control.js';
+import {deferNearTreeCrownUntilDraw,warmNearTreeCrown} from './territory-street-trees.js';
 import {atlasLink,progressiveRoute,compatibilityUrl,detailedPlanLink} from './atlas-render-policy.js';
 import {attachAtlasDiagnostic,noteAtlasFailure} from './atlas-diagnostic.js';
 
@@ -722,6 +723,7 @@ export async function openSimulator({atlasMode=false}={}){
   // Keep the eager path for a visit, a session restore or the native backend.
   let warmStreetAfterFirstDraw=!native&&readVisit()===null&&
     (atlasMode?['','#atlas','#overview'].includes(location.hash):location.hash==='#simulador');
+  if(warmStreetAfterFirstDraw)deferNearTreeCrownUntilDraw();
   heritage=heritageResult;ground.setHeritage(heritage);buildings=createBuildings({scene,world,grids,heritage,photography:ground.photography});
   network=createNetwork({scene,index,heightAt,heritage,mobile,getPathContact:ground.getPathContact,deferStreetMaterial:warmStreetAfterFirstDraw});
   network.streets.add(createPedresBlavesLower({T,project,heightAt:ground.grade}));
@@ -1027,7 +1029,7 @@ export async function openSimulator({atlasMode=false}={}){
     markRendered();if(ms>0)samples.push(ms);
     if(warmStreetAfterFirstDraw){
       warmStreetAfterFirstDraw=false;
-      try{network.prepareStreetMaterial();}catch(error){failRender(error.message);return;}
+      try{warmNearTreeCrown();network.prepareStreetMaterial();}catch(error){failRender(error.message);return;}
     }
     if(now-prevStats>900){
       const sorted=samples.sort((a,b)=>a-b),median=sorted[Math.floor(sorted.length/2)]||16;
