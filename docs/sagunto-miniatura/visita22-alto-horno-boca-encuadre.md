@@ -1,0 +1,17 @@
+# Alto Horno n.º 2 · encuadre de detalle para la boca del tubo anular
+
+**Parada 08. Candidato aislado; no cambia el recorrido ni el encuadre de conjunto.** La cámara cerca por defecto del Atlas clásico y la cámara de visita territorial miran desde el otro lado. En ambas la boca queda detrás de la coraza y de algunas cajas de refrigeración (0/16 muestras de corona visibles). Una cámara ortogonal a la boca tampoco basta: uno de los pilares del plano inclinado interrumpe el campo visual. La propuesta usa una vista elevada oblicua, unos 30° al lado libre de la embocadura de la maqueta.
+
+- Objetivo local en los dos visores: `[-8.30,9.05,-1.95]`. Panorámica: ojo `[-15.18,10.35,-5.80]`, FOV vertical 42°. Retrato: ojo `[-13.28,9.50,-4.70]`, FOV vertical 49°. Interpolar en el inverso de la relación de aspecto y en la tangente de la semiamplitud, como el Simulador.
+- Para un **encuadre de detalle** territorial, en metros legacy (no UTM bruto): `target [4949.0620,12.83194,2756.35557], ground=4.0`; `wide: { eye: [4953.09525,14.13194,2763.12977], fov: 42 }`, `portrait: { eye: [4951.99980,13.28194,2761.22714], fov: 49 }`. Entra por la transformación registrada de `territory-visit-frames.js`. El Atlas clásico elige el encuadre desde la malla de visita en `app.js`, no desde el corpus de cámaras territorial. No basta cambiar ese JSON para actualizar los dos visores.
+- El ojo queda 8,98–9,65 m por encima del relieve bajo su proyección, según vista/relación de aspecto. No es un origen de paseo físico ni una indicación de accesibilidad.
+
+## Prueba de encuadre en CPU
+
+En `afc8693d6e1de89c7df6e19ddf584ff47c5a0551`, el [control reproducible](../../research/validation-v22/check-horno-air-intake-view.mjs) aplica la corona de ensayo en memoria a los constructores nativo y worker. Añade al trazado de rayos el contexto del Horno y aplica su transformación y el terreno Puerto del empaquetado. Prueba seis resoluciones en cada marco (12 muestras), con 16/16 puntos de la corona visibles y 16/16 muestras del hueco libres hasta el plano de embocadura en cada una. Esto no demuestra paso al interior del tubo. En 375 × 664 el contorno proyectado mide 95 × 109 px aprox. (x=151–246; y=262–371), en 1440 × 900 unos 114 × 130 px (x≈677–791; y≈369–499). No hubo pruebas de UI, WebKit, visibilidad bajo la caja de texto, color/iluminación ni de hardware real.
+
+Repetir: `node research/validation-v22/check-horno-air-intake-view.mjs .` (Node 24 y `@napi-rs/canvas`). En revisión visual, usar la misma cámara en ambas versiones, verificar que se reconocen la corona y el hueco, y comprobar que la vista de conjunto y la parada siguiente conservan su itinerario. Mostrar el detalle sólo si no invade el panel en retrato.
+
+## Lectura editorial
+
+**«Boca del tubo anular».** «El borde metálico rodea una corona interior ancha. La rejilla se distingue en la foto de junio de 2023». La [foto 22 de 19Tarrestnom65](https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_22.jpg) sostiene la segunda frase; [la foto municipal de noviembre de 2025](https://aytosagunto.es/media/2zfhu25f/img_2876_c.jpg?height=566.6666666666666&width=850) da contexto y contraste de la embocadura, no de la rejilla. La toma actual por defecto de la galería documenta plataformas de cuba y no sustituye estas referencias. Mantener el sentido histórico del tubo (repartía aire a las toberas), no afirmar que funciona hoy, que se conoce la composición de la corona o que existe un acceso. No se agregan fotos ni se modifica el corpus en este lote.
