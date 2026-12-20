@@ -532,6 +532,24 @@ function buildPlaceUI(){
 function castleFrame(w=innerWidth,h=innerHeight){
  return editorialSceneFrame(w,h,{collapsed:editorialVisibility?.collapsed,place:selected});
 }
+// The regional buttons always frame the entire territory. Opening a named
+// landscape shows its characteristic meeting of land, water and buildings.
+const scenicOutlook={
+ 'rio-palancia':[[3478,-1232,49],[3526,-1109,4.9],55],
+ 'dunas-almarda':[[10436,-3813,31],[10402,-3929,1.5],51],
+ 'marjal-moros':[[5495,5916,20.5],[5465,5940,1.9],51]
+};
+function scenicPreset(name,near){
+ const [eye,aim,angle]=scenicOutlook[name];
+ const point=([u,v,level])=>{
+  const {x,z}=project(...sectorToAtlas(u,v));
+  const y=cameraFloor(x,z);
+  return new THREE.Vector3(x,(Number.isFinite(y)?y:0)+level,z);
+ };
+ const target=point(aim),position=point(eye);
+ if(near)position.lerp(target,.42);
+ return {target,position,fov:angle+(innerWidth<innerHeight?9:0)};
+}
 function preset(name,near=false){
  if(name==='overview'&&sectorView)return sectorPose(sectorView,THREE,(x,z)=>project(...sectorToAtlas(x,z)),cameraFloor,innerWidth/innerHeight,innerHeight);
  if(name==='castle'&&castleStopId===REFECTORIO_STOP&&refectorioDetail){
@@ -547,6 +565,10 @@ function preset(name,near=false){
   const v=guidedVisit(name),visit=v.model,part=visit?.getFocus?.(v.stopId||v.overviewId,pantalanIds.has(name)?coastModes[name]||'current':excavation?.state.selected===name?excavation.state.mode:'current')||visit?.focuses?.[v.stopId||v.overviewId||(name==='juderia'?'juderia-conjunto':name==='calvario'?'calvario-conjunto':'')],bounds=part?.bounds||visit?.bounds,isTheatre=name==='theatre',isChurch=name==='santa-maria',isPlaza=name==='plaza-mayor',isJuderia=name==='juderia',isCalvario=name==='calvario';
   const target=(near&&part?.closeTarget||part?.target)?.clone()||points[name]?.clone()||new THREE.Vector3(...(isTheatre?[0,94,235]:isChurch?[-94,85,-4]:isPlaza?[-54,55,-48]:isJuderia?[-45,72,89]:isCalvario?[-250,95,95]:[-110,143,345]));
   const off=new THREE.Vector3(...(near?(part?.closeOffset||part?.offset||(isTheatre?[58,55,-75]:isChurch?[-56,45,-65]:isPlaza?[15,16,-27]:isJuderia?[24,26,-32]:isCalvario?[32,24,-48]:[220,260,-330])):part?.offset||(isTheatre?[110,140,-175]:isChurch?[-110,135,-150]:isPlaza?[60,72,-80]:isJuderia?[92,115,-112]:isCalvario?[85,95,-135]:[350,420,-530])));
+  if(part?.axialView){
+   const {eye,aim,angle}=part.axialView[near?'near':'wide'];
+   return {position:eye.clone(),target:aim.clone(),fov:angle+(innerWidth<innerHeight?10:0)};
+  }
   let fov=part?.fov||38;
   if((selected==='glorieta'||selected==='ayuntamiento'||northVisits.has(selected)||part?.id==='plaza-carrer-major')&&part?.fitBounds===false){
    // The guide and navigation occupy part of the canvas. Preserve the authored
@@ -578,6 +600,7 @@ function preset(name,near=false){
   return {target,position:target.clone().addScaledVector(offset,near?.6:1)};
  }
  const c=byId[name],arch=c?.archaeological?excavation?.state:null,part=c?.landscape&&landscapeFocus?landscapeSite()?.focuses?.[landscapeFocus]:c?.coastal&&coastFocus?coastHeritage?.sites[name]?.focuses?.[coastFocus]:c?.industrial&&portFocus?portHeritage?.sites[name]?.focuses?.[portFocus]:null,t=(part?.point||arch?.focus?.point||points[name])?.clone()||new THREE.Vector3(),v=part?{offset:part.offset||views[name]?.offset,closeOffset:part.closeOffset||part.offset}:arch?.focus?.views||views[name],a=near?(v?.closeOffset||c.angle.map(n=>n*.6)):(v?.offset||c.angle),off=new THREE.Vector3(...a);
+ if(c?.landscape&&!part&&scenicOutlook[name])return scenicPreset(name,near);
  if(c?.landscape&&!part&&!near)return preset('overview');
  if(part?.position){const position=part.position.isVector3?part.position.clone():new THREE.Vector3(...part.position),target=part.target?(part.target.isVector3?part.target.clone():new THREE.Vector3(...part.target)):t;return{target,position};}
  if(arch?.mode==='current'&&['portic','domus'].includes(name)){t.y=rawHeight(t.x,t.z)+9;if(near)off.multiplyScalar(1.75);}
@@ -895,7 +918,7 @@ function toggleNearView(name=selected){if(!ready)return;refectorioDetail=false;i
  return;
  }closeView=!closeView;$('close-view').textContent=closeView?'Vista del conjunto':'Vista cercana';$('close-view').setAttribute('aria-pressed',String(closeView));castlePanel();fly(name);updateStatus();}
 function zoom(factor){if(!controls)return;framedSector=null;animation=null;const d=camera.position.clone().sub(controls.target),len=Math.max(controls.minDistance,Math.min(controls.maxDistance,d.length()*factor));camera.position.copy(controls.target).add(d.setLength(len));controls.update();}
-function resize(){trimRegionCache();if(renderer){const w=innerWidth,h=innerHeight;resolution?.resize();renderer.setSize(w,h);camera.aspect=w/h;const frame=(guidedVisit()||editorialVisibility?.collapsed)?castleFrame(w,h):null,offset=frame?frame.offsetX:mobile()?0:tourStep>=0?0:-Math.min(180,w*.12),vertical=frame?frame.offsetY:mobile()?-h*(selected==='overview'?.06:(byId[selected]?.archaeological||byId[selected]?.industrial||byId[selected]?.coastal||byId[selected]?.landscape)?.21:.12):0;camera.setViewOffset(w,h,sectorView?0:offset,sectorView?(sectorView.id==='agermanats'&&!sectorView.aerial?0:w<=720?-h*.092:-22):vertical,w,h);camera.updateProjectionMatrix();}if(fallbackCanvas)refreshMap();redrawDialogMap?.();}
+function resize(){trimRegionCache();if(renderer){const w=innerWidth,h=innerHeight;resolution?.resize();renderer.setSize(w,h);camera.aspect=w/h;const frame=(guidedVisit()||editorialVisibility?.collapsed)?castleFrame(w,h):null,offset=frame?frame.offsetX:mobile()?0:tourStep>=0?0:-Math.min(180,w*.12),vertical=frame?frame.offsetY:mobile()?-h*(selected==='overview'?.06:byId[selected]?.landscape?.112:(byId[selected]?.archaeological||byId[selected]?.industrial||byId[selected]?.coastal)?.21:.12):0;camera.setViewOffset(w,h,sectorView?0:offset,sectorView?(sectorView.id==='agermanats'&&!sectorView.aerial?0:w<=720?-h*.092:-22):vertical,w,h);camera.updateProjectionMatrix();}if(fallbackCanvas)refreshMap();redrawDialogMap?.();}
 function setupUI(){
  sectorUI=sectorBrowser({
    region:()=>atlasHome?null:activeRegion,

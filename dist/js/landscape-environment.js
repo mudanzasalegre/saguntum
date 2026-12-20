@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import {shallowLagoon} from './marjal-water-edge.js';
 import {waveNormals} from './landscape-ripples.js';
+import {createShoreField,createWaveNormals,installCoastalWaterShader,setCoastalLight} from './coast-water.js';
+import {waterInView} from './coast-reflection.js';
 import {Water} from '../assets/vendor/Water.js';
 
 // Only supplied open-water polygons become water. Neither river centerlines nor
@@ -93,7 +95,9 @@ export function createLandscapeWaterGeometry(surfaces) {
 export function createLandscapeEnvironment({data,project,mask,mobile=false,reduced=false}) {
   mask=mask||createLandscapeWaterMask(data,project);
   const group=new THREE.Group();group.name='Agua del paisaje · '+(data.region||'territorio');
-  const seaNormals=waveNormals(mobile?128:256,.34),inlandNormals=waveNormals(128,.15);
+  const coastal=data.coastline?.length>1&&mask.surfaces.some(s=>s.kind==='sea');
+  const seaNormals=coastal?createWaveNormals():waveNormals(mobile?128:256,.34),inlandNormals=createWaveNormals(.38);
+  const inView=waterInView();
   const planar=[],ordinary=[],targets=new Set(),meshes=[];let disposed=false,clock=0;
   const bySeaLevel=new Map(),inland=[];
   for(const surface of mask.surfaces) {
@@ -110,7 +114,12 @@ export function createLandscapeEnvironment({data,project,mask,mobile=false,reduc
     if(batch.reflect) {
       const resolution=mobile?256:512;
       mesh=new Water(geometry,{textureWidth:resolution,textureHeight:resolution,waterNormals:batch.sea?seaNormals:inlandNormals,sunDirection:sunDirection.clone(),sunColor:0xffdfa4,waterColor:batch.sea?0x2c656e:0x506857,distortionScale:batch.sea?1.7:.45,alpha:1,fog:true,clipBias:.001});
-      mesh.material.uniforms.size.value=batch.sea?1.7:1.05;
+      mesh.material.uniforms.size.value=batch.sea?1.7:1.42;
+      if(batch.sea&&coastal){
+        const shore=createShoreField({data,project,mobile,mask:{polygons:batch.surfaces,isWater:mask.isWater}});
+        installCoastalWaterShader(mesh,shore);
+        mesh.material.addEventListener('dispose',()=>shore.texture.dispose());
+      }
       const nativeRender=mesh.onBeforeRender,state={mesh,sea:batch.sea,force:true,last:-Infinity,camera:new THREE.Matrix4(),projection:new THREE.Matrix4(),resolution};
       planar.push(state);
       mesh.onBeforeRender=function(renderer,scene,camera) {
@@ -118,6 +127,7 @@ export function createLandscapeEnvironment({data,project,mask,mobile=false,reduc
         mesh.material.uniforms.eye.value.setFromMatrixPosition(camera.matrixWorld);
         const now=performance.now(),changed=!state.camera.equals(camera.matrixWorld)||!state.projection.equals(camera.projectionMatrix),interval=mobile?(batch.sea?135:210):(batch.sea?66:100);
         if(!state.force&&(now-state.last<interval||(reduced&&!changed)))return;
+        if(!inView(mesh,camera)){state.force=true;return;}
         const hidden=[],visible=mesh.visible,previousTarget=renderer.getRenderTarget(),previousXR=renderer.xr.enabled,previousShadow=renderer.shadowMap.autoUpdate,originalSetTarget=renderer.setRenderTarget;
         // Water's native pass calls renderer.render. Hide every other Water,
         // including water owned by another landscape, to prevent nested mirrors.
@@ -161,13 +171,15 @@ export function createLandscapeEnvironment({data,project,mask,mobile=false,reduc
     group,stats,mask,waters:meshes,
     update(delta){
       if(disposed||reduced)return;const dt=Math.max(0,Math.min(.1,Number.isFinite(delta)?delta:0));clock+=dt;
-      for(const state of planar)state.mesh.material.uniforms.time.value=clock*(state.sea?.26:.11);
+      for(const state of planar)state.mesh.material.uniforms.time.value=clock*(state.sea?(coastal?1:.26):.11);
       inlandNormals.offset.set(clock*.0017,clock*.0009);
     },
     invalidate(){for(const state of planar)state.force=true;},
     setLight(mode){
       const day=mode==='day';
-      for(const state of planar){const uniforms=state.mesh.material.uniforms;uniforms.sunColor.value.set(day?'#fff5df':'#ffdfa4');uniforms.sunDirection.value.set(...(day?[-650,1600,-700]:[-1000,700,100])).normalize();uniforms.waterColor.value.set(state.sea?(day?'#286b79':'#315e63'):(day?'#4a7162':'#566750'));state.force=true;}
+      for(const state of planar){
+        if(state.sea&&coastal){setCoastalLight(state.mesh,mode);state.force=true;continue;}
+        const uniforms=state.mesh.material.uniforms;uniforms.sunColor.value.set(day?'#fff5df':'#ffdfa4');uniforms.sunDirection.value.set(...(day?[-650,1600,-700]:[-1000,700,100])).normalize();uniforms.waterColor.value.set(state.sea?(day?'#286b79':'#315e63'):(day?'#4a7162':'#566750'));state.force=true;}
       for(const state of ordinary)state.mesh.material.color.set(state.sea?(day?'#356d79':'#3b6267'):(day?'#4c7367':'#5a6b59'));
     },
     dispose(){

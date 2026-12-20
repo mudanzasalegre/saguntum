@@ -50,14 +50,14 @@ export function createShoreField({data,project,mask,mobile=false}){
  return{texture,bounds:new THREE.Vector4(minX,minZ,maxX-minX,maxZ-minZ),width,height,sample,segments:segments.length,range};
 }
 
-export function createWaveNormals(){
+export function createWaveNormals(strength=1){
  const size=128,values=new Uint8Array(size*size*4);
  // Periodic, directionally mixed slopes. Coarse swell is evaluated analytically
  // in metres in the shader; this texture supplies only the small surface ripples.
  let seed=311976;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
  const spectrum=Array.from({length:32},()=>{
   const kx=Math.round((random()-.5)*40),ky=Math.round((random()-.5)*40),length=Math.max(1,Math.hypot(kx,ky));
-  return{kx,ky,phase:random()*Math.PI*2,sx:kx/length,sy:ky/length,amplitude:.15*(1-length/40)};
+  return{kx,ky,phase:random()*Math.PI*2,sx:kx/length,sy:ky/length,amplitude:.15*strength*(1-length/40)};
  });
  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
   const u=x/size*Math.PI*2,v=y/size*Math.PI*2;
@@ -210,4 +210,14 @@ export function installCoastalWaterShader(water,shore){
  material.needsUpdate=true;
  water.receiveShadow=true;
  return material;
+}
+
+export function setCoastalLight(water,mode){
+ const day=mode==='day',u=water.material.uniforms;
+ u.sunColor.value.set(day?'#fff5df':'#ffdfa4');
+ u.sunDirection.value.set(...(day?[-650,1600,-700]:[-1000,700,100])).normalize();
+ u.waterColor.value.set(day?'#195f73':'#205b69');
+ u.shallowColor.value.set(day?'#589e9c':'#75a396');
+ u.foamColor.value.set(day?'#d5e7de':'#e3dcca');
+ u.sunStrength.value=day?1:1.2;
 }

@@ -686,6 +686,16 @@ body.landscape-guide #detail-content h1{font-size:clamp(28px,2.7vw,39px);line-he
   body.landscape-guide #detail-content h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
 @media(max-width:700px),(max-height:540px){
+  body.landscape-guide:not(.map-mode) .scene-shade{
+    background:linear-gradient(to bottom,rgba(var(--atlas-shade),.52),transparent 30%,transparent 80%,rgba(var(--atlas-shade),.59));
+  }
+  body.landscape-guide:not(.map-mode) .editorial .region-switch,
+  body.landscape-guide:not(.map-mode) #landscape-switch button,
+  body.landscape-guide:not(.map-mode) .detail-controls{background:var(--atlas-surface);border-radius:8px}
+  body.landscape-guide:not(.map-mode) #landscape-switch button.active,
+  body.landscape-guide:not(.map-mode) #landscape-switch button[aria-pressed=true]{color:var(--atlas-accent)}
+  body.landscape-guide:not(.map-mode) #detail-content>h1,
+  body.landscape-guide:not(.map-mode) #detail-content>h1~*{background:var(--atlas-surface);padding-inline:10px}
   body.landscape-guide .editorial .eyebrow{display:none}
   body.landscape-guide:not(.map-mode) #editorial{max-height:216px;padding-block:0}
   body.landscape-guide #detail-content:not([hidden]){display:flex;flex-direction:column}

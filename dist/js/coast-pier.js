@@ -777,6 +777,14 @@ function attachVisit(made,f,resources,guide={}){
  ];
  const focuses=Object.fromEntries(specs.map(([short,label,local,offset,bbox,period,components,modes])=>{const id=prefix+short,target=f.point(...local),low=short==='recorrido'||short==='pilotes',b=focusBounds(f,bbox),delta=f.vector(...offset),close=delta.map(v=>v*(low?1:.7));return[id,{id,label,target,point:target,offset:delta,closeOffset:close,bounds:b,kind:short==='conjunto'?'overview':'feature',coordinates:f.geo(local[0],local[2]),localTarget:local,elevation:local[1],modes,components,readingLayer:period,regionId:period,minDistance:low?.4:.8,fov:short==='carril'?49:low?46:38,closeScale:false,interiorView:false,structuralView:short==='pilotes',pedestrianView:short==='recorrido',sourceConfidence:short==='conjunto'?'documented-section-dimensions-cartographic-registration':'primary-sources-with-interpreted-photographic-details',...(low?{position:target.clone().add(new THREE.Vector3(...delta))}:{})}];}));
  const meshes=[];made.group.traverse(o=>{if(o.isMesh&&o.userData.pantalanFabric)meshes.push(o);});const state={selected:null,readingMode:'realistic'},periodColors=Object.fromEntries(pantalanPeriods.map(p=>[p.id,p.color]));
+ // Keep the plan and pin at the midpoint. Approach along the line of the
+ // structure to retain both ends without shrinking the supports to dots.
+ const axial=(eye,aim,angle)=>({eye:f.point(...eye),aim:f.point(...aim),angle});
+ focuses[prefix+'conjunto'].axialView=isPaseo?{
+  wide:axial([544,53,-30],[388,6,0],49),near:axial([222,34,-66],[148,8,-2],52)
+ }:{
+  wide:axial([443,33,-29],[649,3.8,.4],48),near:axial([552,12,-22],[635,1.51,0],47)
+ };
  const repaint=()=>{const selected=focuses[state.selected];for(const mesh of meshes){const q=mesh.userData,m=mesh.material;m.color.copy(q.baseColor);m.map=q.baseMap;m.bumpMap=q.baseBumpMap;if(state.readingMode==='periods'){m.color.set(periodColors[q.period]||'#b8b6aa');m.map=null;m.bumpMap=null;}m.emissive.set(selected?.components.includes(q.component)?'#987744':'#000000');m.emissiveIntensity=.055;m.needsUpdate=true;}};
  const features=[];const feature=(id,label,kind,a,d,c1,c2,mode='current',elevation=5.6,extra={})=>features.push({id,label,kind,mode,elevation,coordinates:[[a,c1],[d,c1],[d,c2],[a,c2]].map(([s,c])=>f.geo(s,c)),localBounds:[a,d,c1,c2],...extra});
  if(isPaseo){
