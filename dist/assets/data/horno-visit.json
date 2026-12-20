@@ -2092,6 +2092,13 @@
             "ha-boe2024"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "En enero de 2025 el Ayuntamiento informó de que el pabellón de visitantes ya llevaba una placa con el nombre «Pabellón Sindicalista Ángel Olmos Gauses», en reconocimiento al sindicalista de Puerto de Sagunto.",
+          "sourceIds": [
+            "ha-ayto-olmos2025"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "La relación entre las partes conservadas, las restituidas y el paisaje que las rodea.",
@@ -2181,6 +2188,11 @@
             "label": "Escuchar la sirena de la fábrica desde Ciudad Jardín",
             "url": "https://memoriaindustrial.es/2023/09/06/patrimonio-sonoro/",
             "note": "Memoria Industrial publica una grabación de Sagunt Territori Acústic. No indica la fecha de la toma. El audio se escucha en la página de origen."
+          },
+          {
+            "label": "La placa del pabellón en memoria de Ángel Olmos",
+            "url": "https://aytosagunto.es/es/actualidad/el-pabell%C3%B3n-para-visitantes-del-horno-alto-n%C2%BA2-recibe-el-nombre-de-pabell%C3%B3n-sindicalista-%C3%A1ngel-olmos-gauses/",
+            "note": "Ayuntamiento de Sagunto · 9 de enero de 2025. Crónica del homenaje y del nombre inscrito en el pabellón de visitantes. La crónica no fija su ubicación exacta en la maqueta."
           }
         ]
       }
@@ -2466,6 +2478,17 @@
       "year": 2016,
       "locator": "p. 21, epígrafe 6.2.4, figura 10 y nota 33; p. 45 para la autoría de la imagen.",
       "note": "La fotografía muestra la pieza en el pedestal circular junto al pabellón y la curva de la vía. La figura 9 documenta otros dos ejemplares en otra ubicación. No da medidas de la pieza.",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "ha-ayto-olmos2025",
+      "title": "La denominación del pabellón de visitantes en homenaje a Ángel Olmos",
+      "author": "Ayuntamiento de Sagunto",
+      "url": "https://aytosagunto.es/es/actualidad/el-pabell%C3%B3n-para-visitantes-del-horno-alto-n%C2%BA2-recibe-el-nombre-de-pabell%C3%B3n-sindicalista-%C3%A1ngel-olmos-gauses/",
+      "type": "crónica municipal del acto de reconocimiento",
+      "year": 2025,
+      "locator": "9 de enero; titular, entradilla y dos primeros párrafos.",
+      "note": "Confirma el nombre y la placa instalada. No indica el muro, la orientación ni las dimensiones de la placa.",
       "accessed": "2026-12-20"
     }
   ],

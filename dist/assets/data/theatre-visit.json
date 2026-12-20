@@ -5905,9 +5905,9 @@
             "note": "Archivo Joaquín Rodrigo, ficha P 05-09. El catálogo describe también una postal sin reformar; no indica la fecha de toma ni permite emplearla como un plano."
           },
           {
-            "label": "Joaquín Rodrigo en el Teatro Romano · marzo de 1977",
-            "url": "https://joaquin-rodrigo.com/index.php/en/photos-archive?start=120",
-            "note": "Archivo fotográfico Joaquín Rodrigo, dos retratos de 1977, uno con sus nietas. Cronología distinta del montaje de 1948; son retratos de archivo, no mediciones del teatro."
+            "label": "Ficha F-0139 · Joaquín Rodrigo en el Teatro Romano, marzo de 1977",
+            "url": "https://webantigua.joaquin-rodrigo.com/index.php/es/foto-archivo/item/7417-",
+            "note": "El catálogo documenta el retrato familiar F-0139. La prensa de marzo de 1977 confirma la visita a Sagunto. No se asigna la foto a una parte concreta del Teatro."
           },
           {
             "label": "Programa original del estreno de La destrucción de Sagunto · 8 de junio de 1954",
@@ -7020,14 +7020,14 @@
     },
     {
       "id": "teatro-rodrigo-archivo-1977",
-      "title": "Álbum de Joaquín Rodrigo · visita de marzo de 1977",
+      "title": "Archivo Joaquín Rodrigo · retrato F-0139 de marzo de 1977",
       "author": "Archivo Joaquín Rodrigo",
-      "url": "https://joaquin-rodrigo.com/index.php/en/photos-archive?start=120",
-      "type": "fichas de retratos",
+      "url": "https://webantigua.joaquin-rodrigo.com/index.php/es/foto-archivo/item/7417-",
+      "type": "ficha de catálogo",
       "year": 1977,
-      "locator": "Página de fotos 120, registros del Teatro Romano de Sagunto.",
-      "note": "La foto que apareció en ABC en noviembre de 1984 se describe como una toma de 1977. No se redistribuyen fotografías.",
-      "accessed": "2026-12-12"
+      "locator": "Ficha F-0139. La Vanguardia, 23 de marzo de 1977, p. 47, corrobora la visita familiar a Sagunto.",
+      "note": "La otra toma, publicada en ABC en 1984, aparece en F-0138 (1977) y F-0740 (1967). El catálogo la identifica como la misma imagen, pero las fechas no coinciden. No se data con ella el recinto ni se redistribuyen fotos.",
+      "accessed": "2026-12-20"
     },
     {
       "id": "teatro-foto-trasera-2019-tarrestnom",

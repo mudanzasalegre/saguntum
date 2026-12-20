@@ -1,0 +1,231 @@
+{
+  "base": "521162df3fb1eb9fe086d5ce1e23930819c14192",
+  "distBase": "fc3cf188b1ed97ac6e97f893e2fba6ffa2491bc8",
+  "fixture": "estany",
+  "engine": "WebKit WPE emulado",
+  "h": {
+    "santa-maria-visit.json": "b74cbef669601b19fcbd782a14a28a0ef990d8686138258035ebb041bbd9abf9",
+    "theatre-visit.json": "08a2dfe2e388d63a7524afa7a5f2e42517d264151ab3a860dca03fde4299ac09",
+    "horno-visit.json": "9f54db22708baa0112d8d5fb50a00cfdfa8fc3a6c62a59dc6d1ea52a41e98887",
+    "pantalan-paseo-visit.json": "9c7267089c527e87f74cd67e82d34cfe0d846e267b933b70a09e39713aa2bfc5",
+    "marjal-visit.json": "adfad383aff29d93ae0e6860b8313069f476274aeed3496d1c72feb14bec27b9"
+  },
+  "suites": {
+    "atlas-plan": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-cavallers",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "source": "https://aytosagunto.es/media/y1zhyqmy/04-95pl_tomoi_opt.pdf#page=119"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-vivo",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "source": "https://webantigua.joaquin-rodrigo.com/index.php/es/foto-archivo/item/7417-"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-memoria",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "source": "https://aytosagunto.es/es/actualidad/el-pabell%C3%B3n-para-visitantes-del-horno-alto-n%C2%BA2-recibe-el-nombre-de-pabell%C3%B3n-sindicalista-%C3%A1ngel-olmos-gauses/"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-juegos",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "source": "https://www.fhecor.com/multimedia/proyectos/images/000000011000/VALENCIA_Puerto-de-Sagunto_Paseo-maritimo-21-scaled%20copia_11309.jpg",
+          "intentNotCurrentUse": true
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "panoramica",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "source": "https://fundacionglobalnature.org/en-la-marjal-dels-moros-el-carrizo-pasa-de-residuo-a-recurso-contra-el-cambio-climatico-y-las-inundaciones/"
+        }
+      ]
+    },
+    "atlas-sagunto": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-cavallers",
+          "triangles": 2164982,
+          "loaded": [
+            "plaza-mayor"
+          ],
+          "mode": "webgl2",
+          "source": "https://aytosagunto.es/media/y1zhyqmy/04-95pl_tomoi_opt.pdf#page=119"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-vivo",
+          "triangles": 2411090,
+          "loaded": [
+            "theatre"
+          ],
+          "mode": "webgl2",
+          "source": "https://webantigua.joaquin-rodrigo.com/index.php/es/foto-archivo/item/7417-",
+          "retrievedOnReturn": true
+        }
+      ]
+    },
+    "atlas-puerto-marjal": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "horno",
+          "stop": "horno-memoria",
+          "triangles": 803187,
+          "loaded": [
+            "horno"
+          ],
+          "mode": "webgl2",
+          "source": "https://aytosagunto.es/es/actualidad/el-pabell%C3%B3n-para-visitantes-del-horno-alto-n%C2%BA2-recibe-el-nombre-de-pabell%C3%B3n-sindicalista-%C3%A1ngel-olmos-gauses/"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-juegos",
+          "triangles": 1585474,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "source": "https://www.fhecor.com/multimedia/proyectos/images/000000011000/VALENCIA_Puerto-de-Sagunto_Paseo-maritimo-21-scaled%20copia_11309.jpg",
+          "intentNotCurrentUse": true
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "panoramica",
+          "triangles": 390413,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2",
+          "source": "https://fundacionglobalnature.org/en-la-marjal-dels-moros-el-carrizo-pasa-de-residuo-a-recurso-contra-el-cambio-climatico-y-las-inundaciones/"
+        }
+      ]
+    },
+    "sim-plan": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-cavallers",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "source": "https://aytosagunto.es/media/y1zhyqmy/04-95pl_tomoi_opt.pdf#page=119"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-vivo",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "source": "https://webantigua.joaquin-rodrigo.com/index.php/es/foto-archivo/item/7417-"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-memoria",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "source": "https://aytosagunto.es/es/actualidad/el-pabell%C3%B3n-para-visitantes-del-horno-alto-n%C2%BA2-recibe-el-nombre-de-pabell%C3%B3n-sindicalista-%C3%A1ngel-olmos-gauses/"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-juegos",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "source": "https://www.fhecor.com/multimedia/proyectos/images/000000011000/VALENCIA_Puerto-de-Sagunto_Paseo-maritimo-21-scaled%20copia_11309.jpg",
+          "intentNotCurrentUse": true
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "panoramica",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "source": "https://fundacionglobalnature.org/en-la-marjal-dels-moros-el-carrizo-pasa-de-residuo-a-recurso-contra-el-cambio-climatico-y-las-inundaciones/"
+        }
+      ]
+    },
+    "sim-sagunto": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-cavallers",
+          "triangles": 1387657,
+          "loaded": [
+            "plaza-mayor"
+          ],
+          "mode": "webgl2",
+          "source": "https://aytosagunto.es/media/y1zhyqmy/04-95pl_tomoi_opt.pdf#page=119"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-vivo",
+          "triangles": 1650881,
+          "loaded": [
+            "theatre"
+          ],
+          "mode": "webgl2",
+          "source": "https://webantigua.joaquin-rodrigo.com/index.php/es/foto-archivo/item/7417-",
+          "retrievedOnReturn": true
+        }
+      ]
+    },
+    "sim-puerto-marjal": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "horno",
+          "stop": "horno-memoria",
+          "triangles": 1027273,
+          "loaded": [
+            "horno"
+          ],
+          "mode": "webgl2",
+          "source": "https://aytosagunto.es/es/actualidad/el-pabell%C3%B3n-para-visitantes-del-horno-alto-n%C2%BA2-recibe-el-nombre-de-pabell%C3%B3n-sindicalista-%C3%A1ngel-olmos-gauses/"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-juegos",
+          "triangles": 1680991,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2",
+          "source": "https://www.fhecor.com/multimedia/proyectos/images/000000011000/VALENCIA_Puerto-de-Sagunto_Paseo-maritimo-21-scaled%20copia_11309.jpg",
+          "intentNotCurrentUse": true
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "panoramica",
+          "triangles": 979481,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2",
+          "source": "https://fundacionglobalnature.org/en-la-marjal-dels-moros-el-carrizo-pasa-de-residuo-a-recurso-contra-el-cambio-climatico-y-las-inundaciones/"
+        }
+      ]
+    }
+  }
+}

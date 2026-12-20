@@ -701,6 +701,15 @@
           "confidence": "documented"
         },
         {
+          "text": "El proyecto preveía puestos de pesca de hormigón en el sector entre Juegos y la Tolva. Ese uso propuesto no identifica una por una las cinco piezas de la foto ni confirma su uso actual.",
+          "sourceIds": [
+            "p-fhecor-paseo-proyecto",
+            "p-upc-paseo-programa",
+            "p-fhecor-estancia"
+          ],
+          "confidence": "documented"
+        },
+        {
           "text": "En la franja junto a las cinco piezas se distinguen, bajo los pies, las losas grises dispuestas en diagonal frente al pavimento cálido de la banda principal.",
           "confidence": "documented",
           "sourceIds": [
@@ -726,6 +735,8 @@
         "p-icv-2024-pergolas",
         "p-icv-2025-pergolas",
         "p-fhecor-estancia",
+        "p-fhecor-paseo-proyecto",
+        "p-upc-paseo-programa",
         "p-pavimento-proveedor",
         "p-farolas-atp"
       ],
@@ -788,7 +799,7 @@
           {
             "label": "Cinco piezas bajas en el borde del paseo",
             "url": "https://www.fhecor.com/multimedia/proyectos/images/000000011000/VALENCIA_Puerto-de-Sagunto_Paseo-maritimo-21-scaled%20copia_11309.jpg",
-            "note": "FHECOR / Montalbán y Rodríguez · obra terminada. Los cinco perfiles bajos entre el pavimento gris y la escollera, antes de la tolva."
+            "note": "FHECOR / Montalbán y Rodríguez · obra terminada. Los cinco perfiles bajos entre el pavimento gris y la escollera, antes de la tolva. El proyecto preveía puestos de pesca en el sector; la foto no confirma el uso actual de las cinco piezas."
           },
           {
             "label": "Encuentro de las losas grises y cálidas",
@@ -1499,6 +1510,24 @@
       "type": "fotografía de obra terminada",
       "locator": "Vista hacia el extremo desde el paseo, con la tolva recuperada al fondo.",
       "note": "Las dos ortofotos sitúan las cinco piezas. Inclinación y altura son aproximadas; no se atribuye una función estructural a estas franjas."
+    },
+    {
+      "id": "p-fhecor-paseo-proyecto",
+      "title": "El programa de actividades en el proyecto del paseo",
+      "author": "FHECOR · proyecto para la Autoridad Portuaria de València",
+      "url": "https://www.fhecor.com/multimedia/proyectos/file/000000008000/Nuevo%20paseo%20maritimo%20en%20el%20Puerto%20de%20Sagunto_8713.pdf#page=2",
+      "type": "ficha del proyecto de construcción, 2021–2022",
+      "locator": "Pág. 2, zona central del paseo y zonas de actividad.",
+      "note": "Incluye la pesca en el programa a pie de escollera. No es un plano de obra terminada ni una indicación de uso actual."
+    },
+    {
+      "id": "p-upc-paseo-programa",
+      "title": "Los puestos de hormigón en el programa de proyecto",
+      "author": "Daniel Pérez Piqueras · Universitat Politècnica de Catalunya",
+      "url": "https://upcommons.upc.edu/bitstreams/9939f342-e2be-440a-8c4e-ac9b92ed0b91/download#page=24",
+      "type": "memoria del proyecto reproducido en un TFG, 2024",
+      "locator": "PDF pág. 24 (pág. impresa 23), §9.3.",
+      "note": "Sitúa la zona proyectada entre los juegos infantiles y el ámbito museístico; no identifica la función de cada pieza construida."
     },
     {
       "id": "p-foto-escalera-mar",
