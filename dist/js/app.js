@@ -12,7 +12,8 @@ import {castleOverview} from './atlas-castle-overview.js';
 import {prepareCastleFinishes} from './atlas-castle-finishes.js';
 import {atlasLights,atlasRim,applyAtlasLighting} from './atlas-appearance.js';
 import {cameraNearPlane} from './camera-depth.js';
-import {primeRegionTextures,queueVisiblePrograms} from './visible-programs.js';
+import {primeRegionTextures,queueVisiblePrograms,queueDestination} from './visible-programs.js';
+import {lightRooms} from './atlas-interior-light.js';
 import * as THREE from 'three';
 import {localDrawing} from './context-road-fragments.js';
 import {atlasGlorietaBuildings} from './atlas-glorieta-overlaps.js';
@@ -634,6 +635,7 @@ function fly(name,{instant=false}={}){
  controls.minDistance=dest.minDistance??(part?.fitBounds===false||part?.closeScale===false?1:4);
  animation={fromPos:camera.position.clone(),fromTarget:controls.target.clone(),fromFov:camera.fov,toFov:dest.fov||38,toPos:dest.position,toTarget:dest.target,start:performance.now(),duration:instant||reduced?0:1700};
  if(!animation.duration){viewLook?.reset();camera.position.copy(dest.position);controls.target.copy(dest.target);camera.fov=animation.toFov;camera.updateProjectionMatrix();animation=null;controls.update();setShadowFraming();}
+ else if(name==='domus'||name==='portic')queueDestination(renderer,scene,camera,animation);
 }
 
 function portPanel(){
@@ -942,7 +944,9 @@ async function ensureLandscapeData(region){
  if(landscapes[region]?.geo)return landscapes[region];if(landscapeDataLoads.has(region))return landscapeDataLoads.get(region);
  const task=(async()=>{const [geo,elevation,water]=await Promise.all(['cartography','elevation','water'].map(name=>readAtlasDocument(region+'-'+name)));const land={geo,elevation,water,height:createHeightSampler(elevation)};landscapes[region]=land;return land;})();landscapeDataLoads.set(region,task);try{return await task;}finally{landscapeDataLoads.delete(region);}
 }
+const roomLights=new Map();
 function disposeRegion(region){
+ roomLights.delete(region);
  regionalCity(region)?.avenues?.dispose();
  registeredScenes.dispose(region);
  if(region==='sagunto'){releaseTheatreEarlierLayer();excavation?.dispose();}if(region==='coast')coastEnvironment?.dispose?.();
@@ -1226,6 +1230,10 @@ async function buildRegion(region,ids,place){
   const complete=id=>id==='castle'&&skyline||streets?.models.has(id)||include(id);
   if(catalog.some(c=>regionOf(c)===region&&!complete(c.id)))await addDistantPlaces({region,include:complete,project,heightAt:regionTerrain(region).meshHeightAt,group,points});
  }
+ const rooms=region==='sagunto'?[sacred?.sites?.salvador,civic?.sites?.museo,glorietaSite?.group,
+   archaeology?.sites?.portic?.group,archaeology?.sites?.domus?.group]:
+  region==='puerto'?['museo-industrial','talleres','horno'].map(id=>portHeritage?.sites?.[id]?.group):[];
+ if(rooms.length&&renderer.isWebGLRenderer)roomLights.set(region,lightRooms(rooms));
  builtPlace.set(region,place);
  const surfaceMode=$('terrain-photo').classList.contains('active')?'photo':'art';regionTerrain(region)?.setMode(surfaceMode);
  regionsBuilt.add(region);regionRoots.set(region,added);regionUsed.set(region,performance.now());applyRegionVisibility();updateStatus();
@@ -1420,6 +1428,7 @@ async function init(){
   }
   viewLook.applyBank();
   if(activeRegion==='coast')coastEnvironment?.update(delta);if(isLandscape(activeRegion))landscapes[activeRegion]?.environment?.update(delta);updateMarkers();if(renderer.getContext().isContextLost()){recoverAtlas3D('Contexto WebGL perdido');return;}resolution.tick(now,camera);
+  roomLights.get(activeRegion)?.update(camera);
   if(first)queueVisiblePrograms(renderer,scene,camera);
   renderer.render(scene,camera);if(!phoneDetail||hasVisit(activeRegion,selected))markRendered();if(window.atlasStatus)window.atlasStatus.graphics={...graphicsDetails,...resolution.status(),textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries,triangleCount:renderer.info.render.triangles,orthoWarning:regionTerrain(activeRegion)?.group.userData.textureWarning||null};
   if(first){first=false;renderer.shadowMap.autoUpdate=false;$('loading').classList.add('loaded');}

@@ -22,6 +22,16 @@ export function queueVisiblePrograms(renderer,scene,camera){
  return batch.children.length;
 }
 
+// The clipping window and the museum displays become visible at different
+// points on the flight. Compile for the destination while it is still distant.
+export function queueDestination(renderer,scene,camera,move){
+ if(!move?.duration||!renderer.isWebGLRenderer||!renderer.extensions.has('KHR_parallel_shader_compile'))return;
+ const arrival=camera.clone(false);
+ arrival.position.copy(move.toPos);arrival.lookAt(move.toTarget);
+ arrival.fov=move.toFov;arrival.updateProjectionMatrix();
+ queueVisiblePrograms(renderer,scene,arrival);
+}
+
 // Upload finished maps in the gaps between CPU-heavy stages. Otherwise the
 // first draw waits for every texture conversion, mipmap and shader in turn.
 // Reuse the renderer's own texture cache and the ordinary disposal lifecycle.
