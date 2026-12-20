@@ -11,6 +11,8 @@ const colours={
   court:['asphalt',0x467ca5,0,2.4],courtKey:['asphalt',0xab594b,0,2.4],
   courtLine:['asphalt',0xf3efe1,.013,1.39],
   oxideTile:['paving',0xc16e56,.103,2.4],rimRed:['paving',0xcc4a39,.124,3.2],rimWhite:['paving',0xf3eddd,.124,3.2],
+  trail:['gravel',0xd3c5a9,.025,2.38],trackbed:['asphalt',0xccc6b5,.025,2.64],
+  ford:['asphalt',0xd4cfc3,.025,3.8],fordJoint:['asphalt',0x928d82,.032,2.1],strand:['gravel',0xcaba9e,-.014,1.72],
   ditch:['pool',0x426866,(ditchMask-100)*.001,7.61],reedBank:['grass',0x697446,.01,2.8],
   granite:['sett',0x939397,0,2.71],header:['sett',0x797778,0,3.8],rodeno:['sett',0xa38d83,0,3.93],
   asphalt:['asphalt',0x797977,0,3.8],sett:['sett',0x9b958c,0,3.53],
@@ -26,7 +28,7 @@ const colours={
   oxide:['asphalt',0xb7645b,.009,3.47],bikeLane:['asphalt',0x98675c,.008,2.13]
 };
 const tones=Object.fromEntries(Object.entries(colours).map(([k,[,colour]])=>[k,new Color(colour)]));
-const masks=new Set(['court','courtKey','granite','header','rodeno','asphalt','sett','ashlar','slab','cream','apricot','dust','earth','garden','shingle','rose','kerb','ramp','brick','cycle','oxideTile','rimRed','rimWhite','ditch','reedBank']);
+const masks=new Set(['trail','trackbed','ford','strand','court','courtKey','granite','header','rodeno','asphalt','sett','ashlar','slab','cream','apricot','dust','earth','garden','shingle','rose','kerb','ramp','brick','cycle','oxideTile','rimRed','rimWhite','ditch','reedBank']);
 
 // Even/odd scan conversion, keeping the open centres of rings and courtyards.
 // The masked channel is sampled by both the original street renderer and the
@@ -75,7 +77,19 @@ export function avenueGrade(raw,steps,atlas){
   return out;
 }
 
-export function drawAvenueTile({size,grid:raw,steps,frame,cells,layers,resolution,base,origin,atlas,basins,ties,banks}){
+// Keep the photographic ground under the shingle. Its sloping outer
+// edge settles back into the beach before the construction line ends.
+export function shoulderDrop(sections,x,z){
+  if(!sections)return 0;
+  let d=1;
+  for(const [x0,z0,x1,z1,r] of sections){
+    const dx=x1-x0,dz=z1-z0;
+    const t=Math.max(0,Math.min(1,((x-x0)*dx+(z-z0)*dz)/(dx*dx+dz*dz||1)));
+    d=Math.min(d,Math.hypot(x-x0-dx*t,z-z0-dz*t)-r);
+  }
+  return .37*Math.max(0,d)-.025;
+}
+export function drawAvenueTile({size,grid:raw,steps,frame,cells,layers,resolution,base,origin,atlas,basins,ties,banks,batter}){
   const grid=avenueGrade(raw,steps,atlas);
   const step=size/steps,width=steps+1;
   fitBanks(banks,origin,grid,steps,step,base);
@@ -102,7 +116,8 @@ export function drawAvenueTile({size,grid:raw,steps,frame,cells,layers,resolutio
     const put=(p,height,light)=>{
       const x=p[0],z=p[2];
       const stepUp=masks.has(kind)?rise:0;
-      const y=joinedHeight(ties,size,x,z,p[1]+stepUp)+height-stepUp;
+      const taper=kind==='strand'?shoulderDrop(batter,x+origin[0],z+origin[1]):0;
+      const y=joinedHeight(ties,size,x,z,p[1]+stepUp)+height-stepUp-taper;
       batch.positions.push(x0+xx*x+zx*z,y,z0+xz*x+zz*z);
       batch.uv.push((x*cs+z*sn)/scale+xPhase,(z*cs-x*sn)/scale+zPhase);
       batch.rgb.push(Math.min(255,Math.round(255*light*tone.r)),Math.min(255,Math.round(255*light*tone.g)),Math.min(255,Math.round(255*light*tone.b)));
@@ -138,7 +153,7 @@ export function drawAvenueTile({size,grid:raw,steps,frame,cells,layers,resolutio
     if(!mask[k])continue;
     // Keep a texel of uncut photographic terrain under every border.
     const x=k%resolution;
-    visibility[k]=x&&x+1<resolution&&mask[k-1]&&mask[k+1]&&mask[k+resolution]&&mask[k-resolution]?255:128;
+    visibility[k]=mask[k]!==86&&x&&x+1<resolution&&mask[k-1]&&mask[k+1]&&mask[k+resolution]&&mask[k-resolution]?255:128;
   }
   return {mask,visibility,grid,steps,buffers};
 }

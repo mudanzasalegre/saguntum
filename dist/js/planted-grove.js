@@ -1,4 +1,4 @@
-import * as T from 'three';
+import * as T from '../assets/vendor/three.core.js';
 import {orchard,leafPrint} from './context-trees.js';
 
 // Small registered stands use one bark mesh and one leaf mesh per group.

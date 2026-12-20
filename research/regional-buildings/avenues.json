@@ -94,8 +94,8 @@
     }
   },
   "puerto": {
-    "tiles": 129,
-    "bytes": 374701,
+    "tiles": 135,
+    "bytes": 379933,
     "crossings": 177,
     "waterCourts": 59,
     "streets": {
@@ -107,6 +107,7 @@
       "Avinguda del Mediterrani": 1536.0,
       "Avinguda del Nou d'Octubre": 2163.0,
       "Avinguda del Port": 1832.2,
+      "Canyada de la Mar": 691.4,
       "Carrer Frédéric Chopin": 318.8,
       "Carrer Sagasta": 933.7,
       "Carrer d'Alcalà Galiano": 1472.8,
@@ -163,7 +164,12 @@
       "ramp": 236.7,
       "white": 1267.1,
       "yellow": 7.9,
-      "blue": 198.3
+      "blue": 198.3,
+      "ford": 379.6,
+      "trail": 2889.3,
+      "trackbed": 343.2,
+      "strand": 2172.4,
+      "fordJoint": 3.2
     }
   },
   "almarda": {

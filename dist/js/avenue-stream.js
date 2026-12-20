@@ -2,6 +2,7 @@ import * as T from 'three';
 import {decodeAtlasPayload} from './atlas-runtime-json.js';
 import {pavingTexture} from './street-materials.js';
 import {avenueFurniture} from './avenue-furniture.js';
+import {shoulderDrop} from './avenue-surface.js';
 import {pavingBoundary,joinedHeight} from './avenue-joins.js';
 
 import {basinColliders,registerBasins,rippleMap,ditchMask} from './courtyard-water.js';
@@ -102,7 +103,8 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
     const basins=registerBasins(water,x,z,projectUtm,heightAt,inside);
     const ties=pavingBoundary(plan.seams?.[key],size,frame,heightAt,region==='sagunto'?.102:.034);
     const banks=x<4172&&x+size>2741&&z<-811&&z+size>-1244?plan.river:null;
-    return {size,basins,ties,banks,grid,steps,frame,cells,layers:plan.layers,resolution:res,atlas,base:atlas?.166:.206,origin:[x,z]};
+    const batter=x<9840&&x+size>9530&&z<550&&z+size>-88?plan.batter:null;
+    return {size,basins,ties,banks,batter,grid,steps,frame,cells,layers:plan.layers,resolution:res,atlas,base:atlas?.166:.206,origin:[x,z]};
   }
 
   function install({key,i,j,basins,ties},result){
@@ -165,15 +167,19 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
     return tile.mask[offset]||0;
   }
   function walkTop(x,z){
-    if(region!=='sagunto'||!plan?.river||!root.visible||!parent.visible)return -Infinity;
+    if(!plan||!root.visible||!parent.visible)return -Infinity;
     const p=toUtm(x,z);
-    if(p.x<3517||p.x>4158||p.z< -1063||p.z> -816)return -Infinity;
+    const river=region==='sagunto'&&plan.river&&p.x>=3517&&p.x<=4158&&p.z>=-1063&&p.z<=-816;
+    const delta=region==='puerto'&&p.x>=9530&&p.x<=9837&&p.z>=-84&&p.z<=546;
+    if(!river&&!delta)return -Infinity;
     const hit=covers(p.x,p.z);
-    return hit?gradeAt(p.x,p.z,x,z,(hit-100)*.001)+(atlas?.166:.206):-Infinity;
+    const slope=hit===86?shoulderDrop(plan.batter,p.x,p.z):0;
+    return hit?gradeAt(p.x,p.z,x,z,(hit-100)*.001)+(atlas?.166:.206)-slope:-Infinity;
   }
   function lift(x,z){
     const hit=covers(x,z);
-    return hit?gradeAt(x,z,x,z,(hit-100)*.001)-heightAt(x,z)+.006:0;
+    const step=hit?gradeAt(x,z,x,z,(hit-100)*.001)-heightAt(x,z)+.006:0;
+    return hit===86?Math.max(-.206,step-shoulderDrop(plan.batter,x,z)):step;
   }
   function collides(x,z,radius,feetY){
     if(furnishing.collides(x,z,radius,feetY))return true;

@@ -48,10 +48,10 @@ La geometría procede de la red de [© colaboradores de OpenStreetMap](https://w
 | Ámbito de cálculo | Longitud de ejes | Pasos marcados | Soportes de luz | Vehículos que caben fuera del tráfico | Vasos en patios |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Sagunto | 17.093,9 m | 167 | 554 | 322 | 63 |
-| Puerto | 22.482,9 m | 177 | 634 | 1.256 | 59 |
+| Puerto | 23.174,3 m | 177 | 634 | 1.256 | 59 |
 | Almardà y costa norte | [10.683,3 m](../paisajes/README.md) | 9 | 336 | 75 | 456 |
 
-Son recuentos del [modelo](../../../research/regional-buildings/avenues.json). La suma incluye sentidos separados, variantes del nombre en la misma vía y ramales. No mide la longitud de calles únicas ni constituye un censo municipal. La malla de 160 m agrupa el pavimento, los alcorques, las tapas, las franjas ciclistas, los rebajes y el mobiliario. El navegador pide la zona al aproximarse. Los tramos que ya tenían su propio levantamiento conservan su pavimento y se enlazan por cota. Las tres capas comprimidas de calle ocupan en conjunto 796.381 bytes.
+Son recuentos del [modelo](../../../research/regional-buildings/avenues.json). La suma incluye sentidos separados, variantes del nombre en la misma vía y ramales. No mide la longitud de calles únicas ni constituye un censo municipal. La malla de 160 m agrupa el pavimento, los alcorques, las tapas, las franjas ciclistas, los rebajes y el mobiliario. El navegador pide la zona al aproximarse. Los tramos que ya tenían su propio levantamiento conservan su pavimento y se enlazan por cota. Las tres capas comprimidas de calle ocupan en conjunto 801.613 bytes.
 
 Se asigna la calle a cada tramo de fachada por distancia y orientación. Al girar una esquina pueden cambiar el tipo de toldo, los soportes del balcón, los cierres de planta baja y el arbolado. Los ejes de referencia están en [frontage-axes.js](../../../dist/js/frontage-axes.js). Las ventanas domésticas tienen antepecho, el garaje lleva umbral y el portal queda libre. La mezcla de vivienda y comercio en Sagunto se estima por uso, altura, época y proximidad a Camí Reial, Horts, Moreries y País Valencià. No se asignan establecimientos concretos a los locales.
 

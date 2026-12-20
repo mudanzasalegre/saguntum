@@ -41,4 +41,6 @@ Lectura de diciembre de 2026. Las referencias enlazadas permiten volver al lugar
 - [Almenara mirando al sur](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=39.7226444,-0.1894649&heading=152&pitch=-6&fov=86), abril de 2019. Pérgola de madera en arco con tornapuntas, palmeras, farolas oscuras con disco y un jardín de tapizantes en la pendiente del aparcamiento. La foto permite ver el otro extremo de la caseta.
 - [Calle d’Aranda](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=39.7439612,-0.1752854&heading=109&pitch=-7&fov=50), mayo de 2014. Dos filas de palmeras, tres bolardos blancos, chalés con rejas, tapia rosa sobre piedra y pérgola de listones hacia el paseo y la escollera. La geometría del mirador se ha contrastado con la ortofoto del IGN.
 
+- [Canyada de la Mar hacia el norte](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=39.667376144,-0.206768547&heading=28&pitch=0&fov=100), junio de 2008. La calzada oscura de esa imagen es anterior al nuevo vado. Se ha tomado como referencia el camino claro que se ve entre la grava y la vegetación en la ortofoto de 2025.
+
 Las vistas del modelo y las comprobaciones del agua se recogen en el [cuaderno de paisajes](paisajes/README.md).

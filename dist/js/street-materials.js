@@ -25,7 +25,8 @@ function develop(kind){
   const slate=kind==='slate',sett=kind==='sett',flags=kind==='limestone'||slate||sett;
   const slabs=flags||kind==='paving',road=kind==='asphalt';
   const rows=slate?15:sett?22:8;
-  const n=flags?384:slabs||road?256:128,rgba=new Uint8Array(n*n*4);
+  const gravel=kind==='gravel';
+  const n=flags||gravel?384:slabs||road?256:128,rgba=new Uint8Array(n*n*4);
   const broad=field(n,5,random),wear=field(n,17,random),fleck=field(n,57,random);
   const courses=[];
   if(slabs){
@@ -64,6 +65,8 @@ function develop(kind){
         if(sett)value+=grain*35+fleck((x+44)%n,y)*31-14;
         if(slate)value+=grain*14+cloud*23-5;
         shift=tile.tint+patch*4;
+      }else if(gravel){
+        value=210+cloud*27+patch*25+grain*66+speck*29;shift=patch*10+grain*9;
       }else if(road){
         // Aggregate, binder and small patches of discolouration. Tyre tracks
         // are placed along lanes separately, never repeated across the road.
@@ -80,6 +83,23 @@ function develop(kind){
       }
       rgba[index]=byte(value+shift);rgba[index+1]=byte(value);rgba[index+2]=byte(value-shift);rgba[index+3]=255;
     }
+  }
+  if(gravel){
+    // Grit and small rounded stones, 6 mm to 5 cm, with darker recesses.
+    for(let i=0;i<6900;i++){
+      const x=random()*n,y=random()*n,r=.51+3.9*random()**3;
+      const a=random()*Math.PI,c=Math.cos(a),s=Math.sin(a),squash=.46+random()*.54;
+      const tone=random()*115+129,shift=random()*26-13;
+      for(let dz=Math.floor(y-r);dz<=y+r;dz++)for(let dx=Math.floor(x-r);dx<=x+r;dx++){
+        const u=(dx-x)*c+(dz-y)*s,v=((dz-y)*c-(dx-x)*s)/squash;
+        const d=(u*u+v*v)/(r*r);
+        if(d>1)continue;
+        const k=4*((wrap(dz))*n+wrap(dx));
+        const value=tone+(x-dx+y-dz)*32/r-84*d*d;
+        rgba[k]=byte(value+shift);rgba[k+1]=byte(value);rgba[k+2]=byte(value-shift);
+      }
+    }
+    function wrap(i){return (i+n)%n;}
   }
   return {rgba,n};
 }

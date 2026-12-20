@@ -28,7 +28,7 @@ for(const [id,spec] of Object.entries(report))for(const steps of [50,64]){
       const frame=[0,0,1,0,0,1];
       const grid=Float32Array.from({length:(steps+5)**2},(_,i)=>4+.57*Math.sin(i/23));
       const ties=pavingBoundary(d.seams?.[key],size,frame,(x,z)=>4+.16*x/size-.23*z/size,.102);
-      const data={size,grid,steps,frame,cells,layers,resolution:320,base:steps===50?.206:.166,origin,atlas:steps===64,ties};
+      const data={size,grid,steps,frame,cells,layers,resolution:320,base:steps===50?.206:.166,origin,atlas:steps===64,ties,batter:d.batter};
       const {mask,visibility,buffers}=drawAvenueTile(data);
       for(let i=0;i<mask.length;i++){
         if((mask[i]===0)!==(visibility[i]===0))assert.fail(id+' '+key+' máscara');
@@ -178,6 +178,31 @@ test('Recorrer las tres áreas, cambiar de barrio en plena carga, apagar y reabr
       }while(performance.now()-start<5000);
       assert.fail('Calle sin instalar '+x+' '+z);
     };
+    // Sample the centre and two wheel tracks on the four ways forming
+    // the trail, including both grid seams and the full ford.
+    const delta=[[9538,540.3],[9539.3,525.7],[9543.6,514.7],[9564.4,488.5],
+      [9587,460.1],[9594.6,441.9],[9599.5,430.1],[9603.7,420.2],[9651.5,328.9],
+      [9677.9,288.9],[9707.1,235],[9715.4,215],[9725,197.2],[9781.1,77.1],
+      [9788.7,58.6],[9799.1,32.8],[9809.2,7.9],[9812,0],[9818.5,-18.8],[9826.2,-45.4],[9831.2,-79.6]];
+    let active='';
+    for(let i=1;i<delta.length;i++){
+      const [x0,z0]=delta[i-1],[x1,z1]=delta[i];
+      const dist=Math.hypot(x1-x0,z1-z0),dx=(x1-x0)/dist,dz=(z1-z0)/dist;
+      for(let t=.5;t<dist;t+=1.25){
+        const x=x0+t*dx,z=z0+t*dz,key=Math.floor(x/160)+'_'+Math.floor(z/160);
+        if(active!==key){await probe(x,z);active=key;}
+        for(const lane of [-2,0,2]){
+          const u=x-lane*dz,v=z+lane*dx,hit=roads.covers(u,v);
+          // The south end joins the asphalt at the first street.
+          if(i===1&&t<6&&hit===100)continue;
+          assert.equal(hit,125,'Vado y sendero '+[x,z,lane]);
+          assert.ok(Math.abs(roads.walkTop(u,v)-roads.lift(u,v)-7-Math.sin(u*.021-v*.03)-.20)<.0001);
+        }
+      }
+    }
+    const deltaAreas=report.puerto.surfaces;
+    assert.ok(Math.abs(deltaAreas.ford-75.9*5)<.2);
+    assert.ok(Math.abs(deltaAreas.fordJoint-15*.043*5)<.05);
     await probe(10015,-4470);
     assert.ok(roads.collides(10007.5,-4421.3,.19,7.1));
     assert.ok(!roads.collides(10019.8,-4471.8,.19,7.1),'Se puede cruzar sobre el paso de la acequia');

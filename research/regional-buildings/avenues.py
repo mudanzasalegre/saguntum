@@ -26,6 +26,7 @@ import cavallers
 import placa_arse
 import golas
 import palancia
+import delta
 from coastal_edges import signed_spacing, margins
 from coastal_marsh import corner, south_bays, corint_paving, corner_furniture, marsh
 from courtyards import pack_water, private_edges, fences
@@ -1015,6 +1016,7 @@ def survey(region, area, roads, objects, terrain, plans):
     items = fixture.along(rows, sh.STRtree(high))
     if region=='puerto':
         fixture.fornas()
+        delta_length,batter=delta.draw(layers,roads,blocks,plans,union,clean,rect)
     fences(region,fixture,walls,pools,rect)
     margins(fixture,rows,local,walls+limits+list(pools.geometries),plans,rect)
     if region=='sagunto':
@@ -1033,11 +1035,15 @@ def survey(region, area, roads, objects, terrain, plans):
     data = pack_surfaces(rows,axes,layers,items)
     if region=='sagunto':
         data['river'] = palancia.EDGES
+    elif region=='puerto':
+        data['batter'] = batter
     register_joins(data,plans,layers,region)
     baths = pack_water(region,data["tiles"],layers,items,STEP)
     payload = gzip.compress(json.dumps(data,separators=(',',':')).encode(),compresslevel=9,mtime=0)
     (DEST/(region+'.bin')).write_bytes(payload)
     paths = Counter()
+    if region=='puerto':
+        paths['Canyada de la Mar']=delta_length
     for r in rows:
         paths[r.road.get('name') or 'rotonda'] += r.line.length
     print(region,'bytes',len(payload))

@@ -1,4 +1,4 @@
-import * as T from 'three';
+import * as T from '../assets/vendor/three.core.js';
 
 // Four botanically different cutouts. Foliage is arranged around a real
 // branching skeleton. No camera-facing planes or download of photo assets.
