@@ -1564,6 +1564,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  const estudiantesProjectionJoints=[19].map(index=>({index,vertex:ESTUDIANTES_WEST_NEXT[index-17],incoming:null,outgoing:null}));
  const armasLowCorner={vertex:ARMAS_LOW_EAST_RETURN[1],incoming:null,outgoing:null};
  const armasEastRiseCorner={vertex:ARMAS_EAST_RISE_RIBBON[0],incoming:null,outgoing:null};
+ const armasAlmenaraJoin={vertex:ARMAS_EAST_RISE.at(-1),incoming:null,outgoing:null};
  const centreEastJoin={index:266,incoming:null,outgoing:null},centreWestJoin={index:267,incoming:null,outgoing:null};
  // Keep the low footprint: the upper rim near the notch follows a separate
  // inward line, visible in the orthophoto and in both surface campaigns.
@@ -1679,7 +1680,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    dosMayoNorthUpper:northFace&&samePoint(outline[i],DOS_MAYO_NORTH_SETBACK[0])&&samePoint(outline[i+1],DOS_MAYO_NORTH_SETBACK[1]),
    dosMayoNorthSkin:northFace&&samePoint(outline[i],DOS_MAYO_NORTH_SETBACK[0])&&samePoint(outline[i+1],DOS_MAYO_NORTH_SETBACK[1])?inward:0,
    edgeJoints:[outline[i],outline[i+1]].map(p=>samePoint(p,crossingOutsideReturn.vertex)?
-    crossingOutsideReturn:samePoint(p,crossingInnerReturn.vertex)?crossingInnerReturn:samePoint(p,armasEastRiseCorner.vertex)?armasEastRiseCorner:[...ciudadelaDitchOuterJoints,...dosMayoOuterJoints].find(j=>samePoint(p,j.vertex))),
+    crossingOutsideReturn:samePoint(p,crossingInnerReturn.vertex)?crossingInnerReturn:samePoint(p,armasEastRiseCorner.vertex)?armasEastRiseCorner:samePoint(p,armasAlmenaraJoin.vertex)?armasAlmenaraJoin:[...ciudadelaDitchOuterJoints,...dosMayoOuterJoints].find(j=>samePoint(p,j.vertex))),
    insideFaceOffset:governorCourtInnerFace(outline[i],outline[i+1],inward),
    ...(centreShape??{}),
    ...(visitorNotch??{}),
@@ -2238,7 +2239,31 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   }
   qa.buildings.push({id:building.id,component,base,top:roof.ridgeHeight,eaveHeight:top,terrainMaximum:Math.max(...poly.map(p=>heightAt(p.x,p.z))),period,roof,polygon:poly});stats.mappedBuildings++;
  }
- const east=buildCastleEast({THREE,batch,keyFor,project,heightAt,ground:localGround,outline,qa,stats,detail});
+ const east=buildCastleEast({THREE,batch,keyFor,project,heightAt,ground:localGround,outline,qa,stats,detail,
+  captureArmasAlmenaraStart:end=>{armasAlmenaraJoin.outgoing=end;}});
+ // Close only the exterior seam where the Armas wall meets the separate
+ // Almenara constructor. Both orthoimages show a continuous turn. Keep the
+ // two existing crests and leave the unequal footings untouched below.
+ {
+  const {incoming:i,outgoing:o}=armasAlmenaraJoin;
+  if(i&&o&&Math.hypot(i.q.x-o.q.x,i.q.z-o.q.z)<.02){
+   const turn=i.dx*o.dz-i.dz*o.dx,side=turn>0?0:1,foot=Math.max(i.h.base,o.h.base);
+   const [i0,it]=i.corners[side],[o0,ot]=o.corners[side];
+   const center=[i.q.x,(i.h.top+o.h.top)/2,i.q.z],base=[i.q.x,foot,i.q.z];
+   const width=Math.hypot(it[0]-ot[0],it[2]-ot[2]);
+   const outside=!inside((center[0]+it[0]+ot[0])/3,(center[2]+it[2]+ot[2])/3,world);
+   if(outside&&Math.abs(turn)>.16&&width<1.6&&Math.abs(i.h.top-o.h.top)<.10&&
+    Math.abs(i.h.base-o.h.base)<1.20&&Math.min(it[1],ot[1])-foot>1){
+    const edge=(a,b)=>{const f=(foot-a[1])/(b[1]-a[1]);return[a[0]+(b[0]-a[0])*f,foot,a[2]+(b[2]-a[2])*f];};
+    const ia=edge(i0,it),oa=edge(o0,ot),v=[];
+    const cross=(it[0]-center[0])*(ot[2]-center[2])-(it[2]-center[2])*(ot[0]-center[0]);
+    if(cross>0){v.push(...center,...ot,...it,...base,...ia,...oa);quad(v,ia,it,ot,oa);}
+    else{v.push(...center,...it,...ot,...base,...oa,...ia);quad(v,oa,ot,it,ia);}
+    batch.raw(keyFor(i.region,'armas-almenara-junta-186','unknown','stone'),v,(i.tint+o.tint)/2);
+    qa.armasAlmenaraJoin={center,base,limits:[it,ot],outerFeet:[ia,oa],sections:[i.h,o.h],triangleCount:v.length/9};
+   }
+  }
+ }
  const westBuild={THREE,batch,keyFor,project,heightAt,ground:localGround,outline,qa,detail};
  buildCiudadela(westBuild);
  buildSanFernando(westBuild);
