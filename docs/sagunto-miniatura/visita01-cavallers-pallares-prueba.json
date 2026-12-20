@@ -1,0 +1,147 @@
+{
+  "base": "2a937f06c2ffb30748452afa026c2515b9e8b212",
+  "guideSHA256": "538c871c6752e8ec85550a6a05dcd9724dae51e97a6309db2c5c6005267644e5",
+  "environment": "WebKit emulado 375x664, no Safari físico",
+  "runs": [
+    {
+      "front": "atlas",
+      "mode": "2d",
+      "linkScreenshotSHA256": "85d51c25f0705988a2ccd04bc3d08ceb1aadbf1f7709f5135c050587271a6d85",
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-plaza-mayor",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-cavallers",
+          "engine": "2d",
+          "triangles": null,
+          "verifiedLink": "https://commons.wikimedia.org/wiki/File:Portalada_de_la_casa_del_Capell%C3%A0_Pallar%C3%A9s,_Sagunt.jpg"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-norte",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-cavallers",
+          "engine": "2d",
+          "triangles": null,
+          "verifiedLink": "https://commons.wikimedia.org/wiki/File:Portalada_de_la_casa_del_Capell%C3%A0_Pallar%C3%A9s,_Sagunt.jpg"
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    {
+      "front": "atlas",
+      "mode": "webgl2",
+      "linkScreenshotSHA256": "1bf7dea5a3dbebf4f39611864fc92867aad0ddf33832a9f54d281f770b320e2a",
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-plaza-mayor",
+          "engine": "webgl2",
+          "triangles": 2076834
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-cavallers",
+          "engine": "webgl2",
+          "triangles": 3623377,
+          "verifiedLink": "https://commons.wikimedia.org/wiki/File:Portalada_de_la_casa_del_Capell%C3%A0_Pallar%C3%A9s,_Sagunt.jpg"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-norte",
+          "engine": "webgl2",
+          "triangles": 1082792
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-cavallers",
+          "engine": "webgl2",
+          "triangles": 1082792,
+          "verifiedLink": "https://commons.wikimedia.org/wiki/File:Portalada_de_la_casa_del_Capell%C3%A0_Pallar%C3%A9s,_Sagunt.jpg"
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    {
+      "front": "sim",
+      "mode": "2d",
+      "linkScreenshotSHA256": "85d51c25f0705988a2ccd04bc3d08ceb1aadbf1f7709f5135c050587271a6d85",
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-plaza-mayor",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-cavallers",
+          "engine": "2d",
+          "triangles": null,
+          "verifiedLink": "https://commons.wikimedia.org/wiki/File:Portalada_de_la_casa_del_Capell%C3%A0_Pallar%C3%A9s,_Sagunt.jpg"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-norte",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-cavallers",
+          "engine": "2d",
+          "triangles": null,
+          "verifiedLink": "https://commons.wikimedia.org/wiki/File:Portalada_de_la_casa_del_Capell%C3%A0_Pallar%C3%A9s,_Sagunt.jpg"
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    {
+      "front": "sim",
+      "mode": "webgl2",
+      "linkScreenshotSHA256": "e2285f3e503b586668274434e94fb5d850ea98001ce784a30015b5b6c57d8b0c",
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-plaza-mayor",
+          "engine": "webgl2",
+          "triangles": 3595650
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-cavallers",
+          "engine": "webgl2",
+          "triangles": 2334546,
+          "verifiedLink": "https://commons.wikimedia.org/wiki/File:Portalada_de_la_casa_del_Capell%C3%A0_Pallar%C3%A9s,_Sagunt.jpg"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-norte",
+          "engine": "webgl2",
+          "triangles": 1089855
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-cavallers",
+          "engine": "webgl2",
+          "triangles": 1089855,
+          "verifiedLink": "https://commons.wikimedia.org/wiki/File:Portalada_de_la_casa_del_Capell%C3%A0_Pallar%C3%A9s,_Sagunt.jpg"
+        }
+      ],
+      "errors": [],
+      "missing": []
+    }
+  ]
+}
