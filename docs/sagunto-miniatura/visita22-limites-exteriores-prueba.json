@@ -1,0 +1,296 @@
+{
+  "border": {
+    "base": "2a937f06c2ffb30748452afa026c2515b9e8b212",
+    "photoSHA": "6a312ed9107ccc6241d3a7ac1c64a432adc91a63a5d41477481fb8112eb5bf24",
+    "kerb": "horno-island-kerb",
+    "arcLengthM": 69.4862490180648,
+    "report": [
+      {
+        "window": [
+          595,
+          644
+        ],
+        "baseSD": 10.91,
+        "rankedHighpass": [
+          [
+            23,
+            52.0
+          ],
+          [
+            22,
+            44.39
+          ],
+          [
+            24,
+            41.73
+          ]
+        ],
+        "nominalPoint": {
+          "pixel": [
+            916,
+            620
+          ],
+          "gray": 173,
+          "curveNearest": [
+            738517.599,
+            4393094.753
+          ],
+          "utm": [
+            738517.642,
+            4393094.763
+          ],
+          "distanceToKerbM": 0.044,
+          "distanceToRailM": 2.458
+        },
+        "signalCenter": {
+          "pixel": [
+            939,
+            620
+          ],
+          "gray": 231,
+          "curveNearest": [
+            738517.706,
+            4393094.287
+          ],
+          "utm": [
+            738520.109,
+            4393094.84
+          ],
+          "distanceToKerbM": 2.466,
+          "distanceToRailM": 4.833
+        }
+      },
+      {
+        "window": [
+          650,
+          738
+        ],
+        "baseSD": 11.02,
+        "rankedHighpass": [
+          [
+            18,
+            60.46
+          ],
+          [
+            19,
+            57.12
+          ],
+          [
+            17,
+            47.33
+          ]
+        ],
+        "nominalPoint": {
+          "pixel": [
+            928,
+            694
+          ],
+          "gray": 163,
+          "curveNearest": [
+            738519.123,
+            4393086.883
+          ],
+          "utm": [
+            738519.175,
+            4393086.882
+          ],
+          "distanceToKerbM": 0.052,
+          "distanceToRailM": 3.112
+        },
+        "signalCenter": {
+          "pixel": [
+            946,
+            694
+          ],
+          "gray": 230,
+          "curveNearest": [
+            738519.124,
+            4393086.968
+          ],
+          "utm": [
+            738521.106,
+            4393086.942
+          ],
+          "distanceToKerbM": 1.982,
+          "distanceToRailM": 5.044
+        }
+      },
+      {
+        "window": [
+          750,
+          820
+        ],
+        "baseSD": 10.83,
+        "rankedHighpass": [
+          [
+            15,
+            63.01
+          ],
+          [
+            16,
+            62.69
+          ],
+          [
+            14,
+            56.31
+          ]
+        ],
+        "nominalPoint": {
+          "pixel": [
+            912,
+            785
+          ],
+          "gray": 144,
+          "curveNearest": [
+            738517.791,
+            4393077.078
+          ],
+          "utm": [
+            738517.761,
+            4393077.088
+          ],
+          "distanceToKerbM": 0.032,
+          "distanceToRailM": 4.654
+        },
+        "signalCenter": {
+          "pixel": [
+            927,
+            785
+          ],
+          "gray": 178,
+          "curveNearest": [
+            738517.972,
+            4393077.612
+          ],
+          "utm": [
+            738519.37,
+            4393077.138
+          ],
+          "distanceToKerbM": 1.476,
+          "distanceToRailM": 6.023
+        }
+      }
+    ]
+  },
+  "enclosure": {
+    "base": "acdfc7edc28bf04f650e3879174c146f32ea40da",
+    "area": {
+      "E": [
+        738377,
+        738379,
+        738381,
+        738383
+      ],
+      "N": [
+        4393183,
+        4393186,
+        4393189,
+        4393192,
+        4393195,
+        4393198,
+        4393201
+      ]
+    },
+    "tests": [
+      {
+        "name": "classic",
+        "frontageProbeCount": 28,
+        "frontageHitCount": 0,
+        "insidePart2Hit": "Horno · entorno · industrial-roof · horno-entorno",
+        "parts": [
+          {
+            "id": "cat-8535807YJ3983S_part2-0",
+            "style": "low-industrial",
+            "heightM": 3,
+            "roof": "flat"
+          },
+          {
+            "id": "cat-8535807YJ3983S_part3-0",
+            "style": "low-industrial",
+            "heightM": 3,
+            "roof": "flat"
+          },
+          {
+            "id": "cat-8535807YJ3983S_part4-0",
+            "style": "low-industrial",
+            "heightM": 3,
+            "roof": "flat"
+          },
+          {
+            "id": "cat-8535807YJ3983S_part5-0",
+            "style": "low-industrial",
+            "heightM": 3,
+            "roof": "flat"
+          }
+        ],
+        "firstContextFenceVertexM": 122.48724911050378
+      },
+      {
+        "name": "native",
+        "frontageProbeCount": 28,
+        "frontageHitCount": 0,
+        "insidePart2Hit": "Horno · entorno · industrial-roof · horno-entorno",
+        "parts": [
+          {
+            "id": "cat-8535807YJ3983S_part2-0",
+            "style": "low-industrial",
+            "heightM": 3,
+            "roof": "flat"
+          },
+          {
+            "id": "cat-8535807YJ3983S_part3-0",
+            "style": "low-industrial",
+            "heightM": 3,
+            "roof": "flat"
+          },
+          {
+            "id": "cat-8535807YJ3983S_part4-0",
+            "style": "low-industrial",
+            "heightM": 3,
+            "roof": "flat"
+          },
+          {
+            "id": "cat-8535807YJ3983S_part5-0",
+            "style": "low-industrial",
+            "heightM": 3,
+            "roof": "flat"
+          }
+        ],
+        "firstContextFenceVertexM": 122.48724911050378
+      },
+      {
+        "name": "packed",
+        "frontageProbeCount": 28,
+        "frontageHitCount": 0,
+        "insidePart2Hit": "Horno · entorno · industrial-roof · horno-entorno",
+        "parts": [
+          {
+            "id": "cat-8535807YJ3983S_part2-0",
+            "style": "low-industrial",
+            "heightM": 3,
+            "roof": "flat"
+          },
+          {
+            "id": "cat-8535807YJ3983S_part3-0",
+            "style": "low-industrial",
+            "heightM": 3,
+            "roof": "flat"
+          },
+          {
+            "id": "cat-8535807YJ3983S_part4-0",
+            "style": "low-industrial",
+            "heightM": 3,
+            "roof": "flat"
+          },
+          {
+            "id": "cat-8535807YJ3983S_part5-0",
+            "style": "low-industrial",
+            "heightM": 3,
+            "roof": "flat"
+          }
+        ],
+        "firstContextFenceVertexM": 122.48724911050378
+      }
+    ]
+  }
+}

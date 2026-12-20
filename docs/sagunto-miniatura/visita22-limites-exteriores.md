@@ -1,0 +1,15 @@
+# Alto Horno · Dos límites exteriores que no conviene simular todavía
+
+## Borde oriental de la explanada
+
+La [foto a pie de junio de 2023](https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_06.jpg) muestra una alternancia clara y oscura en la cara del bordillo que da a la calzada. El tapapiqueras y el testero sur del pabellón sitúan la toma. El arco se distingue también en [PNOA 2021](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&CRS=EPSG:25830&BBOX=738491,4393056,738533,4393127&WIDTH=504&HEIGHT=852&STYLES=&FORMAT=image/jpeg&LAYERS=PNOA2021) y [PNOA 2024](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&CRS=EPSG:25830&BBOX=738491,4393056,738533,4393127&WIDTH=504&HEIGHT=852&STYLES=&FORMAT=image/jpeg&LAYERS=PNOA2024).
+
+En el recorte PNOA archivado por el proyecto, tres tramos contrastados señalan **aproximadamente 2,5 m, 2,0 m y 1,5 m hacia la calzada** respecto al bordillo beige de la maqueta. Los valores acercan la posición de una señal fotográfica; no son cotas de obra ni un desplazamiento aplicable a todo el anillo. Pintar el bordillo que ya existe destacaría la línea equivocada. Falta una vista oblicua registrable del contacto con el firme o un plano acotado. Una segunda [foto de la plaza](https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_18.jpg) muestra también juntas de hormigón, pero no permite situar cada junta en el pavimento digital.
+
+## Cerramiento de Ojos Negros con Fundición
+
+La [foto pública de Catastro](https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=8535807YJ3983S) muestra una banda clara sobre paneles oscuros y el marco de un portón que aparece cerrado. La cebra y el giro de la acera permiten situarlo en [PNOA 2021](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&CRS=EPSG:25830&BBOX=738367,4393148,738440,4393211&WIDTH=876&HEIGHT=756&STYLES=&FORMAT=image/jpeg&LAYERS=PNOA2021) y [PNOA 2024](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&CRS=EPSG:25830&BBOX=738367,4393148,738440,4393211&WIDTH=876&HEIGHT=756&STYLES=&FORMAT=image/jpeg&LAYERS=PNOA2024). Las imágenes no fijan longitud, altura, fecha de la foto a pie ni estado actual de apertura.
+
+Los 28 rayos de contraste por visor no detectaron una malla de cerramiento en el intervalo probado; el control sí toca la cubierta del edificio retranqueado, y las dos vallas del contexto corresponden al recinto del horno. En conjunto, no hay razón para confundir ese cierre con la pared de la nave ni modificar su color. Falta una vista fechada que reúna jamba y base, giro y cebra, o un plano que acote el cierre. La foto no prueba que exista un paso visitable.
+
+[Resultados de los controles](visita22-limites-exteriores-prueba.json). Son comprobaciones del modelo y de las fuentes, no un levantamiento. No se modifican la malla, los materiales, las barreras ni el recorrido, y no se copian las fotos.
