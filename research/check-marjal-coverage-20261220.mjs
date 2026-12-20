@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
-const repo=resolve(process.argv[2]||'.'),base='afc8d43dff7fdcabd22ae71b51f0893769b56f0c';
+const repo=resolve(process.argv[2]||'.'),base='d723efb5850d15cf97b5cde8a108bdaf9c3040e4';
 const raw=p=>execFileSync('git',['-C',repo,'show',base+':'+p],{maxBuffer:12*1024*1024}).toString();
 const j=p=>JSON.parse(raw('dist/assets/'+p));
 const d=j('data/marjal-cartography.json'),g=j('data/marjal-visit.json');
