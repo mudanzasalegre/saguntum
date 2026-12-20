@@ -10,6 +10,10 @@ const [base='http://127.0.0.1:8000/',dir='',profile='desktop',only='']=process.a
 const places=JSON.parse(await readFile(new URL('../../dist/assets/mobile/places.json',import.meta.url)));
 assert.deepEqual(places.map(p=>p.id),[...atlasPlaceIds]);
 const regions=[...new Set(places.map(p=>p.region))];
+// A filter can list regions, specific visits or both. Preserve the regional
+// overview even for a single visit to detect a broken distant model.
+const wanted=new Set(only?only.split(','):regions);
+for(const id of wanted)assert.ok(regions.includes(id)||atlasPlaceIds.includes(id),'Unknown visit or region: '+id);
 const sizes={desktop:[1440,900],tablet:[1024,768],narrow:[870,650],phone:[390,844]};
 const [width,height]=sizes[profile],touch=profile==='tablet'||profile==='phone';
 const browser=await chromium.launch({args:['--enable-webgl','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
@@ -57,11 +61,12 @@ try{
   console.log(route,sample.native?.length,'models',sample.triangles,'triangles',Date.now()-start,'ms',missing);
  }
  for(const region of regions){
-  if(only&&!only.split(',').includes(region))continue;
   const ids=places.filter(p=>p.region===region).map(p=>p.id);
+  const visits=wanted.has(region)?ids:ids.filter(id=>wanted.has(id));
+  if(!visits.length)continue;
   // A visit can replace a bad foreground mesh. Check the regional scene first.
   await check(region,region==='sagunto'?'atlas':region,'overview',profile==='phone'?[]:ids);
-  for(const id of ids)await check(region,id,id,profile==='phone'?[id]:ids);
+  for(const id of visits)await check(region,id,id,profile==='phone'?[id]:ids);
  }
  if(!only)assert.equal(samples.length,atlasPlaceIds.length+regions.length);
  assert.deepEqual(errors,[]);
