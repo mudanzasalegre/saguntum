@@ -778,6 +778,50 @@ function fraresSouthwestEntry(a,c,split,floor,roof,entry,heightAt,wallMaterial){
  return group;
 }
 
+
+// Seven closed upper recesses in the external SE wall. The two ends and
+// the order/relative rhythm are seen in the March 2026 garden view;
+// the separate 2016 close view shows shallow arches and the wall return.
+// The depth and vertical placement below the proxy eave are illustrative.
+function fraresHighOuterFront(p,q,roof,floor,enc,positions,backing) {
+ const length=Math.hypot(q.x-p.x,q.z-p.z),top=roof(p);
+ if(Math.abs(top-roof(q))>.001||length<23||length>27||top-floor<7)return false;
+ const ux=(q.x-p.x)/length,uz=(q.z-p.z)/length;
+ const vertex=(x,y,n=0)=>enc({x:p.x+x*ux+uz*n,z:p.z+x*uz-ux*n},y);
+ const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+ const low=top-3.54, floorP=vertex(0,floor),floorQ=vertex(length,floor),highQ=vertex(length,top),highP=vertex(0,top);
+ const f=(low-floor)/(top-floor),midP=mix(floorP,highP,f),midQ=mix(floorQ,highQ,f),midCross=mix(floorP,highQ,f);
+ // Keep each lower face on its former plane and retain the original exterior
+ // diagonal. The lower edge and both vertical contacts remain untouched.
+ positions.push(...floorP,...floorQ,...midQ,...floorP,...midQ,...midCross,...floorP,...midCross,...midP);
+ const holes=[],face=[new THREE.Vector2(0,low),new THREE.Vector2(length,low),
+  new THREE.Vector2(length,top),new THREE.Vector2(0,top)];
+ const centres=[.0958,.23025,.35126,.46992,.60269,.74521,.88269];
+ for(let i=0;i<centres.length;i++){
+  const x=(1-centres[i])*length,w=i<5?.79:.74,y=top-1.83,topWall=top-.65,rise=.092;
+  const shape=[[-.5,0],[.5,0],[.5,topWall-y-rise],[.31,topWall-y-.036],[0,topWall-y],[-.31,topWall-y-.036],[-.5,topWall-y-rise]];
+  holes.push(shape.reverse().map(([u,v])=>new THREE.Vector2(x+w*u,y+v)));
+ }
+ const openingDepth=-.17,draw=(a,b,c)=>positions.push(...a,...b,...c);
+ const outerTris=THREE.ShapeUtils.triangulateShape(face,holes),outline=[...face,...holes.flat()];
+ for(const tri of outerTris){
+  const [a,b,c]=tri.map(i=>outline[i]);
+  draw(...[a,b,c].map(v=>vertex(v.x,v.y)));
+ }
+ for(const ring of holes){
+  for(let i=0;i<ring.length;i++){
+   const a=ring[i],b=ring[(i+1)%ring.length],u=vertex(a.x,a.y),v=vertex(b.x,b.y);
+   const p=vertex(a.x,a.y,openingDepth),q=vertex(b.x,b.y,openingDepth);
+   draw(u,p,q);draw(u,q,v);
+  }
+  for(const tri of THREE.ShapeUtils.triangulateShape(ring,[])){
+   const points=tri.map(i=>ring[i]).map(v=>vertex(v.x,v.y,openingDepth));
+   backing.push(...points.flat());
+  }
+ }
+ return true;
+}
+
 function fraresPitchedWing(outline,anchor,floor,ground,wing,materials,entry){
  // The ridge follows the long SE outer wall visible in the oblique image.
  // MDSnE gives the coarse highest band, not the pitch or the eaves.
@@ -801,7 +845,7 @@ function fraresPitchedWing(outline,anchor,floor,ground,wing,materials,entry){
   }
   return out;
  };
- const enc=(p,y)=>[p.x-anchor.x,y,p.z-anchor.z],positions=[];
+ const enc=(p,y)=>[p.x-anchor.x,y,p.z-anchor.z],positions=[],backing=[];
  for(const side of[-1,1]){
   const ring=clip(side),vectors=ring.map(p=>new THREE.Vector2(p.x-anchor.x,p.z-anchor.z));
   for(const tri of THREE.ShapeUtils.triangulateShape(vectors,[])){
@@ -818,12 +862,15 @@ function fraresPitchedWing(outline,anchor,floor,ground,wing,materials,entry){
  for(let i=0;i<outline.length;i++){
   const p=outline[i],q=outline[(i+1)%outline.length];
   if(entry&&i===2)continue;
+  if(i===1&&fraresHighOuterFront(p,q,roof,floor,enc,positions,backing))continue;
   if((span(p)-mid)*(span(q)-mid)<0){const split=intersect(p,q);walls(p,split);walls(split,q);}
   else walls(p,q);
  }
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
- g.computeVertexNormals();g.addGroup(0,roofPoints,0);g.addGroup(roofPoints,positions.length/3-roofPoints,1);
- const building=new THREE.Mesh(g,materials);building.position.set(anchor.x,0,anchor.z);
+ const g=new THREE.BufferGeometry(),wallPoints=positions.length/3;
+ g.setAttribute('position',new THREE.Float32BufferAttribute(positions.concat(backing),3));
+ g.computeVertexNormals();g.addGroup(0,roofPoints,0);g.addGroup(roofPoints,wallPoints-roofPoints,1);
+ if(backing.length)g.addGroup(wallPoints,backing.length/3,2);
+ const building=new THREE.Mesh(g,backing.length?[...materials,mat('#534238',false)]:materials);building.position.set(anchor.x,0,anchor.z);
  building.name='Alqueria dels Frares · se';building.castShadow=true;building.receiveShadow=true;
  if(entry){
   const [a,c]=outline.slice(2,4),cut=(span(a)-mid)*(span(c)-mid)<0?intersect(a,c):null;
