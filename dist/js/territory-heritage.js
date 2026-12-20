@@ -8,6 +8,7 @@ import {heightOnPavement} from './territory-heritage-paving.js';
 import {atlasRoadMasks,maxLocalHeritage} from './territory-heritage-roadmask.js';
 import {bindHeritageVisit} from './territory-heritage-visit.js';
 import {sectionWindow} from './territory-heritage-section.js';
+import {ESTANY_WOOD_BATCH,visibleEstanyBoardwalk} from './territory-marjal-estany-boardwalk.js';
 import {ceacvVisualClaim} from './territory-marjal-ceacv-claim.js';
 import {eraVisualClaim,senillarVisualClaim,fotgesVisualClaim} from './territory-marjal-era-claim.js';
 import {updateSantaMariaSectionPresentation} from './santa-maria-section-control.js';
@@ -242,6 +243,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
      if(!needed()){item.disposeVisit?.();releaseModel(item.group);continue;}
      dressHeritageSurfaces(item.group,atlasLighting);
      if(id==='marjal-moros'){
+      item.estanyWood=item.group.getObjectByName(ESTANY_WOOD_BATCH);
       // Marjal only. Retain the editorial water data, independent of the
       // heritage constructor chosen by the streamer or the common sea mask.
       try{
@@ -357,6 +359,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
    return [...loaded].filter(([id])=>id!=='theatre').flatMap(([,item])=>[item.relief,...(item.relief.supplemental||[])]).concat(theatreEarlier.ground.relief);
   },
   get walkBarriers(){return walkingBarriers();},
+  hasVisibleEstanyBoardwalk(){return visibleEstanyBoardwalk(root,loaded.get('marjal-moros')?.estanyWood);},
   prepareDestination(place){
    const id=modelId(place),now=performance.now();
    if(!disposed&&byId.has(place)&&!loaded.has(id)&&warming<(mobile?1:2)&&!(prefetched.get(id)>now))warm(id,now);

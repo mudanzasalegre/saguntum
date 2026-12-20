@@ -1,5 +1,6 @@
 // Use the shared core directly: the terrain worker has no HTML import map.
 import * as THREE from '../assets/vendor/three.core.js';
+import {ESTANY_WAY,ESTANY_WOOD_BATCH,ESTANY_BOARDWALK_MARK,isEstanyAuthoredBoardwalk} from './territory-marjal-estany-boardwalk.js';
 import {MARJAL_ERA_ROOF,MARJAL_SENILLAR_ROOF,MARJAL_FOTGES_ROOF} from './territory-marjal-era-claim.js';
 
 // Marjal dels Moros. Geographic alignments from OSM; plant communities and
@@ -1042,10 +1043,23 @@ export function createMarshLandscape({heightAt,project,records,data}){
  const roadSegments=[];for(const road of data.roads||[]){const p=road.coordinates.map(c=>project(...c));for(let i=1;i<p.length;i++){const a=p[i-1],c=p[i],margin=['path','footway','track'].includes(road.kind)?2.0:5;roadSegments.push({a,c,margin,box:{minX:Math.min(a.x,c.x)-margin,maxX:Math.max(a.x,c.x)+margin,minZ:Math.min(a.z,c.z)-margin,maxZ:Math.max(a.z,c.z)+margin}});}}
  const landExclusions=(data.landcover||[]).filter(v=>['industrial','construction','residential','farmland','orchard','garden','park'].includes(v.kind)&&v.coordinates?.length>=4).map(v=>{const p=clean(v.coordinates,project);return{p,box:ringBox(p)};}),landQuery=spatialIndex(landExclusions);
  const pathQuery=spatialIndex(roadSegments),buildings=(data.buildings||[]).filter(x=>x.coordinates?.length>=3).map(x=>{const p=clean(x.coordinates,project);return{p,box:ringBox(p)};}),buildingQuery=spatialIndex(buildings),walkLevels=new Map(),walks={};
- for(const walk of s.boardwalks){walks[walk.id]=boardwalk(b,walk,project,heightAt);if(walk.id==='1134646169')walkLevels.set('estany',walks[walk.id].base);}
+ let markEstany=false;
+ const singleEstany=s.boardwalks.filter(w=>w.id===ESTANY_WAY).length===1;
+ for(const walk of s.boardwalks){
+  const before=b.parts.get('wood')?.p.length||0;
+  walks[walk.id]=boardwalk(b,walk,project,heightAt);
+  if(walk.id===ESTANY_WAY){
+   walkLevels.set('estany',walks[walk.id].base);
+   markEstany=singleEstany&&isEstanyAuthoredBoardwalk(walk)&&(b.parts.get('wood')?.p.length||0)>before;
+  }
+ }
  const obs={};for(const item of s.observatories)obs[item.id]=timberPlatform(b,item,project,heightAt,walkLevels,walks);
  const pan=project(...s.panorama.coordinate),panBase=heightAt(pan.x,pan.z)+.10;panoramaDetails(b,s.panorama,project,heightAt);
- currentGroup.add(b.finish('Carpintería y detalles del humedal'));
+ const carpentry=b.finish('Carpintería y detalles del humedal');
+ // The existing worker format round-trips material.name. Keep the same
+ // render batch, geometry, material parameters and ordinary mesh name.
+ if(markEstany)carpentry.getObjectByName(ESTANY_WOOD_BATCH).material.name=ESTANY_BOARDWALK_MARK;
+ currentGroup.add(carpentry);
  const senillar=s.observatories.find(o=>o.id==='senillar'&&o.type==='senillar-tower');
  if(senillar)currentGroup.add(senillarPlaqueRock(senillar,project,heightAt));
  if(s.ceacv.courtyard?.length>=4)currentGroup.add(fraresShell(s.ceacv,project,heightAt));

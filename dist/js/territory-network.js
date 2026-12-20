@@ -9,6 +9,7 @@ import {loadStreetFronts} from './territory-street-fronts.js';
 import {createDoctorPalosCrossing,hasDoctorPalosApproaches,isReplacedPalosCrossing} from './sagunto-doctor-palos-crossing.js';
 import {createBenifairoCrossing,hasBenifairoApproach,isReplacedBenifairoCrossing} from './sagunto-benifairo-crossing.js';
 import {createRomaCrossings,romaTerritoryCrossings,romaCrossingObject} from './sagunto-sector21-roma-crossings.js';
+import {ESTANY_TILE,ESTANY_RESERVE,isEstanyReserveRoad} from './territory-marjal-estany-boardwalk.js';
 import {streetActors,streetFurniture} from './territory-props.js';
 import {MetricGrid} from './urban-surface.js';
 import {indexBounds,nearCell,segmentFraction} from './territory-collision.js';
@@ -57,7 +58,14 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     // Keep the coarse routes at territorial distance; at visit detail the
     // corresponding Castle mesh already provides these exact surfaces.
     const westGravel=/^[23]_-1$/.test(sector.id)?{indices:new Set()}:null;
-    draw(streetGeometry(main,heightAt,fronts,palmeraTriangles,rigolaTriangles,pavers,null,westGravel),rg);
+    const estanyRoads=sector.id===ESTANY_TILE?main.roads.filter(isEstanyReserveRoad):[];
+    const estany=estanyRoads.length===1?{road:estanyRoads[0]}:null;
+    draw(streetGeometry(main,heightAt,fronts,palmeraTriangles,rigolaTriangles,pavers,null,westGravel,estany),rg);
+    const estanyReserve=estany?.geometry&&draw(estany.geometry,rg);
+    if(estanyReserve){
+      estanyReserve.name=ESTANY_RESERVE;
+      estanyReserve.visible=!heritage?.hasVisibleEstanyBoardwalk?.();
+    }
     const westDuplicates=westGravel?.geometry&&draw(westGravel.geometry,rg);
     if(westDuplicates){
       westDuplicates.name='Castillo · senderos territoriales de reserva';
@@ -117,7 +125,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       const halfX=size[0]*scale,halfZ=size[1]*scale,reach=Math.hypot(halfX,halfZ);
       indexBounds(solids,{...o,y,halfX,halfZ,height:size[2]*scale,c:Math.cos(yaw),s:Math.sin(yaw)},[o.x-reach,o.z-reach,o.x+reach,o.z+reach]);
     });
-    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,setShelf,westDuplicates,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola,castell};
+    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,setShelf,westDuplicates,estanyReserve,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola,castell};
   },tile=>{
     if(tile.castell){castellSurfaces.delete(tile.castell);tile.castell.modern.material.dispose();}
     rigolaEra.detach(tile.rearRigola);tile.rearRigola?.material.dispose();
@@ -271,6 +279,10 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     },
     animate(delta,flags,eye=null){
       viewer=eye;
+      // Runs immediately before either renderer, including frames between
+      // streaming updates and async model mount/eviction and layer toggles.
+      const estany=stream.live.get(ESTANY_TILE)?.estanyReserve;
+      if(estany)estany.visible=!heritage?.hasVisibleEstanyBoardwalk?.();
       localLights.animate(delta);
       if(flags.cars)step(vehicles,true,delta);else{cars.count=0;vehicles.length=0;reservations.clear();}
       if(flags.people)step(people,false,delta);else{walkers.count=0;people.length=0;}

@@ -1,0 +1,3735 @@
+{
+  "base": "aa18a09a4e299fbfb5ebbc490bf06752f00f83a0",
+  "distBase": "8113174495696fc9793e0164ca0a83d8d99de4c2",
+  "engine": "WebKit WPE emulado",
+  "targetedViewport": [
+    390,
+    844
+  ],
+  "targetedDpr": 2,
+  "targeted": {
+    "atlas": {
+      "base": {
+        "main": {
+          "tag": "atlas-base",
+          "steps": [
+            {
+              "place": "marjal-moros",
+              "stop": "estany"
+            },
+            {
+              "place": "marjal-moros",
+              "stop": "ceacv"
+            },
+            {
+              "place": "marjal-moros",
+              "stop": "estany"
+            }
+          ],
+          "dpr": 2,
+          "views": {
+            "inicio": {
+              "probe": {
+                "owner": null,
+                "hasTile": true,
+                "flag": true,
+                "mounted": [
+                  "marjal-moros"
+                ],
+                "stop": "estany",
+                "wood": true,
+                "splitReserva": null,
+                "triangles": 0,
+                "positions": [
+                  [
+                    0,
+                    1.72,
+                    1.52,
+                    null,
+                    true
+                  ],
+                  [
+                    0.2,
+                    1.717465235652701,
+                    1.517465235652701,
+                    null,
+                    true
+                  ],
+                  [
+                    0.4,
+                    1.7149304713053932,
+                    1.5149304713053933,
+                    null,
+                    true
+                  ],
+                  [
+                    0.75,
+                    1.7104946336976155,
+                    1.5104946336976155,
+                    null,
+                    true
+                  ],
+                  [
+                    1,
+                    1.7073261782634874,
+                    1.5073261782634875,
+                    null,
+                    true
+                  ],
+                  [
+                    5,
+                    1.6566308913174541,
+                    1.4566308913174542,
+                    null,
+                    true
+                  ],
+                  [
+                    10,
+                    1.5932617826349083,
+                    1.3932617826349083,
+                    null,
+                    true
+                  ],
+                  [
+                    19,
+                    1.4791973870063124,
+                    1.2791973870063125,
+                    null,
+                    true
+                  ],
+                  [
+                    20,
+                    1.4665235652698,
+                    1.2665235652698001,
+                    null,
+                    true
+                  ]
+                ],
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    5465.2940617,
+                    8.499999999999996,
+                    5916.490946599998
+                  ],
+                  "target": [
+                    5473.0457246,
+                    1.7,
+                    5932.425554299998
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 42,
+                  "targetLift": 0.7,
+                  "visitPose": true,
+                  "untouched": true,
+                  "look": {
+                    "aimed": false,
+                    "bank": 0
+                  }
+                }
+              },
+              "sha256": "5b6b30d28d05d12681dab714b8e7eb52682c27a990058fe057f061b0cb433011"
+            },
+            "perfil": {
+              "probe": {
+                "owner": null,
+                "hasTile": true,
+                "flag": true,
+                "mounted": [
+                  "marjal-moros"
+                ],
+                "stop": "estany",
+                "wood": true,
+                "splitReserva": null,
+                "triangles": 0,
+                "positions": [
+                  [
+                    0,
+                    1.72,
+                    1.52,
+                    null,
+                    true
+                  ],
+                  [
+                    0.2,
+                    1.717465235652701,
+                    1.517465235652701,
+                    null,
+                    true
+                  ],
+                  [
+                    0.4,
+                    1.7149304713053932,
+                    1.5149304713053933,
+                    null,
+                    true
+                  ],
+                  [
+                    0.75,
+                    1.7104946336976155,
+                    1.5104946336976155,
+                    null,
+                    true
+                  ],
+                  [
+                    1,
+                    1.7073261782634874,
+                    1.5073261782634875,
+                    null,
+                    true
+                  ],
+                  [
+                    5,
+                    1.6566308913174541,
+                    1.4566308913174542,
+                    null,
+                    true
+                  ],
+                  [
+                    10,
+                    1.5932617826349083,
+                    1.3932617826349083,
+                    null,
+                    true
+                  ],
+                  [
+                    19,
+                    1.4791973870063124,
+                    1.2791973870063125,
+                    null,
+                    true
+                  ],
+                  [
+                    20,
+                    1.4665235652698,
+                    1.2665235652698001,
+                    null,
+                    true
+                  ]
+                ],
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    5477.0084563,
+                    3.4000000000000004,
+                    5926.38099
+                  ],
+                  "target": [
+                    5470.8279219,
+                    1.6,
+                    5934.4457898
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 44,
+                  "targetLift": 0.6000000000000001,
+                  "visitPose": true,
+                  "untouched": true,
+                  "look": {
+                    "aimed": false,
+                    "bank": 0
+                  }
+                }
+              },
+              "sha256": "99406c281edab83b0980b37bd448a1fe0c0ddff77e4511f23ae44c7a9ee645cb"
+            },
+            "sin-patrimonio": {
+              "probe": {
+                "owner": null,
+                "hasTile": true,
+                "flag": false,
+                "mounted": [],
+                "stop": "estany",
+                "wood": false,
+                "splitReserva": null,
+                "triangles": 0,
+                "positions": [
+                  [
+                    0,
+                    1.72,
+                    1.52,
+                    null,
+                    true
+                  ],
+                  [
+                    0.2,
+                    1.717465235652701,
+                    1.517465235652701,
+                    null,
+                    true
+                  ],
+                  [
+                    0.4,
+                    1.7149304713053932,
+                    1.5149304713053933,
+                    null,
+                    true
+                  ],
+                  [
+                    0.75,
+                    1.7104946336976155,
+                    1.5104946336976155,
+                    null,
+                    true
+                  ],
+                  [
+                    1,
+                    1.7073261782634874,
+                    1.5073261782634875,
+                    null,
+                    true
+                  ],
+                  [
+                    5,
+                    1.6566308913174541,
+                    1.4566308913174542,
+                    null,
+                    true
+                  ],
+                  [
+                    10,
+                    1.5932617826349083,
+                    1.3932617826349083,
+                    null,
+                    true
+                  ],
+                  [
+                    19,
+                    1.4791973870063124,
+                    1.2791973870063125,
+                    null,
+                    true
+                  ],
+                  [
+                    20,
+                    1.4665235652698,
+                    1.2665235652698001,
+                    null,
+                    true
+                  ]
+                ],
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    5465.2940617,
+                    8.499999999999996,
+                    5916.490946599998
+                  ],
+                  "target": [
+                    5473.0457246,
+                    1.7,
+                    5932.425554299998
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 42,
+                  "targetLift": 0.7,
+                  "visitPose": true,
+                  "untouched": true,
+                  "look": {
+                    "aimed": false,
+                    "bank": 0
+                  }
+                }
+              },
+              "sha256": "db89633f7b8343f4598acba3f1aefb56193113fd423991e5ca260a2f170db079"
+            },
+            "restaurado": {
+              "probe": {
+                "owner": null,
+                "hasTile": true,
+                "flag": true,
+                "mounted": [
+                  "marjal-moros"
+                ],
+                "stop": "estany",
+                "wood": true,
+                "splitReserva": null,
+                "triangles": 0,
+                "positions": [
+                  [
+                    0,
+                    1.72,
+                    1.52,
+                    null,
+                    true
+                  ],
+                  [
+                    0.2,
+                    1.717465235652701,
+                    1.517465235652701,
+                    null,
+                    true
+                  ],
+                  [
+                    0.4,
+                    1.7149304713053932,
+                    1.5149304713053933,
+                    null,
+                    true
+                  ],
+                  [
+                    0.75,
+                    1.7104946336976155,
+                    1.5104946336976155,
+                    null,
+                    true
+                  ],
+                  [
+                    1,
+                    1.7073261782634874,
+                    1.5073261782634875,
+                    null,
+                    true
+                  ],
+                  [
+                    5,
+                    1.6566308913174541,
+                    1.4566308913174542,
+                    null,
+                    true
+                  ],
+                  [
+                    10,
+                    1.5932617826349083,
+                    1.3932617826349083,
+                    null,
+                    true
+                  ],
+                  [
+                    19,
+                    1.4791973870063124,
+                    1.2791973870063125,
+                    null,
+                    true
+                  ],
+                  [
+                    20,
+                    1.4665235652698,
+                    1.2665235652698001,
+                    null,
+                    true
+                  ]
+                ],
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    5465.2940617,
+                    8.499999999999996,
+                    5916.490946599998
+                  ],
+                  "target": [
+                    5473.0457246,
+                    1.7,
+                    5932.425554299998
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 42,
+                  "targetLift": 0.7,
+                  "visitPose": true,
+                  "untouched": true,
+                  "look": {
+                    "aimed": false,
+                    "bank": 0
+                  }
+                }
+              },
+              "sha256": "5b6b30d28d05d12681dab714b8e7eb52682c27a990058fe057f061b0cb433011"
+            }
+          },
+          "atCeacv": {
+            "owner": null,
+            "hasTile": true,
+            "flag": true,
+            "mounted": [
+              "marjal-moros"
+            ],
+            "stop": "ceacv",
+            "wood": true,
+            "splitReserva": null,
+            "triangles": 0,
+            "positions": [
+              [
+                0,
+                1.72,
+                1.52,
+                null,
+                true
+              ],
+              [
+                0.2,
+                1.717465235652701,
+                1.517465235652701,
+                null,
+                true
+              ],
+              [
+                0.4,
+                1.7149304713053932,
+                1.5149304713053933,
+                null,
+                true
+              ],
+              [
+                0.75,
+                1.7104946336976155,
+                1.5104946336976155,
+                null,
+                true
+              ],
+              [
+                1,
+                1.7073261782634874,
+                1.5073261782634875,
+                null,
+                true
+              ],
+              [
+                5,
+                1.6566308913174541,
+                1.4566308913174542,
+                null,
+                true
+              ],
+              [
+                10,
+                1.5932617826349083,
+                1.3932617826349083,
+                null,
+                true
+              ],
+              [
+                19,
+                1.4791973870063124,
+                1.2791973870063125,
+                null,
+                true
+              ],
+              [
+                20,
+                1.4665235652698,
+                1.2665235652698001,
+                null,
+                true
+              ]
+            ],
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                5465.2940617,
+                8.499999999999996,
+                5916.490946599998
+              ],
+              "target": [
+                5473.0457246,
+                1.7,
+                5932.425554299998
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 42,
+              "targetLift": 0.7,
+              "visitPose": true,
+              "untouched": true,
+              "look": {
+                "aimed": false,
+                "bank": 0
+              }
+            }
+          },
+          "ok": true,
+          "missing": [],
+          "errors": []
+        },
+        "threshold": {
+          "tag": "atlas-base",
+          "steps": [
+            {
+              "place": "marjal-moros",
+              "stop": "estany"
+            }
+          ],
+          "dpr": 2,
+          "views": {
+            "inicio-de-cami": {
+              "probe": {
+                "owner": null,
+                "hasTile": true,
+                "flag": true,
+                "mounted": [
+                  "marjal-moros"
+                ],
+                "stop": "estany",
+                "wood": true,
+                "splitReserva": null,
+                "triangles": 0,
+                "positions": [
+                  [
+                    0,
+                    1.72,
+                    1.52,
+                    null,
+                    true
+                  ],
+                  [
+                    0.2,
+                    1.717465235652701,
+                    1.517465235652701,
+                    null,
+                    true
+                  ],
+                  [
+                    0.4,
+                    1.7149304713053932,
+                    1.5149304713053933,
+                    null,
+                    true
+                  ],
+                  [
+                    0.75,
+                    1.7104946336976155,
+                    1.5104946336976155,
+                    null,
+                    true
+                  ],
+                  [
+                    1,
+                    1.7073261782634874,
+                    1.5073261782634875,
+                    null,
+                    true
+                  ],
+                  [
+                    5,
+                    1.6566308913174541,
+                    1.4566308913174542,
+                    null,
+                    true
+                  ],
+                  [
+                    10,
+                    1.5932617826349083,
+                    1.3932617826349083,
+                    null,
+                    true
+                  ],
+                  [
+                    19,
+                    1.4791973870063124,
+                    1.2791973870063125,
+                    null,
+                    true
+                  ],
+                  [
+                    20,
+                    1.4665235652698,
+                    1.2665235652698001,
+                    null,
+                    true
+                  ]
+                ],
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    5485,
+                    2.6999999999999997,
+                    5920.7
+                  ],
+                  "target": [
+                    5478.9,
+                    1.4,
+                    5927.2
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 55,
+                  "targetLift": 0.3999999999999999,
+                  "visitPose": true,
+                  "untouched": true,
+                  "look": {
+                    "aimed": false,
+                    "bank": 0
+                  }
+                }
+              },
+              "sha256": "529ee8e2b506f70aa7a6c822a667fa61c5cfe6ae2bbec7e4019161e435c200f2"
+            },
+            "umbral-rasante": {
+              "probe": {
+                "owner": null,
+                "hasTile": true,
+                "flag": true,
+                "mounted": [
+                  "marjal-moros"
+                ],
+                "stop": "estany",
+                "wood": true,
+                "splitReserva": null,
+                "triangles": 0,
+                "positions": [
+                  [
+                    0,
+                    1.72,
+                    1.52,
+                    null,
+                    true
+                  ],
+                  [
+                    0.2,
+                    1.717465235652701,
+                    1.517465235652701,
+                    null,
+                    true
+                  ],
+                  [
+                    0.4,
+                    1.7149304713053932,
+                    1.5149304713053933,
+                    null,
+                    true
+                  ],
+                  [
+                    0.75,
+                    1.7104946336976155,
+                    1.5104946336976155,
+                    null,
+                    true
+                  ],
+                  [
+                    1,
+                    1.7073261782634874,
+                    1.5073261782634875,
+                    null,
+                    true
+                  ],
+                  [
+                    5,
+                    1.6566308913174541,
+                    1.4566308913174542,
+                    null,
+                    true
+                  ],
+                  [
+                    10,
+                    1.5932617826349083,
+                    1.3932617826349083,
+                    null,
+                    true
+                  ],
+                  [
+                    19,
+                    1.4791973870063124,
+                    1.2791973870063125,
+                    null,
+                    true
+                  ],
+                  [
+                    20,
+                    1.4665235652698,
+                    1.2665235652698001,
+                    null,
+                    true
+                  ]
+                ],
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    5481.7,
+                    2.4000000000000004,
+                    5929
+                  ],
+                  "target": [
+                    5480.45,
+                    1.5,
+                    5925.55
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 55,
+                  "targetLift": 0.4910000000000081,
+                  "visitPose": true,
+                  "untouched": true,
+                  "look": {
+                    "aimed": false,
+                    "bank": 0
+                  }
+                }
+              },
+              "sha256": "42d57a0081501eb7bdf2b81b5da31dd228793ebedfb572f08cac636e5af19009"
+            }
+          },
+          "ok": true,
+          "missing": [],
+          "errors": []
+        }
+      },
+      "test": {
+        "main": {
+          "tag": "atlas-test",
+          "steps": [
+            {
+              "place": "marjal-moros",
+              "stop": "estany"
+            },
+            {
+              "place": "marjal-moros",
+              "stop": "ceacv"
+            },
+            {
+              "place": "marjal-moros",
+              "stop": "estany"
+            }
+          ],
+          "dpr": 2,
+          "views": {
+            "inicio": {
+              "probe": {
+                "owner": true,
+                "hasTile": true,
+                "flag": true,
+                "mounted": [
+                  "marjal-moros"
+                ],
+                "stop": "estany",
+                "wood": true,
+                "splitReserva": false,
+                "triangles": 6,
+                "positions": [
+                  [
+                    0,
+                    1.72,
+                    1.52,
+                    null,
+                    true
+                  ],
+                  [
+                    0.2,
+                    1.717465235652701,
+                    1.517465235652701,
+                    null,
+                    true
+                  ],
+                  [
+                    0.4,
+                    1.7149304713053932,
+                    1.5149304713053933,
+                    null,
+                    true
+                  ],
+                  [
+                    0.75,
+                    1.7104946336976155,
+                    1.5104946336976155,
+                    null,
+                    true
+                  ],
+                  [
+                    1,
+                    1.7073261782634874,
+                    1.5073261782634875,
+                    null,
+                    true
+                  ],
+                  [
+                    5,
+                    1.6566308913174541,
+                    1.4566308913174542,
+                    null,
+                    true
+                  ],
+                  [
+                    10,
+                    1.5932617826349083,
+                    1.3932617826349083,
+                    null,
+                    true
+                  ],
+                  [
+                    19,
+                    1.4791973870063124,
+                    1.2791973870063125,
+                    null,
+                    true
+                  ],
+                  [
+                    20,
+                    1.4665235652698,
+                    1.2665235652698001,
+                    null,
+                    true
+                  ]
+                ],
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    5465.2940617,
+                    8.499999999999996,
+                    5916.490946599998
+                  ],
+                  "target": [
+                    5473.0457246,
+                    1.7,
+                    5932.425554299998
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 42,
+                  "targetLift": 0.7,
+                  "visitPose": true,
+                  "untouched": true,
+                  "look": {
+                    "aimed": false,
+                    "bank": 0
+                  }
+                }
+              },
+              "sha256": "b1b680abaee9a485fdc1af0f09966317b2d65acf8ccffc47af4fd237e121608d"
+            },
+            "perfil": {
+              "probe": {
+                "owner": true,
+                "hasTile": true,
+                "flag": true,
+                "mounted": [
+                  "marjal-moros"
+                ],
+                "stop": "estany",
+                "wood": true,
+                "splitReserva": false,
+                "triangles": 6,
+                "positions": [
+                  [
+                    0,
+                    1.72,
+                    1.52,
+                    null,
+                    true
+                  ],
+                  [
+                    0.2,
+                    1.717465235652701,
+                    1.517465235652701,
+                    null,
+                    true
+                  ],
+                  [
+                    0.4,
+                    1.7149304713053932,
+                    1.5149304713053933,
+                    null,
+                    true
+                  ],
+                  [
+                    0.75,
+                    1.7104946336976155,
+                    1.5104946336976155,
+                    null,
+                    true
+                  ],
+                  [
+                    1,
+                    1.7073261782634874,
+                    1.5073261782634875,
+                    null,
+                    true
+                  ],
+                  [
+                    5,
+                    1.6566308913174541,
+                    1.4566308913174542,
+                    null,
+                    true
+                  ],
+                  [
+                    10,
+                    1.5932617826349083,
+                    1.3932617826349083,
+                    null,
+                    true
+                  ],
+                  [
+                    19,
+                    1.4791973870063124,
+                    1.2791973870063125,
+                    null,
+                    true
+                  ],
+                  [
+                    20,
+                    1.4665235652698,
+                    1.2665235652698001,
+                    null,
+                    true
+                  ]
+                ],
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    5477.0084563,
+                    3.4000000000000004,
+                    5926.38099
+                  ],
+                  "target": [
+                    5470.8279219,
+                    1.6,
+                    5934.4457898
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 44,
+                  "targetLift": 0.6000000000000001,
+                  "visitPose": true,
+                  "untouched": true,
+                  "look": {
+                    "aimed": false,
+                    "bank": 0
+                  }
+                }
+              },
+              "sha256": "a1d10686e6052305f1b6b8332b3ca33247cd7518557aea96c69b73c815337565"
+            },
+            "sin-patrimonio": {
+              "probe": {
+                "owner": false,
+                "hasTile": true,
+                "flag": false,
+                "mounted": [],
+                "stop": "estany",
+                "wood": false,
+                "splitReserva": true,
+                "triangles": 6,
+                "positions": [
+                  [
+                    0,
+                    1.72,
+                    1.52,
+                    null,
+                    true
+                  ],
+                  [
+                    0.2,
+                    1.717465235652701,
+                    1.517465235652701,
+                    null,
+                    true
+                  ],
+                  [
+                    0.4,
+                    1.7149304713053932,
+                    1.5149304713053933,
+                    null,
+                    true
+                  ],
+                  [
+                    0.75,
+                    1.7104946336976155,
+                    1.5104946336976155,
+                    null,
+                    true
+                  ],
+                  [
+                    1,
+                    1.7073261782634874,
+                    1.5073261782634875,
+                    null,
+                    true
+                  ],
+                  [
+                    5,
+                    1.6566308913174541,
+                    1.4566308913174542,
+                    null,
+                    true
+                  ],
+                  [
+                    10,
+                    1.5932617826349083,
+                    1.3932617826349083,
+                    null,
+                    true
+                  ],
+                  [
+                    19,
+                    1.4791973870063124,
+                    1.2791973870063125,
+                    null,
+                    true
+                  ],
+                  [
+                    20,
+                    1.4665235652698,
+                    1.2665235652698001,
+                    null,
+                    true
+                  ]
+                ],
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    5465.2940617,
+                    8.499999999999996,
+                    5916.490946599998
+                  ],
+                  "target": [
+                    5473.0457246,
+                    1.7,
+                    5932.425554299998
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 42,
+                  "targetLift": 0.7,
+                  "visitPose": true,
+                  "untouched": true,
+                  "look": {
+                    "aimed": false,
+                    "bank": 0
+                  }
+                }
+              },
+              "sha256": "db89633f7b8343f4598acba3f1aefb56193113fd423991e5ca260a2f170db079"
+            },
+            "restaurado": {
+              "probe": {
+                "owner": true,
+                "hasTile": true,
+                "flag": true,
+                "mounted": [
+                  "marjal-moros"
+                ],
+                "stop": "estany",
+                "wood": true,
+                "splitReserva": false,
+                "triangles": 6,
+                "positions": [
+                  [
+                    0,
+                    1.72,
+                    1.52,
+                    null,
+                    true
+                  ],
+                  [
+                    0.2,
+                    1.717465235652701,
+                    1.517465235652701,
+                    null,
+                    true
+                  ],
+                  [
+                    0.4,
+                    1.7149304713053932,
+                    1.5149304713053933,
+                    null,
+                    true
+                  ],
+                  [
+                    0.75,
+                    1.7104946336976155,
+                    1.5104946336976155,
+                    null,
+                    true
+                  ],
+                  [
+                    1,
+                    1.7073261782634874,
+                    1.5073261782634875,
+                    null,
+                    true
+                  ],
+                  [
+                    5,
+                    1.6566308913174541,
+                    1.4566308913174542,
+                    null,
+                    true
+                  ],
+                  [
+                    10,
+                    1.5932617826349083,
+                    1.3932617826349083,
+                    null,
+                    true
+                  ],
+                  [
+                    19,
+                    1.4791973870063124,
+                    1.2791973870063125,
+                    null,
+                    true
+                  ],
+                  [
+                    20,
+                    1.4665235652698,
+                    1.2665235652698001,
+                    null,
+                    true
+                  ]
+                ],
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    5465.2940617,
+                    8.499999999999996,
+                    5916.490946599998
+                  ],
+                  "target": [
+                    5473.0457246,
+                    1.7,
+                    5932.425554299998
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 42,
+                  "targetLift": 0.7,
+                  "visitPose": true,
+                  "untouched": true,
+                  "look": {
+                    "aimed": false,
+                    "bank": 0
+                  }
+                }
+              },
+              "sha256": "b1b680abaee9a485fdc1af0f09966317b2d65acf8ccffc47af4fd237e121608d"
+            }
+          },
+          "atCeacv": {
+            "owner": true,
+            "hasTile": true,
+            "flag": true,
+            "mounted": [
+              "marjal-moros"
+            ],
+            "stop": "ceacv",
+            "wood": true,
+            "splitReserva": false,
+            "triangles": 6,
+            "positions": [
+              [
+                0,
+                1.72,
+                1.52,
+                null,
+                true
+              ],
+              [
+                0.2,
+                1.717465235652701,
+                1.517465235652701,
+                null,
+                true
+              ],
+              [
+                0.4,
+                1.7149304713053932,
+                1.5149304713053933,
+                null,
+                true
+              ],
+              [
+                0.75,
+                1.7104946336976155,
+                1.5104946336976155,
+                null,
+                true
+              ],
+              [
+                1,
+                1.7073261782634874,
+                1.5073261782634875,
+                null,
+                true
+              ],
+              [
+                5,
+                1.6566308913174541,
+                1.4566308913174542,
+                null,
+                true
+              ],
+              [
+                10,
+                1.5932617826349083,
+                1.3932617826349083,
+                null,
+                true
+              ],
+              [
+                19,
+                1.4791973870063124,
+                1.2791973870063125,
+                null,
+                true
+              ],
+              [
+                20,
+                1.4665235652698,
+                1.2665235652698001,
+                null,
+                true
+              ]
+            ],
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                5465.2940617,
+                8.499999999999996,
+                5916.490946599998
+              ],
+              "target": [
+                5473.0457246,
+                1.7,
+                5932.425554299998
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 42,
+              "targetLift": 0.7,
+              "visitPose": true,
+              "untouched": true,
+              "look": {
+                "aimed": false,
+                "bank": 0
+              }
+            }
+          },
+          "ok": true,
+          "missing": [],
+          "errors": []
+        },
+        "threshold": {
+          "tag": "atlas-test",
+          "steps": [
+            {
+              "place": "marjal-moros",
+              "stop": "estany"
+            }
+          ],
+          "dpr": 2,
+          "views": {
+            "inicio-de-cami": {
+              "probe": {
+                "owner": true,
+                "hasTile": true,
+                "flag": true,
+                "mounted": [
+                  "marjal-moros"
+                ],
+                "stop": "estany",
+                "wood": true,
+                "splitReserva": false,
+                "triangles": 6,
+                "positions": [
+                  [
+                    0,
+                    1.72,
+                    1.52,
+                    null,
+                    true
+                  ],
+                  [
+                    0.2,
+                    1.717465235652701,
+                    1.517465235652701,
+                    null,
+                    true
+                  ],
+                  [
+                    0.4,
+                    1.7149304713053932,
+                    1.5149304713053933,
+                    null,
+                    true
+                  ],
+                  [
+                    0.75,
+                    1.7104946336976155,
+                    1.5104946336976155,
+                    null,
+                    true
+                  ],
+                  [
+                    1,
+                    1.7073261782634874,
+                    1.5073261782634875,
+                    null,
+                    true
+                  ],
+                  [
+                    5,
+                    1.6566308913174541,
+                    1.4566308913174542,
+                    null,
+                    true
+                  ],
+                  [
+                    10,
+                    1.5932617826349083,
+                    1.3932617826349083,
+                    null,
+                    true
+                  ],
+                  [
+                    19,
+                    1.4791973870063124,
+                    1.2791973870063125,
+                    null,
+                    true
+                  ],
+                  [
+                    20,
+                    1.4665235652698,
+                    1.2665235652698001,
+                    null,
+                    true
+                  ]
+                ],
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    5485,
+                    2.6999999999999997,
+                    5920.7
+                  ],
+                  "target": [
+                    5478.9,
+                    1.4,
+                    5927.2
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 55,
+                  "targetLift": 0.3999999999999999,
+                  "visitPose": true,
+                  "untouched": true,
+                  "look": {
+                    "aimed": false,
+                    "bank": 0
+                  }
+                }
+              },
+              "sha256": "05e6922b40b35cbadf24d85b5c268431bf92a450fde48e8e3accd38a3e255d64"
+            },
+            "umbral-rasante": {
+              "probe": {
+                "owner": true,
+                "hasTile": true,
+                "flag": true,
+                "mounted": [
+                  "marjal-moros"
+                ],
+                "stop": "estany",
+                "wood": true,
+                "splitReserva": false,
+                "triangles": 6,
+                "positions": [
+                  [
+                    0,
+                    1.72,
+                    1.52,
+                    null,
+                    true
+                  ],
+                  [
+                    0.2,
+                    1.717465235652701,
+                    1.517465235652701,
+                    null,
+                    true
+                  ],
+                  [
+                    0.4,
+                    1.7149304713053932,
+                    1.5149304713053933,
+                    null,
+                    true
+                  ],
+                  [
+                    0.75,
+                    1.7104946336976155,
+                    1.5104946336976155,
+                    null,
+                    true
+                  ],
+                  [
+                    1,
+                    1.7073261782634874,
+                    1.5073261782634875,
+                    null,
+                    true
+                  ],
+                  [
+                    5,
+                    1.6566308913174541,
+                    1.4566308913174542,
+                    null,
+                    true
+                  ],
+                  [
+                    10,
+                    1.5932617826349083,
+                    1.3932617826349083,
+                    null,
+                    true
+                  ],
+                  [
+                    19,
+                    1.4791973870063124,
+                    1.2791973870063125,
+                    null,
+                    true
+                  ],
+                  [
+                    20,
+                    1.4665235652698,
+                    1.2665235652698001,
+                    null,
+                    true
+                  ]
+                ],
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    5481.7,
+                    2.4000000000000004,
+                    5929
+                  ],
+                  "target": [
+                    5480.45,
+                    1.5,
+                    5925.55
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 55,
+                  "targetLift": 0.4910000000000081,
+                  "visitPose": true,
+                  "untouched": true,
+                  "look": {
+                    "aimed": false,
+                    "bank": 0
+                  }
+                }
+              },
+              "sha256": "d81430b7cef7dc41bb8f0030d129bdf0f9d22b137b239f079ab6c3c290a1bef8"
+            }
+          },
+          "ok": true,
+          "missing": [],
+          "errors": []
+        }
+      },
+      "targetedPlan": {
+        "tag": "atlas-test-plano",
+        "steps": [
+          {
+            "place": "marjal-moros",
+            "stop": "estany"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "ceacv"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "estany"
+          }
+        ],
+        "dpr": 2,
+        "ok": true,
+        "missing": [],
+        "errors": []
+      }
+    },
+    "sim": {
+      "base": {
+        "main": {
+          "tag": "sim-base",
+          "steps": [
+            {
+              "place": "marjal-moros",
+              "stop": "estany"
+            },
+            {
+              "place": "marjal-moros",
+              "stop": "ceacv"
+            },
+            {
+              "place": "marjal-moros",
+              "stop": "estany"
+            }
+          ],
+          "dpr": 2,
+          "views": {
+            "inicio": {
+              "probe": {
+                "owner": null,
+                "hasTile": true,
+                "flag": true,
+                "mounted": [
+                  "marjal-moros"
+                ],
+                "stop": "estany",
+                "wood": true,
+                "splitReserva": null,
+                "triangles": 0,
+                "positions": [
+                  [
+                    0,
+                    1.72,
+                    1.52,
+                    null,
+                    true
+                  ],
+                  [
+                    0.2,
+                    1.717465235652701,
+                    1.517465235652701,
+                    null,
+                    true
+                  ],
+                  [
+                    0.4,
+                    1.7149304713053932,
+                    1.5149304713053933,
+                    null,
+                    true
+                  ],
+                  [
+                    0.75,
+                    1.7104946336976155,
+                    1.5104946336976155,
+                    null,
+                    true
+                  ],
+                  [
+                    1,
+                    1.7073261782634874,
+                    1.5073261782634875,
+                    null,
+                    true
+                  ],
+                  [
+                    5,
+                    1.6566308913174541,
+                    1.4566308913174542,
+                    null,
+                    true
+                  ],
+                  [
+                    10,
+                    1.5932617826349083,
+                    1.3932617826349083,
+                    null,
+                    true
+                  ],
+                  [
+                    19,
+                    1.4791973870063124,
+                    1.2791973870063125,
+                    null,
+                    true
+                  ],
+                  [
+                    20,
+                    1.4665235652698,
+                    1.2665235652698001,
+                    null,
+                    true
+                  ]
+                ],
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    5465.2940617,
+                    8.499999999999996,
+                    5916.490946599998
+                  ],
+                  "target": [
+                    5473.0457246,
+                    1.7,
+                    5932.425554299998
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 42,
+                  "targetLift": 0.7,
+                  "visitPose": true,
+                  "untouched": true
+                }
+              },
+              "sha256": "d6b4058f0fb1b890411eeaf57e310e28c4532df5eb08079db954670f4cde74e2"
+            },
+            "perfil": {
+              "probe": {
+                "owner": null,
+                "hasTile": true,
+                "flag": true,
+                "mounted": [
+                  "marjal-moros"
+                ],
+                "stop": "estany",
+                "wood": true,
+                "splitReserva": null,
+                "triangles": 0,
+                "positions": [
+                  [
+                    0,
+                    1.72,
+                    1.52,
+                    null,
+                    true
+                  ],
+                  [
+                    0.2,
+                    1.717465235652701,
+                    1.517465235652701,
+                    null,
+                    true
+                  ],
+                  [
+                    0.4,
+                    1.7149304713053932,
+                    1.5149304713053933,
+                    null,
+                    true
+                  ],
+                  [
+                    0.75,
+                    1.7104946336976155,
+                    1.5104946336976155,
+                    null,
+                    true
+                  ],
+                  [
+                    1,
+                    1.7073261782634874,
+                    1.5073261782634875,
+                    null,
+                    true
+                  ],
+                  [
+                    5,
+                    1.6566308913174541,
+                    1.4566308913174542,
+                    null,
+                    true
+                  ],
+                  [
+                    10,
+                    1.5932617826349083,
+                    1.3932617826349083,
+                    null,
+                    true
+                  ],
+                  [
+                    19,
+                    1.4791973870063124,
+                    1.2791973870063125,
+                    null,
+                    true
+                  ],
+                  [
+                    20,
+                    1.4665235652698,
+                    1.2665235652698001,
+                    null,
+                    true
+                  ]
+                ],
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    5477.0084563,
+                    3.4000000000000004,
+                    5926.38099
+                  ],
+                  "target": [
+                    5470.8279219,
+                    1.6,
+                    5934.4457898
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 44,
+                  "targetLift": 0.6000000000000001,
+                  "visitPose": true,
+                  "untouched": true
+                }
+              },
+              "sha256": "d0d7f9de1617649fca3ac864e47643f1e17fbcecde5af19340edf66c6f402a19"
+            },
+            "sin-patrimonio": {
+              "probe": {
+                "owner": null,
+                "hasTile": true,
+                "flag": false,
+                "mounted": [],
+                "stop": "estany",
+                "wood": false,
+                "splitReserva": null,
+                "triangles": 0,
+                "positions": [
+                  [
+                    0,
+                    1.72,
+                    1.52,
+                    null,
+                    true
+                  ],
+                  [
+                    0.2,
+                    1.717465235652701,
+                    1.517465235652701,
+                    null,
+                    true
+                  ],
+                  [
+                    0.4,
+                    1.7149304713053932,
+                    1.5149304713053933,
+                    null,
+                    true
+                  ],
+                  [
+                    0.75,
+                    1.7104946336976155,
+                    1.5104946336976155,
+                    null,
+                    true
+                  ],
+                  [
+                    1,
+                    1.7073261782634874,
+                    1.5073261782634875,
+                    null,
+                    true
+                  ],
+                  [
+                    5,
+                    1.6566308913174541,
+                    1.4566308913174542,
+                    null,
+                    true
+                  ],
+                  [
+                    10,
+                    1.5932617826349083,
+                    1.3932617826349083,
+                    null,
+                    true
+                  ],
+                  [
+                    19,
+                    1.4791973870063124,
+                    1.2791973870063125,
+                    null,
+                    true
+                  ],
+                  [
+                    20,
+                    1.4665235652698,
+                    1.2665235652698001,
+                    null,
+                    true
+                  ]
+                ],
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    5465.2940617,
+                    8.499999999999996,
+                    5916.490946599998
+                  ],
+                  "target": [
+                    5473.0457246,
+                    1.7,
+                    5932.425554299998
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 42,
+                  "targetLift": 0.7,
+                  "visitPose": true,
+                  "untouched": true
+                }
+              },
+              "sha256": "d58dd60b969287ce59533563b11a4211436ae9be5ff631318c77a473bd201b36"
+            },
+            "restaurado": {
+              "probe": {
+                "owner": null,
+                "hasTile": true,
+                "flag": true,
+                "mounted": [
+                  "marjal-moros"
+                ],
+                "stop": "estany",
+                "wood": true,
+                "splitReserva": null,
+                "triangles": 0,
+                "positions": [
+                  [
+                    0,
+                    1.72,
+                    1.52,
+                    null,
+                    true
+                  ],
+                  [
+                    0.2,
+                    1.717465235652701,
+                    1.517465235652701,
+                    null,
+                    true
+                  ],
+                  [
+                    0.4,
+                    1.7149304713053932,
+                    1.5149304713053933,
+                    null,
+                    true
+                  ],
+                  [
+                    0.75,
+                    1.7104946336976155,
+                    1.5104946336976155,
+                    null,
+                    true
+                  ],
+                  [
+                    1,
+                    1.7073261782634874,
+                    1.5073261782634875,
+                    null,
+                    true
+                  ],
+                  [
+                    5,
+                    1.6566308913174541,
+                    1.4566308913174542,
+                    null,
+                    true
+                  ],
+                  [
+                    10,
+                    1.5932617826349083,
+                    1.3932617826349083,
+                    null,
+                    true
+                  ],
+                  [
+                    19,
+                    1.4791973870063124,
+                    1.2791973870063125,
+                    null,
+                    true
+                  ],
+                  [
+                    20,
+                    1.4665235652698,
+                    1.2665235652698001,
+                    null,
+                    true
+                  ]
+                ],
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    5465.2940617,
+                    8.499999999999996,
+                    5916.490946599998
+                  ],
+                  "target": [
+                    5473.0457246,
+                    1.7,
+                    5932.425554299998
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 42,
+                  "targetLift": 0.7,
+                  "visitPose": true,
+                  "untouched": true
+                }
+              },
+              "sha256": "d6b4058f0fb1b890411eeaf57e310e28c4532df5eb08079db954670f4cde74e2"
+            }
+          },
+          "atCeacv": {
+            "owner": null,
+            "hasTile": true,
+            "flag": true,
+            "mounted": [
+              "marjal-moros"
+            ],
+            "stop": "ceacv",
+            "wood": true,
+            "splitReserva": null,
+            "triangles": 0,
+            "positions": [
+              [
+                0,
+                1.72,
+                1.52,
+                null,
+                true
+              ],
+              [
+                0.2,
+                1.717465235652701,
+                1.517465235652701,
+                null,
+                true
+              ],
+              [
+                0.4,
+                1.7149304713053932,
+                1.5149304713053933,
+                null,
+                true
+              ],
+              [
+                0.75,
+                1.7104946336976155,
+                1.5104946336976155,
+                null,
+                true
+              ],
+              [
+                1,
+                1.7073261782634874,
+                1.5073261782634875,
+                null,
+                true
+              ],
+              [
+                5,
+                1.6566308913174541,
+                1.4566308913174542,
+                null,
+                true
+              ],
+              [
+                10,
+                1.5932617826349083,
+                1.3932617826349083,
+                null,
+                true
+              ],
+              [
+                19,
+                1.4791973870063124,
+                1.2791973870063125,
+                null,
+                true
+              ],
+              [
+                20,
+                1.4665235652698,
+                1.2665235652698001,
+                null,
+                true
+              ]
+            ],
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                5465.2940617,
+                8.499999999999996,
+                5916.490946599998
+              ],
+              "target": [
+                5473.0457246,
+                1.7,
+                5932.425554299998
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 42,
+              "targetLift": 0.7,
+              "visitPose": true,
+              "untouched": true
+            }
+          },
+          "ok": true,
+          "missing": [],
+          "errors": []
+        },
+        "threshold": {
+          "tag": "sim-base",
+          "steps": [
+            {
+              "place": "marjal-moros",
+              "stop": "estany"
+            }
+          ],
+          "dpr": 2,
+          "views": {
+            "inicio-de-cami": {
+              "probe": {
+                "owner": null,
+                "hasTile": true,
+                "flag": true,
+                "mounted": [
+                  "marjal-moros"
+                ],
+                "stop": "estany",
+                "wood": true,
+                "splitReserva": null,
+                "triangles": 0,
+                "positions": [
+                  [
+                    0,
+                    1.72,
+                    1.52,
+                    null,
+                    true
+                  ],
+                  [
+                    0.2,
+                    1.717465235652701,
+                    1.517465235652701,
+                    null,
+                    true
+                  ],
+                  [
+                    0.4,
+                    1.7149304713053932,
+                    1.5149304713053933,
+                    null,
+                    true
+                  ],
+                  [
+                    0.75,
+                    1.7104946336976155,
+                    1.5104946336976155,
+                    null,
+                    true
+                  ],
+                  [
+                    1,
+                    1.7073261782634874,
+                    1.5073261782634875,
+                    null,
+                    true
+                  ],
+                  [
+                    5,
+                    1.6566308913174541,
+                    1.4566308913174542,
+                    null,
+                    true
+                  ],
+                  [
+                    10,
+                    1.5932617826349083,
+                    1.3932617826349083,
+                    null,
+                    true
+                  ],
+                  [
+                    19,
+                    1.4791973870063124,
+                    1.2791973870063125,
+                    null,
+                    true
+                  ],
+                  [
+                    20,
+                    1.4665235652698,
+                    1.2665235652698001,
+                    null,
+                    true
+                  ]
+                ],
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    5485,
+                    2.6999999999999997,
+                    5920.7
+                  ],
+                  "target": [
+                    5478.9,
+                    1.4,
+                    5927.2
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 55,
+                  "targetLift": 0.3999999999999999,
+                  "visitPose": true,
+                  "untouched": true
+                }
+              },
+              "sha256": "8a255996a32f3da3dc4c3f6684ecae175c65b224dbe67e027e614b5f438e0b76"
+            },
+            "umbral-rasante": {
+              "probe": {
+                "owner": null,
+                "hasTile": true,
+                "flag": true,
+                "mounted": [
+                  "marjal-moros"
+                ],
+                "stop": "estany",
+                "wood": true,
+                "splitReserva": null,
+                "triangles": 0,
+                "positions": [
+                  [
+                    0,
+                    1.72,
+                    1.52,
+                    null,
+                    true
+                  ],
+                  [
+                    0.2,
+                    1.717465235652701,
+                    1.517465235652701,
+                    null,
+                    true
+                  ],
+                  [
+                    0.4,
+                    1.7149304713053932,
+                    1.5149304713053933,
+                    null,
+                    true
+                  ],
+                  [
+                    0.75,
+                    1.7104946336976155,
+                    1.5104946336976155,
+                    null,
+                    true
+                  ],
+                  [
+                    1,
+                    1.7073261782634874,
+                    1.5073261782634875,
+                    null,
+                    true
+                  ],
+                  [
+                    5,
+                    1.6566308913174541,
+                    1.4566308913174542,
+                    null,
+                    true
+                  ],
+                  [
+                    10,
+                    1.5932617826349083,
+                    1.3932617826349083,
+                    null,
+                    true
+                  ],
+                  [
+                    19,
+                    1.4791973870063124,
+                    1.2791973870063125,
+                    null,
+                    true
+                  ],
+                  [
+                    20,
+                    1.4665235652698,
+                    1.2665235652698001,
+                    null,
+                    true
+                  ]
+                ],
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    5481.7,
+                    2.4000000000000004,
+                    5929
+                  ],
+                  "target": [
+                    5480.45,
+                    1.5,
+                    5925.55
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 55,
+                  "targetLift": 0.4910000000000081,
+                  "visitPose": true,
+                  "untouched": true
+                }
+              },
+              "sha256": "8019561c9cb6f4e983231b94e872775fadd26c7f3b31b290d6298d63f78644d8"
+            }
+          },
+          "ok": true,
+          "missing": [],
+          "errors": []
+        }
+      },
+      "test": {
+        "main": {
+          "tag": "sim-test",
+          "steps": [
+            {
+              "place": "marjal-moros",
+              "stop": "estany"
+            },
+            {
+              "place": "marjal-moros",
+              "stop": "ceacv"
+            },
+            {
+              "place": "marjal-moros",
+              "stop": "estany"
+            }
+          ],
+          "dpr": 2,
+          "views": {
+            "inicio": {
+              "probe": {
+                "owner": true,
+                "hasTile": true,
+                "flag": true,
+                "mounted": [
+                  "marjal-moros"
+                ],
+                "stop": "estany",
+                "wood": true,
+                "splitReserva": false,
+                "triangles": 6,
+                "positions": [
+                  [
+                    0,
+                    1.72,
+                    1.52,
+                    null,
+                    true
+                  ],
+                  [
+                    0.2,
+                    1.717465235652701,
+                    1.517465235652701,
+                    null,
+                    true
+                  ],
+                  [
+                    0.4,
+                    1.7149304713053932,
+                    1.5149304713053933,
+                    null,
+                    true
+                  ],
+                  [
+                    0.75,
+                    1.7104946336976155,
+                    1.5104946336976155,
+                    null,
+                    true
+                  ],
+                  [
+                    1,
+                    1.7073261782634874,
+                    1.5073261782634875,
+                    null,
+                    true
+                  ],
+                  [
+                    5,
+                    1.6566308913174541,
+                    1.4566308913174542,
+                    null,
+                    true
+                  ],
+                  [
+                    10,
+                    1.5932617826349083,
+                    1.3932617826349083,
+                    null,
+                    true
+                  ],
+                  [
+                    19,
+                    1.4791973870063124,
+                    1.2791973870063125,
+                    null,
+                    true
+                  ],
+                  [
+                    20,
+                    1.4665235652698,
+                    1.2665235652698001,
+                    null,
+                    true
+                  ]
+                ],
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    5465.2940617,
+                    8.499999999999996,
+                    5916.490946599998
+                  ],
+                  "target": [
+                    5473.0457246,
+                    1.7,
+                    5932.425554299998
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 42,
+                  "targetLift": 0.7,
+                  "visitPose": true,
+                  "untouched": true
+                }
+              },
+              "sha256": "49a13a232a75bdddd3ce8b7adc92d392102ee0cf9ccea3f4b9b2432b15d85799"
+            },
+            "perfil": {
+              "probe": {
+                "owner": true,
+                "hasTile": true,
+                "flag": true,
+                "mounted": [
+                  "marjal-moros"
+                ],
+                "stop": "estany",
+                "wood": true,
+                "splitReserva": false,
+                "triangles": 6,
+                "positions": [
+                  [
+                    0,
+                    1.72,
+                    1.52,
+                    null,
+                    true
+                  ],
+                  [
+                    0.2,
+                    1.717465235652701,
+                    1.517465235652701,
+                    null,
+                    true
+                  ],
+                  [
+                    0.4,
+                    1.7149304713053932,
+                    1.5149304713053933,
+                    null,
+                    true
+                  ],
+                  [
+                    0.75,
+                    1.7104946336976155,
+                    1.5104946336976155,
+                    null,
+                    true
+                  ],
+                  [
+                    1,
+                    1.7073261782634874,
+                    1.5073261782634875,
+                    null,
+                    true
+                  ],
+                  [
+                    5,
+                    1.6566308913174541,
+                    1.4566308913174542,
+                    null,
+                    true
+                  ],
+                  [
+                    10,
+                    1.5932617826349083,
+                    1.3932617826349083,
+                    null,
+                    true
+                  ],
+                  [
+                    19,
+                    1.4791973870063124,
+                    1.2791973870063125,
+                    null,
+                    true
+                  ],
+                  [
+                    20,
+                    1.4665235652698,
+                    1.2665235652698001,
+                    null,
+                    true
+                  ]
+                ],
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    5477.0084563,
+                    3.4000000000000004,
+                    5926.38099
+                  ],
+                  "target": [
+                    5470.8279219,
+                    1.6,
+                    5934.4457898
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 44,
+                  "targetLift": 0.6000000000000001,
+                  "visitPose": true,
+                  "untouched": true
+                }
+              },
+              "sha256": "ead474d3141c5cd80a88b4afee53b52df07a17ec479a202dd501e221d3483387"
+            },
+            "sin-patrimonio": {
+              "probe": {
+                "owner": false,
+                "hasTile": true,
+                "flag": false,
+                "mounted": [],
+                "stop": "estany",
+                "wood": false,
+                "splitReserva": true,
+                "triangles": 6,
+                "positions": [
+                  [
+                    0,
+                    1.72,
+                    1.52,
+                    null,
+                    true
+                  ],
+                  [
+                    0.2,
+                    1.717465235652701,
+                    1.517465235652701,
+                    null,
+                    true
+                  ],
+                  [
+                    0.4,
+                    1.7149304713053932,
+                    1.5149304713053933,
+                    null,
+                    true
+                  ],
+                  [
+                    0.75,
+                    1.7104946336976155,
+                    1.5104946336976155,
+                    null,
+                    true
+                  ],
+                  [
+                    1,
+                    1.7073261782634874,
+                    1.5073261782634875,
+                    null,
+                    true
+                  ],
+                  [
+                    5,
+                    1.6566308913174541,
+                    1.4566308913174542,
+                    null,
+                    true
+                  ],
+                  [
+                    10,
+                    1.5932617826349083,
+                    1.3932617826349083,
+                    null,
+                    true
+                  ],
+                  [
+                    19,
+                    1.4791973870063124,
+                    1.2791973870063125,
+                    null,
+                    true
+                  ],
+                  [
+                    20,
+                    1.4665235652698,
+                    1.2665235652698001,
+                    null,
+                    true
+                  ]
+                ],
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    5465.2940617,
+                    8.499999999999996,
+                    5916.490946599998
+                  ],
+                  "target": [
+                    5473.0457246,
+                    1.7,
+                    5932.425554299998
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 42,
+                  "targetLift": 0.7,
+                  "visitPose": true,
+                  "untouched": true
+                }
+              },
+              "sha256": "d58dd60b969287ce59533563b11a4211436ae9be5ff631318c77a473bd201b36"
+            },
+            "restaurado": {
+              "probe": {
+                "owner": true,
+                "hasTile": true,
+                "flag": true,
+                "mounted": [
+                  "marjal-moros"
+                ],
+                "stop": "estany",
+                "wood": true,
+                "splitReserva": false,
+                "triangles": 6,
+                "positions": [
+                  [
+                    0,
+                    1.72,
+                    1.52,
+                    null,
+                    true
+                  ],
+                  [
+                    0.2,
+                    1.717465235652701,
+                    1.517465235652701,
+                    null,
+                    true
+                  ],
+                  [
+                    0.4,
+                    1.7149304713053932,
+                    1.5149304713053933,
+                    null,
+                    true
+                  ],
+                  [
+                    0.75,
+                    1.7104946336976155,
+                    1.5104946336976155,
+                    null,
+                    true
+                  ],
+                  [
+                    1,
+                    1.7073261782634874,
+                    1.5073261782634875,
+                    null,
+                    true
+                  ],
+                  [
+                    5,
+                    1.6566308913174541,
+                    1.4566308913174542,
+                    null,
+                    true
+                  ],
+                  [
+                    10,
+                    1.5932617826349083,
+                    1.3932617826349083,
+                    null,
+                    true
+                  ],
+                  [
+                    19,
+                    1.4791973870063124,
+                    1.2791973870063125,
+                    null,
+                    true
+                  ],
+                  [
+                    20,
+                    1.4665235652698,
+                    1.2665235652698001,
+                    null,
+                    true
+                  ]
+                ],
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    5465.2940617,
+                    8.499999999999996,
+                    5916.490946599998
+                  ],
+                  "target": [
+                    5473.0457246,
+                    1.7,
+                    5932.425554299998
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 42,
+                  "targetLift": 0.7,
+                  "visitPose": true,
+                  "untouched": true
+                }
+              },
+              "sha256": "49a13a232a75bdddd3ce8b7adc92d392102ee0cf9ccea3f4b9b2432b15d85799"
+            }
+          },
+          "atCeacv": {
+            "owner": true,
+            "hasTile": true,
+            "flag": true,
+            "mounted": [
+              "marjal-moros"
+            ],
+            "stop": "ceacv",
+            "wood": true,
+            "splitReserva": false,
+            "triangles": 6,
+            "positions": [
+              [
+                0,
+                1.72,
+                1.52,
+                null,
+                true
+              ],
+              [
+                0.2,
+                1.717465235652701,
+                1.517465235652701,
+                null,
+                true
+              ],
+              [
+                0.4,
+                1.7149304713053932,
+                1.5149304713053933,
+                null,
+                true
+              ],
+              [
+                0.75,
+                1.7104946336976155,
+                1.5104946336976155,
+                null,
+                true
+              ],
+              [
+                1,
+                1.7073261782634874,
+                1.5073261782634875,
+                null,
+                true
+              ],
+              [
+                5,
+                1.6566308913174541,
+                1.4566308913174542,
+                null,
+                true
+              ],
+              [
+                10,
+                1.5932617826349083,
+                1.3932617826349083,
+                null,
+                true
+              ],
+              [
+                19,
+                1.4791973870063124,
+                1.2791973870063125,
+                null,
+                true
+              ],
+              [
+                20,
+                1.4665235652698,
+                1.2665235652698001,
+                null,
+                true
+              ]
+            ],
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                5465.2940617,
+                8.499999999999996,
+                5916.490946599998
+              ],
+              "target": [
+                5473.0457246,
+                1.7,
+                5932.425554299998
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 42,
+              "targetLift": 0.7,
+              "visitPose": true,
+              "untouched": true
+            }
+          },
+          "ok": true,
+          "missing": [],
+          "errors": []
+        },
+        "threshold": {
+          "tag": "sim-test",
+          "steps": [
+            {
+              "place": "marjal-moros",
+              "stop": "estany"
+            }
+          ],
+          "dpr": 2,
+          "views": {
+            "inicio-de-cami": {
+              "probe": {
+                "owner": true,
+                "hasTile": true,
+                "flag": true,
+                "mounted": [
+                  "marjal-moros"
+                ],
+                "stop": "estany",
+                "wood": true,
+                "splitReserva": false,
+                "triangles": 6,
+                "positions": [
+                  [
+                    0,
+                    1.72,
+                    1.52,
+                    null,
+                    true
+                  ],
+                  [
+                    0.2,
+                    1.717465235652701,
+                    1.517465235652701,
+                    null,
+                    true
+                  ],
+                  [
+                    0.4,
+                    1.7149304713053932,
+                    1.5149304713053933,
+                    null,
+                    true
+                  ],
+                  [
+                    0.75,
+                    1.7104946336976155,
+                    1.5104946336976155,
+                    null,
+                    true
+                  ],
+                  [
+                    1,
+                    1.7073261782634874,
+                    1.5073261782634875,
+                    null,
+                    true
+                  ],
+                  [
+                    5,
+                    1.6566308913174541,
+                    1.4566308913174542,
+                    null,
+                    true
+                  ],
+                  [
+                    10,
+                    1.5932617826349083,
+                    1.3932617826349083,
+                    null,
+                    true
+                  ],
+                  [
+                    19,
+                    1.4791973870063124,
+                    1.2791973870063125,
+                    null,
+                    true
+                  ],
+                  [
+                    20,
+                    1.4665235652698,
+                    1.2665235652698001,
+                    null,
+                    true
+                  ]
+                ],
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    5485,
+                    2.6999999999999997,
+                    5920.7
+                  ],
+                  "target": [
+                    5478.9,
+                    1.4,
+                    5927.2
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 55,
+                  "targetLift": 0.3999999999999999,
+                  "visitPose": true,
+                  "untouched": true
+                }
+              },
+              "sha256": "7840e6fbb4c8b830ca91e96cda4b77d4849d1bffc7ea6f0bdca3119d58fe138c"
+            },
+            "umbral-rasante": {
+              "probe": {
+                "owner": true,
+                "hasTile": true,
+                "flag": true,
+                "mounted": [
+                  "marjal-moros"
+                ],
+                "stop": "estany",
+                "wood": true,
+                "splitReserva": false,
+                "triangles": 6,
+                "positions": [
+                  [
+                    0,
+                    1.72,
+                    1.52,
+                    null,
+                    true
+                  ],
+                  [
+                    0.2,
+                    1.717465235652701,
+                    1.517465235652701,
+                    null,
+                    true
+                  ],
+                  [
+                    0.4,
+                    1.7149304713053932,
+                    1.5149304713053933,
+                    null,
+                    true
+                  ],
+                  [
+                    0.75,
+                    1.7104946336976155,
+                    1.5104946336976155,
+                    null,
+                    true
+                  ],
+                  [
+                    1,
+                    1.7073261782634874,
+                    1.5073261782634875,
+                    null,
+                    true
+                  ],
+                  [
+                    5,
+                    1.6566308913174541,
+                    1.4566308913174542,
+                    null,
+                    true
+                  ],
+                  [
+                    10,
+                    1.5932617826349083,
+                    1.3932617826349083,
+                    null,
+                    true
+                  ],
+                  [
+                    19,
+                    1.4791973870063124,
+                    1.2791973870063125,
+                    null,
+                    true
+                  ],
+                  [
+                    20,
+                    1.4665235652698,
+                    1.2665235652698001,
+                    null,
+                    true
+                  ]
+                ],
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    5481.7,
+                    2.4000000000000004,
+                    5929
+                  ],
+                  "target": [
+                    5480.45,
+                    1.5,
+                    5925.55
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 55,
+                  "targetLift": 0.4910000000000081,
+                  "visitPose": true,
+                  "untouched": true
+                }
+              },
+              "sha256": "cc08f98011feedcc475862bc2302a430e8ce12895fa4bb4a553c65f6bc469356"
+            }
+          },
+          "ok": true,
+          "missing": [],
+          "errors": []
+        }
+      },
+      "targetedPlan": {
+        "tag": "sim-test-plano",
+        "steps": [
+          {
+            "place": "marjal-moros",
+            "stop": "estany"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "ceacv"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "estany"
+          }
+        ],
+        "dpr": 2,
+        "ok": true,
+        "missing": [],
+        "errors": []
+      }
+    }
+  },
+  "jointViewport": [
+    375,
+    664
+  ],
+  "jointDpr": 3,
+  "joint": {
+    "atlas-2d": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "radarLink": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "linkCurrent": true
+        }
+      ]
+    },
+    "sim-2d": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "radarLink": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "linkCurrent": true
+        }
+      ]
+    },
+    "atlas-webgl2": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": 1030819,
+          "loaded": [
+            "plaza-mayor"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": 2042422,
+          "loaded": [
+            "berenguer"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": 1856785,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": 1814659,
+          "loaded": [
+            "theatre"
+          ],
+          "mode": "webgl2",
+          "radarLink": true,
+          "otherEraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": 1696235,
+          "loaded": [
+            "horno"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": 449225,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": 518964,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": 1164863,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2",
+          "linkCurrent": true
+        }
+      ]
+    },
+    "sim-webgl2": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": 1542359,
+          "loaded": [
+            "plaza-mayor"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": 2120255,
+          "loaded": [
+            "berenguer"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": 1412936,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": 1404148,
+          "loaded": [
+            "theatre"
+          ],
+          "mode": "webgl2",
+          "radarLink": true,
+          "otherEraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": 1674209,
+          "loaded": [
+            "horno"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": 781951,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": 803197,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": 803197,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2",
+          "linkCurrent": true
+        }
+      ]
+    }
+  },
+  "cpuBase": {
+    "base": true,
+    "reservedTriangles": 0,
+    "sourceId": "1134646169:0",
+    "neighbourWays": [
+      "164092475:0",
+      "164092475:1",
+      "164092475:2",
+      "1134646173:0",
+      "1134646173:1"
+    ],
+    "controls": 1008,
+    "data": "9a1238d0942f96bf420a45c165af8a98da6dadaedbf6b7069b4f1fc3dab404f7",
+    "fullRoadVertices": {
+      "position": "f7325c39c2fc9eed727d8f5c7c674369bbdbfe5f03a3840f9f421483775fbff7",
+      "uv": "ed61bc0b1c943c261d6c703f092a6a531442d1f0e04183b1acf00df9647631d1",
+      "streetProfile": "9175004051e3f6f2123d1a82072253e7c4e8b0e959a12c5cf8e85000fc91b279",
+      "normal": "8fb5706f6de8596017b79fc24150469e4e6b7d0eee90364a6ba4e177122a4538"
+    },
+    "fullRoadIndices": "21cf5daf4f328e62d7ce9eb92881781b0b85c309d44626bbcaf2a73fb4f4b68b",
+    "ownership": [
+      [
+        "cold tile",
+        false,
+        null
+      ],
+      [
+        "selected and pending",
+        false,
+        null
+      ],
+      [
+        "native mounted",
+        false,
+        null
+      ],
+      [
+        "Monuments hidden before the next network update",
+        false,
+        null
+      ],
+      [
+        "Monuments shown before the next network update",
+        false,
+        null
+      ],
+      [
+        "carpentry group hidden",
+        false,
+        null
+      ],
+      [
+        "named batch hidden",
+        false,
+        null
+      ],
+      [
+        "named material hidden",
+        false,
+        null
+      ],
+      [
+        "geometry without a draw",
+        false,
+        null
+      ],
+      [
+        "unmarked wood batch",
+        false,
+        null
+      ],
+      [
+        "restored certified wood",
+        false,
+        null
+      ],
+      [
+        "within Marjal pasarela",
+        false,
+        null
+      ],
+      [
+        "within Marjal saladar",
+        false,
+        null
+      ],
+      [
+        "site evicted/actual Monuments-off clear path",
+        false,
+        null
+      ]
+    ],
+    "foot": "8ff4e6b6d830e49cc0618dcca11a81d79ea8dfb1c35edd11b1dc728b294d483a",
+    "heritageFoot": "b04425a814dce6ca9f953d23bdddc2cf249a742426cd1ce36842cb8fbe1e3c33",
+    "barriers": [
+      [
+        4608,
+        "086a8a96996a1df8ca9f02130e22a2f9d570739b813fd8ec7a24b7cf590566e0"
+      ]
+    ],
+    "classic": [
+      "Carpintería y detalles del humedal · wood",
+      {
+        "position": "8861ba8c2c10e2805100d69aa12b5d1b8dd0fc9aa8b131db86697a02f31ada3e",
+        "normal": "f382466c4a9b2578070ed5e63c91a44864392b5b829d0e7143e8f50879de148c",
+        "color": "3939d37c266b15e8c2f101df358ccaf8ff826de4cbefdc89809bfdc5737f22bf"
+      },
+      8679770,
+      1,
+      0,
+      true,
+      2
+    ],
+    "nativeWood": [
+      "Carpintería y detalles del humedal · wood",
+      {
+        "position": "03789b2c4f74d18e6c12ef1a637afacf8c4759ffe1576d81d8ca9a7a4539d3f6",
+        "normal": "d33f598e75411bceb45df554b0d2a0aecefd5433d6470b8933180b586923c0bf",
+        "color": "3939d37c266b15e8c2f101df358ccaf8ff826de4cbefdc89809bfdc5737f22bf"
+      },
+      8679770,
+      1,
+      0,
+      true,
+      2
+    ],
+    "nativeAll": "4ede0182b992c7db40cad46f09e1feb4975808ba01554d67190c3b58537dbd71",
+    "draws": [
+      83,
+      51
+    ],
+    "inspectionPoses": [
+      {
+        "label": "ancho y extremos",
+        "eye": [
+          5465.2940617,
+          8.5,
+          5916.4909466
+        ],
+        "target": [
+          5473.0457246,
+          1.7,
+          5932.4255543
+        ],
+        "fov": 42
+      },
+      {
+        "label": "perfil hacia el refugio, sólo diagnóstico",
+        "eye": [
+          5477.0084563,
+          3.4,
+          5926.38099
+        ],
+        "target": [
+          5470.8279219,
+          1.6,
+          5934.4457898
+        ],
+        "fov": 44
+      }
+    ],
+    "requestedAssets": [
+      "assets/data/alqueria-aigua-fresca-catalog.json",
+      "assets/data/alqueria-aigua-fresca-visit.json",
+      "assets/data/archaeology-domestic.json",
+      "assets/data/archaeology-necropolis.json",
+      "assets/data/archaeology-public.json",
+      "assets/data/atlas-visits.json",
+      "assets/data/ayuntamiento-catalog.json",
+      "assets/data/ayuntamiento-visit.json",
+      "assets/data/castle-visit.json",
+      "assets/data/coast-archaeology.json",
+      "assets/data/coast-grau.json",
+      "assets/data/coast-pier.json",
+      "assets/data/ermita-sant-cristofol-catalog.json",
+      "assets/data/ermita-sant-cristofol-visit.json",
+      "assets/data/forum-plaza-catalog.json",
+      "assets/data/glorieta-catalog.json",
+      "assets/data/historic-context.json",
+      "assets/data/landmarks.json",
+      "assets/data/landscape-dunes.json",
+      "assets/data/landscape-marjal.json",
+      "assets/data/landscape-palancia.json",
+      "assets/data/marjal-cartography.json",
+      "assets/data/marjal-water-pilot-style.json",
+      "assets/data/marjal-water.json",
+      "assets/data/port-garden.json",
+      "assets/data/port-industrial.json",
+      "assets/data/port-workers.json",
+      "assets/data/theatre-plan.json",
+      "assets/data/theatre-visit.json",
+      "assets/data/trinquet-municipal-catalog.json",
+      "assets/data/trinquet-municipal-visit.json",
+      "assets/materials/streets/tree-shape.json",
+      "assets/network/5_5.json",
+      "assets/territory/atlas-relief/almarda.gz",
+      "assets/territory/atlas-relief/grau.gz",
+      "assets/territory/atlas-relief/index.json",
+      "assets/territory/atlas-relief/marjal.gz",
+      "assets/territory/atlas-relief/palancia.gz",
+      "assets/territory/atlas-relief/puerto.gz",
+      "assets/territory/atlas-relief/sagunto.gz",
+      "assets/territory/heights-core-row-delta-89262405a8035eff.gz",
+      "assets/territory/heights-row-delta-8171ac8eb67a0478.gz",
+      "assets/territory/street-fronts/index.json",
+      "assets/territory/visit-opening-v1.json"
+    ]
+  },
+  "cpuStrict": {
+    "base": false,
+    "reservedTriangles": 6,
+    "sourceId": "1134646169:0",
+    "neighbourWays": [
+      "164092475:0",
+      "164092475:1",
+      "164092475:2",
+      "1134646173:0",
+      "1134646173:1"
+    ],
+    "controls": 1008,
+    "data": "9a1238d0942f96bf420a45c165af8a98da6dadaedbf6b7069b4f1fc3dab404f7",
+    "fullRoadVertices": {
+      "position": "f7325c39c2fc9eed727d8f5c7c674369bbdbfe5f03a3840f9f421483775fbff7",
+      "uv": "ed61bc0b1c943c261d6c703f092a6a531442d1f0e04183b1acf00df9647631d1",
+      "streetProfile": "9175004051e3f6f2123d1a82072253e7c4e8b0e959a12c5cf8e85000fc91b279",
+      "normal": "8fb5706f6de8596017b79fc24150469e4e6b7d0eee90364a6ba4e177122a4538"
+    },
+    "fullRoadIndices": "21cf5daf4f328e62d7ce9eb92881781b0b85c309d44626bbcaf2a73fb4f4b68b",
+    "ownership": [
+      [
+        "cold tile",
+        false,
+        true
+      ],
+      [
+        "selected and pending",
+        false,
+        true
+      ],
+      [
+        "native mounted",
+        true,
+        false
+      ],
+      [
+        "Monuments hidden before the next network update",
+        false,
+        true
+      ],
+      [
+        "Monuments shown before the next network update",
+        true,
+        false
+      ],
+      [
+        "carpentry group hidden",
+        false,
+        true
+      ],
+      [
+        "named batch hidden",
+        false,
+        true
+      ],
+      [
+        "named material hidden",
+        false,
+        true
+      ],
+      [
+        "geometry without a draw",
+        false,
+        true
+      ],
+      [
+        "unmarked wood batch",
+        false,
+        true
+      ],
+      [
+        "restored certified wood",
+        true,
+        false
+      ],
+      [
+        "within Marjal pasarela",
+        true,
+        false
+      ],
+      [
+        "within Marjal saladar",
+        true,
+        false
+      ],
+      [
+        "site evicted/actual Monuments-off clear path",
+        false,
+        true
+      ]
+    ],
+    "foot": "8ff4e6b6d830e49cc0618dcca11a81d79ea8dfb1c35edd11b1dc728b294d483a",
+    "heritageFoot": "b04425a814dce6ca9f953d23bdddc2cf249a742426cd1ce36842cb8fbe1e3c33",
+    "barriers": [
+      [
+        4608,
+        "086a8a96996a1df8ca9f02130e22a2f9d570739b813fd8ec7a24b7cf590566e0"
+      ]
+    ],
+    "classic": [
+      "Carpintería y detalles del humedal · wood",
+      {
+        "position": "8861ba8c2c10e2805100d69aa12b5d1b8dd0fc9aa8b131db86697a02f31ada3e",
+        "normal": "f382466c4a9b2578070ed5e63c91a44864392b5b829d0e7143e8f50879de148c",
+        "color": "3939d37c266b15e8c2f101df358ccaf8ff826de4cbefdc89809bfdc5737f22bf"
+      },
+      8679770,
+      1,
+      0,
+      true,
+      2
+    ],
+    "nativeWood": [
+      "Carpintería y detalles del humedal · wood",
+      {
+        "position": "03789b2c4f74d18e6c12ef1a637afacf8c4759ffe1576d81d8ca9a7a4539d3f6",
+        "normal": "d33f598e75411bceb45df554b0d2a0aecefd5433d6470b8933180b586923c0bf",
+        "color": "3939d37c266b15e8c2f101df358ccaf8ff826de4cbefdc89809bfdc5737f22bf"
+      },
+      8679770,
+      1,
+      0,
+      true,
+      2
+    ],
+    "nativeAll": "4ede0182b992c7db40cad46f09e1feb4975808ba01554d67190c3b58537dbd71",
+    "draws": [
+      83,
+      51
+    ],
+    "inspectionPoses": [
+      {
+        "label": "ancho y extremos",
+        "eye": [
+          5465.2940617,
+          8.5,
+          5916.4909466
+        ],
+        "target": [
+          5473.0457246,
+          1.7,
+          5932.4255543
+        ],
+        "fov": 42
+      },
+      {
+        "label": "perfil hacia el refugio, sólo diagnóstico",
+        "eye": [
+          5477.0084563,
+          3.4,
+          5926.38099
+        ],
+        "target": [
+          5470.8279219,
+          1.6,
+          5934.4457898
+        ],
+        "fov": 44
+      }
+    ],
+    "requestedAssets": [
+      "assets/data/alqueria-aigua-fresca-catalog.json",
+      "assets/data/alqueria-aigua-fresca-visit.json",
+      "assets/data/archaeology-domestic.json",
+      "assets/data/archaeology-necropolis.json",
+      "assets/data/archaeology-public.json",
+      "assets/data/atlas-visits.json",
+      "assets/data/ayuntamiento-catalog.json",
+      "assets/data/ayuntamiento-visit.json",
+      "assets/data/castle-visit.json",
+      "assets/data/coast-archaeology.json",
+      "assets/data/coast-grau.json",
+      "assets/data/coast-pier.json",
+      "assets/data/ermita-sant-cristofol-catalog.json",
+      "assets/data/ermita-sant-cristofol-visit.json",
+      "assets/data/forum-plaza-catalog.json",
+      "assets/data/glorieta-catalog.json",
+      "assets/data/historic-context.json",
+      "assets/data/landmarks.json",
+      "assets/data/landscape-dunes.json",
+      "assets/data/landscape-marjal.json",
+      "assets/data/landscape-palancia.json",
+      "assets/data/marjal-cartography.json",
+      "assets/data/marjal-water-pilot-style.json",
+      "assets/data/marjal-water.json",
+      "assets/data/port-garden.json",
+      "assets/data/port-industrial.json",
+      "assets/data/port-workers.json",
+      "assets/data/theatre-plan.json",
+      "assets/data/theatre-visit.json",
+      "assets/data/trinquet-municipal-catalog.json",
+      "assets/data/trinquet-municipal-visit.json",
+      "assets/materials/streets/tree-shape.json",
+      "assets/network/5_5.json",
+      "assets/territory/atlas-relief/almarda.gz",
+      "assets/territory/atlas-relief/grau.gz",
+      "assets/territory/atlas-relief/index.json",
+      "assets/territory/atlas-relief/marjal.gz",
+      "assets/territory/atlas-relief/palancia.gz",
+      "assets/territory/atlas-relief/puerto.gz",
+      "assets/territory/atlas-relief/sagunto.gz",
+      "assets/territory/heights-core-row-delta-89262405a8035eff.gz",
+      "assets/territory/heights-row-delta-8171ac8eb67a0478.gz",
+      "assets/territory/street-fronts/index.json",
+      "assets/territory/visit-opening-v1.json"
+    ]
+  }
+}
