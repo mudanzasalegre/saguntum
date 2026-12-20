@@ -1316,7 +1316,22 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  qa.sanctuaryFittings={existingPlatformUnchanged:true,screen:'Three sections with dark veined stone and four ochre panels',iconography:'Interpretive silhouette only; not the historical altarpiece or a surveyed position.',approximate:true};
  // Reversible furnishing only establishes human scale and a central aisle.
  // Its count/layout is schematic; it is not an inventory of movable heritage.
- let pewCount=0;for(let z=-21.5;z<7.0;z+=1.8){if(Math.abs(z-.35)<2.0)continue;for(const x of[-4.75,2.35]){const wood=K('bancos','interpretation','wood');b.box(wood,x,.60,z,4.45,.11,.52);b.box(wood,x,.91,z-.26,4.45,.57,.105);for(const dx of[-1.65,1.65])b.box(wood,x+dx,.35,z,.11,.48,.46);pewCount++;}}
+ // Only the raised, pointed head of the aisle-end cheek seen in the
+ // April 2024 photographs. Seat, supports, back and occupied plan are
+ // unchanged; the full foot of the cheek is not inferred.
+ const pewHead=path([[.144,1.151],[.292,1.151],[.292,1.190],[.257,1.233],
+  [.190,1.316],[.131,1.247],[.128,1.189]]);
+ let pewCount=0;
+ for(let z=-21.5;z<7.0;z+=1.8){
+  if(Math.abs(z-.35)<2.0)continue;
+  for(const x of[-4.75,2.35]){
+   const wood=K('bancos','interpretation','wood');
+   b.box(wood,x,.60,z,4.45,.11,.52);b.box(wood,x,.91,z-.26,4.45,.57,.105);
+   for(const dx of[-1.65,1.65])b.box(wood,x+dx,.35,z,.11,.48,.46);
+   for(const end of[-2.169,2.169])shapeMesh(b,wood,pewHead,x+end,0,z,.104,PI/2,.83);
+   pewCount++;
+  }
+ }
  qa.furnishings={pewCount,interpretive:true,centralAisleWidthM:2.65,crossAisleAtLocalZ:.35,sourceKeys:['sm-interior-photo-east','sm-interior-photo-west'],note:'Schematic seating for scale; no claim to the current number or movable-heritage inventory.'};
 
  // Three height levels, tiled roofs and round drainage bridges. These bridges
@@ -1618,6 +1633,12 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  for(const side of[-1,1])b.box(upper,-1.1+side*1.49,23.0,-28.24,.24,3.88,.31);
  for(const y of[21.10,24.90])b.box(upper,-1.1,y,-28.24,3.21,.24,.34);
  b.box(upper,-1.1,25.12,-28.30,3.65,.23,.47);
+ // Tarongers, south of the ornamental portal: Joanbanjo (2011) and the
+ // April 2024 oblique show a narrow projecting stone course beside the
+ // shafts of the upper order. Keep it separate from the portal cornice
+ // and the wing roof; the unreconciled north arm and returns stay out.
+ // The simple profile is visually registered, not a measured section.
+ b.box(upper,-13.68,11.58,-28.19,15.46,.21,.23,0,.81);
  const tops=[[-21.55,-16.5,13.85],[-16.5,-8.55,20.4],[-8.55,6.15,28.1],[6.15,14.4,17.35],[14.4,19.42,13.85]];
  for(const[x0,x1,y]of tops){b.box(upper,(x0+x1)/2,y+.08,-27.88,x1-x0+.14,.26,1.02);b.box(K('muro-occidental','modern','stone'),(x0+x1)/2,y+.43,-27.67,x1-x0,.46,.72);}
  // The horizontal screens conceal most of the roofs, but the steeper inner
