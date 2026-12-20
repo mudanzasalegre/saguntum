@@ -94,6 +94,10 @@ try{
     a.loadedRegions.includes(region)&&a.graphics?.triangleCount>0&&document.querySelector('#loading.loaded')&&
     (a.nativePlaces.length+(a.streetPlaces?.length||0))>=count;
   },[region,group.length],{timeout:240000});
+  if(new URL(base).searchParams.get('luz')==='noche'){
+   await page.waitForFunction(()=>atlasStatus.illumination?.ready&&atlasStatus.illumination.receivers>0);
+   assert.deepEqual(await page.evaluate(()=>[atlasStatus.lighting,atlasStatus.illumination.amount,atlasStatus.illumination.error]),['night',1,null]);
+  }
   for(const {id,coordinate} of group){
    const [height,dx,dz,dy,angle,lon=coordinate[0],lat=coordinate[1]]=poses[id];
    const params=[lon,lat,height,dx,dz,dy,angle];

@@ -12,6 +12,8 @@ on:
       - 'research/site-pack/**'
       - 'research/test-sant-miquel.mjs'
       - 'research/test-town-overviews.mjs'
+      - 'research/test-night-lighting.mjs'
+      - 'research/night/**'
       - 'research/test-territory-town-overviews.mjs'
       - 'research/test-excavation-batch.mjs'
       - 'research/test-phone-excavations.mjs'
@@ -50,6 +52,8 @@ jobs:
           python3 research/site-pack/pack.py verify
           node research/test-sant-miquel.mjs
           node research/test-town-overviews.mjs
+          node research/night/build.mjs --check
+          node --test research/test-night-lighting.mjs
           node research/test-territory-town-overviews.mjs
           node research/test-excavation-batch.mjs
           node research/test-phone-excavations.mjs

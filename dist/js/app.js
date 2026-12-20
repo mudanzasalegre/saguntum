@@ -1529,10 +1529,13 @@ async function init(){
  $('atlas-resolution-field').hidden=false;
  renderer.shadowMap.enabled=renderer.atlasProfile.shadows;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.10;renderer.domElement.setAttribute('aria-label','Atlas tridimensional de Sagunto y Puerto de Sagunto');$('world').appendChild(renderer.domElement);
  scene=new THREE.Scene();scene.background=new THREE.Color('#7e9086');scene.fog=new THREE.FogExp2('#7e9086',regionalFog());horizon=atlasHorizon(scene);
- nocturne=nightLighting({scene,renderer,project,changed(){
-   portSea?.invalidate?.();coastEnvironment?.invalidate?.();
-   for(const land of Object.values(landscapes))land.environment?.invalidate?.();
- }});
+ nocturne=nightLighting({scene,renderer,project,
+   unavailable(){toast('No se pudo cargar el alumbrado. Vuelve a activar Noche para reintentar.');},
+   changed(){
+     portSea?.invalidate?.();coastEnvironment?.invalidate?.();
+     for(const land of Object.values(landscapes))land.environment?.invalidate?.();
+   }
+ });
  nocturne.set(lightMode==='night'?1:0,regionInside(activeRegion));
  camera=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,.12,25000);controls=new OrbitControls(camera,renderer.domElement);Object.assign(controls,{enableDamping:true,dampingFactor:.075,rotateSpeed:.55,zoomSpeed:.75,panSpeed:.6,minDistance:4,maxDistance:6500,minPolarAngle:.1,maxPolarAngle:Math.PI*.485,screenSpacePanning:false,autoRotateSpeed:.35});controls.listenToKeyEvents($('world'));const manualCamera=()=>{framedSector=null;animation=null;controls.autoRotate=false;$('rotate-button').setAttribute('aria-pressed','false');};
  controls.addEventListener('start',manualCamera);controls.addEventListener('end',setShadowFraming);

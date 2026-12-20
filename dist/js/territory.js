@@ -1223,6 +1223,7 @@ export async function openSimulator({atlasMode=false}={}){
       const movement=nav.mode==='orbit'?'':(nav.mode==='walk'?'A pie':'Vuelo libre')+' · '+status.speedKmh.toLocaleString('es-ES')+' km/h · ';
       $('status').textContent=(nav.landing?'Buscando suelo transitable':loadingVisit?'Cargando la visita':pending?'Cargando sectores':reading)+' · '+movement+Math.abs(height).toLocaleString('es-ES')+(height<0?' m bajo el terreno':' m sobre terreno');
       if(unavailable)$('status').textContent='Visita 3D no disponible · '+unavailable;
+      else if(status.night&&nocturne.stats.error)$('status').textContent='Alumbrado sin conexión. Vuelve a activar Noche para reintentar.';
       if($('quality').value==='auto'){
         const result=qualityStep({tier,scale:pixelScale,penalty:peripheralPenalty,slow},{median,p95:status.frameP95Ms,target:mobile?33.4:16.7,pending,maxTier:graphics.autoLimit});
         const resized=result.tier!==tier||result.scale!==pixelScale;

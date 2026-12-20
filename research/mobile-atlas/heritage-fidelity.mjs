@@ -35,6 +35,11 @@ try{
     a.loadedRegions.includes(region)&&a.graphics?.triangleCount>0&&document.querySelector('#loading.loaded');
   },[region,selected],{timeout:240000});
   await page.evaluate(async()=>{for(let i=0;i<5;i++)await new Promise(requestAnimationFrame);});
+  if(new URL(base).searchParams.get('luz')==='noche'){
+   await page.waitForFunction(()=>window.atlasStatus.illumination?.ready&&atlasStatus.illumination.receivers>0);
+   const state=await page.evaluate(()=>[atlasStatus.lighting,atlasStatus.illumination.amount,atlasStatus.illumination.error]);
+   assert.deepEqual(state,['night',1,null],route+' · alumbrado');
+  }
   const sample=await page.evaluate(()=>{
    const a=window.atlasStatus;
    return {id:location.hash,selected:a.selected,region:a.activeRegion,native:a.nativePlaces,street:a.streetPlaces,

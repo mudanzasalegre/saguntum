@@ -18,7 +18,15 @@ const streetRows=file('territory/b/7_-2').buildings.filter(sameParcel);
 assert.equal(atlasRows.length,1);
 assert.equal(streetRows.length,1);
 assert.equal(sectors.filter(s=>s.id==='carrer-major').length,1);
-assert.equal(sectors.length,42);
+assert.equal(sectors.length,45);
+assert.equal(new Set(sectors.map(s=>s.id)).size,sectors.length);
+for(const {id,region} of sectors)for(const sim of [false,true])for(const aerial of [false,true]){
+ const hash=(sim?'#simulador/':'#')+'sector/'+id+(aerial?'/aerea':'');
+ const view=readSector(hash);
+ assert.equal(view.region,region);
+ assert.equal(view.aerial,aerial);
+ assert.equal(sectorHash(view,sim),hash);
+}
 assert.equal(atlasPlaceIds.length,37);
 assert.ok(!atlasPlaceIds.some(id=>/miquel|miguel/.test(id)));
 assert.equal(readSector('#sector/santa-anna/oeste'),null);

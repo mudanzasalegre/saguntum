@@ -42,6 +42,11 @@ try{
   }
   await page.waitForFunction(()=>window.territoryStatus.framing===false,undefined,{timeout:60000});
   await page.waitForTimeout(580);
+  if(new URL(base).searchParams.get('luz')==='noche'){
+   await page.waitForFunction(()=>territoryStatus.illumination?.ready&&territoryStatus.illumination.receivers>0);
+   const state=await page.evaluate(()=>[territoryStatus.night,territoryStatus.illumination.amount,territoryStatus.illumination.error]);
+   assert.deepEqual(state,[true,1,null],id+' · alumbrado');
+  }
   const sample=await page.evaluate(model=>{
    const s=window.territoryStatus;
    const panels=[...document.querySelectorAll('#sim-location,.sim-bottom,.sim-tools,.sim-map')].map(e=>e.getBoundingClientRect()).filter(r=>r.width);

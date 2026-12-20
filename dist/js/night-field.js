@@ -23,10 +23,11 @@ export function receivers(rows,project){
    return {x,y,z,range,power,colour,dx,dy,dz,edge:Math.cos(rad*angle),core:Math.cos(rad*angle*.55),head,layer};
  });
 }
-export async function lightField({renderer,scene,project,native,stats}){
- const response=await fetch(new URL('../assets/territory/night.bin',import.meta.url));
+export async function lightField({renderer,scene,project,native,stats,signal}){
+ const response=await fetch(new URL('../assets/territory/night.bin',import.meta.url),{signal});
  if(!response.ok)throw Error('Alumbrado HTTP '+response.status);
  const {rows,version,counts,places}=await decodeAtlasPayload(response);
+ if(signal?.aborted)throw new DOMException('Vista cerrada','AbortError');
  if(version!==2||!rows?.length)throw Error('Datos de alumbrado incompletos');
  const lights=receivers(rows,project),grid=lightGrid(lights);
  const blocks=new T.DataTexture(grid.data,rowSize,grid.rows,T.RGBAFormat,T.FloatType);

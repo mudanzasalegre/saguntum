@@ -165,3 +165,43 @@ test('El Simulador recupera la hora solar real del recorrido incluso al cambiar 
  assert.equal(phaseAt({light:'golden',hour:23},winter),'golden');
  assert.equal(phaseAt({light:'day',hour:23},summer),'day');
 });
+
+test('Un corte de conexión permite reintentar al reactivar Noche sin reintentos por fotograma',async t=>{
+ let requests=0,notices=0;
+ t.mock.method(console,'warn',()=>{});
+ t.mock.method(globalThis,'fetch',async()=>++requests===1?new Response(null,{status:503}):new Response(bytes));
+ const now=nightLighting({renderer:{renderBufferDirect(){},compile(){}},scene:new T.Scene(),unavailable(){notices++;}});
+ const settle=async()=>{for(let i=0;i<500&&now.stats.loading;i++)await new Promise(r=>setTimeout(r,4));};
+ now.set(1);
+ await settle();
+ assert.match(now.stats.error,/503/);
+ assert.equal(notices,1);
+ for(let i=0;i<120;i++)now.set(.9);
+ assert.equal(now.stats.loading,false);
+ assert.equal(requests,1);
+ now.set(0);now.set(1);
+ await settle();
+ assert.equal(now.stats.error,null);
+ assert.equal(now.stats.ready,true);
+ assert.equal(notices,1);
+ assert.equal(requests,2);
+ now.dispose();
+});
+
+test('Salir de la vista cancela la petición pendiente y evita avisos tardíos',async t=>{
+ let notices=0,started;
+ const pending=new Promise(resolve=>started=resolve);
+ t.mock.method(globalThis,'fetch',(url,{signal})=>new Promise((resolve,reject)=>{
+   started(signal);
+   signal.addEventListener('abort',()=>reject(signal.reason),{once:true});
+ }));
+ const scene=new T.Scene(),now=nightLighting({scene,unavailable(){notices++;}});
+ now.set(1);
+ const signal=await pending;
+ now.dispose();
+ assert.ok(signal.aborted);
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(scene.children.length,0);
+ assert.equal(notices,0);
+ assert.equal(now.stats.error,null);
+});
