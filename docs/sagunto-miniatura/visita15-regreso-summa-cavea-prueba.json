@@ -1,0 +1,1688 @@
+{
+  "basePruebasDirigidas": "ac0e160e280b33ebfb70777022e3426caf7abce8",
+  "baseConjunta": "43f2fcb549f4a0c197249f68f23e575092f24d24",
+  "distModificado": [
+    "js/territory.js"
+  ],
+  "alcance": "Atlas progresivo y Simulador en WebKit emulado; no Safari físico, WebGPU ni medición de rendimiento.",
+  "casosDirigidos": {
+    "atlas-candidate-cancel": {
+      "variant": "candidate",
+      "case": "cancel",
+      "front": "atlas",
+      "expectedResult": true,
+      "moduleSHA256": "3bac834b8ec42f0a400fcb2386e760abb5f6366352ea44a76c6d0a5d2b027018",
+      "states": {
+        "before": {
+          "place": "theatre",
+          "stop": "teatro-summa-cavea",
+          "route": "#theatre/teatro-summa-cavea",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": true,
+          "focus": "",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "asset-pending": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#theatre",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": true,
+          "reading": false,
+          "focus": "sim-theatre-earlier",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "cancelled": {
+          "place": "theatre",
+          "stop": "teatro-summa-cavea",
+          "route": "#theatre/teatro-summa-cavea",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": true,
+          "focus": "sim-theatre-current",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "after-late-response": {
+          "place": "theatre",
+          "stop": "teatro-summa-cavea",
+          "route": "#theatre/teatro-summa-cavea",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": true,
+          "focus": "sim-theatre-current",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        }
+      }
+    },
+    "atlas-base-cancel": {
+      "variant": "base",
+      "case": "cancel",
+      "front": "atlas",
+      "expectedResult": true,
+      "moduleSHA256": "664184cb16e999a0e6a2067cc6e87586c6ce952de7dc2f589929e0e0f09c0e95",
+      "states": {
+        "before": {
+          "place": "theatre",
+          "stop": "teatro-summa-cavea",
+          "route": "#theatre/teatro-summa-cavea",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": true,
+          "focus": "",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "asset-pending": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#theatre",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": true,
+          "reading": false,
+          "focus": "sim-theatre-earlier",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "cancelled": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#theatre",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": false,
+          "focus": "sim-theatre-current",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "after-late-response": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#theatre",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": false,
+          "focus": "sim-theatre-current",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        }
+      }
+    },
+    "atlas-candidate-duplicate": {
+      "variant": "candidate",
+      "case": "duplicate",
+      "front": "atlas",
+      "expectedResult": true,
+      "moduleSHA256": "3bac834b8ec42f0a400fcb2386e760abb5f6366352ea44a76c6d0a5d2b027018",
+      "states": {
+        "before": {
+          "place": "theatre",
+          "stop": "teatro-summa-cavea",
+          "route": "#theatre/teatro-summa-cavea",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": true,
+          "focus": "",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "asset-pending": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#theatre",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": true,
+          "reading": false,
+          "focus": "sim-theatre-earlier",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "second-click-pending": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#theatre",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": true,
+          "reading": false,
+          "focus": "sim-theatre-earlier",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "historical": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#theatre",
+          "era": "historical",
+          "geometryEra": "historical",
+          "terrain": "icv1977",
+          "busy": false,
+          "reading": false,
+          "focus": "sim-theatre-earlier",
+          "navigation": {
+            "eye": [
+              3590.5843879296344,
+              157.90083213938766,
+              -472.15613674881183
+            ],
+            "target": [
+              3460.3644733516103,
+              91.1,
+              -439.2863531660531
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "returned-to-current": {
+          "place": "theatre",
+          "stop": "teatro-summa-cavea",
+          "route": "#theatre/teatro-summa-cavea",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": true,
+          "focus": "sim-theatre-current",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156309,
+              -430.7245225885143
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        }
+      }
+    },
+    "atlas-base-duplicate": {
+      "variant": "base",
+      "case": "duplicate",
+      "front": "atlas",
+      "expectedResult": true,
+      "moduleSHA256": "664184cb16e999a0e6a2067cc6e87586c6ce952de7dc2f589929e0e0f09c0e95",
+      "states": {
+        "before": {
+          "place": "theatre",
+          "stop": "teatro-summa-cavea",
+          "route": "#theatre/teatro-summa-cavea",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": true,
+          "focus": "",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "asset-pending": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#theatre",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": true,
+          "reading": false,
+          "focus": "sim-theatre-earlier",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "second-click-pending": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#theatre",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": true,
+          "reading": false,
+          "focus": "sim-theatre-earlier",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "historical": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#theatre",
+          "era": "historical",
+          "geometryEra": "historical",
+          "terrain": "icv1977",
+          "busy": false,
+          "reading": false,
+          "focus": "sim-theatre-earlier",
+          "navigation": {
+            "eye": [
+              3590.584387929634,
+              157.90083213938766,
+              -472.15613674881183
+            ],
+            "target": [
+              3460.36447335161,
+              91.1,
+              -439.2863531660531
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "returned-to-current": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#theatre",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": false,
+          "focus": "sim-theatre-current",
+          "navigation": {
+            "eye": [
+              3590.5843879296344,
+              157.90083213938766,
+              -472.15613674881183
+            ],
+            "target": [
+              3460.3644733516103,
+              91.1,
+              -439.2863531660531
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        }
+      }
+    },
+    "sim-candidate-failure": {
+      "variant": "candidate",
+      "case": "failure",
+      "front": "sim",
+      "expectedResult": true,
+      "moduleSHA256": "3bac834b8ec42f0a400fcb2386e760abb5f6366352ea44a76c6d0a5d2b027018",
+      "states": {
+        "before": {
+          "place": "theatre",
+          "stop": "teatro-summa-cavea",
+          "route": "#simulador/theatre/teatro-summa-cavea",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": true,
+          "focus": "",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "restored-after-assembly-error": {
+          "place": "theatre",
+          "stop": "teatro-summa-cavea",
+          "route": "#simulador/theatre/teatro-summa-cavea",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": true,
+          "focus": "sim-theatre-earlier",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        }
+      }
+    },
+    "sim-base-failure": {
+      "variant": "base",
+      "case": "failure",
+      "front": "sim",
+      "expectedResult": true,
+      "moduleSHA256": "664184cb16e999a0e6a2067cc6e87586c6ce952de7dc2f589929e0e0f09c0e95",
+      "states": {
+        "before": {
+          "place": "theatre",
+          "stop": "teatro-summa-cavea",
+          "route": "#simulador/theatre/teatro-summa-cavea",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": true,
+          "focus": "",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "restored-after-assembly-error": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#simulador/theatre",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": false,
+          "focus": "sim-theatre-earlier",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        }
+      }
+    },
+    "atlas-candidate-failure": {
+      "variant": "candidate",
+      "case": "failure",
+      "front": "atlas",
+      "expectedResult": true,
+      "moduleSHA256": "3bac834b8ec42f0a400fcb2386e760abb5f6366352ea44a76c6d0a5d2b027018",
+      "states": {
+        "before": {
+          "place": "theatre",
+          "stop": "teatro-summa-cavea",
+          "route": "#theatre/teatro-summa-cavea",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": true,
+          "focus": "",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "restored-after-assembly-error": {
+          "place": "theatre",
+          "stop": "teatro-summa-cavea",
+          "route": "#theatre/teatro-summa-cavea",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": true,
+          "focus": "sim-theatre-earlier",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        }
+      }
+    },
+    "atlas-base-failure": {
+      "variant": "base",
+      "case": "failure",
+      "front": "atlas",
+      "expectedResult": true,
+      "moduleSHA256": "664184cb16e999a0e6a2067cc6e87586c6ce952de7dc2f589929e0e0f09c0e95",
+      "states": {
+        "before": {
+          "place": "theatre",
+          "stop": "teatro-summa-cavea",
+          "route": "#theatre/teatro-summa-cavea",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": true,
+          "focus": "",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "restored-after-assembly-error": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#theatre",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": false,
+          "focus": "sim-theatre-earlier",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        }
+      }
+    },
+    "sim-candidate-cancel": {
+      "variant": "candidate",
+      "case": "cancel",
+      "front": "sim",
+      "expectedResult": true,
+      "moduleSHA256": "3bac834b8ec42f0a400fcb2386e760abb5f6366352ea44a76c6d0a5d2b027018",
+      "states": {
+        "before": {
+          "place": "theatre",
+          "stop": "teatro-summa-cavea",
+          "route": "#simulador/theatre/teatro-summa-cavea",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": true,
+          "focus": "",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "asset-pending": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#simulador/theatre",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": true,
+          "reading": false,
+          "focus": "sim-theatre-earlier",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "cancelled": {
+          "place": "theatre",
+          "stop": "teatro-summa-cavea",
+          "route": "#simulador/theatre/teatro-summa-cavea",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": true,
+          "focus": "sim-theatre-current",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "after-late-response": {
+          "place": "theatre",
+          "stop": "teatro-summa-cavea",
+          "route": "#simulador/theatre/teatro-summa-cavea",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": true,
+          "focus": "sim-theatre-current",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        }
+      }
+    },
+    "sim-base-cancel": {
+      "variant": "base",
+      "case": "cancel",
+      "front": "sim",
+      "expectedResult": true,
+      "moduleSHA256": "664184cb16e999a0e6a2067cc6e87586c6ce952de7dc2f589929e0e0f09c0e95",
+      "states": {
+        "before": {
+          "place": "theatre",
+          "stop": "teatro-summa-cavea",
+          "route": "#simulador/theatre/teatro-summa-cavea",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": true,
+          "focus": "",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "asset-pending": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#simulador/theatre",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": true,
+          "reading": false,
+          "focus": "sim-theatre-earlier",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "cancelled": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#simulador/theatre",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": false,
+          "focus": "sim-theatre-current",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "after-late-response": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#simulador/theatre",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": false,
+          "focus": "sim-theatre-current",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        }
+      }
+    },
+    "sim-candidate-duplicate": {
+      "variant": "candidate",
+      "case": "duplicate",
+      "front": "sim",
+      "expectedResult": true,
+      "moduleSHA256": "3bac834b8ec42f0a400fcb2386e760abb5f6366352ea44a76c6d0a5d2b027018",
+      "states": {
+        "before": {
+          "place": "theatre",
+          "stop": "teatro-summa-cavea",
+          "route": "#simulador/theatre/teatro-summa-cavea",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": true,
+          "focus": "",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "asset-pending": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#simulador/theatre",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": true,
+          "reading": false,
+          "focus": "sim-theatre-earlier",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "second-click-pending": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#simulador/theatre",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": true,
+          "reading": false,
+          "focus": "sim-theatre-earlier",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "historical": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#simulador/theatre",
+          "era": "historical",
+          "geometryEra": "historical",
+          "terrain": "icv1977",
+          "busy": false,
+          "reading": false,
+          "focus": "sim-theatre-earlier",
+          "navigation": {
+            "eye": [
+              3590.584387929634,
+              157.90083213938766,
+              -472.15613674881183
+            ],
+            "target": [
+              3460.36447335161,
+              91.1,
+              -439.2863531660531
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "returned-to-current": {
+          "place": "theatre",
+          "stop": "teatro-summa-cavea",
+          "route": "#simulador/theatre/teatro-summa-cavea",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": true,
+          "focus": "sim-theatre-current",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156309,
+              -430.7245225885143
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        }
+      }
+    },
+    "sim-candidate-normal": {
+      "variant": "candidate",
+      "case": "normal",
+      "front": "sim",
+      "expectedResult": true,
+      "moduleSHA256": "3bac834b8ec42f0a400fcb2386e760abb5f6366352ea44a76c6d0a5d2b027018",
+      "states": {
+        "before": {
+          "place": "theatre",
+          "stop": "teatro-summa-cavea",
+          "route": "#simulador/theatre/teatro-summa-cavea",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": true,
+          "focus": "",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "asset-pending": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#simulador/theatre",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": true,
+          "reading": false,
+          "focus": "sim-theatre-earlier",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "historical": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#simulador/theatre",
+          "era": "historical",
+          "geometryEra": "historical",
+          "terrain": "icv1977",
+          "busy": false,
+          "reading": false,
+          "focus": "sim-theatre-earlier",
+          "navigation": {
+            "eye": [
+              3590.584387929634,
+              157.90083213938766,
+              -472.15613674881183
+            ],
+            "target": [
+              3460.36447335161,
+              91.1,
+              -439.2863531660531
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "returned-to-current": {
+          "place": "theatre",
+          "stop": "teatro-summa-cavea",
+          "route": "#simulador/theatre/teatro-summa-cavea",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": true,
+          "focus": "sim-theatre-current",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156309,
+              -430.7245225885143
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        }
+      }
+    },
+    "atlas-candidate-normal": {
+      "variant": "candidate",
+      "case": "normal",
+      "front": "atlas",
+      "expectedResult": true,
+      "moduleSHA256": "3bac834b8ec42f0a400fcb2386e760abb5f6366352ea44a76c6d0a5d2b027018",
+      "states": {
+        "before": {
+          "place": "theatre",
+          "stop": "teatro-summa-cavea",
+          "route": "#theatre/teatro-summa-cavea",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": true,
+          "focus": "",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "asset-pending": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#theatre",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": true,
+          "reading": false,
+          "focus": "sim-theatre-earlier",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "historical": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#theatre",
+          "era": "historical",
+          "geometryEra": "historical",
+          "terrain": "icv1977",
+          "busy": false,
+          "reading": false,
+          "focus": "sim-theatre-earlier",
+          "navigation": {
+            "eye": [
+              3590.584387929634,
+              157.90083213938766,
+              -472.15613674881183
+            ],
+            "target": [
+              3460.36447335161,
+              91.1,
+              -439.2863531660531
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "returned-to-current": {
+          "place": "theatre",
+          "stop": "teatro-summa-cavea",
+          "route": "#theatre/teatro-summa-cavea",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": true,
+          "focus": "sim-theatre-current",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156309,
+              -430.7245225885143
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        }
+      }
+    },
+    "sim-base-duplicate": {
+      "variant": "base",
+      "case": "duplicate",
+      "front": "sim",
+      "expectedResult": true,
+      "moduleSHA256": "664184cb16e999a0e6a2067cc6e87586c6ce952de7dc2f589929e0e0f09c0e95",
+      "states": {
+        "before": {
+          "place": "theatre",
+          "stop": "teatro-summa-cavea",
+          "route": "#simulador/theatre/teatro-summa-cavea",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": true,
+          "focus": "",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "asset-pending": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#simulador/theatre",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": true,
+          "reading": false,
+          "focus": "sim-theatre-earlier",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "second-click-pending": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#simulador/theatre",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": true,
+          "reading": false,
+          "focus": "sim-theatre-earlier",
+          "navigation": {
+            "eye": [
+              3462.452865153722,
+              116.66077684156335,
+              -430.72452258851445
+            ],
+            "target": [
+              3438.5895206617583,
+              98.66077684156309,
+              -417.0969681732745
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "historical": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#simulador/theatre",
+          "era": "historical",
+          "geometryEra": "historical",
+          "terrain": "icv1977",
+          "busy": false,
+          "reading": false,
+          "focus": "sim-theatre-earlier",
+          "navigation": {
+            "eye": [
+              3590.584387929634,
+              157.90083213938766,
+              -472.15613674881183
+            ],
+            "target": [
+              3460.36447335161,
+              91.1,
+              -439.2863531660531
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        },
+        "returned-to-current": {
+          "place": "theatre",
+          "stop": null,
+          "route": "#simulador/theatre",
+          "era": "current",
+          "geometryEra": "current",
+          "terrain": null,
+          "busy": false,
+          "reading": false,
+          "focus": "sim-theatre-current",
+          "navigation": {
+            "eye": [
+              3590.584387929634,
+              157.90083213938766,
+              -472.15613674881183
+            ],
+            "target": [
+              3460.36447335161,
+              91.1,
+              -439.2863531660531
+            ],
+            "fov": 38,
+            "mode": "orbit"
+          }
+        }
+      }
+    }
+  },
+  "casosConjuntos": {
+    "sim-webgl2-last": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 838855,
+          "eraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "webgl2",
+          "triangles": 1739422
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "webgl2",
+          "triangles": 475140
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "webgl2",
+          "triangles": 847215
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "webgl2",
+          "triangles": 869505
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "sim-webgl2-first": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "webgl2",
+          "triangles": 1285167
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "webgl2",
+          "triangles": 1533517
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "webgl2",
+          "triangles": 1784396
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 753298,
+          "eraRestored": true
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "atlas-webgl2-last": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 834439,
+          "eraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "webgl2",
+          "triangles": 1742936
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "webgl2",
+          "triangles": 2028559
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "webgl2",
+          "triangles": 1239355
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "webgl2",
+          "triangles": 1239355
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "atlas-webgl2-first": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "webgl2",
+          "triangles": 1284543
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "webgl2",
+          "triangles": 1280374
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "webgl2",
+          "triangles": 1408520
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 1194443,
+          "eraRestored": true
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "sim-2d-all": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "2d",
+          "triangles": null
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "atlas-2d-all": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "2d",
+          "triangles": null
+        }
+      ],
+      "errors": [],
+      "missing": []
+    }
+  }
+}

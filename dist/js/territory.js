@@ -145,7 +145,7 @@ export async function openSimulator({atlasMode=false}={}){
   const core={x:(sag.x+port.x)/2,z:(sag.z+grau.z)/2,anchors:zones,range:Math.max(6100,Math.hypot(port.x-sag.x,grau.z-sag.z)*.94)};
   let nav,buildings,network,heritage,atmosphere,renderer,canopy,tourPanel,selected=null,historical=false;
   let focus2D={...core},budget=1,hour=15,markerButtons=[];
-  let theatreEra='current',theatreEraToken=0,theatreSectionReturn=null,theatreDetailReturn=null,theatreDetailView=null,theatreDrainReturn=null,theatreEraReturnStop=null;
+  let theatreEra='current',theatreEraToken=0,theatreSectionReturn=null,theatreDetailReturn=null,theatreDetailView=null,theatreDrainReturn=null,theatreEraReturnStop=null,theatreEraReturnReading=false;
   const theatreSectionSource='https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_10';
   // A separate comparison, not the generic Roman reconstruction or the
   // cutaway. Reuse styling, without changing the existing circus controls.
@@ -335,28 +335,41 @@ export async function openSimulator({atlasMode=false}={}){
     theatreDrainReturn=null;
     theatreDetailReturn=null;theatreDetailView=null;
     theatreSectionReturn=null;
-    ++theatreEraToken;theatreEra='current';status.theatreEra='current';theatreEraReturnStop=null;
+    ++theatreEraToken;theatreEra='current';status.theatreEra='current';theatreEraReturnStop=null;theatreEraReturnReading=false;
     network?.setTheatreRoadEra(false);
     if(heritage)void heritage.setTheatreEarlier(false);
     if(view)pinEraView(view);
     if(update)showTheatreControls(note);
   }
+  function returnToCurrentTheatre(note){
+    if(theatreEraReturnStop&&selected?.id==='theatre'){
+      const readingOpen=theatreEraReturnReading;
+      // A pending load has not moved the camera. Only an opened historical
+      // view needs reframing at the previously selected present-day stop.
+      select(selected,theatreEra==='historical',theatreEraReturnStop);writeLink(true);
+      $('stop-reading').open=readingOpen;
+      if(note)showTheatreControls(note);
+    }else clearTheatreEra(true,note,true);
+  }
   async function changeTheatreEra(){
     const place=selected;
-    if(place?.id!=='theatre'||theatreEra==='historical')return;
-    const returnStop=activeStop?.id;
+    // Repeated clicks must not replace the first stop with the waiting overview.
+    if(place?.id!=='theatre'||theatreEra==='historical'||theatreEarlier.hasAttribute('aria-busy')||(!heritage&&!status.ready))return;
+    const returnStop=activeStop?.id,readingOpen=$('stop-reading').open;
     if(returnStop){select(place,false);writeLink(true);}
     theatreEraReturnStop=returnStop||null;
+    theatreEraReturnReading=!!returnStop&&readingOpen;
     const token=++theatreEraToken;
     if(!heritage){
-      if(!status.ready)return;
       theatreEra='historical';showTheatreControls();return;
     }
     if(!flags.heritage){flags.heritage=true;applyFlags();}
     theatreEarlier.setAttribute('aria-busy','true');
+    const failed='No se pudo cargar la maqueta anterior; el Teatro actual sigue disponible.';
     try{
       const pose=await heritage.setTheatreEarlier(true);
-      if(!pose||token!==theatreEraToken||place!==selected)return;
+      if(token!==theatreEraToken||place!==selected)return;
+      if(!pose){returnToCurrentTheatre(failed);return;}
       theatreEra='historical';
       const view=nav.snapshot(),eye=new T.Vector3().fromArray(view.eye),pivot=new T.Vector3().fromArray(view.target);
       const distance=eye.distanceTo(pose.target);
@@ -368,14 +381,13 @@ export async function openSimulator({atlasMode=false}={}){
       }else pinEraView(view);
       showTheatreControls();
     }catch(error){
-      if(token===theatreEraToken&&place===selected){clearTheatreEra(true,'No se pudo cargar la maqueta anterior; el Teatro actual sigue disponible.');console.warn('Teatro anterior a 1990 en el Simulador',error);}
+      if(token===theatreEraToken&&place===selected){returnToCurrentTheatre(failed);console.warn('Teatro anterior a 1990 en el Simulador',error);}
     }finally{if(token===theatreEraToken)theatreEarlier.removeAttribute('aria-busy');}
   }
   theatreCurrent.onclick=()=>{
-    const returnStop=theatreEra==='historical'&&theatreEraReturnStop;
-    if(returnStop&&selected?.id==='theatre'){
-      select(selected,true,returnStop);writeLink(true);theatreCurrent.focus({preventScroll:true});
-    }else clearTheatreEra(true,undefined,true);
+    const returning=theatreEraReturnStop&&selected?.id==='theatre';
+    returnToCurrentTheatre();
+    if(returning)theatreCurrent.focus({preventScroll:true});
   };
   theatreEarlier.onclick=()=>void changeTheatreEra();
   theatreCrossSection.onclick=()=>{
