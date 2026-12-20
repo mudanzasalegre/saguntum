@@ -7,3 +7,11 @@ Desde el mirador se describe el Picayo hacia el oeste en dos recorridos independ
 Un ensayo **sin integrar** delimita un fondo visual sólo para Classic: 32° de apertura, de 1,60 a 6,80 km, paso de 100 m y 1° en la trama polar. Supone 1.749 vértices, 3.328 triángulos y 3.498 bytes de alturas. En la interpolación del ensayo, no en una malla renderizada, el error angular máximo es 0,158° y en el eje del Picayo 0,046°. En la línea de contacto con la elipse, los dos muestreadores difieren entre −4,7 y +3,9 cm antes de aplicar máscaras y otras superficies. Esto no comprueba la costura, ni si se verá un borde artificial al orbitar.
 
 No se amplía terreno navegable, mapa, cámaras o colisión. No se añadiría otro Picayo al Atlas progresivo ni al Simulador, donde el perfil ya existe. Para plantear el fondo de Classic hacen falta proyección exacta, comparación visual alta y oblicua, y verificación de la costura y los extremos. [Controles CPU](../../research/mobile-atlas/marjal-picayo-horizonte-cpu.json); reproducción en el corte `0955f38`: `node research/check-marjal-picayo-horizonte.mjs`.
+
+## Comprobación en pantalla del fondo separado
+
+El ensayo de 32° se quedó corto al abrir la ficha lateral. Probamos una malla más ancha, de **66°**, que empieza a 2,1 km y no toca el terreno navegable. Tiene 6.204 triángulos; los bordes se atenúan para no dibujar un corte duro. En el Atlas clásico emulado, recupera el perfil del Picayo al mirar casi a ras desde el mirador. La misma capa se oculta al bajar la mirada y no se pide en plano ni en el progresivo.
+
+[Comparativa de escritorio y móvil](paisajes-marjal-picayo-visores.webp) · [Pruebas WebKit emulado](../../research/mobile-atlas/picayo-fondo-webkit.json). En cada pareja se conservaron cámara, ficha y tamaño. La malla añadió una única llamada de dibujo propia, medida directamente. Una captura móvil tomada al activar el ensayo quedó negra; después de dejar asentar el dibujo, dos capturas separadas fueron idénticas y mostraron el horizonte completo. Esto no identifica la causa de la primera captura ni verifica Safari físico.
+
+El fondo no está integrado. La comparación usa un encuadre de prueba a la altura de los ojos, no sustituye la llegada aérea actual ni añade un itinerario.

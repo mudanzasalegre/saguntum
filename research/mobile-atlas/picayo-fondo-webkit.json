@@ -1,0 +1,178 @@
+{
+  "base": "8f31f2a0271a7d6491679b272492b4bf43cf32f3",
+  "scope": "Atlas clásico, ensayo fuera del árbol de producto. Malla externa no navegable en una pose de prueba.",
+  "engine": "WebKit WPE emulado; no Safari físico. DPR1 escritorio, DPR2 móvil.",
+  "cases": {
+    "1440x900": {
+      "base": {
+        "eye": [
+          1434.8289965239,
+          9.307962439145609,
+          5521.152207999861
+        ],
+        "quaternion": [
+          0,
+          0.5750320783892418,
+          0,
+          0.8181308628962416
+        ],
+        "liveEye": [
+          1754.8289965239003,
+          259.31261087488474,
+          5821.152207999861
+        ],
+        "liveQuaternion": [
+          -0.235021527838304,
+          0.3842686006561691,
+          0.10181884947830046,
+          0.8869810854202101
+        ],
+        "view": {
+          "enabled": true,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -172.79999999999998,
+          "offsetY": 0,
+          "width": 1440,
+          "height": 900
+        },
+        "objectDraws": 0,
+        "objectTriangles": 0,
+        "seq": 4,
+        "alpha": 0.8168173614590891
+      },
+      "candidate": {
+        "eye": [
+          1434.8289965239,
+          9.307962439145609,
+          5521.152207999861
+        ],
+        "quaternion": [
+          0,
+          0.5750320783892418,
+          0,
+          0.8181308628962416
+        ],
+        "liveEye": [
+          1754.8289965239003,
+          259.31261087488474,
+          5821.152207999861
+        ],
+        "liveQuaternion": [
+          -0.235021527838304,
+          0.3842686006561691,
+          0.10181884947830046,
+          0.8869810854202101
+        ],
+        "view": {
+          "enabled": true,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -172.79999999999998,
+          "offsetY": 0,
+          "width": 1440,
+          "height": 900
+        },
+        "objectDraws": 1,
+        "objectTriangles": 6204,
+        "seq": 8,
+        "alpha": 0.8168173614590891
+      },
+      "negativeAngle": {
+        "alpha": 0,
+        "visible": false,
+        "applied": true,
+        "objectDraws": 0
+      }
+    },
+    "390x844": {
+      "base": {
+        "eye": [
+          1434.8289965239,
+          9.307962439145609,
+          5521.152207999861
+        ],
+        "quaternion": [
+          0,
+          0.5750320783892418,
+          0,
+          0.8181308628962416
+        ],
+        "liveEye": [
+          2127.341817036721,
+          549.3962461393703,
+          6170.382977230631
+        ],
+        "liveQuaternion": [
+          -0.23502152783830385,
+          0.38426860065616897,
+          0.10181884947830039,
+          0.8869810854202101
+        ],
+        "view": {
+          "enabled": true,
+          "fullWidth": 390,
+          "fullHeight": 844,
+          "offsetX": 0,
+          "offsetY": -177.23999999999998,
+          "width": 390,
+          "height": 844
+        },
+        "objectDraws": 0,
+        "objectTriangles": 0,
+        "seq": 4,
+        "alpha": 1
+      },
+      "candidate": {
+        "eye": [
+          1434.8289965239,
+          9.307962439145609,
+          5521.152207999861
+        ],
+        "quaternion": [
+          0,
+          0.5750320783892418,
+          0,
+          0.8181308628962416
+        ],
+        "liveEye": [
+          2127.341817036721,
+          549.3962461393703,
+          6170.382977230631
+        ],
+        "liveQuaternion": [
+          -0.23502152783830385,
+          0.38426860065616897,
+          0.10181884947830039,
+          0.8869810854202101
+        ],
+        "view": {
+          "enabled": true,
+          "fullWidth": 390,
+          "fullHeight": 844,
+          "offsetX": 0,
+          "offsetY": -177.23999999999998,
+          "width": 390,
+          "height": 844
+        },
+        "objectDraws": 1,
+        "objectTriangles": 6204,
+        "seq": 15,
+        "alpha": 1
+      },
+      "negativeAngle": {
+        "alpha": 0,
+        "visible": false,
+        "applied": true,
+        "objectDraws": 0
+      },
+      "consecutiveSettledPixelEquality": true,
+      "consecutivePixelsWithAnyDelta": 0
+    }
+  },
+  "notes": [
+    "En móvil se observó antes un fotograma negro al capturar justo tras activar el ensayo. Se ven la escena y la cresta en dos tomas tras esperar 7 y 4 frames adicionales. No se conoce la causa de la primera captura.",
+    "Atlas progresivo no instala el fondo (0 GET). En plano el Atlas clásico mostró la Marjal sin pedir el recurso.",
+    "El contador total cambia al asentarse sectores; se instrumentó la llamada de dibujo del fondo, no se infirió del total."
+  ]
+}
