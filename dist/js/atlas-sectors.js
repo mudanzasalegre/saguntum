@@ -53,7 +53,7 @@ const views=[
   ['sagunto','cavallers','Carrer dels Cavallers','Los muros de piedra y los balcones enmarcan la subida por el casco antiguo. Sigue el quiebro del trazado junto a la plaza.',[3286.1,-705.36,2.35,13,0.4,2.28,64]],
   ['sagunto','palmosa','Avinguda de Palmosa','En la orilla norte del Palancia hay patios más amplios y calles que se abren a parcelas sin edificar.',[3845.7,-1370.4,4.1,27,13.1,5,60]],
   ['puerto','nou-octubre','Avinguda del Nou d’Octubre','El eje del Puerto atraviesa barrios de distinta altura. Mira los chaflanes y la continuidad de los locales a ras de calle.',[8007.4,1167.2,5,-20.3,-13.1,3,61]],
-  ['puerto','camp-morvedre','Camp de Morvedre','Los cruces del eje comercial se abren a los campos deportivos. Desde arriba se distingue el giro de las manzanas.',[8691.4,1126.3,4.5,19,12,2.95,62]],
+  ['puerto','camp-morvedre','Camp de Morvedre','Los doce arcos del Fornàs escalonan la entrada a la tribuna. Al subir se distinguen los graderíos, el césped y el paso hacia Sagasta.',[8675.32,1104.32,4.72,-18.755,.85,2.62,58],[8705.54,1062.17,2,-61,106,166,49]],
   ['puerto','teodoro-llorente','Teodoro Llorente','La calle enlaza manzanas estrechas y fachadas de ladrillo. Compara los vuelos de las casas bajas con los de los bloques de pisos.',[8474.4,1291.8,4.3,-16.3,-10.2,2.45,64]],
   ['puerto','alts-forns','Avinguda Alts Forns','Entre las dos calzadas se abre una mediana. Hacia el sur, la silueta del horno se levanta sobre el recinto industrial.',[8509.6,1753,6.65,5,-35,7.9,55],[8518,1785,16,115,-179,196,47]],
   ['puerto','ojos-negros','Ojos Negros','Entre los grandes portones de las naves y los jardines del otro lado hay espacio para maniobras, aparcamiento y arbolado.',[7895.1,1562.5,4.3,20,11.4,3.5,62]],
@@ -98,7 +98,10 @@ export function sectorPose(view,T,convert,heightAt,aspect,screenHeight=900){
   // Continue along the centre of Carrer Major for the portrait angle.
   // Stepping straight back across the alley puts the lens inside a house.
   const shift=view.west&&!view.aerial?Math.max(0,1-aspect)*5.8:0;
-  const p=convert(x,z),q=convert(x+dx+shift,z+dz+.39*shift),base=heightAt(p.x,p.z);
+  // In portrait, face the central arches through the gap between the
+  // two trees opposite the stand. Keep the wide oblique street view on PC.
+  const gate=view.id==='camp-morvedre'&&!view.aerial&&aspect<1.09;
+  const p=convert(x,z),q=gate?convert(x-7.57,z+14.57):convert(x+dx+shift,z+dz+.39*shift),base=heightAt(p.x,p.z);
   const short=view.west&&!view.aerial&&aspect<1?Math.max(0,Math.min(1,(735-screenHeight)/165)):0;
   const target=new T.Vector3(p.x,base+h+short*1.12,p.z);
   const position=new T.Vector3(q.x,Math.max(base+dy,heightAt(q.x,q.z)+1.85),q.z);

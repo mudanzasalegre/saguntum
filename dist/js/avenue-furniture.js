@@ -104,6 +104,10 @@ export function avenueFurniture({parent,heightAt,projectUtm,compact,atlas,gradeA
           tint=palette[[0,2,6,9,11][seed%5]];
           for(const t of [-.84,0,.84])if(!atlas)solids.push({x:px+t*Math.cos(yaw),y,z:pz-t*Math.sin(yaw),radius:.33,height:1.75});
         }
+      }else if(kind==='islandTree'||kind==='parasolTree'){
+        scale=kind==='parasolTree'?.94+rand*.13:.78+rand*.432;az+=seed;
+        if(kind==='islandTree')y=street+.059;
+        else put('pit',px,y,pz,yaw,1,'#ffffff');
       }else if(planting[kind]){
         tint=greens[seed%greens.length];scale=.87+.24*rand;
         sy=.91+(seed%37)*.0071;az+=seed;

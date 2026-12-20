@@ -1154,6 +1154,9 @@ async function buildRegion(region,ids,place){
  Object.assign(points,portHeritage.points);Object.assign(views,portHeritage.views);Object.assign(modelBounds,portHeritage.bounds);
  const excludedParents=new Set(Object.values(portRecords).flatMap(r=>r.catastroBuildingIds||[]));
  for(const b of portGeo.buildings)if(String(b.id).startsWith('cat-')&&excludedParents.has(String(b.id).slice(4).split('_part')[0]))portHeritage.excludedIds.add(String(b.id));
+ const {createFornas,stadiumParts}=await import('./puerto-fornas.js');
+ const stadium=createFornas({projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt:portHeight,compact:phoneDetail});
+ for(const id of stadiumParts)portHeritage.excludedIds.add(id);
  const portExcludedRoads=new Set(['447370841',...(portHeritage.excludedRoadIds||[])].map(String));
  const portUrbanData={...portGeo,roads:portGeo.roads.filter(r=>!portExcludedRoads.has(String(r.osmId||r.id)))};
  portUrban=createUrbanSurface({data:portUrbanData,project,heightAt:portHeight,patches:portHeritage.patches,exclusions:portHeritage.exclusions,collisionPolygons:Object.values(portHeritage.sites).flatMap(s=>s.collisionPolygons||[])});
@@ -1162,6 +1165,7 @@ async function buildRegion(region,ids,place){
  $('loading-status').textContent='Levantando las manzanas de la ciudad factoría…';await pause();
  portCity=regionCity({regionalBuildings:await buildingsReady,data:portUrbanData,project,heightAt:portUrban.groundHeight,urban:portUrban,terrainHeightAt:portTerrain.meshHeightAt,inBounds:inPortBounds,excludeBuildingIds:portHeritage.excludedIds,exclusions:portHeritage.exclusions,vegetationExclusions:portHeritage.vegetationExclusions,detailBounds:portMeshOptions.core,treeLimit:720});addToRegion(portCity.group);
 
+ portCity.buildings.add(stadium);
  }else if(region==='coast'){
 
  $('loading-status').textContent='Modelando el pantalán y el Grau Vell…';await pause();

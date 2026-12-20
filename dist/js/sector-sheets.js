@@ -26,7 +26,7 @@ export const sectorSheets={
   'cavallers':[3209,-765,160,120],
   'palmosa':[3764,-1435,192,144],
   'nou-octubre':[7915,1099,160,120],
-  'camp-morvedre':[8620,1072,160,120],
+  'camp-morvedre':[8585,974,240,180],
   'teodoro-llorente':[8385,1226,160,120],
   'alts-forns':[8417,1661,192,144],
   'ojos-negros':[7825,1508,160,120],

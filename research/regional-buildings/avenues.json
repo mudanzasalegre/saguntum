@@ -1,7 +1,7 @@
 {
   "sagunto": {
     "tiles": 65,
-    "bytes": 168012,
+    "bytes": 168014,
     "crossings": 148,
     "streets": {
       "Avinguda Agermanats": 757.9,
@@ -65,8 +65,8 @@
   },
   "puerto": {
     "tiles": 110,
-    "bytes": 298349,
-    "crossings": 153,
+    "bytes": 301374,
+    "crossings": 156,
     "streets": {
       "Avinguda Alts Forns": 1293.6,
       "Avinguda de Ojos Negros": 863.5,
@@ -83,49 +83,54 @@
       "Carrer de Luis Cendoya": 1216.1,
       "Carrer de Teodoro Llorente": 1257.4,
       "Carrer de l'Illa de Menorca": 1307.1,
-      "Carrer de la Llibertat": 856.8
+      "Carrer de la Llibertat": 856.8,
+      "rotonda": 131.7
     },
     "fixtures": {
       "basket": 92,
-      "bench": 99,
+      "bench": 108,
       "cover": 504,
       "drain": 1727,
       "hedge": 61,
+      "islandTree": 6,
       "light-arm": 94,
-      "light-disc": 242,
+      "light-disc": 243,
       "light-double": 107,
       "light-elbow": 52,
       "light-high": 85,
-      "low": 85,
+      "low": 237,
       "palm": 381,
-      "park": 1563,
-      "plane": 101,
-      "small": 762
+      "parasolTree": 7,
+      "park": 1711,
+      "plane": 175,
+      "roundBush": 10,
+      "small": 758
     },
     "surfaces": {
-      "kerb": 5124.0,
-      "shingle": 0.0,
-      "earth": 3088.4,
-      "garden": 1566.6,
+      "kerb": 5142.1,
+      "shingle": 702.4,
+      "rose": 1815.0,
+      "earth": 3088.2,
+      "garden": 7572.9,
       "brick": 0.0,
       "sett": 0.0,
       "ashlar": 0.0,
-      "asphalt": 157486.5,
-      "cycle": 2803.8,
-      "cream": 20257.2,
+      "asphalt": 158172.2,
+      "cycle": 4061.6,
+      "cream": 20256.5,
       "apricot": 0.0,
       "dust": 3487.7,
-      "slab": 62689.2,
-      "zebra": 1837.8,
-      "ramp": 200.8,
-      "white": 1182.8,
+      "slab": 66938.2,
+      "zebra": 1865.6,
+      "ramp": 205.3,
+      "white": 1143.2,
       "yellow": 7.9,
-      "blue": 197.9
+      "blue": 198.3
     }
   },
   "almarda": {
     "tiles": 73,
-    "bytes": 99106,
+    "bytes": 99325,
     "crossings": 8,
     "streets": {
       "Avinguda Corinto": 374.3,
@@ -175,7 +180,7 @@
       "brick": 0.0,
       "sett": 0.0,
       "ashlar": 0.0,
-      "asphalt": 59226.2,
+      "asphalt": 59226.0,
       "bikeLane": 565.4,
       "cycle": 3793.0,
       "cream": 5749.1,

@@ -85,7 +85,7 @@ NAMES = {
     'Carrer de la Gola': 'gola', 'Avinguda de les Salines': 'salines',
     "Avinguda d'Europa": 'europa', 'Carrer del Cigne': 'cigne'
 }
-CIRCLES = {78554570, 708060295, 78553062}
+CIRCLES = {78554570, 708060295, 78553062, 419854898}
 STUDY = runpy.run_path(str(HERE / 'quarter-footways.py'))
 to_utm = Transformer.from_crs(4326, 25830, always_xy=True).transform
 
@@ -264,12 +264,22 @@ def band(row, offset, width):
     return line.buffer(width/2, cap_style=2, quad_segs=1, join_style=2, mitre_limit=1.5)
 
 
+def gal(u,v):
+    c,s = math.cos(.308),math.sin(.308)
+    return 8345.41+u*c-v*s,738.11+u*s+v*c,.308
+
+
+def stadium(u,v):
+    c,s = math.cos(.57),math.sin(.57)
+    return 8705.54+u*c-v*s,1057.17+u*s+v*c,.57
+
+
 def between_lanes(rows, axes):
     beds = defaultdict(list)
     for i, a in enumerate(rows):
         if not a.road.get('oneway') or a.style not in ['cigne','pais','palmosa','menorca','alts','port','hispanitat','moreries','galiano','mediterrani','sants']:
             continue
-        reach = 33 if a.style in ['alts','palmosa','port','galiano'] else 16
+        reach = 46 if a.style=='galiano' else 33 if a.style in ['alts','palmosa','port'] else 16
         for j in sorted(axes.query(a.line, predicate='dwithin', distance=reach)):
             b = rows[j]
             if j <= i or a.style != b.style or not b.road.get('oneway'):
@@ -323,10 +333,10 @@ def build_surfaces(rows, walls, plans, terrain, other):
     crosses = union(junctions)
     # The actual centre, sand bed and coarse white border are visible in
     # ICV 2025, including the offset of the boat from the island centre.
-    circles = union([Point(10044.9,-4502.98).buffer(10.17,quad_segs=14),
-                     Point(10224.18,-3648.72).buffer(7.21,quad_segs=12)])
-    if not envelope.intersects(circles):
-        circles = EMPTY
+    roundabouts = [((10044.9,-4502.98),17.22,10.17),((10224.18,-3648.72),13,7.21),
+                   ((8345.41,738.11),24.27,16.14)]
+    islands = [(p,r,a) for p,r,a in roundabouts if envelope.intersects(Point(*p).buffer(r))]
+    circles = union(Point(*p).buffer(a,quad_segs=16) for p,r,a in islands)
     envelope = clean(envelope.union(circles))
     sh.prepare(envelope)
     local_walls = union([g for g in walls if envelope.intersects(g)])
@@ -340,12 +350,12 @@ def build_surfaces(rows, walls, plans, terrain, other):
     # Tested with neighbouring walks, front doors and disconnected paths.
     roads = clean(carriage.union(crosses).intersection(allowed).difference(circles))
     if not circles.is_empty:
-        # Replace the polygonal centreline buffers at the two roundabouts.
-        for centre, outer, inner in [((10044.9,-4502.98),17.22,10.17),((10224.18,-3648.72),13,7.21)]:
+        # Replace coarse centreline buffers by the surveyed rings.
+        for centre, outer, inner in islands:
             p = Point(*centre)
             disc = p.buffer(outer,quad_segs=16)
             allowed = clean(allowed.union(disc.difference(local_walls).difference(plans)))
-            ring = disc.difference(p.buffer(inner,quad_segs=14))
+            ring = disc.difference(p.buffer(inner,quad_segs=16))
             roads = clean(roads.difference(disc).union(ring.intersection(allowed)))
     land = clean(allowed.difference(roads))
     # Do not lay wide footways over planted strips, natural soil or water.
@@ -353,10 +363,23 @@ def build_surfaces(rows, walls, plans, terrain, other):
     land = clean(land.difference(exclusive))
     kerbs = clean(land.intersection(roads.buffer(.17,quad_segs=3)))
     land = clean(land.difference(kerbs))
-    beds = {k:clean(g.intersection(land)) for k,g in beds.items()}
+    beds = {k:clean(g.intersection(land).difference(circles)) for k,g in beds.items()}
+    promenade = beds.get('galiano',EMPTY)
+    if not promenade.is_empty:
+        # Keep the twelve planted rectangles from the open mapping. The
+        # footway crosses the island and follows the central east-west gap.
+        study = [p for p in terrain if p.intersects(promenade) and p.area<620]
+        beds['galiano'] = clean(union(study).intersection(promenade))
     flats = clean(land.difference(union([*beds.values(),circles])))
     verge = clean(land.intersection(circles))
     layers = {'kerb':kerbs, 'shingle':verge}
+    if not promenade.is_empty:
+        path = rect(*gal(0,1.35),393,3.075)
+        branches = [rect(*gal(u,1.37),3.49,28.3) for u in [-174.6,-124.6,-74.7,-32.6,32.4,95.83,163.36,230.45]]
+        ribbons = clean(union([path]+branches).intersection(promenade.union(circles)))
+        layers['shingle'] = clean(verge.difference(ribbons))
+        layers['rose'] = clean(ribbons.intersection(flats.union(verge)))
+        flats = clean(flats.difference(ribbons))
     for surface,kinds in [('earth',['port','alts']),('garden',['palmosa','menorca','pais','cigne','galiano','moreries','hispanitat','mediterrani']),('brick',['sants'])]:
         layers[surface] = union([beds[k] for k in kinds if k in beds])
     for key,kinds in [('sett',['cami','major']),('ashlar',['valencia'])]:
@@ -404,6 +427,11 @@ def pedestrian_crossings(ground, objects, rows, axes):
                 entries.append((x,z,d,row.car))
                 continue
         entries.append((p.x,p.y,a,o.get('width',5.5)/2))
+    if any(r.style=='galiano' for r in rows):
+        entries += [(*gal(u,1.35),4.3) for u in [-20.49,20.49] if not any(math.dist(gal(u,1.35)[:2],p[:2])<4 for p in entries)]
+        for i,(x,z,a,w) in enumerate(entries):
+            if math.dist((x,z),stadium(-10.39,65.01)[:2])<1.4:
+                entries[i] = (x,z,.591,5.73)
     if any(r.style == 'corint' for r in rows):
         entries += [(10204.5,-3652.94,.286,4.7),(10079.2,-4497.24,.25,6.43),
                     (10060.39,-4527.52,-1.26,3.8),(10491.7,-5339.95,1.86,5.63)]
@@ -460,6 +488,10 @@ def stripes(rows, ground, reserved):
         if kind == 'pais' and row.road.get('oneway'):
             for t in np.arange(2.2,length-1.35,5.44):
                 paint['white'].append(rect(*row.coords(t,2.01),2.7,.086))
+        if kind == 'galiano' and row.line.centroid.x<8584:
+            for i,t in enumerate(np.arange(2.2,length-1.6,2.664)):
+                paint['white'].append(rect(*row.coords(t,-3.19),.084,2.777))
+            continue
         if kind in ['sants','horts','camp','cendoya','nou','ojos','galiano','sagasta','llorente','america','mediterrani']:
             for side in (-1,1):
                 if side == 1 and row.car<4.1:
@@ -609,6 +641,34 @@ class Furniture:
                     done = True
                     break
 
+    def fornas(self):
+        # The axial street lamp cut through the stadium lettering. The
+        # survey places a grey disk further along at the pedestrian access.
+        banned = Point(*stadium(.55,58.4)[:2]).buffer(11.62)
+        self.items[:] = [p for p in self.items if not (p[0] in ('small','light-disc') and banned.covers(Point(*p[1:3])))]
+        for t in (-14.97,16.82):
+            x,z,a = stadium(t,58.9+.016*t)
+            if self.flat.covers(Point(x,z)):
+                self.items.append(('light-disc',x,z,a+math.pi*.5))
+        x,z,a = stadium(-4.89,58.132)
+        self.items.append(('parasolTree',x,z,a))
+        for t in (-39,-32,-26,24,32,41,52):
+            self.put('parasolTree',stadium(t,57.22+.016*t),.41,6.52)
+        # Galiano. Follow the actual green rectangles, not a row of trees
+        # across the pedestrian path. Add the paired ramped approaches.
+        for u in range(-172,227,8):
+            for side in (-1,1):
+                self.put('plane',gal(u,1.24+side*4.68),.85,6.8,True)
+                for v in [-1,2.4]:
+                    self.put('low',gal(u+v,1.29+side*6.613),.284,2.8,True)
+                if (u+172)%32==0:
+                    x,z,a=gal(u,1.23+side*2.52)
+                    self.put('bench',(x,z,a-side*math.pi*.5),.82,13.4,True)
+        for u,v in [(-8,-9),(-5,9),(7,8),(10,-6),(-1,5),(3,-12)]:
+            self.items.append(('islandTree',*gal(u,v)))
+        for u,v in [(-13,6),(-12,-5),(-6,-5),(-1,-5),(8,5),(4,11),(12,4),(-4,13),(-8,6),(2,-9)]:
+            self.items.append(('roundBush',*gal(u,v)))
+
     def along(self, rows, high):
         for row in rows:
             _,_,light,step,tree,parking = PROFILES[row.style]
@@ -700,8 +760,20 @@ class Furniture:
                     if self.ground.covers(hull) and not self.crossings.intersects(hull) and not self.junctions.intersects(hull):
                         self.items.append(('park',x,z,a+math.pi*(.5 if i%3 else -.5)))
                         self.block('park',x,z,.96)
+            if row.style=='galiano' and row.line.centroid.x<8584:
+                for i,t in enumerate(np.arange(3.532,length-1.44,2.664)):
+                    if (i+int(row.road['osm']))%6 in (0,3):
+                        continue
+                    x,z,a = row.coords(t,-2.416)
+                    hull = rect(x,z,a,2.02,4.0)
+                    if self.ground.covers(hull) and not self.crossings.intersects(hull) and not self.junctions.intersects(hull):
+                        self.items.append(('park',x,z,a+math.pi*(.5 if i%3 else -.5)))
+                        self.block('park',x,z,.96)
+                parking = 1
             if parking:
                 sides = [-1,1][:parking]
+                if row.style=='galiano':
+                    sides=[1]
                 if row.style == 'italia':
                     sides = [row.sign] if row.road.get('oneway') else []
                 elif row.style == 'pais':
@@ -722,7 +794,7 @@ class Furniture:
                         self.items.append(('park',x,z,a if s==1 or row.road.get('oneway') else a+math.pi))
                         self.block('park',x,z,1.56)
         for row in rows:
-            if row.style not in ('palmosa','menorca','pais','cigne','galiano','alts','moreries','port','hispanitat','mediterrani'):
+            if row.style not in ('palmosa','menorca','pais','cigne','alts','moreries','port','hispanitat','mediterrani'):
                 continue
             # Opposing carriageways. Search only their shared planted strip.
             for i,t in enumerate(np.arange(2.4,row.line.length-.7,3.3)):
@@ -799,6 +871,8 @@ def survey(region, area, roads, objects, terrain, plans):
     fixture.river(riverside)
     signed_spacing(fixture,rows)
     items = fixture.along(rows, sh.STRtree(high))
+    if region=='puerto':
+        fixture.fornas()
     margins(fixture,rows,local,walls,plans,rect)
     print(region, 'packing',len(items),'placements')
     for k,g in layers.items():

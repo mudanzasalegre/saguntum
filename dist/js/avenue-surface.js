@@ -11,14 +11,14 @@ const colours={
   cycle:['asphalt',0xa45046,.074,2.8],brick:['paving',0xb96047,.108,2.8],
   dust:['grass',0xb7a58b,.066,2.3],earth:['grass',0x99805d,.056,3.34],
   shingle:['grass',0xc0ad8e,.06,1.3],garden:['grass',0x707840,.071,3.1],
-  kerb:['paving',0xd1c9b9,.12,4.8],ramp:['paving',0xbd8f7e,.021,1.88],
+  rose:['paving',0xc48673,.097,3.2],kerb:['paving',0xd1c9b9,.12,4.8],ramp:['paving',0xbd8f7e,.021,1.88],
   zebra:['asphalt',0xf3efe1,.013,1.39],white:['asphalt',0xe8e5d7,.011,1.53],
   yellow:['asphalt',0xe3b139,.013,1.1],blue:['asphalt',0x528aa7,.012,1.28],
   joint:['sett',0x6f6a63,.01,2.96],brickStripe:['sett',0x985e47,.01,2.59],
   oxide:['asphalt',0xb7645b,.009,3.47],bikeLane:['asphalt',0x98675c,.008,2.13]
 };
 const tones=Object.fromEntries(Object.entries(colours).map(([k,[,colour]])=>[k,new Color(colour)]));
-const masks=new Set(['asphalt','sett','ashlar','slab','cream','apricot','dust','earth','garden','shingle','kerb','ramp','brick','cycle']);
+const masks=new Set(['asphalt','sett','ashlar','slab','cream','apricot','dust','earth','garden','shingle','rose','kerb','ramp','brick','cycle']);
 
 // Even/odd scan conversion, keeping the open centres of rings and courtyards.
 // The masked channel is sampled by both the original street renderer and the

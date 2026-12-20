@@ -156,6 +156,18 @@ function trunk(m,kind,crown){
   }
 }
 export const profiles={
+  parasolTree:['Fornàs · poda aparasolada',(m,crown)=>{
+    const batches=new Map(),drawing=orchard(batches);
+    m.beam([0,-.17,0],[.04,2.14,0],.176,.12,'#806f57');
+    for(let i=0;i<8;i++){
+      const x=Math.cos(i*2.39),z=Math.sin(i*2.39);
+      m.beam([.012,1.71+i*.061,0],[x,2.911,z],.081,.032,'#887960');
+      drawing.shrub({x:x*1.25,z:z*1.25,y:3.37,rx:1.021,ry:.571,rz:1.021,seed:i+7,count:9});
+    }
+    drawing.shrub({y:3.69,rx:1.66,ry:.711,rz:1.66,count:16,seed:232});
+    drawing.emit();crown(batches.get('leaf-crown')[0]);
+  },.169],
+  islandTree:['Alcalà Galiano · rotonda',(m,crown)=>trunk(m,'plane',crown),.168],
   bench:['Bancos de listones',bench,1.03],basket:['Papeleras',litter,.29],
   pit:['Alcorques',pit],drain:['Imbornales',drain],cover:['Tapas de registro',manhole],
   bollard:['Bolardos con bandas',bollard,.075],hedge:['Seto de mediana',(m,leaves)=>hedge(m,leaves,false),.46],
