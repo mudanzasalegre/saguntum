@@ -263,7 +263,10 @@ class Batch{
    const sideUV=wrappedColumn&&ay<.2?wrappedColumn.getX(i)*2:undefined;
    if(key.endsWith('|dameroNaves')){
     const [lx,lz,rx,rz]=naveFloor.texture;
-    out.u.push((v.x-lx)/(rx-lx),1-(v.z-lz)/(rz-lz));
+    // Reuse a complete coloured portion of the nave tile map for the
+    // presbytery top. Whole diagonal repeats preserve the grid's phase.
+    const z=key.startsWith('presbiterio|')?v.z-6*naveFloor.tile*Math.SQRT2:v.z;
+    out.u.push((v.x-lx)/(rx-lx),1-(z-lz)/(rz-lz));
    }else out.u.push(sideUV??(ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/scale,(ay>ax&&ay>az?v.z:v.y)/scale);
    out.c.push(tint,tint,tint);
   }
@@ -1072,7 +1075,22 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
   b.box(K('abside','mixed','trim'),x,25.02,z,w+.12,.28,1.12,yaw);
  }
  for(const[x,z]of[[-8.2,14.85],[-4.9,18.15],[2.5,18.9],[5.8,14.85]]){
-  const yaw=Math.atan2(x+1.2,z-11.7),nx=Math.sin(yaw),nz=Math.cos(yaw);b.box(K('contrafuertes-abside','medieval','stone'),x+nx*.55,12.4,z+nz*.55,1.14,24.8,1.8,yaw);b.box(K('contrafuertes-abside','mixed','trim'),x+nx*.55,25,z+nz*.55,1.32,.32,2.0,yaw);
+  const yaw=Math.atan2(x+1.2,z-11.7),nx=Math.sin(yaw),nz=Math.cos(yaw),cx=x+nx*.55,cz=z+nz*.55;
+  const stone=K('contrafuertes-abside','medieval','stone');
+  if(x===-4.9&&z===18.15){
+   // Testero de Gomis, p. 73: the support between central and Epistle
+   // windows steps back above mid-height. The 2024 oblique confirms that
+   // the outward face is inclined there, not the whole buttress. Register
+   // against the same window and retain the foot, back and existing cap.
+   // The setback depth is a visual approximation, not a measured profile.
+   const ringAt=(y,v)=>[[-.57,-.9],[.57,-.9],[.57,v],[-.57,v]].map(([u,d])=>{
+    const[px,pz]=onFace(cx,cz,yaw,u,d);return[px,y,pz];
+   }),slices=[[0,.9],[16.25,.9],[17.4,.64],[24.8,.64]].map(([y,v])=>ringAt(y,v)),faces=[];
+   for(let j=1;j<slices.length;j++)for(let i=0;i<4;i++){const k=(i+1)%4;quad(faces,slices[j-1][i],slices[j][i],slices[j][k],slices[j-1][k]);}
+   const [a,d,e,f]=slices[0], [A,D,E,F]=slices.at(-1);
+   quad(faces,a,d,e,f);quad(faces,F,E,D,A);b.raw(stone,faces);
+  }else b.box(stone,cx,12.4,cz,1.14,24.8,1.8,yaw);
+  b.box(K('contrafuertes-abside','mixed','trim'),cx,25,cz,1.32,.32,2.0,yaw);
  }
  for(const[x,z]of[[-8.7,14.9],[6.15,14.85]]){b.cylinder(K('torretas','medieval','stone'),x,24.8,z,.85,.85,3.3,8);b.cylinder(K('torretas','mixed','tiles'),x,26.95,z,0,1.08,1.15,8);}
  const apRoof=[],peak=[-1.2,27.7,14.85],ridgeStart=[-1.2,27.7,8.8];for(let i=0;i<apse.length-1;i++){const a=apse[i],d=apse[i+1];if(i===0)quad(apRoof,[a[0],25.2,a[1]],[d[0],25.2,d[1]],peak,ridgeStart);else if(i===4)quad(apRoof,peak,[a[0],25.2,a[1]],[d[0],25.2,d[1]],ridgeStart);else apRoof.push(a[0],25.2,a[1],d[0],25.2,d[1],...peak);if(i>0)b.beam(K('remates-cubierta','mixed','tiles'),[a[0],25.35,a[1]],[-1.2,27.85,14.85],.10);}
@@ -1181,7 +1199,19 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  // The low modern sanctuary screen visible in both 2011 and the published
  // 2026 photographs, not a reconstruction of the pre-1936 altarpiece.
  const screenFloor=.36,sx=-1.2,pres=(k)=>K('presbiterio','interpretation',k);
- b.box(pres('paving'),sx,.24,13.3,11.4,.24,5.6);
+ // EGA26, figs. 3 and 6: the checker pattern continues around the altar.
+ // Separate the two upward-facing triangles of the existing platform.
+ // No second slab, new step, re-drawn border, or altered surface height.
+ const altarDeck=b.boxGeo,altarDeckMatrix=new THREE.Matrix4().makeScale(11.4,.24,5.6).setPosition(sx,.24,13.3);
+ for(const face of altarDeck.groups){
+  const g=new THREE.BufferGeometry();
+  for(const name of ['position','normal','uv']){
+   const a=altarDeck.attributes[name],i=face.start*a.itemSize;
+   g.setAttribute(name,new THREE.BufferAttribute(a.array.slice(i,i+face.count*a.itemSize),a.itemSize));
+  }
+  b.geom(pres(face.materialIndex===2?'dameroNaves':'paving'),g,altarDeckMatrix);
+  g.dispose();
+ }
  const screen=[[-4.86,14.64],[-2.13,15.56],[2.13,15.56],[4.86,14.64]];
  for(let i=0;i<3;i++){
   const [u0,z0]=screen[i],[u1,z1]=screen[i+1],x=sx+(u0+u1)/2,z=(z0+z1)/2;

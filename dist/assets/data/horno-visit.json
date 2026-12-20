@@ -1487,8 +1487,8 @@
       "label": "Los tubos pantalón",
       "regionId": "proceso",
       "period": "industrial",
-      "intro": "Sigue las conducciones desde la cabeza del vaso y distingue sus recorridos: la red que llevaba el gas hacia la depuración y las dos purgas verticales que coronan la máquina.",
-      "narrative": "Sigue las conducciones desde la cabeza del vaso y distingue sus recorridos: la red que llevaba el gas hacia la depuración y las dos purgas verticales que coronan la máquina.",
+      "intro": "Sigue los tubos pantalón y distingue la conducción histórica hacia la depuración de los remates visibles en lo alto del horno.",
+      "narrative": "Sigue los tubos pantalón y distingue la conducción histórica hacia la depuración de los remates visibles en lo alto del horno.",
       "facts": [
         {
           "text": "La conducción hacia el colector de polvo reunía cuatro tubos de 1,22 m de diámetro exterior en dos y después en uno.",
@@ -1498,7 +1498,7 @@
           "confidence": "documented"
         },
         {
-          "text": "Las fotografías de la rehabilitación muestran dos remates verticales de purga, con plataformas de acceso y mecanismos de válvula.",
+          "text": "En las fotografías de la coronación se ven tres cabezas con mecanismo, una central y dos laterales. El cuerpo central es más ancho.",
           "sourceIds": [
             "ha-casa",
             "ha-patrif2014"
@@ -1506,8 +1506,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Las dos purgas superiores y los ramales laterales del circuito de gas.",
-      "modelNote": "Las purgas y el colector son partes diferentes del circuito. La reunión histórica hacia el depurador no implica un solo remate vertical; los equipos auxiliares desaparecidos se explican sin reconstruirlos como existentes.",
+      "lookFor": "Compara los tres remates visibles en las fotos con los ramales laterales y las bifurcaciones de los tubos pantalón.",
+      "modelNote": "La maqueta todavía simplifica la coronación a dos remates. Las fotos no fijan por sí solas la función ni la conexión de cada uno. La conducción histórica al depurador se describe por separado.",
       "sourceIds": [
         "ha-beso2023",
         "ha-casa",
@@ -1550,6 +1550,16 @@
         "variant": "phototheque-v1",
         "photos": [],
         "archiveLinks": [
+          {
+            "label": "Coronación, vista frontal de la restauración",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/9512ccf7-6f18-42aa-a938-019758dada4e.jpg",
+            "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 08. Se distinguen el cuerpo central y los dos remates laterales. Enlace al original."
+          },
+          {
+            "label": "Los tres remates en junio de 2023",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_02.jpg",
+            "note": "19Tarrestnom65 · 2 de junio de 2023. Vista oblicua de las tres cabezas, las palancas y los balcones. Enlace al original, sin incorporar la foto."
+          },
           {
             "label": "Tuberías y plataformas exteriores",
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/c6596612-9da5-497b-bf05-ad5b077a5575.jpg",

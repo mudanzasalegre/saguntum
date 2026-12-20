@@ -121,6 +121,11 @@ export function createHornoContext({contextData={},visitData={},project=projectD
    if(deckJoin)face('pavilion-floor','horno-acceso',deckJoin.vertices,'#96a297');
    const original=pavilion.coordinates.map(p=>project(...p)),link=[original[4],original[5],original[10],original[11]],linkY=baseY+3.0;flat('pavilion-floor','horno-entorno',link,linkY,'#9ba79b');flat('pavilion-panel','horno-entorno',link,linkY+2.4,'#c2c8bc');
    for(const [a,b] of hornoRampRoofTies(point,rampY,head,width,ribs))beam('pavilion-frame','horno-acceso',a,b,HORNO_RAMP_TIE_STYLE.width,HORNO_RAMP_TIE_STYLE.depth,HORNO_RAMP_TIE_STYLE.color);
+   // Side girts visible on the inside of the upper bay beside the furnace.
+   for(const sign of [-1,1])for(const fraction of [.62,.745,.87]){
+    const t=(ribs-1)/ribs,u=sign*(width/2-.038),a=point(t,u),b=point(1,u),h=head*fraction;
+    beam('pavilion-frame','horno-acceso',[a.x,rampY(t)+h,a.z],[b.x,rampY(1)+h,b.z],.046,.044,'#9aa69b');
+   }
    qa.ramps.push({id:'horno-reception-covered-ramp',start:[start.x,rampY(0)+metalDeckLift,start.z],end:[end.x,rampY(1)+metalDeckLift,end.z],surfaceLiftM:metalDeckLift,openEnds:true,roofHeadroomM:head,sourceFootprint:'cat-8532501YJ3983S_part2-0'});
    qa.ramps.push({id:'horno-crisol-connection',start:[end.x,py+metalDeckLift,end.z],end:[portal.x,py+metalDeckLift,portal.z],widthM:2,floorOffsetM:pavilion.portalFloorM,surfaceLiftM:metalDeckLift,openPortal:true,deckJoin});
    qa.pavilion={mappedMainOutline:pavilion.mainCoordinates,mappedCorridorOutline:pavilion.corridorCoordinates,maximumRoofAboveFurnaceDatumM:Math.max(pavilion.mainRoofNorthM+hornoReceptionRoofRise(pavilion.id,0),pavilion.mainRoofSouthM+hornoReceptionRoofRise(pavilion.id,1),pavilion.corridorFloorSouthM+head),inclinedVolumes:2,cantileverPreserved:true,dimensionsInterpretive:true};

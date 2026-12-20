@@ -27,7 +27,7 @@ for(const row of roof){
  const slat=find(paseo.currentGroup,row.id,'wood');
  const concrete=find(paseo.currentGroup,row.id,'edge');
  assert.ok(slat&&concrete,row.id);
- assert.equal(slat.geometry.attributes.position.count,row.slats*24);
+ assert.equal(slat.geometry.attributes.position.count,row.slats*(row.id==='pergola-7'?36:24));
  assert.ok(slat.geometry.attributes.position.count>0);
  const b=slat.geometry.boundingBox;
  assert.ok(Math.abs(b.min.x-row.localBounds[0])<.24&&Math.abs(b.max.x-row.localBounds[1])<.24);

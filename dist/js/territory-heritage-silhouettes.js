@@ -1179,6 +1179,31 @@ function townHallMassing(env,place,record){
  return g.mesh();
 }
 
+// Only the documented shelter at les Fotges, using the same frame and
+// envelope as fotgesHide. No other Marjal stops, route or physics participate.
+function fotgesMassing(env,place,item){
+ const {THREE:T,atlasProject,registerFrame,project,heightAt}=env;
+ const {at}=localFrame(place,item.coordinate,item.bearing*Math.PI/180,atlasProject,registerFrame,project);
+ const center=at(0,0),floor=heightAt(center.x,center.z)+.16,g=batch(T,at);
+ const w=2.76,d=1.30,high=floor+2.35,low=floor+1.93,door=1.13,post=w-.14;
+ const wood=0x84715a,dark=0x675641,tile=0xa46b4f;
+ // Pale apron, long closed bay, visible jamb and lintel; do not wall up the door.
+ g.box(0,.14,5.56,2.60,floor-.13,floor,0xc3baa3);
+ g.box((-w+door)/2,d,door+w,.09,floor,high,wood);
+ g.box((post+w)/2,d,w-post,.12,floor,high,dark);
+ g.box((door+post)/2,d,post-door,.13,high-.16,high,dark);
+ // Retain the single broad rear observation slit and the raised roofline.
+ const back=(a,b)=>g.quad([-w,a,-d],[w,a,-d],[w,b,-d],[-w,b,-d],wood);
+ back(floor,floor+1.03);back(floor+1.44,low);
+ for(const x of [-w,w])g.quad([x,floor,-d],[x,floor,d],[x,high,d],[x,low,-d],wood);
+ const ext=1.5,rx=3.15,slope=(high-low)/(2*d),rear=low+.095-(ext-d)*slope,front=high+.095+(ext-d)*slope;
+ const rim=[[-rx,rear,-ext],[-rx,front,ext],[rx,front,ext],[rx,rear,-ext]];
+ const under=([x,y,z])=>[x,y-.08,z];
+ g.quad(...rim,tile);g.quad(...rim.map(under).reverse(),dark);
+ for(let i=0;i<rim.length;i++){const a=rim[i],b=rim[(i+1)%rim.length];g.quad(a,b,under(b),under(a),dark);}
+ return g.mesh();
+}
+
 // Central registry: keys are resident-model IDs, not separate visit IDs.
 const catalogue=[
  {key:'plaza-mayor',source:'santa-maria',make:church,
@@ -1228,5 +1253,17 @@ export function addCoreSilhouettes(groups,env){
   // These geometrical extents are only for distance-to-site, never erasure.
   mesh.userData.claims=rings.map(ring=>maskRing(open(ring).map(ll=>project(...ll)))).filter(Boolean);
   groups.set(key,mesh);
+ }
+ // Key by the resident Marjal group so installing the complete visit hides
+ // the silhouette in the same frame. The visual claim never enlarges extents.
+ const marjal=byId.get('marjal-moros'),record=records['marjal-moros'];
+ const huts=record?.survey?.observatories?.filter(o=>o.id==='fotges')||[];
+ const fotges=huts.length===1?huts[0]:null;
+ if(marjal&&record?.region==='marjal'&&fotges?.type==='fotges-hide'&&fotges.osmId==='1762583848'&&
+  fotges.coordinate?.length===2&&fotges.coordinate[0]===-.2574107&&fotges.coordinate[1]===39.6312177&&fotges.bearing===42){
+  const mesh=fotgesMassing(env,marjal,fotges);
+  mesh.userData.visualClaimIds=['osm-1134646154'];
+  mesh.userData.claims=[];
+  groups.set('marjal-moros',mesh);
  }
 }

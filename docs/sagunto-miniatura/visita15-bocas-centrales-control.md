@@ -1,0 +1,19 @@
+# Teatro Romano · ejes de las dos bocas centrales del graderío actual
+Comparación de planta, sin cambiar el modelo. [Lámina de las trazas observadas y las dibujadas](visita15-bocas-centrales-control.webp).
+
+En la [planta de campaña acústica PIAATRE, fig. 7b, p.21 impresa/PDF 22](https://idus.us.es/server/api/core/bitstreams/43863756-4ce2-4e10-8a27-51333bba4ec0/content#page=22) se leen cuatro pasos en la banda superior. No se cubicó la planta ni se usó como datum. Los dos más próximos al eje delimitan sendos cortes en las gradas. En campo fotográfico, [Joanbanjo 2011](https://commons.wikimedia.org/wiki/File:Graderia_del_teatre_rom%C3%A0_de_Sagunt_des_de_l%27orquestra.JPG) muestra ambos cortes flanqueados por varillas blancas, visibles también en la [vista oblicua de Mike1979 2014](https://commons.wikimedia.org/wiki/File:Teatre_Rom%C3%A0_de_Sagunt_02.jpg). El [primer encuadre del punto Teatro de SANTINEBOT](https://s2.wklcdn.com/image_78/2344234/285934071/165344555.400x300.jpg) en su [ruta de septiembre de 2026](https://es.wikiloc.com/rutas-senderismo/sagunto-historico-casco-viejo-senda-ibera-castillo-y-teatro-romano-285934052) confirma una sola de esas protecciones y la continuidad del tramo curvo delante de la escalera axial. No deducir apertura física ni desmontar esa baranda. La segunda foto del mismo punto es interior de un paso sin control para asignarlo a la pareja.
+
+Marcado manual reproducible en las recortadas PNOA 2024 y ortofoto verdadera ICV 2025 de `teatro-proporciones/fuentes`, registro UTM de `orienta.py` respecto al eje del modelo. [Coordenadas, escala y resultados](visita15-bocas-centrales-control.json). En R1261 se midieron tres puntos por línea visible y rama de año, no se midieron bordes ni alturas. Posición de centro (409,334) y 8 píxeles por metro en la imagen derivada representan el registro del modelo, no una estación en el edificio. Las posiciones de la fig. 7b están en el recorte (547,139) del JPG renderizado PDF22 a 120 dpi, aumentado 4×. En esa fig. sólo son comparables ángulos y orden, no un registro geográfico.
+
+| Fuentes/posición | Bajo ángulo | Alto ángulo |
+|---|---:|---:|
+| PNOA 2024 | 83,55–84,37° | 100,89–102,01° |
+| ICV 2025 | 82,39–82,75° | 100,78–100,94° |
+| PIAATRE 2019 | 82,25–82,60° | 101,05–102,10° |
+| Ejes del modelo exacto | 68,40° | 111,60° |
+
+La discrepancia no se explica desplazando ±1 m el centro en ambos ejes: el peor caso en ambas ortos para el lado menor queda >79,5° y para el mayor queda <105°. Si se toma r=28 m en la maqueta, las diferencias nominales representan aproximadamente 6,8–7,8 m y 4,7–5,3 m respectivamente. Son cuerdas de diagnóstico, no distancias levantadas en campo. No se hacen afirmaciones métricas de los dos cortes externos. La escala y el datum vertical de la figura acústica no se usan.
+
+Prueba de CPU sobre constructores con terreno real de Atlas clásico y Simulador, coordenadas nativas y módulo común. El rayo inferior encuentra el suelo dedicado al paso en 20/20 muestras de las cuatro bocas que hay en el modelo; 0/25 en los ejes aproximados fotografiados (82–84° y 101–103°, cinco radios por eje). No certifica que las galerías reales se extiendan como esos suelos ni verifica colisiones o render 3D. Ningún ajuste del estado antes de 1990.
+
+**Siguiente comprobación antes de mover nada:** panorámica o plano a escala del par bajo/alto donde se distingan planta de bocas y aristas de escalones, dos muescas de referencia a cada lado y rasante de las mesetas. Este diagnóstico sí justifica replantear la planta visual, pero no reabrir rutas ni comunicar que cambiaría todo de golpe. Verificar 4 bocas sin solapar pasillos, igualdad de trazados/retorno en el histórico, mallas bajo rasante y ocultación entre radios en las paradas 7 / 8. Revisar también el plano ligero (contiene los cuatro trazados presuntos), selección de época y las vistas bajas y altas de ambos visores; no duplicar bocas como adorno.

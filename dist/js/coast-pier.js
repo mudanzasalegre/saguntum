@@ -177,6 +177,25 @@ function palm(b,s,y,c,seed){const h=5.5+rand(seed)*1.8;b.cylinder('wood',s,y+h/2
  for(const sign of [-1,1])b.beam('wood',[s+sign*.85,y,c],[s,y+2.1,c],.07);}
 function bench(b,s,y,c,yaw=0){b.box('edge',s,y+.3,c,3.2,.6,.76,yaw);for(let j=0;j<16;j++)b.box('wood',s-1.5+j*.2,y+.65,c, .17,.08,.76,yaw,1.0);}
 function column(b,s,ground,c,top){const shape=new THREE.Shape();const r=.46;for(let i=0;i<3;i++){const a=i*TAU/3;for(const off of [-.14,.14]){const p=[Math.cos(a+off)*r,Math.sin(a+off)*r];i||off>0?shape.lineTo(...p):shape.moveTo(...p);}}shape.closePath();const g=new THREE.ExtrudeGeometry(shape,{depth:top-ground,bevelEnabled:false});const m=new THREE.Matrix4().makeRotationX(-Math.PI/2);m.setPosition(s,ground,c);b.add('edge',g,m);g.dispose();}
+// Simplified cross-section of the timber in one documented pergola;
+// preserve the old plan and top envelope, not individual fabrication details.
+function taperedPergolaSlat(){
+ const g=new THREE.BufferGeometry(),pts=[],idx=[],q=.07,l=canopyHalfWidth;
+ const side=[[-l,0],[l,0],[l,-.20],[.44,-.70],[-.44,-.70],[-l,-.20]];
+ const add=(a,tri)=>{const n=pts.length/3;pts.push(...a.flat());idx.push(...tri.map(i=>n+i));};
+ const face=(...q)=>add(q,[0,1,2,0,2,3]);
+ const tri=THREE.ShapeUtils.triangulateShape(side.map(([z,y])=>new THREE.Vector2(z,y)),[]).flat();
+ add(side.map(([z,y])=>[-q,y,z]),tri);
+ add(side.map(([z,y])=>[q,y,z]),tri.slice().reverse());
+ face([-q,0,-l],[-q,0,l],[q,0,l],[q,0,-l]);
+ for(let j=2;j<5;j++){
+  const [a,y]=side[j],[d,h]=side[j+1];
+  face([-q,y,a],[-q,h,d],[q,h,d],[q,y,a]);
+ }
+ face([-q,0,-l],[q,0,-l],[q,-.20,-l],[-q,-.20,-l]);
+ face([q,0,l],[-q,0,l],[-q,-.20,l],[q,-.20,l]);
+ g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));g.setIndex(idx);g.computeVertexNormals();return g;
+}
 function pergola(b,r,index){
  const {knots,start,end,h,slats,posts}=r,length=end-start;
  const roof=s=>paseoFloor(s)+h+.43*Math.sin((s-start)/length*Math.PI),spine=s=>atSpine(knots,s);
@@ -191,7 +210,13 @@ function pergola(b,r,index){
  const bands=knots.map(([s,c])=>{const y=roof(s);return[[s,y+.38,c-.24],[s,y+.38,c+.24],[s,y-.48,c+.24],[s,y-.48,c-.24]];});
  for(let j=1;j<bands.length;j++){const a=bands[j-1],d=bands[j];for(let k=0;k<4;k++){const next=(k+1)%4;b.raw('edge',quad(a[k],a[next],d[next],d[k]),k===0?1.06:.99);}}
  b.raw('edge',quad(...bands[0]));b.raw('edge',quad(...bands.at(-1).slice().reverse()));
- for(let j=0;j<slats;j++){const s=start+(j+.5)*length/slats,depth=.24+.34*(.5+.5*Math.sin((s-start)*.14+index)),c=spine(s);b.box('wood',s,roof(s)+.035,c,.14,depth,2*canopyHalfWidth,0,.86+rand(j+index*101)*.22);}
+ const profile=index===6?taperedPergolaSlat():null, placement=profile?new THREE.Matrix4():null;
+ for(let j=0;j<slats;j++){
+  const s=start+(j+.5)*length/slats,depth=.24+.34*(.5+.5*Math.sin((s-start)*.14+index)),c=spine(s),shade=.86+rand(j+index*101)*.22;
+  if(profile)b.add('wood',profile,placement.makeTranslation(s,roof(s)+.035+.5*depth,c),shade);
+  else b.box('wood',s,roof(s)+.035,c,.14,depth,2*canopyHalfWidth,0,shade);
+ }
+ profile?.dispose();
 }
 function tripod(b,s,c=0,{current=false,cap='concrete'}={}){const {top,bottom,heads,radius,halfDepth}=tripodProfile,spread=(top-bottom)/4;for(let j=0;j<3;j++){const [dx,dz]=heads[j],len=Math.hypot(dx,dz),x=s+dx,z=c+dz,xx=x+dx/len*spread,zz=z+dz/len*spread;b.tube(current?'pile':'steel',[xx,bottom,zz],[x,top,z],radius,.84+rand(s+j)*.2,16);if(current)for(let k=0;k<3;k++){const lo=-.35+k*.45,hi=lo+.45+rand(s+j+k)*.3,a=rand(s*3+j*7+k)*TAU,da=.8+rand(s+k+9),surface=[];for(let v=0;v<4;v++){const aa=a+da*v/4,bb=a+da*(v+1)/4,at=(y,angle)=>{const t=(top-y)/(top-bottom);return[x+(xx-x)*t+Math.cos(angle)*.387,y,z+(zz-z)*t+Math.sin(angle)*.387];};surface.push(...quad(at(lo,aa),at(lo,bb),at(hi,bb),at(hi,aa)));}b.raw(k===0?'bio':'rust',surface,.75+rand(s+j)*.3);}}
  // Large trapezoidal precast pile cap, not a generic full-width platform.
@@ -573,7 +598,16 @@ function promenade({heightAt,project,site,data,f,resources}){
  current.tag('escollera','entorno');for(let i=0;i<770;i++){const s=-5+rand(i+22)*483;const c=cc(s)-14-rand(i+840)*8,r=.55+rand(i+23)*1.0;
   if((s>=8&&s<=32&&c>=-24&&c<=-14.5)||nearShoreSteps(s,c,r))continue;const p=f.point(s,0,c),base=Math.max(-.25,Math.min(3.8,heightAt(p.x,p.z)));current.ball('rock',s,base+.2,c,r,.78+rand(i)*.3,[1.5,.7,1.15]);}
  // Port enclosure south of the cycleway; no invented port access.
- current.tag('cerramiento','entorno');for(let s=-120;s<400;s+=3){const y=2.7,z=13.8;current.box('edge',s,y-.15,z,3,.3,.28);current.box('rail',s,y+.85,z,.055,1.7,.055);for(const h of [.12,.95,1.7])current.box('rail',s+1.5,y+h,z,3,.025,.025);for(let j=0;j<5;j++)current.beam('rail',[s+j*.6,y,z],[s+j*.6+.6,y+1.7,z],.012,.012);}
+ current.tag('cerramiento','entorno');for(let s=-120;s<400;s+=3){const y=2.7,z=13.8;current.box('edge',s,y-.15,z,3,.3,.28);current.box('rail',s,y+.85,z,.055,1.7,.055);for(const h of [.12,.95,1.7])current.box('rail',s+1.5,y+h,z,3,.025,.025);if(s>=24&&s+3<=93){
+   // Visible example in the photographed central port frontage. A simplified
+   // grid, not a reconstruction of mesh apertures, attachment or security.
+   const position=[],indices=[],wire=(left,bottom,right,top)=>{
+    const i=position.length/3;position.push(left,bottom,z,right,bottom,z,right,top,z,left,top,z);indices.push(i,i+1,i+2,i,i+2,i+3);
+   };
+   for(let j=1;j<25;j++){const x=s+3*j/25,w=.007;wire(x-w,y,x+w,y+1.7);}
+   for(let j=1;j<=4;j++){const h=y+1.7*j/5,w=.006;wire(s,h-w,s+3,h+w);}
+   const grid=new THREE.BufferGeometry();grid.setAttribute('position',new THREE.Float32BufferAttribute(position,3));grid.setIndex(indices);current.add('rail',grid);grid.dispose();
+  }else for(let j=0;j<5;j++)current.beam('rail',[s+j*.6,y,z],[s+j*.6+.6,y+1.7,z],.012,.012);}
  historic.tag('tablero','construccion');for(let a=0;a<480;a+=30)concreteSpan(historic,a,a+30);historic.tag('apoyos','construccion');for(let s=0;s<480;s+=30)s<360?landSupport(historic,s):tripod(historic,s);historic.tag('cinta','memoria');coveredConveyor(historic,0,480);
 
  // The planted embankment physically joins promenade and lower cycleway.

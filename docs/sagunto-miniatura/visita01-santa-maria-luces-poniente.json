@@ -1,0 +1,59 @@
+{
+  "volume": "local window core, excluding exterior occlusion",
+  "test": [
+    {
+      "id": "pies",
+      "z": -21.5,
+      "side": "evangelio",
+      "x": 5.8,
+      "rays": 30,
+      "solid": 30,
+      "opening": 0
+    },
+    {
+      "id": "pies",
+      "z": -21.5,
+      "side": "epistola",
+      "x": -8.2,
+      "rays": 30,
+      "solid": 30,
+      "opening": 0
+    },
+    {
+      "id": "segundo",
+      "z": -9.55,
+      "side": "evangelio",
+      "x": 5.8,
+      "rays": 30,
+      "solid": 0,
+      "opening": 30
+    },
+    {
+      "id": "segundo",
+      "z": -9.55,
+      "side": "epistola",
+      "x": -8.2,
+      "rays": 30,
+      "solid": 0,
+      "opening": 30
+    },
+    {
+      "id": "tercero",
+      "z": 2.675,
+      "side": "evangelio",
+      "x": 5.8,
+      "rays": 30,
+      "solid": 0,
+      "opening": 30
+    },
+    {
+      "id": "tercero",
+      "z": 2.675,
+      "side": "epistola",
+      "x": -8.2,
+      "rays": 30,
+      "solid": 0,
+      "opening": 30
+    }
+  ]
+}
