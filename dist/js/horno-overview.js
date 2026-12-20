@@ -60,6 +60,10 @@ export function hornoOverview({place,heightAt,maskRing,frame}){
   const m=new THREE.InstancedMesh(geo,material(color),items.length);
   m.name=name;items.forEach((value,i)=>m.setMatrixAt(i,value));m.computeBoundingSphere();group.add(m);
  }
+ // Keep the near model's two transverse end girders between the side beams.
+ // The decks, railings and the bays under these cantilevers stay open here.
+ beam([16.27,41.74,-4.05],[16.27,41.74,4.05],.24,.42);
+ beam([11,50.75,-4.05],[11,50.75,4.05],.20,.38);
  mount(new THREE.BoxGeometry(1,1,1),'Celosía y skip abierto · silueta',0x667678,beams);
  mount(new THREE.CylinderGeometry(.5,.5,1,6),'Tubos pantalón y purgas · silueta',0x979e9d,ducts);
  // Carry the near model's maintenance tiers through the distant hand-off.
