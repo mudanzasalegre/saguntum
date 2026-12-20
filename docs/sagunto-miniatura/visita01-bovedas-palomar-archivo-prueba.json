@@ -1,0 +1,167 @@
+{
+  "base": "aa63ca79a5efff593766f72b3453913541b5f331",
+  "baseDist": "635d0dc9f2ebb2495fc34c07336a35493c464f93",
+  "asset": "assets/data/santa-maria-visit.json",
+  "candidateSHA256": "b77f0282e9309fc476e7d777c1e40056e6c5ddba1fab5423bea5204d935e0601",
+  "objectsVerified": 2790,
+  "engine": "WebKit emulado; 375 × 664, sin Safari físico ni WebGPU",
+  "runningCases": {
+    "atlas-2d-all": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-naves",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-bovedas",
+          "engine": "2d",
+          "triangles": null,
+          "verifiedLink": "https://semanasantasagunto.com/fondo-bibliografico-y-documental/"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-capillas",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-bovedas",
+          "engine": "2d",
+          "triangles": null,
+          "verifiedLink": "https://semanasantasagunto.com/fondo-bibliografico-y-documental/"
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {},
+      "input": "clic sobre el control"
+    },
+    "sim-2d-all": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-naves",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-bovedas",
+          "engine": "2d",
+          "triangles": null,
+          "verifiedLink": "https://semanasantasagunto.com/fondo-bibliografico-y-documental/"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-capillas",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-bovedas",
+          "engine": "2d",
+          "triangles": null,
+          "verifiedLink": "https://semanasantasagunto.com/fondo-bibliografico-y-documental/"
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {},
+      "input": "clic sobre el control"
+    },
+    "atlas-webgl2-all": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-naves",
+          "engine": "webgl2",
+          "triangles": 3168360
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-bovedas",
+          "engine": "webgl2",
+          "triangles": 3322872,
+          "verifiedLink": "https://semanasantasagunto.com/fondo-bibliografico-y-documental/"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-capillas",
+          "engine": "webgl2",
+          "triangles": 962915
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-bovedas",
+          "engine": "webgl2",
+          "triangles": 962915,
+          "verifiedLink": "https://semanasantasagunto.com/fondo-bibliografico-y-documental/"
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {},
+      "input": "clic sobre el control"
+    },
+    "sim-webgl2-all": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-naves",
+          "engine": "webgl2",
+          "triangles": 2644413
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-bovedas",
+          "engine": "webgl2",
+          "triangles": 3464292,
+          "verifiedLink": "https://semanasantasagunto.com/fondo-bibliografico-y-documental/"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-capillas",
+          "engine": "webgl2",
+          "triangles": 2126571
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-bovedas",
+          "engine": "webgl2",
+          "triangles": 2112907,
+          "verifiedLink": "https://semanasantasagunto.com/fondo-bibliografico-y-documental/"
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {},
+      "input": "teclado sobre el control nativo"
+    }
+  },
+  "initialSim3d": {
+    "completed": [
+      "08",
+      "09",
+      "10"
+    ],
+    "capturedLink": "https://semanasantasagunto.com/fondo-bibliografico-y-documental/",
+    "limit": "El clic sobre el panel al volver a 09 expiró esperando estabilidad; la reapertura se verificó con Enter en otra sesión."
+  }
+}
