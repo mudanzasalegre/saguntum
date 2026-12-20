@@ -1,0 +1,1280 @@
+{
+  "base": "a8bf65dbbd209bd5f6991816658d4ed831b48cf3",
+  "distBase": "5ae0699c500aa0e989f06ff9743db41856a78885",
+  "file": "dist/js/horno-overview.js",
+  "baseSha256": "399d7bdf6a33f2d586eb4c288d6d855ffe7e20463d654cfbf9a9064a912955ed",
+  "candidateSha256": "8118847650fc58535edcf8055af6e95e1906888a78d25aed36aef66dfb167f9d",
+  "engine": "WebKit WPE emulado",
+  "targeted": {
+    "atlas-base-far-702": {
+      "sha": "c2600d82eb9cc4dc4979701688fe85c799fb011e09d803f77170f133d14fb27c",
+      "roi": [
+        175,
+        307,
+        200,
+        353
+      ],
+      "roiSha": "7dae7dfd57bfe88c2a470c95d913c2cd685566f42b3a59bc23c8315318008696",
+      "cameraVerifiedByPixels": true,
+      "actualEye": [
+        8792.755,
+        227.23744000000005,
+        1322.9859999999999
+      ],
+      "actualFov": 31,
+      "framebuffer": {
+        "pixel": [
+          170,
+          54,
+          53
+        ],
+        "median": 0,
+        "share25": 1.0
+      },
+      "consecutive": 2,
+      "draw": 7,
+      "row": {
+        "n": 7,
+        "low": true,
+        "detail": false,
+        "rims": 0,
+        "shapeRims": 0,
+        "occupied": [],
+        "stage": null,
+        "t": 13500,
+        "pose": {
+          "mode": "orbit",
+          "eye": [
+            8792.755,
+            227.23744000000005,
+            1322.9859999999999
+          ],
+          "target": [
+            8483.5,
+            21.783999999999992,
+            1918.6
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 18,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 701.8588234316309,
+        "triangles": 347012
+      }
+    },
+    "atlas-base-far-441": {
+      "sha": "7c435298fbb27d22af2d567124c50046987b98ffd52bf5f853a2d7f8b772598e",
+      "roi": [
+        168,
+        293,
+        207,
+        365
+      ],
+      "roiSha": "be217b8420cf4c21252c83f3efd501869e2bef10050e47c86d39f22b29db894a",
+      "cameraVerifiedByPixels": true,
+      "actualEye": [
+        8678,
+        151.00000000000006,
+        1544
+      ],
+      "actualFov": 31,
+      "framebuffer": {
+        "pixel": [
+          86,
+          121,
+          82
+        ],
+        "median": 0,
+        "share25": 1.0
+      },
+      "consecutive": 2,
+      "draw": 9,
+      "row": {
+        "n": 9,
+        "low": true,
+        "detail": false,
+        "rims": 0,
+        "shapeRims": 0,
+        "occupied": [],
+        "stage": null,
+        "t": 17213,
+        "pose": {
+          "mode": "orbit",
+          "eye": [
+            8678,
+            151.00000000000006,
+            1544
+          ],
+          "target": [
+            8483.5,
+            21.783999999999992,
+            1918.6
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 18,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 441.4206436676925,
+        "triangles": 482163
+      }
+    },
+    "atlas-base-approach-317": {
+      "sha": "971864016f9c434f23a94a9e975683d37fd4554f1f5c60ca6ca2972e1dbd7fae",
+      "roi": [
+        161,
+        278,
+        214,
+        377
+      ],
+      "roiSha": "25b3ef3ce9ea376141306567837e7850f362f43a4953b68e30a0d2237df00ede",
+      "cameraVerifiedByPixels": true,
+      "actualEye": [
+        8623.54,
+        114.81952000000003,
+        1648.888
+      ],
+      "actualFov": 31,
+      "framebuffer": {
+        "pixel": [
+          187,
+          193,
+          65
+        ],
+        "median": 0,
+        "share25": 1.0
+      },
+      "consecutive": 2,
+      "draw": 8,
+      "row": {
+        "n": 8,
+        "low": true,
+        "detail": false,
+        "rims": 0,
+        "shapeRims": 0,
+        "occupied": [],
+        "stage": null,
+        "t": 13812,
+        "pose": {
+          "mode": "orbit",
+          "eye": [
+            8623.54,
+            114.81952000000003,
+            1648.888
+          ],
+          "target": [
+            8483.5,
+            21.783999999999992,
+            1918.6
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 18,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 317.822863440739,
+        "triangles": 676083
+      }
+    },
+    "atlas-base-approach-conjunto": {
+      "sha": "43ad1091a9ff5b868b3380a7361f323d70435184f28975d017e625a136972360",
+      "roi": [
+        163,
+        319,
+        213,
+        392
+      ],
+      "roiSha": "57d11ceace8a2ecfc2112fae6ba131b31db91b55cf557ae3b6080a98da3a7306",
+      "cameraVerifiedByPixels": true,
+      "actualEye": [
+        8746.945663649945,
+        134.05826227991835,
+        1819.9867423916696
+      ],
+      "actualFov": 47,
+      "framebuffer": {
+        "pixel": [
+          99,
+          123,
+          100
+        ],
+        "median": 0,
+        "share25": 1.0
+      },
+      "consecutive": 2,
+      "draw": 27,
+      "row": {
+        "n": 27,
+        "low": false,
+        "detail": true,
+        "rims": 0,
+        "shapeRims": 0,
+        "occupied": [
+          "horno"
+        ],
+        "stage": "horno-conjunto",
+        "t": 27442,
+        "pose": {
+          "mode": "orbit",
+          "eye": [
+            8746.945663649945,
+            134.05826227991835,
+            1819.9867423916696
+          ],
+          "target": [
+            8483.493107231294,
+            32.781939982542276,
+            1918.5553923322643
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 47,
+          "targetLift": 29.059999506570875,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 298.96474991663524,
+        "triangles": 2277131
+      }
+    },
+    "atlas-candidate-far-702": {
+      "sha": "9d0c3c5585def4040a77a11d7932e684c3c580c918867538902209d87be31a3d",
+      "roi": [
+        175,
+        307,
+        200,
+        353
+      ],
+      "roiSha": "40799879e9d0ed4d8365d85032740f29b8212e1df97413a72679967984eb1c45",
+      "cameraVerifiedByPixels": true,
+      "actualEye": [
+        8792.755,
+        227.23744000000005,
+        1322.9859999999999
+      ],
+      "actualFov": 31,
+      "framebuffer": {
+        "pixel": [
+          141,
+          124,
+          68
+        ],
+        "median": 0,
+        "share25": 1.0
+      },
+      "consecutive": 2,
+      "draw": 7,
+      "row": {
+        "n": 7,
+        "low": true,
+        "detail": false,
+        "rims": 7,
+        "shapeRims": 7,
+        "occupied": [],
+        "stage": null,
+        "t": 17313,
+        "pose": {
+          "mode": "orbit",
+          "eye": [
+            8792.755,
+            227.23744000000005,
+            1322.9859999999999
+          ],
+          "target": [
+            8483.5,
+            21.783999999999992,
+            1918.6
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 18,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 701.8588234316309,
+        "triangles": 467303
+      }
+    },
+    "atlas-candidate-far-441": {
+      "sha": "951e30e53da02886f91499ee098dc31c8aa97471ae8f81dc68df713ab2c51ff0",
+      "roi": [
+        168,
+        293,
+        207,
+        365
+      ],
+      "roiSha": "0e3e5c44cd83cd353e35837861c2c14c81c8936d1d220395ae8e7c0c18297f36",
+      "cameraVerifiedByPixels": true,
+      "actualEye": [
+        8678,
+        151.00000000000006,
+        1544
+      ],
+      "actualFov": 31,
+      "framebuffer": {
+        "pixel": [
+          182,
+          118,
+          162
+        ],
+        "median": 0,
+        "share25": 1.0
+      },
+      "consecutive": 2,
+      "draw": 9,
+      "row": {
+        "n": 9,
+        "low": true,
+        "detail": false,
+        "rims": 7,
+        "shapeRims": 7,
+        "occupied": [],
+        "stage": null,
+        "t": 18916,
+        "pose": {
+          "mode": "orbit",
+          "eye": [
+            8678,
+            151.00000000000006,
+            1544
+          ],
+          "target": [
+            8483.5,
+            21.783999999999992,
+            1918.6
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 18,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 441.4206436676925,
+        "triangles": 182736
+      }
+    },
+    "atlas-candidate-approach-317": {
+      "sha": "e61b89cfccf053c13a774b4a45acaea11920ccbc944e4f0d0d1df36e7660100a",
+      "roi": [
+        161,
+        278,
+        214,
+        377
+      ],
+      "roiSha": "d2d413e5868e7f019f27833ccd0e63994e11dcfbd3915e96bbdcce1b970cd3e6",
+      "cameraVerifiedByPixels": true,
+      "actualEye": [
+        8623.54,
+        114.81952000000003,
+        1648.888
+      ],
+      "actualFov": 31,
+      "framebuffer": {
+        "pixel": [
+          180,
+          172,
+          109
+        ],
+        "median": 0,
+        "share25": 1.0
+      },
+      "consecutive": 2,
+      "draw": 7,
+      "row": {
+        "n": 7,
+        "low": true,
+        "detail": false,
+        "rims": 7,
+        "shapeRims": 7,
+        "occupied": [],
+        "stage": null,
+        "t": 10399,
+        "pose": {
+          "mode": "orbit",
+          "eye": [
+            8623.54,
+            114.81952000000003,
+            1648.888
+          ],
+          "target": [
+            8483.5,
+            21.783999999999992,
+            1918.6
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 18,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 317.822863440739,
+        "triangles": 182944
+      }
+    },
+    "atlas-candidate-approach-conjunto": {
+      "sha": "5e3c885d5634031d7f38d6cd215930d466cc92b4945b4757a3c66fdceb4b3db7",
+      "roi": [
+        163,
+        319,
+        213,
+        392
+      ],
+      "roiSha": "57d11ceace8a2ecfc2112fae6ba131b31db91b55cf557ae3b6080a98da3a7306",
+      "cameraVerifiedByPixels": true,
+      "actualEye": [
+        8746.945663649945,
+        134.05826227991835,
+        1819.9867423916698
+      ],
+      "actualFov": 47,
+      "framebuffer": {
+        "pixel": [
+          99,
+          115,
+          146
+        ],
+        "median": 0,
+        "share25": 1.0
+      },
+      "consecutive": 2,
+      "draw": 32,
+      "row": {
+        "n": 32,
+        "low": false,
+        "detail": true,
+        "rims": 0,
+        "shapeRims": 7,
+        "occupied": [
+          "horno"
+        ],
+        "stage": "horno-conjunto",
+        "t": 25438,
+        "pose": {
+          "mode": "orbit",
+          "eye": [
+            8746.945663649945,
+            134.05826227991835,
+            1819.9867423916698
+          ],
+          "target": [
+            8483.493107231294,
+            32.781939982542276,
+            1918.5553923322645
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 47,
+          "targetLift": 29.05999950657086,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 298.96474991663524,
+        "triangles": 2275475
+      }
+    },
+    "sim-base-far-702": {
+      "sha": "17fc0a38c947b6f63aa20449d05be00cefe067a90b978b105beb8e3117bd0cb0",
+      "roi": [
+        175,
+        307,
+        200,
+        353
+      ],
+      "roiSha": "7c0efbad042577a9c44fb6e82f288eb2d6da0fd75518486eb8235c6c494949c1",
+      "cameraVerifiedByPixels": true,
+      "actualEye": [
+        8792.755,
+        227.23744000000005,
+        1322.9859999999999
+      ],
+      "actualFov": 31,
+      "framebuffer": {
+        "pixel": [
+          199,
+          170,
+          183
+        ],
+        "median": 0,
+        "share25": 1.0
+      },
+      "consecutive": 2,
+      "draw": 7,
+      "row": {
+        "n": 7,
+        "low": true,
+        "detail": false,
+        "rims": 0,
+        "shapeRims": 0,
+        "occupied": [],
+        "stage": null,
+        "t": 15383,
+        "pose": {
+          "mode": "orbit",
+          "eye": [
+            8792.755,
+            227.23744000000005,
+            1322.9859999999999
+          ],
+          "target": [
+            8483.5,
+            21.783999999999992,
+            1918.6
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 18,
+          "visitPose": false,
+          "untouched": false
+        },
+        "range": 701.8588234316309,
+        "triangles": 364676
+      }
+    },
+    "sim-base-far-441": {
+      "sha": "2b6595b31ce200ce852aac5aa0d5ef43ae2cfabc09d76e4f73e3f0df7a25a72c",
+      "roi": [
+        168,
+        293,
+        207,
+        365
+      ],
+      "roiSha": "be217b8420cf4c21252c83f3efd501869e2bef10050e47c86d39f22b29db894a",
+      "cameraVerifiedByPixels": true,
+      "actualEye": [
+        8678,
+        151.00000000000006,
+        1544
+      ],
+      "actualFov": 31,
+      "framebuffer": {
+        "pixel": [
+          111,
+          70,
+          82
+        ],
+        "median": 0,
+        "share25": 1.0
+      },
+      "consecutive": 2,
+      "draw": 9,
+      "row": {
+        "n": 9,
+        "low": true,
+        "detail": false,
+        "rims": 0,
+        "shapeRims": 0,
+        "occupied": [],
+        "stage": null,
+        "t": 16990,
+        "pose": {
+          "mode": "orbit",
+          "eye": [
+            8678,
+            151.00000000000006,
+            1544
+          ],
+          "target": [
+            8483.5,
+            21.783999999999992,
+            1918.6
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 18,
+          "visitPose": false,
+          "untouched": false
+        },
+        "range": 441.4206436676925,
+        "triangles": 182304
+      }
+    },
+    "sim-base-approach-317": {
+      "sha": "495d1db9448cf7f0f99a561198bd1254e6d237820687429ecf1b3a5b92ef7aa6",
+      "roi": [
+        161,
+        278,
+        214,
+        377
+      ],
+      "roiSha": "d952fc4598dadf2e5cca653f822fed601fcaed24ab2fb36a7d8bd9a72544d138",
+      "cameraVerifiedByPixels": true,
+      "actualEye": [
+        8623.54,
+        114.81952000000003,
+        1648.888
+      ],
+      "actualFov": 31,
+      "framebuffer": {
+        "pixel": [
+          95,
+          135,
+          140
+        ],
+        "median": 0,
+        "share25": 1.0
+      },
+      "consecutive": 2,
+      "draw": 8,
+      "row": {
+        "n": 8,
+        "low": true,
+        "detail": false,
+        "rims": 0,
+        "shapeRims": 0,
+        "occupied": [],
+        "stage": null,
+        "t": 10589,
+        "pose": {
+          "mode": "orbit",
+          "eye": [
+            8623.54,
+            114.81952000000003,
+            1648.888
+          ],
+          "target": [
+            8483.5,
+            21.783999999999992,
+            1918.6
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 18,
+          "visitPose": false,
+          "untouched": false
+        },
+        "range": 317.822863440739,
+        "triangles": 372656
+      }
+    },
+    "sim-base-approach-conjunto": {
+      "sha": "18e9035250c71101f079e2ad625ce7cf09e6262aadf874f942eccdcfede6c278",
+      "roi": [
+        163,
+        319,
+        213,
+        392
+      ],
+      "roiSha": "57d11ceace8a2ecfc2112fae6ba131b31db91b55cf557ae3b6080a98da3a7306",
+      "cameraVerifiedByPixels": true,
+      "actualEye": [
+        8746.945663649945,
+        134.05826227991835,
+        1819.9867423916692
+      ],
+      "actualFov": 47,
+      "framebuffer": {
+        "pixel": [
+          124,
+          74,
+          173
+        ],
+        "median": 0,
+        "share25": 1.0
+      },
+      "consecutive": 2,
+      "draw": 25,
+      "row": {
+        "n": 25,
+        "low": false,
+        "detail": true,
+        "rims": 0,
+        "shapeRims": 0,
+        "occupied": [
+          "horno"
+        ],
+        "stage": "horno-conjunto",
+        "t": 23818,
+        "pose": {
+          "mode": "orbit",
+          "eye": [
+            8746.945663649945,
+            134.05826227991835,
+            1819.9867423916692
+          ],
+          "target": [
+            8483.493107231294,
+            32.781939982542276,
+            1918.5553923322639
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 47,
+          "targetLift": 29.059999506570858,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 298.96474991663524,
+        "triangles": 2274227
+      }
+    },
+    "sim-candidate-far-702": {
+      "sha": "04b850f3894ab7b0f5451dd8a38af9b3cf78ec71a75018db20c91cdc92e483d2",
+      "roi": [
+        175,
+        307,
+        200,
+        353
+      ],
+      "roiSha": "c0ea233d5de42654900aa6dbd683f0a875dd7d7d695b882ee3becb7c5bb3f3b9",
+      "cameraVerifiedByPixels": true,
+      "actualEye": [
+        8792.755,
+        227.23744000000005,
+        1322.9859999999999
+      ],
+      "actualFov": 31,
+      "framebuffer": {
+        "pixel": [
+          201,
+          56,
+          107
+        ],
+        "median": 0,
+        "share25": 1.0
+      },
+      "consecutive": 2,
+      "draw": 7,
+      "row": {
+        "n": 7,
+        "low": true,
+        "detail": false,
+        "rims": 7,
+        "shapeRims": 7,
+        "occupied": [],
+        "stage": null,
+        "t": 17051,
+        "pose": {
+          "mode": "orbit",
+          "eye": [
+            8792.755,
+            227.23744000000005,
+            1322.9859999999999
+          ],
+          "target": [
+            8483.5,
+            21.783999999999992,
+            1918.6
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 18,
+          "visitPose": false,
+          "untouched": false
+        },
+        "range": 701.8588234316309,
+        "triangles": 178954
+      }
+    },
+    "sim-candidate-far-441": {
+      "sha": "ff954aa52fddf26dd336d8f33c574ee313c0e831ac36015585d2ab4be4b95a7a",
+      "roi": [
+        168,
+        293,
+        207,
+        365
+      ],
+      "roiSha": "9a88e07873af2910825acc6e7726cbaa6c40f2c8df6ed41c39222164223bb237",
+      "cameraVerifiedByPixels": true,
+      "actualEye": [
+        8678,
+        151.00000000000006,
+        1544
+      ],
+      "actualFov": 31,
+      "framebuffer": {
+        "pixel": [
+          172,
+          204,
+          63
+        ],
+        "median": 0,
+        "share25": 1.0
+      },
+      "consecutive": 2,
+      "draw": 9,
+      "row": {
+        "n": 9,
+        "low": true,
+        "detail": false,
+        "rims": 7,
+        "shapeRims": 7,
+        "occupied": [],
+        "stage": null,
+        "t": 19538,
+        "pose": {
+          "mode": "orbit",
+          "eye": [
+            8678,
+            151.00000000000006,
+            1544
+          ],
+          "target": [
+            8483.5,
+            21.783999999999992,
+            1918.6
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 18,
+          "visitPose": false,
+          "untouched": false
+        },
+        "range": 441.4206436676925,
+        "triangles": 1068390
+      }
+    },
+    "sim-candidate-approach-317": {
+      "sha": "d3840cdb168f145266c2a17cfa730b9ac6ae0d22358afb660ef0fed6068fb2b2",
+      "roi": [
+        161,
+        278,
+        214,
+        377
+      ],
+      "roiSha": "48fc516322a663bc3f22faac72ee1d1bbc3a78ba1fdd110d691b84e7a29902be",
+      "cameraVerifiedByPixels": true,
+      "actualEye": [
+        8623.54,
+        114.81952000000003,
+        1648.888
+      ],
+      "actualFov": 31,
+      "framebuffer": {
+        "pixel": [
+          122,
+          90,
+          179
+        ],
+        "median": 0,
+        "share25": 1.0
+      },
+      "consecutive": 2,
+      "draw": 7,
+      "row": {
+        "n": 7,
+        "low": true,
+        "detail": false,
+        "rims": 7,
+        "shapeRims": 7,
+        "occupied": [],
+        "stage": null,
+        "t": 10537,
+        "pose": {
+          "mode": "orbit",
+          "eye": [
+            8623.54,
+            114.81952000000003,
+            1648.888
+          ],
+          "target": [
+            8483.5,
+            21.783999999999992,
+            1918.6
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 18,
+          "visitPose": false,
+          "untouched": false
+        },
+        "range": 317.822863440739,
+        "triangles": 182944
+      }
+    },
+    "sim-candidate-approach-conjunto": {
+      "sha": "f3a14f8cc40e4a89f34d806fb51885415c917b58ebcfd35aeff724dd900affa8",
+      "roi": [
+        163,
+        319,
+        213,
+        392
+      ],
+      "roiSha": "57d11ceace8a2ecfc2112fae6ba131b31db91b55cf557ae3b6080a98da3a7306",
+      "cameraVerifiedByPixels": true,
+      "actualEye": [
+        8746.945663649945,
+        134.05826227991835,
+        1819.9867423916698
+      ],
+      "actualFov": 47,
+      "framebuffer": {
+        "pixel": [
+          189,
+          74,
+          57
+        ],
+        "median": 0,
+        "share25": 1.0
+      },
+      "consecutive": 2,
+      "draw": 27,
+      "row": {
+        "n": 27,
+        "low": false,
+        "detail": true,
+        "rims": 0,
+        "shapeRims": 7,
+        "occupied": [
+          "horno"
+        ],
+        "stage": "horno-conjunto",
+        "t": 26487,
+        "pose": {
+          "mode": "orbit",
+          "eye": [
+            8746.945663649945,
+            134.05826227991835,
+            1819.9867423916698
+          ],
+          "target": [
+            8483.493107231294,
+            32.781939982542276,
+            1918.5553923322645
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 47,
+          "targetLift": 29.05999950657086,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 298.96474991663524,
+        "triangles": 2276435
+      }
+    }
+  },
+  "plans": {
+    "atlas": {
+      "jsURLs": 159,
+      "sameRequests": true,
+      "nativeMounts": 0
+    },
+    "sim": {
+      "jsURLs": 159,
+      "sameRequests": true,
+      "nativeMounts": 0
+    }
+  },
+  "joint": {
+    "atlas": {
+      "2d-all": {
+        "ok": true,
+        "error": null,
+        "steps": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-portada-sur",
+            "engine": "2d",
+            "triangles": null
+          },
+          {
+            "place": "diana",
+            "stop": "diana-conjunto",
+            "engine": "2d",
+            "triangles": null
+          },
+          {
+            "place": "castle",
+            "stop": "san-fernando",
+            "engine": "2d",
+            "triangles": null
+          },
+          {
+            "place": "theatre",
+            "stop": "teatro-orchestra",
+            "engine": "2d",
+            "triangles": null
+          },
+          {
+            "place": "horno",
+            "stop": "horno-puente51",
+            "engine": "2d",
+            "triangles": null
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-acceso",
+            "engine": "2d",
+            "triangles": null
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "ceacv",
+            "engine": "2d",
+            "triangles": null
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "estany",
+            "engine": "2d",
+            "triangles": null
+          }
+        ],
+        "blockedHosts": [],
+        "errors": [],
+        "missing": [],
+        "observed": {}
+      },
+      "webgl2-first": {
+        "ok": true,
+        "error": null,
+        "steps": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-portada-sur",
+            "engine": "webgl2",
+            "triangles": 774952
+          },
+          {
+            "place": "diana",
+            "stop": "diana-conjunto",
+            "engine": "webgl2",
+            "triangles": 2354315
+          },
+          {
+            "place": "castle",
+            "stop": "san-fernando",
+            "engine": "webgl2",
+            "triangles": 1863328
+          },
+          {
+            "place": "theatre",
+            "stop": "teatro-orchestra",
+            "engine": "webgl2",
+            "triangles": 1525279,
+            "eraRestored": true
+          }
+        ],
+        "blockedHosts": [],
+        "errors": [],
+        "missing": [],
+        "observed": {}
+      },
+      "webgl2-last": {
+        "ok": true,
+        "error": null,
+        "steps": [
+          {
+            "place": "theatre",
+            "stop": "teatro-orchestra",
+            "engine": "webgl2",
+            "triangles": 1115483,
+            "eraRestored": true
+          },
+          {
+            "place": "horno",
+            "stop": "horno-puente51",
+            "engine": "webgl2",
+            "triangles": 1738235
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-acceso",
+            "engine": "webgl2",
+            "triangles": 472350
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "ceacv",
+            "engine": "webgl2",
+            "triangles": 1218560
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "estany",
+            "engine": "webgl2",
+            "triangles": 1218560
+          }
+        ],
+        "blockedHosts": [],
+        "errors": [],
+        "missing": [],
+        "observed": {}
+      }
+    },
+    "sim": {
+      "2d-all": {
+        "ok": true,
+        "error": null,
+        "steps": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-portada-sur",
+            "engine": "2d",
+            "triangles": null
+          },
+          {
+            "place": "diana",
+            "stop": "diana-conjunto",
+            "engine": "2d",
+            "triangles": null
+          },
+          {
+            "place": "castle",
+            "stop": "san-fernando",
+            "engine": "2d",
+            "triangles": null
+          },
+          {
+            "place": "theatre",
+            "stop": "teatro-orchestra",
+            "engine": "2d",
+            "triangles": null
+          },
+          {
+            "place": "horno",
+            "stop": "horno-puente51",
+            "engine": "2d",
+            "triangles": null
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-acceso",
+            "engine": "2d",
+            "triangles": null
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "ceacv",
+            "engine": "2d",
+            "triangles": null
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "estany",
+            "engine": "2d",
+            "triangles": null
+          }
+        ],
+        "blockedHosts": [],
+        "errors": [],
+        "missing": [],
+        "observed": {}
+      },
+      "webgl2-first": {
+        "ok": true,
+        "error": null,
+        "steps": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-portada-sur",
+            "engine": "webgl2",
+            "triangles": 2051071
+          },
+          {
+            "place": "diana",
+            "stop": "diana-conjunto",
+            "engine": "webgl2",
+            "triangles": 2241117
+          },
+          {
+            "place": "castle",
+            "stop": "san-fernando",
+            "engine": "webgl2",
+            "triangles": 1412936
+          },
+          {
+            "place": "theatre",
+            "stop": "teatro-orchestra",
+            "engine": "webgl2",
+            "triangles": 1518055,
+            "eraRestored": true
+          }
+        ],
+        "blockedHosts": [],
+        "errors": [],
+        "missing": [],
+        "observed": {}
+      },
+      "webgl2-last": {
+        "ok": true,
+        "error": null,
+        "steps": [
+          {
+            "place": "theatre",
+            "stop": "teatro-orchestra",
+            "engine": "webgl2",
+            "triangles": 837607,
+            "eraRestored": true
+          },
+          {
+            "place": "horno",
+            "stop": "horno-puente51",
+            "engine": "webgl2",
+            "triangles": 458078
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-acceso",
+            "engine": "webgl2",
+            "triangles": 965557
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "ceacv",
+            "engine": "webgl2",
+            "triangles": 842575
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "estany",
+            "engine": "webgl2",
+            "triangles": 845023
+          }
+        ],
+        "blockedHosts": [],
+        "errors": [],
+        "missing": [],
+        "observed": {}
+      }
+    }
+  }
+}

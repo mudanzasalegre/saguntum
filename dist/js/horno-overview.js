@@ -62,6 +62,16 @@ export function hornoOverview({place,heightAt,maskRing,frame}){
  }
  mount(new THREE.BoxGeometry(1,1,1),'Celosía y skip abierto · silueta',0x667678,beams);
  mount(new THREE.CylinderGeometry(.5,.5,1,6),'Tubos pantalón y purgas · silueta',0x979e9d,ducts);
+ // Carry the near model's maintenance tiers through the distant hand-off.
+ // Visible envelope only; no detailed rails or walk surface.
+ const lips=[[10.4,6.0440625],[13.3,5.73224649],[16.4,5.37195008],[19.5,5.35],[22.2,5.35],[24.9,5.35],[28.4,5.65]];
+ const rimProfile=[[.35,-.5],[1,-.5],[1,.5],[.35,.5],[.35,-.5]];
+ const rims=new THREE.InstancedMesh(new THREE.LatheGeometry(
+  rimProfile.map(([r,y])=>new THREE.Vector2(r,y)),12),material(0x788081),lips.length);
+ rims.name='Cantos de las pasarelas · silueta';
+ lips.forEach(([y,r],i)=>rims.setMatrixAt(i,new THREE.Matrix4()
+  .makeScale(r,y===24.9?.24:.08,r).setPosition(0,y-.045,0)));
+ rims.computeBoundingSphere();group.add(rims);
  // The detail constructor rotates in the older drawing grid before
  // projecting to UTM. Register the extended skip in that exact local
  // frame as well, or the end of the incline slides sideways.
