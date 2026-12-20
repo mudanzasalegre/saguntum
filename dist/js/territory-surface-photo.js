@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {naturalMix,terrainTint} from './atlas-appearance.js';
 import {urbanLighting,urbanBuildingsVisible} from './territory-urban-sky.js';
-import {sectorSheets,visitSheets} from './sector-sheets.js';
+import {sectorSheets,visitSheets,landscapeSheets} from './sector-sheets.js';
 
 // A four-slot photographic atlas in local ETRS89 metres. A second, smaller
 // atlas carries ground colour under buildings (RGB) and mapped land use (A).
@@ -17,6 +17,7 @@ const cell=256;
 const absent=-100000;
 const uniforms={
   uSectorPhoto:{value:null},uSectorUV:{value:new T.Vector4()},uSectorGain:{value:0},uVisitSoil:{value:0},
+  uVisitGrain:{value:new T.Vector4(.69,0,.31,3.2)},uVisitTone:{value:new T.Vector4(1,1,1,.021)},
   uSurfacePhoto:{value:null},uSurfaceLand:{value:null},uSurfaceGain:{value:0},
   uSurfaceWindow:{value:new T.Vector2()},uSurfaceTexels:{value:2048},
   uSurfaceCells:{value:Array.from({length:4},()=>new T.Vector2(absent,absent))}
@@ -52,6 +53,7 @@ const sampling=`
 uniform sampler2D uSectorPhoto;
 uniform vec4 uSectorUV;
 uniform float uSectorGain,uVisitSoil;
+uniform vec4 uVisitGrain,uVisitTone;
 vec4 sectorPixel(vec2 p,vec2 dx,vec2 dy){
   if(uSectorGain<=.001)return vec4(0.);
   vec2 uv=(p-uSectorUV.xy)*uSectorUV.zw;
@@ -228,19 +230,20 @@ export function addSurfaceGround(shader,atlasFrame=null){
     }
     if(uSectorGain>.001){
       vec4 sectorDetail=sectorPixel(vTerritory,groundDx,groundDy);
-      vec3 localColour=sectorDetail.rgb;
+      vec3 localColour=sectorDetail.rgb*uVisitTone.rgb;
       // These small ICV plates cover dry hillside and field margins. The
       // photo fixes their colour. Reapply the scanned soil/gravel grain at
       // street scale after sampling, without painting over paths or roofs.
       float weight=sectorDetail.a*sectorGround*uVisitSoil*uSurfaceGrainsReady*
         (1.-smoothstep(.028,.16,max(length(groundDx),length(groundDy))));
       if(weight>.001){
-        vec2 st=vTerritory/3.2;
-        vec3 mixSoil=vec3(.69,0.,.31);
-        float tone=dot(textureGrad(uGrainTone,st,groundDx/3.2,groundDy/3.2).rgb,mixSoil)-.5;
-        float relief=dot(textureGrad(uSurfaceGrains,st,groundDx/3.2,groundDy/3.2).rgb,mixSoil)-.5;
+        float span=uVisitGrain.w;
+        vec2 st=vTerritory/span;
+        vec3 mixSoil=uVisitGrain.xyz;
+        float tone=dot(textureGrad(uGrainTone,st,groundDx/span,groundDy/span).rgb,mixSoil)-.5;
+        float relief=dot(textureGrad(uSurfaceGrains,st,groundDx/span,groundDy/span).rgb,mixSoil)-.5;
         localColour*=1.+(.96*tone+.36*relief)*weight;
-        surfaceDeltaHeight=mix(surfaceDeltaHeight,.021*relief,weight);
+        surfaceDeltaHeight=mix(surfaceDeltaHeight,uVisitTone.w*relief,weight);
       }
       ${atlasFrame?terrainGrade.replaceAll('diffuseColor.rgb','localColour'):''}
       diffuseColor.rgb=mix(diffuseColor.rgb,localColour,sectorDetail.a*sectorGround*.87);
@@ -287,7 +290,18 @@ async function decodeBitmap(blob,maxSize,signal){
 
 // One detailed ICV sheet at a time, even while crossing from one area to the
 // next. Check ownership on completion so an earlier decode cannot win a race.
-const surfaceSheets={...sectorSheets,...visitSheets};
+// Channels in the existing scanned height/tone textures are dry soil,
+// coastal sand and alluvial gravel. The last component is the scale in m.
+// Use one close-up sampler per plate on both graphics backends.
+export function sheetGround(name){
+  if(!landscapeSheets[name])return {grain:[.69,0,.31,3.2],tone:[1,1,1,.021],active:visitSheets[name]?1:0};
+  if(name.startsWith('marjal-'))
+    return {grain:[.86,.04,.10,2.38],tone:[1.23,1.30,1.04,.023],active:1};
+  if(name==='palancia-restinga'||name==='passeig-casablanca')
+    return {grain:[.11,.22,.67,2.21],tone:[1.12,1.072,.98,.031],active:1};
+  return {grain:[.09,.72,.19,1.94],tone:[1.22,1.137,1.018,.019],active:1};
+}
+const surfaceSheets={...sectorSheets,...visitSheets,...landscapeSheets};
 const locations=Object.entries(surfaceSheets);
 export function nearestSheet(x,z,range){
   if(range>=420)return null;
@@ -306,7 +320,10 @@ function sheetStream(anisotropy){
     const key=nearestSheet(x,z,range);
     if(key!==requested){
       requested=key;sectorName=null;
-      uniforms.uVisitSoil.value=visitSheets[key]?1:0;
+      const ground=sheetGround(key);
+      uniforms.uVisitSoil.value=ground.active;
+      uniforms.uVisitGrain.value.fromArray(ground.grain);
+      uniforms.uVisitTone.value.fromArray(ground.tone);
       const ticket=++serial;
       uniforms.uSectorPhoto.value?.dispose();
       uniforms.uSectorPhoto.value=null;
@@ -379,12 +396,20 @@ export async function openSurfacePhotography(renderer,signal){
   }
   function allocate(){
     if(photo)return;
-    const issued=++generation;
+    loadGrains();
     photo=canvasTexture(slotPx*2,false,anisotropy);
     land=canvasTexture(256,true,Math.min(anisotropy,4));
     uniforms.uSurfacePhoto.value=photo.texture;
     uniforms.uSurfaceLand.value=land.texture;
     uniforms.uSurfaceTexels.value=slotPx*2;
+  }
+  // Reeds, the Almenara site and three boardwalks extend beyond the
+  // 512 m survey. Load only the two reusable grain maps in these places.
+  let grainPending=false;
+  function loadGrains(){
+    if(grainPending)return;
+    grainPending=true;
+    const issued=++generation;
     const loader=new T.TextureLoader();
     for(const [file,uniform] of [['grains.png',grains.uSurfaceGrains],['grain-tone.png',grains.uGrainTone]]){
       loader.load(origin+file,texture=>{
@@ -448,7 +473,7 @@ export async function openSurfacePhotography(renderer,signal){
     sheets.clear();residentSheets=0;visibleCount=0;sourceSpacings=[];uniforms.uSurfaceGain.value=0;
   }
   function releaseAtlas(){
-    generation++;
+    generation++;grainPending=false;
     for(const atlas of [photo,land])if(atlas){
       atlas.texture.dispose();atlas.ctx.canvas.width=atlas.ctx.canvas.height=1;
     }
@@ -461,7 +486,7 @@ export async function openSurfacePhotography(renderer,signal){
     painted.fill(null);refreshBudget();photo=land=null;
   }
   function idle(){
-    if(!photo)return;
+    if(!photo&&!grainPending)return;
     if(!idleSince)idleSince=performance.now();
     if(performance.now()-idleSince>12000)releaseAtlas();
   }
@@ -483,7 +508,12 @@ export async function openSurfacePhotography(renderer,signal){
     visibleCount=visible.length;
     for(const c of visible)wanted.set(c.key,catalog[c.key]);
     for(const [key,entry] of sheets)if(!wanted.has(key)){close(entry);sheets.delete(key);}
-    if(!visible.length){residentSheets=0;sourceSpacings=[];uniforms.uSurfaceGain.value=0;idle();return false;}
+    if(!visible.length){
+      residentSheets=0;sourceSpacings=[];uniforms.uSurfaceGain.value=0;
+      if(uniforms.uVisitSoil.value){idleSince=0;loadGrains();}
+      else idle();
+      return false;
+    }
     idleSince=0;
     allocate();
     uniforms.uSurfaceWindow.value.set(gx*cell,gz*cell);
