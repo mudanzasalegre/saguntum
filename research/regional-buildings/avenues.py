@@ -28,7 +28,7 @@ import golas
 import palancia
 from coastal_edges import signed_spacing, margins
 from coastal_marsh import corner, south_bays, corint_paving, corner_furniture, marsh
-from courtyards import pack_water
+from courtyards import pack_water, private_edges, fences
 
 STEP = 160
 DEST = TERRITORY / 'streets'
@@ -53,6 +53,7 @@ PROFILES = {
     'palos': (3.82, 9.85, 'disc', 28, 'small', 0),
     'major': (1.66, 4.12, 'lantern', 19, '', 0),
     'gilet': (3.31, 6.16, 'disc', 27, '', 0),
+    'agermanats': (5.15, 11.74, 'high', 28, '', 2),
     'palmosa': (3.78, 7.72, 'elbow', 30, 'plane', 0),
     'moreries': (3.4, 7.7, 'high', 32, 'small', 0),
     'nou': (5.71, 10.67, 'double', 27, 'palm', 2),
@@ -90,7 +91,7 @@ NAMES = {
     'Avinguda dels Sants de la Pedra': 'sants', 'Avinguda Sants de la Pedra': 'sants',
     'Carrer de Gilet': 'gilet', 'Carrer Major': 'major', 'Carrer dels Cavallers': 'major',
     'Carrer Gilet': 'gilet', 'Carrer José Lerma': 'major',
-    'Avinguda de Palmosa': 'palmosa', 'Avinguda Agermanats': 'palmosa',
+    'Avinguda de Palmosa': 'palmosa', 'Avinguda Agermanats': 'agermanats',
     'Avinguda de Montiber': 'palmosa', 'Avinguda de les Moreries': 'moreries',
     "Avinguda del Nou d'Octubre": 'nou', 'Avinguda del Camp de Morvedre': 'camp',
     'Carrer de Teodoro Llorente': 'llorente', 'Carrer de Luis Cendoya': 'cendoya',
@@ -359,6 +360,8 @@ def between_lanes(rows, axes):
 def build_surfaces(rows, walls, plans, terrain, other):
     axes = sh.STRtree([r.line for r in rows])
     beds = between_lanes(rows, axes)
+    if any(r.style == 'agermanats' for r in rows):
+        beds['agermanats'] = palancia.median()
     carriage = union([r.cover(r.car) for r in rows])
     # Between the bridges, the river walk is aligned with the raised cycle
     # track, not with the tangent of the traffic lanes further inland.
@@ -435,6 +438,10 @@ def build_surfaces(rows, walls, plans, terrain, other):
     flats = clean(land.difference(union([*beds.values(),circles])))
     verge = clean(land.intersection(circles))
     layers = {'kerb':kerbs, 'shingle':verge}
+    piruli = Point(*palancia.ISLANDS[-1][0]).buffer(14.69,quad_segs=16)
+    if verge.intersects(piruli):
+        layers['rose'] = clean(verge.intersection(piruli))
+        layers['shingle'] = clean(verge.difference(piruli))
     if not promenade.is_empty:
         path = rect(*gal(0,1.35),393,3.075)
         branches = [rect(*gal(u,1.37),3.49,28.3) for u in [-174.6,-124.6,-74.7,-32.6,32.4,95.83,163.36,230.45]]
@@ -471,6 +478,7 @@ def build_surfaces(rows, walls, plans, terrain, other):
     layers['slab'] = clean(flats.difference(walk))
     if has_corint:
         corint_paving(layers,clean,union)
+    palancia.agermanats(beds,layers,clean,union)
     return axes, layers, crosses, beds, local_walls, riverside
 
 
@@ -749,7 +757,7 @@ class Furniture:
                 if row.style == 'cigne' and row.road.get('oneway'):
                     light = 'globe' if row.sign>0 else 'coast'
                     sides = [1]
-                if row.style == 'pais' and row.road.get('oneway'):
+                if row.style in ('pais','agermanats') and row.road.get('oneway'):
                     sides = [1]
                 if row.style == 'europa':
                     sides = [row.sign]
@@ -851,6 +859,8 @@ class Furniture:
                             continue
                         offset = .966 if row.style == 'italia' else self.edge(row,s)-1.12
                         x,z,a = row.coords(t,s*offset)
+                        if row.style=='agermanats' and (z<-1570 or z>-1254):
+                            continue
                         if row.style=='roda' and s*math.cos(a)<0 and (x>3980 or x<3880):
                             continue
                         hull = rect(x,z,a,4.52,2.0)
@@ -982,9 +992,10 @@ def survey(region, area, roads, objects, terrain, plans):
     sh.prepare(nearby)
     local = [r for r in roads if r['id'] not in touched and sh.intersects_xy(nearby,*r['points'][0])]
     walls, high = parcels(area)
+    limits, pools = private_edges(region)
     align(rows, sh.STRtree(walls), walls)
     print(region, len(rows), 'sections',len(walls),'parcels')
-    axes, layers, junctions, beds, blocks, riverside = build_surfaces(rows, walls, plans, terrain, local)
+    axes, layers, junctions, beds, blocks, riverside = build_surfaces(rows, walls+limits, plans, terrain, local)
     ground = union(layers[s] for s in ('asphalt','sett','ashlar'))
     flat = union(layers[s] for s in ('slab','cream','apricot','dust'))
     planted = union(layers[s] for s in ('earth','garden'))
@@ -998,12 +1009,14 @@ def survey(region, area, roads, objects, terrain, plans):
     fixture = Furniture(blocks,objects,ground,flat,planted,ramps,junctions)
     if region=='sagunto':
         palancia.rails(fixture)
+        palancia.trees(fixture)
     fixture.river(riverside)
     signed_spacing(fixture,rows)
     items = fixture.along(rows, sh.STRtree(high))
     if region=='puerto':
         fixture.fornas()
-    margins(fixture,rows,local,walls,plans,rect)
+    fences(region,fixture,walls,pools,rect)
+    margins(fixture,rows,local,walls+limits+list(pools.geometries),plans,rect)
     if region=='sagunto':
         cavallers.edging(layers,items,clean,rows,union)
         placa_arse.draw(layers,items,blocks,plans,clean,union)

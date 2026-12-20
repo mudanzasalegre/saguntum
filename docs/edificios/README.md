@@ -2,7 +2,7 @@
 
 [Explorar el Atlas](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) · [Entrar en el Simulador](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador) · [Guía ligera](https://saguntum-atlas-3d.monmode.chatgpt.site/?vista=ligera#sector/ciudad-dormida)
 
-**Sectores** abre 41 vistas de detalle en los seis ámbitos del Atlas. Pulsa **Cerca** para ver la fachada, **Aérea** para leer la manzana y **Foto** para comparar con la ortofoto del ICV. El círculo sitúa el punto de interés y el norte queda arriba. El enlace entre Atlas y Simulador conserva el lugar y la cámara elegida. La **Cuadrícula** permite abrir cualquiera de los 501 sectores del Simulador por su posición o su código.
+**Sectores** abre 42 vistas de detalle en los seis ámbitos del Atlas. Pulsa **Cerca** para ver la fachada, **Aérea** para leer la manzana y **Foto** para comparar con la ortofoto del ICV. El círculo sitúa el punto de interés y el norte queda arriba. El enlace entre Atlas y Simulador conserva el lugar y la cámara elegida. La **Cuadrícula** permite abrir cualquiera de los 501 sectores del Simulador por su posición o su código.
 
 En un teléfono, la guía ligera ofrece los mismos 41 recortes y acceso a los dos visores. El [modo plano](https://saguntum-atlas-3d.monmode.chatgpt.site/?vista=plano#sector/la-gola) alterna detalle y fotografía completa. La portada sigue en [`#atlas`](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas). Los enlaces a monumentos, paradas y regiones conservan su formato.
 

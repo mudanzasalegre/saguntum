@@ -29,3 +29,24 @@ Las orillas se han trazado a mano en la [ortofoto ICV de 2025](https://terramapa
 La superficie dibujada en cada tramo es de 2.248 m² en Quartell y 1.475 m² en Queralt en la proyección ETRS89 / UTM 30N. La cota del agua y la profundidad solo sirven para representar el canal. El recorte de cada triángulo se limita al interior de sus orillas. El modelo de elevaciones, la red de itinerarios y los permisos de paso conservan sus datos.
 
 En el Simulador se eliminaron solapes de aceras, bordillos y asfalto que caían dentro del cauce. La [comprobación geográfica](../../../research/regional-buildings/check_golas.py) lee los datos distribuidos con el Atlas y el Simulador. La [prueba de las dos mallas](../../../research/test-coastal-location.mjs) comprueba la cobertura de agua, el ajuste del tablero, los seis alzados de Moncofa, las cámaras a pie y la conservación del detalle cercano en el móvil.
+
+### Entre el puente y el Pirulí
+
+| [Río urbano](https://saguntum-atlas-3d.monmode.chatgpt.site/#rio-palancia/urbano) | [Los puentes en el Simulador](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/rio-palancia/puentes) |
+| --- | --- |
+| ![Puente de Bru i Vidal y la pasarela a su lado](bru.jpg) | ![Vista interior de la pasarela metálica de Bru i Vidal](pasarela-bru.jpg) |
+| ![Puente de Emili Llueca con carril ciclista en color salmón](llueca.jpg) | ![Franja de madera y defensas del puente de Canet](canet.jpg) |
+| ![Mediana con rejilla en el paso de Sant Cristòfol](arquet.jpg) | ![Rodamilans, un frente de garajes y ladrillo junto al río](rodamilans.jpg) |
+| ![La escuela de Blasco Estellés y sus viseras azules](blasco.jpg) | ![El paseo de Agermanats con el castillo al fondo](agermanats.jpg) |
+
+En la margen de Sagunto se puede seguir la acera de Sants de la Pedra, llegar a los puentes y reconocer los bajos de Rodamilans. En la otra orilla se distinguen la pequeña escuela de Blasco Estellés, el polideportivo, el Trinquet, la Alquería del Agua Fresca y Sant Cristòfol. En la [vista del paisaje](https://saguntum-atlas-3d.monmode.chatgpt.site/#rio-palancia) se usan los mismos modelos que en el barrio.
+
+La pasarela de Torres Torres lleva hasta el Pirulí. Desde allí, en [Agermanats](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/agermanats), se ven los dos accesos peatonales al centro de la rotonda, los bancos, los focos y las cuatro caras del obelisco. Hacia el este, la fachada curva se abre bajo una pérgola y las terrazas bajan de altura hacia el río. Al girar se ven las torres con balcones oscuros y paños de color. La [aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/agermanats/aerea) permite distinguir el paseo central y los patios. También se puede recorrer en el [Simulador](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/agermanats).
+
+| Pirulí y esquina curva | Inscripción de levante y torres de poniente |
+| --- | --- |
+| ![Obelisco desde la salida del puente peatonal](piruli.jpg) | ![El obelisco ante las torres de terrazas con paneles](millau.jpg) |
+
+Las formas de las letras y los símbolos son esquemas para ver de cerca. La ubicación de la placa y las caras del obelisco se contrastaron con el [itinerario de Bru i Vidal](https://aytosagunto.es/media/qgoaaz1y/folleto-ruta-bru-vidal.pdf#page=2), la [ficha de Endrets](https://www.endrets.cat/indrets/camp-de-morvedre/sagunt/obelisc/4294) y [dos vistas publicadas del obelisco](https://pampeandoytangueando.com/caleidoscopio/saguntum-sagunto-sagunt/). La altura de unos 21 m, la inclinación, los colores y los detalles de balcones y cierres se estiman a partir de [las vistas de calle](../recorrido-sagunto.md#comprobaciones-adicionales-en-las-dos-orillas-del-palancia). La planta sigue la [ortofoto ICV de 2025](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A25830&BBOX=732830%2C4396123%2C733106%2C4396330&WIDTH=920&HEIGHT=690&LAYERS=2025PVAL0015_RGB&STYLES=&FORMAT=image%2Fjpeg) y las parcelas 3064201YJ3936S y 3164401YJ3936S de la Dirección General del Catastro.
+
+El [control de Agermanats](../../../research/test-agermanats.mjs) compara las 58 partes sustituidas, los pasos entre jardineras, la caída de los forjados y los huecos de los patios al proyectar las dos escenas. La [prueba de los puentes](../../../research/test-palancia-bridges.mjs) compara el suelo por el que avanzan los peatones y los vehículos con las caras reales del tablero. Los muros se ajustan a la coronación de la ribera sin elevar la senda que pasa por debajo. El dibujo de los apoyos y las alturas entre las dos orillas son aproximaciones para la visita virtual.

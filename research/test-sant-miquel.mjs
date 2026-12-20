@@ -18,7 +18,7 @@ const streetRows=file('territory/b/7_-2').buildings.filter(sameParcel);
 assert.equal(atlasRows.length,1);
 assert.equal(streetRows.length,1);
 assert.equal(sectors.filter(s=>s.id==='carrer-major').length,1);
-assert.equal(sectors.length,41);
+assert.equal(sectors.length,42);
 assert.equal(atlasPlaceIds.length,37);
 assert.ok(!atlasPlaceIds.some(id=>/miquel|miguel/.test(id)));
 assert.equal(readSector('#sector/santa-anna/oeste'),null);

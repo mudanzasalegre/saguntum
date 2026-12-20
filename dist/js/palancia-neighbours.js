@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {infantSchoolParts,createInfantSchool} from './sagunto-blasco.js';
+import {agermanatsParts,createAgermanats} from './sagunto-agermanats.js';
 import {createNorthVisit} from './sagunto-north-visits.js';
 import {marigilParts,createMarigil} from './sagunto-marigil.js';
 import {santMiquelPart,createSantMiquel} from './sagunto-sant-miquel.js';
@@ -23,8 +24,8 @@ export function palanciaNeighbours({northVisits,project,projectUtm,heightAt,rend
   }
  }
  const options={projectUtm,heightAt,compact};
- buildings.add(createMarigil(options),createSantMiquel(options),createInfantSchool(options));
- for(const k of infantSchoolParts)parts.add(k);
+ buildings.add(createMarigil(options),createSantMiquel(options),createInfantSchool(options),createAgermanats(options));
+ for(const k of [...infantSchoolParts,...agermanatsParts])parts.add(k);
  for(const k of marigilParts)parts.add(k);
  parts.add(santMiquelPart);
  return {buildings,monuments,parts};

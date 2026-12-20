@@ -98,11 +98,9 @@ def rails(fixture):
             fixture.block('rail',x,z,.35)
     for i,((x,z),_,r) in enumerate(ISLANDS):
         if i==4:
-            for j in range(24):
-                t=j*math.pi/12
-                fixture.items.append(('roundBush',x+(r-1.11)*math.cos(t),z+(r-1.11)*math.sin(t),t))
+            # Keep the axial paths through the planted crown clear.
             for j in range(8):
-                t=j*math.pi/4
+                t=(j+.5)*math.pi/4-.212
                 fixture.items.append(('light-disc',x+(r-2.9)*math.cos(t),z+(r-2.9)*math.sin(t),t))
         elif i==0:
             # Four radial flower beds and a low planted perimeter.
@@ -115,3 +113,56 @@ def rails(fixture):
             for j in range(11 if i==1 else 6):
                 a=j*2*math.pi/(11 if i==1 else 6)
                 fixture.items.append(('roundBush',x+r*.62*math.cos(a),z+r*.62*math.sin(a),a))
+
+
+# The cadastral median is almost 24 m wide. The pink promenade and
+# the unpaved strip along it have a different alignment from the road.
+# West of the school a kink joins the footway at the railway end.
+WALK = [(2913.9,-1577.85),(2930.56,-1579.38),(2931.85,-1565.5),
+        (2943.91,-1444.02),(2956.64,-1315.34),(2961.42,-1267.42),(2963.68,-1244.63)]
+RED = [(2913.9,-1577.85),(2931.01,-1579.46),(2931.6,-1570.68),
+       (2925.1,-1570.22),(2937.67,-1443.3),(2950.61,-1314.78),(2955.41,-1266.76),
+       (2961.7,-1267.45),(2963.68,-1244.63)]
+CROSS = [[(2931.67,-1566.42),(2950.91,-1568.13)],[(2927.48,-1442.62),(2962.31,-1445.49)],
+         [(2940.17,-1313.8),(2974.63,-1316.83)],[(2944.86,-1265.77),(2979.21,-1269.38)]]
+def median():
+    return LineString(WALK[1:]).buffer(11.62,cap_style=2,join_style=2)
+
+
+def agermanats(beds,layers,clean,union):
+    # The short walk to the footbridge has a separate path and a planting
+    # bed to either side. Never replace a marked crossing or the road.
+    core=beds.pop('agermanats',None)
+    if core is None:
+        return
+    paths=union([LineString(row).buffer(2.03,quad_segs=3,join_style=2) for row in [RED]+CROSS])
+    red=clean(core.intersection(paths))
+    main=LineString(WALK[1:]).buffer(1.71,cap_style=2,join_style=2)
+    sand=clean(core.intersection(main.difference(paths)))
+    # Double edge of clipped hedge along the west promenade.
+    belt=LineString(RED[3:7]).buffer(3.82,cap_style=2)
+    planted=clean(core.intersection(belt.difference(union([paths,main]))))
+    field=clean(core.difference(union([red,sand,planted])))
+    layers['rose']=union([layers.get('rose',Polygon()),red])
+    layers['cream']=union([layers['cream'],sand])
+    layers['garden']=union([layers['garden'],planted])
+    layers['earth']=union([layers['earth'],field])
+
+
+def trees(fixture):
+    for i,(p,q) in enumerate(zip(WALK[2:],WALK[3:])):
+        line=LineString([p,q])
+        theta=math.atan2(q[1]-p[1],q[0]-p[0])
+        def offset(t,r,a=0):
+            pt=line.interpolate(t)
+            return pt.x+math.sin(theta)*r,pt.y-math.cos(theta)*r,theta+a
+        for j in range(5,round(line.length)-3,8):
+            for r in [2.83,8.37]:
+                fixture.put('plane' if j%3==0 else 'small',offset(j,r),.54,5.17,True)
+            if j%3==1:
+                fixture.put('light-disc',offset(j,-3.18,-math.pi*.5),.13,18.75,True)
+            if j%3==2:
+                fixture.put('bench',offset(j,4.94,math.pi*.5),.81,16,True)
+        for t in range(4,round(line.length)-2,3):
+            for r in ([-9.16,-3.10] if i<3 else [-7.3,6.36]):
+                fixture.put('hedge',offset(t,r),.342,2.025,True)

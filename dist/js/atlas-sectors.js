@@ -51,6 +51,7 @@ const views=[
   ['sagunto','pais-valencia','Avinguda del País Valencià','El eje de la estación tiene dos calzadas. Fíjate en las diferencias entre el frente de viviendas y el lado del ferrocarril.',[4088.3,-631,5.1,5.93,-20.4,3.04,59]],
   ['sagunto','sants-pedra','Sants de la Pedra','Las casas solo ocupan una orilla de la avenida. Al otro lado, el paseo sigue el cauce y conecta con el puente.',[3567,-1019.1,3.9,27,8.8,3.7,61]],
   ['sagunto','cavallers','Carrer dels Cavallers','Busca los arcos de Capellà Pallarés frente a los ventanales de la plaza. El granito marca el centro de la calle y el rodeno llega hasta las puertas.',[3286.1,-705.36,2.35,13,0.4,2.28,64]],
+  ['sagunto','agermanats','Avinguda Agermanats','Al salir de la pasarela, el Pirulí señala la otra orilla del Palancia. La cristalera curva de las terrazas sigue la rotonda. Enfrente se alternan los paños de color.',[2966.12,-1226.25,9.42,-10.29,21.83,2.4,57],[2966.12,-1240.25,6.1,-44,124,94,50]],
   ['sagunto','palmosa','Avinguda de Palmosa','En la orilla norte del Palancia hay patios más amplios y calles que se abren a parcelas sin edificar.',[3845.7,-1370.4,4.1,27,13.1,5,60]],
   ['puerto','nou-octubre','Avinguda del Nou d’Octubre','El eje del Puerto atraviesa barrios de distinta altura. Mira los chaflanes y la continuidad de los locales a ras de calle.',[8007.4,1167.2,5,-20.3,-13.1,3,61]],
   ['puerto','camp-morvedre','Camp de Morvedre','Los doce arcos del Fornàs escalonan la entrada a la tribuna. Al subir se distinguen los graderíos, el césped y el paso hacia Sagasta.',[8675.32,1104.32,4.72,-18.755,.85,2.62,58],[8705.54,1062.17,2,-61,106,166,49]],
@@ -109,5 +110,19 @@ export function sectorPose(view,T,convert,heightAt,aspect,screenHeight=900){
   // building on the opposite side. Aerial poses have no such obstruction.
   const k=Math.max(0,1-aspect);
   if(view.aerial)position.sub(target).multiplyScalar(1+1.9*k).add(target);
+  // Keep the tip of the shaft below the sector bar. The low wall at
+  // the top of the bank runs just behind the landscape camera.
+  if(view.id==='agermanats'&&!view.aerial&&aspect>=1.17){
+    const t=Math.max(0,Math.min(1,(860-screenHeight)/480));
+    const q=convert(x+dx*(1.11-t*.31),z+dz*(1.11+t*.46));
+    position.set(q.x,base+dy+1.01+t*9.17,q.z);
+    target.y+=.63+t*1.15;
+    return {target,position,fov:angle+t*15,minDistance:1.75};
+  }else if(view.id==='agermanats'&&!view.aerial){
+    const t=Math.min(1,(1.17-aspect)/.47),shortScreen=Math.max(0,Math.min(1,(770-screenHeight)/185));
+    position.sub(target).multiplyScalar(1+t*(.377+shortScreen*.526)).add(target);
+    position.y=base+dy+t*3.86;
+    target.y+=t*(3.25+shortScreen*4.73);
+  }
   return {target,position,fov:Math.min(76,angle+k*27)+short*12,minDistance:1.75};
 }

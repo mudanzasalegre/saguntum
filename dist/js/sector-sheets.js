@@ -24,6 +24,7 @@ export const sectorSheets={
   'pais-valencia':[4014,-709,160,120],
   'sants-pedra':[3487,-1086,192,144],
   'cavallers':[3209,-765,160,120],
+  'agermanats':[2830,-1330,276,207],
   'palmosa':[3764,-1435,192,144],
   'nou-octubre':[7915,1099,160,120],
   'camp-morvedre':[8585,974,240,180],

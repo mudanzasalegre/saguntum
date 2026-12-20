@@ -6,6 +6,7 @@ import {basinColliders,registerBasins,drawBasins,rippleMap} from '../dist/js/cou
 import {touchesFootprint} from '../dist/js/territory-collision.js';
 
 const report=JSON.parse(readFileSync(new URL('./regional-buildings/avenues.json',import.meta.url)));
+const registry=JSON.parse(readFileSync(new URL('./regional-buildings/courtyards.json',import.meta.url)));
 const plan=id=>JSON.parse(gunzipSync(readFileSync(new URL('../dist/assets/territory/streets/'+id+'.bin',import.meta.url))));
 const identity=(x,z)=>({x,z}),steep=(x,z)=>37+Math.cos(x*.041)+Math.sin(z*.038);
 
@@ -18,6 +19,7 @@ function area(flat){
 for(const [id,spec] of Object.entries(report)){
   test(id+' · los vasos son horizontales y el borde sigue el polígono con sus entrantes',()=>{
     const d=plan(id);
+    const present=new Set(registry.water[id].map(([inside])=>inside.join(',')));
     let count=0,crossed=0;
     for(const [k,[,,v]] of Object.entries(d.tiles)){
       if(!v)continue;
@@ -27,6 +29,8 @@ for(const [id,spec] of Object.entries(report)){
       for(const row of basins){
         const buffers={};
         const [,inner,outer,level]=row;
+        const outline=row[1].map((n,i)=>n+100*((i%2)?z:x)).join(',');
+        assert.ok(present.delete(outline),'El contorno es único y coincide con el registro a un centímetro');
         drawBasins(buffers,[row],[0,0,1,0,0,1],[x,z]);
         if(outer.some(c=>c<0||c>16000))crossed++;
         let water=0;
@@ -54,7 +58,9 @@ for(const [id,spec] of Object.entries(report)){
         count++;
       }
     }
+    assert.deepEqual([...present],[],'Una acera o el mobiliario ha sustituido una piscina');
     assert.equal(count,spec.waterCourts);
+    assert.equal(count,registry.counts[id].kept);
     assert.ok(count>=50&&crossed>0,id+' '+count+' '+crossed);
   });
 }

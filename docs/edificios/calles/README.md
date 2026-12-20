@@ -14,7 +14,7 @@ Los cuadernos de [Sagunto](../recorrido-sagunto.md), [Puerto de Sagunto](../reco
 
 La geometría procede de la red de [© colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright), las huellas y usos de la [Dirección General del Catastro](https://www.catastro.hacienda.gob.es/webinspire/index.html) y las capas de terreno y edificación del Atlas. Las [ortofotos ICV 2025 de València](https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion) se utilizan bajo CC BY 4.0. Las imágenes de esta página son vistas generadas en la aplicación. La hora, los vehículos, las persianas y la vegetación son recreaciones.
 
-### Las 23 vistas que se suman a las 18 originales
+### Las 24 vistas que se suman a las 18 originales
 
 | Lugar | Atlas | Simulador |
 | --- | --- | --- |
@@ -24,6 +24,7 @@ La geometría procede de la red de [© colaboradores de OpenStreetMap](https://w
 | Avinguda del País Valencià | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/pais-valencia) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/pais-valencia/aerea) | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/pais-valencia) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/pais-valencia/aerea) |
 | Sants de la Pedra | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/sants-pedra) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/sants-pedra/aerea) | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/sants-pedra) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/sants-pedra/aerea) |
 | Carrer dels Cavallers | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/cavallers) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/cavallers/aerea) | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/cavallers) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/cavallers/aerea) |
+| [Agermanats y el Pirulí](../paisajes/README.md#entre-el-puente-y-el-pirulí) | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/agermanats) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/agermanats/aerea) | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/agermanats) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/agermanats/aerea) |
 | Avinguda de Palmosa | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/palmosa) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/palmosa/aerea) | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/palmosa) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/palmosa/aerea) |
 | Avinguda del Nou d’Octubre | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/nou-octubre) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/nou-octubre/aerea) | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/nou-octubre) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/nou-octubre/aerea) |
 | Camp de Morvedre | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/camp-morvedre) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/camp-morvedre/aerea) | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/camp-morvedre) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/camp-morvedre/aerea) |
@@ -46,19 +47,19 @@ La geometría procede de la red de [© colaboradores de OpenStreetMap](https://w
 
 | Ámbito de cálculo | Longitud de ejes | Pasos marcados | Soportes de luz | Vehículos que caben fuera del tráfico | Vasos en patios |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Sagunto | 15.280,4 m | 157 | 499 | 125 | 59 |
-| Puerto | 22.482,9 m | 177 | 634 | 1.256 | 57 |
-| Almardà y costa norte | [10.683,3 m](../paisajes/README.md) | 9 | 336 | 75 | 451 |
+| Sagunto | 17.093,9 m | 167 | 554 | 322 | 63 |
+| Puerto | 22.482,9 m | 177 | 634 | 1.256 | 59 |
+| Almardà y costa norte | [10.683,3 m](../paisajes/README.md) | 9 | 336 | 75 | 456 |
 
-Son recuentos del [modelo](../../../research/regional-buildings/avenues.json). La suma incluye sentidos separados, variantes del nombre en la misma vía y ramales. No mide la longitud de calles únicas ni constituye un censo municipal. La malla de 160 m agrupa el pavimento, los alcorques, las tapas, las franjas ciclistas, los rebajes y el mobiliario. El navegador pide la zona al aproximarse. Los tramos que ya tenían su propio levantamiento conservan su pavimento y se enlazan por cota. Las tres capas comprimidas de calle ocupan en conjunto 761.752 bytes.
+Son recuentos del [modelo](../../../research/regional-buildings/avenues.json). La suma incluye sentidos separados, variantes del nombre en la misma vía y ramales. No mide la longitud de calles únicas ni constituye un censo municipal. La malla de 160 m agrupa el pavimento, los alcorques, las tapas, las franjas ciclistas, los rebajes y el mobiliario. El navegador pide la zona al aproximarse. Los tramos que ya tenían su propio levantamiento conservan su pavimento y se enlazan por cota. Las tres capas comprimidas de calle ocupan en conjunto 796.381 bytes.
 
 Se asigna la calle a cada tramo de fachada por distancia y orientación. Al girar una esquina pueden cambiar el tipo de toldo, los soportes del balcón, los cierres de planta baja y el arbolado. Los ejes de referencia están en [frontage-axes.js](../../../dist/js/frontage-axes.js). Las ventanas domésticas tienen antepecho, el garaje lleva umbral y el portal queda libre. La mezcla de vivienda y comercio en Sagunto se estima por uso, altura, época y proximidad a Camí Reial, Horts, Moreries y País Valencià. No se asignan establecimientos concretos a los locales.
 
 En las 10.104 partes del índice de fachadas de Sagunto, 7.068 son candidatas residenciales de las dos familias que antes compartían el bajo acristalado. De ellas, 4.805 pasan a tratamiento doméstico y 2.178 tienen algún tramo expuesto a la calle. Son partes de edificio. En una misma parcela puede haber varias, y en los ámbitos de monumentos prevalece la fachada propia.
 
-En el Simulador se conservan 1.456 coches estacionados fuera de las trayectorias calculadas de tráfico y peatones. [La comprobación](../../../research/regional-buildings/parking.mjs) usa la posición y el giro de los actores durante el recorrido. La vista estática del Atlas admite más coches. La disposición de las plazas es aproximada.
+En el Simulador se conservan 1.653 coches estacionados fuera de las trayectorias calculadas de tráfico y peatones. [La comprobación](../../../research/regional-buildings/parking.mjs) usa la posición y el giro de los actores durante el recorrido. La vista estática del Atlas admite más coches. La disposición de las plazas es aproximada.
 
-Del [fichero municipal de edificios de Sagunt](https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/46/46222-SAGUNTO%20SAGUNT/A.ES.SDGC.BU.46222.zip) se conservaron 577 contornos de piscina después del primer filtro. Se apartaron otras diez al detectar cruces con viario o mobiliario. Los 567 vasos restantes tienen un plano horizontal de agua y un borde que se adapta al terreno. El dato de catastro no indica si tienen agua hoy.
+Del [fichero municipal de edificios de Sagunt](https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/46/46222-SAGUNTO%20SAGUNT/A.ES.SDGC.BU.46222.zip) se conservaron 577 contornos de piscina después del primer filtro. La ortofoto del ICV de 2025 permitió añadir la de Millau y corregir los límites de aceras y tapias junto a once patios. Los [578 vasos](../../../research/test-courtyards.mjs) conservan el contorno registrado, con un plano horizontal de agua y un borde adaptado al terreno. El dato del Catastro no indica si tienen agua hoy.
 
 ### Sagunto. La vuelta de Cavallers y las casas de la ladera
 

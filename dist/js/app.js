@@ -890,7 +890,7 @@ function toggleNearView(name=selected){if(!ready)return;refectorioDetail=false;i
  return;
  }closeView=!closeView;$('close-view').textContent=closeView?'Vista del conjunto':'Vista cercana';$('close-view').setAttribute('aria-pressed',String(closeView));castlePanel();fly(name);updateStatus();}
 function zoom(factor){if(!controls)return;framedSector=null;animation=null;const d=camera.position.clone().sub(controls.target),len=Math.max(controls.minDistance,Math.min(controls.maxDistance,d.length()*factor));camera.position.copy(controls.target).add(d.setLength(len));controls.update();}
-function resize(){trimRegionCache();if(renderer){const w=innerWidth,h=innerHeight;resolution?.resize();renderer.setSize(w,h);camera.aspect=w/h;const frame=(guidedVisit()||editorialVisibility?.collapsed)?castleFrame(w,h):null,offset=frame?frame.offsetX:mobile()?0:tourStep>=0?0:-Math.min(180,w*.12),vertical=frame?frame.offsetY:mobile()?-h*(selected==='overview'?.06:(byId[selected]?.archaeological||byId[selected]?.industrial||byId[selected]?.coastal||byId[selected]?.landscape)?.21:.12):0;camera.setViewOffset(w,h,sectorView?0:offset,sectorView?(w<=720?-h*.092:-22):vertical,w,h);camera.updateProjectionMatrix();}if(fallbackCanvas)refreshMap();redrawDialogMap?.();}
+function resize(){trimRegionCache();if(renderer){const w=innerWidth,h=innerHeight;resolution?.resize();renderer.setSize(w,h);camera.aspect=w/h;const frame=(guidedVisit()||editorialVisibility?.collapsed)?castleFrame(w,h):null,offset=frame?frame.offsetX:mobile()?0:tourStep>=0?0:-Math.min(180,w*.12),vertical=frame?frame.offsetY:mobile()?-h*(selected==='overview'?.06:(byId[selected]?.archaeological||byId[selected]?.industrial||byId[selected]?.coastal||byId[selected]?.landscape)?.21:.12):0;camera.setViewOffset(w,h,sectorView?0:offset,sectorView?(sectorView.id==='agermanats'&&!sectorView.aerial?0:w<=720?-h*.092:-22):vertical,w,h);camera.updateProjectionMatrix();}if(fallbackCanvas)refreshMap();redrawDialogMap?.();}
 function setupUI(){
  sectorUI=sectorBrowser({
    region:()=>atlasHome?null:activeRegion,
@@ -1163,7 +1163,8 @@ async function buildRegion(region,ids,place){
  const {santMiquelPart,createSantMiquel}=await import('./sagunto-sant-miquel.js');
  const {marigilParts,createMarigil}=await import('./sagunto-marigil.js');
  const {infantSchoolParts,createInfantSchool}=await import('./sagunto-blasco.js');
- for(const id of [...marigilParts,...infantSchoolParts])excludeBuildingIds.add(id);
+ const {agermanatsParts,createAgermanats}=await import('./sagunto-agermanats.js');
+ for(const id of [...marigilParts,...infantSchoolParts,...agermanatsParts])excludeBuildingIds.add(id);
  excludeBuildingIds.add(santMiquelPart);
  if(streets?.paving)streets.paving.add(streets,streets.paving.data,project,urban.groundHeight,terrain.meshHeightAt);
  saguntoBridges=atlasBridgeDecks(extension.decks,project,saguntoInside,terrain.meshHeightAt);
@@ -1188,7 +1189,7 @@ async function buildRegion(region,ids,place){
  const palos=createDoctorPalosEnvelopes({T:THREE,projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt:terrain.meshHeightAt,inside:saguntoInside});
  if(palos.children.length)city.buildings.add(palos);
  const northOptions={projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt:terrain.meshHeightAt,compact:phoneDetail};
- city.buildings.add(createMarigil(northOptions),createInfantSchool(northOptions));
+ city.buildings.add(createMarigil(northOptions),createInfantSchool(northOptions),createAgermanats(northOptions));
  city.buildings.add(createSantMiquel({projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt:terrain.meshHeightAt,compact:phoneDetail}));
  const cuts=Object.values(archaeology.sites).flatMap(s=>s.currentMasks||[s.currentMask]).filter(mask=>mask&&mask.permanent!==false);
  if(streets){
