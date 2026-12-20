@@ -11,6 +11,7 @@ const file=new URL('../../dist/js/atlas-packed.js',import.meta.url);
 // the registered northern visits on their canonical URLs, and avoid a second
 // copy of encoded images, ground data and street polygons in the deployment.
 const shared=[
+ 'atlas-opening','territory-heritage-catalog',
  'sagunto-north-visits','theatre-pre-reform-assembly','theatre-pre-reform-atlas-ground',
  'antiquarium-inscription','glorieta-romeu-patina','quarter-footways','castle-west-dem',
  'atlas-overlaps-data','sector-streets-plan','territory-heritage-silhouettes',

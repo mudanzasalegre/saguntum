@@ -37,6 +37,7 @@ jobs:
           node research/mobile-atlas/validate-policy.mjs
           node research/mobile-atlas/validate-v56.mjs
           node research/mobile-atlas/validate-session.mjs
+          node research/mobile-atlas/test-atlas-opening.mjs
           node research/mobile-atlas/test-territory-height-transport.mjs
           node research/test-regional-buildings.mjs
           node research/test-street-coverage.mjs

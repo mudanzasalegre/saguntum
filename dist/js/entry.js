@@ -1,16 +1,30 @@
 import {startRenderSession,wantsPlan,retry3D,atlasSafeMode,chooseAtlasProfile,chooseProgressiveAtlas,recoverAtlas3D,goToPlan} from './render-session.js';
 import {atlasEngine,atlasLink} from './atlas-render-policy.js';
 import {attachAtlasDiagnostic,noteAtlasFailure} from './atlas-diagnostic.js';
-import {useMobileAtlas,mobileAtlasUrl} from './mobile-entry-policy.js';
+import {useMobileAtlas,mobileAtlasUrl,phoneScreen} from './mobile-entry-policy.js';
 const mobileBoot=useMobileAtlas();
 // Keep the individually editable modules on a local HTTP server. The published
 // edition sends the same constructors together, without waterfall requests.
 const modules=new URL(location.href).searchParams.get('modules');
 const packedAtlas=modules==='packed'||(modules!=='source'&&location.protocol==='https:');
 if(packedAtlas&&!mobileBoot&&atlasEngine(location.href)==='atlas'){
- const preload=document.createElement('link');
- preload.rel='modulepreload';preload.href=new URL('./atlas-packed.js',import.meta.url).href;
- document.head.append(preload);
+ const preload=(path,data=false)=>{
+  const link=document.createElement('link');
+  link.rel=data?'preload':'modulepreload';link.href=new URL(path,import.meta.url).href;
+  if(data){link.as='fetch';link.crossOrigin='anonymous';}
+  document.head.append(link);
+ };
+ preload('./atlas-packed.js');
+ preload('./sagunto-north-visits.js');
+ if(!atlasSafeMode()&&!wantsPlan()){
+  if(['','#atlas','#sagunto'].includes(location.hash)){
+   preload('../assets/data/cartography.json',true);
+   preload('../assets/data/elevation.json',true);
+  }
+  const phone=phoneScreen();
+  const touch=matchMedia('(pointer:coarse), (any-pointer:coarse)').matches;
+  import('./atlas-opening.js').then(api=>api.beginOpening(phone,phone||touch?4:8)).catch(()=>{});
+ }
 }
 const styles=mobileBoot?['./mobile-atlas.css']:Array.from(document.querySelectorAll('[data-full-style]'),el=>el.dataset.fullStyle);
 await Promise.all(styles.map(href=>new Promise(resolve=>{

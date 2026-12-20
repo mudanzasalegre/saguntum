@@ -6,7 +6,8 @@ import {phoneScreen} from './mobile-entry-policy.js';
 import {phoneDetailPlaces,phoneContextNames,addDistantPlaces} from './atlas-phone-detail.js';
 import {wantsPlan,armAtlasVisit,markRendered,recoverAtlas3D,atlasSafeMode} from './render-session.js';
 import {openAtlasRenderer,atlasResolution,deviceProfile,loadAtlasFiles} from './atlas-graphics.js';
-import {loadAtlasStartup,loadRegionContexts} from './atlas-context-loader.js';
+import {loadRegionContexts} from './atlas-context-loader.js';
+import {takeOpening} from './atlas-opening.js';
 import {atlasHorizon} from './atlas-horizon.js';
 import {castleOverview} from './atlas-castle-overview.js';
 import {prepareCastleFinishes} from './atlas-castle-finishes.js';
@@ -37,7 +38,7 @@ import {drawRegionalMap} from './map.js';
 import {drawHistoricMap} from './historic-map.js';
 import {catalog,byId,tourOrder,normalize} from './catalog.js';
 import {atlasArea,orderAtlasPlaces} from './atlas-order.js';
-import {documentData,loadAtlasVisitRegistry} from './territory-heritage-catalog.js';
+import {documentData} from './territory-heritage-catalog.js';
 import {atlasRegisteredScenes,preloadAtlasVisit} from './territory-heritage-registry.js';
 const registeredScenes=atlasRegisteredScenes();
 import {registerCoastHeritage,createCoastHeritage,coastEvidence,coastShape,coastMeshOptions,inCoastBounds,coastalPeriods,applyCoastContextRoads} from './coast.js';
@@ -1072,10 +1073,9 @@ async function buildRegion(region,ids,place){
  if(include('glorieta'))import('./glorieta.js').catch(()=>{});
  $('loading-status').textContent='Modelando el patrimonio del casco histórico…';await pause();
  monuments=createMonuments({include,heightAt:rawHeight,project,data:geo,castleVisit:castleData,theatreVisit:theatreData,deferCastle:true});addToRegion(monuments.group);
- sacred=createSacredHeritage({include,heightAt:rawHeight,project,landmarks,data:geo,santaMariaVisit:churchData,santaMariaContext:churchContextData,plazaContext:plazaContextData,calvarioVisit:calvarioData,calvarioContext:calvarioContextData,berenguerContext:berenguerContextData,sangreVisit:sangreData,sangreContext:sangreContextData,salvadorVisit:salvadorData,salvadorContext:salvadorContextData});addToRegion(sacred.group);await pause();civic=createCivicHeritage({include,waitForGround:true,heightAt:rawHeight,project,landmarks,data:geo,plazaVisit:plazaData,plazaContext:plazaContextData,santaMariaContext:churchContextData,juderiaVisit:juderiaData,juderiaContext:juderiaContextData,berenguerVisit:berenguerData,berenguerContext:berenguerContextData,museoVisit:museoData,museoContext:museoContextData});addToRegion(civic.group);await pause();
+ sacred=createSacredHeritage({include,waitForGround:true,heightAt:rawHeight,project,landmarks,data:geo,santaMariaVisit:churchData,santaMariaContext:churchContextData,plazaContext:plazaContextData,calvarioVisit:calvarioData,calvarioContext:calvarioContextData,berenguerContext:berenguerContextData,sangreVisit:sangreData,sangreContext:sangreContextData,salvadorVisit:salvadorData,salvadorContext:salvadorContextData});addToRegion(sacred.group);await pause();civic=createCivicHeritage({include,waitForGround:true,heightAt:rawHeight,project,landmarks,data:geo,plazaVisit:plazaData,plazaContext:plazaContextData,santaMariaContext:churchContextData,juderiaVisit:juderiaData,juderiaContext:juderiaContextData,berenguerVisit:berenguerData,berenguerContext:berenguerContextData,museoVisit:museoData,museoContext:museoContextData});addToRegion(civic.group);await pause();
  archaeology=createArchaeology({include,heightAt:rawHeight,project,records:archaeologyRecords,data:geo,dianaSite:civic.dianaSite,porticVisit:porticData,porticContext:porticContextData,domusVisit:domusData,domusContext:domusContextData,circoVisit:circoData,circoContext:circoContextData,forumPlazaVisit:forumPlazaData,forumPlazaContext:forumPlazaContextData,necropolisVisit:necropolisData,necropolisContext:necropolisContextData});addToRegion(archaeology.group);
  Object.assign(points,monuments.points,sacred.points,civic.points,archaeology.points);Object.assign(views,sacred.views,civic.views,archaeology.views);
- for(const model of [...sacred.group.children,...civic.group.children]){model.updateMatrixWorld(true);modelBounds[model.userData.id||model.name]=new THREE.Box3().setFromObject(model);}
  if(include('glorieta')){
  const {createGlorieta}=await import('./glorieta.js');
  glorietaSite=createGlorieta({heightAt:rawHeight,project,layout:glorietaLayout,buildings:atlasGlorietaBuildings(glorietaBuildings),visitData:glorietaData,includeTownHall:!include('ayuntamiento')});
@@ -1115,7 +1115,8 @@ async function buildRegion(region,ids,place){
  urban=createUrbanSurface({data:urbanData,project,heightAt:saguntoGround,patches:[...sacred.patches,...civic.patches,...archaeology.patches],exclusions:[...sacred.exclusions,...civic.exclusions,...archaeology.exclusions,...(glorietaSite?.exclusions||streets?.gardens||[])],openPassageIds:new Set([...(landmarks.juderia.osmIds||[]).map(s=>s.split('/')[1]),...(landmarks.juderia.secondaryGates||[]).map(s=>String(s.id))]),collisionPolygons:landmarkData.sites.filter(s=>s.id!=='juderia'&&s.footprint.length>=3).map(s=>s.footprint.map(c=>project(...c)))});
  $('loading-status').textContent='Dibujando el relieve y la ortofoto…';await pause();terrain=await createTerrain({data:extended.data,shape:extended.shape,photoCanvas:extended.photo?mapReady.photoCanvas:null,meshOptions:{outerStep:14,localDetail:castleWestMeshDetail,phoneCoreMinX:place==='castle'?-413:undefined},localSurface:{detail:neckDetail,grade:westLocalGrade,overlay:westOverlay},heightAt:urban.groundHeight,patches:[...sacred.patches,...civic.patches,...archaeology.patches],renderer});addToRegion(terrain.group);monuments.buildCastle((x,z)=>tresCastelletsLowerGround.sourceAt(x,z)?terrain.meshHeightAt(x,z):terrain.architectureHeightAt(x,z),terrain.meshHeightAt,castleFinishes?.());
  theatreVisit()?.bindGround?.(terrain.meshHeightAt);churchVisit()?.bindGround?.(terrain.meshHeightAt);plazaVisit()?.bindGround?.(terrain.meshHeightAt);juderiaVisit()?.bindGround?.(terrain.meshHeightAt);calvarioVisit()?.bindGround?.(terrain.meshHeightAt);berenguerVisit()?.bindGround?.(terrain.meshHeightAt);sangreVisit()?.bindGround?.(terrain.meshHeightAt);salvadorVisit()?.bindGround?.(terrain.meshHeightAt);museoVisit()?.bindGround?.(terrain.meshHeightAt);porticVisit()?.bindGround?.(terrain.meshHeightAt);domusVisit()?.bindGround?.(terrain.meshHeightAt);circoVisit()?.bindGround?.(terrain.meshHeightAt);forumPlazaVisit()?.bindGround?.(terrain.meshHeightAt);necropolisVisit()?.bindGround?.(terrain.meshHeightAt);
- for(const id of ['plaza-mayor','juderia'])if(civic.sites[id])modelBounds[id].setFromObject(civic.sites[id]);
+ sacred.measureSites();
+ for(const model of [...sacred.group.children,...civic.group.children]){model.updateMatrixWorld(true);modelBounds[model.userData.id||model.name]=new THREE.Box3().setFromObject(model);}
  if(!regionsBuilt.size)primeRegionTextures(renderer,[terrain.group,monuments.group]);
  const {createStationContext}=await import('./sagunto-station-context.js');
  const {santMiquelPart,createSantMiquel}=await import('./sagunto-sant-miquel.js');
@@ -1268,16 +1269,13 @@ async function init(){
   ensureRegionData('sagunto').catch(()=>{});
   primeNorthTerrain(!phoneDetail);
  }
- setupUI();initTheme({onChange:()=>{refreshMap();redrawDialogMap?.();updateStatus();}});const {inventories,entries}=await loadAtlasVisitRegistry();
- const regionFiles=['regional',inventories.landmarks,...inventories.archaeology,...inventories.port,...inventories.coast,'landscape-regions',...inventories.landscapes,'landscape-territory','atlas-data-summary','historic-context'];
- const visitFiles=['castle-visit','theatre-visit','theatre-plan','santa-maria-visit','santa-maria-plan','santa-maria-context','plaza-mayor-visit','plaza-mayor-plan','plaza-mayor-context','juderia-visit','juderia-plan','juderia-context','calvario-visit','calvario-plan','calvario-context','berenguer-visit','berenguer-plan','berenguer-context','sangre-visit','sangre-plan','sangre-context','salvador-visit','salvador-plan','salvador-context','museo-visit','museo-plan','museo-context','portic-visit','portic-plan','portic-context','domus-visit','domus-plan','domus-context','circo-visit','circo-plan','circo-context','necropolis-visit','necropolis-plan','necropolis-context','horno-visit','horno-plan','horno-context','talleres-visit','talleres-plan','talleres-context','museo-industrial-visit','museo-industrial-plan','museo-industrial-context','gerencia-visit','gerencia-plan','gerencia-context','casino-visit','casino-plan','casino-context','begona-visit','begona-plan','begona-context','economato-visit','economato-plan','economato-context','barrio-visit','barrio-plan','barrio-context','sanatorio-visit','sanatorio-plan','sanatorio-context','pantalan-paseo-visit','pantalan-paseo-plan','pantalan-maritimo-visit','pantalan-maritimo-plan','pantalan-context','grau-visit','grau-plan','grau-context',inventories.forumPlaza,'forum-plaza-visit','forum-plaza-plan','forum-plaza-context'];
- const files=[...regionFiles,...visitFiles];
+ setupUI();initTheme({onChange:()=>{refreshMap();redrawDialogMap?.();updateStatus();}});
+ const {files,inventories,entries,loaded,square}=await takeOpening(phoneDetail,loadAtlasFiles);
  if(phoneDetail)for(const file of files)if(file.endsWith('-plan'))deferredPlans.add(file);
- const loaded=await loadAtlasStartup(files,loadAtlasFiles,{deferPlans:phoneDetail});
  $('glorieta-water').onclick=e=>{glorietaWater=!glorietaWater;e.currentTarget.setAttribute('aria-pressed',String(glorietaWater));};
  $('glorieta-night').onclick=e=>{if(!renderer)return;const night=!glorietaNight;setLight(lightMode);glorietaNight=night;e.currentTarget.setAttribute('aria-pressed',String(night));
  if(night){ambient.color.set('#abbfe5');ambient.groundColor.set('#716459');ambient.intensity=.62;sun.color.set('#c3d5f7');sun.intensity=.5;scene.background.set('#263342');scene.fog.color.copy(scene.background);renderer.shadowMap.needsUpdate=true;}};
- const [glorietaRecord,glorietaHistory,stops,layout,buildings]=await loadAtlasFiles([inventories.glorieta,'glorieta-history','glorieta-visit','glorieta-layout','glorieta-buildings']);
+ const [glorietaRecord,glorietaHistory,stops,layout,buildings]=square;
  glorietaLayout=layout;glorietaBuildings=buildings;
  glorietaData=prepareGlorietaVisit(stops,glorietaHistory,layout,buildings);
  const entry={...glorietaRecord.sites[0]};catalog.push(entry);byId.glorieta=entry;tourOrder.push('glorieta');

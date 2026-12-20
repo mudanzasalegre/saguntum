@@ -212,7 +212,7 @@ function subdivide(a,b,c,callback,maxEdge=2.5,depth=0){
  if(long<=maxEdge||depth>8){callback(a,b,c);return;}
  const i=lengths.indexOf(long),v=[a,b,c],u=v[i],w=v[(i+1)%3],opposite=v[(i+2)%3],m={x:(u.x+w.x)/2,z:(u.z+w.z)/2};subdivide(u,m,opposite,callback,maxEdge,depth+1);subdivide(m,w,opposite,callback,maxEdge,depth+1);
 }
-export function createSantaMariaContext({data={},landmarks={},project=projectDefault,heightAt=()=>0,churchFrame=null,contextData={},replacedContextBuildingIds=[]}={}){
+export function createSantaMariaContext({waitForGround=false,data={},landmarks={},project=projectDefault,heightAt=()=>0,churchFrame=null,contextData={},replacedContextBuildingIds=[]}={}){
  const record=landmarks['santa-maria']||{},coordinate=record.coordinate||contextData.coordinate||DEFAULT_COORDINATE,center=churchFrame?.center||project(...coordinate),yaw=churchFrame?.yaw??YAW,co=Math.cos(yaw),si=Math.sin(yaw);
  const outline=record.footprint||churchFrame?.outline||[],worldOutline=clean(outline,project),base=churchFrame?.base??median(worldOutline.map(p=>heightAt(p.x,p.z)))+.12;
  const world=(x,z)=>({x:center.x+x*co+z*si,z:center.z-x*si+z*co}),local=(x,z)=>({x:(x-center.x)*co-(z-center.z)*si,z:(x-center.x)*si+(z-center.z)*co});
@@ -536,7 +536,7 @@ export function createSantaMariaContext({data={},landmarks={},project=projectDef
  const offset=a=>[a[0]*co+a[2]*si,a[1],-a[0]*si+a[2]*co];
  function updateFocuses(){for(const[id,coords]of Object.entries(focusLocals)){const spec=focusSpecs[id];if(!spec)continue;const p=world(...coords),target=new THREE.Vector3(p.x,spec.height(p.x,p.z),p.z),far=offset(spec.far),near=offset(spec.near);for(const v of[far,near])v[1]=Math.max(v[1],currentGround(target.x+v[0],target.z+v[2])+2.5-target.y);const bounds=new THREE.Box3(new THREE.Vector3(p.x-7,target.y-3,p.z-7),new THREE.Vector3(p.x+7,target.y+9,p.z+7));focuses[id]={id,label:spec.label,regionId:'sagunto',coordinate:geographical(p.x,p.z),coordinates:geographical(p.x,p.z),modelLocal:coords,target,offset:far,closeOffset:near,bounds,components:[id],kind:'context',sourceConfidence:'Source position; architectural detail and camera framing are interpretive.'};}}
  function applyMaterials(){group.traverse(mesh=>{if(!mesh.isMesh)return;const d=mesh.userData,m=mesh.material,periods=readingMode==='periods',vertexColors=!periods;if(m.vertexColors!==vertexColors){m.vertexColors=vertexColors;m.needsUpdate=true;}const map=periods?null:d.baseMap;if(m.map!==map){m.map=map;m.needsUpdate=true;}setContextFinishReading(mesh,periods);readCourse(mesh,periods);m.color.copy(d.baseColor);if(periods)m.color.set(PERIOD_COLORS[d.period]||PERIOD_COLORS.mixed);m.emissive.set(selected===d.component?'#4a3517':'#000000');m.emissiveIntensity=selected===d.component?.16:0;});}
- function bindGround(ground){if(disposed||typeof ground!=='function')return;currentGround=ground;disposeLayer(grounded);buildBuildings(ground);buildSurfaces(ground);publicRealm.build({Batch,resources,textures,ground,add:part=>grounded.add(part)});updateFocuses();applyMaterials();group.updateMatrixWorld(true);return api;}
+ function bindGround(ground){if(disposed||typeof ground!=='function')return;currentGround=ground;disposeLayer(grounded);buildBuildings(ground);buildSurfaces(ground);publicRealm.build({Batch,resources,textures,ground,add:part=>grounded.add(part)});updateFocuses();applyMaterials();group.updateMatrixWorld(true);bounds.setFromObject(group);return api;}
  function setReadingMode(mode){readingMode=mode==='periods'?'periods':'materials';applyMaterials();return readingMode;}
  function selectFocus(id){selected=publicRealm.selectionAliases[id]||(id&&focuses[id]?id:null);applyMaterials();return focuses[selected]||null;}
  function dispose(){if(disposed)return;disposed=true;for(const g of resources.geometries)g.dispose();for(const m of resources.materials)m.dispose();for(const t of resources.textures)t.dispose();resources.geometries.length=resources.materials.length=resources.textures.length=0;group.clear();}
@@ -546,5 +546,6 @@ export function createSantaMariaContext({data={},landmarks={},project=projectDef
  const plan={outline,components,center:coordinate,yaw},bounds=new THREE.Box3();
  const api={group,patches,exclusions,excludedBuildingIds,excludedRoadIds,focuses,bounds,plan,stats,qa,bindGround,setReadingMode,selectFocus,dispose,frame:{center,coordinate,base,yaw,toWorld:world,toLocal:local},ownedResources:resources,getState:()=>({selected,readingMode})};
  group.userData={id:'santa-maria-context',ownedResources:resources,stats,sourceKeys:qa.sourceKeys,interpretation:contextData.facadeNote||'Source footprints and terrain; schematic facades and roofs.'};
- bindGround(heightAt);bounds.setFromObject(group);return api;
+ if(waitForGround)updateFocuses();else bindGround(heightAt);
+ return api;
 }
