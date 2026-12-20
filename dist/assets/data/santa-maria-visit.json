@@ -944,6 +944,13 @@
           "confidence": "documented"
         },
         {
+          "text": "Perales documenta una tracería con una estrella de seis puntas en el ventanal alto del lado sur de la nave central, el más cercano al ábside. No es uno de los tres ventanales del ábside.",
+          "sourceIds": [
+            "sm-perales-2023"
+          ],
+          "confidence": "documented"
+        },
+        {
           "text": "En las naves se distingue un damero de baldosas claras y oscuras en diagonal. Una banda oscura marca el borde visible junto a la nave lateral.",
           "sourceIds": [
             "sm-interior-gomez-2023"
@@ -960,13 +967,14 @@
         }
       ],
       "lookFor": "Busca el pasillo central, las dos filas de pilares octogonales y los arcos que dejan pasar la vista a las naves laterales. Puedes abrir Corte para estudiar después la planta. Mira cómo cambia el ritmo del suelo entre el damero y el borde oscuro.",
-      "modelNote": "La vista conserva las cubiertas. El mobiliario sólo proporciona escala y deja libres los pasillos; su cantidad y disposición son esquemáticas. Las alturas secundarias y las posiciones de observación no son un levantamiento métrico. El damero recrea el contraste fotografiado en 2023. Su escala y el límite de la banda son aproximados; no se modifican el suelo, las cotas ni los pasos. El púlpito está documentado en las fotografías, pero aún no se representa en la maqueta.",
+      "modelNote": "La vista conserva las cubiertas. El mobiliario sólo proporciona escala y deja libres los pasillos; su cantidad y disposición son esquemáticas. Las alturas secundarias y las posiciones de observación no son un levantamiento métrico. El damero recrea el contraste fotografiado en 2023. Su escala y el límite de la banda son aproximados; no se modifican el suelo, las cotas ni los pasos. El púlpito está documentado en las fotografías, pero aún no se representa en la maqueta. Los ventanales altos de la nave se representan de forma esquemática; la tracería de seis puntas se puede comparar en las dos fotografías enlazadas.",
       "sourceIds": [
         "sm-zaragoza-2000",
         "sm-cabrera-1987",
         "sm-interior-photo-east",
         "sm-interior-photo-west",
-        "sm-interior-gomez-2023"
+        "sm-interior-gomez-2023",
+        "sm-perales-2023"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1035,6 +1043,11 @@
             "label": "Leer la placa conmemorativa de las Cortes",
             "url": "https://commons.wikimedia.org/wiki/File:Placa_a_l%27esgl%C3%A9sia_de_santa_Maria_de_Sagunt.JPG",
             "note": "Joanbanjo, 31 de agosto de 2011. La placa moderna lleva fecha de 2 de octubre de 2007 y recuerda las Cortes de 1428. La foto de detalle no permite localizarla en la maqueta ni confirmar dónde está hoy."
+          },
+          {
+            "label": "Ver por dentro y por fuera el ventanal alto de la Epístola",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2024/05/arse_57-107-150.pdf#page=25",
+            "note": "Pablo Perales Cabrejas, ARSE 57 (2023), pp. 131–132. Las dos fotografías distinguen las luces apuntadas y la estrella sobre ellas. No aportan un alzado acotado."
           }
         ]
       }
