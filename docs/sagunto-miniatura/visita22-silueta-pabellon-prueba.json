@@ -1,0 +1,1846 @@
+{
+  "base": "f0903577c26bcb621da087aae3a1496143794d79",
+  "distBase": "5ad14659ee09f69b192b458f157983ac64919a8c",
+  "visores": "WebKit WPE emulado",
+  "joint": {
+    "atlas-2d-all": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "2d",
+          "triangles": null
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    },
+    "atlas-webgl2-first": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "webgl2",
+          "triangles": 2937131
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "webgl2",
+          "triangles": 2353470
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "webgl2",
+          "triangles": 704503
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 1958508,
+          "eraRestored": true
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    },
+    "atlas-webgl2-last": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 1152377,
+          "eraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "webgl2",
+          "triangles": 1173223
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "webgl2",
+          "triangles": 471700
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "webgl2",
+          "triangles": 689832
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "webgl2",
+          "triangles": 1262933
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    },
+    "atlas-san-fernando-2d": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "2d",
+          "triangles": null,
+          "enlace": "https://www.man.es/man/dam/jcr%3A060797d7-c633-4bf4-986f-8c065c42e097/abantos-hpc2.pdf#page=31",
+          "cautela": true
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    },
+    "sim-2d-all": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "2d",
+          "triangles": null
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    },
+    "sim-webgl2-first": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "webgl2",
+          "triangles": 2367693,
+          "interpretacion": true
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "webgl2",
+          "triangles": 2329350
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "webgl2",
+          "triangles": 1952143
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 1962762,
+          "eraRestored": true
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {},
+      "overview": {
+        "startSampleMs": 15199,
+        "drawSampleMs": 15469,
+        "firstPending": 0,
+        "secondPending": 0,
+        "triangles": 842855,
+        "elapsedMs": 15653
+      },
+      "phase": "teatro-orchestra"
+    },
+    "sim-webgl2-last": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 1077337,
+          "eraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "webgl2",
+          "triangles": 1112226
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "webgl2",
+          "triangles": 656859
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "webgl2",
+          "triangles": 872357
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "webgl2",
+          "triangles": 870895
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    },
+    "sim-san-fernando-2d": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "2d",
+          "triangles": null,
+          "enlace": "https://www.man.es/man/dam/jcr%3A060797d7-c633-4bf4-986f-8c065c42e097/abantos-hpc2.pdf#page=31",
+          "cautela": true
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    }
+  },
+  "previousFailedRouteRetained": {
+    "ok": false,
+    "error": "TimeoutError('Page.wait_for_function: Timeout 55000ms exceeded.')",
+    "steps": [],
+    "blockedHosts": [],
+    "errors": [],
+    "missing": [],
+    "observed": {
+      "place": "santa-maria",
+      "stop": "santa-maria-portada-sur",
+      "engine": "webgl2",
+      "ready": true,
+      "triangles": 1916255,
+      "frameMs": 17748,
+      "graphics": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 6,
+          "reused": 2
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 1,
+        "autoLimit": 2,
+        "initMs": 63,
+        "profile": "Baja",
+        "shadowSize": 512,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          357,
+          632
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 1
+          },
+          "patrimonio": "sin iniciar"
+        }
+      },
+      "visibility": "visible",
+      "heritage": {
+        "requested": [
+          "plaza-mayor"
+        ],
+        "loaded": [],
+        "loading": true,
+        "failures": {},
+        "lastPreparation": null,
+        "theatreEra": "current",
+        "theatreTerrain": null,
+        "silhouettes": [
+          "plaza-mayor",
+          "theatre",
+          "berenguer",
+          "sangre",
+          "salvador",
+          "calvario",
+          "juderia",
+          "museo",
+          "ermita-sant-cristofol",
+          "begona",
+          "museo-industrial",
+          "grau-vell",
+          "trinquet-municipal",
+          "alqueria-aigua-fresca",
+          "economato",
+          "sanatorio",
+          "talleres",
+          "casino",
+          "gerencia",
+          "ayuntamiento",
+          "marjal-moros",
+          "glorieta"
+        ],
+        "lights": 0,
+        "warming": 1,
+        "worker": "sin iniciar",
+        "warmed": [
+          "berenguer",
+          "museo",
+          "ayuntamiento",
+          "calvario",
+          "sangre"
+        ],
+        "approach": {
+          "id": "plaza-mayor",
+          "site": {
+            "x": 3347.106971083209,
+            "z": -653.1347537180409
+          },
+          "distanceM": 0,
+          "projectedM": null,
+          "rangeM": 58,
+          "projectedRangeM": 58,
+          "level": "patrimonial"
+        },
+        "theatreSectionD": false,
+        "theatreDrainagePlan": false,
+        "visit": null,
+        "levels": {},
+        "contexts": [],
+        "landscapes": {}
+      }
+    },
+    "overview": {
+      "startSampleMs": 13786,
+      "drawSampleMs": 15160,
+      "firstPending": 0,
+      "secondPending": 0,
+      "triangles": 633775,
+      "elapsedMs": 15327
+    },
+    "phase": "santa-maria-portada-sur"
+  },
+  "pabellonPairedQA": {
+    "atlas-base-approach": {
+      "manifestSHA256": "8fea5244e896b586bf33ff7f9b3bdc994e280b2edaafecc7cc0fd29f0653b692",
+      "jsCount": 232,
+      "caps": [
+        {
+          "roi": [
+            58,
+            251,
+            293,
+            383
+          ],
+          "cameraVerifiedByPixels": true,
+          "actualEye": [
+            8537.8,
+            11.399999999999988,
+            1772.8999999999999
+          ],
+          "actualFov": 28,
+          "proof": {
+            "rows": [
+              {
+                "id": "cat-8532501YJ3983S_part4-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part3-0",
+                "draw": false,
+                "walk": false,
+                "safeToWalk": false
+              },
+              {
+                "id": "cat-8532501YJ3983S_part1-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part2-0",
+                "draw": false,
+                "walk": false,
+                "safeToWalk": false
+              }
+            ],
+            "walkSamples": [
+              [
+                8495.5,
+                1897,
+                false
+              ],
+              [
+                8494,
+                1891,
+                false
+              ],
+              [
+                8490.2,
+                1892,
+                true
+              ],
+              [
+                8502,
+                1895,
+                true
+              ],
+              [
+                8500.9,
+                1908,
+                true
+              ],
+              [
+                8483.1,
+                1879,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "roi": [
+            189,
+            378,
+            268,
+            441
+          ],
+          "cameraVerifiedByPixels": true,
+          "actualEye": [
+            8746.945663649945,
+            134.05826227991835,
+            1819.9867423916692
+          ],
+          "actualFov": 47,
+          "proof": {
+            "rows": [
+              {
+                "id": "cat-8532501YJ3983S_part4-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part3-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part1-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part2-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              }
+            ],
+            "walkSamples": [
+              [
+                8495.5,
+                1897,
+                true
+              ],
+              [
+                8494,
+                1891,
+                true
+              ],
+              [
+                8490.2,
+                1892,
+                true
+              ],
+              [
+                8502,
+                1895,
+                true
+              ],
+              [
+                8500.9,
+                1908,
+                true
+              ],
+              [
+                8483.1,
+                1879,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "traceFrames": 14
+    },
+    "atlas-base-far": {
+      "manifestSHA256": "afacf268f04f5725b82e69836fd1fc35448dc04b1d961f6372c038c2e82661bd",
+      "jsCount": 228,
+      "caps": [
+        {
+          "roi": [
+            58,
+            251,
+            293,
+            383
+          ],
+          "cameraVerifiedByPixels": true,
+          "actualEye": [
+            8537.8,
+            11.399999999999988,
+            1772.8999999999999
+          ],
+          "actualFov": 28,
+          "proof": {
+            "rows": [
+              {
+                "id": "cat-8532501YJ3983S_part4-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part3-0",
+                "draw": false,
+                "walk": false,
+                "safeToWalk": false
+              },
+              {
+                "id": "cat-8532501YJ3983S_part1-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part2-0",
+                "draw": false,
+                "walk": false,
+                "safeToWalk": false
+              }
+            ],
+            "walkSamples": [
+              [
+                8495.5,
+                1897,
+                false
+              ],
+              [
+                8494,
+                1891,
+                false
+              ],
+              [
+                8490.2,
+                1892,
+                true
+              ],
+              [
+                8502,
+                1895,
+                true
+              ],
+              [
+                8500.9,
+                1908,
+                true
+              ],
+              [
+                8483.1,
+                1879,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "roi": [
+            67,
+            223,
+            338,
+            442
+          ],
+          "cameraVerifiedByPixels": true,
+          "actualEye": [
+            8593.8,
+            62.2,
+            1823.7999999999997
+          ],
+          "actualFov": 28,
+          "proof": {
+            "rows": [
+              {
+                "id": "cat-8532501YJ3983S_part4-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part3-0",
+                "draw": false,
+                "walk": false,
+                "safeToWalk": false
+              },
+              {
+                "id": "cat-8532501YJ3983S_part1-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part2-0",
+                "draw": false,
+                "walk": false,
+                "safeToWalk": false
+              }
+            ],
+            "walkSamples": [
+              [
+                8495.5,
+                1897,
+                false
+              ],
+              [
+                8494,
+                1891,
+                false
+              ],
+              [
+                8490.2,
+                1892,
+                true
+              ],
+              [
+                8502,
+                1895,
+                true
+              ],
+              [
+                8500.9,
+                1908,
+                true
+              ],
+              [
+                8483.1,
+                1879,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "traceFrames": 0
+    },
+    "atlas-base-plan": {
+      "manifestSHA256": "d0e3c6dff79ec533557d815623e0857e03a187e151ac4f7b96ad48d0d5ad4a4a",
+      "jsCount": 159,
+      "caps": [],
+      "traceFrames": 0
+    },
+    "atlas-candidate-approach": {
+      "manifestSHA256": "70912897ba01750fddd7881b620dc2cd6597046af95d10d357de9bd4907eb63e",
+      "jsCount": 232,
+      "caps": [
+        {
+          "roi": [
+            58,
+            251,
+            293,
+            383
+          ],
+          "cameraVerifiedByPixels": true,
+          "actualEye": [
+            8537.8,
+            11.399999999999988,
+            1772.8999999999999
+          ],
+          "actualFov": 28,
+          "proof": {
+            "rows": [
+              {
+                "id": "cat-8532501YJ3983S_part4-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part3-0",
+                "draw": true,
+                "walk": false,
+                "safeToWalk": false
+              },
+              {
+                "id": "cat-8532501YJ3983S_part1-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part2-0",
+                "draw": false,
+                "walk": false,
+                "safeToWalk": false
+              }
+            ],
+            "walkSamples": [
+              [
+                8495.5,
+                1897,
+                false
+              ],
+              [
+                8494,
+                1891,
+                false
+              ],
+              [
+                8490.2,
+                1892,
+                true
+              ],
+              [
+                8502,
+                1895,
+                true
+              ],
+              [
+                8500.9,
+                1908,
+                true
+              ],
+              [
+                8483.1,
+                1879,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "roi": [
+            189,
+            378,
+            268,
+            441
+          ],
+          "cameraVerifiedByPixels": true,
+          "actualEye": [
+            8746.945663649945,
+            134.05826227991835,
+            1819.986742391669
+          ],
+          "actualFov": 47,
+          "proof": {
+            "rows": [
+              {
+                "id": "cat-8532501YJ3983S_part4-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part3-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part1-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part2-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              }
+            ],
+            "walkSamples": [
+              [
+                8495.5,
+                1897,
+                true
+              ],
+              [
+                8494,
+                1891,
+                true
+              ],
+              [
+                8490.2,
+                1892,
+                true
+              ],
+              [
+                8502,
+                1895,
+                true
+              ],
+              [
+                8500.9,
+                1908,
+                true
+              ],
+              [
+                8483.1,
+                1879,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "traceFrames": 13
+    },
+    "atlas-candidate-far": {
+      "manifestSHA256": "091c7b4665bd16bda29550de32be58ca14cb97ef8c75df63612dbe72fbec2d42",
+      "jsCount": 226,
+      "caps": [
+        {
+          "roi": [
+            58,
+            251,
+            293,
+            383
+          ],
+          "cameraVerifiedByPixels": true,
+          "actualEye": [
+            8537.8,
+            11.399999999999988,
+            1772.8999999999999
+          ],
+          "actualFov": 28,
+          "proof": {
+            "rows": [
+              {
+                "id": "cat-8532501YJ3983S_part4-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part3-0",
+                "draw": true,
+                "walk": false,
+                "safeToWalk": false
+              },
+              {
+                "id": "cat-8532501YJ3983S_part1-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part2-0",
+                "draw": false,
+                "walk": false,
+                "safeToWalk": false
+              }
+            ],
+            "walkSamples": [
+              [
+                8495.5,
+                1897,
+                false
+              ],
+              [
+                8494,
+                1891,
+                false
+              ],
+              [
+                8490.2,
+                1892,
+                true
+              ],
+              [
+                8502,
+                1895,
+                true
+              ],
+              [
+                8500.9,
+                1908,
+                true
+              ],
+              [
+                8483.1,
+                1879,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "roi": [
+            67,
+            223,
+            338,
+            442
+          ],
+          "cameraVerifiedByPixels": true,
+          "actualEye": [
+            8593.8,
+            62.2,
+            1823.7999999999997
+          ],
+          "actualFov": 28,
+          "proof": {
+            "rows": [
+              {
+                "id": "cat-8532501YJ3983S_part4-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part3-0",
+                "draw": true,
+                "walk": false,
+                "safeToWalk": false
+              },
+              {
+                "id": "cat-8532501YJ3983S_part1-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part2-0",
+                "draw": false,
+                "walk": false,
+                "safeToWalk": false
+              }
+            ],
+            "walkSamples": [
+              [
+                8495.5,
+                1897,
+                false
+              ],
+              [
+                8494,
+                1891,
+                false
+              ],
+              [
+                8490.2,
+                1892,
+                true
+              ],
+              [
+                8502,
+                1895,
+                true
+              ],
+              [
+                8500.9,
+                1908,
+                true
+              ],
+              [
+                8483.1,
+                1879,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "traceFrames": 0
+    },
+    "atlas-candidate-plan": {
+      "manifestSHA256": "7f47becc9d3566d0817b4700944157cea60a09c82f7ba16fcbc5e75f538585b0",
+      "jsCount": 159,
+      "caps": [],
+      "traceFrames": 0
+    },
+    "sim-base-approach": {
+      "manifestSHA256": "9b7e1b96055719752a277a261bb08cfb5bad6796789c8f3b5c9336599861d3b0",
+      "jsCount": 232,
+      "caps": [
+        {
+          "roi": [
+            58,
+            251,
+            293,
+            383
+          ],
+          "cameraVerifiedByPixels": true,
+          "actualEye": [
+            8537.8,
+            11.399999999999988,
+            1772.8999999999999
+          ],
+          "actualFov": 28,
+          "proof": {
+            "rows": [
+              {
+                "id": "cat-8532501YJ3983S_part4-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part3-0",
+                "draw": false,
+                "walk": false,
+                "safeToWalk": false
+              },
+              {
+                "id": "cat-8532501YJ3983S_part1-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part2-0",
+                "draw": false,
+                "walk": false,
+                "safeToWalk": false
+              }
+            ],
+            "walkSamples": [
+              [
+                8495.5,
+                1897,
+                false
+              ],
+              [
+                8494,
+                1891,
+                false
+              ],
+              [
+                8490.2,
+                1892,
+                true
+              ],
+              [
+                8502,
+                1895,
+                true
+              ],
+              [
+                8500.9,
+                1908,
+                true
+              ],
+              [
+                8483.1,
+                1879,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "roi": [
+            189,
+            378,
+            268,
+            441
+          ],
+          "cameraVerifiedByPixels": true,
+          "actualEye": [
+            8746.945663649945,
+            134.05826227991835,
+            1819.986742391669
+          ],
+          "actualFov": 47,
+          "proof": {
+            "rows": [
+              {
+                "id": "cat-8532501YJ3983S_part4-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part3-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part1-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part2-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              }
+            ],
+            "walkSamples": [
+              [
+                8495.5,
+                1897,
+                true
+              ],
+              [
+                8494,
+                1891,
+                true
+              ],
+              [
+                8490.2,
+                1892,
+                true
+              ],
+              [
+                8502,
+                1895,
+                true
+              ],
+              [
+                8500.9,
+                1908,
+                true
+              ],
+              [
+                8483.1,
+                1879,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "traceFrames": 13
+    },
+    "sim-base-far": {
+      "manifestSHA256": "933734deac5bc714453cb97ec8ece3a3e3863e09adbd5d92c66692ee837e9443",
+      "jsCount": 224,
+      "caps": [
+        {
+          "roi": [
+            58,
+            251,
+            293,
+            383
+          ],
+          "cameraVerifiedByPixels": true,
+          "actualEye": [
+            8537.8,
+            11.399999999999988,
+            1772.8999999999999
+          ],
+          "actualFov": 28,
+          "proof": {
+            "rows": [
+              {
+                "id": "cat-8532501YJ3983S_part4-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part3-0",
+                "draw": false,
+                "walk": false,
+                "safeToWalk": false
+              },
+              {
+                "id": "cat-8532501YJ3983S_part1-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part2-0",
+                "draw": false,
+                "walk": false,
+                "safeToWalk": false
+              }
+            ],
+            "walkSamples": [
+              [
+                8495.5,
+                1897,
+                false
+              ],
+              [
+                8494,
+                1891,
+                false
+              ],
+              [
+                8490.2,
+                1892,
+                true
+              ],
+              [
+                8502,
+                1895,
+                true
+              ],
+              [
+                8500.9,
+                1908,
+                true
+              ],
+              [
+                8483.1,
+                1879,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "roi": [
+            67,
+            223,
+            338,
+            442
+          ],
+          "cameraVerifiedByPixels": true,
+          "actualEye": [
+            8593.8,
+            62.2,
+            1823.7999999999997
+          ],
+          "actualFov": 28,
+          "proof": {
+            "rows": [
+              {
+                "id": "cat-8532501YJ3983S_part4-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part3-0",
+                "draw": false,
+                "walk": false,
+                "safeToWalk": false
+              },
+              {
+                "id": "cat-8532501YJ3983S_part1-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part2-0",
+                "draw": false,
+                "walk": false,
+                "safeToWalk": false
+              }
+            ],
+            "walkSamples": [
+              [
+                8495.5,
+                1897,
+                false
+              ],
+              [
+                8494,
+                1891,
+                false
+              ],
+              [
+                8490.2,
+                1892,
+                true
+              ],
+              [
+                8502,
+                1895,
+                true
+              ],
+              [
+                8500.9,
+                1908,
+                true
+              ],
+              [
+                8483.1,
+                1879,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "traceFrames": 0
+    },
+    "sim-base-plan": {
+      "manifestSHA256": "873ed010a364ce4abc59265706c8f8230535bc7ecd0fab6094caeb018013747e",
+      "jsCount": 159,
+      "caps": [],
+      "traceFrames": 0
+    },
+    "sim-candidate-approach": {
+      "manifestSHA256": "5fb1e09144f370c13b117a4c9c6547b8d19e42c6c1e84ba628a3c9cd0acc7390",
+      "jsCount": 232,
+      "caps": [
+        {
+          "roi": [
+            58,
+            251,
+            293,
+            383
+          ],
+          "cameraVerifiedByPixels": true,
+          "actualEye": [
+            8537.8,
+            11.399999999999988,
+            1772.8999999999999
+          ],
+          "actualFov": 28,
+          "proof": {
+            "rows": [
+              {
+                "id": "cat-8532501YJ3983S_part4-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part3-0",
+                "draw": true,
+                "walk": false,
+                "safeToWalk": false
+              },
+              {
+                "id": "cat-8532501YJ3983S_part1-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part2-0",
+                "draw": false,
+                "walk": false,
+                "safeToWalk": false
+              }
+            ],
+            "walkSamples": [
+              [
+                8495.5,
+                1897,
+                false
+              ],
+              [
+                8494,
+                1891,
+                false
+              ],
+              [
+                8490.2,
+                1892,
+                true
+              ],
+              [
+                8502,
+                1895,
+                true
+              ],
+              [
+                8500.9,
+                1908,
+                true
+              ],
+              [
+                8483.1,
+                1879,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "roi": [
+            189,
+            378,
+            268,
+            441
+          ],
+          "cameraVerifiedByPixels": true,
+          "actualEye": [
+            8746.945663649945,
+            134.05826227991835,
+            1819.9867423916687
+          ],
+          "actualFov": 47,
+          "proof": {
+            "rows": [
+              {
+                "id": "cat-8532501YJ3983S_part4-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part3-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part1-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part2-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              }
+            ],
+            "walkSamples": [
+              [
+                8495.5,
+                1897,
+                true
+              ],
+              [
+                8494,
+                1891,
+                true
+              ],
+              [
+                8490.2,
+                1892,
+                true
+              ],
+              [
+                8502,
+                1895,
+                true
+              ],
+              [
+                8500.9,
+                1908,
+                true
+              ],
+              [
+                8483.1,
+                1879,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "traceFrames": 13
+    },
+    "sim-candidate-far": {
+      "manifestSHA256": "f5840290fc13f86aba3dc40216b56153f3b79b78ec9b2d16925561f5bb96f68e",
+      "jsCount": 226,
+      "caps": [
+        {
+          "roi": [
+            58,
+            251,
+            293,
+            383
+          ],
+          "cameraVerifiedByPixels": true,
+          "actualEye": [
+            8537.8,
+            11.399999999999988,
+            1772.8999999999999
+          ],
+          "actualFov": 28,
+          "proof": {
+            "rows": [
+              {
+                "id": "cat-8532501YJ3983S_part4-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part3-0",
+                "draw": true,
+                "walk": false,
+                "safeToWalk": false
+              },
+              {
+                "id": "cat-8532501YJ3983S_part1-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part2-0",
+                "draw": false,
+                "walk": false,
+                "safeToWalk": false
+              }
+            ],
+            "walkSamples": [
+              [
+                8495.5,
+                1897,
+                false
+              ],
+              [
+                8494,
+                1891,
+                false
+              ],
+              [
+                8490.2,
+                1892,
+                true
+              ],
+              [
+                8502,
+                1895,
+                true
+              ],
+              [
+                8500.9,
+                1908,
+                true
+              ],
+              [
+                8483.1,
+                1879,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "roi": [
+            67,
+            223,
+            338,
+            442
+          ],
+          "cameraVerifiedByPixels": true,
+          "actualEye": [
+            8593.8,
+            62.2,
+            1823.7999999999997
+          ],
+          "actualFov": 28,
+          "proof": {
+            "rows": [
+              {
+                "id": "cat-8532501YJ3983S_part4-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part3-0",
+                "draw": true,
+                "walk": false,
+                "safeToWalk": false
+              },
+              {
+                "id": "cat-8532501YJ3983S_part1-0",
+                "draw": true,
+                "walk": true,
+                "safeToWalk": true
+              },
+              {
+                "id": "cat-8532501YJ3983S_part2-0",
+                "draw": false,
+                "walk": false,
+                "safeToWalk": false
+              }
+            ],
+            "walkSamples": [
+              [
+                8495.5,
+                1897,
+                false
+              ],
+              [
+                8494,
+                1891,
+                false
+              ],
+              [
+                8490.2,
+                1892,
+                true
+              ],
+              [
+                8502,
+                1895,
+                true
+              ],
+              [
+                8500.9,
+                1908,
+                true
+              ],
+              [
+                8483.1,
+                1879,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "traceFrames": 0
+    },
+    "sim-candidate-plan": {
+      "manifestSHA256": "45d2b8dfe1fd6bfa894ca8563323111045eb98c9b277bd72f1febdeebcd395ec",
+      "jsCount": 159,
+      "caps": [],
+      "traceFrames": 0
+    }
+  },
+  "sanFernandoCpu": {
+    "base": "4a6f8b3e640a05c7922df941cb5873d71ddf37e4",
+    "baselineBlobSha256": "5499aa7df1faa9e55d539b2558cbbfb45f3db1410c36c03da072d6a64f1c52c5",
+    "candidateBlobSha256": "25e5b80deeceae1e374a6b1138955dafa87425b1b1d3aa423b7f2d7d29d81633",
+    "patchSha256": "7eb754800e260f7bb47d0b38bbe8abb7bc05ae7bff2a59d265f2417bab26ec49",
+    "factsAdded": 1,
+    "archiveLinksAdded": 1,
+    "sourceRecordsAdded": 2,
+    "unresolvedSourceIds": 0,
+    "untouchedStops": 24,
+    "totalStops": 25,
+    "regions": 7,
+    "compactAndOpeningStopsIdentical": true,
+    "checks": {
+      "classic": {
+        "selected": "san-fernando",
+        "position": 19,
+        "stops": 25,
+        "label": "Interpretación",
+        "sourceLinks": 4,
+        "nextBack": true
+      },
+      "territorial": {
+        "route": "?atlas3d=progresivo&vista=plano#castle/san-fernando",
+        "handler": "showStopPhotos real, editorial load emulado",
+        "pictures": 8,
+        "nextBack": true
+      },
+      "simulador": {
+        "route": "?vista=plano#simulador/castle/san-fernando",
+        "handler": "showStopPhotos real, editorial load emulado",
+        "pictures": 8,
+        "nextBack": true
+      },
+      "mobilePlan": {
+        "route": "?vista=plano#castle/san-fernando",
+        "stops": 25,
+        "returned": "san-fernando",
+        "fetches": [
+          "./assets/mobile/places.json",
+          "./assets/data/castle-visit.json"
+        ]
+      }
+    },
+    "limits": "No navegador ni GPU. La galería territorial comparte función en ambas rutas; el handler se ejecutó en Node con DOM y fetch mínimos. No valida salida gráfica ni Safari físico."
+  }
+}
