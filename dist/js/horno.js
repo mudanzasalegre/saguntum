@@ -134,6 +134,21 @@ export function createHorno({record,site,project=projectDefault,heightAt=()=>3.8
  for(const side of[0,1])torus(side?fb:b,key('tubo-anular','proceso','silver'),0,blastY,0,blastR,.43,side?-PI/2:PI/2,side?PI/2:3*PI/2,80);
  for(let i=0;i<12;i++){const a=tuyereAngles[i],batch=Math.cos(a)>0?fb:b,at=(r,y)=>[Math.sin(a)*r,y,Math.cos(a)*r],path=[at(blastR,blastY),at(6.2,8.86),at(6.14,8.0),at(5.45,7.25),at(4.16,tuyereY)];pipe(batch,key('toberas','proceso','silver'),path,.24,{segments:16,radial:9});const flange=new THREE.TorusGeometry(.37,.055,6,18);flange.rotateX(PI/2);flange.rotateZ(PI/2);const m=new THREE.Matrix4().makeRotationY(a);m.setPosition(...at(4.25,tuyereY));batch.geom(key('bridas-toberas','proceso','dark'),flange,m);flange.dispose();for(let j=0;j<8;j++){const aa=j*TAU/8,tan=.37*Math.sin(aa),p=at(4.31,tuyereY+.37*Math.cos(aa));p[0]+=Math.cos(a)*tan;p[2]-=Math.sin(a)*tan;batch.box(key('pernos-toberas','proceso','silver'),...p,.065,.065,.065,a);}
   const rInner=rAt(tuyereY,'innerRadius'),g=new THREE.CylinderGeometry(.22,.25,1.0,14,1,true);g.rotateZ(PI/2);g.rotateY(a+PI/2);g.translate(Math.sin(a)*(rInner+.3),tuyereY,Math.cos(a)*(rInner+.3));batch.geom(key('bocas-interiores','proceso','copper'),g);g.dispose();tuyeres.push({index:i,angle:a,center:world3(...at(4.16,tuyereY))});}
+ // A photographed profile: two examples of the blind end on the exterior elbows.
+ // The pair is registered to the existing toberas focus, not to measured doors.
+ for(const i of [3,4]){
+  const a=tuyereAngles[i],s=Math.sin(a),c=Math.cos(a),batch=c>0?fb:b,y=7.25;
+  const k=key('toberas','proceso','silver'),q=new THREE.Quaternion().setFromUnitVectors(UP,new THREE.Vector3(s,0,c));
+  for(const [r,len,radius] of [[5.74,.61,.185],[6.06,.065,.235]]){
+   const g=new THREE.CylinderGeometry(radius,radius,len,18);
+   batch.geom(k,g,new THREE.Matrix4().compose(new THREE.Vector3(r*s,y,r*c),q,new THREE.Vector3(1,1,1)));
+   g.dispose();
+  }
+  const points=[[5.43,7.127],[6.06,7.094],[5.91,6.83]],p=[],at=([r,h],t)=>[s*r+c*t,h,c*r-s*t];
+  p.push(...points.flatMap(d=>at(d,.027)),...[...points].reverse().flatMap(d=>at(d,-.027)));
+  for(let j=0;j<3;j++){const v=points[j],w=points[(j+1)%3];quad(p,at(v,-.027),at(w,-.027),at(w,.027),at(v,.027));}
+  batch.raw(k,p,.91);
+ }
  const airInlet=[[-8.6,9.2,-2.0],[-7.3,9.2,-2.0],[-6.0,9.2,-1.2]];
  pipe(b,key('entrada-aire','proceso','silver'),airInlet,.43,{segments:16});
  // Photo-supported broad inner lining at the exposed end only. The existing model axis is unchanged.
