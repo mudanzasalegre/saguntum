@@ -151,8 +151,13 @@ with sync_playwright() as pw:
             page.wait_for_timeout(500)
             checkpoint('sim',tools,True,capture=True)
             if gpu: assert data['sim']['backend']=='webgpu',data['sim'].get('backend')
+            # The four point lights in the Glorieta must fit on both renderers.
+            # Changing the number of slots would rebuild every material.
+            capacity=page.evaluate("territoryStatus.heritage.lightCapacity")
+            assert capacity in (4,8),capacity
             go('#sim-night')
             sim(False)
+            assert page.evaluate("territoryStatus.heritage.lightCapacity")==capacity
             checkpoint('sol',tools,False,capture=True)
             if data['sol']['luminance']<=data['sim']['luminance']+8: issue('Cambio día/noche imperceptible en el Simulador')
             go('#sim-night')

@@ -27,5 +27,5 @@ export function heritageLights(scene,reserve=2){
     }
   }
   select([]);
-  return {select,dispose(){group.removeFromParent();for(const slot of slots)slot.dispose();}};
+  return {select,get capacity(){return slots.length;},dispose(){group.removeFromParent();for(const slot of slots)slot.dispose();}};
 }

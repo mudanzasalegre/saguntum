@@ -802,7 +802,9 @@ export async function openSimulator({atlasMode=false}={}){
   scene.add(sea.group);
   const sandHeight=beachSlope(heightAt);
   const underSea=sea.mask.groundHeight(sandHeight);
-  const lightSlots=native?2:graphics.initial>=2?8:4;
+  // The Glorieta switches four local lamps together. Both renderers must
+  // retain those light identities when their intensity returns to zero.
+  const lightSlots=graphics.initial>=2?8:4;
   const [ground,heritageResult]=await Promise.all([buildGround(scene,grids,underSea,renderer),createHeritage({scene,renderer,project,heightAt,grids,mobile,lightSlots,onError:error=>{
     if(native&&error.cause?.name==='BackendCompatibilityError')failRender(error.message);else console.warn(error);
   },onChange:()=>{buildings?.changed();canopy?.changed();updateSantaSectionControls();if(renderer)renderer.shadowMap.needsUpdate=true;}})]);

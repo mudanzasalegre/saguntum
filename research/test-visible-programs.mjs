@@ -51,8 +51,9 @@ const sources=Array.from({length:8},(_,i)=>({light:new T.PointLight(0xffdca2,17+
 for(const slots of [4,8]){
  const rig=heritageLights(scene,slots),group=scene.getObjectByName('Iluminación patrimonial');
  const ids=group.children.map(o=>o.uuid);
- for(const count of [0,2,slots,1,slots-1,0]){
+ for(const count of [0,2,slots,1,slots-1,0,4,0,4,0]){
   rig.select(sources.slice(0,count));
+  assert.equal(rig.capacity,slots);
   assert.deepEqual(group.children.filter(o=>o.visible).map(o=>o.uuid),ids);
   assert.deepEqual(group.children.map(o=>o.intensity),sources.slice(0,slots).map(({light},i)=>i<count?light.intensity:0));
  }

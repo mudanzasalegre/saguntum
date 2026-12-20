@@ -145,6 +145,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   // photometry feed permanent scene lights across model loads and evictions.
   lamps.select(enabled);
   status.lights=enabled.length;
+  status.lightCapacity=lamps.capacity;
  }
  function indexClaims(){
   claimGrid.clear();registeredGrid.clear();claimIds.clear();visualClaimIds.clear();propGrid.clear();greenGrid.clear();
