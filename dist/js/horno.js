@@ -213,6 +213,10 @@ export function createHorno({record,site,project=projectDefault,heightAt=()=>3.8
  {const upper=bridges[1],end=upper.extents[1],halfGauge=upper.extents[2]*.18,y=upper.elevation-.24;
   for(const z of[-halfGauge,halfGauge])iBeam(b,key('puente51','estructura','frame'),[HORNO_TOWER.x,y,z],[end-.10,y,z],.17,.45,.027);
  }
+ // First photographed transverse member behind the short upper bridge nose. No grate or access change.
+ {const upper=bridges[1],end=upper.extents[1]-.10,depth=upper.extents[2];
+  b.box(key('puente51','estructura','frame'),end-(end-HORNO_TOWER.x)*.215,upper.elevation-.125,0,.115,.20,depth);
+ }
  // Two primary longitudinal girders under the long bridge, separate from the edge trusses.
  {const lower=bridges[0],end=lower.extents[1],halfGauge=lower.extents[2]*.347,y=lower.elevation-.27;
   for(const z of[-halfGauge,halfGauge])iBeam(b,key('puente42','estructura','frame'),[HORNO_TOWER.x,y,z],[end-.18,y,z],.19,.50,.029);

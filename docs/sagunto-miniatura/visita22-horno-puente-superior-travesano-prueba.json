@@ -1,0 +1,482 @@
+{
+  "distBaseline": "8da7fc457d29b15ad8ee7123978bd5825af3b8c6",
+  "render": "WebKit WPE WebGL2; no dispositivo físico",
+  "evidence": {
+    "atlas-base": {
+      "tag": "atlas-base",
+      "steps": [
+        {
+          "place": "horno",
+          "stop": "horno-puente51"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente42"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51"
+        }
+      ],
+      "views": [
+        {
+          "probe": {
+            "n": 188,
+            "stop": "horno-puente51",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                8470.3814141172,
+                48.781940475963054,
+                1907.0196449572607
+              ],
+              "target": [
+                8474.968484981831,
+                54.656940475963054,
+                1914.0003290637915
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 50,
+              "targetLift": 50.93500000144658,
+              "visitPose": true,
+              "untouched": true,
+              "look": {
+                "aimed": false,
+                "bank": 0
+              }
+            }
+          },
+          "sha256": "48407457c210f3e7684e307c6a17fa904586eb7f4e682d987d3fa86fcb68bfa0"
+        },
+        {
+          "probe": {
+            "n": 188,
+            "stop": "horno-puente51",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                8466.58932017927,
+                48.781940475963054,
+                1914.0525627821005
+              ],
+              "target": [
+                8474.968484981831,
+                54.656940475963054,
+                1914.0003290637915
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 50,
+              "targetLift": 50.93500000144658,
+              "visitPose": true,
+              "untouched": true,
+              "look": {
+                "aimed": false,
+                "bank": 0
+              }
+            }
+          },
+          "sha256": "7cd510bee84c03eb35e7a59ab9e7fb8240e53140cc61ae9a78868c9c80bda20a"
+        }
+      ],
+      "ok": true,
+      "missing": [],
+      "errors": []
+    },
+    "atlas-test": {
+      "tag": "atlas-test",
+      "steps": [
+        {
+          "place": "horno",
+          "stop": "horno-puente51"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente42"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51"
+        }
+      ],
+      "views": [
+        {
+          "probe": {
+            "n": 200,
+            "stop": "horno-puente51",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                8470.3814141172,
+                48.781940475963054,
+                1907.0196449572607
+              ],
+              "target": [
+                8474.968484981831,
+                54.656940475963054,
+                1914.0003290637915
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 50,
+              "targetLift": 50.93500000144658,
+              "visitPose": true,
+              "untouched": true,
+              "look": {
+                "aimed": false,
+                "bank": 0
+              }
+            }
+          },
+          "sha256": "ca62286e861bf7549eb809eeae492e0b14473474f137bf839ed4769082898583"
+        },
+        {
+          "probe": {
+            "n": 200,
+            "stop": "horno-puente51",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                8466.58932017927,
+                48.781940475963054,
+                1914.0525627821005
+              ],
+              "target": [
+                8474.968484981831,
+                54.656940475963054,
+                1914.0003290637915
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 50,
+              "targetLift": 50.93500000144658,
+              "visitPose": true,
+              "untouched": true,
+              "look": {
+                "aimed": false,
+                "bank": 0
+              }
+            }
+          },
+          "sha256": "98cc6478137e7aeef12ee6ff95ac1bb89dfaf1871cb85fe84a5f2fb25da97cf1"
+        }
+      ],
+      "ok": true,
+      "missing": [],
+      "errors": []
+    },
+    "sim-base": {
+      "tag": "sim-base",
+      "steps": [
+        {
+          "place": "horno",
+          "stop": "horno-puente51"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente42"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51"
+        }
+      ],
+      "views": [
+        {
+          "probe": {
+            "n": 188,
+            "stop": "horno-puente51",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                8470.3814141172,
+                48.781940475963054,
+                1907.0196449572607
+              ],
+              "target": [
+                8474.968484981831,
+                54.656940475963054,
+                1914.0003290637915
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 50,
+              "targetLift": 50.93500000144658,
+              "visitPose": true,
+              "untouched": true
+            }
+          },
+          "sha256": "48407457c210f3e7684e307c6a17fa904586eb7f4e682d987d3fa86fcb68bfa0"
+        },
+        {
+          "probe": {
+            "n": 188,
+            "stop": "horno-puente51",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                8466.58932017927,
+                48.781940475963054,
+                1914.0525627821005
+              ],
+              "target": [
+                8474.968484981831,
+                54.656940475963054,
+                1914.0003290637915
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 50,
+              "targetLift": 50.93500000144658,
+              "visitPose": true,
+              "untouched": true
+            }
+          },
+          "sha256": "7cd510bee84c03eb35e7a59ab9e7fb8240e53140cc61ae9a78868c9c80bda20a"
+        }
+      ],
+      "ok": true,
+      "missing": [],
+      "errors": []
+    },
+    "sim-test": {
+      "tag": "sim-test",
+      "steps": [
+        {
+          "place": "horno",
+          "stop": "horno-puente51"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente42"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51"
+        }
+      ],
+      "views": [
+        {
+          "probe": {
+            "n": 200,
+            "stop": "horno-puente51",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                8470.3814141172,
+                48.781940475963054,
+                1907.0196449572607
+              ],
+              "target": [
+                8474.968484981831,
+                54.656940475963054,
+                1914.0003290637915
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 50,
+              "targetLift": 50.93500000144658,
+              "visitPose": true,
+              "untouched": true
+            }
+          },
+          "sha256": "ca62286e861bf7549eb809eeae492e0b14473474f137bf839ed4769082898583"
+        },
+        {
+          "probe": {
+            "n": 200,
+            "stop": "horno-puente51",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                8466.58932017927,
+                48.781940475963054,
+                1914.0525627821005
+              ],
+              "target": [
+                8474.968484981831,
+                54.656940475963054,
+                1914.0003290637915
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 50,
+              "targetLift": 50.93500000144658,
+              "visitPose": true,
+              "untouched": true
+            }
+          },
+          "sha256": "98cc6478137e7aeef12ee6ff95ac1bb89dfaf1871cb85fe84a5f2fb25da97cf1"
+        }
+      ],
+      "ok": true,
+      "missing": [],
+      "errors": []
+    },
+    "plan": [
+      {
+        "tag": "atlas-test-plano",
+        "steps": [
+          {
+            "place": "horno",
+            "stop": "horno-puente51"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-puente42"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-puente51"
+          }
+        ],
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      {
+        "tag": "sim-test-plano",
+        "steps": [
+          {
+            "place": "horno",
+            "stop": "horno-puente51"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-puente42"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-puente51"
+          }
+        ],
+        "ok": true,
+        "missing": [],
+        "errors": []
+      }
+    ]
+  },
+  "CPU": {
+    "base": "139669fb85922960dcd4f0f7dd13b1bd62b82e68",
+    "results": {
+      "allOldSamples": 29,
+      "gained": 31,
+      "negative": 161,
+      "contacts": 30
+    },
+    "oldBatchCount": 120,
+    "beforeTriangles": 188,
+    "afterTriangles": 200,
+    "unchangedPlanDoorsPoses": true,
+    "nativeWorkerExact": true,
+    "heightAtDigitalOrigin": 3.7819404759630517,
+    "isolatedRealReliefWalkBarrierScalars": 5628,
+    "bounds": [
+      [
+        9.5988,
+        50.775,
+        -4.05
+      ],
+      [
+        9.7137,
+        50.975,
+        4.05
+      ]
+    ],
+    "target": [
+      9.65625,
+      50.875,
+      0
+    ],
+    "visibility": [
+      {
+        "eye": [
+          17,
+          45,
+          4
+        ],
+        "seen": 18,
+        "total": 19,
+        "occluders": [
+          "Alto Horno · puente51 · frame"
+        ]
+      },
+      {
+        "eye": [
+          17,
+          45,
+          -4
+        ],
+        "seen": 18,
+        "total": 19,
+        "occluders": [
+          "Alto Horno · puente51 · frame"
+        ]
+      },
+      {
+        "eye": [
+          14,
+          45,
+          8
+        ],
+        "seen": 15,
+        "total": 19,
+        "occluders": [
+          "Alto Horno · puente51 · frame",
+          "Alto Horno · mensulas-puentes · frame"
+        ]
+      },
+      {
+        "eye": [
+          14,
+          45,
+          -8
+        ],
+        "seen": 15,
+        "total": 19,
+        "occluders": [
+          "Alto Horno · puente51 · frame",
+          "Alto Horno · mensulas-puentes · frame"
+        ]
+      }
+    ],
+    "sourceHashes": {
+      "nativeBefore": "f20792bbda734dcc4314783ada06563764fb205989058250177bbb0e8f2aa419",
+      "nativeCandidate": "1efdf6aaec01f8d11b51ea4cb91ed4bae8e9e046c648c30c88c06eb8c4f388b7",
+      "workerBefore": "1138de0a60de3f186db34bf8019a4a1fe67d6114a41b48e4936d1bf686511eb7",
+      "workerCandidate": "2379ba088974d7caf00231ebf794409ad7413eb0d71ddc878978baff793c69a9"
+    },
+    "scope": "One photographed transverse profile behind the nose of the short upper bridge. Section and placement approximate. Existing stairs, grating and access unchanged."
+  },
+  "packed": {
+    "base": "139669fb85922960dcd4f0f7dd13b1bd62b82e68",
+    "packetCounts": {
+      "allObjects": 144,
+      "walkBarriers": 21852,
+      "pavementCells": 709632,
+      "deckCells": 0
+    },
+    "sameOtherGeo": 143,
+    "sameMetadata": [
+      "name",
+      "objects",
+      "materials",
+      "lights",
+      "claims",
+      "relief",
+      "pavement",
+      "publicDeck",
+      "walkBarriers",
+      "contextStats"
+    ],
+    "changedIndex": 77,
+    "preservedPrefixes": [
+      "position",
+      "normal",
+      "uv",
+      "color"
+    ],
+    "addedTriangles": 12
+  }
+}
