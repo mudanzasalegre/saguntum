@@ -156,7 +156,7 @@ export function detailsOnEdge({part,edge,a,b,sign,heightAt,base,roofAt,detailed,
    const y=f?base+f*highFloor:ground+.06,upper=Math.min(y+highFloor-.04,top-.12);
    if(upper<ground+1.5||upper-y<1.5||!street&&f===0)continue;
    const balcony=street&&f>0&&style.family!==3&&balconyBay(i,f,seed);
-   const variant=(f===0?(isDoor?2:3):balcony?0:1)+(joineryTone(i,f,seed)>.64?4:0);
+   const variant=(f===0?(isDoor?2:style.domestic?1:3):balcony?0:1)+(joineryTone(i,f,seed)>.64?4:0);
    const [l,r,b,t]=joineryBounds(style.family,variant);
    const u=(style.family+.008+.984*l)/6,U=(style.family+.008+.984*r)/6;
    const v=(variant+.008+.984*b)/8,V=(variant+.008+.984*t)/8;

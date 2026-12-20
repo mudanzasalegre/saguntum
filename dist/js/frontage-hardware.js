@@ -122,7 +122,54 @@ function elbow({beam}){
   }
 }
 
+// Measured in fractions of the existing opening. All details face out on
+// local +Z, including on rings whose coordinate order is reversed.
+function carriage({box,beam,add},green=false){
+  const wood=green?'#536251':'#885638',rail=green?'#3c4c46':'#68402d';
+  const frame=green?'#617461':'#976343',patina=green?'#334740':'#6a422c';
+  box(0,0,-.013,1,1,.041,rail);
+  for(const a of [-.248,.248]){
+    for(let i=0;i<8;i++){
+      const x=a+(i-3.5)*.0612;
+      box(x,0,.012,.059,.976,.019,i%3?wood:frame);
+    }
+    for(const y of [-.354,0,.354]){
+      box(a,y,.029,.439,.052,.025,rail);
+      box(a,y+.017,.044,.439,.006,.014,frame);
+    }
+    for(const x of [a-.221,a+.221])box(x,0,.037,.036,.981,.037,patina);
+    for(const y of [-.37,.338]){
+      const x=a*1.53;
+      box(x,y,.063,.151,.02,.032,'#383835');
+      for(const s of [-1,0,1])box(x+.054*s,y,.083,.012,.012,.014,'#62645b');
+    }
+    const grip=a*.274;
+    box(grip,-.031,.066,.056,.091,.022,'#695137');
+    add(new T.TorusGeometry(.031,.006,4,10),grip,-.058,.096,'#ae8545');
+    for(const y of [-.45,-.427])beam([a-.225,y,.036],[a+.225,y,.036],.008,rail,4);
+  }
+}
+function garage({box,face}){
+  const steel='#667276',edge='#8b9190',enamel='#c5c6bf';
+  box(0,0,0,1,1,.044,steel);
+  for(let i=-16;i<=16;i++){
+    const x=i*.0293;
+    const a=[x-.0145,-.476,.023],b=[x+.0145,-.476,.023],c=[x-.0145,.459,.023],d=[x+.0145,.459,.023];
+    const e=[x,-.476,.048],f=[x,.459,.048];
+    face(a,e,f,enamel);face(a,f,c,enamel);face(e,b,d,i%3?'#a6aca9':'#a0a9a7');face(e,d,f,edge);
+  }
+  for(const x of [-.488,.488])box(x,0,.034,.027,1,.066,edge);
+  for(const y of [-.464,.439])box(0,y,.041,1,.048,.053,steel);
+  box(.24,-.078,.044,.255,.769,.052,edge);
+  box(.24,-.074,.076,.226,.718,.034,'#a5aca9');
+  for(let i=0;i<7;i++)box(.24,.236-.016*i,.098,.171,.007,.012,'#657073');
+  box(.314,-.117,.106,.024,.052,.023,steel);
+  box(.299,-.106,.13,.057,.011,.036,'#545555');
+}
+
 const parts={
+  stable:['Portones de dos hojas',m=>carriage(m),43],greenDoor:['Carpintería lacada',m=>carriage(m,true),24],
+  garage:['Portones acanalados con postigo',garage,46],
   flower:['Maceteros de barro y geranios',fern,113],ice:['Condensadores de fachada',condenser,74],
   grid:['Rejas de ventana',m=>grille(m,false),114],lozenge:['Rejas de rombos',m=>grille(m,true),59],
   line:['Acometidas de fachada',cables,175],knee:['Ménsulas de balcones',elbow,94]

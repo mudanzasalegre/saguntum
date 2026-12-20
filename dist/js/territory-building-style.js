@@ -1,5 +1,6 @@
 // Facade families describe a possible finish; no survey of individual elevations is available.
 import {riberaFarm} from './sector-roof-studies.js';
+import {withShops} from './frontage-street.js';
 const finishes=[
   ['#dfc8a7','#ebe0c9','#ceb28c','#d2a285','#e6d1b4','#cfb9a4'],
   ['#e1d3bb','#e6dacc','#c9c5b7','#cdc5af','#ddd4bc','#d7ba9e'],
@@ -78,8 +79,9 @@ export function buildingStyle(b,x,z,height,year){
   const spacing=module?module*(.94+(seed%7)*.02):[2.95,3.42,3.45,8.2,3.4,3.8][family]*(recent?1.13:year&&year<1940?.92:1);
   // Avoid turning every street-level flat into a shop. Commercial premises,
   // public buildings and actual portal candidates keep their door variants.
-  const domestic=setting!=='sagunto'&&(b.usage==='residential'||b.usage==='detached')&&
-    (family===1||family===2);
+  const residence=(b.usage==='residential'||b.usage==='detached')&&(family===1||family===2);
+  const domestic=residence&&(setting!=='sagunto'||(seed>>>12)%100<
+    (withShops(x,z)?19:height<14.5?76:year>=1990?63:48));
   return {family,seed:seed%997,finish,surface:[0,0,1,2,7,0][family],storey,spacing,setting,type,plain,domestic};
 }
 export const baysOn=(length,spacing)=>Math.max(1,Math.round(length/spacing));

@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {registerThreeTestLoader} from './three-test-loader.mjs';
 import {axes} from '../dist/js/frontage-axes.js';
-import {streetAt,locateStreet} from '../dist/js/frontage-street.js';
+import {streetAt,locateStreet,withShops} from '../dist/js/frontage-street.js';
 import {frontageBounds,groundLevel} from '../dist/js/frontage-details.js';
-import {openingBounds} from '../dist/js/territory-building-style.js';
+import {openingBounds,buildingStyle} from '../dist/js/territory-building-style.js';
 registerThreeTestLoader();
 const T=await import('three');
 const {nearFacades}=await import('../dist/js/territory-facades.js');
@@ -61,6 +61,36 @@ test('La persiana respeta el hueco y el portal queda libre en la calle y en la c
     assert.ok(!fittings.some(f=>f[0]==='flower'));
   }
 });
+test('La planta baja depende del uso y de la calle sin cambiar el hueco del portal',()=>{
+  const main=axes.cami[0].slice(0,2).map(p=>p/10),side=[3380,-635];
+  assert.ok(withShops(...main)&&!withShops(...side));
+  const count=[0,0,0];
+  for(let i=0;i<220;i++){
+    const b={id:'cat-'+(3459200+i)+'YJ3935G_part4-0',usage:'residential'};
+    const classify=(site,h,usage=b.usage,year=1978)=>buildingStyle({...b,usage},...site,h,year);
+    if(classify(main,10).domestic)count[0]++;
+    if(classify(side,18).domestic)count[1]++;
+    if(classify(side,10).domestic)count[2]++;
+    for(const usage of ['retail','publicServices','office','industrial','detached'])
+      assert.equal(classify(side,10,usage).domestic,false);
+    assert.equal(classify(side,10,'residential',1930).family,0);
+    assert.equal(classify(side,10,'residential',1930).domestic,false);
+  }
+  assert.ok(count[0]>0&&count[0]<count[1]&&count[1]<count[2]&&count[2]<220);
+  for(const classic of [true,false])for(const axis of ['major','gilet','cami'])for(const kind of ['p','f','s','c'])
+    for(const domestic of [true,false])for(const style of [1,5]){
+      const row={classic,style,storey:3.26,type:'urban',floor:0,eaves:9.78,domestic,seed:1};
+      const fittings=[];
+      groundLevel({row,kind,j:2,seed:1,width:3.4,base:0,top:9.78,distance:11,sign:1,
+        p:{colours:[0]},free:()=>false,box:()=>{},put:(...a)=>fittings.push(a),axis});
+      const gate=fittings.filter(a=>['greenDoor','stable','garage'].includes(a[0]));
+      assert.equal(gate.length,Number(style===1&&!domestic&&kind==='f'&&axis!=='cami'));
+      for(const [,x,y,,width,height]of gate){
+        const {head,w}=frontageBounds(row,kind,3.4,0,9.78);
+        assert.ok(y+height/2>=head&&y-height/2>=0&&width>=w&&Math.abs(x)+width/2<1.7);
+      }
+    }
+});
 for(const compact of [false,true])test('Accesorios cercanos con capacidad limitada y ocultación · '+(compact?'táctil':'completa'),()=>{
   globalThis.matchMedia=()=>({matches:compact});
   const group=new T.Group(),update=nearFacades(group),fixtures=smallFittings(group,compact);
@@ -78,11 +108,11 @@ for(const compact of [false,true])test('Accesorios cercanos con capacidad limita
   assert.deepEqual(parts.instanceMatrix.array.slice(0,parts.count*16),before);
   update(4,-3,6,2,live,()=>false,3);
   assert.ok(!parts.count&&hardware.children.every(o=>!o.count));
-  for(const id of ['line','knee','ice','flower','lozenge','grid']){
+  for(const id of ['line','knee','ice','flower','lozenge','grid','greenDoor','stable','garage']){
     for(let i=0;i<200;i++)fixtures.place(id,i,4,0,.4);
   }
   fixtures.flush();
-  assert.equal(fixtures.root.children.length,6);
+  assert.equal(fixtures.root.children.length,9);
   for(const piece of fixtures.root.children){
     assert.equal(piece.count,piece.instanceMatrix.count);
     assert.ok(piece.visible&&piece.count<200&&piece.instanceMatrix.array.every(Number.isFinite));

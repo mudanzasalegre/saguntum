@@ -77,11 +77,29 @@ export function groundLevel({row:r,kind,j,seed,width,base,top,distance,sign,p,fr
     if(sill-base<.58||w>.88*width)return;
     if(r.type==='urban'||!r.type||r.type==='services'){
       box(mid,sill-.049,.108,w+.17,.103,.228,historic?p.skirt:p.render);
-      box(0,base+.178,.025,width-.01,.409,.068,old?p.skirt:p.cement);
+      const stone=(old||historic)&&r.type==='urban';
+      const h=stone?Math.min(sill-base-.156,.637+(seed%4)*.104):.398;
+      const course=stone?[p.skirt,p.tile,p.cement,p.timber][r.seed%4]:p.cement;
+      box(0,base+h*.5-.118,.025,width-.01,h+.236,.068,course);
+      if(stone&&distance<21)box(0,base+h-.012,.046,width-.01,.044,.087,p.skirt);
     }
     if(!modern&&distance<32&&r.style!==5&&((seed+j)%3!==1||old||harbour)){
       put(harbour&&(seed+j)%2===0?'lozenge':'grid',mid,(head+sill)*.5,.117,w+.037,head-sill+.071,1);
     }
+    return;
+  }
+  // A wide, non-commercial bay on a residential street. Keep the entrance
+  // candidate and surveyed commercial uses independent of these infills.
+  const carriageStreet=axis==='major'||axis==='gilet'||axis==='valencia'||axis==='llibertat'||axis==='cendoya';
+  if(!cash&&r.type==='urban'&&r.style!==5&&distance<38&&head-base>1.91&&w>1.48&&
+     (carriageStreet||r.eaves-r.floor<13&&(seed+3*j)%7>2)){
+    const timber=axis==='major'||axis==='llibertat'&&!modern||!modern&&(seed+j)%3===1;
+    const gate=timber?((seed+j)%4?'stable':'greenDoor'):'garage';
+    const floor=base+.106;
+    put(gate,mid,(head+floor)*.5,.063,w+.097,head-floor+.024,1);
+    box(mid,head+.104,.068,w+.274,.198,.16,timber?p.skirt:p.cement);
+    for(const s of [-1,1])box(mid+s*(w*.5+.108),(head+floor)*.5,.072,.118,head-floor+.047,.178,timber?p.skirt:p.render);
+    box(mid,floor-.057,.118,w+.219,.144,.264,p.cement);
     return;
   }
   const tone=old||axis==='cami'?p.skirt:axis==='horts'?p.render:harbour?p.cement:p.flashing;

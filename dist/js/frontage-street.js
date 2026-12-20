@@ -41,6 +41,22 @@ export function streetAt(x,z,nx,nz){
   return chosen;
 }
 
+// Apartments on either side of the main commercial routes often share the
+// ground storey with shops. Estimate the setting once per footprint, not per
+// camera or floor, so both versions of the building use the same opening.
+export function withShops(x,z){
+  if(!cells)index();
+  const candidates=cells.get(key(x,z));
+  if(!candidates)return false;
+  for(const s of candidates){
+    if(s.id!=='cami'&&s.id!=='horts'&&s.id!=='pais'&&s.id!=='moreries')continue;
+    const k=Math.max(0,Math.min(s.l,(x-s.x)*s.dx+(z-s.z)*s.dz));
+    const a=s.x+k*s.dx-x,b=s.z+k*s.dz-z;
+    if(a*a+b*b<=s.limit*s.limit)return true;
+  }
+  return false;
+}
+
 export function locateStreet(x,z,project){
   if(!project)return streetAt;
   // Within 50 m the first derivatives keep sub-centimetre registration.
