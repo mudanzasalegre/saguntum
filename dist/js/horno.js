@@ -267,6 +267,18 @@ export function createHorno({record,site,project=projectDefault,heightAt=()=>3.8
  for(const y of[7.6,17.0]){const light=new THREE.PointLight('#e4cc9e',y<10?8:10,14,1.7);light.position.set(0,y,0);light.name='Horno · iluminación de lectura interior';group.add(light);}
  b.finish(permanent,resources,textures);fb.finish(front,resources,textures);sb.finish(section,resources,textures);
  const meshes=[];group.traverse(o=>{if(o.isMesh)meshes.push(o);});group.updateMatrixWorld(true);
+ // Subtle cool cast limited to the photographed lower exterior shell. The
+ // weight blends through existing vertices; it is not a surveyed paint edge.
+ {
+  const lower=new THREE.Color('#8798a0');
+  for(const mesh of meshes)if(mesh.userData.component==='coraza'){
+   const base=mesh.userData.baseColor,p=mesh.geometry.attributes.position,a=mesh.geometry.attributes.color;
+   for(let i=0;i<p.count;i++){
+    const y=p.getY(i),w=Math.max(0,Math.min(1,(y-3.1)/2.42,(10.48-y)/2.56));
+    if(w>0)a.setXYZ(i,1+w*(lower.r/base.r-1),1+w*(lower.g/base.g-1),1+w*(lower.b/base.b-1));
+   }
+  }
+ }
  const bounds=new THREE.Box3().setFromObject(group),state={sectionOpen:false,readingMode:'realistic',selected:null};
  const definitions=[
  ['conjunto','El Alto Horno y su recinto',[0,29,0],[-84,46,96],[-58,32,66],['torre','coraza','tubos-pantalon','skip-estructura'],'conjunto',false,false,47],
@@ -296,7 +308,7 @@ export function createHorno({record,site,project=projectDefault,heightAt=()=>3.8
  const component=(id,label,period,polygon,kind='building')=>({id,label,period,coordinates:polygon.map(p=>geo(world(p.x,p.z))),kind,interpretive:true});
  const foundationProfile=foundation.map(f=>({bottom:f.bottom,top:f.top,radius:f.radius})),skipProfile={start:skipStart.slice(),end:skipEnd.slice(),width:HORNO_SKIP.width,topChordOffset:HORNO_SKIP.topChordOffset,interpretiveRegistration:true},bridgeProfiles=bridges.map(q=>({...q}));
  const plan={id:'horno',label:'Alto Horno nº 2 · alzado y recinto',coordinate:record.coordinate||HORNO_FRAME.coordinate,outline:roundPoly(15.5).map(p=>geo(world(p.x,p.z))),profile,foundationProfile,skipProfile,gasPaths,bridgeProfiles,maintenancePlatforms:platforms.map(p=>({...p})),towerLevels:towerLevels.slice(),levels:levelsForPlan,sectionRegistration:{datum:"Local grade is model y=0; the architects’ +3.70 semibasement datum is registered approximately to grade",drawingLevels:[3.7,9.4,14.1,17,20.1,23.2,25.9,28.6,32.1,36.5,42.5,46.8,51.4,56.1,59.2,64.2],drawingLevelsAreNotAboveGroundHeights:true,bridgeLevelsSource:"BOE nominal 42/51 m; section labels 42.50/51.40 use a different datum",registrationApproximate:true},documentedMetrics:HORNO_METRICS,frame:{coordinate:record.coordinate||HORNO_FRAME.coordinate,x:origin.x,z:origin.z,yaw,baseY:base},components:[component('cimiento','Cimentación · diámetro documentado 31 m','conjunto',roundPoly(15.5)),component('coraza','Crisol, etalajes y cuba','interior',roundPoly(4.65)),component('trabajo','Plataforma de trabajo y accesos','conjunto',roundPoly(7.55)),component('skip','Plano inclinado reconstruido','memoria',[{x:-24.65,z:-2},{x:-1.55,z:-2},{x:-1.55,z:2},{x:-24.65,z:2}]),component('pasarela','Pasarela interior en Y','conjunto',wye,'walkway')],stops:Object.values(focuses).map(q=>({id:q.id,label:q.label,coordinates:q.coordinates,localTarget:q.localTarget,elevation:q.elevation,regionId:q.regionId,readingLayer:q.readingLayer,floor:q.floor,requiresSection:q.requiresSection})),floors:[{id:0,label:'Recinto y máquina',elevation:base},{id:1,label:'Interior · pasarela',elevation:base+walkY}],note:'Geometría proporcionada a partir del alzado y fotografías de los arquitectos. Las alturas totales y el número de elementos proceden del BOE; perfiles, espesores finos y registro de cotas son aproximados. El corte es didáctico y no representa una pérdida material. La cimentación de 5,6 m queda mayoritariamente enterrada.'};
- function repaint(){for(const m of meshes){const d=m.userData,mat=m.material;mat.color.copy(d.baseColor);mat.map=d.baseMap;mat.bumpMap=d.baseBumpMap;if(state.readingMode==='periods'){mat.color.set(colors[d.period]||'#b3b4a7');mat.map=null;mat.bumpMap=null;}mat.emissive.set(focuses[state.selected]?.components.includes(d.component)?'#b79b6a':'#000000');mat.emissiveIntensity=.055;mat.needsUpdate=true;}}
+ function repaint(){for(const m of meshes){const d=m.userData,mat=m.material;mat.color.copy(d.baseColor);mat.map=d.baseMap;mat.bumpMap=d.baseBumpMap;if(d.component==='coraza')mat.vertexColors=state.readingMode!=='periods';if(state.readingMode==='periods'){mat.color.set(colors[d.period]||'#b3b4a7');mat.map=null;mat.bumpMap=null;}mat.emissive.set(focuses[state.selected]?.components.includes(d.component)?'#b79b6a':'#000000');mat.emissiveIntensity=.055;mat.needsUpdate=true;}}
  const setSection=open=>{state.sectionOpen=!!open;front.visible=!state.sectionOpen;section.visible=state.sectionOpen;return state.sectionOpen;};
  const selectFocus=id=>{state.selected=id&&focuses[id]?id:null;repaint();return focuses[state.selected]||null;};
  const setReadingMode=mode=>{state.readingMode=mode==='periods'?'periods':'realistic';repaint();return state.readingMode;};
