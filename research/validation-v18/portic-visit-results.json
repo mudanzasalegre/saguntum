@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-20T12:03:07.415Z",
+  "generatedAt": "2026-12-20T06:14:46.351Z",
   "pass": true,
   "checksCount": 13,
   "scope": "Source integrity; guide/plan/context focus and floor agreement; basic archaeological dimensions; qualified reconstruction; separate funerary phases; second-block limitations; distinction between completed works and design announcements. This does not certify surveyed accuracy, present opening or accessibility, or rendering quality.",
@@ -7,9 +7,9 @@
     "stops": 20,
     "regions": 6,
     "layers": 6,
-    "facts": 40,
+    "facts": 42,
     "timeline": 18,
-    "sources": 19
+    "sources": 23
   },
   "factAndTimelineWordsBySource": {
     "po-excavacion2005": 151,
@@ -30,7 +30,11 @@
     "po-catastro": 17,
     "po-pnoa": 0,
     "po-terreno": 0,
-    "po-osm": 0
+    "po-osm": 0,
+    "po-secuencia2021": 0,
+    "portic-plaza-foto-gradas": 16,
+    "portic-cocemfe-acceso-2024": 25,
+    "portic-jaureguiberry-2017": 0
   },
   "wordCountScope": "Facts and timeline summaries. Bibliographic labels, original navigation copy and implementation decisions are excluded.",
   "checks": [

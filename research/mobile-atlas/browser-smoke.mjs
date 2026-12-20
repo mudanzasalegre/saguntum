@@ -75,7 +75,7 @@ try{
    await page.locator('#light-day').click();
    const nativeResources=()=>performance.getEntriesByType('resource').map(r=>r.name);
    const home=await page.evaluate(nativeResources);
-   assert(!home.some(n=>n.endsWith('/domus-context.json')||/\/barrio-plan\.json(\.gz)?$/.test(n)||n.endsWith('/mobile-atlas.js')||n.endsWith('/territory.js')||/\/mobile\/[^/]+\.mesh(\?|$)/.test(n)));
+   assert(!home.some(n=>/\/domus-context\.json(\.gz)?$/.test(n)||/\/barrio-plan\.json(\.gz)?$/.test(n)||n.endsWith('/mobile-atlas.js')||n.endsWith('/territory.js')||/\/mobile\/[^/]+\.mesh(\?|$)/.test(n)));
    await page.evaluate(()=>location.hash='castle/almenara');await rendered('castle');
    assert.equal(await page.evaluate(()=>!!window.atlasStatus.castle.geometry),true);
    await assertDiagnosticStop(page,'castle','almenara');

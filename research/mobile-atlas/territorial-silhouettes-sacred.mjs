@@ -105,7 +105,8 @@ function through(mesh,at,x,z,y,length=1.5){
 }
 assert.equal(through(sMesh,sf,1.72,-9.6,78.62),0,'only belfry hole remains open on the low silhouette');
 assert(through(sMesh,sf,2.42,-9.6,78.62)>0,'belfry jamb is solid');
-const cap=cad=>JSON.parse(readFileSync(new URL('assets/data/salvador-context.json',dist),'utf8')).coreBuildings.find(r=>r.id===cad).coordinates.slice(0,-1).map(ll=>project(...ll));
+import {readDocument} from '../site-pack/read.mjs';
+const cap=cad=>readDocument(new URL('assets/data/salvador-context.json',dist)).coreBuildings.find(r=>r.id===cad).coordinates.slice(0,-1).map(ll=>project(...ll));
 const poly=cap('cat-4056919YJ3945E_part1-0'),center=project(...campus.records.salvador.coordinate);
 const depths=poly.map((a,i)=>{
  const b=poly[(i+1)%poly.length],m=new T.Vector3((a.x+b.x)/2,45.95+14.2,(a.z+b.z)/2);

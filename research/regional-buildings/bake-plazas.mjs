@@ -1,7 +1,8 @@
 // Extract only the existing public ground outlines. No duplicate context buildings.
-import {readFileSync,writeFileSync} from 'node:fs';
+import {readDocument} from '../site-pack/read.mjs';
+import {writeFileSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
-const read=id=>JSON.parse(readFileSync('dist/assets/data/'+id+'-context.json'));
+const read=id=>readDocument('dist/assets/data/'+id+'-context.json');
 const fields={};
 for(const id of ['santa-maria','plaza-mayor']){
  const doc=read(id);

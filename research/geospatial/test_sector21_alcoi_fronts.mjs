@@ -1,9 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readDocument} from '../site-pack/read.mjs';
 import {sector21Front,emitSector21Front} from '../../dist/js/sagunto-sector21-fronts.js';
 import {alcoi7Front} from '../../dist/js/sagunto-sector21-alcoi7-front.js';
-const asset=p=>JSON.parse(readFileSync(new URL('../../dist/assets/'+p,import.meta.url)));
+const asset=p=>readDocument(new URL('../../dist/assets/'+p,import.meta.url));
 const city=asset('data/cartography.json'),context=asset('data/calvario-context.json'),tile=asset('territory/b/6_-2.json');
 const a9='cat-3457102YJ3935E_part3-0',a7='cat-3457103YJ3935E_part3-0';
 const cases=[[a9,'atlas',1],[a9,'territory',1],[a7,'calvario',1],[a7,'territory',5]];

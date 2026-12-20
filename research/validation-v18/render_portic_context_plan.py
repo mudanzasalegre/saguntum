@@ -9,7 +9,9 @@ from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
 ROOT=Path(__file__).resolve().parents[2]
-C=json.loads((ROOT/'dist/assets/data/portic-context.json').read_text())
+import gzip
+file = ROOT/'dist/assets/data/portic-context.json'
+C = json.loads(file.read_bytes() if file.exists() else gzip.decompress(file.with_suffix('.json.gz').read_bytes()))
 scale=111320*math.cos(math.radians(39.679))
 project=lambda p:((p[0]+.278)*scale,(39.679-p[1])*111320)
 polygon=lambda r:Polygon([project(p)for p in r['coordinates']],[[project(p)for p in h]for h in r.get('holes',[])])

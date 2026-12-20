@@ -36,6 +36,12 @@
       "gzipSha256": "f54ee3dade1802688ff0d0de0357a58158bc17e7b0bef64d4b2f309ec05311b8",
       "sha256": "9541f04b8e3947e62354177059e5acb66e0dc55ed0a6643e9e995e655d1eb228"
     },
+    "calvario-context": {
+      "bytes": 277600,
+      "gzipBytes": 50198,
+      "gzipSha256": "64d2cbaa74f73265acbd72f845590e61eb3b8ccf38cc1dd83f7649fefe557a63",
+      "sha256": "ebfe88cce021bf7a381369052027dcd0f425dc1741a166fe2ae267ffd8814511"
+    },
     "coast-cartography": {
       "bytes": 679023,
       "gzipBytes": 102152,
@@ -47,6 +53,12 @@
       "gzipBytes": 158309,
       "gzipSha256": "8175b574b6cd6a92ba0244bf6f6888b699c7a9e6b751429b0fcb24f86b8c40ea",
       "sha256": "376eed79ade2cc1efb1dec90dda15d3b1ecb8b040a490ef8c945eb8585aaa0a2"
+    },
+    "domus-context": {
+      "bytes": 137333,
+      "gzipBytes": 37391,
+      "gzipSha256": "0e3f1589b9ba3ef4cbe6064d550b1617c43042f3bc2dc642ef582ca7f9848e5b",
+      "sha256": "67a7666a833ed6ddf4156ff23cb653b6e6a90b125706e5341ff528a028c0f8a3"
     },
     "economato-context": {
       "bytes": 244681,
@@ -84,6 +96,12 @@
       "gzipSha256": "61025870766f48288f20a58653f346ff79bea77dbfcdfff3d39ccc6c58c3d679",
       "sha256": "f67b008f7a6f6e085ed25253cace9f9321f9ba69bd7a423fb7f36092d9779199"
     },
+    "juderia-context": {
+      "bytes": 422396,
+      "gzipBytes": 84587,
+      "gzipSha256": "9e14b1788379c5fb78cf62c0d72d76066b6914cda61c59caba7b3fb35c70b279",
+      "sha256": "ce01a19c6a85a93dbeb8cc11869ad8ef25d2dbdd0c2e7e2059c1e3dc434d741b"
+    },
     "marjal-cartography": {
       "bytes": 721249,
       "gzipBytes": 111846,
@@ -95,6 +113,12 @@
       "gzipBytes": 205415,
       "gzipSha256": "9f05f5b9eed1d80444917fc20143d5b5aaf1ab6a0643e18f214f0d612879de23",
       "sha256": "8be9839f501589672562bcb4727fae236076dc8692e9314ce37c2cac37578911"
+    },
+    "museo-context": {
+      "bytes": 335879,
+      "gzipBytes": 34125,
+      "gzipSha256": "634b37120ad1318fc5dfe0267eb5ebfd6db767cbe0cf7a2ed4cb8d8e767d4409",
+      "sha256": "8a1557467ad7597701b98c2c057012cd0a5e7c209897be4bd58ac662fba8be46"
     },
     "museo-industrial-context": {
       "bytes": 721236,
@@ -132,6 +156,18 @@
       "gzipSha256": "3599757ac53240b947b3c5e9b401179e934676e5691b9633af594dcb526fa8a3",
       "sha256": "0444001c6f0ca1d2d723768b90cb997fbcab59eb975f14f45a1742e80893e347"
     },
+    "portic-context": {
+      "bytes": 531027,
+      "gzipBytes": 128557,
+      "gzipSha256": "87ce9b071a35dc86286e0bf0c9565859fe4723c9891e1b6ba51d14bed71c6b0f",
+      "sha256": "d985ed32bc1835cea032efc70c6b30d126d4c4df7458892d9b8cbaf55b1a6391"
+    },
+    "salvador-context": {
+      "bytes": 175865,
+      "gzipBytes": 35594,
+      "gzipSha256": "158f3cde9b2de4ee1e2778a21441af831ef2e27305cc74f9b3eaedb7a3ed3954",
+      "sha256": "9210de29272e9d0dd76283c638fa4d599af6e679c2d0220fe17717ebb1b17fb9"
+    },
     "sanatorio-context": {
       "bytes": 1848037,
       "gzipBytes": 333205,
@@ -143,6 +179,12 @@
       "gzipBytes": 85021,
       "gzipSha256": "a5c3782758c975d707df2bd64d906eed4d777c954a94221e925231199b1d0aed",
       "sha256": "ced087d37b5f09cbcd8c1dcaaf51e3edaf1ed8165e5ad3a4b1e71d92e0f6dcda"
+    },
+    "sangre-context": {
+      "bytes": 189266,
+      "gzipBytes": 41123,
+      "gzipSha256": "77f16422c415da482d90a87ef1690056ab759f29da1c7b82f0d0ae97530a9581",
+      "sha256": "9483b4d6a8fe1690e4d4e9bae6acf50c880ecac2fc6ea23cfc1b138ca8f3d449"
     },
     "talleres-context": {
       "bytes": 782184,

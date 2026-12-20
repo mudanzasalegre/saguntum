@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
-const read=path=>JSON.parse(fs.readFileSync(root+path,'utf8'));
+import {readDocument} from '../site-pack/read.mjs';
+const read=path=>readDocument(root+path);
 const data=read('dist/assets/data/portic-visit.json');
 const plan=read('dist/assets/data/portic-plan.json');
 const context=read('dist/assets/data/portic-context.json');
@@ -28,7 +29,7 @@ check('The route retains twenty stable stops and six documentary themes',()=>{
  assert.deepEqual(data.stops.map(s=>s.id),expected);assert.equal(stops.size,20);
  assert.deepEqual(data.stops.map(s=>s.order),Array.from({length:20},(_,i)=>i+1));
  assert.equal(data.regions.length,6);assert.equal(data.readingLegend.length,6);
- assert.equal(data.stops.reduce((sum,s)=>sum+s.facts.length,0),40);
+ assert.equal(data.stops.reduce((sum,s)=>sum+s.facts.length,0),42);
  assert.equal(data.timeline.length,18);assert.equal(sources.size,data.sources.length);
 });
 
@@ -36,11 +37,12 @@ check('All factual claims, chronology and positions resolve to source records',(
  for(const source of sources.values()){
   assert(/^https:\/\//.test(source.url));
   assert(source.title&&source.author&&source.locator&&source.note);
-  assert.equal(source.accessed,data.researchDate);
+  const added=['po-secuencia2021','portic-plaza-foto-gradas','portic-cocemfe-acceso-2024','portic-jaureguiberry-2017'];
+  assert.equal(source.accessed,added.includes(source.id)?'2026-12-11':data.researchDate);
  }
  for(const stop of stops.values()){
   assert(stop.title&&stop.label&&stop.intro&&stop.lookFor&&stop.modelNote);
-  assert.equal(stop.narrative,stop.intro);assert.equal(stop.facts.length,2);
+  assert.equal(stop.narrative,stop.intro);assert.equal(stop.facts.length,['portic-plaza','portic-acceso'].includes(stop.id)?3:2);
   assert(confidenceIds.has(stop.confidence));sourceCheck(stop.sourceIds);sourceCheck(stop.coordinateSourceIds);
   for(const fact of stop.facts){
    assert(fact.text);sourceCheck(fact.sourceIds);assert(confidenceIds.has(fact.confidence));
@@ -146,9 +148,9 @@ check('Cremations and later burials remain different phases without invented ide
 
 check('The second block and current museum do not acquire unsupported archaeological precision',()=>{
  assert.equal(geometry.stats.sourceHostParcels,2);assert.equal(geometry.stats.survey,false);
- assert.match(stops.get('portic-domestico').modelNote,/segundo bloque.*tipológicos/);
- assert.match(stops.get('portic-medieval').modelNote,/no se dispone de una planta completa georreferenciada/i);
- assert.match(stops.get('portic-medieval').modelNote,/No se dibuja una tenería demostrada/);
+ assert.match(stops.get('portic-domestico').modelNote,/segundo sector.*trazos documentados de B.*posición aproximada.*sin atribuirles una sola fase.*área A no se rellena/);
+ assert.match(stops.get('portic-medieval').modelNote,/no se dibujan estancias sin una planta registrada.*sector B.*sin darles una fase única ni reconstruir sus alturas/i);
+ assert.match(stops.get('portic-medieval').modelNote,/zona A queda sin ruinas añadidas.*no se presentan como una excavación completa/);
  assert.match(data.methodology.join(' '),/1.700 m².*no se equipara/);
  assert.match(stops.get('portic-pasarela').modelNote,/vigas y pilares contemporáneos no se confunden/);
  assert.match(sources.get('po-global2013').note,/no se han recibido ni reutilizado/);

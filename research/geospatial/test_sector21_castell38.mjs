@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readDocument} from '../site-pack/read.mjs';
 import {addCastell38Facade,CASTELL_38_ID} from '../../dist/js/sagunto-castell38-facade.js';
 
-const model=JSON.parse(readFileSync(new URL('../../dist/assets/data/juderia-context.json',import.meta.url)));
+const model=readDocument(new URL('../../dist/assets/data/juderia-context.json',import.meta.url));
 const record=model.buildings.find(r=>r.id===CASTELL_38_ID);
 const project=([lon,lat])=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
 const wall=(a,c)=>{
