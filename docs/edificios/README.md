@@ -2,9 +2,9 @@
 
 [Explorar el Atlas](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) · [Entrar en el Simulador](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador) · [Guía ligera](https://saguntum-atlas-3d.monmode.chatgpt.site/?vista=ligera#sector/ciudad-dormida)
 
-**Sectores** abre 42 vistas de detalle en los seis ámbitos del Atlas. Pulsa **Cerca** para ver la fachada, **Aérea** para leer la manzana y **Foto** para comparar con la ortofoto del ICV. El círculo sitúa el punto de interés y el norte queda arriba. El enlace entre Atlas y Simulador conserva el lugar y la cámara elegida. La **Cuadrícula** permite abrir cualquiera de los 501 sectores del Simulador por su posición o su código.
+**Sectores** abre 45 vistas de detalle en los seis ámbitos del Atlas. Pulsa **Cerca** para ver la fachada, **Aérea** para leer la manzana y **Foto** para comparar con la ortofoto del ICV. El círculo sitúa el punto de interés y el norte queda arriba. El enlace entre Atlas y Simulador conserva el lugar y la cámara elegida. La **Cuadrícula** permite abrir cualquiera de los 501 sectores del Simulador por su posición o su código.
 
-En un teléfono, la guía ligera ofrece los mismos 41 recortes y acceso a los dos visores. El [modo plano](https://saguntum-atlas-3d.monmode.chatgpt.site/?vista=plano#sector/la-gola) alterna detalle y fotografía completa. La portada sigue en [`#atlas`](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas). Los enlaces a monumentos, paradas y regiones conservan su formato.
+En un teléfono, la guía ligera ofrece las mismas 45 vistas y acceso a los dos visores. El [modo plano](https://saguntum-atlas-3d.monmode.chatgpt.site/?vista=plano#sector/la-gola) alterna detalle y fotografía completa. La portada sigue en [`#atlas`](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas). Los enlaces a monumentos, paradas y regiones conservan su formato.
 
 En Carrer Major puedes girar hacia el oeste para ver la [Ermita de San Miguel](sant-miquel.md) en su esquina. Forma parte del callejero de ambos visores.
 
@@ -13,6 +13,8 @@ En Carrer Major puedes girar hacia el oeste para ver la [Ermita de San Miguel](s
 Compara el zoom libre en [ordenador y tableta](patrimonio/README.md) y en [teléfono](patrimonio/movil/README.md) antes y después de recuperar los exteriores.
 
 [Calles y barrios](calles/README.md) reúne las nuevas cámaras, las obras de Cavallers, los edificios del Fornàs, la costa de Corint y los criterios para distinguir medidas e interpretaciones.
+
+[Recorrer de noche](noche/README.md) explica el botón de la luna, la hora solar del Simulador y los criterios para distinguir la iluminación cartografiada de la estimada.
 
 ### Recorrer los sectores en el móvil
 

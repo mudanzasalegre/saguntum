@@ -14,7 +14,7 @@ Los cuadernos de [Sagunto](../recorrido-sagunto.md), [Puerto de Sagunto](../reco
 
 La geometría procede de la red de [© colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright), las huellas y usos de la [Dirección General del Catastro](https://www.catastro.hacienda.gob.es/webinspire/index.html) y las capas de terreno y edificación del Atlas. Las [ortofotos ICV 2025 de València](https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion) se utilizan bajo CC BY 4.0. Las imágenes de esta página son vistas generadas en la aplicación. La hora, los vehículos, las persianas y la vegetación son recreaciones.
 
-### Las 24 vistas que se suman a las 18 originales
+### Las 27 vistas que se suman a las 18 originales
 
 | Lugar | Atlas | Simulador |
 | --- | --- | --- |
@@ -42,13 +42,16 @@ La geometría procede de la red de [© colaboradores de OpenStreetMap](https://w
 | Avinguda d’Europa | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/europa) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/europa/aerea) | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/europa) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/europa/aerea) |
 | La barca de Corint | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/salines) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/salines/aerea) | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/salines) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/salines/aerea) |
 | Carrer del Cigne | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/cigne) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/cigne/aerea) | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/cigne) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/cigne/aerea) |
+| Plaça de la Concòrdia | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/concordia) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/concordia/aerea) | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/concordia) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/concordia/aerea) |
+| Espigó de la platja | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/espigo) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/espigo/aerea) | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/espigo) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/espigo/aerea) |
+| Travessia de la Mediterrània | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/travessia) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/travessia/aerea) | [Calle](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/travessia) · [Aérea](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/travessia/aerea) |
 
 ### Pavimento y planta baja
 
 | Ámbito de cálculo | Longitud de ejes | Pasos marcados | Soportes de luz | Vehículos que caben fuera del tráfico | Vasos en patios |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Sagunto | 17.093,9 m | 167 | 554 | 322 | 63 |
-| Puerto | 23.174,3 m | 177 | 634 | 1.256 | 59 |
+| Puerto | 24.528,2 m | 177 | 668 | 1.362 | 59 |
 | Almardà y costa norte | [10.683,3 m](../paisajes/README.md) | 9 | 336 | 75 | 456 |
 
 Son recuentos del [modelo](../../../research/regional-buildings/avenues.json). La suma incluye sentidos separados, variantes del nombre en la misma vía y ramales. No mide la longitud de calles únicas ni constituye un censo municipal. La malla de 160 m agrupa el pavimento, los alcorques, las tapas, las franjas ciclistas, los rebajes y el mobiliario. El navegador pide la zona al aproximarse. Los tramos que ya tenían su propio levantamiento conservan su pavimento y se enlazan por cota. Las tres capas comprimidas de calle ocupan en conjunto 801.613 bytes.
@@ -111,6 +114,24 @@ Las cinco torres de [Noguera I](https://escglobalassets.com/noguera/) y [Noguera
 
 La [consulta de BuildingPart](../../../research/regional-buildings/infill.json) registra seis ámbitos actualizados con posterioridad al inventario de agosto. Son 96 partes, de las que cuatro están bajo rasante. Incluye también Giacomo Puccini, l’Aljubet, la Rodana y la avenida de la Palmera. El modelo usa la geometría y las plantas como referencia y comprueba las coincidencias con la malla anterior para evitar duplicados. Véase la [especificación del servicio WFS del Catastro](https://www.catastro.hacienda.gob.es/webinspire/documentos/inspire-bu-WFS.pdf).
 
+### De la plaza al agua
+
+| Desde el paseo | Toldos, pabellones y pistas |
+| --- | --- |
+| [![Pabellón de cristal con el paseo a la derecha](concordia.jpg)](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/concordia) | [![Plaza abierta con las cubiertas y el patio](concordia-aerea.jpg)](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/concordia/aerea) |
+
+En la [plaça de la Concòrdia](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/concordia) se podía confundir el contorno de la pérgola antigua con un edificio cerrado de 792 m². El [expediente municipal de demolición](https://aytosagunto.es/es/actualidad/la-junta-de-gobierno-local-aprueba-el-proyecto-de-demolicion-de-la-pergola-de-la-plaza-de-la-concordia/), la ortofoto de 2025 y el [recorrido del Puerto](../recorrido-puerto.md) ayudan a distinguir las cubiertas antiguas de las lonas actuales. Se han dejado libres los pasos bajo los toldos y se han separado los porches, la terraza y los patios abiertos de los pabellones cerrados. Los cierres de vidrio, los postes y la sombra que proyectan se pueden ver también en el Simulador.
+
+El paseo y la travesía incorporan 1.353,9 m de ejes al modelo. El pavimento, los muretes, las cuerdas y las plantas dejan diez pasos hacia la arena. La pendiente se suaviza antes de alcanzar el agua. Las dos escolleras siguen la línea cartografiada. Las sombrillas, los puestos de vigilancia, las tumbonas y los lavapiés interpretan los [servicios de temporada](https://aytosagunto.es/es/ayuntamiento/areas-y-servicios/playas/servicios/). La posición de cada elemento puede cambiar a lo largo del año.
+
+Al sur, el [paseo del Pantalán](https://saguntum-atlas-3d.monmode.chatgpt.site/#pantalan-paseo) también es visible desde la región del Puerto. Las visitas, las etapas históricas y los tramos conservados mar adentro siguen en la vista Costa. En la primera dársena se distinguen 3.009,9 m de cantil, rampas, defensas, casetas, cobertizos y tres muelles pesqueros. Se han restituido 67 partes de Catastro y cortado el pavimento junto a la línea del agua. Las [instalaciones de la terminal](https://www.valenciaport.com/servicio/noatum-terminal-polivalente-sagunto/) y las [grúas móviles](https://www.noatum.com/noatum-pone-en-servicio-nuevas-gruas-portuarias-en-tres-de-sus-terminales/) orientan la escena. La colocación de buques, carga y grúas es ilustrativa.
+
+| Travessia de la Mediterrània | Espigón desde la playa |
+| --- | --- |
+| [![Palmeras, plaza de aparcamiento y paso de peatones](travessia.jpg)](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/travessia) | [![La escollera y el perfil de la costa](espigo.jpg)](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/espigo/aerea) |
+| **Muelle con grúas y acopio de bobinas** | **Primera dársena desde el paseo** |
+| ![Buque de carga junto al cantil](muelle.jpg) | ![Paseo, tinglados y barcos](darsena.jpg) |
+
 ### Corint y la costa norte
 
 | Salida a la playa | Rotonda de les Salines |
@@ -130,11 +151,15 @@ Los programas están en [research/regional-buildings](../../../research/regional
 ```sh
 python research/regional-buildings/courtyards.py A.ES.SDGC.BU.46222.zip
 python research/regional-buildings/infill.py directorio-xml
+python research/regional-buildings/platja.py
+python research/regional-buildings/darsena.py
+python research/regional-buildings/puerto_agua.py
 python research/regional-buildings/avenues.py
 python research/regional-buildings/frontage_axes.py
 node research/build-territory-heritage.mjs
 node research/site-pack/build-atlas.mjs
 node --test research/test-avenues.mjs research/test-cavallers-north.mjs research/test-fornas.mjs research/test-placa-arse.mjs research/test-frontage-details.mjs research/test-courtyards.mjs research/test-street-infill.mjs research/test-street-vehicles.mjs
+node --test research/test-puerto-mar.mjs research/test-puerto-playa.mjs
 node research/test-regional-buildings.mjs
 node research/test-sant-miquel.mjs
 ```

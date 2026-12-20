@@ -58,3 +58,18 @@ Para repetir los recorridos, servir `dist` en la URL de prueba y ejecutar desde 
 node research/mobile-atlas/atlas-open.cjs 'http://127.0.0.1:8249/#museo' ../medidas/recorrido profile desktop 1 portic,domus,santa-maria,domus,portic,santa-maria
 node research/mobile-atlas/simulator-fidelity.mjs 'http://127.0.0.1:8249/' ../medidas/simulador desktop santa-maria,plaza-mayor,juderia,salvador,portic,diana,necropolis,theatre,castle,glorieta,ayuntamiento
 ```
+
+## WebGPU y cambio de hora del 20 de diciembre
+
+El Simulador permite elegir WebGPU de forma explícita en un equipo compatible. Las pruebas siguientes usan esa opción en Chromium sobre Windows. El perfil automático sigue usando WebGL 2. Son mediciones locales, independientes de la descarga de la portada.
+
+En la primera revisión de WebGPU, una secuencia de Glorieta, Santa María, Teatro y Horno preparó 527 programas de fragmento para la noche. Tras reutilizar los datos de recorte de cada sala y los atributos de las matrices de instancia, preparó 166. [La prueba de lectura de píxeles](../../research/test-native-instance-render-v4.py) compara los mismos fotogramas antes y después del cambio de representación, también con un corte abierto. En esta escena los programas de vértice bajaron de diez a uno.
+
+En otra prueba de la Glorieta se pasó de noche a día, de nuevo a noche, al mediodía de invierno y a las 18:45 después de la lluvia. El encendido de cuatro luces cambiaba la estructura de iluminación que esperaba todo el motor. Se conserva ahora una capacidad inicial de cuatro u ocho luces según el perfil, con intensidad cero en las luces sin uso. En esta secuencia, antes de recargar, el número de módulos de fragmento con iluminación nocturna que el dispositivo tuvo que crear bajó de 256 a 53. En dos ejecuciones individuales, tras recargar con lluvia, la primera pulsación para salir de Noche pasó de 21,65 a 2,78 s. El tiempo incluye la espera de Playwright hasta poder pulsar mientras aún se cargaban edificios.
+
+Para verificar la equivalencia del dibujo y repetir las acciones desde la interfaz, se puede servir `dist` en la dirección local indicada. Hace falta Playwright para Python, Pillow y un adaptador WebGPU. [La guía de noche](noche/README.md) incluye las pruebas de WebGL y WebKit.
+
+```sh
+python research/test-native-instance-render-v4.py http://127.0.0.1:8249/
+python research/mobile-atlas/night-lighting.py 'http://127.0.0.1:8249/?modules=packed' ../pruebas/gpu chromium 1440x900 webgpu
+```
