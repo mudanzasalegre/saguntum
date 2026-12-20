@@ -18,6 +18,8 @@ Son diferencias pareadas: altura del modelo menos el retorno observado en el mis
 
 En el modelo, un rayo vertical en (x −12,2, z 2,675) corta primero la bóveda de la nave lateral a **76,80 m** si se excluye la cubierta, por encima de la plataforma exterior histórica de unos 75 m. En (−19,5, 4,7) la bóveda de capilla alcanza **70,82 m**, por encima del techo bajo de unos 69 m. **Bajar sólo la teja atravesaría esas bóvedas modeladas.** Hace falta una sección transversal que separe aleros, fábricas, intradós y techo, o un registro exterior e interior compatible. Tampoco se pueden inferir el dintel, la profundidad ni la transparencia del ventanal a partir del LiDAR aéreo. Los vuelos tampoco prueban una reparación posterior ni el estado de cada superficie en la actualidad.
 
+El [control longitudinal posterior](visita01-mediodia-continuidad-longitudinal.md) comprueba por qué estas cotas no se pueden extender en bloque a toda la iglesia.
+
 ## Fuentes y datos
 
 - [LiDAR ICV, vuelo de 2009, hoja 732–4396](https://descargas.icv.gva.es/dcd/03_mde/01_lidar/2009_CVAL_0005/01_Nube/01_25830_04_RA_00_SAC_13_LAZ/030101_2009CVAL0005_25830_RA_SAC_732-4396.laz) y [LiDAR ICV/PNOA, vuelo de 2015, hoja 732–4396](https://descargas.icv.gva.es/dcd/03_mde/01_lidar/2015_PVAL_0005/01_Nube/01_25830_05_CP_03_IRG_13_LAZ/030101_2015PVAL0005_25830_CP_IRG_732-4396.laz). GeoKey EPSG:25830 en ambas cabeceras; cotas de los retornos sin interpolar. Obra derivada de datos ICV/PNOA-LiDAR, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
