@@ -1,5 +1,25 @@
 # Sincronización de Sites a GitHub
 
+## Noche en el Atlas y el Simulador · 20 de diciembre de 2026
+
+[Abrir el Atlas](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) · [Teatro de noche](https://saguntum-atlas-3d.monmode.chatgpt.site/?luz=noche#theatre) · [Simulador en el Horno](https://saguntum-atlas-3d.monmode.chatgpt.site/?luz=noche#simulador/horno) · [Guía de la iluminación](edificios/noche/README.md) · [Pruebas de rendimiento](edificios/arranque.md)
+
+La luna funciona en los dos visores. Se incorporan los trabajos de [calles y barrios](edificios/calles/README.md), [paisajes](edificios/paisajes/README.md) y [exteriores a distancia](edificios/exteriores/README.md). Hay 45 sectores con vista de calle y aérea. San Miguel conserva su posición en Carrer Major. El corte incluye la recopilación hasta `412294d2`, con el ventanal de Santa María y la silueta del pabellón del Horno.
+
+En pruebas locales de navegador se abrieron las 37 visitas en cada visor y los seis ámbitos del Atlas, con luz de tarde y de noche en escritorio y perfiles emulados de móvil y tableta. Además se comprobaron los 148 acercamientos libres de ordenador y teléfono sin seleccionar las visitas. Después de unificar los modelos se repitieron los recorridos de Santa María, Castillo y Horno con luz de día y de noche. Se compararon las mallas de las 37 visitas y se verificó la transferencia de 31 desde un trabajador.
+
+Se contrastaron los 3.029 archivos de la aplicación con el paquete para Sites. La configuración de alojamiento aporta el archivo restante. En el dominio público se revisaron 421 archivos, incluidos todos los añadidos o modificados. Los dos HTML con un script añadido por la plataforma conservaban el contenido exacto del repositorio al excluir esa inserción.
+
+| Registro | Valor |
+| --- | --- |
+| Versión de Sites | 82 · `appgprj_6afeb5aaef8c8191b0062318fb3a24f1~appgver_2cb9a81a4b248191b4d72ac606ba4d68` |
+| Despliegue | `appgdep_6b27a924c8fc8191bec9572365048bfe` · `succeeded` |
+| Fuente de Sites | `2daf3e8bac31956f10c166b66b374246949106fd` |
+| Aplicación probada | [6980baf](https://github.com/mudanzasalegre/saguntum/commit/6980baf5dbe376e089dbbd3df7b4f58edef9a56d) |
+| Árbol de `dist/` | `d8ab22aad583d9d7d53b803990aa3a6155df650d` |
+| Inventario de la aplicación | 3.029 archivos · 264.784.760 bytes · SHA-256 `0647540c3e99adf96bc3a60740e3f339cfe041fca183a0a90754ef9b52000d33` |
+| Paquete de Sites, incluida la configuración | 3.030 archivos · 267.120.640 bytes · `sha256:20c835eead03a05e7a9de1e1768f46257ca715fc664f4cf3ac4bc46b8dcde374` |
+
 ## Agua Fresca, Sant Cristòfol y arranque del Atlas · 19 de diciembre de 2026
 
 [Abrir el Atlas](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) · [El norte de Sagunto](sagunto-norte/README.md) · [Calles y fachadas](edificios/a-pie/README.md) · [Mediciones de carga](edificios/arranque.md)
