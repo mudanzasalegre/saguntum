@@ -251,7 +251,7 @@ export function createHorno({record,site,project=projectDefault,heightAt=()=>3.8
  ['plataformas','Pasarelas abiertas',[0,23.7,0],[17,11,22],[12,7.8,15.6],['rejilla-plataformas','barandillas-plataformas','cartelas'],'estructura',false,false,54],
  ['escaleras','Una estructura para ascender',[6.38,18.8,0],[12,5,12],[8.4,3.5,8.4],['escalera','peldaños','zancas','descansillos'],'estructura',false,false,54],
  ['tragante','La doble campana',[0,29.4,0],[12,6.3,16],[8.4,4.4,11.2],['tragante','campanas','eje-campanas'],'estructura',true,false,54],
- ['gases','Cuatro conductos y dos purgas',[0,54.5,0],[-24,10,32],[-17,7,22],['tubos-pantalon','purgas-gas','valvulas-gas','salida-gas'],'proceso',false,false,52],
+ ['gases','Conductos y coronación',[0,54.5,0],[-24,10,32],[-17,7,22],['tubos-pantalon','purgas-gas','valvulas-gas','salida-gas'],'proceso',false,false,52],
  ['puente42','El puente grúa inferior',[8,42,0],[22,12,25],[15.4,8.4,17.5],['puente42','mensulas-puentes','carros-grua'],'estructura',false,false,52],
  ['puente51','El puente grúa superior',[5,51,0],[20,10,25],[14,7,17.5],['puente51','mensulas-puentes','barandilla-puentes'],'estructura',false,false,52],
  ['skip','El plano inclinado',[skipStart[0]+run*.45,skipStart[1]+rise*.45,0],[-27,13,31],[-19,9.1,21.8],['skip-estructura','skip-celosia','skip-carriles','cabina-rehabilitacion'],'estructura',false,false,54],
