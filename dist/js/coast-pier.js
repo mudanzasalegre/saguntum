@@ -600,7 +600,7 @@ function nearShoreSteps(s,c,boulderRadius){
  const dx=s-shoreStair.start[0],dz=c-shoreStair.start[1],t=(dx*shoreDelta[0]+dz*shoreDelta[1])/(shoreLength*shoreLength),v=dx*shoreV[0]+dz*shoreV[1];
  return t>-.08&&t<1.10&&Math.abs(v)<shoreStair.width/2+boulderRadius*1.52+.09;
 }
-function promenade({heightAt,project,site,data,f,resources}){
+function promenade({heightAt,project,site,data,f,resources,archive=true}){
  const current=new Batch(resources),historic=new Batch(resources),floor=paseoFloor,cc=paseoCentre;
  // Clear right-hand circulation lane, raised public promenade, initial ramp
  // and final sloping plaza. The metre-based levels are APV published values.
@@ -678,7 +678,7 @@ function promenade({heightAt,project,site,data,f,resources}){
    for(let j=1;j<=4;j++){const h=y+1.7*j/5,w=.006;wire(s,h-w,s+3,h+w);}
    const grid=new THREE.BufferGeometry();grid.setAttribute('position',new THREE.Float32BufferAttribute(position,3));grid.setIndex(indices);current.add('rail',grid);grid.dispose();
   }else for(let j=0;j<5;j++)current.beam('rail',[s+j*.6,y,z],[s+j*.6+.6,y+1.7,z],.012,.012);}
- historic.tag('tablero','construccion');for(let a=0;a<480;a+=30)concreteSpan(historic,a,a+30,7.2,false,a<360);historic.tag('apoyos','construccion');for(let s=0;s<480;s+=30)s<360?landSupport(historic,s):tripod(historic,s);historic.tag('cinta','memoria');coveredConveyor(historic,0,480);
+ if(archive){historic.tag('tablero','construccion');for(let a=0;a<480;a+=30)concreteSpan(historic,a,a+30,7.2,false,a<360);historic.tag('apoyos','construccion');for(let s=0;s<480;s+=30)s<360?landSupport(historic,s):tripod(historic,s);historic.tag('cinta','memoria');coveredConveyor(historic,0,480);}
 
  // The planted embankment physically joins promenade and lower cycleway.
  current.tag('talud','entorno');
@@ -733,6 +733,30 @@ function promenade({heightAt,project,site,data,f,resources}){
  const focuses={conjunto:{label:'El paseo y el paisaje',point,offset:[180,235,360]},pergolas:{label:'Siete pérgolas en tres grupos',point:f.point(156,10,paseoCentre(156)-3),offset:[42,30,63],modes:['current']},tolva:{label:'Tolva recuperada',point:f.point(hp.s,9.2,hp.c),offset:[7,2.5,19],modes:['current']},mirador:{label:'Mirador a +8,80 m',point:mir,offset:[40,32,45],modes:['current']},cinta:{label:'Cinta y tablero originales',point:f.point(280,6,0),offset:[37,20,53],modes:['historical']},'paseo-bajo':{...pedestrianViews.paseo,point:pedestrianViews.paseo.target},'mirador-bajo':{...pedestrianViews.mirador,point:pedestrianViews.mirador.target}};
  return {id:site.id,group,currentGroup,historicalGroup,point,views:{offset:[180,235,360],closeOffset:[48,28,69]},focuses,pedestrianViews,cyclePath:cycle,patches:[],exclusions:[f.polygon(-130,480,-24,15)],stats:{...statsFor(group),current:statsFor(currentGroup),historical:statsFor(historicalGroup),pergolas:roofTrace.length,pergolaGroups:3,timberSlats:roofTrace.reduce((total,row)=>total+row.slats,0),lookoutTimberLength:lookoutTimber.end-lookoutTimber.start,lookoutSeatCount:lookoutSeats.length,lookoutBenchCount:lookoutBenches.length,preservedHoppers:1,nominalPromenadeLength:600,chainage:[-125,480],historicSpansInSite:16,originalLandSpans:12}};
 }
+// The Puerto region overlaps the coastal visit. Use the same present-day
+// promenade and only the supports whose entire footprint fits its extent.
+// Historical comparisons and the complete seaward reach remain in Costa.
+export function portPier({project,records,heightAt,inside}){
+ const site=records['pantalan-paseo'],data=records['pantalan-maritimo'].survey;
+ const f=makeFrame(data,project),resources=createResources();
+ const current=promenade({heightAt,project,site,data,f,resources,archive:false});
+ const batch=new Batch(resources),stations=[];
+ for(const rec of data.preservedSupports){
+  const pt=project(...rec.coordinate);
+  if(!inside(pt.x,pt.z,10))continue;
+  const p=f.local(pt);
+  batch.tag(rec.station>=1170?'transicion':'tripodes','construccion');
+  if(rec.station>=1170)transitionSupport(batch,p.s,{current:true,c:p.c});
+  else tripod(batch,p.s,p.c,{current:true});
+  stations.push(rec.station);
+ }
+ const {group}=current;
+ group.name='Puerto · paseo y arranque del Pantalán';
+ group.add(batch.finish('Apoyos marítimos del Puerto'));
+ group.userData={ownedResources:resources,stations,region:'puerto'};
+ return {group,stations,exclusions:current.exclusions,exclude:site.osmBuildingIds};
+}
+
 function maritime({project,site,data,f,resources}){
  const current=new Batch(resources),historic=new Batch(resources);
  const mapped=data?.preservedSupports??[];for(const rec of mapped){current.tag(rec.station>=1170?'transicion':'tripodes','construccion');const p=f.local(project(...rec.coordinate));if(rec.station>=1170)transitionSupport(current,p.s,{current:true,c:p.c});else tripod(current,p.s,p.c,{current:true});}

@@ -26,7 +26,10 @@ export function channelReaches(project){
 // existing water surface, wrapping only its external edges with bank skirts.
 // No grid change outside the wet polygon or to the physical terrain sampler.
 export function lagoonReaches(surfaces){
- return surfaces.filter(s=>s.kind==='lagoon').map(({outer,holes,id,levelM,depthM})=>{
+ return waterReaches(surfaces.filter(s=>s.kind==='lagoon'));
+}
+export function waterReaches(surfaces){
+ return surfaces.map(({outer,holes,id,levelM,depthM})=>{
   const rings=[outer,...holes],boundary=new Set(),all=[];
   const pair=(a,b)=>a<b?a+':'+b:b+':'+a;
   const paths=rings.map(ring=>{
