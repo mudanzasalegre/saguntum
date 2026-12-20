@@ -1,0 +1,144 @@
+{
+  "base": "afc8693d6e1de89c7df6e19ddf584ff47c5a0551",
+  "browser": "WebKit WPE emulado, WebGL2; no WebGPU nativo ni Safari físico",
+  "method": {
+    "mask": "Polígono fijo del núcleo de arena, 61210 píxeles",
+    "localContrast": "Mediana 21x21 menos luminancia Rec.709 (niveles sRGB de 8 bits)",
+    "camera": {
+      "mode": "orbit",
+      "eye": [
+        9276.414182542521,
+        39,
+        1810.5097484440043
+      ],
+      "target": [
+        9318.610830562648,
+        3,
+        1874.1915242408415
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "fov": 36,
+      "targetLift": 0.7485085455495208,
+      "visitPose": true,
+      "untouched": true,
+      "look": {
+        "aimed": false,
+        "bank": 0
+      }
+    },
+    "strip": "18_3-land.webp, filas 156..183 y columnas 42..65 (0-based): 261 texeles alfa 176 y 411 alfa 255",
+    "mixedValues": "Entre 184 y 254: 95,63–96,01 % de los trazos antiguos y 33,38–37,72 % del resto, al retroproyectar a 2 m, 2,15 m y 2,30 m. No es la cota exacta del relieve."
+  },
+  "cases": {
+    "atlas": {
+      "base": {
+        "maskPixels": 61210,
+        "oldBlackPixels": 526,
+        "oldTraceDarkBy30": 526,
+        "allDarkBy30": 2795,
+        "allDarkBy80": 1983,
+        "nearBlackInMask": 577
+      },
+      "no-grain": {
+        "maskPixels": 61210,
+        "oldBlackPixels": 526,
+        "oldTraceDarkBy30": 0,
+        "allDarkBy30": 0,
+        "allDarkBy80": 0,
+        "nearBlackInMask": 0
+      },
+      "no-tone": {
+        "maskPixels": 61210,
+        "oldBlackPixels": 526,
+        "oldTraceDarkBy30": 451,
+        "allDarkBy30": 1471,
+        "allDarkBy80": 718,
+        "nearBlackInMask": 0
+      },
+      "no-mult": {
+        "maskPixels": 61210,
+        "oldBlackPixels": 526,
+        "oldTraceDarkBy30": 0,
+        "allDarkBy30": 0,
+        "allDarkBy80": 0,
+        "nearBlackInMask": 0
+      },
+      "class-fixed": {
+        "maskPixels": 61210,
+        "oldBlackPixels": 526,
+        "oldTraceDarkBy30": 21,
+        "allDarkBy30": 897,
+        "allDarkBy80": 445,
+        "nearBlackInMask": 0
+      },
+      "decoded-weights": {
+        "maskPixels": 61210,
+        "oldBlackPixels": 526,
+        "oldTraceDarkBy30": 0,
+        "allDarkBy30": 1124,
+        "allDarkBy80": 548,
+        "nearBlackInMask": 0
+      },
+      "decoded-unconditional": {
+        "maskPixels": 61210,
+        "oldBlackPixels": 526,
+        "oldTraceDarkBy30": 0,
+        "allDarkBy30": 0,
+        "allDarkBy80": 0,
+        "nearBlackInMask": 0
+      },
+      "decoded-full": {
+        "maskPixels": 61210,
+        "oldBlackPixels": 526,
+        "oldTraceDarkBy30": 0,
+        "allDarkBy30": 2182,
+        "allDarkBy80": 1538,
+        "nearBlackInMask": 393
+      },
+      "slot-safe": {
+        "maskPixels": 61210,
+        "oldBlackPixels": 526,
+        "oldTraceDarkBy30": 0,
+        "allDarkBy30": 2182,
+        "allDarkBy80": 1538,
+        "nearBlackInMask": 393
+      },
+      "constant-rgb": {
+        "maskPixels": 61210,
+        "oldBlackPixels": 526,
+        "oldTraceDarkBy30": 0,
+        "allDarkBy30": 0,
+        "allDarkBy80": 0,
+        "nearBlackInMask": 0
+      },
+      "stable-span": {
+        "maskPixels": 61210,
+        "oldBlackPixels": 526,
+        "oldTraceDarkBy30": 0,
+        "allDarkBy30": 0,
+        "allDarkBy80": 0,
+        "nearBlackInMask": 0
+      }
+    },
+    "sim": {
+      "base": {
+        "maskPixels": 61210,
+        "oldBlackPixels": 526,
+        "oldTraceDarkBy30": 526,
+        "allDarkBy30": 2810,
+        "allDarkBy80": 2008,
+        "nearBlackInMask": 569
+      },
+      "decoded-full": {
+        "maskPixels": 61210,
+        "oldBlackPixels": 526,
+        "oldTraceDarkBy30": 0,
+        "allDarkBy30": 2209,
+        "allDarkBy80": 1557,
+        "nearBlackInMask": 392
+      }
+    }
+  },
+  "conclusion": "Las clases decodificadas cambian dónde aparecen las trazas. No se acepta ningún candidato sólo con el recuento en los píxeles antiguos."
+}
