@@ -1,4 +1,7 @@
 import * as THREE from 'three';
+import {coastalLocation} from './coastal-location.js';
+import {casablanca} from './coastal-promenade.js';
+import {duneGroundCover,duneApproaches,slatSurface} from './coastal-dunes.js';
 
 // Almardà–Corinto–Malvarrosa and Casablanca (Almenara). The coastal vegetation
 // envelopes are interpreted from PNOA, not a botanical survey. No dune ridge is
@@ -112,6 +115,8 @@ export function createDunesLandscape({ heightAt, project, records, data = {} }) 
     if (buildingQuery(x, z).some(b => inside(b.p, x, z) || b.p.some((a, i) => segmentDistance(x, z, a, b.p[(i + 1) % b.p.length]) < 2.2))) { rejected.buildings++; return false; }
     return true;
   };
+  const coast=coastalLocation({project,heightAt,random,instances,details,vegetation});
+  const {walk:approaches,paths}=duneApproaches(coast,heightAt,segmentDistance);
   const points = { barron: [], grama: [], mata: [], roseta: [] }, sampleAudit = [], near = project(-.19618, 39.70625), stonePoints = [];
   for (const mask of masks) for (const [ix, iz, coverage] of mask.cells) {
     const step = mask.cellSizeM, cx = ix * step + step / 2, cz = iz * step + step / 2;
@@ -127,6 +132,13 @@ export function createDunesLandscape({ heightAt, project, records, data = {} }) 
       if (nearAccess && rnd() < .85) for (let j = 0; j < 3; j++) { const xx = x + (rnd() - .5) * 1.6, zz = z + (rnd() - .5) * 1.6; if (clear(xx, zz, mask)) stonePoints.push({ x: xx, y: displayHeightAt(xx, zz) + .015, z: zz, r: rnd() * TAU, sx: .06 + rnd() * .11, sy: .025 + rnd() * .055, sz: .05 + rnd() * .09, color: ['#b1a695', '#76736a', '#cac0ac', '#929187'][Math.floor(rnd() * 4)] }); }
     }
   }
+  // Do not perturb the original pseudo-random sequence or remove distant plants.
+  for(const rows of [...Object.values(points),stonePoints,sampleAudit]){
+    let end=0;
+    for(const entry of rows)if(!paths(entry.x,entry.z))rows[end++]=entry;
+    rows.length=end;
+  }
+  const cover=duneGroundCover({coast,instances,vegetation,heightAt,random,clear,masks,paths});
   for (const [type, list] of Object.entries(points)) instances(plantTemplate(type), material('#ffffff', { vertexColors: true, side: THREE.DoubleSide }), list, ({ barron: 'Barrón · hojas plegadas', grama: 'Grama de mar · claros de arena', mata: 'Matas bajas gris verdosas', roseta: 'Rosetas de duna fija' })[type], vegetation, false);
   instances(new THREE.IcosahedronGeometry(1, 0), material('#ffffff'), stonePoints, 'Cantos de playa · distribución interpretativa', details, false);
 
@@ -156,13 +168,27 @@ export function createDunesLandscape({ heightAt, project, records, data = {} }) 
     for (const h of [.38, .63]) { fittings.push({ x: p.x + .087, y: y + h, z: p.z, sx: .10, sy: .025, sz: .035, tint: .9 }); fittings.push({ x: p.x + .027, y: y + h + .055, z: p.z, sx: .018, sy: .06, sz: .034, tint: .95 }); }
   }
   const cube = new THREE.BoxGeometry(1, 1, 1);
-  instances(cube, material('#a28e6d'), slats, 'Pasarelas cartografiadas · tablones', details);
+  const addition=[];
+  for(const {p,width}of approaches)for(let i=1;i<p.length;i++){
+    const a=p[i-1],b=p[i],len=Math.hypot(b.x-a.x,b.z-a.z);
+    const dx=(b.x-a.x)/len,dz=(b.z-a.z)/len,n=Math.ceil(len/.174),pitch=len/n;
+    for(let j=0;j<n;j++){
+      const s=(j+.5)*pitch,x=a.x+s*dx,z=a.z+s*dz;
+      const matrix=terrainFrame(x,z,dx,dz,heightAt,heightAt(x,z)+.135,width,.137,pitch*.942);
+      addition.push({matrix,tint:.86+rnd()*.23});
+    }
+  }
+  const grain=slatSurface(random);
+  instances(cube, material('#dbcfae',{map:grain}), slats, 'Pasarelas cartografiadas · tablones', details);
+  instances(cube, material('#cbc8bd',{map:grain}), addition, 'Finlandia y microrreserva · listones', details);
   instances(cube, material('#71604a'), bearers, 'Pasarelas · apoyos cortos', details);
   instances(new THREE.CylinderGeometry(1, 1, 1, 5), material('#4f5754', { roughness: .66, metalness: .4 }), screws, 'Pasarelas · tornillería', details, false);
   instances(cube, material('#a3aaa7', { roughness: .48, metalness: .52 }), washers, 'Lavapiés cartografiados · dos puntos', details);
   instances(cube, material('#9da3a2', { roughness: .4, metalness: .65 }), fittings, 'Lavapiés · grifería aproximada', details);
   instances(cube, material('#bcb7a5'), pads, 'Lavapiés · apoyo', details);
 
+  const terrace=casablanca(coast);
+  const shore=coast.finish();
   const p = project(...record.coordinate), point = new THREE.Vector3(p.x, heightAt(p.x, p.z) + 1.2, p.z), focuses = {};
   for (const focus of survey.focalPoints) {
     const c = project(...focus.coordinate), cam = project(...focus.cameraCoordinate), target = project(...focus.targetCoordinate);
@@ -171,9 +197,14 @@ export function createDunesLandscape({ heightAt, project, records, data = {} }) 
       ...(low ? { position: new THREE.Vector3(cam.x, heightAt(cam.x, cam.z) + focus.cameraHeight, cam.z), target: new THREE.Vector3(target.x, heightAt(target.x, target.z) + focus.targetHeight, target.z) } : {}),
       bounds: new THREE.Box3(new THREE.Vector3(c.x - 70, Math.min(0, heightAt(c.x, c.z)), c.z - 70), new THREE.Vector3(c.x + 70, heightAt(c.x, c.z) + 12, c.z + 70)) };
   }
+  const spec=survey.focalPoints.find(a=>a.id==='casablanca');
+  if(spec?.levelReference==='plataforma'){
+    focuses.casablanca.position.y=terrace.top+spec.cameraHeight;
+    focuses.casablanca.target.y=terrace.top+spec.targetHeight;
+  }
   group.updateMatrixWorld(true);
   let triangles = 0, meshes = 0; group.traverse(o => { if (o.isMesh) { meshes++; triangles += (o.geometry.index?.count || o.geometry.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } });
-  const stats = { meshes, triangles, plantClumps: Object.fromEntries(Object.entries(points).map(([k, v]) => [k, v.length])), vegetationCells: masks.reduce((n, m) => n + m.cells.length, 0), duneMasks: masks.length, boardwalks: walks.length, boardwalkLengthM: Math.round(walks.reduce((n, w) => n + w.lengthM, 0) * 10) / 10, slats: slats.length, mappedFootwashers: washers.length, pebbleInstances: stonePoints.length, rejected, interpretation: 'Low plants, individual pebbles and construction details are visual interpretation. No invented dune elevation, specimen inventory or post-2026 shoreline survey.' };
+  const stats = { shore,cover,additionalBoards:addition.length, meshes, triangles, plantClumps: Object.fromEntries(Object.entries(points).map(([k, v]) => [k, v.length])), vegetationCells: masks.reduce((n, m) => n + m.cells.length, 0), duneMasks: masks.length, boardwalks: walks.length, boardwalkLengthM: Math.round(walks.reduce((n, w) => n + w.lengthM, 0) * 10) / 10, slats: slats.length, mappedFootwashers: washers.length, pebbleInstances: stonePoints.length, rejected, interpretation: 'Low plants, individual pebbles and construction details are visual interpretation. No invented dune elevation, specimen inventory or post-2026 shoreline survey.' };
   const site = { id: record.id, group, currentGroup, vegetation, point, views: { offset: [1050, 1400, 1750], closeOffset: [200, 170, 260] }, focuses, patches: [], exclusions: [], vegetationExclusions: masks.map(m => m.p), excludedRoadIds: survey.boardwalks.map(w => w.id), waterPolygons: survey.waterPolygons || [], stats, walks,
     // Compact audit data: one entry per displayed clump, used for spatial QA.
     vegetationSamples: sampleAudit, reservePolygon: survey.reserve.polygon.map(c => project(...c)) };

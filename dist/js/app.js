@@ -44,6 +44,7 @@ const registeredScenes=atlasRegisteredScenes();
 import {registerCoastHeritage,createCoastHeritage,coastEvidence,coastShape,coastMeshOptions,inCoastBounds,coastalPeriods,applyCoastContextRoads} from './coast.js';
 import {createCoastEnvironment,createWaterMask} from './coast-environment.js';
 import {registerLandscapes,createLandscapeHeritage,landscapeEvidence,landscapeRegions,isLandscape,inLandscapeBounds,landscapeRoadExclusions} from './landscapes.js';
+import {prepareLandscape,landscapeDetail} from './landscape-detail.js';
 import {eraVisualClaim,senillarVisualClaim,fotgesVisualClaim} from './territory-marjal-era-claim.js';
 import {createLandscapeWaterMask,createLandscapeEnvironment} from './landscape-environment.js';
 import {registerPortHeritage,createPortHeritage,industrialEvidence,portShape,portMeshOptions,inPortBounds} from './port.js';
@@ -708,8 +709,39 @@ function refreshMarjalPhoto(stop){
   host.hidden=!host.firstElementChild;
  }).catch(()=>{if(marjalPhotoStop===stop)marjalPhotoStop='';});
 }
+const observationNames={
+ pasarela:'Pasarela',barron:'Flora dunar',quartell:'Quartell',queralt:'Queralt',
+ microrreserva:'Microrreserva',casablanca:'Casablanca',estany:'L’Estany',
+ saladar:'El saladar',senillar:'Senillar',panoramica:'Mirador',fotges:'Les Fotges',
+ era:'L’Era',ceacv:'Els Frares',urbano:'Cauce urbano',puentes:'Puentes',
+ aluvial:'Cauce y huerta',canet:'Canet',delta:'Delta',restinga:'La restinga','a-pie':'Junto al mar'
+};
+function landscapeStepper(c){
+ const step=$('landscape-step'),select=$('landscape-select');
+ step.hidden=!c?.landscape;
+ document.body.classList.toggle('landscape-guide',!step.hidden);
+ if(step.hidden)return;
+ if(step.dataset.site!==c.id){
+   step.dataset.site=c.id;
+   const opts=[new Option('Conjunto',''),...(c.observationPoints||[]).map((p,i)=>{
+     const option=new Option((i+1)+' · '+(observationNames[p.id]||p.label),p.id);
+     option.title=p.label;return option;
+   })];
+   select.replaceChildren(...opts);
+ }
+ select.value=landscapeFocus||'';
+ const prev=$('landscape-prev'),next=$('landscape-next');
+ prev.disabled=select.selectedIndex<=0;next.disabled=select.selectedIndex>=select.length-1;
+ const go=id=>{
+   selectLandscapeFocus(id);
+   if(document.activeElement===document.body)select.focus({preventScroll:true});
+ };
+ select.onchange=()=>go(select.value);
+ prev.onclick=()=>go(select.options[select.selectedIndex-1].value);
+ next.onclick=()=>go(select.options[select.selectedIndex+1].value);
+}
 function landscapePanel(){
- const c=byId[selected],site=landscapeSite(),observations=!!(c?.landscape||c?.scene&&!guidedIds.includes(c.id)&&c.observationPoints.length);$('landscape-panel').hidden=!observations;document.body.classList.toggle('landscape-mode',observations);refreshMarjalPhoto(c?.id==='marjal-moros'?landscapeFocus||'':'');if(!observations)return;
+ const c=byId[selected],site=landscapeSite(),observations=!!(c?.landscape||c?.scene&&!guidedIds.includes(c.id)&&c.observationPoints.length);landscapeStepper(c);$('landscape-panel').hidden=!observations;document.body.classList.toggle('landscape-mode',observations);refreshMarjalPhoto(c?.id==='marjal-moros'?landscapeFocus||'':'');if(!observations)return;
  const list=c.observationPoints||[];$('landscape-focuses').innerHTML=`<button data-landscape-focus="" aria-pressed="${!landscapeFocus}">Conjunto</button>${list.map((p,i)=>`<button data-landscape-focus="${p.id}" aria-pressed="${p.id===landscapeFocus}"><span>${i+1}</span> ${escapeHtml(p.label)}</button>`).join('')}`;
  $('landscape-focuses').querySelectorAll('button').forEach(b=>b.onclick=()=>selectLandscapeFocus(b.dataset.landscapeFocus));
  const note=site?.focuses[landscapeFocus]?.note||list.find(p=>p.id===landscapeFocus)?.note;
@@ -1210,6 +1242,8 @@ async function buildRegion(region,ids,place){
  if(land.context){land.context.buildCastle(land.terrain.meshHeightAt);land.context.theatre.userData.visit.bindGround(land.terrain.meshHeightAt);}
  $('loading-status').textContent='Preparando la vegetación y los puntos de observación…';await pause();
  land.heritage=createLandscapeHeritage(region,{heightAt:land.terrain.meshHeightAt,project,records:landscapeRecords,data:land.geo});addToRegion(land.heritage.group);Object.assign(points,land.heritage.points);Object.assign(views,land.heritage.views);Object.assign(modelBounds,land.heritage.bounds);
+ for(const site of Object.values(land.heritage.sites))prepareLandscape(site);
+ land.density=landscapeDetail(land.heritage.group);
  if(land.context)for(const id of [...theatreBuildingIds,...land.context.castleBuildingIds])land.heritage.excludedIds.add(String(id));
  $('loading-status').textContent='Levantando los edificios del entorno…';await pause();
  // Natural landscapes keep fine architectural details concentrated near mapped settlements.
@@ -1435,6 +1469,10 @@ async function init(){
   }
   viewLook.applyBank();
   if(activeRegion==='coast')coastEnvironment?.update(delta);if(isLandscape(activeRegion))landscapes[activeRegion]?.environment?.update(delta);updateMarkers();if(renderer.getContext().isContextLost()){recoverAtlas3D('Contexto WebGL perdido');return;}resolution.tick(now,camera);
+  if(isLandscape(activeRegion)){
+   const {position:p}=camera;
+   landscapes[activeRegion]?.density?.(Math.max(0,p.y),renderer.atlasProfile.mobile?1:2,p.x,p.z);
+  }
   roomLights.get(activeRegion)?.update(camera);
   if(first)queueVisiblePrograms(renderer,scene,camera);
   renderer.render(scene,camera);if(!phoneDetail||hasVisit(activeRegion,selected))markRendered();if(window.atlasStatus)window.atlasStatus.graphics={...graphicsDetails,...resolution.status(),textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries,triangleCount:renderer.info.render.triangles,orthoWarning:regionTerrain(activeRegion)?.group.userData.textureWarning||null};

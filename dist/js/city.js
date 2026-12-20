@@ -620,6 +620,13 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
     const {a,b,road,width:w}=seg,len=Math.hypot(b.x-a.x,b.z-a.z),mx=(a.x+b.x)/2,mz=(a.z+b.z)/2;
     if(!inBounds(a.x,a.z)||!inBounds(b.x,b.z)||monument(mx,mz,2)||heritage(mx,mz,0))continue;
     if(streetIndex?.get(mx,mz).some(p=>inPoly(mx,mz,p)))continue;
+    // The promenade is a single 1 km polygon in OSM. Its perimeter crosses
+    // the raised viewing deck. Keep the rest of the mapped path intact.
+    if(String(road.osmId??road.id)==='169218488'&&data.title?.startsWith('Almardà')){
+      const {x,z}=atlasToUtm(mx,mz),dx=x-12068.5,dz=z+8131.9;
+      const u=.59*dx-.807403*dz,v=.807403*dx+.59*dz;
+      if(Math.abs(u)<64&&v> -16.3&&v<9||Math.abs(u)<6.65&&v> -48.6&&v<=-16.3)continue;
+    }
     const nx=-(b.z-a.z)/len,nz=(b.x-a.x)/len,oldTown=!data.title&&mx>-340&&mx<600&&mz>-180&&mz<380;
     const natural=['path','track'].includes(road.kind)||(!oldTown&&['footway'].includes(road.kind));
     // Existing lower trail at San Fernando. With the phone's corrected

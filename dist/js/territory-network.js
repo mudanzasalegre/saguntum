@@ -23,6 +23,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
   stop:[.05,.05,2.4],give_way:[.05,.05,2.4],traffic_signals:[.07,.07,2.55]};
 
 // Only existing mapped paths that cross the small Tres Castellets shelf.
+ const coastBoardwalks=new Set(['1285257810:0','1285257813:0','1285257814:0','1285257808:0']);
  const shelfPathIds=new Set(['523551304:15','1419384294:1','1419384294:2','1419384295:0','1419384295:1','1419384296:0']);
  export function createNetwork({scene,index,heightAt,heritage,mobile=false,getPathContact,deferStreetMaterial=false}){
   const root=new T.Group(),streets=new T.Group(),green=new T.Group(),life=new T.Group();
@@ -44,6 +45,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
   for(const sector of index.tiles)indexBounds(sectors,sector,sector.bounds);
 
   const hasDetailedCastleWalks=()=>heritage?.group.visible&&heritage.stats.levels?.castle==='patrimonial';
+  const hasDuneWalks=()=>heritage?.group.visible&&!!heritage.stats.levels?.['dunas-almarda'];
   const hasSummitWalk=()=>heritage?.group.visible&&heritage.stats.levels?.['ermita-sant-cristofol']==='patrimonial';
   let shadowRevision=0;
   const rigolaEra=createTheatreRigolaEra(),castellSurfaces=new Set();
@@ -62,7 +64,16 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     // Keep the network edges for routing. The narrower paved path and rail
     // take over this single segment when the hilltop is in full detail.
     const summit=sector.id==='2_-2'?data.roads.find(road=>road.id==='733358392:0'):null;
-    const main=shelf.length||summit?{...data,roads:data.roads.filter(road=>road!==summit&&!shelf.includes(road))}:data;
+    // These four legacy wood strips float 20 cm above ground, hiding
+    // individual planks and fittings. Isolate only their visual indices.
+    const timber=sector.id==='10_-4'||sector.id==='10_-5'?data.roads.filter(road=>
+      road.kind==='footway'&&road.surface==='wood'&&!road.deck&&coastBoardwalks.has(road.id)):[];
+    const main=shelf.length||summit||timber.length?{...data,roads:data.roads.filter(road=>road!==summit&&!shelf.includes(road)&&!timber.includes(road))}:data;
+    const dunePaths=timber.length?draw(streetGeometry({roads:timber},heightAt),rg):null;
+    if(dunePaths){
+      dunePaths.name='Almardà · accesos de reserva';
+      dunePaths.visible=!hasDuneWalks();
+    }
     const summitRoad=summit&&draw(streetGeometry({roads:[summit]},heightAt),rg);
     if(summitRoad){
       summitRoad.name='Sant Cristòfol · acceso de reserva';
@@ -138,7 +149,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       vg.add(dormida.group);dormida.setNight(night);lamps.push(...dormida.lamps);
       for(const row of dormida.trees)onSolid({x:row.x,z:row.z,kind:'tree'},row.y,0,row.isPalm?1:.61);
     }
-    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,setShelf,westDuplicates,summitRoad,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola,castell,dormida};
+    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,setShelf,westDuplicates,summitRoad,dunePaths,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola,castell,dormida};
   },tile=>{
     if(tile.castell){castellSurfaces.delete(tile.castell);tile.castell.modern.material.dispose();}
     rigolaEra.detach(tile.rearRigola);tile.rearRigola?.material.dispose();
@@ -286,6 +297,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
         tile.setShelf?.(contact);tile.refresh?.(x,z,budget,key);
         if(tile.westDuplicates)tile.westDuplicates.visible=!coveredWest;
         if(tile.summitRoad)tile.summitRoad.visible=!hasSummitWalk();
+        if(tile.dunePaths)tile.dunePaths.visible=!hasDuneWalks();
       }
       const sources=night>.025&&flags.land&&alt<=125?Array.from(stream.live.values()).flatMap(tile=>tile.lamps||[]).concat(avenues.lamps):[];
       localLights.update(sources,{x,z,range:alt,budget,night,enabled:flags.land,
