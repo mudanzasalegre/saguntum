@@ -1,0 +1,261 @@
+{
+  "imageControl": {
+    "pnoa2024": {
+      "center": [
+        409,
+        334
+      ],
+      "pixelsPerM": 8,
+      "source": "PNOA 2024, rotated derived verification image",
+      "lowAngle": [
+        [
+          435,
+          104
+        ],
+        [
+          430,
+          121
+        ],
+        [
+          429,
+          144
+        ]
+      ],
+      "highAngle": [
+        [
+          364,
+          100
+        ],
+        [
+          366,
+          123
+        ],
+        [
+          369,
+          146
+        ]
+      ]
+    },
+    "icv2025": {
+      "center": [
+        409,
+        334
+      ],
+      "pixelsPerM": 8,
+      "source": "ICV 2025 verdadera, same map grid",
+      "lowAngle": [
+        [
+          438,
+          106
+        ],
+        [
+          436,
+          127
+        ],
+        [
+          434,
+          147
+        ]
+      ],
+      "highAngle": [
+        [
+          365,
+          103
+        ],
+        [
+          369,
+          127
+        ],
+        [
+          373,
+          146
+        ]
+      ]
+    },
+    "piaatre2019": {
+      "center": [
+        600,
+        676
+      ],
+      "source": "Figure 7b, acoustic campaign plan; angles only, not geographical metric datum",
+      "lowAngle": [
+        [
+          666,
+          168
+        ],
+        [
+          664,
+          206
+        ],
+        [
+          654,
+          274
+        ]
+      ],
+      "highAngle": [
+        [
+          501,
+          169
+        ],
+        [
+          508,
+          210
+        ],
+        [
+          514,
+          275
+        ]
+      ]
+    }
+  },
+  "planDiagnosis": {
+    "pnoa2024": {
+      "lowAngle": {
+        "anglesDeg": [
+          83.55,
+          84.37,
+          83.99
+        ],
+        "centreTolerancePixels": 8,
+        "minMaxWithToleranceDeg": [
+          81.25,
+          86.63
+        ],
+        "baselineDeg": 68.4,
+        "conditionalChordAtR28M": [
+          7.38,
+          7.78
+        ]
+      },
+      "highAngle": {
+        "anglesDeg": [
+          100.89,
+          101.52,
+          102.01
+        ],
+        "centreTolerancePixels": 8,
+        "minMaxWithToleranceDeg": [
+          98.69,
+          104.93
+        ],
+        "baselineDeg": 111.6,
+        "conditionalChordAtR28M": [
+          4.68,
+          5.23
+        ]
+      }
+    },
+    "icv2025": {
+      "lowAngle": {
+        "anglesDeg": [
+          82.75,
+          82.57,
+          82.39
+        ],
+        "centreTolerancePixels": 8,
+        "minMaxWithToleranceDeg": [
+          79.55,
+          85.02
+        ],
+        "baselineDeg": 68.4,
+        "conditionalChordAtR28M": [
+          6.82,
+          7.0
+        ]
+      },
+      "highAngle": {
+        "anglesDeg": [
+          100.78,
+          100.94,
+          100.84
+        ],
+        "centreTolerancePixels": 8,
+        "minMaxWithToleranceDeg": [
+          98.13,
+          103.74
+        ],
+        "baselineDeg": 111.6,
+        "conditionalChordAtR28M": [
+          5.2,
+          5.28
+        ]
+      }
+    },
+    "piaatre2019": {
+      "lowAngle": {
+        "anglesDeg": [
+          82.6,
+          82.25,
+          82.35
+        ],
+        "centreTolerancePixels": 8,
+        "minMaxWithToleranceDeg": [
+          81.06,
+          83.6
+        ],
+        "baselineDeg": 68.4,
+        "conditionalChordAtR28M": [
+          6.75,
+          6.92
+        ]
+      },
+      "highAngle": {
+        "anglesDeg": [
+          101.05,
+          101.17,
+          102.1
+        ],
+        "centreTolerancePixels": 8,
+        "minMaxWithToleranceDeg": [
+          100.02,
+          103.45
+        ],
+        "baselineDeg": 111.6,
+        "conditionalChordAtR28M": [
+          4.64,
+          5.15
+        ]
+      }
+    }
+  },
+  "modelDiagnosis": {
+    "base": "895f527",
+    "note": "Native fixture Atlas Classic and Sim with real data, checks dedicated passageFloor mesh only. Angles are digital, not site measurements.",
+    "cases": [
+      {
+        "viewer": "Atlas Classic",
+        "anglesDeg": [
+          32.400000000000006,
+          68.39999999999999,
+          111.60000000000002,
+          147.6
+        ],
+        "nativeVerifiedFloors": {
+          "tested": 20,
+          "hits": 20
+        },
+        "photoControlFloorHits": {
+          "tested": 25,
+          "hits": 0
+        }
+      },
+      {
+        "viewer": "Simulador",
+        "anglesDeg": [
+          32.400000000000006,
+          68.39999999999999,
+          111.60000000000002,
+          147.6
+        ],
+        "nativeVerifiedFloors": {
+          "tested": 20,
+          "hits": 20
+        },
+        "photoControlFloorHits": {
+          "tested": 25,
+          "hits": 0
+        }
+      }
+    ]
+  }
+}
