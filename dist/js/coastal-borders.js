@@ -87,7 +87,22 @@ function pine(m,crown){
     beam:(_,p,q,a,b,c)=>m.beam(p,q,a,b,c)});
   drawing.emit();crown(batches.get('leaf-crown')[0]);
 }
+function datePalm(m,crown){
+  const batches=new Map(),drawing=orchard(batches);
+  drawing.tree({i:45,p:{x:0,z:0},base:0,h:2.68,r:2.37,kind:'palm',
+    cylinder:(_,x,y,z,rt,rb,d,c)=>m.beam([x,y-d*.5-.164,z],[x,y+d*.5,z],rb*1.35,rt*1.42,c)});
+  for(let i=0;i<18;i++){
+    const a=2.4*i,c=Math.cos(a),s=Math.sin(a),h=.41+i*.079;
+    // Raised scars of sawn petioles and the fan of drying lower leaves.
+    m.beam([0,h-.23,0],[.234*c,h+.167,.234*s],.132,.089,i%2?'#8f6f48':'#756047');
+    if(i>10)m.beam([0,2.1,0],[.89*c,1.67,.89*s],.094,.018,'#987740');
+  }
+  drawing.emit();crown(batches.get('leaf-crown')[0]);
+}
 export const borders={
+  bankGrass:['Juncos en la orilla',m=>spray(m,'sedge')],
+  phoenix:['Palmeras de la rotonda de Corint',datePalm,.232],
+  myrtle:['Mirtos recortados de Corint',(m,crown)=>garden(m,crown,true),.68],
   lattice:['Tapia con celosía',m=>wall(m,0)],
   bars:['Verjas y muretes',m=>wall(m,1)],
   reedFence:['Cercado de jardín',m=>wall(m,2)],

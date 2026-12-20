@@ -102,6 +102,31 @@ test('Recorrer las tres áreas, cambiar de barrio en plena carga, apagar y reabr
         assert.ok(Number.isFinite(o.boundingSphere.radius));
       });
     }
+    const probe=async(x,z)=>{
+      const start=performance.now();
+      do{
+        roads.update(x,z,3,.54);
+        if(roads.stats.ready)return;
+        await tick();
+      }while(performance.now()-start<5000);
+      assert.fail('Calle sin instalar '+x+' '+z);
+    };
+    await probe(10015,-4470);
+    assert.ok(roads.collides(10007.5,-4421.3,.19,7.1));
+    assert.ok(!roads.collides(10019.8,-4471.8,.19,7.1),'Se puede cruzar sobre el paso de la acequia');
+    assert.ok(!roads.collides(10007.5,-4421.3,.19,12),'Vuelo sobre la acequia');
+    await probe(10204,-3653);
+    const visit=(u,v)=>[10172.98+Math.cos(.278)*u-Math.sin(.278)*v,-3645.33+Math.sin(.278)*u+Math.cos(.278)*v];
+    assert.ok(roads.collides(...visit(1.25,-11.57),.22,7.1),'Coche junto al bordillo');
+    assert.ok(roads.collides(...visit(13.19,-11.085),.22,7.1),'Contenedor en el arcén');
+    for(let i=1;i<10;i++){
+      const p=visit(28.22,-i);
+      assert.ok(!roads.collides(...p,.19,7.1),'Salida despejada hacia el paso de peatones');
+      assert.equal(roads.covers(...p),203,'Pavimento de orientación');
+    }
+    assert.equal(report.almarda.fixtures.phoenix,2);
+    assert.equal(report.almarda.fixtures.rack,4);
+    assert.equal(report.almarda.fixtures.myrtle,6);
     roads.setNight(0);roads.update(0,0,500,0);
     assert.equal(roads.stats.tiles,0);assert.equal(roads.stats.triangles,0);assert.equal(roads.lamps.length,0);
     assert.equal(roads.covers(10492,-5338),0);

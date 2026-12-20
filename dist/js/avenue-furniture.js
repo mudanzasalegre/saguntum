@@ -7,7 +7,7 @@ import {corintRow,island} from './corint-boat.js';
 import {borders} from './coastal-borders.js';
 Object.assign(profiles,island,borders);
 const fencing=new Set(['lattice','bars','reedFence']);
-const grasses=new Set(['strand','cane','sedge']);
+const grasses=new Set(['strand','cane','sedge','bankGrass']);
 const sand=['#c4c6a9','#dee1bd','#e7d0ac','#fbfbce','#ffffed'];
 
 const palette=['#d9d9cf','#3a4b5c','#d7d0bc','#913d36','#626f76','#a6abae','#ece9df','#404345','#6c8688','#c0bdb4','#436488','#e1e2dd'];
@@ -23,7 +23,7 @@ export function avenueFurniture({parent,heightAt,projectUtm,compact,atlas,gradeA
   function pool(kind){
     if(pools.has(kind))return pools.get(kind);
     const [label,prototype]=profiles[kind],tree=planting[kind];
-    const capacity=island[kind]?10:kind==='park'?(compact?65:134):tree?(compact?68:128):kind.startsWith('light-')?96:138;
+    const capacity=island[kind]?10:kind==='park'||kind==='bay'?(compact?65:134):tree?(compact?68:128):kind.startsWith('light-')?96:138;
     const batch={};
     const leaves=geo=>{
       if(!canopy)canopy=new T.MeshStandardMaterial({map:leafPrint(),vertexColors:true,roughness:.957,alphaTest:.39,alphaToCoverage:true});
@@ -66,7 +66,7 @@ export function avenueFurniture({parent,heightAt,projectUtm,compact,atlas,gradeA
       const k=item.kind;
       if(!atlas&&k==='park')continue;
       const d=(item.x-cx)**2+(item.z-cz)**2;
-      const limit=miniatures.has(k)?(compact?49:78):k==='park'?(compact?90:137):compact?119:177;
+      const limit=miniatures.has(k)?(compact?49:78):k==='park'||k==='bay'?(compact?90:137):compact?119:177;
       if(d<limit*limit)list.push({d,item});
     }
     if(live.has('62_-29')){
@@ -95,11 +95,14 @@ export function avenueFurniture({parent,heightAt,projectUtm,compact,atlas,gradeA
         }
       }else if(borders[kind]){
         const wall=fencing.has(kind);
-        y=kind==='roundBush'?street+.061:heightAt(px,pz)+(wall?.096:.016);
+        y=kind==='roundBush'||kind==='phoenix'||kind==='myrtle'?street+.061:heightAt(px,pz)+(wall?.096:.016);
         if(!Number.isFinite(y))continue;
         if(!wall){
           tint=(grasses.has(kind)?sand:greens)[seed%greens.length];
-          az+=kind==='cane'?.3*rand:seed;scale=.83+.36*rand;sy=.76+(seed%37)*.0123;
+          az+=kind==='cane'||kind==='bankGrass'?.3*rand:seed;scale=.83+.36*rand;sy=.76+(seed%37)*.0123;
+          if(kind==='myrtle'){scale=1.56+.21*rand;sy=.853;}
+          if(kind==='phoenix'){scale=.97+.104*rand;sy=1;}
+          if(kind==='bankGrass'){y=street+.011;tint='#e2edca';}
         }else{
           tint=palette[[0,2,6,9,11][seed%5]];
           for(const t of [-.84,0,.84])if(!atlas)solids.push({x:px+t*Math.cos(yaw),y,z:pz-t*Math.sin(yaw),radius:.33,height:1.75});
@@ -116,8 +119,9 @@ export function avenueFurniture({parent,heightAt,projectUtm,compact,atlas,gradeA
         tint=greens[seed%greens.length];y=street+.053;sy=.85+.27*rand;
       }else if(kind==='rail'){
         for(const t of [-.86,0,.86])if(!atlas)solids.push({x:px+t*Math.cos(yaw),y,z:pz-t*Math.sin(yaw),radius:.33,height:1.13});
-      }else if(opening.has(kind))y=street;
-      else if(kind==='park'){
+      }else if(kind.startsWith('bin'))y=street+.004;
+      else if(opening.has(kind))y=street;
+      else if(kind==='park'||kind==='bay'){
         az+=Math.PI/2;y=street+.006;tint=palette[seed%palette.length];
         const rise=gradeAt(x+Math.cos(a),z+Math.sin(a),q.x,q.z)-street+grade;
         tilt=-Math.atan(rise);sy=.975+.105*rand;sz=.93+(seed%19)*.0063;
@@ -130,6 +134,10 @@ export function avenueFurniture({parent,heightAt,projectUtm,compact,atlas,gradeA
           lamps.push({key:'via'+x+'/'+z+'/'+s,baseX:px,baseZ:pz,x:px+s*reach*Math.cos(yaw),
             z:pz-s*reach*Math.sin(yaw),y:y+bulb-.057,ground:street,type});
         }
+      }
+      if(kind==='bay'&&!atlas){
+        for(const t of [-1.23,0,1.23])
+          solids.push({x:px+t*sz*Math.cos(yaw),y,z:pz-t*sz*Math.sin(yaw),radius:.826,height:1.43*sy});
       }
       const radius=profiles[kind][2];
       if(radius&&!atlas)solids.push({x:px,y,z:pz,radius:radius*scale,

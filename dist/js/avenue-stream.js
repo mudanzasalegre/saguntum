@@ -3,7 +3,7 @@ import {decodeAtlasPayload} from './atlas-runtime-json.js';
 import {pavingTexture} from './street-materials.js';
 import {avenueFurniture} from './avenue-furniture.js';
 
-import {basinColliders,registerBasins,rippleMap} from './courtyard-water.js';
+import {basinColliders,registerBasins,rippleMap,ditchMask} from './courtyard-water.js';
 import {touchesFootprint} from './territory-collision.js';
 
 const cache=new Map();
@@ -166,6 +166,7 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
   function collides(x,z,radius,feetY){
     if(furnishing.collides(x,z,radius,feetY))return true;
     if(!root.visible||!parent.visible)return false;
+    if(covers(x,z)===ditchMask&&feetY<gradeAt(x,z,x,z)+1.4)return true;
     for(const tile of live.values())for(const h of tile.water){
       if(feetY>h.y+1.24||x<h.minX-radius||x>h.maxX+radius||z<h.minZ-radius||z>h.maxZ+radius)continue;
       if(touchesFootprint(x,z,radius,h.rings))return true;

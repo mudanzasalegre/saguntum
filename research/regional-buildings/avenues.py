@@ -22,6 +22,7 @@ from shapely.geometry import Polygon, Point, LineString, box
 
 from sources import ASSETS, TERRITORY, HERE
 from coastal_edges import signed_spacing, margins
+from coastal_marsh import corner, south_bays, corint_paving, corner_furniture, marsh
 from courtyards import pack_water
 
 STEP = 160
@@ -323,6 +324,10 @@ def build_surfaces(rows, walls, plans, terrain, other):
     walks = [line.buffer(5.35,single_sided=True).union(line.buffer(-5.3,single_sided=True)) for line in riverside]
     links = [line.buffer(-10.7, single_sided=True) for line in riverside]
     envelope = union([r.cover(r.total) for r in rows]+list(beds.values())+walks+links)
+    has_corint = any(r.style == 'corint' for r in rows)
+    if has_corint:
+        envelope = clean(envelope.union(corner()))
+        carriage = clean(carriage.union(south_bays()))
     # Include the mouths of side roads, keeping the axes open up to the
     # edge of the profile. Never place a kerb across a junction.
     junctions = []
@@ -415,6 +420,8 @@ def build_surfaces(rows, walls, plans, terrain, other):
     walk = clean(flats.intersection(union(walks)))
     layers['cream'] = clean(layers['cream'].union(walk))
     layers['slab'] = clean(flats.difference(walk))
+    if has_corint:
+        corint_paving(layers,clean,union)
     return axes, layers, crosses, beds, local_walls, riverside
 
 
@@ -768,7 +775,7 @@ class Furniture:
                     x,z,a = row.coords(t,6.01)
                     hull = rect(x,z,a,2.01,4.45)
                     if self.ground.covers(hull) and not self.crossings.intersects(hull) and not self.junctions.intersects(hull):
-                        self.items.append(('park',x,z,a+math.pi*(.5 if i%3 else -.5)))
+                        self.items.append(('bay',x,z,a+math.pi*(.5 if i%3 else -.5)))
                         self.block('park',x,z,.96)
             if row.style=='galiano' and row.line.centroid.x<8584:
                 for i,t in enumerate(np.arange(3.532,length-1.44,2.664)):
@@ -884,6 +891,9 @@ def survey(region, area, roads, objects, terrain, plans):
     if region=='puerto':
         fixture.fornas()
     margins(fixture,rows,local,walls,plans,rect)
+    if region=='almarda':
+        corner_furniture(items)
+        marsh(layers,items,local,plans,blocks,clean,union)
     print(region, 'packing',len(items),'placements')
     for k,g in layers.items():
         assert g.is_valid, (k,sh.is_valid_reason(g))

@@ -1,11 +1,13 @@
 // Local metres in each tile. A common height grid keeps the rims, tactile
 // crossings and painted marks on exactly the same planes as the roadway.
 import {createPavingTessellator} from './conforming-paving.js';
-import {drawBasins} from './courtyard-water.js';
+import {drawBasins,ditchMask} from './courtyard-water.js';
 import {Color} from '../assets/vendor/three.core.js';
 
 // Monochrome relief, sRGB base, rise (m) relative to traffic, metric period.
 const colours={
+  oxideTile:['paving',0xc16e56,.103,2.4],rimRed:['paving',0xcc4a39,.124,3.2],rimWhite:['paving',0xf3eddd,.124,3.2],
+  ditch:['pool',0x426866,(ditchMask-100)*.001,7.61],reedBank:['grass',0x697446,.01,2.8],
   asphalt:['asphalt',0x797977,0,3.8],sett:['sett',0x9b958c,0,3.53],
   ashlar:['limestone',0xaaa79c,0,3.36],slab:['paving',0xb7b4ab,.096,3.2],
   cream:['paving',0xcfc2a9,.096,3.2],apricot:['paving',0xbf8971,.096,2.4],
@@ -19,7 +21,7 @@ const colours={
   oxide:['asphalt',0xb7645b,.009,3.47],bikeLane:['asphalt',0x98675c,.008,2.13]
 };
 const tones=Object.fromEntries(Object.entries(colours).map(([k,[,colour]])=>[k,new Color(colour)]));
-const masks=new Set(['asphalt','sett','ashlar','slab','cream','apricot','dust','earth','garden','shingle','rose','kerb','ramp','brick','cycle']);
+const masks=new Set(['asphalt','sett','ashlar','slab','cream','apricot','dust','earth','garden','shingle','rose','kerb','ramp','brick','cycle','oxideTile','rimRed','rimWhite','ditch','reedBank']);
 
 // Even/odd scan conversion, keeping the open centres of rings and courtyards.
 // The masked channel is sampled by both the original street renderer and the

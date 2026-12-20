@@ -155,7 +155,41 @@ function trunk(m,kind,crown){
     for(let y=.4;y<h*.8;y+=.28)m.beam([0,y-.045,0],[0,y,0],.194-y*.005,.205-y*.005,'#836949');
   }
 }
+function hoop(m){
+  for(const s of [-1,1]){
+    m.beam([s*.386,-.096,0],[s*.386,.688,0],.028,.028,zinc);
+    m.beam([s*.386,.683,0],[s*.326,.764,0],.028,.028,zinc);
+    m.beam([s*.386,-.026,0],[s*.386,.035,0],.078,.078,iron);
+  }
+  m.beam([-.337,.761,0],[.337,.761,0],.028,.028,zinc);
+}
+function container(m,colour){
+  const w=1.48;
+  m.box(0,.141,0,w,.153,1.04,'#292e31');
+  m.box(0,.624,0,w,.91,1.12,'#454e52');
+  m.box(0,1.058,0,w+.09,.108,1.204,'#313538');
+  // Half barrel and narrow rubber flap, both facing the footway.
+  const lid=new T.CylinderGeometry(.573,.573,w+.032,14,1,false,-Math.PI,Math.PI);
+  m.add(lid.rotateZ(-Math.PI/2),colour,0,1.105,0);
+  m.box(0,1.334,.531,1.152,.213,.086,'#20272b');
+  m.box(0,1.427,.587,1.203,.053,.085,colour);
+  m.box(0,.81,.565,.402,.26,.013,'#e1e2d6');
+  m.box(0,.878,.576,.373,.077,.009,colour);
+  for(const s of [-1,1]){
+    m.box(s*.639,.609,.565,.131,.657,.018,'#e7e7dd');
+    for(let i=0;i<4;i++)
+      m.add(new T.BoxGeometry(.143,.081,.013).rotateZ(s*.421),'#bc462e',s*.639,.372+i*.155,.578);
+    m.box(s*.743,.659,0,.057,.653,.306,'#2b363a');
+    m.box(s*.534,.058,0,.153,.127,.993,'#303435');
+    m.beam([s*.11,.25,.612],[s*.58,.25,.61],.034,.034,zinc);
+  }
+}
 export const profiles={
+  bay:['Plazas de aparcamiento en Corint',null],
+  binGrey:['Contenedor de resto',m=>container(m,'#383f42'),.68],
+  binBlue:['Recogida de papel',m=>container(m,'#2f6d9a'),.68],
+  binYellow:['Recogida de envases',m=>container(m,'#e0ad25'),.68],
+  rack:['Arcos para bicicletas',hoop,.316],
   parasolTree:['Fornàs · poda aparasolada',(m,crown)=>{
     const batches=new Map(),drawing=orchard(batches);
     m.beam([0,-.17,0],[.04,2.14,0],.176,.12,'#806f57');

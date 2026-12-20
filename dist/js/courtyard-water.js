@@ -41,6 +41,9 @@ export function basinColliders(basins,x,z){
 const stone=new Color(0xe4d8bf),grout=new Color(0xb9ae91),shadow=new Color(0x887d70),tile=new Color(0x5ca7a7);
 const waterColours=[0x4ab3bd,0x55adc6,0x5abdc1,0x469aba,0x68b8b8].map(t=>new Color(t));
 
+// Only water occupies the negative range of the walking mask. Calibrated
+// at 71 mm below the paving datum, still above the masked base terrain.
+export const ditchMask=29;
 export function drawBasins(buffers,basins,frame,origin){
   if(!basins?.length)return;
   const [x0,z0,xx,xz,zx,zz]=frame;
