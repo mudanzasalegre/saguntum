@@ -227,7 +227,9 @@ def generate(port):
         # of the València / Vicent Fontelles fork. Clip to all building walls.
         # The south edge of Cavallers meets the steps of Plaça dels Tarongers.
         cavallers = next(row for row in read('cartography')['roads'] if str(row['id']) == '22922650')
-        western = LineString(list(map(project, cavallers['coordinates'][:5])))
+        # Stop just before the north return with large windows. From here
+        # on, the downhill lane and parking have their own fitted road bed.
+        western = LineString(list(map(project, cavallers['coordinates'][:4]))+[(-137.40,-36.615)])
         outlines = {
             'santa-maria': ('santa-maria-cavallers', union([
                 western.buffer(3.13, cap_style='flat', join_style='mitre'),

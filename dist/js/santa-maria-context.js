@@ -2,6 +2,7 @@ import {layCourse,identifyCourse,readCourse} from './quarter-paving.js';
 import {registerDrawnWays} from './context-road-fragments.js';
 import {addFootways,withCavallersReturn} from './footway-edges.js';
 import {quarterElevations,oldTownMaterials,lightWindowSheet} from './quarter-elevations.js';
+import {cavallersNorth} from './cavallers-north.js';
 import {andreu16Front,emitAndreu16Front} from './sagunto-sector21-andreu16-front.js';
 import {applyContextFinish,setContextFinishReading} from './heritage-context-finish.js';
 import * as THREE from 'three';
@@ -380,6 +381,10 @@ export function createSantaMariaContext({data={},landmarks={},project=projectDef
    for(const ring of rings)for(let i=0;i<ring.length;i++){
     const a=ring[i],c=ring[(i+1)%ring.length],length=Math.hypot(c.x-a.x,c.z-a.z);if(length<.12)continue;
     const dx=(c.x-a.x)/length,dz=(c.z-a.z)/length,sign=(signedArea(ring)>0?1:-1)*(ring===p?1:-1),nx=dz*sign,nz=-dx*sign,ya=ground(a.x,a.z)-.75,yc=ground(c.x,c.z)-.75;
+    if(ring===p&&i===2&&r.id==='cat-3458304YJ3935G_part1-0'&&length>28&&length<31){
+     qa.cavallersNorth=cavallersNorth(b,a,c,sign,eave,ground);
+     continue;
+    }
     const archivalFront=ring===p&&TARONGERS_FRONTS[r.id];
     if(archivalFront&&i===archivalFront.edge){
      buildTarongersFront(b,archivalFront,a,c,sign,eave,ground,facade,qa.tarongersFronts,r.id);

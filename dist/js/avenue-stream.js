@@ -194,7 +194,8 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
     stats.errors++;
     console.warn('Se conserva la calle de base',e);
   }
-  function update(x,z,alt,n){
+  let parked=true;
+  function update(x,z,alt,n,parking=true){
     if(ended)return false;
     const p=alt<215?toUtm(x,z):null;
     const next=p&&area(p.x,p.z);
@@ -244,9 +245,10 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
     stats.ready=!queue.length&&!currentJob;
     if(dirty)cover();
     if(n!==night)setNight(n);
-    if(dirty||Math.hypot(p.x-lastX,p.z-lastZ)>11){
+    if(dirty||parked!==parking||Math.hypot(p.x-lastX,p.z-lastZ)>11){
+      parked=parking;
       lastX=p.x;lastZ=p.z;
-      stats.placements=furnishing.rebuild(live,p.x,p.z,night);
+      stats.placements=furnishing.rebuild(live,p.x,p.z,night,parking);
       dirty=false;return true;
     }
     return result;

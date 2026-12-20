@@ -9,6 +9,7 @@ registerThreeTestLoader();
 const T=await import('three');
 const {avenues}=await import('../dist/js/avenue-stream.js');
 const {profiles}=await import('../dist/js/avenue-models.js');
+const {available}=await import('./regional-buildings/parking.mjs');
 const report=JSON.parse(readFileSync(new URL('./regional-buildings/avenues.json',import.meta.url)));
 const plan=id=>readFileSync(new URL('../dist/assets/territory/streets/'+id+'.bin',import.meta.url));
 const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
@@ -60,6 +61,21 @@ for(const [id,spec] of Object.entries(report))for(const steps of [50,64]){
     }
   });
 }
+test('Las plazas compartidas con el Simulador dejan pasar peatones y vehículos',()=>{
+  const slots=[];
+  for(const id of Object.keys(report)){
+    const {tiles,items,step}=JSON.parse(gunzipSync(plan(id)));
+    const start=slots.length;
+    for(const [key,[,objects]] of Object.entries(tiles)){
+      const [x,z]=key.split('_').map(n=>Number(n)*step);
+      for(const [i,u,v,a] of objects)if(items[i]==='bay')slots.push([x+u/100,z+v/100,a/1000]);
+    }
+    assert.ok(slots.length>start,id);
+  }
+  const {open,samples}=available(slots,.121);
+  assert.ok(slots.length>1200&&samples>150000,slots.length+' plazas, '+samples+' muestras');
+  assert.deepEqual(slots.filter((_,i)=>!open[i]),[]);
+});
 test('Dos baldosas contiguas comparten rasante en los dos visores y las dos densidades',()=>{
   for(const steps of [50,64])for(const atlas of [false,true]){
     const str=steps+5;
@@ -118,6 +134,10 @@ test('Recorrer las tres áreas, cambiar de barrio en plena carga, apagar y reabr
     await probe(10204,-3653);
     const visit=(u,v)=>[10172.98+Math.cos(.278)*u-Math.sin(.278)*v,-3645.33+Math.sin(.278)*u+Math.cos(.278)*v];
     assert.ok(roads.collides(...visit(1.25,-11.57),.22,7.1),'Coche junto al bordillo');
+    roads.update(10204,-3653,3,.54,false);
+    assert.ok(!roads.collides(...visit(1.25,-11.57),.22,7.1),'Retirar el vehículo retira también su colisión');
+    roads.update(10204,-3653,3,.54,true);
+    assert.ok(roads.collides(...visit(1.25,-11.57),.22,7.1));
     assert.ok(roads.collides(...visit(13.19,-11.085),.22,7.1),'Contenedor en el arcén');
     for(let i=1;i<10;i++){
       const p=visit(28.22,-i);

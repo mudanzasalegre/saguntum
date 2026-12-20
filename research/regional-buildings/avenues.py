@@ -14,6 +14,7 @@ import json
 import math
 from pathlib import Path
 import runpy
+import subprocess
 
 import numpy as np
 from pyproj import Transformer
@@ -21,6 +22,7 @@ import shapely as sh
 from shapely.geometry import Polygon, Point, LineString, box
 
 from sources import ASSETS, TERRITORY, HERE
+import cavallers
 from coastal_edges import signed_spacing, margins
 from coastal_marsh import corner, south_bays, corint_paving, corner_furniture, marsh
 from courtyards import pack_water
@@ -143,6 +145,19 @@ def protected():
         shape = union(faces)
         if not shape.is_empty:
             groups.append(sh.transform(shape.simplify(.05), to_metres))
+    # Include the extended aprons that close gaps between those plans and
+    # their neighbours. A patch with two owners can flicker on the incline.
+    path = (ASSETS.parent/'js/quarter-footways.js').as_uri()
+    script = f"import {{footways}} from '{path}';console.log(JSON.stringify(footways))"
+    extra = json.loads(subprocess.check_output(['node','--input-type=module','-e',script]))
+    def ring(v):
+        return np.asarray(v,dtype=float).reshape(-1,2)/1000
+    for layers in extra.values():
+        for shapes in layers.values():
+            for root,*holes in shapes:
+                part = Polygon(ring(root),[ring(h) for h in holes])
+                if part.is_valid:
+                    groups.append(sh.transform(part, to_metres))
     cells = (ASSETS.parent/'js/sector-streets-cells.js').read_text('utf-8')
     groups += [Polygon(cell) for cell in json.loads(cells.split('streetCells=')[1].strip().rstrip(';'))]
     # The civic square, Ciudad Dormida and the hardscape of Sant Jordi.
@@ -324,6 +339,9 @@ def build_surfaces(rows, walls, plans, terrain, other):
     walks = [line.buffer(5.35,single_sided=True).union(line.buffer(-5.3,single_sided=True)) for line in riverside]
     links = [line.buffer(-10.7, single_sided=True) for line in riverside]
     envelope = union([r.cover(r.total) for r in rows]+list(beds.values())+walks+links)
+    if any(r.road['osm'] == 22922650 for r in rows):
+        carriage = clean(carriage.union(cavallers.roadway()))
+        envelope = clean(envelope.union(cavallers.verge(-.9,30.1,0,6.41)))
     has_corint = any(r.style == 'corint' for r in rows)
     if has_corint:
         envelope = clean(envelope.union(corner()))
@@ -834,6 +852,18 @@ class Furniture:
         return self.items
 
 
+def check_parking(items):
+    positions = [i for i,(k,*_) in enumerate(items) if k in ('park','bay')]
+    slots = [[round(x,2),round(z,2),round(a,3)] for i in positions for _,x,z,a in [items[i]]]
+    result = json.loads(subprocess.check_output(
+        ['node',str(HERE/'parking.mjs')],input=json.dumps(slots).encode()))
+    assert len(result['open']) == len(slots)
+    for i,free in zip(positions,result['open']):
+        k,x,z,a=items[i]
+        items[i]=('bay' if free else 'park',x,z,a)
+    print(sum(result['open']),'free of moving traffic,',result['samples'],'route samples')
+
+
 def pack_surfaces(rows, axes, layers, items):
     names = sorted(layers)
     symbols = sorted(set(k for k,*_ in items))
@@ -891,9 +921,12 @@ def survey(region, area, roads, objects, terrain, plans):
     if region=='puerto':
         fixture.fornas()
     margins(fixture,rows,local,walls,plans,rect)
+    if region=='sagunto':
+        cavallers.edging(layers,items,clean)
     if region=='almarda':
         corner_furniture(items)
         marsh(layers,items,local,plans,blocks,clean,union)
+    check_parking(items)
     print(region, 'packing',len(items),'placements')
     for k,g in layers.items():
         assert g.is_valid, (k,sh.is_valid_reason(g))

@@ -292,7 +292,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     },
     animate(delta,flags,eye=null){
       viewer=eye;
-      if(observer&&avenues.update(observer[0],observer[1],roadRange,night))shadowRevision++;
+      if(observer&&avenues.update(observer[0],observer[1],roadRange,night,flags.cars))shadowRevision++;
       localLights.animate(delta);
       if(flags.cars)step(vehicles,true,delta);else{cars.count=0;vehicles.length=0;reservations.clear();}
       if(flags.people)step(people,false,delta);else{walkers.count=0;people.length=0;}

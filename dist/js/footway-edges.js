@@ -21,12 +21,12 @@ export function addFootways(data,ground,emit){
  }
 }
 // OSM 22922650 from the junction with 1365045257 as far as the
-// first long straight beyond Plaça dels Tarongers.
+// eastern end of the parking bays beyond Plaça dels Tarongers.
 export function withCavallersReturn(context){
  if(context.id!=='santa-maria-context')return context;
  const approach={id:'22922650-fragment-0',sourceId:'22922650',name:'Carrer dels Cavallers',
   coordinates:[[-.2793646,39.6792976],[-.2793932,39.6793016],[-.2795279,39.6793204],
-   [-.2795525,39.6793269],[-.2799896,39.6793441]]};
+   [-.2795525,39.6793269],[-.279603724,39.67932892]]};
  return {...context,roads:[...context.roads||[],approach]};
 }
 export function portFootways(data,ground,add){

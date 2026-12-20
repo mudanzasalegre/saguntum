@@ -68,12 +68,12 @@ export function avenueFurniture({parent,heightAt,projectUtm,compact,atlas,gradeA
     night=value;
     for(const batch of pools.values())batch.body.material.userData.night.value=value;
   }
-  function rebuild(live,cx,cz,value){
+  function rebuild(live,cx,cz,value,parking=true){
     clear();setNight(value);
     const list=[];
     for(const tile of live.values())for(const item of tile.items){
       const k=item.kind;
-      if(!atlas&&k==='park')continue;
+      if(!atlas&&(k==='park'||!parking&&k==='bay'))continue;
       const d=(item.x-cx)**2+(item.z-cz)**2;
       const limit=miniatures.has(k)?(compact?49:78):k==='park'||k==='bay'?(compact?90:137):compact?119:177;
       if(d<limit*limit)list.push({d,item});

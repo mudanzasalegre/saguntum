@@ -25,7 +25,7 @@ export function avenueLayer(options){
     };
   }
   let loading,stream,retired=false;
-  function update(x,z,alt,night=0){
+  function update(x,z,alt,night=0,parking=true){
     if(retired)return false;
     if(!loading&&options.parent.visible&&alt<188){
       loading=import('./avenue-stream.js').then(({avenues})=>{
@@ -33,7 +33,7 @@ export function avenueLayer(options){
       }).catch(e=>console.warn('Se conserva el viario de base',e));
     }
     if(!stream)return false;
-    try{return stream.update(x,z,options.parent.visible?alt:Infinity,night);}
+    try{return stream.update(x,z,options.parent.visible?alt:Infinity,night,parking);}
     catch(error){
       const failed=stream;
       stream=null;
