@@ -1,0 +1,19 @@
+# Castillo, visita 16 · Tres codos del Espolón: el hueco digital no autoriza a recrecer la fábrica
+
+Se examinaron tres esquinas distintas del extenso cierre occidental: V70 y V72, en el norte, y V93, en el sur. No son el [quiebro corto 62–63](visita16-espolon-coronacion-quiebro-corto.md), el [retorno largo](visita16-espolon-retorno-angular.md) ni las [dos secciones de la terraza alta](visita16-espolon-secciones.md). El objetivo era decidir si alguna discontinuidad se podía cerrar como una junta de malla sin ocupar una banda baja o completar un pie de fábrica no observado.
+
+| Vértice, ETRS89 / UTM 30N | Cuña digital en planta | 45 rayos verticales dentro de la cuña, antes | Contraste de superficie y límite |
+| --- | ---: | --- | --- |
+| V70, E733000,27 / N4395449,92 | 1,03 m² | Sin impacto de fábrica; en diez posiciones el terreno ya alcanza o rebasa el remate digital (163,48 m) | La ortofoto muestra el codo y el trasdós alto. Un retorno de 2009 (163,65 m, clase 6) y otro de 2015 (163,81 m, clase 2) caen dentro de la proyección delimitada por los pies digitales, pero no forman un par recíproco. Tapar todo el ángulo confundiría superficie de arriba y pared. |
+| V72, E732978,63 / N4395454,42 | 0,99 m² | Sin impacto de fábrica; el terreno consultado da 155,18–155,56 m frente a 164,40 m de los dos remates | En la proyección del pie, un par de 2009–2015 da 154,80 / 154,47 m. El par alto de 164,33 / 164,10 m está ~1,55 m más al sur en planta (hacia dentro) y cambia de clase 6 a 4. No documenta una coronación encima del suelo bajo. |
+| V93, E733009,32 / N4395406,58 | 1,04 m² | Sin impacto de fábrica; terreno digital 158,65–158,85 m, remates a 163,36 / 163,03 m | Un par dentro de los pies digitalizados da 161,92 / 161,75 m (clases 6/4). Los dos vuelos aéreos permiten reconocer el cambio de dirección, pero sombras y roca no fijan la pared alta sobre toda esa proyección. |
+
+![En el ángulo norte V72, los pares muestran dos alturas separadas, no el mismo punto de fábrica](visita16-espolon-tres-codos-soporte.webp)
+
+Las alturas digitales vienen de la malla nativa en el banco territorial de `95029b150d00ef10a49aa7ebca4413f7f532ff07`. Se muestrearon 45 puntos interiores por triángulo entre el eje y los dos bordes exteriores superiores; los pares LiDAR se buscaron dentro de 5 m del eje (vecinos recíprocos, distancia horizontal ≤0,85 m, diferencia vertical <0,9 m). Se conserva la clase original: clase 2 como suelo clasificado, 4 vegetación media, 6 construcción, 1 no clasificado. Cruzar alturas no convierte los ecos discrepantes de clase en fábrica medida. Ninguna de las cuñas alcanza la traza de paso más cercana en el modelo; las distancias desde los vértices a las marcas de camino son, respectivamente, 7,01 / 8,71 / 21,40 m. No indican acceso presencial.
+
+**Conclusión:** no se cambia geometría, pie, terreno ni recorrido. El registro de V72 separa el nivel bajo del alto; faltan una vista oblicua orientada al pie y un borde de fábrica visto por ambos lados para unirlos. El sombreado no es ese dato.
+
+Fuentes: [ortofoto ICV 2024](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2024-de-la-comunitat-valenciana-en-rgbi-y-de-25-cm-de-resolucion), [ICV 2025 verdadera](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion) y [LiDAR ICV 2015](https://dadesobertes.gva.es/es/dataset/lidar-2015-de-05-puntos-por-metro-cuadrado-de-la-provincia-de-valencia), comparado con el vuelo ICV 2009. Las ortos norte usan retícula E732873–733022 / N4395421–4395504 a 25 cm. Para V93 se cotejó un recorte ICV 2024 a 25 cm con la ortofoto ICV 2025 del Atlas a ~0,50 m, no dos fuentes de igual nitidez. Recorte y rotulación propios; ICV, CC BY. No se reutiliza fotografía de autor ni se altera el Site.
+
+[Muestras numéricas de la maqueta y contraste de vuelos](visita16-espolon-tres-codos-soporte-prueba.json).
