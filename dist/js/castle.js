@@ -1561,6 +1561,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  // Photo-backed continuous face half way up the northern kink.
  const ciudadelaCorner={vertex:CIUDADELA_STEEP_NORTH[2],incoming:null,outgoing:null};
  const conejeraJoin={vertex:CONEJERA_TRANSVERSE[2],incoming:null,outgoing:null};
+ const conejeraNorthCorner={vertex:CONEJERA_NORTH_POINT[1],incoming:null,outgoing:null};
  const estudiantesProjectionJoints=[19].map(index=>({index,vertex:ESTUDIANTES_WEST_NEXT[index-17],incoming:null,outgoing:null}));
  const armasLowCorner={vertex:ARMAS_LOW_EAST_RETURN[1],incoming:null,outgoing:null};
  const armasEastRiseCorner={vertex:ARMAS_EAST_RISE_RIBBON[0],incoming:null,outgoing:null};
@@ -1680,7 +1681,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    dosMayoNorthUpper:northFace&&samePoint(outline[i],DOS_MAYO_NORTH_SETBACK[0])&&samePoint(outline[i+1],DOS_MAYO_NORTH_SETBACK[1]),
    dosMayoNorthSkin:northFace&&samePoint(outline[i],DOS_MAYO_NORTH_SETBACK[0])&&samePoint(outline[i+1],DOS_MAYO_NORTH_SETBACK[1])?inward:0,
    edgeJoints:[outline[i],outline[i+1]].map(p=>samePoint(p,crossingOutsideReturn.vertex)?
-    crossingOutsideReturn:samePoint(p,crossingInnerReturn.vertex)?crossingInnerReturn:samePoint(p,armasEastRiseCorner.vertex)?armasEastRiseCorner:samePoint(p,armasAlmenaraJoin.vertex)?armasAlmenaraJoin:[...ciudadelaDitchOuterJoints,...dosMayoOuterJoints].find(j=>samePoint(p,j.vertex))),
+    crossingOutsideReturn:samePoint(p,crossingInnerReturn.vertex)?crossingInnerReturn:samePoint(p,armasEastRiseCorner.vertex)?armasEastRiseCorner:samePoint(p,armasAlmenaraJoin.vertex)?armasAlmenaraJoin:samePoint(p,conejeraNorthCorner.vertex)?conejeraNorthCorner:[...ciudadelaDitchOuterJoints,...dosMayoOuterJoints].find(j=>samePoint(p,j.vertex))),
    insideFaceOffset:governorCourtInnerFace(outline[i],outline[i+1],inward),
    ...(centreShape??{}),
    ...(visitorNotch??{}),
@@ -1874,17 +1875,18 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   batch.raw(keyFor(i.region,lowerCiudadela?'ciudadela-junta-arranque':'estudiantes-junta-saliente','unknown','stone'),v,(i.tint+o.tint)/2);
   (qa[lowerCiudadela?'ciudadelaLowerJoints':'estudiantesProjectionJoints']??=[]).push({index,center,base,limits:[it,ot],triangleCount:v.length/9});
  }
- // Two independent exterior seams on the Armas ascent. The ICV 2015/2025
- // orthoimages show a continuous turn at both. Keep each existing top and
- // share only the overlapping part of the end sections above their higher foot.
- for(const [joint,index,component,name] of [
+ // The ICV orthophotos show uninterrupted exterior masonry at these turns.
+ // Keep each existing top; join only the overlap above the higher foot.
+ for(const [joint,index,component,name,maxFootStep=2] of [
   [armasLowCorner,180,'armas-junta-giro-bajo','armasLowCornerJoint'],
-  [armasEastRiseCorner,184,'armas-junta-subida-este','armasEastRiseCornerJoint']
+  [armasEastRiseCorner,184,'armas-junta-subida-este','armasEastRiseCornerJoint'],
+  [conejeraNorthCorner,228,'conejera-junta-angulo-norte','conejeraNorthCornerJoint',.8]
  ]){
   const {incoming:i,outgoing:o}=joint;
-  if(i&&o&&Math.hypot(i.q.x-o.q.x,i.q.z-o.q.z)<.02){
+  if(i&&o&&Math.hypot(i.q.x-o.q.x,i.q.z-o.q.z)<.02&&
+     (index!==228||i.region==='conejera'&&i.key===o.key&&i.key.endsWith('|stone'))){
    const turn=i.dx*o.dz-i.dz*o.dx,side=turn>0?0:1;
-   if(Math.abs(turn)>.16&&Math.abs(i.h.top-o.h.top)<.10&&Math.abs(i.h.base-o.h.base)<2.0){
+   if(Math.abs(turn)>.16&&Math.abs(i.h.top-o.h.top)<.10&&Math.abs(i.h.base-o.h.base)<maxFootStep){
     const [i0,it]=i.corners[side],[o0,ot]=o.corners[side];
     // Both faces overlap here; leave the unequal footings open below.
     const foot=Math.max(i.h.base,o.h.base),edge=(a,b)=>{const f=(foot-a[1])/(b[1]-a[1]);return[a[0]+(b[0]-a[0])*f,foot,a[2]+(b[2]-a[2])*f];};
@@ -1895,6 +1897,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
     else{v.push(...center,...it,...ot,...base,...oa,...ia);quad(v,oa,ot,it,ia);}
     batch.raw(keyFor(i.region,component,'unknown','stone'),v,(i.tint+o.tint)/2);
     qa[name]={index,center,base,limits:[it,ot],triangleCount:v.length/9};
+    if(index===228)Object.assign(qa[name],{outerFeet:[ia,oa],sections:[i.h,o.h]});
    }
   }
  }

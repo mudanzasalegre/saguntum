@@ -1,0 +1,1859 @@
+{
+  "base": "0173c0268232fc32f8029f347737992f32644015",
+  "distBase": "5462b1a830abf4cc80fa120eddd77b3de2db7d8a",
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 2,
+  "cpu": {
+    "territory": {
+      "metrics": {
+        "baseDiff": 0.517,
+        "topDiff": 0,
+        "topPlanArea": 0.743,
+        "verticalEmptyBefore": 45,
+        "lowerFaceBelow": [],
+        "verticalControl": 45,
+        "verticalTotal": 45,
+        "horizontalControl": 35,
+        "horizontalTotal": 35,
+        "horizontalBeforeEmpty": 0,
+        "formerFaceFurther": [
+          0.812,
+          1.202
+        ]
+      },
+      "otherPrimitiveCount": 451,
+      "navigation": {
+        "pavementAndPublicDeckSame": true,
+        "dataCompare": [
+          [
+            {
+              "l": 2970,
+              "t": -451,
+              "w": 896,
+              "h": 222,
+              "metres": 0.8448660714285714,
+              "sha": "92640407d0f4d6f0a1867d0437651da430792a3189f76bdc1df81744af215517"
+            },
+            {
+              "l": 2970,
+              "t": -451,
+              "w": 896,
+              "h": 222,
+              "metres": 0.8448660714285714,
+              "sha": "92640407d0f4d6f0a1867d0437651da430792a3189f76bdc1df81744af215517"
+            }
+          ],
+          [
+            {
+              "l": 3097,
+              "t": -439,
+              "w": 1969,
+              "h": 547,
+              "metres": 0.32,
+              "sha": "412cfbcf4cb0b178d569ec289cc4c6ea6cb3ddb9131f3850bb697cc3e2d8d40d"
+            },
+            {
+              "l": 3097,
+              "t": -439,
+              "w": 1969,
+              "h": 547,
+              "metres": 0.32,
+              "sha": "412cfbcf4cb0b178d569ec289cc4c6ea6cb3ddb9131f3850bb697cc3e2d8d40d"
+            }
+          ]
+        ],
+        "nearby": {
+          "samples": 2401,
+          "pavCount": 0,
+          "supportEQ": true,
+          "changedOnPavement": 0,
+          "changes": [
+            [
+              [
+                733577.50827,
+                4395486.15563,
+                104.98162
+              ],
+              [
+                true,
+                false
+              ],
+              false
+            ],
+            [
+              [
+                733577.75857,
+                4395486.16323,
+                104.92586
+              ],
+              [
+                true,
+                false
+              ],
+              false
+            ],
+            [
+              [
+                733577.76613,
+                4395485.91393,
+                105.11563
+              ],
+              [
+                true,
+                false
+              ],
+              false
+            ],
+            [
+              [
+                733578.01644,
+                4395485.92153,
+                105.05392
+              ],
+              [
+                true,
+                false
+              ],
+              false
+            ],
+            [
+              [
+                733578.26674,
+                4395485.92912,
+                104.97313
+              ],
+              [
+                true,
+                false
+              ],
+              false
+            ],
+            [
+              [
+                733578.51704,
+                4395485.93672,
+                104.89235
+              ],
+              [
+                true,
+                false
+              ],
+              false
+            ],
+            [
+              [
+                733578.76735,
+                4395485.94432,
+                104.81156
+              ],
+              [
+                true,
+                false
+              ],
+              false
+            ],
+            [
+              [
+                733579.01765,
+                4395485.95191,
+                104.73077
+              ],
+              [
+                true,
+                false
+              ],
+              false
+            ],
+            [
+              [
+                733578.024,
+                4395485.67223,
+                105.23863
+              ],
+              [
+                true,
+                false
+              ],
+              false
+            ],
+            [
+              [
+                733578.27431,
+                4395485.67983,
+                105.15784
+              ],
+              [
+                true,
+                false
+              ],
+              false
+            ],
+            [
+              [
+                733578.52461,
+                4395485.68742,
+                105.07705
+              ],
+              [
+                true,
+                false
+              ],
+              false
+            ]
+          ]
+        },
+        "routes": [
+          {
+            "id": "163609150",
+            "samples": 23,
+            "pavCount": 0,
+            "supportEQ": true,
+            "changedOnPavement": 0,
+            "changes": []
+          },
+          {
+            "id": "163609154",
+            "samples": 226,
+            "pavCount": 0,
+            "supportEQ": true,
+            "changedOnPavement": 0,
+            "changes": []
+          },
+          {
+            "id": "523551304",
+            "samples": 419,
+            "pavCount": 0,
+            "supportEQ": true,
+            "changedOnPavement": 0,
+            "changes": []
+          },
+          {
+            "id": "1365045234",
+            "samples": 128,
+            "pavCount": 0,
+            "supportEQ": true,
+            "changedOnPavement": 0,
+            "changes": []
+          },
+          {
+            "id": "1365045236",
+            "samples": 81,
+            "pavCount": 0,
+            "supportEQ": true,
+            "changedOnPavement": 0,
+            "changes": []
+          },
+          {
+            "id": "1419384280",
+            "samples": 419,
+            "pavCount": 0,
+            "supportEQ": true,
+            "changedOnPavement": 0,
+            "changes": []
+          },
+          {
+            "id": "1419384281",
+            "samples": 56,
+            "pavCount": 0,
+            "supportEQ": true,
+            "changedOnPavement": 0,
+            "changes": []
+          },
+          {
+            "id": "1419384285",
+            "samples": 102,
+            "pavCount": 0,
+            "supportEQ": true,
+            "changedOnPavement": 0,
+            "changes": []
+          },
+          {
+            "id": "1419384290",
+            "samples": 107,
+            "pavCount": 0,
+            "supportEQ": true,
+            "changedOnPavement": 0,
+            "changes": []
+          },
+          {
+            "id": "1419384291",
+            "samples": 96,
+            "pavCount": 0,
+            "supportEQ": true,
+            "changedOnPavement": 0,
+            "changes": []
+          }
+        ],
+        "barrierLengths": [
+          61673,
+          61679
+        ],
+        "added": 6,
+        "previousBarriersIdentical": true,
+        "addedSegments": [
+          3577.30224609375,
+          -485.8786315917969,
+          105.75,
+          3577.529296875,
+          -485.8694763183594,
+          105.6882095336914,
+          3577.31689453125,
+          -485.8647155761719,
+          106.55000305175781,
+          3577.745361328125,
+          -485.8475036621094,
+          106.43343353271484,
+          3577.332275390625,
+          -485.8499450683594,
+          107.4000015258789,
+          3577.974609375,
+          -485.8241271972656,
+          107.22523498535156,
+          3577.529296875,
+          -485.8694763183594,
+          105.6882095336914,
+          3579.374267578125,
+          -485.7867736816406,
+          105.25,
+          3577.745361328125,
+          -485.8475036621094,
+          106.43343353271484,
+          3579.359619140625,
+          -485.7751159667969,
+          106.05000305175781,
+          3577.974609375,
+          -485.8241271972656,
+          107.22523498535156,
+          3579.343994140625,
+          -485.7627258300781,
+          106.9000015258789
+        ]
+      }
+    },
+    "classic": {
+      "metrics": {
+        "baseDiff": 0.519,
+        "topDiff": 0,
+        "topPlanArea": 0.743,
+        "verticalEmptyBefore": 45,
+        "lowerFaceBelow": [],
+        "verticalControl": 45,
+        "verticalTotal": 45,
+        "horizontalControl": 35,
+        "horizontalTotal": 35,
+        "horizontalBeforeEmpty": 0,
+        "formerFaceFurther": [
+          0.812,
+          1.202
+        ]
+      },
+      "otherPrimitiveCount": 451,
+      "navigation": {
+        "pavementAndPublicDeckSame": true,
+        "dataCompare": [
+          [
+            {
+              "l": -486,
+              "t": 208,
+              "w": 896,
+              "h": 231,
+              "metres": 0.8426339285714286,
+              "sha": "a01fcbb25b35e52e2839ea8d4e47e5a73b6e98f18021e878da98eaa212ab794f"
+            },
+            {
+              "l": -486,
+              "t": 208,
+              "w": 896,
+              "h": 231,
+              "metres": 0.8426339285714286,
+              "sha": "a01fcbb25b35e52e2839ea8d4e47e5a73b6e98f18021e878da98eaa212ab794f"
+            }
+          ],
+          [
+            {
+              "l": -361,
+              "t": 242,
+              "w": 1969,
+              "h": 500,
+              "metres": 0.32,
+              "sha": "e7f4d3f1e59edc2050b2f8e0af914df6125a281d39a978234248d0d569563909"
+            },
+            {
+              "l": -361,
+              "t": 242,
+              "w": 1969,
+              "h": 500,
+              "metres": 0.32,
+              "sha": "e7f4d3f1e59edc2050b2f8e0af914df6125a281d39a978234248d0d569563909"
+            }
+          ]
+        ],
+        "nearby": {
+          "samples": 2401,
+          "pavCount": 0,
+          "supportEQ": true,
+          "changedOnPavement": 0,
+          "changes": [
+            [
+              [
+                733577.50827,
+                4395486.15563,
+                104.95395
+              ],
+              [
+                true,
+                false
+              ],
+              false
+            ],
+            [
+              [
+                733577.75857,
+                4395486.16323,
+                104.88643
+              ],
+              [
+                true,
+                false
+              ],
+              false
+            ],
+            [
+              [
+                733577.76613,
+                4395485.91393,
+                105.09006
+              ],
+              [
+                true,
+                false
+              ],
+              false
+            ],
+            [
+              [
+                733578.01644,
+                4395485.92153,
+                105.0209
+              ],
+              [
+                true,
+                false
+              ],
+              false
+            ],
+            [
+              [
+                733578.26674,
+                4395485.92912,
+                104.95174
+              ],
+              [
+                true,
+                false
+              ],
+              false
+            ],
+            [
+              [
+                733578.51704,
+                4395485.93672,
+                104.88258
+              ],
+              [
+                true,
+                false
+              ],
+              false
+            ],
+            [
+              [
+                733578.76735,
+                4395485.94432,
+                104.81342
+              ],
+              [
+                true,
+                false
+              ],
+              false
+            ],
+            [
+              [
+                733579.01765,
+                4395485.95191,
+                104.73201
+              ],
+              [
+                true,
+                false
+              ],
+              false
+            ],
+            [
+              [
+                733578.024,
+                4395485.67223,
+                105.22288
+              ],
+              [
+                true,
+                false
+              ],
+              false
+            ],
+            [
+              [
+                733578.27431,
+                4395485.67983,
+                105.15208
+              ],
+              [
+                true,
+                false
+              ],
+              false
+            ],
+            [
+              [
+                733578.52461,
+                4395485.68742,
+                105.08129
+              ],
+              [
+                true,
+                false
+              ],
+              false
+            ]
+          ]
+        },
+        "routes": [
+          {
+            "id": "163609150",
+            "samples": 23,
+            "pavCount": 0,
+            "supportEQ": true,
+            "changedOnPavement": 0,
+            "changes": []
+          },
+          {
+            "id": "163609154",
+            "samples": 226,
+            "pavCount": 0,
+            "supportEQ": true,
+            "changedOnPavement": 0,
+            "changes": []
+          },
+          {
+            "id": "523551304",
+            "samples": 419,
+            "pavCount": 0,
+            "supportEQ": true,
+            "changedOnPavement": 0,
+            "changes": []
+          },
+          {
+            "id": "1365045234",
+            "samples": 128,
+            "pavCount": 0,
+            "supportEQ": true,
+            "changedOnPavement": 0,
+            "changes": []
+          },
+          {
+            "id": "1365045236",
+            "samples": 81,
+            "pavCount": 0,
+            "supportEQ": true,
+            "changedOnPavement": 0,
+            "changes": []
+          },
+          {
+            "id": "1419384280",
+            "samples": 419,
+            "pavCount": 0,
+            "supportEQ": true,
+            "changedOnPavement": 0,
+            "changes": []
+          },
+          {
+            "id": "1419384281",
+            "samples": 56,
+            "pavCount": 0,
+            "supportEQ": true,
+            "changedOnPavement": 0,
+            "changes": []
+          },
+          {
+            "id": "1419384285",
+            "samples": 102,
+            "pavCount": 0,
+            "supportEQ": true,
+            "changedOnPavement": 0,
+            "changes": []
+          },
+          {
+            "id": "1419384290",
+            "samples": 107,
+            "pavCount": 0,
+            "supportEQ": true,
+            "changedOnPavement": 0,
+            "changes": []
+          },
+          {
+            "id": "1419384291",
+            "samples": 96,
+            "pavCount": 0,
+            "supportEQ": true,
+            "changedOnPavement": 0,
+            "changes": []
+          }
+        ],
+        "barrierLengths": [
+          61703,
+          61709
+        ],
+        "added": 6,
+        "previousBarriersIdentical": true,
+        "addedSegments": [
+          121.56218719482422,
+          190.79373168945312,
+          105.83358764648438,
+          121.80487060546875,
+          190.8106689453125,
+          105.75028228759766,
+          121.57633972167969,
+          190.80810546875,
+          106.63359069824219,
+          122.0159912109375,
+          190.83877563476562,
+          106.482666015625,
+          121.59137725830078,
+          190.82337951660156,
+          107.48358917236328,
+          122.24030303955078,
+          190.86863708496094,
+          107.26081848144531,
+          121.80487060546875,
+          190.8106689453125,
+          105.75028228759766,
+          123.62642669677734,
+          190.94667053222656,
+          105.20559692382812,
+          122.0159912109375,
+          190.83877563476562,
+          106.482666015625,
+          123.61141967773438,
+          190.95790100097656,
+          106.0055923461914,
+          122.24030303955078,
+          190.86863708496094,
+          107.26081848144531,
+          123.59547424316406,
+          190.96983337402344,
+          106.85559844970703
+        ]
+      }
+    }
+  },
+  "visores": {
+    "atlas": {
+      "base": {
+        "tag": "atlas-base",
+        "steps": [
+          {
+            "place": "castle",
+            "stop": "conejera"
+          },
+          {
+            "place": "castle",
+            "stop": "almenara"
+          },
+          {
+            "place": "castle",
+            "stop": "conejera"
+          }
+        ],
+        "views": [
+          {
+            "probe": {
+              "n": 0,
+              "stop": "conejera",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  3574.38378,
+                  110.5,
+                  -498.18932
+                ],
+                "target": [
+                  3578.05636,
+                  108.9,
+                  -485.74721
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 47,
+                "targetLift": 3.727315500000003,
+                "visitPose": true,
+                "untouched": true,
+                "look": {
+                  "aimed": false,
+                  "bank": 0
+                }
+              },
+              "joint": null
+            },
+            "sha256": "fad98627b30ba12e1d71c7d78d4034a80418f5220446c3cee6c8c696a268c3db"
+          },
+          {
+            "probe": {
+              "n": 0,
+              "stop": "conejera",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  3592.7801200000004,
+                  117.00000000000006,
+                  -504.01808
+                ],
+                "target": [
+                  3578.8874600000004,
+                  110.00000000000001,
+                  -485.71005
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 47,
+                "targetLift": 5.048775500000062,
+                "visitPose": true,
+                "untouched": true,
+                "look": {
+                  "aimed": false,
+                  "bank": 0
+                }
+              },
+              "joint": null
+            },
+            "sha256": "58c483326206dd4b918a8a20c8fab56595940dd35fbffc31c5c0b260a3118ffc"
+          }
+        ],
+        "walking": {
+          "center": [
+            3578.2970036170213,
+            111.65,
+            -484.9319330243609
+          ],
+          "barriers": [
+            61673
+          ],
+          "count": 1089,
+          "sha256": "c2180500cd5a9a8e7ef5ab05085b6a44e2ee327130fb4ce410930d71babbde18",
+          "changedPoints": {
+            "440": [
+              null,
+              105154,
+              true,
+              true
+            ],
+            "474": [
+              null,
+              105295,
+              true,
+              true
+            ],
+            "507": [
+              null,
+              105237,
+              true,
+              true
+            ],
+            "508": [
+              null,
+              105424,
+              true,
+              true
+            ],
+            "540": [
+              null,
+              105162,
+              true,
+              true
+            ],
+            "541": [
+              null,
+              105349,
+              true,
+              true
+            ],
+            "573": [
+              null,
+              105087,
+              true,
+              true
+            ],
+            "574": [
+              null,
+              105274,
+              true,
+              true
+            ],
+            "606": [
+              null,
+              105012,
+              true,
+              true
+            ]
+          }
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      "candidate": {
+        "tag": "atlas-test",
+        "steps": [
+          {
+            "place": "castle",
+            "stop": "conejera"
+          },
+          {
+            "place": "castle",
+            "stop": "almenara"
+          },
+          {
+            "place": "castle",
+            "stop": "conejera"
+          }
+        ],
+        "views": [
+          {
+            "probe": {
+              "n": 4,
+              "stop": "conejera",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  3574.38378,
+                  110.5,
+                  -498.18932
+                ],
+                "target": [
+                  3578.05636,
+                  108.9,
+                  -485.74721
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 47,
+                "targetLift": 3.727315500000003,
+                "visitPose": true,
+                "untouched": true,
+                "look": {
+                  "aimed": false,
+                  "bank": 0
+                }
+              },
+              "joint": {
+                "index": 228,
+                "center": [
+                  122.52469704465477,
+                  111.65,
+                  191.77096400021867
+                ],
+                "base": [
+                  122.52469704465477,
+                  104.84753232296791,
+                  191.77096400021867
+                ],
+                "limits": [
+                  [
+                    123.5055521984415,
+                    111.64999999999999,
+                    191.03710558929052
+                  ],
+                  [
+                    121.66508828649931,
+                    111.65,
+                    190.89821100944613
+                  ]
+                ],
+                "triangleCount": 4,
+                "outerFeet": [
+                  [
+                    123.6331801253489,
+                    104.84753232296791,
+                    190.941616640419
+                  ],
+                  [
+                    121.54474306035755,
+                    104.84753232296791,
+                    190.77602559073796
+                  ]
+                ],
+                "sections": [
+                  {
+                    "base": 104.33096732617383,
+                    "top": 111.64999999999999
+                  },
+                  {
+                    "base": 104.84753232296791,
+                    "top": 111.65
+                  }
+                ]
+              }
+            },
+            "sha256": "fbf35f1543380c0de82caea3b2b0e9dbb72db05cf3176cd09b9e71d440415479",
+            "changedPixelsBounds": [
+              210,
+              424,
+              492,
+              1406
+            ]
+          },
+          {
+            "probe": {
+              "n": 4,
+              "stop": "conejera",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  3592.7801200000004,
+                  117.00000000000006,
+                  -504.01808
+                ],
+                "target": [
+                  3578.8874600000004,
+                  110.00000000000001,
+                  -485.71005
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 47,
+                "targetLift": 5.048775500000062,
+                "visitPose": true,
+                "untouched": true,
+                "look": {
+                  "aimed": false,
+                  "bank": 0
+                }
+              },
+              "joint": {
+                "index": 228,
+                "center": [
+                  122.52469704465477,
+                  111.65,
+                  191.77096400021867
+                ],
+                "base": [
+                  122.52469704465477,
+                  104.84753232296791,
+                  191.77096400021867
+                ],
+                "limits": [
+                  [
+                    123.5055521984415,
+                    111.64999999999999,
+                    191.03710558929052
+                  ],
+                  [
+                    121.66508828649931,
+                    111.65,
+                    190.89821100944613
+                  ]
+                ],
+                "triangleCount": 4,
+                "outerFeet": [
+                  [
+                    123.6331801253489,
+                    104.84753232296791,
+                    190.941616640419
+                  ],
+                  [
+                    121.54474306035755,
+                    104.84753232296791,
+                    190.77602559073796
+                  ]
+                ],
+                "sections": [
+                  {
+                    "base": 104.33096732617383,
+                    "top": 111.64999999999999
+                  },
+                  {
+                    "base": 104.84753232296791,
+                    "top": 111.65
+                  }
+                ]
+              }
+            },
+            "sha256": "e420193167118e1bafa2a5d43a7079a08f11448207780bb12868f783f078d078",
+            "changedPixelsBounds": [
+              363,
+              696,
+              492,
+              1232
+            ]
+          }
+        ],
+        "walking": {
+          "center": [
+            3578.2970036170213,
+            111.65,
+            -484.9319330243609
+          ],
+          "barriers": [
+            61679
+          ],
+          "count": 1089,
+          "sha256": "b0cead849e462395b970b62d8d71c0f80f831ba0790cdbd21353235a7db99d53",
+          "changedPoints": {
+            "440": [
+              null,
+              105154,
+              false,
+              false
+            ],
+            "474": [
+              null,
+              105295,
+              false,
+              false
+            ],
+            "507": [
+              null,
+              105237,
+              false,
+              false
+            ],
+            "508": [
+              null,
+              105424,
+              false,
+              false
+            ],
+            "540": [
+              null,
+              105162,
+              false,
+              false
+            ],
+            "541": [
+              null,
+              105349,
+              false,
+              false
+            ],
+            "573": [
+              null,
+              105087,
+              false,
+              false
+            ],
+            "574": [
+              null,
+              105274,
+              false,
+              false
+            ],
+            "606": [
+              null,
+              105012,
+              false,
+              false
+            ]
+          }
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      "plan": {
+        "tag": "atlas-test-plano",
+        "steps": [
+          {
+            "place": "castle",
+            "stop": "conejera"
+          },
+          {
+            "place": "castle",
+            "stop": "almenara"
+          },
+          {
+            "place": "castle",
+            "stop": "conejera"
+          }
+        ],
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      "computedWalkingDelta": {
+        "support": 1089,
+        "paved": 0,
+        "heritage": [
+          440,
+          474,
+          507,
+          508,
+          540,
+          541,
+          573,
+          574,
+          606
+        ],
+        "entireWalkPredicate": [
+          440,
+          474,
+          507,
+          508,
+          540,
+          541,
+          573,
+          574,
+          606
+        ]
+      }
+    },
+    "sim": {
+      "base": {
+        "tag": "sim-base",
+        "steps": [
+          {
+            "place": "castle",
+            "stop": "conejera"
+          },
+          {
+            "place": "castle",
+            "stop": "almenara"
+          },
+          {
+            "place": "castle",
+            "stop": "conejera"
+          }
+        ],
+        "views": [
+          {
+            "probe": {
+              "n": 0,
+              "stop": "conejera",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  3574.38378,
+                  110.5,
+                  -498.18932
+                ],
+                "target": [
+                  3578.05636,
+                  108.9,
+                  -485.74721
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 47,
+                "targetLift": 3.727315500000003,
+                "visitPose": true,
+                "untouched": true
+              },
+              "joint": null
+            },
+            "sha256": "0d493d501ecfa331e009a22a15ab62ce984fbc28161574bc3d5d54ee9f96f5d4"
+          },
+          {
+            "probe": {
+              "n": 0,
+              "stop": "conejera",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  3592.7801200000004,
+                  117.00000000000006,
+                  -504.01808
+                ],
+                "target": [
+                  3578.8874600000004,
+                  110.00000000000001,
+                  -485.71005
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 47,
+                "targetLift": 5.048775500000062,
+                "visitPose": true,
+                "untouched": true
+              },
+              "joint": null
+            },
+            "sha256": "80b60dcc52431a8f10c9a4c00f26e62a53ee401f463178325b27b394293bb2cd"
+          }
+        ],
+        "walking": {
+          "center": [
+            3578.2970036170213,
+            111.65,
+            -484.9319330243609
+          ],
+          "barriers": [
+            61673
+          ],
+          "count": 1089,
+          "sha256": "c2180500cd5a9a8e7ef5ab05085b6a44e2ee327130fb4ce410930d71babbde18",
+          "changedPoints": {
+            "440": [
+              null,
+              105154,
+              true,
+              true
+            ],
+            "474": [
+              null,
+              105295,
+              true,
+              true
+            ],
+            "507": [
+              null,
+              105237,
+              true,
+              true
+            ],
+            "508": [
+              null,
+              105424,
+              true,
+              true
+            ],
+            "540": [
+              null,
+              105162,
+              true,
+              true
+            ],
+            "541": [
+              null,
+              105349,
+              true,
+              true
+            ],
+            "573": [
+              null,
+              105087,
+              true,
+              true
+            ],
+            "574": [
+              null,
+              105274,
+              true,
+              true
+            ],
+            "606": [
+              null,
+              105012,
+              true,
+              true
+            ]
+          }
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      "candidate": {
+        "tag": "sim-test",
+        "steps": [
+          {
+            "place": "castle",
+            "stop": "conejera"
+          },
+          {
+            "place": "castle",
+            "stop": "almenara"
+          },
+          {
+            "place": "castle",
+            "stop": "conejera"
+          }
+        ],
+        "views": [
+          {
+            "probe": {
+              "n": 4,
+              "stop": "conejera",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  3574.38378,
+                  110.5,
+                  -498.18932
+                ],
+                "target": [
+                  3578.05636,
+                  108.9,
+                  -485.74721
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 47,
+                "targetLift": 3.727315500000003,
+                "visitPose": true,
+                "untouched": true
+              },
+              "joint": {
+                "index": 228,
+                "center": [
+                  122.52469704465477,
+                  111.65,
+                  191.77096400021867
+                ],
+                "base": [
+                  122.52469704465477,
+                  104.84753232296791,
+                  191.77096400021867
+                ],
+                "limits": [
+                  [
+                    123.5055521984415,
+                    111.64999999999999,
+                    191.03710558929052
+                  ],
+                  [
+                    121.66508828649931,
+                    111.65,
+                    190.89821100944613
+                  ]
+                ],
+                "triangleCount": 4,
+                "outerFeet": [
+                  [
+                    123.6331801253489,
+                    104.84753232296791,
+                    190.941616640419
+                  ],
+                  [
+                    121.54474306035755,
+                    104.84753232296791,
+                    190.77602559073796
+                  ]
+                ],
+                "sections": [
+                  {
+                    "base": 104.33096732617383,
+                    "top": 111.64999999999999
+                  },
+                  {
+                    "base": 104.84753232296791,
+                    "top": 111.65
+                  }
+                ]
+              }
+            },
+            "sha256": "b826fcc8307a17e579d47d5719f386bca9cd22a312a759399d7ecacb1095d6e4",
+            "changedPixelsBounds": [
+              210,
+              424,
+              492,
+              1406
+            ]
+          },
+          {
+            "probe": {
+              "n": 4,
+              "stop": "conejera",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  3592.7801200000004,
+                  117.00000000000006,
+                  -504.01808
+                ],
+                "target": [
+                  3578.8874600000004,
+                  110.00000000000001,
+                  -485.71005
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 47,
+                "targetLift": 5.048775500000062,
+                "visitPose": true,
+                "untouched": true
+              },
+              "joint": {
+                "index": 228,
+                "center": [
+                  122.52469704465477,
+                  111.65,
+                  191.77096400021867
+                ],
+                "base": [
+                  122.52469704465477,
+                  104.84753232296791,
+                  191.77096400021867
+                ],
+                "limits": [
+                  [
+                    123.5055521984415,
+                    111.64999999999999,
+                    191.03710558929052
+                  ],
+                  [
+                    121.66508828649931,
+                    111.65,
+                    190.89821100944613
+                  ]
+                ],
+                "triangleCount": 4,
+                "outerFeet": [
+                  [
+                    123.6331801253489,
+                    104.84753232296791,
+                    190.941616640419
+                  ],
+                  [
+                    121.54474306035755,
+                    104.84753232296791,
+                    190.77602559073796
+                  ]
+                ],
+                "sections": [
+                  {
+                    "base": 104.33096732617383,
+                    "top": 111.64999999999999
+                  },
+                  {
+                    "base": 104.84753232296791,
+                    "top": 111.65
+                  }
+                ]
+              }
+            },
+            "sha256": "ef2bb59467acf5f5341b10004cec582e51186d3e6e0ba75756adc77ff959a2aa",
+            "changedPixelsBounds": [
+              363,
+              696,
+              492,
+              1232
+            ]
+          }
+        ],
+        "walking": {
+          "center": [
+            3578.2970036170213,
+            111.65,
+            -484.9319330243609
+          ],
+          "barriers": [
+            61679
+          ],
+          "count": 1089,
+          "sha256": "b0cead849e462395b970b62d8d71c0f80f831ba0790cdbd21353235a7db99d53",
+          "changedPoints": {
+            "440": [
+              null,
+              105154,
+              false,
+              false
+            ],
+            "474": [
+              null,
+              105295,
+              false,
+              false
+            ],
+            "507": [
+              null,
+              105237,
+              false,
+              false
+            ],
+            "508": [
+              null,
+              105424,
+              false,
+              false
+            ],
+            "540": [
+              null,
+              105162,
+              false,
+              false
+            ],
+            "541": [
+              null,
+              105349,
+              false,
+              false
+            ],
+            "573": [
+              null,
+              105087,
+              false,
+              false
+            ],
+            "574": [
+              null,
+              105274,
+              false,
+              false
+            ],
+            "606": [
+              null,
+              105012,
+              false,
+              false
+            ]
+          }
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      "plan": {
+        "tag": "sim-test-plano",
+        "steps": [
+          {
+            "place": "castle",
+            "stop": "conejera"
+          },
+          {
+            "place": "castle",
+            "stop": "almenara"
+          },
+          {
+            "place": "castle",
+            "stop": "conejera"
+          }
+        ],
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      "computedWalkingDelta": {
+        "support": 1089,
+        "paved": 0,
+        "heritage": [
+          440,
+          474,
+          507,
+          508,
+          540,
+          541,
+          573,
+          574,
+          606
+        ],
+        "entireWalkPredicate": [
+          440,
+          474,
+          507,
+          508,
+          540,
+          541,
+          573,
+          574,
+          606
+        ]
+      }
+    }
+  },
+  "jointViewport": [
+    375,
+    664
+  ],
+  "jointDpr": 3,
+  "engine": "WebKit WPE emulado, no Safari físico",
+  "joint": {
+    "atlas-2d": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "radarLink": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "linkCurrent": true
+        }
+      ]
+    },
+    "sim-2d": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "radarLink": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "linkCurrent": true
+        }
+      ]
+    },
+    "atlas-webgl2": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": 1035835,
+          "loaded": [
+            "plaza-mayor"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": 2368980,
+          "loaded": [
+            "berenguer"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": 1408520,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": 1994682,
+          "loaded": [
+            "theatre"
+          ],
+          "mode": "webgl2",
+          "radarLink": true,
+          "otherEraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": 861983,
+          "loaded": [
+            "horno"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": 1029494,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": 1164415,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": 1203285,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2",
+          "linkCurrent": true
+        }
+      ]
+    },
+    "sim-webgl2": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": 2178556,
+          "loaded": [
+            "plaza-mayor"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": 2262333,
+          "loaded": [
+            "berenguer"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": 1401146,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": 1807484,
+          "loaded": [
+            "theatre"
+          ],
+          "mode": "webgl2",
+          "radarLink": true,
+          "otherEraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": 1113705,
+          "loaded": [
+            "horno"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": 716317,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": 271011,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": 802015,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2",
+          "linkCurrent": true
+        }
+      ]
+    }
+  }
+}
