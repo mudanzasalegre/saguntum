@@ -1,0 +1,189 @@
+{
+  "base": "f8945d1",
+  "observedPhotoInterval": [
+    247.05,
+    294.35
+  ],
+  "auditSampleMethod": "0.022 m sampling of existing meshes and distributed terrain, not real survey",
+  "photos": "IMG4474 and FHECOR 11309 facing seaward, IMG4478 opposite near hopper",
+  "scans": [
+    {
+      "s": 245.25,
+      "c": -14.31274,
+      "deck": {
+        "c": -14.30874,
+        "y": 5.6
+      },
+      "railTop": 6.72251,
+      "maxRenderedRockOrTerrainBeyondRail": 3.76491,
+      "maxRenderedRockOrTerrainInside": 3.7396,
+      "terrainBeyond": 3.7534,
+      "dropFromDigitalDeckToHighestOuterGround": 1.83509
+    },
+    {
+      "s": 250.25,
+      "c": -14.33047,
+      "deck": {
+        "c": -14.30447,
+        "y": 5.6
+      },
+      "railTop": 6.72251,
+      "maxRenderedRockOrTerrainBeyondRail": 4.02128,
+      "maxRenderedRockOrTerrainInside": 3.93722,
+      "terrainBeyond": 4.00516,
+      "dropFromDigitalDeckToHighestOuterGround": 1.57872
+    },
+    {
+      "s": 255.25,
+      "c": -14.3482,
+      "deck": {
+        "c": -14.3442,
+        "y": 5.6
+      },
+      "railTop": 6.72251,
+      "maxRenderedRockOrTerrainBeyondRail": 3.85215,
+      "maxRenderedRockOrTerrainInside": 3.84327,
+      "terrainBeyond": 3.84811,
+      "dropFromDigitalDeckToHighestOuterGround": 1.74785
+    },
+    {
+      "s": 260.25,
+      "c": -14.36593,
+      "deck": {
+        "c": -14.36193,
+        "y": 5.6
+      },
+      "railTop": 6.72251,
+      "maxRenderedRockOrTerrainBeyondRail": 3.60434,
+      "maxRenderedRockOrTerrainInside": 3.55941,
+      "terrainBeyond": 3.6033,
+      "dropFromDigitalDeckToHighestOuterGround": 1.99566
+    },
+    {
+      "s": 265.25,
+      "c": -14.38365,
+      "deck": {
+        "c": -14.37965,
+        "y": 5.6
+      },
+      "railTop": 6.72251,
+      "maxRenderedRockOrTerrainBeyondRail": 3.07188,
+      "maxRenderedRockOrTerrainInside": 3.06555,
+      "terrainBeyond": 3.069,
+      "dropFromDigitalDeckToHighestOuterGround": 2.52812
+    },
+    {
+      "s": 270.25,
+      "c": -14.40138,
+      "deck": {
+        "c": -14.37538,
+        "y": 5.6
+      },
+      "railTop": 6.72251,
+      "maxRenderedRockOrTerrainBeyondRail": 3.13668,
+      "maxRenderedRockOrTerrainInside": 3.1285,
+      "terrainBeyond": 3.13044,
+      "dropFromDigitalDeckToHighestOuterGround": 2.46332
+    },
+    {
+      "s": 275.25,
+      "c": -14.41911,
+      "deck": {
+        "c": -14.41511,
+        "y": 5.6
+      },
+      "railTop": 6.72251,
+      "maxRenderedRockOrTerrainBeyondRail": 3.08472,
+      "maxRenderedRockOrTerrainInside": 3.02844,
+      "terrainBeyond": 3.05914,
+      "dropFromDigitalDeckToHighestOuterGround": 2.51528
+    },
+    {
+      "s": 280.25,
+      "c": -14.43684,
+      "deck": {
+        "c": -14.43284,
+        "y": 5.6
+      },
+      "railTop": 6.72251,
+      "maxRenderedRockOrTerrainBeyondRail": 2.76278,
+      "maxRenderedRockOrTerrainInside": 2.73599,
+      "terrainBeyond": 2.75244,
+      "dropFromDigitalDeckToHighestOuterGround": 2.83722
+    },
+    {
+      "s": 285.25,
+      "c": -14.45457,
+      "deck": {
+        "c": -14.45057,
+        "y": 5.6
+      },
+      "railTop": 6.72251,
+      "maxRenderedRockOrTerrainBeyondRail": 2.62482,
+      "maxRenderedRockOrTerrainInside": 2.52935,
+      "terrainBeyond": 2.58142,
+      "dropFromDigitalDeckToHighestOuterGround": 2.97518
+    },
+    {
+      "s": 290.25,
+      "c": -14.47229,
+      "deck": {
+        "c": -14.44629,
+        "y": 5.6
+      },
+      "railTop": 6.72251,
+      "maxRenderedRockOrTerrainBeyondRail": 2.46446,
+      "maxRenderedRockOrTerrainInside": 2.47758,
+      "terrainBeyond": 2.45719,
+      "dropFromDigitalDeckToHighestOuterGround": 3.13554
+    },
+    {
+      "s": 295.25,
+      "c": -14.49002,
+      "deck": {
+        "c": -14.48602,
+        "y": 5.6
+      },
+      "railTop": 6.72251,
+      "maxRenderedRockOrTerrainBeyondRail": 2.92423,
+      "maxRenderedRockOrTerrainInside": 2.90781,
+      "terrainBeyond": 2.91677,
+      "dropFromDigitalDeckToHighestOuterGround": 2.67577
+    },
+    {
+      "s": 298.25,
+      "c": -14.50066,
+      "deck": {
+        "c": -14.47466,
+        "y": 5.6
+      },
+      "railTop": 6.72251,
+      "maxRenderedRockOrTerrainBeyondRail": 3.14054,
+      "maxRenderedRockOrTerrainInside": 3.14826,
+      "terrainBeyond": 3.1385,
+      "dropFromDigitalDeckToHighestOuterGround": 2.45946
+    }
+  ],
+  "barrierSegmentCount": 48,
+  "barrierExtents": [
+    [
+      248.46544,
+      298.99987
+    ],
+    [
+      3.07,
+      5.52
+    ]
+  ],
+  "anchors": {
+    "fixedShapeCenters": [
+      247.05,
+      251.98,
+      257.02,
+      262.02,
+      267.03
+    ],
+    "bedCenter": 294.35477
+  },
+  "geometryChanged": false
+}
