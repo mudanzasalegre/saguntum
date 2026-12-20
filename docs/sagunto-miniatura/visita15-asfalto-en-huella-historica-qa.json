@@ -1,0 +1,30 @@
+{
+  "base": "afc8d43",
+  "road": {
+    "component": "theatre-rear-asphalt",
+    "sourceWay": "163560117",
+    "lengthM": 74.1,
+    "segments": 32
+  },
+  "historicalActiveHistoricPatch": true,
+  "actualAsphaltMeshVisible": true,
+  "withinHistoricalCommonContext": {
+    "n": 187,
+    "nonfinite": 0,
+    "rendersAbove": 125,
+    "lowerThanGround": 62,
+    "nearGround": 0,
+    "min": -0.3309019282106078,
+    "max": 0.5390634579488278
+  },
+  "outsideContextButInsideAtlasGround": {
+    "n": 323,
+    "nonfinite": 10,
+    "rendersAbove": 175,
+    "lowerThanGround": 138,
+    "nearGround": 0,
+    "min": -0.40849167901808414,
+    "max": 0.572196334156132
+  },
+  "note": "Native CPU cropped Atlas controls, not full-page occlusion or frame pixels. Only road/terrain sampled; territorial section mask discards inside the context rim."
+}
