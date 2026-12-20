@@ -10,6 +10,7 @@ import {selectSectors} from './territory-stream-policy.js';
 import {nogueraParts,occupiedLot} from './street-infill.js';
 import {stadiumParts,stadiumBoundary} from './puerto-fornas.js';
 import {santMiquelPart} from './sagunto-sant-miquel.js';
+import {cavallersOverhangs} from './sagunto-cavallers.js';
 import {facadeChunks,planChunks,detailLimits,detailBytes} from './territory-local-detail.js';
 
 export const distanceTo=(x,z,[l,t,r,b])=>Math.hypot(Math.max(l-x,0,x-r),Math.max(t-z,0,z-b));
@@ -82,8 +83,8 @@ export function createBuildings({scene,world,grids,heritage,photography}) {
   for(const sector of sectors)indexBounds(sectorGrid,sector,sector.geometryBounds||sector.bounds);
   const stream=new SectorStream(sectors,async s=>{
     const tile=mesh(await read(s.id,s.url),s.id,false);
-    tile.footprints=footprintGrid(tile.rows);
-    tile.detailChunks=facadeChunks(s.id,tile.rows.filter(r=>r.id!==santMiquelPart&&!stadiumParts.has(r.id)&&!nogueraParts.has(r.id)));
+    tile.footprints=footprintGrid(tile.rows.filter(r=>!cavallersOverhangs.has(r.id)));
+    tile.detailChunks=facadeChunks(s.id,tile.rows.filter(r=>r.id!==santMiquelPart&&!stadiumParts.has(r.id)&&!nogueraParts.has(r.id)&&!cavallersOverhangs.has(r.id)));
     return tile;
   },v=>{
     group.remove(v.mesh);v.mesh.geometry.dispose();shadowRevision++;
@@ -94,7 +95,7 @@ export function createBuildings({scene,world,grids,heritage,photography}) {
   const cache=new Map(),retryDetail=new Map();
   // Keep the original footprint in the grid for pedestrian collisions. Suppress
   // all generic visual layers, including the independent instanced balconies.
-  const visibleBuilding=r=>r.id!==santMiquelPart&&!stadiumParts.has(r.id)&&!nogueraParts.has(r.id)&&!heritage.isReplaced(r.id,r.x,r.z,r.rings);
+  const visibleBuilding=r=>r.id!==santMiquelPart&&!stadiumParts.has(r.id)&&!nogueraParts.has(r.id)&&!cavallersOverhangs.has(r.id)&&!heritage.isReplaced(r.id,r.x,r.z,r.rings);
   function mask(v,far=false){
     if(!v)return;
     const stamp=String(maskStamp)+'|'+(far?v.sectors.filter(id=>stream.live.has(id)).join(','):v.detail?'detail':detailRevision);

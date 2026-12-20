@@ -5,6 +5,7 @@ import {gunzipSync} from 'node:zlib';
 import {setTimeout as tick} from 'node:timers/promises';
 import {registerThreeTestLoader} from './three-test-loader.mjs';
 import {avenueGrade,drawAvenueTile} from '../dist/js/avenue-surface.js';
+import {pavingBoundary,joinedHeight} from '../dist/js/avenue-joins.js';
 registerThreeTestLoader();
 const T=await import('three');
 const {avenues}=await import('../dist/js/avenue-stream.js');
@@ -26,7 +27,8 @@ for(const [id,spec] of Object.entries(report))for(const steps of [50,64]){
       const origin=key.split('_').map(n=>Number(n)*size);
       const frame=[0,0,1,0,0,1];
       const grid=Float32Array.from({length:(steps+5)**2},(_,i)=>4+.57*Math.sin(i/23));
-      const data={size,grid,steps,frame,cells,layers,resolution:320,base:steps===50?.206:.166,origin,atlas:steps===64};
+      const ties=pavingBoundary(d.seams?.[key],size,frame,(x,z)=>4+.16*x/size-.23*z/size,.102);
+      const data={size,grid,steps,frame,cells,layers,resolution:320,base:steps===50?.206:.166,origin,atlas:steps===64,ties};
       const {mask,visibility,buffers}=drawAvenueTile(data);
       for(let i=0;i<mask.length;i++){
         if((mask[i]===0)!==(visibility[i]===0))assert.fail(id+' '+key+' máscara');
@@ -61,6 +63,55 @@ for(const [id,spec] of Object.entries(report))for(const steps of [50,64]){
     }
   });
 }
+test('Los bordes de ambas mallas comparten la rasante frente al monumento',()=>{
+  const ground=(x,z)=>13+.13*x-.027*z;
+  for(const id of ['sagunto','puerto']){
+    const {seams,step:size}=JSON.parse(gunzipSync(plan(id)));
+    const lift=id==='sagunto'?.102:.034;
+    const values=new Map();
+    let contacts=0,duplicate=0;
+    for(const [key,deltas] of Object.entries(seams)){
+      const [x,z]=key.split('_').map(v=>+v*size);
+      const ties=pavingBoundary(deltas,size,[x,z,1,0,0,1],ground,lift);
+      assert(ties.every(Number.isFinite));
+      for(let j=0;j<=size;j++)for(let i=0;i<=size;i++){
+        const w=ties[2*(i+j*(size+1))];if(!w)continue;
+        const h=ground(x+i,z+j);
+        const y=joinedHeight(ties,size,i,j,h+.32);
+        const addr=(x+i)*20000+z+j;
+        if(values.has(addr)){duplicate++;assert.equal(values.get(addr),y);}
+        else values.set(addr,y);
+        if(w===1){
+          assert(Math.abs(y-h-lift)<.00015);
+          assert(Math.abs(joinedHeight(ties,size,i,j,h-.25)-y)<.00015);
+          contacts++;
+        }
+      }
+    }
+    assert.ok(contacts>3000&&duplicate>10,id+' '+contacts+' '+duplicate);
+  }
+});
+test('El ajuste en Tarongers solo recorta la carretera secundaria y no cambia la altura de paso',async()=>{
+  const {atlasRoadMasks}=await import('../dist/js/territory-heritage-roadmask.js');
+  const {noSurface}=await import('../dist/js/territory-heritage-paving.js');
+  const {groundEffectsOf}=await import('../dist/js/territory-ground-effects.js');
+  const heights=new Int16Array(81).fill(noSurface);
+  for(let i=3;i<6;i++)for(let j=2;j<7;j++)heights[i*9+j]=5586;
+  const control=heights.slice(),masks=atlasRoadMasks(),mat=new T.MeshStandardMaterial();
+  masks.apply(mat);
+  const {uniforms,packedMask}=groundEffectsOf(mat).paving;
+  const grid={heights,width:9,height:9,metres:.32,left:3300,top:-710};
+  masks.update([{pavement:grid,contextStats:{id:'plaza-mayor'}}]);
+  const img=uniforms.atlasPaving0.value.image,packed=packedMask().map.value.image;
+  for(const [i,v]of [[4,255],[3,128],[2,64],[1,0]]){
+    assert.equal(img.data[i*9+4],v);
+    assert.equal(packed.data[i*packed.width+4],v);
+  }
+  assert.deepEqual(grid.heights,control);
+  masks.update([{pavement:{...grid},contextStats:{id:'castle'}}]);
+  assert.equal(uniforms.atlasPaving0.value.image.data[2*9+4],0);
+  masks.dispose();mat.dispose();
+});
 test('Las plazas compartidas con el Simulador dejan pasar peatones y vehículos',()=>{
   const slots=[];
   for(const id of Object.keys(report)){

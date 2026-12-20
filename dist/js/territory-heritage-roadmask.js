@@ -3,8 +3,9 @@ import {noSurface} from './territory-heritage-paving.js';
 import {describeGroundEffect} from './territory-ground-effects.js';
 
 export const maxLocalHeritage=4;
-// Each image covers exactly one active surveyed pavement, including its gaps.
+// Each image covers one active surveyed pavement, including its gaps.
 // An evicted place yields its sampler immediately. No whole OSM way is removed.
+const joinedStreets=new Set(['plaza-mayor','santa-maria','domus','juderia','salvador','portic','berenguer','gerencia','sanatorio','barrio','economato','begona','talleres','museo-industrial']);
 export function atlasRoadMasks(){
  function texture(data,w,h){
   const t=new T.DataTexture(data,w,h,T.RedFormat);t.minFilter=t.magFilter=T.NearestFilter;t.needsUpdate=true;return t;
@@ -45,8 +46,22 @@ export function atlasRoadMasks(){
    const grid=grids[i];if(!grid){uniforms[n].value=blank;continue;}
    if(!cache.has(grid)){
     const {heights,width,height}=grid,mask=new Uint8Array(heights.length);
+    const item=items.find(m=>m.pavement===grid);
+    const join=grid.metres<=.39&&joinedStreets.has(item?.contextStats?.id);
     for(let row=0;row<height;row++)for(let col=0;col<width;col++){
-     const j=row*width+col;if(heights[j]===noSurface)continue;
+     const j=row*width+col;
+     if(heights[j]===noSurface){
+       // Two independent nearest-sampled masks can leave a narrow stripe
+       // of the old, higher road exposed. Feather only the generic road
+       // outside a long edge. Never extend the walk grid or cut terrain.
+       if(join&&row>0&&col>0&&row<height-1&&col<width-1){
+         const x=heights[j-1]!==noSurface||heights[j+1]!==noSurface;
+         const z=heights[j-width]!==noSurface||heights[j+width]!==noSurface;
+         if((x||z)&&(heights[j-1-width]!==noSurface||heights[j+1-width]!==noSurface||
+            heights[j-1+width]!==noSurface||heights[j+1+width]!==noSurface))mask[j]=64;
+       }
+       continue;
+     }
      // Keep the photographic terrain beneath the outer texel of every edge.
      // A raster edge can protrude up to half a cell beyond the true triangle.
      mask[j]=row&&col&&row<height-1&&col<width-1&&

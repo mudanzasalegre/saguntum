@@ -43,3 +43,56 @@ for(const [name,heightAt] of [['plano',()=>41],['pendiente',ground]]){
   }
  });
 }
+
+const {cavallersFront,emitCavallers,cavallersOverhangs}=await import('../dist/js/sagunto-cavallers.js');
+const {buildBuildingBatch}=await import('../dist/js/territory-building-geometry.js');
+const territory=JSON.parse(readFileSync('dist/assets/territory/b/6_-2.json')).buildings;
+for(const view of ['atlas','territory'])test(view+' · Capellà Pallarés y sus dos vecinas conservan una sola fachada',()=>{
+  const counts=[];
+  for(const b of view==='atlas'?data.buildings:territory){
+    const sample=view==='atlas'?b.coordinates:b.rings[0];
+    const edges=sample.map((_,i)=>cavallersFront(b.id,i,view)).filter(Boolean);
+    if(!edges.length)continue;
+    const ring=view==='atlas'?sample.map(p=>project(...p)):sample;
+    const position=u=>[u.x??u[0],u.z??u[1]];
+    assert.equal(edges.filter(e=>e.owner).length,1);
+    const owner=edges.find(e=>e.owner);
+    assert.equal(edges.length,owner.chain.length-1);
+    const chain=owner.chain.map(i=>position(ring[i]));
+    for(let i=1;i<chain.length;i++)assert(chain[i][0]>chain[i-1][0]);
+    const pos=chain[0][0],length=chain.at(-1)[0]-pos;
+    const floor=(x,z)=>55+.028*(x-pos);
+    let faces=0;
+    for(const entry of edges){
+      const built=emitCavallers(entry,ring,floor,()=>67,(quad,tint,glazing)=>{
+        assert.equal(quad.length,4);
+        for(const [x,y,z]of quad){
+          assert(y>=51&&y<67.51&&x>=pos-.09&&x<=pos+length+.09);
+          assert(Number.isFinite(z));
+        }
+        // No cap or cornice may cut across a bend in the mapped wall.
+        const lo=Math.min(...quad.map(p=>p[0])),hi=Math.max(...quad.map(p=>p[0]));
+        if(hi-lo>2.65)for(const [x] of chain){
+          assert(x<=lo+.1||x>=hi-.1,'Cornisa fuera del plano en '+entry.number);
+        }
+        assert(/^#[0-9a-f]{6}$/.test(tint));
+        if(glazing!=null)assert(glazing>=0&&glazing<1000);
+        faces++;
+      });
+      if(entry.owner){
+        assert.equal(faces,built.faces);
+        counts.push([built.number,built.doors,built.bars,built.balconies,built.arches]);
+      }else assert.equal(built,undefined);
+    }
+    assert.ok(faces>200&&faces<4300,faces+' caras en Cavallers '+owner.number);
+    if(view==='territory')for(const fine of [false,true]){
+      const batch=buildBuildingBatch([b],null,floor,{fine});
+      for(let i=0;i<ring.length;i++)if(cavallersFront(b.id,i,view)){
+        assert(!batch.rows[0].outerEdges[i]&&/^s+$/.test(batch.rows[0].edgeKinds[i]));
+      }
+      assert.ok(batch.position.every(Number.isFinite));
+    }
+  }
+  assert.deepEqual(counts.sort((a,b)=>a[0]-b[0]),[[12,1,4,3,14],[14,1,1,0,0],[16,1,3,4,0]]);
+  assert.equal(territory.filter(b=>cavallersOverhangs.has(b.id)).length,2);
+});

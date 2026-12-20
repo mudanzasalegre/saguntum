@@ -75,6 +75,7 @@ NAMES = {
     'Avinguda del País Valencià': 'pais', 'Avinguda Doctor Palos': 'palos',
     'Avinguda dels Sants de la Pedra': 'sants', 'Avinguda Sants de la Pedra': 'sants',
     'Carrer de Gilet': 'gilet', 'Carrer Major': 'major', 'Carrer dels Cavallers': 'major',
+    'Carrer Gilet': 'gilet', 'Carrer José Lerma': 'major',
     'Avinguda de Palmosa': 'palmosa', 'Avinguda Agermanats': 'palmosa',
     'Avinguda de Montiber': 'palmosa', 'Avinguda de les Moreries': 'moreries',
     "Avinguda del Nou d'Octubre": 'nou', 'Avinguda del Camp de Morvedre': 'camp',
@@ -144,7 +145,7 @@ def protected():
             faces += [STUDY['polygon'](s) for s in data.get(group, []) if isinstance(s, dict)]
         shape = union(faces)
         if not shape.is_empty:
-            groups.append(sh.transform(shape.simplify(.05), to_metres))
+            groups.append(sh.transform(shape.simplify(.014), to_metres))
     # Include the extended aprons that close gaps between those plans and
     # their neighbours. A patch with two owners can flicker on the incline.
     path = (ASSETS.parent/'js/quarter-footways.js').as_uri()
@@ -162,7 +163,9 @@ def protected():
     groups += [Polygon(cell) for cell in json.loads(cells.split('streetCells=')[1].strip().rstrip(';'))]
     # The civic square, Ciudad Dormida and the hardscape of Sant Jordi.
     groups += [Polygon([(8019,888),(8214,942),(8198,999),(8003,944)])]
-    return clean(union(groups).buffer(.07, quad_segs=2).simplify(.05))
+    # Leave about one centimetre of stone under the adjacent plan. Its edge
+    # is the registration line for the vertical join below.
+    return clean(union(groups).buffer(-.014, quad_segs=3).simplify(.012))
 
 
 @dataclass
@@ -744,7 +747,7 @@ class Furniture:
             length = row.line.length
             if length<3 or row.style == 'circle':
                 continue
-            if row.style in ('major','cami','cigne','horts','pais','alts'):
+            if row.style in ('major','cami','cigne','horts','pais','alts') and not cavallers.platform(row):
                 for s in (-1,1):
                     for t in np.arange(1.74,length-.36,3.55 if row.style in ('major','cami','cigne') else 9.84):
                         if row.style not in ('cami','major','cigne') and not self.crossings.intersects(Point(*row.coords(t)[:2]).buffer(7.5)):
@@ -894,6 +897,53 @@ def pack_surfaces(rows, axes, layers, items):
     return dict(schema=1,step=STEP,layers=names,items=symbols,tiles=tiles)
 
 
+def register_joins(data,plans,layers,region):
+    """Only sample the few metres where the two systems meet.
+
+    Influence at whole-metre nodes is shared across tile boundaries and
+    independent of the coarse/fine terrain grid. Elevations come from the
+    active viewer, not a separately baked version of the terrain.
+    """
+    if region=='almarda':
+        return
+    def pieces():
+        for key in ('sett','granite','rodeno','header','asphalt','kerb','slab','cream','apricot','ashlar','ramp'):
+            if key in layers:
+                yield from polygons(layers[key])
+    area=plans.boundary
+    sh.prepare(area)
+    edges=[shape for shape in pieces() if sh.intersects(area,shape)]
+    line=area.intersection(union(edges).buffer(.09,quad_segs=2))
+    if line.is_empty:
+        return
+    points=sh.get_coordinates(line.segmentize(.36))
+    near=np.unique(np.rint(points).astype(int),axis=0)
+    dx,dz=np.meshgrid(np.arange(-5,6),np.arange(-5,6))
+    nodes=np.unique((near[:,None,:]+np.stack([dx,dz],axis=-1).reshape(1,-1,2)).reshape(-1,2),axis=0)
+    # Query the short segments instead of measuring against every plot.
+    segments=sh.get_parts(line)
+    tree=sh.STRtree(segments)
+    ix,ds=tree.query_nearest(sh.points(nodes),max_distance=4.5,return_distance=True,all_matches=False)
+    weight=np.clip((4.5-ds)/3,0,1)
+    table=defaultdict(list)
+    for (x,z),w in zip(nodes[ix[0]],np.rint(weight*weight*(3-2*weight)*255).astype(int)):
+        if not w:
+            continue
+        x,z=int(x),int(z)
+        for a in range((x-1)//STEP,x//STEP+1):
+            for b in range((z-1)//STEP,z//STEP+1):
+                key=f'{a}_{b}'
+                if key not in data['tiles']:
+                    continue
+                k=x-a*STEP+(z-b*STEP)*(STEP+1)
+                table[key].append(k*256+int(w))
+    data['seams']={}
+    for k,values in sorted(table.items()):
+        entries=sorted(values)
+        data['seams'][k]=[i-j for i,j in zip(entries,[0]+entries)]
+    print(region, 'joints', round(line.length,2), 'm', sum(map(len,table.values())), 'nodes')
+
+
 def survey(region, area, roads, objects, terrain, plans):
     rows = [s for r in roads if (s := section(r,area))]
     touched = {r.road['id'] for r in rows}
@@ -922,7 +972,7 @@ def survey(region, area, roads, objects, terrain, plans):
         fixture.fornas()
     margins(fixture,rows,local,walls,plans,rect)
     if region=='sagunto':
-        cavallers.edging(layers,items,clean)
+        cavallers.edging(layers,items,clean,rows,union)
     if region=='almarda':
         corner_furniture(items)
         marsh(layers,items,local,plans,blocks,clean,union)
@@ -933,6 +983,7 @@ def survey(region, area, roads, objects, terrain, plans):
         assert not g.intersects(plans) or g.intersection(plans).area < max(.27,g.area*.002), (k,g.intersection(plans).area)
         assert not g.intersects(blocks) or g.intersection(blocks).area < max(.27,g.area*.002), (k,g.intersection(blocks).area)
     data = pack_surfaces(rows,axes,layers,items)
+    register_joins(data,plans,layers,region)
     baths = pack_water(region,data["tiles"],layers,items,STEP)
     payload = gzip.compress(json.dumps(data,separators=(',',':')).encode(),compresslevel=9,mtime=0)
     (DEST/(region+'.bin')).write_bytes(payload)

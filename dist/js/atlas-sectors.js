@@ -50,7 +50,7 @@ const views=[
   ['sagunto','valencia','Carrer de València','La vía de entrada desde el sur se estrecha al aproximarse al Raval. Desde arriba se distingue la playa de vías.',[3832,-261.3,4,-10.7,20.2,3.5,60]],
   ['sagunto','pais-valencia','Avinguda del País Valencià','El eje de la estación tiene dos calzadas. Fíjate en las diferencias entre el frente de viviendas y el lado del ferrocarril.',[4088.3,-631,5.1,5.93,-20.4,3.04,59]],
   ['sagunto','sants-pedra','Sants de la Pedra','Las casas solo ocupan una orilla de la avenida. Al otro lado, el paseo sigue el cauce y conecta con el puente.',[3567,-1019.1,3.9,27,8.8,3.7,61]],
-  ['sagunto','cavallers','Carrer dels Cavallers','Los muros de piedra y los balcones enmarcan la subida por el casco antiguo. Sigue el quiebro del trazado junto a la plaza.',[3286.1,-705.36,2.35,13,0.4,2.28,64]],
+  ['sagunto','cavallers','Carrer dels Cavallers','Busca los arcos de Capellà Pallarés frente a los ventanales de la plaza. El granito marca el centro de la calle y el rodeno llega hasta las puertas.',[3286.1,-705.36,2.35,13,0.4,2.28,64]],
   ['sagunto','palmosa','Avinguda de Palmosa','En la orilla norte del Palancia hay patios más amplios y calles que se abren a parcelas sin edificar.',[3845.7,-1370.4,4.1,27,13.1,5,60]],
   ['puerto','nou-octubre','Avinguda del Nou d’Octubre','El eje del Puerto atraviesa barrios de distinta altura. Mira los chaflanes y la continuidad de los locales a ras de calle.',[8007.4,1167.2,5,-20.3,-13.1,3,61]],
   ['puerto','camp-morvedre','Camp de Morvedre','Los doce arcos del Fornàs escalonan la entrada a la tribuna. Al subir se distinguen los graderíos, el césped y el paso hacia Sagasta.',[8675.32,1104.32,4.72,-18.755,.85,2.62,58],[8705.54,1062.17,2,-61,106,166,49]],

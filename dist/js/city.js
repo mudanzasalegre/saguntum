@@ -47,6 +47,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import {roofCourse} from './roof-finish.js';
 import {saguntoPart,drawSaguntoRoof,detailsOnEdge,saguntoJoineryMaterial} from './sagunto-fachadas.js';
 import {majorFront,emitMajorFront} from './sagunto-major-elevations.js';
+import {cavallersFront,emitCavallers} from './sagunto-cavallers.js';
 import { roadWidth,metricCell } from './urban-surface.js';
 import {asphaltTexture} from './sagunto-doctor-palos-crossing.js';
 import {THEATRE_REAR_ROAD,theatreRearRoadCoverage} from './theatre-rear-road.js';
@@ -247,7 +248,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
   roofBuffer.repeat=2.6;flatRoofBuffer.repeat=2;
   const reserve=()=>({walls:buffers(128),roof:buffers(128),trim:buffers(128)});
   const era=marjalEraReserve&&data.title==='Marjal dels Moros'?reserve():null,senillar=era?reserve():null;
-  const brickWalls=buffers(),joinery=buffers(),surveyedFronts=buffers(),santaAnnaFronts=buffers(),cristReiFronts=buffers(),giletFronts=buffers(),sector21Fronts=buffers(),escolaSolar=buffers();
+  const brickWalls=buffers(),joinery=buffers(),cavallersWalls=buffers(),surveyedFronts=buffers(),santaAnnaFronts=buffers(),cristReiFronts=buffers(),giletFronts=buffers(),sector21Fronts=buffers(),escolaSolar=buffers();
   const balconyLimit=typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matches?420:2400;
   const fabricStats={parts:0,years:0,streetEdges:0,sharedEdges:0,courtEdges:0,openings:0,portals:0,balconies:0,lidarRoofProfiles:0,interpretedPitches:0};
   const facadeColors=['#ddc7a3','#f0dfc4','#d5b789','#ede0c9','#cdb894','#e0c6a6','#e8d2b0','#d0c4b2'];
@@ -413,6 +414,12 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
           for(let j=1;j<cuts.length;j++)wallSpan(cuts[j-1],cuts[j]);
         }else if(da*db<0){const split=da/(da-db);wallSpan(0,split);wallSpan(split,1);}else wallSpan(0,1);
         if(drawnCrist||drawnGilet||drawnCasa)continue;
+        const cavallers=ring===p&&cavallersFront(b.id,i);
+        if(cavallers){
+          emitCavallers(cavallers,p,heightAt,(x,z)=>shapedRoof?shapedRoof.at([x,z]):roofY,
+            (vertices,tint)=>quad(cavallersWalls,...vertices,color(tint)));
+          continue;
+        }
         const front=ring===p&&majorFront(b.id,i);
         if(front){
           emitMajorFront(front,b.id,p,ringSign,heightAt,(x,z)=>shapedRoof?shapedRoof.at([x,z]):roofY,
@@ -545,6 +552,11 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
   if(sector21Fronts.p.length){
     const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.89,side:THREE.DoubleSide});
     const front=meshFrom(sector21Fronts,material,'Sector 21 · fachadas documentadas');
+    applyContextFinish(front,contextFinish,undefined,false,false,'context_plaster');buildings.add(front);
+  }
+  if(cavallersWalls.p.length){
+    const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.813,side:THREE.DoubleSide});
+    const front=meshFrom(cavallersWalls,material,'Cavallers · Capellà Pallarés y fachadas vecinas');
     applyContextFinish(front,contextFinish,undefined,false,false,'context_plaster');buildings.add(front);
   }
   if(surveyedFronts.p.length){

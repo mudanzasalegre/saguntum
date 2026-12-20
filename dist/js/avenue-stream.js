@@ -2,6 +2,7 @@ import * as T from 'three';
 import {decodeAtlasPayload} from './atlas-runtime-json.js';
 import {pavingTexture} from './street-materials.js';
 import {avenueFurniture} from './avenue-furniture.js';
+import {pavingBoundary,joinedHeight} from './avenue-joins.js';
 
 import {basinColliders,registerBasins,rippleMap,ditchMask} from './courtyard-water.js';
 import {touchesFootprint} from './territory-collision.js';
@@ -99,10 +100,11 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
     if(!valid)return;
     const [cells,,water]=plan.tiles[key];
     const basins=registerBasins(water,x,z,projectUtm,heightAt,inside);
-    return {size,basins,grid,steps,frame,cells,layers:plan.layers,resolution:res,atlas,base:atlas?.166:.206,origin:[x,z]};
+    const ties=pavingBoundary(plan.seams?.[key],size,frame,heightAt,region==='sagunto'?.102:.034);
+    return {size,basins,ties,grid,steps,frame,cells,layers:plan.layers,resolution:res,atlas,base:atlas?.166:.206,origin:[x,z]};
   }
 
-  function install({key,i,j,basins},result){
+  function install({key,i,j,basins,ties},result){
     const group=new T.Group();
     group.name='Viario · '+key;
     let triangles=0;
@@ -125,7 +127,7 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
       items.push({kind:plan.items[type],x,z,a:a*.001,px:p.x,pz:p.z});
     }
     const {grid,steps,visibility,mask}=result;
-    const tile={i,j,grid,steps,visibility,mask,group,triangles,items,water:basinColliders(basins,i*size,j*size)};
+    const tile={i,j,grid,steps,ties,visibility,mask,group,triangles,items,water:basinColliders(basins,i*size,j*size)};
     live.set(key,tile);geometry.add(group);
     stats.triangles+=triangles;
   }
@@ -145,13 +147,15 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
     image.needsUpdate=true;projection.mask.value=image;
     stats.tiles=live.size;stats.revision++;
   }
-  function gradeAt(x,z,px,pz){
+  function gradeAt(x,z,px,pz,rise=0){
     const i=Math.floor(x/size),j=Math.floor(z/size),tile=live.get(i+'_'+j);
     if(!tile)return heightAt(px,pz);
     const {grid,steps}=tile,w=steps+1;
     const u=(x/size-i)*steps,v=(z/size-j)*steps,a=Math.floor(u),b=Math.floor(v),p=b*w+a;
     const s=u-a,t=v-b,h=grid[p],k=grid[p+w+1];
-    return t>=s?h+(k-grid[p+w])*s+(grid[p+w]-h)*t:h+(grid[p+1]-h)*s+(k-grid[p+1])*t;
+    const y=t>=s?h+(k-grid[p+w])*s+(grid[p+w]-h)*t:h+(grid[p+1]-h)*s+(k-grid[p+1])*t;
+    const base=atlas?.166:.206;
+    return joinedHeight(tile.ties,size,x-i*size,z-j*size,y+base+rise)-base;
   }
   function covers(x,z){
     const i=Math.floor(x/size),j=Math.floor(z/size),tile=live.get(i+'_'+j);
@@ -161,7 +165,7 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
   }
   function lift(x,z){
     const hit=covers(x,z);
-    return hit?gradeAt(x,z,x,z)-heightAt(x,z)+(hit-100)*.001+.006:0;
+    return hit?gradeAt(x,z,x,z,(hit-100)*.001)-heightAt(x,z)+.006:0;
   }
   function collides(x,z,radius,feetY){
     if(furnishing.collides(x,z,radius,feetY))return true;
@@ -238,6 +242,7 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
       const job=currentJob=queue.shift(),epoch=version;
       const data=build(job.i*size,job.j*size,job.key);
       job.basins=data?.basins||[];
+      job.ties=data?.ties;
       const complete=item=>{if(version===epoch)nextTile={job,item};};
       if(data)worker.run(data,complete,error=>{failed.add(job.key);fail(error);complete(null);});
       else complete(null);

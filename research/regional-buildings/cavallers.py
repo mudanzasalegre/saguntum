@@ -2,7 +2,7 @@
 2025 ICV flight. Local distance along the wall and offset into the street.
 """
 from math import atan2, cos, sin, pi
-from shapely.geometry import Polygon
+from shapely.geometry import Polygon, Point
 
 A = atan2(-3.12,28.98)
 C,S = cos(A),sin(A)
@@ -27,7 +27,11 @@ def roadway():
         (31.22,4.15),(25.41,4.59),(6.28,5.08),(3.36,5.411),(.45,5.622)]])
 
 
-def edging(layers,items,clean):
+def platform(row):
+    return row.road['osm'] in (22922650,1365045257,162957593)
+
+
+def edging(layers,items,clean,rows,union):
     def keep(row):
         k,x,z,a=row
         if not (3271<x<3322 and -716<z<-692):
@@ -47,5 +51,28 @@ def edging(layers,items,clean):
         add('light-lantern',u,.021,A-pi/2)
     for u in (5.17,24.71):
         add('drain',u,.805,A)
-    layers['joint']=clean(layers['joint'].difference(verge(-1.75,30.23,.03,4.29)))
-    layers['brickStripe']=clean(layers['brickStripe'].union(verge(1.47,28.75,.655,.837).intersection(layers['sett'])))
+    # November 2025 completion photographs and the 2024 municipal works
+    # specification. The 2022 panorama predates the new single level. Split
+    # the existing modelled surface into three flush bands. Do not cover
+    # the paving that is already cut to the church portals and steps.
+    street=[r for r in rows if platform(r)]
+    area=clean(union([r.cover(r.total+.03) for r in street]+[verge(-.9,30.1,0,6.41)]))
+    pieces=[]
+    for key in ('kerb','ramp','cream','slab','sett','asphalt'):
+        pieces.append(layers[key].intersection(area))
+        layers[key]=clean(layers[key].difference(area))
+    whole=clean(union(pieces))
+    central=union(r.cover(.684) for r in street)
+    core=union(r.cover(.564) for r in street)
+    layers['granite']=clean(whole.intersection(core))
+    layers['header']=clean(whole.intersection(central).difference(core))
+    layers['rodeno']=clean(whole.difference(central))
+    for key in ('joint','brickStripe'):
+        layers[key]=clean(layers[key].difference(area))
+    for r in street:
+        t=6.9
+        while t<r.line.length-1.6:
+            x,z,a=r.coords(t,.138)
+            if whole.covers(Point(x,z).buffer(.39)):
+                items.append(('cover',x,z,a))
+            t+=27.5

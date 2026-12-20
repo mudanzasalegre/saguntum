@@ -7,7 +7,7 @@ import {pavingTexture} from './street-materials.js';
 // A strip is a subdivision of the actual pavement, never another plane above it.
 const profiles={
  'santa-maria-cavallers':[/Caballeros|Cavallers/,[
-  [1.71,'asphalt','#666868'],[1.94,'slate','#a1604c'],[2.04,'slate','#bdab92'],[Infinity,'paving','#c6bdab']]],
+  [.564,'sett','#939397'],[.684,'slate','#797778'],[Infinity,'sett','#a38d83']]],
  'berenguer-entorno':[/Escuela|Escola/,[
   [.115,'slate','#544e48'],[1.24,'sett','#aaa194'],[1.43,'slate','#aa6e56'],[Infinity,'sett','#b8ac99']]],
  'salvador-entorno':[/Valencia|València/,[

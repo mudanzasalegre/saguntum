@@ -94,7 +94,7 @@ export function avenueFurniture({parent,heightAt,projectUtm,compact,atlas,gradeA
       const yaw=Math.atan2(pz-q.z,q.x-px),seed=wrapped(x,z),rand=(seed%279)/279;
       const street=gradeAt(x,z,px,pz)+grade;
       if(!Number.isFinite(street))continue;
-      let y=street+.097,scale=1,tint='#ffffff',az=yaw,tilt=0,sy=1,sz=1;
+      let y=gradeAt(x,z,px,pz,.097)+grade,scale=1,tint='#ffffff',az=yaw,tilt=0,sy=1,sz=1;
       if(island[kind]){
         y=street+.061;
         if(kind==='pollard'||kind==='fan'||kind==='dwarf'){

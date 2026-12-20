@@ -14,6 +14,7 @@ import {escolaFront,emitEscolaFront} from './sagunto-darrere-escola-fronts.js';
 import {cristReiFront,emitCristReiFront} from './sagunto-crist-rei-fronts.js';
 import {santaAnnaTerritoryFront,santaAnnaAisle,emitSantaAnnaFront} from './sagunto-santa-anna.js';
 import {majorFront,emitMajorFront} from './sagunto-major-elevations.js';
+import {cavallersFront,emitCavallers} from './sagunto-cavallers.js';
 import {Color} from '../assets/vendor/three.core.js';
 import {insideRing} from './territory-coordinates.js';
 import {buildingStyle,baysOn,edgeSeed,facadeBays} from './territory-building-style.js';
@@ -172,6 +173,18 @@ export function buildBuildingBatch(buildings,profiles,heightAt,{overview=false,f
             study.fronts++;study.doors+=result.doors;study.windows+=result.windows;
           }
           classes='s';
+        }
+        const cavallers=!atlas&&!overview&&ri===0&&cavallersFront(b.id,i,'territory');
+        if(cavallers){
+          classes='s';
+          emitCavallers(cavallers,outer,heightAt,(x,z)=>cover.at([x,z]),(points,tint,glazing)=>{
+            const start=positions.length/3,colour=new Color(tint);
+            for(const [px,py,pz] of points){
+              vertex(px,py,pz,0,0,(px-a[0])*dx/len+(pz-a[1])*dz/len,py-floor,colour,0,
+                glazing==null?-4:-5,glazing??style.seed);
+            }
+            indices.push(start,start+1,start+2,start,start+2,start+3);
+          });
         }
         const front=!atlas&&ri===0&&majorFront(b.id,i,'territory');
         if(front){
