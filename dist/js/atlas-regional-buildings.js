@@ -126,7 +126,7 @@ function followCamera(group,live,compact){
   let update;
   return (eye,target,clearance)=>{
     if(!group.visible||!update&&clearance>=200)return;
-    update??=nearFacades(group);
+    update??=nearFacades(group,atlasToUtm);
     const view={x:eye.x,z:eye.z,dx:target.x-eye.x,dz:target.z-eye.z};
     return update(eye.x,eye.z,clearance,compact?1:2,live,always,0,view);
   };

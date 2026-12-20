@@ -5,6 +5,9 @@ import {baysOn,balconyBay,edgeSeed,joineryTone,openingBounds} from './territory-
 import {architectureScans} from './territory-building-material.js';
 import {registerUrbanMaterial} from './territory-urban-material-record.js';
 import {realismUniforms} from './territory-realism.js';
+import {locateStreet} from './frontage-street.js';
+import {smallFittings} from './frontage-hardware.js';
+import {balconyFittings,groundLevel,upperFittings} from './frontage-details.js';
 import {detailPalette,regionalFittings} from './territory-regional-detail.js';
 
 function detailMaterial(){
@@ -72,13 +75,14 @@ function detailMaterial(){
 
 // Cast real balcony shadows only near the viewer. The return to the flat joinery
 // uses the same bay, floor and sill dimensions as the shader.
-export function nearFacades(group){
+export function nearFacades(group,project){
   const compact=matchMedia('(pointer: coarse)').matches||(navigator.deviceMemory||8)<=4;
   const max=compact?4500:11520,frame=new T.Object3D();
-  const parts=new T.InstancedMesh(new T.BoxGeometry(),detailMaterial(),max);
+  const extra=compact?1130:2180,capacity=max+extra;
+  const parts=new T.InstancedMesh(new T.BoxGeometry(),detailMaterial(),capacity);
   // A single unpadded byte is not a WebGPU vertex format. Keep the live buffer
   // shared with the tile updater on both backends.
-  const finishes=new T.InstancedBufferAttribute(new Float32Array(max),1);
+  const finishes=new T.InstancedBufferAttribute(new Float32Array(capacity),1);
   finishes.setUsage(T.DynamicDrawUsage);parts.geometry.setAttribute('facadeFinish',finishes);
   parts.setColorAt(0,new T.Color(0xffffff));
   parts.instanceColor.setUsage(T.DynamicDrawUsage);
@@ -93,19 +97,25 @@ export function nearFacades(group){
   let lastKey='',count=0,limit=max;
   const finishCode=new Map([[lime,0],[edge,0],[concrete,1],[apron,1],[iron,2],[shutter,2],[louvre,2],
     [zinc,3],[blindHem,3],[awning,4],[bamboo,4],[blindIvory,4],[blindSlate,4]]);
-  const palette=detailPalette(finishCode);
+  const palette=detailPalette(finishCode),hardware=smallFittings(group,compact);
+  let tail=capacity;
   function piece(x,y,z,yaw,w,h,d,color,tilt=0){
     if(count>=limit)return;
+    assign(count++,x,y,z,yaw,w,h,d,color,tilt);
+  }
+  function assign(index,x,y,z,yaw,w,h,d,color,tilt){
     frame.position.set(x,y,z);frame.rotation.set(0,yaw,0,'YXZ');frame.rotation.x=tilt;
     frame.scale.set(w,h,d);frame.updateMatrix();
-    finishes.setX(count,finishCode.get(color));parts.setMatrixAt(count,frame.matrix);parts.setColorAt(count++,color);
+    finishes.setX(index,finishCode.get(color));parts.setMatrixAt(index,frame.matrix);parts.setColorAt(index,color);
   }
   return function update(x,z,range,budget,live,visible,version,view=null){
     const changed=parts.visible!==(range<200);
-    parts.visible=range<200;
+    hardware.root.visible=parts.visible=range<200;
     if(!parts.visible)return changed&&parts.count>0;
     const key=[Math.floor(x/9),Math.floor(z/9),budget,range<70,viewBucket(view),[...live.keys()].join('/'),version].join('|');
     if(key===lastKey)return changed&&parts.count>0;
+    const locate=locateStreet(x,z,project);
+    hardware.reset();tail=capacity;
     lastKey=key;count=0;limit=Math.min(max,[2500,6500,11520][budget]);
     const reach=[38,72,116][budget],yardReach=[55,128,165][budget],rows=[];
     const intersects=([l,t,k,b])=>k>=x-yardReach-8&&l<=x+yardReach+8&&b>=z-yardReach-8&&t<=z+yardReach+8;
@@ -160,6 +170,19 @@ export function nearFacades(group){
             box:(u,y,v,w,h,d,c,tilt)=>at(px,y,pz,u,v,w,h,d,c,tilt)
           });
           if(kind==='c')continue;
+          // Keep the entire old rail and reveal budget. Optional detail uses the
+          // upper end of the buffer, so it can never displace a balcony or portal.
+          let decor;
+          if(distance<39&&r.style!==3&&r.type!=='ciudadDormida'&&(kind==='f'||kind==='p')){
+            const box=(u,y,v,w,h,d,c,tilt=0)=>{
+              if(tail<=max)return;
+              assign(--tail,px+tx*u+nx*v,y,pz+tz*u+nz*v,yaw,w,h,d,c,tilt);
+            };
+            const put=(id,u,y,v,w,h,d)=>hardware.place(id,px+tx*u+nx*v,y,pz+tz*u+nz*v,yaw+(sign>0?Math.PI:0),w,h,d);
+            const axis=locate(px,pz,nx,nz);
+            decor={row:r,kind,j,seed,width:bayWidth,base:localGround,top:topAtBay,distance,sign,p:palette,free,box,put,axis};
+            groundLevel(decor);
+          }
           if(kind==='p'&&distance<30&&r.style!==3){
             const [l,u,s,b]=openingBounds(r.style,2),span=r.floor+r.storey-localGround,groundSill=localGround+s*span;
             const width=(u-l)*bayWidth,top=localGround+b*span;
@@ -211,6 +234,7 @@ export function nearFacades(group){
               if(r.seed%3===0)at(px,head+.085,pz,0,.10,bayWidth*.46+.25,.06,.21,stone);
             }
             if(!balcony){
+              if(decor)upperFittings({...decor,level,y,shadeTone});
               if(distance<42)at(px,y,pz,0,.07,width,.083,.16,stone);
               if(historic&&distance<22&&shadeTone>.64){
                 const shutterWidth=bayWidth*.195,sy=r.floor+(level+.565)*r.storey,sh=r.storey*.536;
@@ -246,6 +270,7 @@ export function nearFacades(group){
               const baseRail=!historic&&r.seed%3===1?.6:.0;
               at(px,y+(h+baseRail)*.51,pz,offset,rim,.027,h-baseRail-.05,.036,rail);
             }
+            if(decor&&count<limit)balconyFittings({...decor,level,w,depth,h,y,rail,historic,solid:!historic&&r.seed%3===1});
             if(!historic&&!promenade&&distance<36&&(seed+j*7+level)%11===0){
               const top=r.floor+(level+.83)*r.storey,projection=.86;
               // The canopy pitches away from the wall, with a shallow hanging valance.
@@ -256,14 +281,16 @@ export function nearFacades(group){
         }
       }
     }
+    hardware.flush();
     const previous=parts.count;
-    parts.count=count;
+    parts.count=count+capacity-tail;
     for(const attribute of [parts.instanceMatrix,parts.instanceColor,finishes]){
-      if(!attribute||!count)continue;
+      if(!attribute||!parts.count)continue;
+      if(tail<capacity)attribute.array.copyWithin(count*attribute.itemSize,tail*attribute.itemSize);
       attribute.clearUpdateRanges();
-      attribute.addUpdateRange(0,count*attribute.itemSize);
+      attribute.addUpdateRange(0,parts.count*attribute.itemSize);
       attribute.needsUpdate=true;
     }
-    return previous>0||count>0;
+    return previous>0||parts.count>0;
   };
 }

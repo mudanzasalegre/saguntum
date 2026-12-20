@@ -10,6 +10,7 @@ export function detailPalette(finishes){
   };
   return {
     render:tone('#e7dec9',0),skirt:tone('#ac9a7d',0),tile:tone('#b27150',1),
+    brass:tone('#a58753',3),
     steel:tone('#788687',3),blue:tone('#405c67',2),timber:tone('#6d6953',2),
     flashing:tone('#a6b0ac',3),cement:tone('#888a84',0),dark:tone('#405258',3),
     chalk:tone('#e9e7da',2),canvas:tone('#e3d9ba',4),
