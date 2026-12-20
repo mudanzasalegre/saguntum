@@ -126,11 +126,15 @@ async function loadOpeningAnchors(){
  return openingRequest;
 }
 export async function loadHeritageCatalog(project,options){
- const [registry,anchors]=await Promise.all([loadAtlasVisitRegistry(options),loadOpeningAnchors()]);
- const {inventories,entries,issues}=registry;
- const [lists,area]=await Promise.all([
-  Promise.all(Object.values(inventories).flat().map(name=>documentData(name))),documentData('historic-context')
+ // Both readers share the same cached manifest. Inventory rows must not wait
+ // for the editorial guides to finish downloading before they can start.
+ const registryRequest=loadAtlasVisitRegistry(options);
+ const listsRequest=documentData('atlas-visits').then(({inventories})=>
+  Promise.all(Object.values(inventories).flat().map(name=>documentData(name))));
+ const [registry,anchors,lists,area]=await Promise.all([
+  registryRequest,loadOpeningAnchors(),listsRequest,documentData('historic-context')
  ]);
+ const {entries,issues}=registry;
  const records=Object.fromEntries(lists.flatMap(list=>list.sites).map(record=>[record.id,record]));
  records.castle=anchors.castle;
  records.theatre=anchors.theatre;

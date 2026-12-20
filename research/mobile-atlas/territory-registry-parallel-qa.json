@@ -1,0 +1,382 @@
+{
+  "base": "2d37f6cd438108071b33dbb5cd6ea7560a9db846",
+  "test": "375 × 664 DPR 3, WebKit desktop; two exact fixtures with deliberate delay 600 ms",
+  "cases": [
+    {
+      "mode": "2d",
+      "tag": "atlas-base-clear",
+      "selected": "santa-maria",
+      "stop": "santa-maria-portada-norte",
+      "issues": [],
+      "overlapMs": null,
+      "jsonSeenBeforeReading": 22,
+      "prerequisites": {
+        "assets/data/ayuntamiento-catalog.json": {
+          "start": 533.04,
+          "released": 533.05
+        },
+        "assets/data/historic-context.json": {
+          "start": 553.88,
+          "released": 553.88
+        },
+        "assets/data/atlas-visits.json": {
+          "start": 507.4,
+          "released": 507.42
+        }
+      }
+    },
+    {
+      "mode": "2d",
+      "tag": "atlas-base-delay",
+      "selected": "santa-maria",
+      "stop": "santa-maria-portada-norte",
+      "issues": [],
+      "overlapMs": -22.5,
+      "jsonSeenBeforeReading": 22,
+      "prerequisites": {
+        "assets/data/ayuntamiento-catalog.json": {
+          "start": 662.84,
+          "released": 1263.88
+        },
+        "assets/data/historic-context.json": {
+          "start": 1286.38,
+          "released": 1887.64
+        },
+        "assets/data/atlas-visits.json": {
+          "start": 635.17,
+          "released": 635.18
+        }
+      }
+    },
+    {
+      "mode": "2d",
+      "tag": "atlas-base-missing-optional",
+      "selected": "santa-maria",
+      "stop": "santa-maria-portada-norte",
+      "issues": [
+        "No se pudo abrir ayuntamiento-catalog (503)"
+      ],
+      "overlapMs": null,
+      "jsonSeenBeforeReading": 22,
+      "prerequisites": {
+        "assets/data/ayuntamiento-catalog.json": {
+          "start": 425.79,
+          "released": 425.8
+        },
+        "assets/data/historic-context.json": {
+          "start": 447.16,
+          "released": 447.16
+        },
+        "assets/data/atlas-visits.json": {
+          "start": 397.11,
+          "released": 397.12
+        }
+      }
+    },
+    {
+      "mode": "2d",
+      "tag": "atlas-test-clear",
+      "selected": "santa-maria",
+      "stop": "santa-maria-portada-norte",
+      "issues": [],
+      "overlapMs": null,
+      "jsonSeenBeforeReading": 22,
+      "prerequisites": {
+        "assets/data/ayuntamiento-catalog.json": {
+          "start": 570.27,
+          "released": 570.28
+        },
+        "assets/data/historic-context.json": {
+          "start": 550.62,
+          "released": 550.63
+        },
+        "assets/data/atlas-visits.json": {
+          "start": 544.59,
+          "released": 544.6
+        }
+      }
+    },
+    {
+      "mode": "2d",
+      "tag": "atlas-test-delay",
+      "selected": "santa-maria",
+      "stop": "santa-maria-portada-norte",
+      "issues": [],
+      "overlapMs": 591.92,
+      "jsonSeenBeforeReading": 22,
+      "prerequisites": {
+        "assets/data/ayuntamiento-catalog.json": {
+          "start": 540.76,
+          "released": 1169.35
+        },
+        "assets/data/historic-context.json": {
+          "start": 523.6,
+          "released": 1132.68
+        },
+        "assets/data/atlas-visits.json": {
+          "start": 522.21,
+          "released": 522.22
+        }
+      }
+    },
+    {
+      "mode": "2d",
+      "tag": "atlas-test-missing-optional",
+      "selected": "santa-maria",
+      "stop": "santa-maria-portada-norte",
+      "issues": [
+        "No se pudo abrir ayuntamiento-catalog (503)"
+      ],
+      "overlapMs": null,
+      "jsonSeenBeforeReading": 22,
+      "prerequisites": {
+        "assets/data/ayuntamiento-catalog.json": {
+          "start": 650.33,
+          "released": 650.34
+        },
+        "assets/data/historic-context.json": {
+          "start": 627.19,
+          "released": 627.2
+        },
+        "assets/data/atlas-visits.json": {
+          "start": 626.35,
+          "released": 626.35
+        }
+      }
+    },
+    {
+      "mode": "2d",
+      "tag": "sim-base-clear",
+      "selected": "santa-maria",
+      "stop": "santa-maria-portada-norte",
+      "issues": [],
+      "overlapMs": null,
+      "jsonSeenBeforeReading": 22,
+      "prerequisites": {
+        "assets/data/ayuntamiento-catalog.json": {
+          "start": 582.51,
+          "released": 582.52
+        },
+        "assets/data/historic-context.json": {
+          "start": 599.5,
+          "released": 599.5
+        },
+        "assets/data/atlas-visits.json": {
+          "start": 559.28,
+          "released": 559.29
+        }
+      }
+    },
+    {
+      "mode": "2d",
+      "tag": "sim-base-delay",
+      "selected": "santa-maria",
+      "stop": "santa-maria-portada-norte",
+      "issues": [],
+      "overlapMs": -18.1,
+      "jsonSeenBeforeReading": 22,
+      "prerequisites": {
+        "assets/data/ayuntamiento-catalog.json": {
+          "start": 571.01,
+          "released": 1173.24
+        },
+        "assets/data/historic-context.json": {
+          "start": 1191.34,
+          "released": 1794.05
+        },
+        "assets/data/atlas-visits.json": {
+          "start": 552.33,
+          "released": 552.34
+        }
+      }
+    },
+    {
+      "mode": "2d",
+      "tag": "sim-base-missing-optional",
+      "selected": "santa-maria",
+      "stop": "santa-maria-portada-norte",
+      "issues": [
+        "No se pudo abrir ayuntamiento-catalog (503)"
+      ],
+      "overlapMs": null,
+      "jsonSeenBeforeReading": 22,
+      "prerequisites": {
+        "assets/data/ayuntamiento-catalog.json": {
+          "start": 468.7,
+          "released": 468.7
+        },
+        "assets/data/historic-context.json": {
+          "start": 488.95,
+          "released": 488.96
+        },
+        "assets/data/atlas-visits.json": {
+          "start": 424.65,
+          "released": 424.66
+        }
+      }
+    },
+    {
+      "mode": "2d",
+      "tag": "sim-test-clear",
+      "selected": "santa-maria",
+      "stop": "santa-maria-portada-norte",
+      "issues": [],
+      "overlapMs": null,
+      "jsonSeenBeforeReading": 22,
+      "prerequisites": {
+        "assets/data/ayuntamiento-catalog.json": {
+          "start": 597.67,
+          "released": 597.68
+        },
+        "assets/data/historic-context.json": {
+          "start": 576.29,
+          "released": 576.3
+        },
+        "assets/data/atlas-visits.json": {
+          "start": 575.51,
+          "released": 575.52
+        }
+      }
+    },
+    {
+      "mode": "2d",
+      "tag": "sim-test-delay",
+      "selected": "santa-maria",
+      "stop": "santa-maria-portada-norte",
+      "issues": [],
+      "overlapMs": 565.93,
+      "jsonSeenBeforeReading": 22,
+      "prerequisites": {
+        "assets/data/ayuntamiento-catalog.json": {
+          "start": 494.54,
+          "released": 1094.77
+        },
+        "assets/data/historic-context.json": {
+          "start": 458.87,
+          "released": 1060.47
+        },
+        "assets/data/atlas-visits.json": {
+          "start": 455.0,
+          "released": 455.02
+        }
+      }
+    },
+    {
+      "mode": "2d",
+      "tag": "sim-test-missing-optional",
+      "selected": "santa-maria",
+      "stop": "santa-maria-portada-norte",
+      "issues": [
+        "No se pudo abrir ayuntamiento-catalog (503)"
+      ],
+      "overlapMs": null,
+      "jsonSeenBeforeReading": 22,
+      "prerequisites": {
+        "assets/data/ayuntamiento-catalog.json": {
+          "start": 447.03,
+          "released": 447.04
+        },
+        "assets/data/historic-context.json": {
+          "start": 429.93,
+          "released": 429.94
+        },
+        "assets/data/atlas-visits.json": {
+          "start": 429.13,
+          "released": 429.14
+        }
+      }
+    },
+    {
+      "mode": "webgl2",
+      "tag": "atlas-base-delay",
+      "selected": "santa-maria",
+      "stop": "santa-maria-portada-norte",
+      "issues": [],
+      "overlapMs": -123.19,
+      "jsonSeenBeforeReading": 43,
+      "prerequisites": {
+        "assets/data/ayuntamiento-catalog.json": {
+          "start": 368.68,
+          "released": 971.79
+        },
+        "assets/data/historic-context.json": {
+          "start": 1094.98,
+          "released": 1696.59
+        },
+        "assets/data/atlas-visits.json": {
+          "start": 344.69,
+          "released": 344.71
+        }
+      }
+    },
+    {
+      "mode": "webgl2",
+      "tag": "atlas-test-delay",
+      "selected": "santa-maria",
+      "stop": "santa-maria-portada-norte",
+      "issues": [],
+      "overlapMs": 587.92,
+      "jsonSeenBeforeReading": 40,
+      "prerequisites": {
+        "assets/data/ayuntamiento-catalog.json": {
+          "start": 509.91,
+          "released": 1111.71
+        },
+        "assets/data/historic-context.json": {
+          "start": 496.3,
+          "released": 1097.83
+        },
+        "assets/data/atlas-visits.json": {
+          "start": 494.87,
+          "released": 494.88
+        }
+      }
+    },
+    {
+      "mode": "webgl2",
+      "tag": "sim-base-delay",
+      "selected": "santa-maria",
+      "stop": "santa-maria-portada-norte",
+      "issues": [],
+      "overlapMs": -17.49,
+      "jsonSeenBeforeReading": 43,
+      "prerequisites": {
+        "assets/data/ayuntamiento-catalog.json": {
+          "start": 319.26,
+          "released": 920.23
+        },
+        "assets/data/historic-context.json": {
+          "start": 937.72,
+          "released": 1539.2
+        },
+        "assets/data/atlas-visits.json": {
+          "start": 300.89,
+          "released": 300.9
+        }
+      }
+    },
+    {
+      "mode": "webgl2",
+      "tag": "sim-test-delay",
+      "selected": "santa-maria",
+      "stop": "santa-maria-portada-norte",
+      "issues": [],
+      "overlapMs": 526.37,
+      "jsonSeenBeforeReading": 41,
+      "prerequisites": {
+        "assets/data/ayuntamiento-catalog.json": {
+          "start": 871.65,
+          "released": 1472.34
+        },
+        "assets/data/historic-context.json": {
+          "start": 796.52,
+          "released": 1398.02
+        },
+        "assets/data/atlas-visits.json": {
+          "start": 786.9,
+          "released": 786.92
+        }
+      }
+    }
+  ]
+}
