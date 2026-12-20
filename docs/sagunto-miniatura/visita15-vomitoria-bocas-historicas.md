@@ -6,7 +6,7 @@
 
 - Antonio Almagro, 1979, sección C, escala gráfica: [mitad izquierda](https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24) y [mitad derecha](https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=25). Se eligieron las dos bocas con arco más próximas al eje del papel. Sus accesos abren hacia el interior de la cávea y tienen muretes de distinto perfil. No son las cinco aberturas con dintel del muro alto ni los grandes aditus laterales.
 - [Lámina IV de Almagro](https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=19): el encuadre frontal desde la escena permite reconocer la relación de las dos bocas con el graderío. El dibujo ayuda a leer el orden de los peldaños visibles, no a fijar todas sus contrahuellas.
-- [Arquitectura, n.º 172, 1933, p. 213](https://www.coam.org/media/Default%20Files/fundacion/biblioteca/revista-arquitectura-100/1932-1936/docs/revista-completa/revista-arquitectura-1933-n172.pdf#page=20): las dos fotografías de bóvedas y pilares documentan las consolidaciones. Son otra fase y otro frente de obra; no se atribuyen a las dos bocas de la lámina. Sólo se enlazan las fuentes.
+- [Leopoldo Torres Balbás, Arquitectura, n.º 172, agosto de 1933, p. 214 (PDF 20)](https://www.coam.org/media/Default%20Files/fundacion/biblioteca/revista-arquitectura-100/1932-1936/docs/revista-completa/revista-arquitectura-1933-n172.pdf#page=20): dos fotografías documentan los refuerzos en bóvedas y pilares. El texto distingue rellenos de hormigón y mampostería, sobre todo al oeste, pero no identifica las dos bocas de esta lámina ni qué refuerzos seguían a la vista en 1979. Sólo se enlazan las fuentes.
 
 ## Qué se puede leer
 
