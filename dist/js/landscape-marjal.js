@@ -249,11 +249,17 @@ function estanyTower(b,f,base,heightAt,landingLength){
   for(const h of[.44,.89])beam([x,base+h,start],[x,top+h,frontZ],.052,h>.8?.94:.85);
   beam([x,base-.05,start],[x,base+.96,start],.066,.87);
  }
- // Bird-interpretation panel on the NW edge; the painted diagram is not copied.
- const plate=(x,z,dy=0)=>f.p(x,base+.95-x*.32+dy,z);
- quad(b,'panelMap',plate(-1.26,-1.08),plate(-1.26,.14),plate(-.78,.14),plate(-.78,-1.08),.99);
- quad(b,'panelGold',plate(-1.34,-1.08),plate(-1.34,.14),plate(-1.26,.14),plate(-1.26,-1.08),.96);
- for(const z of[-.94,0])beam([-.99,base-.15,z],[-.99,base+1.25,z],.05,.85);
+ // Two October 2025 views show the tilted bird panel seated on the NW rail.
+ // The existing balustrade stays intact; sizes approximate, no copied diagram.
+ const back=-1.34,band=-1.26,front=-.914,z0=-1.08,z1=.14;
+ const plate=(x,z,dy=0)=>f.p(x,base+1.065+(front-x)*.54+dy,z);
+ f.box(b,'wood',-.93,base+1.022,(z0+z1)/2,.16,.09,z1-z0+.08,.98);
+ quad(b,'panelMap',plate(band,z0),plate(band,z1),plate(front,z1),plate(front,z0),.99);
+ quad(b,'panelGold',plate(back,z0),plate(back,z1),plate(band,z1),plate(band,z0),.96);
+ quad(b,'woodDark',plate(front,z0,-.013),plate(front,z1,-.013),plate(back,z1,-.013),plate(back,z0,-.013),.83);
+ for(const [x,z,u,v]of[[back,z0,back,z1],[back,z1,front,z1],[front,z1,front,z0],[front,z0,back,z0]]){
+  quad(b,'woodDark',plate(x,z),plate(u,v),plate(u,v,-.013),plate(x,z,-.013),.81);
+ }
  return top;
 }
 // Observatori de la Mar: mineral sill, timber walls and an open entry
