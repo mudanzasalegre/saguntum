@@ -130,7 +130,7 @@ Criterio de uso: La fase inicial se fecha entre Claudio y Nerón; las restitucio
 
 ### teatro-estructura-1986
 
-**Emilia Hernández Hervás (1986).** [El teatro romano de Sagunto: sistema constructivo del cuerpo escénico, estado de la cuestión](https://roderic.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content).
+**Emilia Hernández Hervás (1986).** [El teatro romano de Sagunto: sistema constructivo del cuerpo escénico, estado de la cuestión](https://roderic.uv.es/server/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content).
 
 Localizador: SAGVNTVM 20, pp. 243–256; figs. 1–3 y descripción de subestructuras.
 
