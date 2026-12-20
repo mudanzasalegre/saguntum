@@ -806,7 +806,7 @@ export async function openSimulator({atlasMode=false}={}){
   let warmStreetAfterFirstDraw=!native&&readVisit()===null&&
     (atlasMode?['','#atlas','#overview'].includes(location.hash):location.hash==='#simulador');
   if(warmStreetAfterFirstDraw)deferNearTreeCrownUntilDraw();
-  heritage=heritageResult;ground.setHeritage(heritage);buildings=createBuildings({scene,world,grids,heritage,photography:ground.photography});
+  heritage=heritageResult;ground.setHeritage(heritage);buildings=createBuildings({scene,world,grids,heritage,photography:ground.photography,dockOptions:{projectUtm:(x,z)=>({x,z}),heightAt,compact:mobile}});
   network=createNetwork({scene,index,heightAt,heritage,mobile,getPathContact:ground.getPathContact,deferStreetMaterial:warmStreetAfterFirstDraw});
   network.streets.add(createPedresBlavesLower({T,project,heightAt:ground.grade}));
   network.streets.add(createPiSquare({projectUtm:(x,z)=>({x,z}),heightAt:ground.grade,compact:mobile}));
@@ -918,7 +918,10 @@ export async function openSimulator({atlasMode=false}={}){
       }
     }else $('instructions').hidden=true;
   }
-  const walkingHeight=(x,z)=>heritage.walkSurface(x,z)??(ground.grade(x,z)+network.walkingHeight(x,z)-heightAt(x,z));
+  const walkingHeight=(x,z)=>heritage.walkSurface(x,z)??Math.max(
+    ground.grade(x,z)+network.walkingHeight(x,z)-heightAt(x,z),
+    buildings.group.visible?buildings.harbour?.walkTop(x,z)??-Infinity:-Infinity
+  );
   const heritageCollision=createHeritageCollision(heritage);
   const safe=(x,z,radius=.32,feetY=walkingHeight(x,z))=>{
     if(heritage.theatreGroundContains(x,z))return false;

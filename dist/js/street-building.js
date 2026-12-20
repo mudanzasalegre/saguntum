@@ -3,7 +3,7 @@ import * as T from '../assets/vendor/three.core.js';
 // Architectural drawing in a local right / up / outward frame. Absolute
 // vertices use either the Atlas projection or the Simulator's UTM grid.
 // The axes are projected once. Useful for the flat blocks along the port.
-export function streetBuilding({projectUtm,heightAt,origin,bearing,level}){
+export function streetBuilding({projectUtm,heightAt,origin,bearing,level,transform}){
   const [x0,z0]=origin,c=Math.cos(bearing),s=Math.sin(bearing);
   const a=projectUtm(x0,z0),b=projectUtm(x0+c,z0+s),d=projectUtm(x0-s,z0+c);
   const ux=b.x-a.x,uz=b.z-a.z,vx=d.x-a.x,vz=d.z-a.z;
@@ -16,7 +16,8 @@ export function streetBuilding({projectUtm,heightAt,origin,bearing,level}){
     if(!palette.has(color))palette.set(color,new T.Color(color).toArray());
     const tint=palette.get(color),i=pos.length/3;
     for(const [x,y,z] of points){
-      pos.push(a.x+ux*x+vx*z,level+y,a.z+uz*x+vz*z);
+      if(transform){const p=transform(x,z);pos.push(p.x,level+y,p.z);}
+      else pos.push(a.x+ux*x+vx*z,level+y,a.z+uz*x+vz*z);
       rgb.push(...tint);
       uv.push(x*.423+z*.361,y*.479-z*.271+x*.13);
     }

@@ -11,6 +11,7 @@ import {nogueraParts,occupiedLot} from './street-infill.js';
 import {infantSchoolParts,infantSchoolBoundary} from './sagunto-blasco.js';
 import {agermanatsParts,agermanatsBoundary} from './sagunto-agermanats.js';
 import {marigilParts,sportsBoundary} from './sagunto-marigil.js';
+import {dockParts} from './puerto-darsena-data.js';
 import {stadiumParts,stadiumBoundary} from './puerto-fornas.js';
 import {santMiquelPart} from './sagunto-sant-miquel.js';
 import {cavallersOverhangs} from './sagunto-cavallers.js';
@@ -45,7 +46,18 @@ export class SectorStream {
     }
   }
 }
-export function createBuildings({scene,world,grids,heritage,photography}) {
+export function createBuildings({scene,world,grids,heritage,photography,dockOptions}) {
+  let port=null,dockReady=false;
+  function requestDock(x,z){
+    if(!dockOptions||dockReady||x<6120||x>12200||z< -320||z>5150)return;
+    dockReady=true;
+    import('./puerto-darsena.js').then(({harbour})=>{
+      if(closed)return;
+      port=harbour(dockOptions);
+      group.add(port.group);
+      maskStamp++;shadowRevision++;
+    }).catch(error=>{console.warn('Dársena con cartografía general',error);});
+  }
   const group=new T.Group(), requests=new Map();
   let closed=false;
   const compact=matchMedia('(pointer: coarse)').matches||(navigator.deviceMemory||8)<=4;
@@ -88,7 +100,7 @@ export function createBuildings({scene,world,grids,heritage,photography}) {
   const stream=new SectorStream(sectors,async s=>{
     const tile=mesh(await read(s.id,s.url),s.id,false);
     tile.footprints=footprintGrid(tile.rows.filter(r=>!cavallersOverhangs.has(r.id)));
-    tile.detailChunks=facadeChunks(s.id,tile.rows.filter(r=>r.id!==santMiquelPart&&!stadiumParts.has(r.id)&&!marigilParts.has(r.id)&&!infantSchoolParts.has(r.id)&&!agermanatsParts.has(r.id)&&!nogueraParts.has(r.id)&&!cavallersOverhangs.has(r.id)));
+    tile.detailChunks=facadeChunks(s.id,tile.rows.filter(r=>r.id!==santMiquelPart&&!stadiumParts.has(r.id)&&!marigilParts.has(r.id)&&!infantSchoolParts.has(r.id)&&!agermanatsParts.has(r.id)&&!nogueraParts.has(r.id)&&!dockParts.has(r.id)&&!cavallersOverhangs.has(r.id)));
     return tile;
   },v=>{
     group.remove(v.mesh);v.mesh.geometry.dispose();shadowRevision++;
@@ -99,7 +111,7 @@ export function createBuildings({scene,world,grids,heritage,photography}) {
   const cache=new Map(),retryDetail=new Map();
   // Keep the original footprint in the grid for pedestrian collisions. Suppress
   // all generic visual layers, including the independent instanced balconies.
-  const visibleBuilding=r=>r.id!==santMiquelPart&&!stadiumParts.has(r.id)&&!marigilParts.has(r.id)&&!infantSchoolParts.has(r.id)&&!agermanatsParts.has(r.id)&&!nogueraParts.has(r.id)&&!cavallersOverhangs.has(r.id)&&!heritage.isReplaced(r.id,r.x,r.z,r.rings);
+  const visibleBuilding=r=>(!port||!dockParts.has(r.id))&&r.id!==santMiquelPart&&!stadiumParts.has(r.id)&&!marigilParts.has(r.id)&&!infantSchoolParts.has(r.id)&&!agermanatsParts.has(r.id)&&!nogueraParts.has(r.id)&&!cavallersOverhangs.has(r.id)&&!heritage.isReplaced(r.id,r.x,r.z,r.rings);
   function mask(v,far=false){
     if(!v)return;
     const stamp=String(maskStamp)+'|'+(far?v.sectors.filter(id=>stream.live.has(id)).join(','):v.detail?'detail':detailRevision);
@@ -237,6 +249,7 @@ export function createBuildings({scene,world,grids,heritage,photography}) {
   const facades=nearFacades(group);
   scene.add(group);
   return {group,stream,ready,night,get aerialStats(){return aerialStats;},get shadowRevision(){return shadowRevision;},get fabricStats(){return {buildings:detailIds.size,openings:[...active].reduce((n,k)=>n+(cache.get(k)?.openings||0),0),loading:busy||!!incoming,stagedBytes:incoming?.bytes||0,chunks:active.size,cached:cache.size,bytes:cacheBytes,byteLimit,peakBytes,hits,builds,evictions,refused};},changed(){maskStamp++;shadowRevision++;},
+    get harbour(){return port;},
     get workerStats(){return {active:!closed,pending:requests.size};},
     get approachStats(){return {preparedAhead,aheadBuilds,aheadHits};},
     dispose(){
@@ -255,6 +268,7 @@ export function createBuildings({scene,world,grids,heritage,photography}) {
       group.removeFromParent();
     },
     update(x,z,alt,budget,hint=null,view=null,peripheral=budget){
+      requestDock(x,z);
       const radius=alt>2200?0:(peripheral===0?650:peripheral===1?1050:1500);
       stream.update(x,z,radius,alt>2200?0:[12,24,42][peripheral],hint);
       const retained=[...new Set([...stream.live.keys(),...stream.pending])].sort(),key=retained.join('/');

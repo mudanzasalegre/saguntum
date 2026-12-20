@@ -109,3 +109,63 @@ test('The harbour opens to the sea without changing any road or foot heights on 
  sea.dispose();sea.dispose();
  assert.equal(sea.group.visible,false);
 });
+
+
+const {harbour,quayAxes,dockParts}=await import('../dist/js/puerto-darsena.js');
+const {halls}=await import('../dist/js/puerto-darsena-data.js');
+const {coastMeshOptions}=await import('../dist/js/coast.js');
+const {createWaterMask}=await import('../dist/js/coast-environment.js');
+
+test('Dry yards, cranes, jetties and hulls follow the same OSM side of the waterline in both detail settings',()=>{
+ const water=JSON.parse(fs.readFileSync('dist/assets/territory/world.json')).water[0].outer;
+ for(const geo of [geos,source('coast-cartography')]){
+   const ids=new Set(geo.buildings.map(r=>r.id));
+   for(const id of dockParts)assert.ok(ids.has(id)&&!contextData.excludedBuildingIds.includes(id),id);
+ }
+ assert.equal(dockParts.size,67);
+ for(const compact of [false,true]){
+   const {group,stats,walkTop}=harbour({projectUtm:(x,z)=>({x,z}),heightAt:(x,z)=>rawHeight(...at(x,z)),compact});
+   assert.deepEqual([stats.halls,stats.huts,stats.bollards,stats.defences,stats.containers,stats.coils],[29,38,143,115,199,613]);
+   assert.deepEqual([stats.cranes.length,stats.ships.length,stats.lamps.length],[5,13,15]);
+   assert.ok(stats.meshes<=8&&stats.triangles<(compact?129000:187000));
+   for(const {corners,centre} of stats.ships){
+     for(const [x,z]of [...corners,centre]){
+       assert.ok(insideRing(x,z,water));
+       assert.equal(walkTop(x,z),-Infinity);
+     }
+   }
+   for(const [x,z]of [...stats.lamps,...stats.cranes.map(c=>c.base)]){
+     assert.ok(!insideRing(x,z,water)&&Number.isFinite(walkTop(x,z)),[x,z].join(','));
+     for(const [,,,,loop]of halls)assert.ok(!insideRing(x,z,loop),'Free standing at '+[x,z]);
+   }
+   for(const mesh of group.children){
+     for(const attribute of Object.values(mesh.geometry.attributes))assert.ok(attribute.array.every(Number.isFinite));
+   }
+   for(const q of quayAxes.slice(0,3))for(let i=8;i<q.L-8;i+=3.5){
+     assert.ok(walkTop(...q.at(i,-2))>3);
+     assert.equal(walkTop(...q.at(i,2)),-Infinity);
+   }
+ }
+});
+
+test('The three Atlas ground grids stay below the concrete, even at diagonals on the fishing quay',()=>{
+ const el=source('coast-elevation'),ch=createHeightSampler(el);
+ const marine=createWaterMask(source('coast-water'),project);
+ const grid=options=>buildTerrainGeometry(el,marine.groundHeight(ch),[],{...coastMeshOptions,...options});
+ for(const [m,s,name]of [[terrain,rawHeight,'puerto'],[grid({}),ch,'costa'],[grid({coreStep:9,outerStep:24}),ch,'phone']]){
+   const {group}=harbour({projectUtm:(x,z)=>project(...utmToAtlas(x,z)),heightAt:s,meshHeightAt:m.meshHeightAt,compact:name==='phone'});
+   const g=group.children[0].geometry,p=g.attributes.position,ix=g.index.array;
+   let area=0,missed=0,n=0;
+   for(let j=0;j<ix.length;j+=3){
+     const a=ix[j],b=ix[j+1],c=ix[j+2];
+     const size=Math.abs((p.getX(b)-p.getX(a))*(p.getZ(c)-p.getZ(a))-(p.getZ(b)-p.getZ(a))*(p.getX(c)-p.getX(a)))/2;
+     for(const [u,v,w] of [[1/3,1/3,1/3],[.8,.1,.1],[.1,.8,.1],[.1,.1,.8]]){
+       const x=p.getX(a)*u+p.getX(b)*v+p.getX(c)*w,z=p.getZ(a)*u+p.getZ(b)*v+p.getZ(c)*w,y=p.getY(a)*u+p.getY(b)*v+p.getY(c)*w;
+       area+=size/4;n++;
+       if(y-m.meshHeightAt(x,z)<.003)missed++;
+     }
+   }
+   assert.ok(n>101000&&Math.abs(area-340989)<1,name);
+   assert.equal(missed,0,name);
+ }
+});
