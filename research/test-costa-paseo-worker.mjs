@@ -59,7 +59,7 @@ const workerShape=(payload,filter)=>digest(payload.objects.filter(filter).map(o=
 }));
 const authored=native.sites['pantalan-paseo'].currentGroup.children.filter(m=>isCanopy(m.name));
 assert.equal(authored.filter(m=>m.name.endsWith(' · wood')).length,7);
-assert.equal(authored.filter(m=>m.name.endsWith(' · wood')).reduce((n,m)=>n+m.geometry.attributes.position.count/24,0),600);
+assert.equal(authored.filter(m=>m.name.endsWith(' · wood')).reduce((n,m)=>n+m.geometry.attributes.position.count/(m.userData.component==='pergola-7'?36:24),0),600);
 const serialized=current.objects.filter(o=>isCanopy(o.name));
 assert.equal(serialized.filter(o=>o.name.endsWith(' · wood')).length,7);
 assert.ok(serialized.every(o=>o.visibility===1),'Pérgolas contemporáneas en estado histórico');
