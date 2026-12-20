@@ -46,17 +46,17 @@ La geometría procede de la red de [© colaboradores de OpenStreetMap](https://w
 
 | Ámbito de cálculo | Longitud de ejes | Pasos marcados | Soportes de luz | Vehículos que caben fuera del tráfico | Vasos en patios |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Sagunto | 13.068,5 m | 153 | 408 | 103 | 59 |
+| Sagunto | 15.280,4 m | 157 | 499 | 125 | 59 |
 | Puerto | 22.482,9 m | 177 | 634 | 1.256 | 57 |
 | Almardà y costa norte | 9.765,8 m | 9 | 327 | 64 | 451 |
 
-Son recuentos del [modelo](../../../research/regional-buildings/avenues.json). La suma incluye sentidos separados, variantes del nombre en la misma vía y ramales. No mide la longitud de calles únicas ni constituye un censo municipal. La malla de 160 m agrupa el pavimento, los alcorques, las tapas, las franjas ciclistas, los rebajes y el mobiliario. El navegador pide la zona al aproximarse. Los tramos que ya tenían su propio levantamiento conservan su pavimento y se enlazan por cota. Las tres capas comprimidas de calle ocupan en conjunto 735.926 bytes.
+Son recuentos del [modelo](../../../research/regional-buildings/avenues.json). La suma incluye sentidos separados, variantes del nombre en la misma vía y ramales. No mide la longitud de calles únicas ni constituye un censo municipal. La malla de 160 m agrupa el pavimento, los alcorques, las tapas, las franjas ciclistas, los rebajes y el mobiliario. El navegador pide la zona al aproximarse. Los tramos que ya tenían su propio levantamiento conservan su pavimento y se enlazan por cota. Las tres capas comprimidas de calle ocupan en conjunto 761.752 bytes.
 
 Se asigna la calle a cada tramo de fachada por distancia y orientación. Al girar una esquina pueden cambiar el tipo de toldo, los soportes del balcón, los cierres de planta baja y el arbolado. Los ejes de referencia están en [frontage-axes.js](../../../dist/js/frontage-axes.js). Las ventanas domésticas tienen antepecho, el garaje lleva umbral y el portal queda libre. La mezcla de vivienda y comercio en Sagunto se estima por uso, altura, época y proximidad a Camí Reial, Horts, Moreries y País Valencià. No se asignan establecimientos concretos a los locales.
 
 En las 10.104 partes del índice de fachadas de Sagunto, 7.068 son candidatas residenciales de las dos familias que antes compartían el bajo acristalado. De ellas, 4.805 pasan a tratamiento doméstico y 2.178 tienen algún tramo expuesto a la calle. Son partes de edificio. En una misma parcela puede haber varias, y en los ámbitos de monumentos prevalece la fachada propia.
 
-En el Simulador se conservan 1.423 coches estacionados fuera de las trayectorias calculadas de tráfico y peatones. [La comprobación](../../../research/regional-buildings/parking.mjs) usa la posición y el giro de los actores durante el recorrido. La vista estática del Atlas admite más coches. La disposición de las plazas es aproximada.
+En el Simulador se conservan 1.445 coches estacionados fuera de las trayectorias calculadas de tráfico y peatones. [La comprobación](../../../research/regional-buildings/parking.mjs) usa la posición y el giro de los actores durante el recorrido. La vista estática del Atlas admite más coches. La disposición de las plazas es aproximada.
 
 Del [fichero municipal de edificios de Sagunt](https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/46/46222-SAGUNTO%20SAGUNT/A.ES.SDGC.BU.46222.zip) se conservaron 577 contornos de piscina después del primer filtro. Se apartaron otras diez al detectar cruces con viario o mobiliario. Los 567 vasos restantes tienen un plano horizontal de agua y un borde que se adapta al terreno. El dato de catastro no indica si tienen agua hoy.
 
@@ -73,6 +73,24 @@ En el 14 se distinguen el zócalo de ladrillo, la puerta de dos hojas y las defe
 El pavimento corresponde a una intervención posterior a esas panorámicas. El [proyecto de repavimentación](https://aytosagunto.es/es/actualidad/el-ayuntamiento-de-sagunto-invertira-626-717-euros-en-las-obras-de-repavimentacion-de-las-calles-caballeros-jose-lerma-mariano-mestre-y-gilet) y el [fin de las obras de noviembre de 2025](https://aytosagunto.es/es/actualidad/2025-11-26-finalizan-las-obras-en-las-calles-caballeros-jose-lerma-y-gilet/) guían la plataforma única de Cavallers y José Lerma, con granito central, rodeno lateral y desagües. Al enlazar con Tarongers los adoquines siguen la cota del ámbito de Santa María. En Gilet se enlazan dos tramos de la red con asfalto y acera.
 
 En [Palmosa](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/palmosa/aerea) aparecen las dos hileras de la ladera. La de la Rodana se apoya en las plantas catastrales. En Assalí de Gudal se ha estimado la hilera de teja a partir del vuelo de 2025. El entorno de [Sant Cristòfol y la Alqueria de l’Aigua Fresca](../../sagunto-norte/README.md) conserva sus cámaras y su documentación propias.
+
+### El Trinquet y la Plaça Arse
+
+[Vista de conjunto](https://saguntum-atlas-3d.monmode.chatgpt.site/#trinquet-municipal) · [Hastial](https://saguntum-atlas-3d.monmode.chatgpt.site/#trinquet-municipal/fachada) · [Lateral](https://saguntum-atlas-3d.monmode.chatgpt.site/#trinquet-municipal/cancha) · [Simulador](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/trinquet-municipal)
+
+![Hastial, vestíbulo a distinta cota y estructura del Trinquet](trinquet.jpg)
+
+En las [fichas municipales del pabellón y del Trinquet](https://aytosagunto.es/media/yovjnllo/cat%C3%A1logo-de-instalaciones-deoprtivas.pdf#page=10) se ven la escalera de acceso, las filas de huecos y los paños traslúcidos. El [plan director](https://aytosagunto.es/media/vtbphys2/plan_estrategico_2018-2024_plan_director.pdf#page=131) da las dimensiones de la pista interior. El recorrido 3D es exterior. La [nota del Ayuntamiento de mayo de 2026](https://aytosagunto.es/es/actualidad/2026-05-14-sagunto-trabaja-junto-a-la-federacio-de-pilota-valenciana-para-acogerse-al-pla-de-trinquets-de-la-diputacio/) describe una solicitud de rehabilitación.
+
+![El pórtico de Tres Barrancs, los aparatos de ejercicio y el camino sobre grava](portico-trinquet.jpg)
+
+Para ajustar las alturas de la parcela 3565901YJ3936N se tomó el [modelo normalizado del ICV de 2015](https://dadesobertes.gva.es/es/dataset/modelo-digital-de-superficies-normalizado-de-edificaciones-mdsne-de-lidar-de-1-metro-de-re-2015), hoja 0668. La cumbrera del Trinquet alcanza cerca de 15,7 m. El pabellón René Marigil baja de unos 12 m en la nave central a unos 7 y 4 m hacia la piscina. Se han estimado los retranqueos, la separación de pilares y los remates.
+
+![Frente oeste del René Marigil desde el aparcamiento](rene-marigil.jpg)
+
+La [ortofoto de la plaza](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A25830&BBOX=733360%2C4396187%2C733595%2C4396406&WIDTH=1119&HEIGHT=1043&LAYERS=2025PVAL0015_RGB&STYLES=&FORMAT=image%2Fjpeg) y la [vista del extremo norte](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A25830&BBOX=733320%2C4396331%2C733521%2C4396469&WIDTH=1117&HEIGHT=767&LAYERS=2025PVAL0015_RGB&STYLES=&FORMAT=image%2Fjpeg) permiten situar las dos piscinas, cuatro pistas de pádel, dos canchas transversales y el aparcamiento. El dibujo de las redes, los aros y el mobiliario es orientativo. Los dos edificios anexos sustituyen a las partes 1 y 2 de Catastro. La parte 3 sigue correspondiendo a la visita del Trinquet.
+
+![Conjunto de la Plaça Arse y la piscina entre la nave y el viario](placa-arse.jpg)
 
 ### Puerto. Del estadio a la avenida del Mediterráneo
 
@@ -114,7 +132,8 @@ python research/regional-buildings/infill.py directorio-xml
 python research/regional-buildings/avenues.py
 python research/regional-buildings/frontage_axes.py
 node research/build-territory-heritage.mjs
-node --test research/test-avenues.mjs research/test-cavallers-north.mjs research/test-fornas.mjs research/test-frontage-details.mjs research/test-courtyards.mjs research/test-street-infill.mjs research/test-street-vehicles.mjs
+node research/site-pack/build-atlas.mjs
+node --test research/test-avenues.mjs research/test-cavallers-north.mjs research/test-fornas.mjs research/test-placa-arse.mjs research/test-frontage-details.mjs research/test-courtyards.mjs research/test-street-infill.mjs research/test-street-vehicles.mjs
 node research/test-regional-buildings.mjs
 node research/test-sant-miquel.mjs
 ```

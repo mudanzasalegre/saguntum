@@ -1,6 +1,7 @@
 import {createPiSquare} from './sagunto-pi-square.js';
 import {createSantMiquel} from './sagunto-sant-miquel.js';
 import {streetInfill} from './street-infill.js';
+import {createMarigil} from './sagunto-marigil.js';
 import {createFornas} from './puerto-fornas.js';
 import {createDormidaGround,createSectorStreets} from './puerto-dormida-ground.js';
 import {createHospitalPaving} from './sagunto-hospital-paving.js';
@@ -780,6 +781,7 @@ export async function openSimulator({atlasMode=false}={}){
   network.streets.add(createGiletFrontage({T,project,heightAt:ground.grade,overlayOpacity:.40}));
   scene.add(createDoctorPalosEnvelopes({T,projectUtm:(x,z)=>({x,z}),heightAt:ground.grade}));
   buildings.group.add(streetInfill({projectUtm:(x,z)=>({x,z}),heightAt:ground.grade,compact:mobile}).group);
+  buildings.group.add(createMarigil({projectUtm:(x,z)=>({x,z}),heightAt:ground.grade,compact:mobile}));
   buildings.group.add(createFornas({projectUtm:(x,z)=>({x,z}),heightAt:ground.grade,compact:mobile}));
   buildings.group.add(createSantMiquel({projectUtm:(x,z)=>({x,z}),heightAt:ground.grade,compact:mobile,pavedStreet:true}));
   atmosphere=createAtmosphere(scene,renderer,sea,buildings,network,registerFrame(sag,project),native?.environment,graphics.ultra);

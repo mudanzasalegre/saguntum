@@ -31,6 +31,20 @@
       "url": "https://www.catastro.hacienda.gob.es/webinspire/",
       "author": "Dirección General del Catastro",
       "locator": "Huella de la nave en el inventario del Atlas, parte 3565901YJ3936N_part3."
+    },
+    {
+      "id": "recinto-arse",
+      "title": "Pabellón René Marigil y Trinquet Municipal",
+      "url": "https://aytosagunto.es/media/yovjnllo/cat%C3%A1logo-de-instalaciones-deoprtivas.pdf#page=10",
+      "author": "Ajuntament de Sagunt",
+      "locator": "Catálogo de instalaciones deportivas, páginas 10 y 11. Fotos del hastial, el lateral de la nave, el pabellón y los accesos."
+    },
+    {
+      "id": "ortofoto-arse",
+      "title": "Ortofoto de 2025 y modelo de superficies de 2015",
+      "url": "https://visor.gva.es/visor/",
+      "author": "Institut Cartogràfic Valencià",
+      "locator": "Plaça Arse. Pistas, explanada, cuerpos de cubierta y orden de las alturas."
     }
   ],
   "stops": [
@@ -44,11 +58,13 @@
       ],
       "intro": "El Trinquet ocupa la nave alargada del complejo de la Plaça Arse. Su cubierta se lee entre el pabellón y el corredor del Palancia.",
       "period": "contemporary",
-      "lookFor": "Compara la longitud de la nave con su anchura.",
-      "modelNote": "La huella es catastral; cubierta, color y alzados se interpretan a partir de las fotos del plan.",
+      "lookFor": "Al otro lado de la cubierta se distinguen el pabellón gris, los dos vasos de piscina y las pistas azules.",
+      "modelNote": "Las tres huellas principales proceden del Catastro. La ortofoto y el relieve dan la disposición y las alturas aproximadas.",
       "sourceIds": [
         "plan-trinquet",
-        "catastro"
+        "catastro",
+        "recinto-arse",
+        "ortofoto-arse"
       ],
       "targetHeight": 4.5,
       "eye": [
@@ -68,10 +84,12 @@
       ],
       "intro": "El remate de la cubierta y el hastial distinguen la nave del pabellón. La visita mira desde fuera.",
       "period": "contemporary",
-      "lookFor": "El perfil de la cubierta define el extremo de la pista.",
-      "modelNote": "No se dibujan huecos o accesos no medidos ni se ofrece un acceso real.",
+      "lookFor": "Busca la escalera entre los dos cuerpos salientes, las dos filas de huecos y la cercha bajo la cumbrera.",
+      "modelNote": "Las proporciones del acceso y la estructura superior se interpretan a partir de las fotos del exterior. Esta visita no indica que el recinto esté abierto.",
       "sourceIds": [
-        "plan-trinquet"
+        "plan-trinquet",
+        "recinto-arse",
+        "ortofoto-arse"
       ],
       "targetHeight": 4.2,
       "eye": [
@@ -91,10 +109,12 @@
       ],
       "intro": "El plan municipal documenta un espacio de juego de 57,92 × 10 m y 12,7 m de altura, con graderíos longitudinales y gradas de fondo.",
       "period": "contemporary",
-      "lookFor": "El recorrido de la pelota explica la forma larga de la nave.",
-      "modelNote": "El encuadre es exterior. No se ha reconstruido la cancha en 3D.",
+      "lookFor": "La fila de pilares recorre el lateral de la nave bajo una franja continua que deja pasar la luz.",
+      "modelNote": "El modelo representa el exterior. Se ha estimado la separación entre pilares y la profundidad de los entrantes.",
       "sourceIds": [
-        "plan-trinquet"
+        "plan-trinquet",
+        "recinto-arse",
+        "ortofoto-arse"
       ],
       "targetHeight": 6,
       "eye": [

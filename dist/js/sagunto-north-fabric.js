@@ -156,7 +156,7 @@ export function northFabric(group,project,heightAt,owned,portable=false){
    }
    const {out,openingCount}=wallFacets({length:L,front:at,topLeft:ha,topRight:hb,ground:0,bottom:base,openings,reverse:true});
    const revealing=options.trim??(k==='chalk'?0xdad7ca:0xbca886);
-   const surfaces={wall:[k,t],stone:['ashlar',revealing],metal:['iron',0x302d28],door:['wood',options.door??0x594330],inset:['glass',options.inset??0x292620]};
+   const surfaces={wall:[k,t],stone:['ashlar',revealing],metal:['iron',0x302d28],door:['wood',options.door??0x594330],inset:[options.lining||'glass',options.inset??0x292620]};
    for(const [key,faces]of Object.entries(out))for(const face of faces)tri(...surfaces[key],...face);
    group.userData.evidencedOpenings+=openingCount;
    for(const h of openings){

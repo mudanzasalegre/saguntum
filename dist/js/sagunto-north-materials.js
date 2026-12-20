@@ -2,7 +2,7 @@
 // surface. Photographs serve only as references for scale, finish and wear.
 import * as T from 'three';
 
-export const repeats={rubble:4.33,chalk:4.26,limewash:6.4,render:4.7,ashlar:2.8,earth:3.2,cobbles:1.55,
+export const repeats={block:2.4,sheet:4.15,rubble:4.33,chalk:4.26,limewash:6.4,render:4.7,ashlar:2.8,earth:3.2,cobbles:1.55,
  tiles:2.16,wood:1.4,rock:1.63,walk:2.63,foliage:1,grass:1};
 
 const images=new Map();
@@ -43,6 +43,21 @@ export function fabricMap(kind){
  const stone=kind==='rubble'||kind==='chalk'||kind==='limewash';
  if(stone){
   masonry(ctx,n,kind==='chalk',rnd,rgb,wrap);
+ }else if(kind==='block'){
+  const w=n/6,h=n/12;
+  rect(0,0,n,n,'#c7c1bc');
+  for(let i=0;i<6;i++)for(let j=0;j<12;j++){
+   const x=i*w,y=j*h,l=236+18*rnd();
+   rect(x+.7,y+.7,w-1,h-1,rgb(l,l-3*rnd(),l-7*rnd()));
+   rect(x+1,y+.91,w-1.6,.68,'rgba(255,255,255,.55)');
+  }
+ }else if(kind==='sheet'){
+  const pitch=n/32;
+  for(let j=0;j<32;j++){
+   const x=j*pitch,l=229+rnd()*23;
+   rect(x,0,pitch,n,rgb(l,l,l-4));
+   rect(x,0,1.3,n,'#9b9d98');rect(x+1.3,0,1.08,n,'#fffef9');
+  }
  }else if(kind==='cobbles'){
   const w=n/21;
   rect(0,0,n,n,'#b3aca5');

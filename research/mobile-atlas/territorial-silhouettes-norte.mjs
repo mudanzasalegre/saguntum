@@ -122,7 +122,7 @@ if(!before){
    const read=(s,t)=>{const hit=down(m,q(s,t))[0],attr=m.geometry.getAttribute('color'),
     rgb=new T.Color().fromBufferAttribute(attr,hit.face.a);return {y:hit.point.y,tint:rgb.getHexString()};};
    const ridge=read(0,.52),band=[read(.80,.52),read(-.80,.52)],off=[read(1.15,.52),read(-1.15,.52)],flanks=[read(4.5,.52),read(-4.5,.52)];
-   assert(Math.abs(ridge.y-eave-2.9)<.02);
+   assert(Math.abs(ridge.y-eave-part.rise)<.02);
    assert(band.every(r=>r.tint===part.skylightColor.slice(1)));assert(off.every(r=>r.tint===part.cover.slice(1)));
    assert(flanks.every(r=>r.y<ridge.y-1&&r.y>eave),flanks);
    rep.checks[name]={...rep.checks[name],ridge,band,off,flanks,lightWidth:part.skylight};

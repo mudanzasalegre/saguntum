@@ -44,6 +44,7 @@ jobs:
           node research/test-terrain-query.mjs
           node research/test-territory-collision.mjs
           node research/mobile-atlas/validate-north-visits.mjs
+          node --test research/test-placa-arse.mjs research/test-sagunto-fachadas.mjs
           node research/mobile-atlas/silhouette-coverage.mjs
           node research/site-pack/validate-runtime.mjs
           python3 research/site-pack/pack.py verify

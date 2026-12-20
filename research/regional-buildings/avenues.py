@@ -23,6 +23,7 @@ from shapely.geometry import Polygon, Point, LineString, box
 
 from sources import ASSETS, TERRITORY, HERE
 import cavallers
+import placa_arse
 from coastal_edges import signed_spacing, margins
 from coastal_marsh import corner, south_bays, corint_paving, corner_furniture, marsh
 from courtyards import pack_water
@@ -34,6 +35,8 @@ EMPTY = Polygon()
 # Nominal half width to kerb, half width to private space, luminaire,
 # spacing, tree or planting type and number of parking lanes.
 PROFILES = {
+    'arse': (2.98, 6.42, 'elbow', 26, 'small', 0),
+    'cronista': (3.3, 7.64, 'high', 27, 'plane', 0),
     'cami': (2.05, 6.55, 'globe', 21, 'small', 0),
     'horts': (3.36, 6.5, 'arm', 26, '', 1),
     'valencia': (3.71, 8.6, 'disc', 24, 'small', 0),
@@ -71,6 +74,8 @@ PROFILES = {
     'circle': (3.38, 5.1, '', 0, '', 0)
 }
 NAMES = {
+    'Carrer dels Tres Barrancs': 'arse', "Carrer de la Partida de l'Oliba": 'arse',
+    'Carrer del Cronista Bru i Vidal': 'cronista', 'Carrer Alquerieta de Roc': 'arse',
     'Carrer Camí Reial': 'cami', 'Carrer dels Horts': 'horts', 'Carrer de València': 'valencia',
     'Avinguda del País Valencià': 'pais', 'Avinguda Doctor Palos': 'palos',
     'Avinguda dels Sants de la Pedra': 'sants', 'Avinguda Sants de la Pedra': 'sants',
@@ -973,6 +978,7 @@ def survey(region, area, roads, objects, terrain, plans):
     margins(fixture,rows,local,walls,plans,rect)
     if region=='sagunto':
         cavallers.edging(layers,items,clean,rows,union)
+        placa_arse.draw(layers,items,blocks,plans,clean,union)
     if region=='almarda':
         corner_furniture(items)
         marsh(layers,items,local,plans,blocks,clean,union)

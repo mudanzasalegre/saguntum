@@ -7,6 +7,8 @@ import {joinedHeight} from './avenue-joins.js';
 
 // Monochrome relief, sRGB base, rise (m) relative to traffic, metric period.
 const colours={
+  court:['asphalt',0x467ca5,0,2.4],courtKey:['asphalt',0xab594b,0,2.4],
+  courtLine:['asphalt',0xf3efe1,.013,1.39],
   oxideTile:['paving',0xc16e56,.103,2.4],rimRed:['paving',0xcc4a39,.124,3.2],rimWhite:['paving',0xf3eddd,.124,3.2],
   ditch:['pool',0x426866,(ditchMask-100)*.001,7.61],reedBank:['grass',0x697446,.01,2.8],
   granite:['sett',0x939397,0,2.71],header:['sett',0x797778,0,3.8],rodeno:['sett',0xa38d83,0,3.93],
@@ -23,7 +25,7 @@ const colours={
   oxide:['asphalt',0xb7645b,.009,3.47],bikeLane:['asphalt',0x98675c,.008,2.13]
 };
 const tones=Object.fromEntries(Object.entries(colours).map(([k,[,colour]])=>[k,new Color(colour)]));
-const masks=new Set(['granite','header','rodeno','asphalt','sett','ashlar','slab','cream','apricot','dust','earth','garden','shingle','rose','kerb','ramp','brick','cycle','oxideTile','rimRed','rimWhite','ditch','reedBank']);
+const masks=new Set(['court','courtKey','granite','header','rodeno','asphalt','sett','ashlar','slab','cream','apricot','dust','earth','garden','shingle','rose','kerb','ramp','brick','cycle','oxideTile','rimRed','rimWhite','ditch','reedBank']);
 
 // Even/odd scan conversion, keeping the open centres of rings and courtyards.
 // The masked channel is sampled by both the original street renderer and the

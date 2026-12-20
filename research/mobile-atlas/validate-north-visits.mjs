@@ -45,14 +45,37 @@ for(const [id,n] of [['trinquet-municipal',19],['ermita-sant-cristofol',20],['al
   faces+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;
  });
  const sc=id==='ermita-sant-cristofol',al=id==='alqueria-aigua-fresca';
- const [least,budget]=sc?[15000,30000]:al?[24000,44000]:[30,3500];
- assert(faces>=least&&faces<budget,[id,faces]);
- assert(meshes<94,[id,meshes]);
+ const [least,budget]=sc?[15000,30000]:al?[24000,44000]:[2800,6400];
+ assert(faces>=least&&faces<budget,id+' has '+faces+' facets');
+ assert(meshes<94,id+' has '+meshes+' meshes');
  assert.equal(urban.site.group.userData.evidencedOpenings,sc?10:al?35:26);
  console.log(id,faces,'triangles in',meshes,'batches');
  const model=await buildHeritageModel(id,{...inventory,heightAt,project,needed:()=>true});
  assert.equal(model.claims[0].ids.length,1);
  assert.equal(model.claims[0].rings.length,1);
+ if(!sc&&!al){
+  const [a,b]=record.model.parts[0].ring.slice(8,10).map(ll=>project(...ll));
+  const L=Math.hypot(b.x-a.x,b.z-a.z),c=(b.x-a.x)/L,s=(b.z-a.z)/L;
+  const point=(u,y,r)=>new T.Vector3(a.x+u*c-r*s,y,a.z+u*s+r*c);
+  const detail=urban.site.group.children,ref=project(...record.coordinate);
+  const h=heightAt(ref.x,ref.z);
+  const hit=(p,q)=>new T.Raycaster(p,q.clone().sub(p).normalize()).intersectObjects(detail,false)[0];
+  const measured=hit(point(34,h+21,-7.76),point(34,h,-7.76));
+  assert.ok(Math.abs(measured.point.y-h-15.66)<.19,'the roof follows the high ridge');
+  for(let i=0;i<11;i++){
+   const x=L*(.1175+i*.0765);
+   const recess=hit(point(x,h+4.57,2),point(x,h+4.57,0));
+   const pier=hit(point(x-2.58,h+4.57,2),point(x-2.58,h+4.57,0));
+   assert.ok(recess.distance-pier.distance>1.8,'recessed bay '+i);
+  }
+  const stair=hit(point(76,h+2.17,-7.62),point(68,h+2.17,-7.62));
+  const wall=hit(point(76,h+2.17,-4.76),point(68,h+2.17,-4.76));
+  assert.ok(stair.distance-wall.distance>1.1,'setback of the principal door');
+  const portable=await instantiateAtlasVisit(record,{project,heightAt,renderer:{northPortable:true}});
+  const count=portable.site.group.children.reduce((sum,o)=>sum+o.geometry.attributes.position.count/3,0);
+  assert.ok(count<=1050,'handheld roof and gable '+count);
+  portable.site.dispose();
+ }
  if(sc||al){
   assert.equal(nearestSheet(place.x,place.z,150),id);
   assert.equal(nearestSheet(place.x,place.z,500),null,'no close sheet on atlas overview');

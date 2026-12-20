@@ -1125,6 +1125,8 @@ async function buildRegion(region,ids,place){
  if(!regionsBuilt.size)primeRegionTextures(renderer,[terrain.group,monuments.group]);
  const {createStationContext}=await import('./sagunto-station-context.js');
  const {santMiquelPart,createSantMiquel}=await import('./sagunto-sant-miquel.js');
+ const {marigilParts,createMarigil}=await import('./sagunto-marigil.js');
+ for(const id of marigilParts)excludeBuildingIds.add(id);
  excludeBuildingIds.add(santMiquelPart);
  if(streets?.paving)streets.paving.add(streets,streets.paving.data,project,urban.groundHeight,terrain.meshHeightAt);
  const stationContext=saguntoStation=createStationContext({buildings:urbanData.buildings,rail:extension.rail||[],project,heightAt:terrain.meshHeightAt,inside:saguntoInside});
@@ -1146,6 +1148,7 @@ async function buildRegion(region,ids,place){
  fitTheatreGraniteTerrain(terrain.mesh.geometry,city.roads);
  const palos=createDoctorPalosEnvelopes({T:THREE,projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt:terrain.meshHeightAt,inside:saguntoInside});
  if(palos.children.length)city.buildings.add(palos);
+ city.buildings.add(createMarigil({projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt:terrain.meshHeightAt,compact:phoneDetail}));
  city.buildings.add(createSantMiquel({projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt:terrain.meshHeightAt,compact:phoneDetail}));
  const cuts=Object.values(archaeology.sites).flatMap(s=>s.currentMasks||[s.currentMask]).filter(mask=>mask&&mask.permanent!==false);
  if(streets){

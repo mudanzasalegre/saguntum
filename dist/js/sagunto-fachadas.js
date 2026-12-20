@@ -53,7 +53,7 @@ export function drawSaguntoRoof({part,p,holes,area,roofY,groundHigh,h,tile,roof,
   profile=[nx,nz,(lo+hi)*.5,Math.min(.36,4.2/width)];
  }
  const rings=[p,...holes].map(ring=>ring.map(v=>[v.x,v.z]));
- const course=roofCourse(p,buffer.repeat||2,profile);
+ const course=roofCourse(p,buffer?.repeat||2,profile);
  const result=roofFabric({rings,profile,style:part?.style,lid:roof,rect:null,x,z,roof:roofY,height:h,groundHigh,absolutePlane,section,
   face(points,elevations,surface,color=roof){
    for(let i=1;i<points.length-1;i++){
