@@ -1,0 +1,311 @@
+{
+  "sha": "9f5f714b72300e219ad89e8fa34884b6b093d337",
+  "dist": "e0f6ae6698c7fa9c66e75da7da6971f4b60410ef",
+  "render": "WebKit emulado · 390 × 844 para 3D y 375 × 664 para plano, WebGL2; no dispositivo físico ni prueba Chrome",
+  "territorial3D": {
+    "sim-test": {
+      "ok": true,
+      "steps": [
+        {
+          "era": "current",
+          "matches": [
+            {
+              "tri": 1008,
+              "xyz": [
+                3458.669921875,
+                73.74600219726562,
+                -481.2699890136719
+              ]
+            }
+          ],
+          "stop": "teatro-basilicas",
+          "masked": false,
+          "tile": true
+        },
+        {
+          "era": "current",
+          "matches": [
+            {
+              "tri": 1008,
+              "xyz": [
+                3458.669921875,
+                73.74600219726562,
+                -481.2699890136719
+              ]
+            }
+          ],
+          "stop": "teatro-basilicas",
+          "masked": false,
+          "tile": true
+        },
+        {
+          "era": "historical",
+          "matches": [],
+          "stop": null,
+          "masked": true,
+          "tile": true
+        },
+        {
+          "era": "current",
+          "matches": [
+            {
+              "tri": 1008,
+              "xyz": [
+                3458.669921875,
+                73.74600219726562,
+                -481.2699890136719
+              ]
+            }
+          ],
+          "stop": "teatro-basilicas",
+          "masked": false,
+          "tile": true
+        }
+      ],
+      "afterTheatre": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-norte",
+          "geometry": {
+            "count": 348,
+            "colors": [
+              2.194701910018921,
+              3.7212941646575928,
+              2.7015061378479004
+            ],
+            "remate": 476
+          }
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-principal",
+          "geometry": {
+            "count": 41914,
+            "colors": null,
+            "remate": 476
+          }
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente42",
+          "geometry": {
+            "count": 396,
+            "colors": null,
+            "remate": 0
+          }
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "atlas-test": {
+      "ok": true,
+      "steps": [
+        {
+          "era": "current",
+          "matches": [
+            {
+              "tri": 1008,
+              "xyz": [
+                3458.669921875,
+                73.74600219726562,
+                -481.2699890136719
+              ]
+            }
+          ],
+          "stop": "teatro-basilicas",
+          "masked": false,
+          "tile": true
+        },
+        {
+          "era": "current",
+          "matches": [
+            {
+              "tri": 1008,
+              "xyz": [
+                3458.669921875,
+                73.74600219726562,
+                -481.2699890136719
+              ]
+            }
+          ],
+          "stop": "teatro-basilicas",
+          "masked": false,
+          "tile": true
+        },
+        {
+          "era": "historical",
+          "matches": [],
+          "stop": null,
+          "masked": true,
+          "tile": true
+        },
+        {
+          "era": "current",
+          "matches": [
+            {
+              "tri": 1008,
+              "xyz": [
+                3458.669921875,
+                73.74600219726562,
+                -481.2699890136719
+              ]
+            }
+          ],
+          "stop": "teatro-basilicas",
+          "masked": false,
+          "tile": true
+        }
+      ],
+      "afterTheatre": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-norte",
+          "geometry": {
+            "count": 348,
+            "colors": [
+              2.194701910018921,
+              3.7212941646575928,
+              2.7015061378479004
+            ],
+            "remate": 476
+          }
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-principal",
+          "geometry": {
+            "count": 41914,
+            "colors": null,
+            "remate": 476
+          }
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente42",
+          "geometry": {
+            "count": 396,
+            "colors": null,
+            "remate": 0
+          }
+        }
+      ],
+      "errors": [],
+      "missing": []
+    }
+  },
+  "plan": {
+    "sim-2d": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "theatre",
+          "stop": "teatro-basilicas",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "historicalAlbum": true,
+          "returnedCurrentSameStop": true
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-norte",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-principal",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente42",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "fotges",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        }
+      ]
+    },
+    "atlas-2d": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "theatre",
+          "stop": "teatro-basilicas",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "historicalAlbum": true,
+          "returnedCurrentSameStop": true
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-norte",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-principal",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente42",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "fotges",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        }
+      ]
+    }
+  },
+  "temporaryRegistryFixture": {
+    "places": 38,
+    "issues": [
+      "Ficha de visita incompleta · ficha-incompleta",
+      "Identificador de visita duplicado · visita-de-prueba"
+    ],
+    "stop": "interior",
+    "selection": "visita-de-prueba",
+    "link": "#visita-de-prueba/interior"
+  }
+}
