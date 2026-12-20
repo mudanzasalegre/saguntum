@@ -1,0 +1,7 @@
+# Teatro anterior a la reforma · Luz en los vanos altos
+
+En la [foto de Daniel Villafruela de septiembre de 1969](https://commons.wikimedia.org/wiki/File:Sagunto-1969-Amphit%C3%A9atre-RI-51-0000972.jpg) se ve azul de cielo en dos vanos altos. La [foto de mayo de 1979](https://commons.wikimedia.org/wiki/File:Sagunto-1.jpg) mira al paño de tres huecos: sus centros se ven oscuros, pero eso no dice qué pasaba al otro lado. La [sección C de Almagro](https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_09) distingue ambos conjuntos sin mostrar el reverso de los vanos. El [estudio de González Moreno-Navarro](https://doi.org/10.3989/ic.1993.v45.i428.1121) atribuye al Archivo del SPAL una foto del estado posterior a las obras de Ferrant, sin acreditar la fecha de toma ni que muestre el reverso de esos huecos.
+
+El modelo preobra tiene un fondo y una cara exterior opaca en los cinco vanos. Los rayos de prueba distinguen ambas superficies, en los dos marcos de cámara. Eso describe la malla, no mide la profundidad del muro histórico. Para abrir solo esa línea de visión haría falta una toma tardía que sitúe los dos vanos, el corte axial y un extremo del mismo paño, o una sección contemporánea que muestre las dos caras. Se conserva la malla de ambas fases y no se infiere que hubiese un paso.
+
+[Controles del modelo y de las fotos](visita15-preobra-vanos-luz-prueba.json). No se vuelven a publicar las imágenes de archivo. Véase [el estudio de los dinteles del paño de tres](visita15-preobra-muro-alto-dinteles.md), una observación distinta.
