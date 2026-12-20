@@ -19,11 +19,16 @@ export function espolonCrestAtSeam(range,index){
 const THICKNESS=2.9,H=(x,z)=>Math.hypot(x,z);
 const lerp=(a,b,t)=>a+(b-a)*t;
 const near=(a,b)=>a&&b&&Math.hypot(a[0]-b[0],a[1]-b[1])<.00000045;
-function quad(out,a,b,c,d,normal){
+function quad(out,a,b,c,d,normal,colors,tints){
  const u=b.map((v,i)=>v-a[i]),v=c.map((e,i)=>e-a[i]);
  const dot=(u[1]*v[2]-u[2]*v[1])*normal[0]+(u[2]*v[0]-u[0]*v[2])*normal[1]+(u[0]*v[1]-u[1]*v[0])*normal[2];
- if(dot>=0)out.push(...a,...b,...c,...a,...c,...d);
- else out.push(...d,...c,...b,...d,...b,...a);
+ if(dot>=0){
+  out.push(...a,...b,...c,...a,...c,...d);
+  if(colors)colors.push(tints[0],tints[1],tints[2],tints[0],tints[2],tints[3]);
+ }else{
+  out.push(...d,...c,...b,...d,...b,...a);
+  if(colors)colors.push(tints[3],tints[2],tints[1],tints[3],tints[1],tints[0]);
+ }
 }
 export function buildEspolonFront({outline,world,batch,keyFor,heightAt,qa,stats,inside,noise}){
  const at=outline.findIndex((_p,i)=>ESPOLON_REGISTER.every((q,j)=>near(outline[i+j],q)));
@@ -57,20 +62,23 @@ export function buildEspolonFront({outline,world,batch,keyFor,heightAt,qa,stats,
   const brace=BASE_BUTTRESS[i]??0;
   const shoulder=edge?outside(lerp(baseWidth,topWidth,.32),lerp(bodyBottom,top,.32))
     :outside(lerp(THICKNESS*.53,toeDistance,.34*brace),Math.min(top-1.10,bodyBottom+1.95+1.45*brace));
-  return {head,inHead,inFoot,foot,shoulder,p};
+  return {head,inHead,inFoot,foot,shoulder,p,brace};
  });
- const torso=[],base=[];
+ const torso=[],base=[],baseColors=[];
+ // Keep the tonal contrast only on the existing splayed stone support.
+ // Two photographs distinguish it from the dark upper wall and exposed rock.
+ const lower=x=>.80+.08*x.brace,upper=x=>.80+.18*x.brace;
  for(let i=0;i<normals.length;i++){
   const a=section[i],b=section[i+1],n=normals[i],ex=[n.x,0,n.z];
   quad(torso,a.shoulder,b.shoulder,b.head,a.head,ex);
-  quad(base,a.foot,b.foot,b.shoulder,a.shoulder,ex);
+  quad(base,a.foot,b.foot,b.shoulder,a.shoulder,ex,baseColors,[lower(a),lower(b),upper(b),upper(a)]);
   quad(torso,a.inFoot,b.inFoot,b.inHead,a.inHead,[-n.x,0,-n.z]);
   quad(torso,a.head,b.head,b.inHead,a.inHead,[0,1,0]);
   qa.wallBases.push({x:(a.p.x+b.p.x)*.5,z:(a.p.z+b.p.z)*.5,bottom:Math.min(a.foot[1],b.foot[1]),top:Math.max(a.head[1],b.head[1]),component:'espolon-frente-curvo',kind:'east-masonry',thickness:THICKNESS});
  }
  // The untouched butt faces close both interfaces; do not duplicate them.
  const key=keyFor('dos-mayo','espolon-frente-curvo','unknown','east-masonry');
- batch.raw(key,torso,.96);batch.raw(key,base,.80);
+ batch.raw(key,torso,.96);batch.raw(key,base,baseColors);
  stats.wallLengthM+=length;stats.perimeterLengthM+=length;
  qa.espolonFront={first,last,length,stations:section.map(({head,inHead,inFoot,foot,shoulder})=>({head,inHead,inFoot,foot,shoulder})),triangles:(torso.length+base.length)/9,dimensions:'approximate',walkable:false};
  return [first,last];
