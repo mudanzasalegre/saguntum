@@ -1,0 +1,86 @@
+{
+  "base": "078908a8637fb16ea4335faa74a7c531b01d0032",
+  "dist": "6aa37ce811dcdbdf696f79db472aab93692314b2",
+  "engine": "WebKit WPE emulado en nube",
+  "ui": "375×664, DPR de dispositivo 3; límite gráfico normal 1,7",
+  "runsPerCell": 1,
+  "data": {
+    "atlas": {
+      "normal": {
+        "first": {
+          "at": 5507,
+          "engine": "webgl2",
+          "readyMs": 826,
+          "webglTriangles": 627895,
+          "webglCalls": 330,
+          "renderWidth": 637,
+          "renderHeight": 1128
+        },
+        "firstRenderMs": 4381,
+        "secondRenderMs": 821,
+        "secondRatio": 1.7,
+        "restoreBeforeSecondMs": 0,
+        "crownStartAfterFirstMs": 1,
+        "completedLocalBytes": 9132855,
+        "sha256Run": "9487d908ee27e9397bf027c61da7d5355e39e406a1099588e42ebcc45f414124"
+      },
+      "primera_a_1": {
+        "first": {
+          "at": 5751,
+          "engine": "webgl2",
+          "readyMs": 1000,
+          "webglTriangles": 836975,
+          "webglCalls": 338,
+          "renderWidth": 375,
+          "renderHeight": 664
+        },
+        "firstRenderMs": 4006,
+        "secondRenderMs": 852,
+        "secondRatio": 1.7,
+        "restoreBeforeSecondMs": 2,
+        "crownStartAfterFirstMs": 2,
+        "completedLocalBytes": 9132855,
+        "sha256Run": "541670ffc96c7cfaf31a05f2f06b3d0eed54cc32d42dad31d8fafc3a68bdbb4d"
+      }
+    },
+    "sim": {
+      "normal": {
+        "first": {
+          "at": 6872,
+          "engine": "webgl2",
+          "readyMs": 1083,
+          "webglTriangles": 841391,
+          "webglCalls": 340,
+          "renderWidth": 637,
+          "renderHeight": 1128
+        },
+        "firstRenderMs": 4646,
+        "secondRenderMs": 847,
+        "secondRatio": 1.7,
+        "restoreBeforeSecondMs": 0,
+        "crownStartAfterFirstMs": 0,
+        "completedLocalBytes": 9132855,
+        "sha256Run": "cb86eccf9b7049aa0cadaef3fd3fcd9b7bfae75d63fa028385ef0bae09dea801"
+      },
+      "primera_a_1": {
+        "first": {
+          "at": 6961,
+          "engine": "webgl2",
+          "readyMs": 924,
+          "webglTriangles": 632311,
+          "webglCalls": 332,
+          "renderWidth": 375,
+          "renderHeight": 664
+        },
+        "firstRenderMs": 5188,
+        "secondRenderMs": 818,
+        "secondRatio": 1.7,
+        "restoreBeforeSecondMs": 1,
+        "crownStartAfterFirstMs": 0,
+        "completedLocalBytes": 9132855,
+        "sha256Run": "227b5975f5417d0121aeaf31334e6dd29f65dbd98dc64e2565dbde2352f0f114"
+      }
+    }
+  },
+  "verdict": "No cambio de producto; las geometrías de primer cuadro son distintas. Safari físico sin probar."
+}
