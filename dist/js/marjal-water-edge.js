@@ -38,7 +38,7 @@ export function bankDistance(surface,mobile=false){
   return {texture,uv:new T.Vector4(minX,minZ,1/w,1/h)};
 }
 
-export function shallowLagoon(material,surface,planar,mobile){
+export function shallowLagoon(material,surface,planar,mobile,moonlight={value:0}){
   const {texture,uv}=bankDistance(surface,mobile);
   const uniforms={bankMap:{value:texture},bankTransform:{value:uv}};
   material.addEventListener('dispose',()=>texture.dispose());
@@ -57,16 +57,29 @@ export function shallowLagoon(material,surface,planar,mobile){
     `);
   }else{
     material.onBeforeCompile=shader=>{
-      Object.assign(shader.uniforms,uniforms);
+      Object.assign(shader.uniforms,uniforms,{lagoonNight:moonlight});
       shader.vertexShader='varying vec2 vLagoon;\n'+shader.vertexShader.replace('#include <begin_vertex>',
         '#include <begin_vertex>\n vLagoon=vec2(position.x,-position.y);');
-      shader.fragmentShader='uniform sampler2D bankMap;uniform vec4 bankTransform;varying vec2 vLagoon;\n'+shader.fragmentShader
+      shader.fragmentShader='uniform float lagoonNight;uniform sampler2D bankMap;uniform vec4 bankTransform;varying vec2 vLagoon;\n'+shader.fragmentShader
         .replace('#include <color_fragment>',`#include <color_fragment>
           float channel=texture2D(bankMap,(vLagoon-bankTransform.xy)*bankTransform.zw).r;
           vec3 sediment=mix(vec3(.72,.49,.30),vec3(1.54,1.13,.77),smoothstep(0.,.29,channel));
           diffuseColor.rgb*=mix(sediment,vec3(.85,1.,1.02),smoothstep(.10,.84,channel));
         `).replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
           roughnessFactor+=.24*(1.-smoothstep(.01,.53,channel));
+        `).replace('#include <opaque_fragment>',`
+          // The smaller pools have no reflection camera. Let their own
+          // ripples break the moon path and fade it into the reed margin.
+          if(lagoonNight>.001){
+            vec3 eyeRay=normalize(vViewPosition);
+            float horizon=1.-clamp(dot(normal,eyeRay),0.,1.);
+            vec3 moonRay=normalize(mat3(viewMatrix)*vec3(960.,490.,-400.));
+            float alignment=max(0.,dot(moonRay,reflect(-eyeRay,normal)));
+            vec3 sky=mix(vec3(.016,.029,.047),vec3(.039,.065,.096),horizon*horizon);
+            sky+=vec3(.62,.79,1.)*(.20*pow(alignment,420.)+.078*pow(alignment,24.));
+            outgoingLight+=lagoonNight*sky*mix(.33,.90,smoothstep(.04,.75,channel));
+          }
+          #include <opaque_fragment>
         `);
     };
     material.customProgramCacheKey=()=> 'marjal-water-edge-v1';
