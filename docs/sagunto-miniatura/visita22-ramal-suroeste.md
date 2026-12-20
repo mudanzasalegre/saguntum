@@ -1,0 +1,9 @@
+# Alto Horno · La maqueta confunde calzada y acera en el ramal este
+
+El ramal oriental de la bifurcación al suroeste del Alto Horno aparece separado por una mediana de tierra en la misma zona de los vuelos [PNOA 2021](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&CRS=EPSG:25830&BBOX=738417,4393008,738479,4393086&WIDTH=620&HEIGHT=780&STYLES=&FORMAT=image/jpeg&LAYERS=PNOA2021) y [PNOA 2024](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&CRS=EPSG:25830&BBOX=738417,4393008,738479,4393086&WIDTH=620&HEIGHT=780&STYLES=&FORMAT=image/jpeg&LAYERS=PNOA2024). Las referencias de planta son la punta de la mediana al llegar a la glorieta y la línea blanca del este que acompaña el ramal hacia las marcas junto al árbol.
+
+En los tres constructores del modelo (Atlas clásico y territorio nativo y empaquetado), 15 de 15 sondas del oeste muestran asfalto y ninguna de las 15 de la mediana tiene capa vial propia, sin que falte terreno. En el este, la maqueta da asfalto en tres, material de acera en 11 y ninguna capa vial local en una. Las 11 sondas sobre la calzada observada están repartidas entre cuatro secciones a lo largo de unos 26 m, no a lo largo de todo el ramal. No se detectaron capas superpuestas en estas sondas. La elevación de la malla respecto de su terreno es digital: no mide escalón, ancho ni permiso de tránsito reales.
+
+![Sondas de control sobre ejes locales, dibujo sin ortofoto](visita22-ramal-suroeste-sondas.svg)
+
+[Lecturas de las 45 sondas](visita22-ramal-suroeste-sondas.json), reproducidas por CPU con el corte `fa378a0b`. Para corregir la franja sin dejar un parche artificial, falta fijar ambos bordes exteriores hasta el giro inferior y el empalme superior mediante una imagen registrada o un plano reciente corroborado. Esta nota no cambia escena, recorridos ni accesos.
