@@ -73,3 +73,43 @@ Para verificar la equivalencia del dibujo y repetir las acciones desde la interf
 python research/test-native-instance-render-v4.py http://127.0.0.1:8249/
 python research/mobile-atlas/night-lighting.py 'http://127.0.0.1:8249/?modules=packed' ../pruebas/gpu chromium 1440x900 webgpu
 ```
+
+## Portada pública con la versión nocturna del 20 de diciembre
+
+Aperturas de [`#atlas`](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) con la luz inicial, un navegador Chromium nuevo para cada intento y el mismo criterio de primera escena 3D del primer corte. Los tres perfiles se ejecutaron en el mismo PC. El teléfono y la tableta emulan tamaño, pantalla táctil y navegador móvil a escala 1. No miden la velocidad del procesador o de la gráfica de un móvil físico.
+
+| Sites | Perfil | Cinco aperturas, en segundos | Mediana | Solicitudes¹ | Triángulos |
+| --- | --- | --- | ---: | ---: | ---: |
+| 82 | 390 × 844 | 7,931 · 7,768 · 8,127 · 8,556 · 7,868 | 7,931 s | 182 | 1.878.447 |
+| 82 | 1024 × 768 | 21,029 · 21,426 · 21,285 · 20,185 · 19,443 | 21,029 s | 283 | 5.654.900 |
+| 82 | 1440 × 900 | 30,728 · 28,019 · 30,166 · 21,900 · 20,146 | 28,019 s | 284 | 5.703.186 |
+
+¹ Mediana de las entradas de recursos que registró el navegador. En la versión 81 se contaron 594 en móvil y 678 en escritorio. Los módulos agrupados reducen los viajes al servidor. En las quince aperturas de la versión 82 no se descargó `night.bin` ni se registraron errores de red, página o consola. [La guía de noche](noche/README.md) explica cuándo se carga el alumbrado.
+
+En el perfil móvil, la mediana de la versión 82 bajó un 29 % frente a la 81. En escritorio subió 5,627 s frente a la 81 y varió más de diez segundos entre intentos. Las cifras de Sites incluyen tanto la red como la carga del equipo. Las pruebas alternadas en local sirven para distinguir el trabajo del navegador de la descarga.
+
+### Preparación del terreno y los edificios
+
+En Sagunto se reutilizan las muestras originales de las esquinas de la cuadrícula, antes de aplicar las cotas de los cimientos. Los recortes y las subdivisiones conservan su propio cálculo. Los entornos de la Casa dels Berenguer, el Museo, la Vía del Pòrtic, la Domus, el Circo y el Foro esperan al relieve definitivo para montar el suelo y el caserío.
+
+El [montaje de la geometría](../../dist/js/heritage-batch.js) de la Plaça Major, la Judería, el Calvario, el Museo, la Vía del Pòrtic y el Salvador lee los índices de cada pieza en el orden de los triángulos. Escribe directamente en las listas de vértices, normales, coordenadas de textura y colores que usará la tarjeta gráfica. La Sang mantiene su preparación propia porque vuelve a ajustar los escalones y las piezas de la cúpula antes de redondear las coordenadas.
+
+La [prueba del terreno](../../research/test-terrain-query.mjs) compara 97.244 consultas de altura y contrasta las mallas con y sin una segunda corrección local. La [prueba de las piezas](../../research/test-heritage-batch.mjs) compara la proyección anterior con la nueva tras varias ampliaciones de memoria, con caras planas y curvas. Se comparó también la escena de apertura completa con el [inventario de geometría](../../research/mobile-atlas/geometry-snapshot.mjs), incluidos elementos invisibles e interiores.
+
+| Vista inicial | Perfil | Mallas | Búferes | Diferencias frente a Sites 82 |
+| --- | --- | ---: | ---: | ---: |
+| Sagunto | 390 × 844 | 447 | 1.613 | 0 |
+| Sagunto | 1024 × 768 y 1440 × 900, cada uno | 3.408 | 13.516 | 0 |
+| Puerto | 390 × 844 | 238 | 1.275 | 0 |
+| Puerto | 1024 × 768 y 1440 × 900, cada uno | 1.628 | 7.090 | 0 |
+| Costa | 390 × 844 | 176 | 800 | 0 |
+| Costa | 1024 × 768 y 1440 × 900, cada uno | 361 | 1.718 | 0 |
+
+Para aislar el tiempo de cálculo se alternaron diez aperturas en dos servidores locales con `?modules=packed#atlas` a 1440 × 900. Se invirtió el orden de cada pareja y se usó un proceso nuevo en cada intento. Ambas versiones dibujaron 5.703.186 triángulos. Las cinco parejas de capturas de la portada difieren en 11 o 12 píxeles de 1.296.000, con un salto máximo de una unidad por canal de color sobre 255.
+
+| Servidor local | Cinco aperturas, en segundos | Mediana | Memoria JS al terminar¹ |
+| --- | --- | ---: | ---: |
+| Referencia de Sites 82 | 15,662 · 17,776 · 16,526 · 17,319 · 16,950 | 16,950 s | 2.149 MB |
+| Relieve y montaje optimizados | 14,948 · 15,859 · 15,828 · 15,650 · 15,955 | 15,828 s | 2.073 MB |
+
+¹ Mediana redondeada al MB, según `performance.memory.usedJSHeapSize` en la prueba de Chromium. Excluye la memoria propia de la GPU. El ahorro local de 1,122 s (6,6 %) corresponde a esta comparación controlada.

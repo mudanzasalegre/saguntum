@@ -60,4 +60,16 @@ python research/mobile-atlas/night-lighting.py 'http://127.0.0.1:8249/?modules=p
 
 Si cambia la posición de las luminarias del modelo, [capture.mjs](../../../research/night/capture.mjs) obtiene los centros a partir del Atlas local con Playwright para Node. Revisa las diferencias de `fixtures.json` antes de ejecutar `node research/night/build.mjs` para regenerar el conjunto. Las direcciones de los haces se mantienen en [monuments.mjs](../../../research/night/monuments.mjs).
 
-[Volver a edificios y sectores](../README.md)
+## Pruebas de la publicación
+
+En Sites 82 se abrieron las 37 visitas y los seis ámbitos del Atlas a 1440 × 900. En el Simulador se abrió la primera parada de las 37 visitas con pantalla táctil emulada a 390 × 844. Los registros no mostraron errores de página ni desbordamiento horizontal. Puedes ver las capturas completas del [Teatro en el Atlas](atlas-pc.jpg) y del [Alto Horno en el Simulador](simulador-movil.jpg).
+
+En la tableta emulada con WebKit a 820 × 1180 se comprobó también que el centro del dibujo cambiara de luminosidad al pasar de noche a día, que se conservara la selección entre visores y que se pudiera volver a la hora elegida tras recargar. Se probaron controles con Chromium, WebKit y Firefox, desde 320 × 568 hasta 1440 × 900. Los tamaños y gestos se ensayaron en un PC con perfiles de navegador. Las pruebas no miden el rendimiento de teléfonos o tabletas físicos.
+
+### Giro de pantalla
+
+Al pasar de 320 × 568 a 568 × 320 y volver, el lienzo conservaba el ancho horizontal. El navegador reducía la página y los botones. El Atlas y el Simulador dejan ahora que el lienzo siga el tamaño de su contenedor. Al cambiar de orientación actualizan la cámara y la resolución del dibujo. En menos de 360 píxeles de ancho se muestran números en los puntos del mapa y se mantiene el nombre accesible de cada visita.
+
+La [prueba de la interfaz](../../../research/mobile-atlas/night-lighting.py) gira cada visor con la noche ya activada. Comprueba el tamaño del lienzo, la dirección de la visita, la luz, los botones y el regreso a la orientación inicial. Para repetirla en local se puede sustituir la lista de tamaños del ejemplo por `320x568,390x844,844x390,820x1180`.
+
+[Tiempos de apertura y pruebas de WebGPU](../arranque.md) · [Volver a edificios y sectores](../README.md)
