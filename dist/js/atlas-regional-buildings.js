@@ -89,7 +89,7 @@ export function idleRegionalGround(){photographs?.(0,0,Infinity);}
 // instance pool, the street tree prototypes or their surveyed positions.
 export function saguntoRelief(compact){
   const live=new Map(),frame=new T.Matrix3();
-  function record(part,rings,box,base,roof,roofAt,ground){
+  function record(part,rings,box,base,roof,roofAt,ground,id){
     const ring=rings[0],style=part.style,n=ring.length;
     const bounds=[box.minX,box.minZ,box.maxX,box.maxZ];
     const key=Math.floor(box.minX/160)+'/'+Math.floor(box.minZ/160);
@@ -97,7 +97,7 @@ export function saguntoRelief(compact){
     const tile=live.get(key);
     for(let i=0;i<4;i++)tile.facadeBounds[i]=(i<2?Math.min:Math.max)(tile.facadeBounds[i],bounds[i]);
     const levels=Math.max(1,Math.min(14,Math.round((roof-base)/style.storey)));
-    const row={classic:true,style:style.family,type:style.type,spacing:style.spacing,seed:style.seed,
+    const row={id,classic:true,style:style.family,type:style.type,spacing:style.spacing,seed:style.seed,
       rings:rings.map(r=>r.map(p=>[p.x,p.z])),year:part.year,domestic:style.domestic,
       outerEdges:Array(n).fill(false),edgeKinds:Array(n).fill('s'),
       floor:base,eaves:roof,storey:style.family===3?roof-base:Math.max(2.4,Math.min(4.5,(roof-base)/levels)),

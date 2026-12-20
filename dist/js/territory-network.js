@@ -3,6 +3,9 @@ import * as T from 'three';
 import {SectorStream} from './territory-stream.js';
 import {resource,networkBase} from './territory-ground.js';
 import {streetMaterial,streetGeometry,streetAreas} from './territory-street-surfaces.js';
+import {project} from './territory-coordinates.js';
+import {setCrossingGrades,sidewalkEnds} from './palancia-grades.js';
+import {buildCrossings} from './palancia-bridges.js';
 import {rampToQueralt} from './queralt-access.js';
 import {clipSectorPaving} from './sector-streets-cut.js';
 import {createTheatreRigolaEra,theatreRigolaMesh} from './theatre-road-rigola.js';
@@ -40,7 +43,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     return surface;
   }
   dummy.rotation.order='YXZ';
-  let props=null,night=0;
+  let props=null,night=0,bridges=null;
   propsReady.then(result=>{props=result;props.setNight(night);}).catch(error=>console.warn('Mobiliario',error));
   const sectors=new MetricGrid(index.tileSize||1000);
   for(const sector of index.tiles)indexBounds(sectors,sector,sector.bounds);
@@ -54,6 +57,10 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     const surface=prepareStreetMaterial();
     const [data,prepared,fronts]=await Promise.all([resource(networkBase+sector.url),propsReady.catch(()=>null),loadStreetFronts(sector)]);
     if(sector.id==='10_-6')rampToQueralt(data.roads,heightAt);
+    const spans=/^(3_-[12]|2_-2|8_-1)$/.test(sector.id)?setCrossingGrades(data.roads,heightAt,project):null;
+    if(spans?.size&&!bridges){
+      bridges=buildCrossings({heightAt,project});streets.add(bridges.group);bridges.setNight(night);
+    }
     const rg=new T.Group(),vg=new T.Group(),solids=new MetricGrid(12),decks=new MetricGrid(16),publicWays=new MetricGrid(48),lamps=[];
     const draw=(geometry,parent)=>{
       if(!geometry.index.count){geometry.dispose();return;}
@@ -70,7 +77,8 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     // individual planks and fittings. Isolate only their visual indices.
     const timber=sector.id==='10_-4'||sector.id==='10_-5'?data.roads.filter(road=>
       road.kind==='footway'&&road.surface==='wood'&&!road.deck&&coastBoardwalks.has(road.id)):[];
-    const main=shelf.length||summit||timber.length?{...data,roads:data.roads.filter(road=>road!==summit&&!shelf.includes(road)&&!timber.includes(road))}:data;
+    const main=shelf.length||summit||timber.length||spans?.size?{...data,roads:data.roads.filter(road=>!spans?.has(road)&&road!==summit&&!shelf.includes(road)&&!timber.includes(road))}:data;
+    if(spans?.size)main.roads.push(...sidewalkEnds(spans));
     const dunePaths=timber.length?draw(streetGeometry({roads:timber},heightAt),rg):null;
     if(dunePaths){
       dunePaths.name='Almardà · accesos de reserva';
@@ -173,6 +181,8 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     });
   }
   function bridgeHeight(x,z,pedestrianOnly=false){
+    const top=bridges?.heightAt(x,z);
+    if(!pedestrianOnly&&Number.isFinite(top))return top-.20;
     let deck=null;
     nearbyTiles(x,z,0,tile=>{
       for(const {a,b,road,i} of tile.decks.at(x,z)){
@@ -262,6 +272,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     }
     const pose=routePose(edge,next,car,heightAt);
     if(!edge.deck)pose.y+=avenues.lift(pose.x,pose.z);
+    else if(!edge.road.bridge)pose.y=Math.max(pose.y,avenues.walkTop(pose.x,pose.z));
     if(car&&(vehicles.some(other=>other!==actor&&carsOverlap(pose,other.pose))||
         viewer&&touchesCar(pose,viewer.x,viewer.z,.6,viewer.y-1.68))){
       actor.speed=0;return true;
@@ -301,7 +312,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
         if(tile.summitRoad)tile.summitRoad.visible=!hasSummitWalk();
         if(tile.dunePaths)tile.dunePaths.visible=!hasDuneWalks();
       }
-      const sources=night>.025&&flags.land&&alt<=125?Array.from(stream.live.values()).flatMap(tile=>tile.lamps||[]).concat(avenues.lamps):[];
+      const sources=night>.025&&flags.land&&alt<=125?Array.from(stream.live.values()).flatMap(tile=>tile.lamps||[]).concat(avenues.lamps,bridges?.lamps??[]):[];
       localLights.update(sources,{x,z,range:alt,budget,night,enabled:flags.land,
         blocked:(px,pz)=>heritage?.isReplaced('',px,pz)||heritage?.ownsFurniture(px,pz)});
       populate(vehicles,true,flags.cars?[9,18,maxCars][budget]:0);
@@ -314,10 +325,14 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       if(flags.cars)step(vehicles,true,delta);else{cars.count=0;vehicles.length=0;reservations.clear();}
       if(flags.people)step(people,false,delta);else{walkers.count=0;people.length=0;}
     },
-    setNight(n){night=n;avenues.setNight(n);props?.setNight(n);actors.setNight(n);stream.live.get('8_0')?.dormida?.setNight(n);},
-    dispose(){avenues.dispose();stream.dispose();localLights.dispose();},
+    setNight(n){night=n;bridges?.setNight(n);avenues.setNight(n);props?.setNight(n);actors.setNight(n);stream.live.get('8_0')?.dormida?.setNight(n);},
+    dispose(){bridges?.dispose();avenues.dispose();stream.dispose();localLights.dispose();},
     bridgeHeight,
-    walkingHeight(x,z){return Math.max(heightAt(x,z),bridgeHeight(x,z)??-Infinity)+.2+avenues.lift(x,z);},
+    walkingHeight(x,z){
+      const road=bridgeHeight(x,z);
+      return road===null?heightAt(x,z)+.2+avenues.lift(x,z):
+        Math.max(Math.max(heightAt(x,z),road)+.2,avenues.walkTop(x,z));
+    },
     safeToWalk(x,z,radius=.32,feetY){
       if(avenues.collides(x,z,radius,feetY))return false;
       if(vehicles.some(a=>!heritage?.contextHiddenAt?.(a.pose.x,a.pose.z)&&touchesCar(a.pose,x,z,radius,feetY)))return false;

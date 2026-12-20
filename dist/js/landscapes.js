@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {createMarshLandscape} from './landscape-marjal.js';
 import {createDunesLandscape} from './landscape-dunes.js';
+import {crossingIds} from './palancia-grades.js';
 import {createPalanciaLandscape} from './landscape-palancia.js';
 import {industrialEvidence} from './port.js';
 
@@ -18,7 +19,7 @@ export function registerLandscapes(datasets,catalog,byId,tourOrder){
  return records;
 }
 export const inLandscapeBounds=shape=>(x,z,margin=0)=>((x-shape.cx)/Math.max(1,shape.rx-margin))**2+((z-shape.cz)/Math.max(1,shape.rz-margin))**2<1;
-export function landscapeRoadExclusions(record){return new Set([...(record.survey.boardwalks||[]),...(record.survey.bridges||[])].map(r=>String(r.id)));}
+export function landscapeRoadExclusions(record){if(record.id==='rio-palancia')return new Set(crossingIds);return new Set([...(record.survey.boardwalks||[]),...(record.survey.bridges||[])].map(r=>String(r.id)));}
 export function createLandscapeHeritage(region,options){
  const result=factories[region](options),points={},views={},bounds={},exclusions=[],vegetationExclusions=[],excludedIds=new Set();
  for(const[id,site]of Object.entries(result.sites)){

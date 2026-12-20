@@ -101,7 +101,8 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
     const [cells,,water]=plan.tiles[key];
     const basins=registerBasins(water,x,z,projectUtm,heightAt,inside);
     const ties=pavingBoundary(plan.seams?.[key],size,frame,heightAt,region==='sagunto'?.102:.034);
-    return {size,basins,ties,grid,steps,frame,cells,layers:plan.layers,resolution:res,atlas,base:atlas?.166:.206,origin:[x,z]};
+    const banks=x<4172&&x+size>2741&&z<-811&&z+size>-1244?plan.river:null;
+    return {size,basins,ties,banks,grid,steps,frame,cells,layers:plan.layers,resolution:res,atlas,base:atlas?.166:.206,origin:[x,z]};
   }
 
   function install({key,i,j,basins,ties},result){
@@ -162,6 +163,13 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
     if(!tile||!root.visible||!parent.visible)return 0;
     const offset=Math.floor((z-j*size)*res/size)*res+Math.floor((x-i*size)*res/size);
     return tile.mask[offset]||0;
+  }
+  function walkTop(x,z){
+    if(region!=='sagunto'||!plan?.river||!root.visible||!parent.visible)return -Infinity;
+    const p=toUtm(x,z);
+    if(p.x<3517||p.x>4158||p.z< -1063||p.z> -816)return -Infinity;
+    const hit=covers(p.x,p.z);
+    return hit?gradeAt(p.x,p.z,x,z,(hit-100)*.001)+(atlas?.166:.206):-Infinity;
   }
   function lift(x,z){
     const hit=covers(x,z);
@@ -259,7 +267,7 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
     return result;
   }
   function setNight(value){night=value;furnishing.setNight(value);}
-  return {update,stats,setNight,collides,lift,covers,suspend,
+  return {update,stats,setNight,collides,lift,covers,walkTop,suspend,
     get lamps(){return furnishing.lamps;},
     dispose(){
       ended=true;suspend();worker.close();furnishing.dispose();

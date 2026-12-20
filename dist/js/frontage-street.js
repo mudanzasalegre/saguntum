@@ -12,7 +12,7 @@ function index(){
       const x=line[i-2]/10,z=line[i-1]/10,u=line[i]/10,v=line[i+1]/10;
       const dx=u-x,dz=v-z,l=Math.hypot(dx,dz);
       if(l<=.01)continue;
-      const limit=id==='major'?7:id==='sants'||id==='pais'||id==='mediterrani'||id==='camp'||id==='nou'?23:15;
+      const limit=id==='major'?7:id==='sants'||id==='roda'||id==='pais'||id==='mediterrani'||id==='camp'||id==='nou'?23:15;
       const segment={x,z,dx:dx/l,dz:dz/l,l,id,limit};
       for(let a=Math.floor((Math.min(x,u)-limit)/48);a<=Math.floor((Math.max(x,u)+limit)/48);a++)
         for(let b=Math.floor((Math.min(z,v)-limit)/48);b<=Math.floor((Math.max(z,v)+limit)/48);b++){

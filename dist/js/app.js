@@ -616,6 +616,11 @@ function cameraFloor(x,z){
   y=excavation?.groundAt(x,z,y)??y;
   y=archaeology?.forumGround?.surfaceHeight(x,z,y)??y;
  }
+ if(activeRegion==='sagunto'||activeRegion==='palancia')y=Math.max(y,regionalCity(activeRegion)?.avenues?.walkTop(x,z)??-Infinity);
+ if(activeRegion==='palancia'){
+  const site=landscapes.palancia?.heritage?.sites['rio-palancia'];
+  if(site?.group.visible)y=Math.max(y,site.bridgeHeightAt(x,z));
+ }
  return Math.max(activeRegion==='coast'||isLandscape(activeRegion)?0:-Infinity,y);
 }
 let resetAtlasKeys,centrePlan,viewLook,cancelMouseLook;
@@ -1133,8 +1138,6 @@ async function buildRegion(region,ids,place){
  const summit=include('ermita-sant-cristofol');
  const urbanData={...extension.geo,roads:extension.geo.roads.filter(r=>
   !(summit&&r.id==='733358392:0')&&!excludedRoads.has(String(r.osmId||r.id)))};
- saguntoBridges=atlasBridgeDecks(extension.decks,project,saguntoInside);
- if(saguntoBridges.segments.length)addToRegion(saguntoBridges.group);
  const {westGround}=await import('./sagunto-west-ground.js');
  const {castleWestMeshDetail,neckDetail,westLocalGrade,westOverlay,tresCastelletsLowerGround}=westGround(project,monuments,include('castle'));
  archaeology.forumGround=archaeology.sites['forum-plaza']?.group.userData.ground??streets?.forum;
@@ -1159,15 +1162,18 @@ async function buildRegion(region,ids,place){
  const {createStationContext}=await import('./sagunto-station-context.js');
  const {santMiquelPart,createSantMiquel}=await import('./sagunto-sant-miquel.js');
  const {marigilParts,createMarigil}=await import('./sagunto-marigil.js');
- for(const id of marigilParts)excludeBuildingIds.add(id);
+ const {infantSchoolParts,createInfantSchool}=await import('./sagunto-blasco.js');
+ for(const id of [...marigilParts,...infantSchoolParts])excludeBuildingIds.add(id);
  excludeBuildingIds.add(santMiquelPart);
  if(streets?.paving)streets.paving.add(streets,streets.paving.data,project,urban.groundHeight,terrain.meshHeightAt);
+ saguntoBridges=atlasBridgeDecks(extension.decks,project,saguntoInside,terrain.meshHeightAt);
+ if(saguntoBridges.segments.length)addToRegion(saguntoBridges.group);
  const stationContext=saguntoStation=createStationContext({buildings:urbanData.buildings,rail:extension.rail||[],project,heightAt:terrain.meshHeightAt,inside:saguntoInside});
  for(const id of stationContext.usedIds)excludeBuildingIds.add(id);
  if(stationContext.group.children.length){applySaguntoRoofPhotography(stationContext.group,terrain.photo,extended.data.bounds);addToRegion(stationContext.group);}
  $('loading-status').textContent='Preparando las calles de Sagunto…';await pause();const [facades,features]=await mapReady.facades;
  const relief=facades&&features?.saguntoRelief(deviceProfile().mobile);
- city=regionCity({data:urbanData,streetMasks:streets?.streetMasks,saguntoFabric:facades,saguntoRelief:relief,project,heightAt:urban.groundHeight,urban:localDrawing(urban,sacred.group,civic.group,archaeology.group),terrainHeightAt:terrain.meshHeightAt,castlePhoneSlope:phoneDetail&&place==='castle',inBounds:saguntoInside,excludeBuildingIds,exclusions:[...sacred.exclusions,...civic.exclusions,...archaeology.exclusions,...(glorietaSite?.exclusions||streets?.gardens||[])],vegetationExclusions:[...(archaeology.vegetationExclusions||[]),...(glorietaSite?.exclusions||streets?.gardens||[]),...(monuments.theatre?.userData.vegetationExclusions||[]),...(monuments.castle?.userData.vegetationExclusions||[])]});
+ city=regionCity({data:urbanData,streetMasks:streets?.streetMasks,saguntoFabric:facades,saguntoRelief:relief,project,heightAt:urban.groundHeight,urban:localDrawing(urban,sacred.group,civic.group,archaeology.group),terrainHeightAt:terrain.meshHeightAt,castlePhoneSlope:phoneDetail&&place==='castle',inBounds:saguntoInside,excludeBuildingIds,exclusions:[...sacred.exclusions,...civic.exclusions,...archaeology.exclusions,...(glorietaSite?.exclusions||streets?.gardens||[])],vegetationExclusions:[...saguntoBridges.vegetationExclusions,...(archaeology.vegetationExclusions||[]),...(glorietaSite?.exclusions||streets?.gardens||[]),...(monuments.theatre?.userData.vegetationExclusions||[]),...(monuments.castle?.userData.vegetationExclusions||[])]});
  if(relief){
   city.updatePhotography=features.registerRegionalGround(relief,terrain,renderer);
   idleRegionalGround=features.idleRegionalGround;
@@ -1181,7 +1187,8 @@ async function buildRegion(region,ids,place){
  fitTheatreGraniteTerrain(terrain.mesh.geometry,city.roads);
  const palos=createDoctorPalosEnvelopes({T:THREE,projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt:terrain.meshHeightAt,inside:saguntoInside});
  if(palos.children.length)city.buildings.add(palos);
- city.buildings.add(createMarigil({projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt:terrain.meshHeightAt,compact:phoneDetail}));
+ const northOptions={projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt:terrain.meshHeightAt,compact:phoneDetail};
+ city.buildings.add(createMarigil(northOptions),createInfantSchool(northOptions));
  city.buildings.add(createSantMiquel({projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt:terrain.meshHeightAt,compact:phoneDetail}));
  const cuts=Object.values(archaeology.sites).flatMap(s=>s.currentMasks||[s.currentMask]).filter(mask=>mask&&mask.permanent!==false);
  if(streets){
@@ -1250,9 +1257,18 @@ async function buildRegion(region,ids,place){
  land.density=landscapeDetail(land.heritage.group);
  if(land.context)for(const id of [...theatreBuildingIds,...land.context.castleBuildingIds])land.heritage.excludedIds.add(String(id));
  $('loading-status').textContent='Levantando los edificios del entorno…';await pause();
+ let banks;
+ if(region==='palancia'){
+  const {palanciaNeighbours}=await import('./palancia-neighbours.js');
+  banks=palanciaNeighbours({project,projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),northVisits,
+    renderer,compact:phoneDetail,heightAt:land.terrain.meshHeightAt});
+  for(const key of banks.parts)land.heritage.excludedIds.add(key);
+  land.heritage.sites['rio-palancia'].currentGroup.add(banks.monuments);
+ }
  // Natural landscapes keep fine architectural details concentrated near mapped settlements.
  const detailBounds=region==='marjal'?{minX:850,maxX:1110,minZ:5090,maxZ:5320}:region==='almarda'?{minX:6650,maxX:7200,minZ:-3500,maxZ:-2700}:{minX:-300,maxX:600,minZ:-800,maxZ:200};
  land.city=regionCity({regionalBuildings:await buildingsReady,data:cityData,project,heightAt:land.urban.groundHeight,urban:land.urban,terrainHeightAt:land.terrain.meshHeightAt,inBounds:(x,z,m=0)=>inLandscapeBounds(cfg.shape)(x,z,m)&&!land.mask.isWater(x,z),excludeBuildingIds:land.heritage.excludedIds,exclusions:land.heritage.exclusions,vegetationExclusions:[...land.heritage.vegetationExclusions,...(land.context?.theatre?.userData.vegetationExclusions||[])],detailBounds,treeLimit:region==='palancia'?850:240,marjalEraReserve:region==='marjal'});addToRegion(land.city.group);
+ if(banks)land.city.buildings.add(banks.buildings);
  land.environment=createLandscapeEnvironment({data:land.water,project,mask:land.mask,mobile:mobile(),reduced});addToRegion(land.environment.group);land.environment.setLight(lightMode);
  }
  // The markings and palace threshold share the street surface drawn by the Glorieta.

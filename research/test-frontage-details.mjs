@@ -123,3 +123,26 @@ for(const compact of [false,true])test('Accesorios cercanos con capacidad limita
   fixtures.reset();fixtures.flush();
   assert.ok(fixtures.root.children.every(o=>!o.visible));
 });
+
+test('Rodamilans · el ladrillo bajo el alféizar sólo aparece en el frente del primer bloque',()=>{
+  globalThis.matchMedia=()=>({matches:false});
+  const group=new T.Group(),update=nearFacades(group);
+  const x=3883,z=-923;
+  const a={id:'cat-4061801YJ3946A_part1-0',style:2,type:'urban',floor:42,eaves:67.6,
+    storey:3.2,seed:4,spacing:3,outerEdges:[true,false,false,false],edgeKinds:['fpf','ss','ss','ss'],
+    rings:[[[x,z],[x+9,z+2],[x+9,z+8],[x,z+8]]],bounds:[x,z,x+9,z+8]};
+  const live=new Map([['q',{rows:[a]}]]),parts=group.children[0],shade=new T.Color();
+  function count(v){
+    update(x+4,z-6,9,2,live,()=>true,v);
+    let buff=0;
+    assert.ok(parts.instanceMatrix.array.every(Number.isFinite));
+    for(let i=0;i<parts.count;i++){
+      parts.getColorAt(i,shade);
+      if(shade.getHex()===0xd7b88c)buff++;
+    }
+    return buff;
+  }
+  assert.ok(count(1)>5);
+  a.id='cat-4061802YJ3946A_part6-0';
+  assert.equal(count(2),0);
+});

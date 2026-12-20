@@ -7,7 +7,7 @@ import {registerUrbanMaterial} from './territory-urban-material-record.js';
 import {realismUniforms} from './territory-realism.js';
 import {locateStreet} from './frontage-street.js';
 import {smallFittings} from './frontage-hardware.js';
-import {balconyFittings,groundLevel,upperFittings} from './frontage-details.js';
+import {balconyFittings,groundLevel,upperFittings,riverFront} from './frontage-details.js';
 import {detailPalette,regionalFittings} from './territory-regional-detail.js';
 
 function detailMaterial(){
@@ -93,9 +93,9 @@ export function nearFacades(group,project){
     zinc=new T.Color('#707b79'),awning=new T.Color('#b9b394'),edge=new T.Color('#d8d1bd'),
     shutter=new T.Color('#526456'),louvre=new T.Color('#738170'),
     bamboo=new T.Color('#b18c5e'),blindIvory=new T.Color('#d4cdb8'),blindSlate=new T.Color('#8b9996'),
-    blindHem=new T.Color('#72746a'),apron=new T.Color('#bc896e');
+    buff=new T.Color('#d7b88c'),peach=new T.Color('#f0b18b'),blindHem=new T.Color('#72746a'),apron=new T.Color('#bc896e');
   let lastKey='',count=0,limit=max;
-  const finishCode=new Map([[lime,0],[edge,0],[concrete,1],[apron,1],[iron,2],[shutter,2],[louvre,2],
+  const finishCode=new Map([[lime,0],[buff,0],[peach,0],[edge,0],[concrete,1],[apron,1],[iron,2],[shutter,2],[louvre,2],
     [zinc,3],[blindHem,3],[awning,4],[bamboo,4],[blindIvory,4],[blindSlate,4]]);
   const palette=detailPalette(finishCode),hardware=smallFittings(group,compact);
   let tail=capacity;
@@ -103,7 +103,7 @@ export function nearFacades(group,project){
     if(count>=limit)return;
     assign(count++,x,y,z,yaw,w,h,d,color,tilt);
   }
-  function assign(index,x,y,z,yaw,w,h,d,color,tilt){
+  function assign(index,x,y,z,yaw,w,h,d,color,tilt=0){
     frame.position.set(x,y,z);frame.rotation.set(0,yaw,0,'YXZ');frame.rotation.x=tilt;
     frame.scale.set(w,h,d);frame.updateMatrix();
     finishes.setX(index,finishCode.get(color));parts.setMatrixAt(index,frame.matrix);parts.setColorAt(index,color);
@@ -117,7 +117,9 @@ export function nearFacades(group,project){
     const locate=locateStreet(x,z,project);
     hardware.reset();tail=capacity;
     lastKey=key;count=0;limit=Math.min(max,[2500,6500,11520][budget]);
-    const reach=[38,72,116][budget],yardReach=[55,128,165][budget],rows=[];
+    const centre=project?project(x,z):{x,z};
+    const river=Math.abs(centre.x-3915)<338&&Math.abs(centre.z+940)<206;
+    const reach=river?[48,98,148][budget]:[38,72,116][budget],yardReach=[55,128,165][budget],rows=[];
     const intersects=([l,t,k,b])=>k>=x-yardReach-8&&l<=x+yardReach+8&&b>=z-yardReach-8&&t<=z+yardReach+8;
     for(const v of live.values()){
       if(v.facadeBounds&&!intersects(v.facadeBounds))continue;
@@ -143,7 +145,7 @@ export function nearFacades(group,project){
       const radius=r.type==='shed'||r.type==='store'?yardReach:reach;
       if(dist(r)>radius)continue;
       const floors=Math.round((r.eaves-r.floor)/r.storey),historic=r.style===0||r.style===4;
-      const stone=historic?lime:concrete,rail=historic?iron:zinc;
+      const stone=historic?lime:concrete;
       for(let i=0;i<loop.length&&count<limit;i++){
         if(!r.outerEdges[i])continue;
         const a=loop[i],b=loop[(i+1)%loop.length],dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);
@@ -173,13 +175,16 @@ export function nearFacades(group,project){
           // Keep the entire old rail and reveal budget. Optional detail uses the
           // upper end of the buffer, so it can never displace a balcony or portal.
           let decor;
-          if(distance<39&&r.style!==3&&r.type!=='ciudadDormida'&&(kind==='f'||kind==='p')){
+          const detailed=r.style!==3&&r.type!=='ciudadDormida'&&(kind==='f'||kind==='p');
+          const axis=detailed&&(river||distance<39)?locate(px,pz,nx,nz):'';
+          const front=river&&!historic&&floors>=3?riverFront(r.id,axis):0;
+          const rail=historic||front===1?iron:front?palette.chalk:zinc;
+          if(distance<39&&detailed){
             const box=(u,y,v,w,h,d,c,tilt=0)=>{
               if(tail<=max)return;
               assign(--tail,px+tx*u+nx*v,y,pz+tz*u+nz*v,yaw,w,h,d,c,tilt);
             };
             const put=(id,u,y,v,w,h,d)=>hardware.place(id,px+tx*u+nx*v,y,pz+tz*u+nz*v,yaw+(sign>0?Math.PI:0),w,h,d);
-            const axis=locate(px,pz,nx,nz);
             decor={row:r,kind,j,seed,width:bayWidth,base:localGround,top:topAtBay,distance,sign,p:palette,free,box,put,axis};
             groundLevel(decor);
           }
@@ -216,6 +221,12 @@ export function nearFacades(group,project){
             const balcony=balconyBay(j,level,seed);
             const y=r.floor+(level+(balcony?.112:.286))*r.storey;
             const shadeTone=joineryTone(j,level,seed);
+            if(front&&tail>max){
+              const strip=front===1&&!balcony,thickness=strip?.203*r.storey:front===4?.126:.186;
+              const tint=strip?buff:front===2?peach:palette.render;
+              const datum=r.floor+level*r.storey;
+              assign(--tail,px+nx*.036,strip?datum+.147*r.storey:datum-.011,pz+nz*.036,yaw,bayWidth,thickness,.098,tint);
+            }
             if(distance<32&&shadeTone>.44&&shadeTone<.79){
               // Partly lowered esparto and roller blinds sit ahead of the
               // recessed glass. Each opening keeps its actual lintel and sill.
@@ -248,13 +259,14 @@ export function nearFacades(group,project){
               continue;
             }
             const promenade=r.type==='promenade';
-            const w=promenade?bayWidth*.955:Math.min(bayWidth*.83,width+.30),depth=promenade?1.12:historic?.58:.83,h=historic?.83:.96;
+            const w=promenade||front>1?bayWidth*.955:Math.min(bayWidth*.83,width+.30),depth=promenade||front===3?1.12:historic?.58:front===1?.39:.83,h=historic?.83:.96;
             if(y-.065-localGround<2.35)continue;
             // Verify both outer corners as well as the bay centre on angled blocks.
             if(!free(w,depth))continue;
-            at(px,y,pz,0,depth*.50,w,.13,depth,stone);
+            at(px,y,pz,0,depth*.50,w,.13,depth,front?palette.render:stone);
             const rim=depth-.045;
-            if(!historic&&r.seed%3===1){
+            const solid=!historic&&!front&&r.seed%3===1;
+            if(solid){
               const panel=r.style===2&&r.year>=1940&&r.year<1990?apron:concrete;
               at(px,y+.33,pz,0,rim,w-.04,.57,.11,panel);
               if(distance<25)at(px,y+.62,pz,0,rim,w+.01,.045,.15,stone);
@@ -267,10 +279,10 @@ export function nearFacades(group,project){
             const n=distance<34?(historic?9:7):4;
             for(let bar=0;bar<n;bar++){
               const offset=(w-.14)*(bar/(n-1)-.5);
-              const baseRail=!historic&&r.seed%3===1?.6:.0;
+              const baseRail=solid?.6:0;
               at(px,y+(h+baseRail)*.51,pz,offset,rim,.027,h-baseRail-.05,.036,rail);
             }
-            if(decor&&count<limit)balconyFittings({...decor,level,w,depth,h,y,rail,historic,solid:!historic&&r.seed%3===1});
+            if(decor&&count<limit)balconyFittings({...decor,level,w,depth,h,y,rail,historic,solid});
             if(!historic&&!promenade&&distance<36&&(seed+j*7+level)%11===0){
               const top=r.floor+(level+.83)*r.storey,projection=.86;
               // The canopy pitches away from the wall, with a shallow hanging valance.

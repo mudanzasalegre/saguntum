@@ -49,6 +49,7 @@ function profile(f){
   if(f.offset)return [3,3];
   if(f.kind==='steps')return [surfaces[f.surface]??3,4];
   if(palePalanciaRamp(f))return [2,10];
+  if(f.kind==='track'&&!f.offset&&!f.deck&&!f.bridge&&(f.osm===1504176715||f.osm===1504176720))return [2,10];
   const alternative=['footway','pedestrian','square'].includes(f.kind)?3:['path','track'].includes(f.kind)?2:0;
   const marking=f.car&&!f.oneway&&f.width>=6&&['primary','secondary','tertiary','trunk'].includes(f.kind);
   return [usesAbrilSett(f)?4:surfaces[f.surface]??alternative,marking?1:f.car?(f.oneway?8:9):0];

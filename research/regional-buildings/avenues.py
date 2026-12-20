@@ -25,6 +25,7 @@ from sources import ASSETS, TERRITORY, HERE
 import cavallers
 import placa_arse
 import golas
+import palancia
 from coastal_edges import signed_spacing, margins
 from coastal_marsh import corner, south_bays, corint_paving, corner_furniture, marsh
 from courtyards import pack_water
@@ -40,12 +41,15 @@ PROFILES = {
     'teuladi': (2.86, 3.45, '', 0, '', 0),
     'almenara': (2.84, 4.12, 'coast', 26, '', 0),
     'arse': (2.98, 6.42, 'elbow', 26, 'small', 0),
+    'blasco': (5.27, 11.87, 'elbow', 26, 'small', 1),
     'cronista': (3.3, 7.64, 'high', 27, 'plane', 0),
     'cami': (2.05, 6.55, 'globe', 21, 'small', 0),
     'horts': (3.36, 6.5, 'arm', 26, '', 1),
     'valencia': (3.71, 8.6, 'disc', 24, 'small', 0),
     'pais': (2.03, 12.1, 'elbow', 26, 'plane', 1),
     'sants': (4.72, 10.1, 'high', 28, '', 1),
+    'roda': (4.56, 9.84, 'high', 26, '', 1),
+    'bank': (3.23, 5.36, '', 0, '', 0),
     'palos': (3.82, 9.85, 'disc', 28, 'small', 0),
     'major': (1.66, 4.12, 'lantern', 19, '', 0),
     'gilet': (3.31, 6.16, 'disc', 27, '', 0),
@@ -79,6 +83,7 @@ PROFILES = {
 }
 NAMES = {
     'Carrer dels Tres Barrancs': 'arse', "Carrer de la Partida de l'Oliba": 'arse',
+    'Carrer del Catedràtic Josep Lluís Blasco Estellés': 'blasco',
     'Carrer del Cronista Bru i Vidal': 'cronista', 'Carrer Alquerieta de Roc': 'arse',
     'Carrer Camí Reial': 'cami', 'Carrer dels Horts': 'horts', 'Carrer de València': 'valencia',
     'Avinguda del País Valencià': 'pais', 'Avinguda Doctor Palos': 'palos',
@@ -106,7 +111,7 @@ NAMES = {
     'Carrer de la Gola': 'gola', 'Avinguda de les Salines': 'salines',
     "Avinguda d'Europa": 'europa', 'Carrer del Cigne': 'cigne'
 }
-CIRCLES = {78554570, 708060295, 78553062, 419854898}
+CIRCLES = {78554570, 708060295, 78553062, 419854898} | palancia.CIRCLES
 STUDY = runpy.run_path(str(HERE / 'quarter-footways.py'))
 to_utm = Transformer.from_crs(4326, 25830, always_xy=True).transform
 
@@ -210,6 +215,10 @@ class Section:
 
 def section(r, area):
     kind = 'circle' if r['osm'] in CIRCLES else NAMES.get(r.get('name'))
+    if r.get('name') == 'Carrer Rodamilans':
+        kind = 'roda'
+    elif r['osm'] in palancia.APPROACH:
+        kind = 'bank'
     if r['osm'] in (169208939, 1355416938, 169208937, 169208942):
         kind = 'moncofa'
     if r['osm'] == 89457083:
@@ -356,6 +365,8 @@ def build_surfaces(rows, walls, plans, terrain, other):
     riverside = [LineString(r['points']) for r in other if r['osm'] == 1124952329]
     walks = [line.buffer(5.35,single_sided=True).union(line.buffer(-5.3,single_sided=True)) for line in riverside]
     links = [line.buffer(-10.7, single_sided=True) for line in riverside]
+    if riverside:
+        walks.extend(palancia.pavement())
     envelope = union([r.cover(r.total) for r in rows]+list(beds.values())+walks+links)
     if any(r.road['osm'] == 22922650 for r in rows):
         carriage = clean(carriage.union(cavallers.roadway()))
@@ -383,7 +394,7 @@ def build_surfaces(rows, walls, plans, terrain, other):
     # The actual centre, sand bed and coarse white border are visible in
     # ICV 2025, including the offset of the boat from the island centre.
     roundabouts = [((10044.9,-4502.98),17.22,10.17),((10224.18,-3648.72),13,7.21),
-                   ((8345.41,738.11),24.27,16.14)]
+                   ((8345.41,738.11),24.27,16.14)]+palancia.ISLANDS
     islands = [(p,r,a) for p,r,a in roundabouts if envelope.intersects(Point(*p).buffer(r))]
     circles = union(Point(*p).buffer(a,quad_segs=16) for p,r,a in islands)
     envelope = clean(envelope.union(circles))
@@ -396,6 +407,8 @@ def build_surfaces(rows, walls, plans, terrain, other):
         local_walls = union(Polygon(g.exterior) for g in polygons(local_walls)).buffer(.011,quad_segs=2)
     protected_ground = union(g for g in terrain if g.intersects(envelope))
     allowed = clean(envelope.difference(union([plans,local_walls])))
+    if riverside:
+        allowed = clean(allowed.difference(union(palancia.channel())))
     # Tested with neighbouring walks, front doors and disconnected paths.
     roads = clean(carriage.union(crosses).intersection(allowed).difference(circles))
     if not circles.is_empty:
@@ -445,7 +458,7 @@ def build_surfaces(rows, walls, plans, terrain, other):
         layers['bikeLane'] = clean(annex.intersection(roads).difference(crosses.buffer(.4)))
     layers['cycle'] = bike
     flats = clean(flats.difference(bike))
-    for key,kinds in [('cream',['nou','mediterrani','cami','major','sants','corint','salines','jardines']),
+    for key,kinds in [('cream',['nou','mediterrani','cami','major','sants','roda','corint','salines','jardines']),
                       ('apricot',['pais','gola','marjal']),('dust',['assagador','alts','teuladi'])]:
         keep = union(r.cover(r.total) for r in rows if r.style in kinds)
         layers[key] = clean(flats.intersection(keep))
@@ -632,11 +645,6 @@ class Furniture:
             if line.length<9:
                 continue
             edge = Section({}, line, 'paseo', 0, 0, 1)
-            for t in np.arange(1.34,line.length-1,2.38):
-                x,z,a = edge.coords(t,4.82)
-                if self.flat.covers(Point(x,z)):
-                    self.items.append(('rail',x,z,a))
-                    self.block('rail',x,z,.35)
             for t in np.arange(5.2,line.length-1,18.75):
                 x,z,a = edge.coords(t,3.98)
                 self.put('light-globe',(x,z,a-math.pi/2),.12,9.34)
@@ -825,7 +833,7 @@ class Furniture:
                 parking = 1
             if parking:
                 sides = [-1,1][:parking]
-                if row.style=='galiano':
+                if row.style in ('galiano','blasco'):
                     sides=[1]
                 if row.style == 'italia':
                     sides = [row.sign] if row.road.get('oneway') else []
@@ -833,12 +841,18 @@ class Furniture:
                     sides = [1] if row.road.get('oneway') else [-1,1]
                 elif row.style == 'sants':
                     sides = [-1] if not row.road.get('oneway') else []
+                elif row.style == 'roda':
+                    # The street is digitised from east to west. East of the
+                    # retaining wall only the building side has a parking row.
+                    sides = [-1,1]
                 for s in sides:
                     for i,t in enumerate(np.arange(4.86,length-2.95,5.44)):
                         if (int(row.road['osm'])+i*7+s)%5<2:
                             continue
                         offset = .966 if row.style == 'italia' else self.edge(row,s)-1.12
                         x,z,a = row.coords(t,s*offset)
+                        if row.style=='roda' and s*math.cos(a)<0 and (x>3980 or x<3880):
+                            continue
                         hull = rect(x,z,a,4.52,2.0)
                         if not self.ground.contains(hull) or self.crossings.intersects(hull) or self.junctions.intersects(hull):
                             continue
@@ -982,6 +996,8 @@ def survey(region, area, roads, objects, terrain, plans):
     layers['ramp'] = clean(kerbs.intersection(ramps))
     layers.update(stripes(rows,ground,ramps.union(junctions)))
     fixture = Furniture(blocks,objects,ground,flat,planted,ramps,junctions)
+    if region=='sagunto':
+        palancia.rails(fixture)
     fixture.river(riverside)
     signed_spacing(fixture,rows)
     items = fixture.along(rows, sh.STRtree(high))
@@ -1002,6 +1018,8 @@ def survey(region, area, roads, objects, terrain, plans):
         assert not g.intersects(plans) or g.intersection(plans).area < max(.27,g.area*.002), (k,g.intersection(plans).area)
         assert not g.intersects(blocks) or g.intersection(blocks).area < max(.27,g.area*.002), (k,g.intersection(blocks).area)
     data = pack_surfaces(rows,axes,layers,items)
+    if region=='sagunto':
+        data['river'] = palancia.EDGES
     register_joins(data,plans,layers,region)
     baths = pack_water(region,data["tiles"],layers,items,STEP)
     payload = gzip.compress(json.dumps(data,separators=(',',':')).encode(),compresslevel=9,mtime=0)

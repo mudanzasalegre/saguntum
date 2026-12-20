@@ -1,4 +1,6 @@
 import * as T from 'three';
+import {axisFrame,crossingFor,crossings} from './palancia-grades.js';
+import {buildCrossings} from './palancia-bridges.js';
 import {project as projectUtm} from './territory-coordinates.js';
 
 const assets=new URL('../assets/',import.meta.url);
@@ -133,12 +135,24 @@ export function deckHeightAt(x,z,segments){
  }
  return height;
 }
-export function atlasBridgeDecks(decks,project,clip){
+export function atlasBridgeDecks(decks,project,clip,heightAt){
  const segments=normalizeDecks(decks,project,clip),group=new T.Group();
- group.name='Cruces del Palancia · tableros estimados del Simulador';
+ group.name='Puentes de Sagunto · rasantes estimadas del Simulador';
+ const included=new Set();
+ if(heightAt)for(const d of segments){
+  const spec=crossingFor(d.id);
+  if(!spec)continue;
+  const frame=axisFrame(spec,project);
+  d.ya=frame.floor(frame.station(d.a.x,d.a.z));
+  d.yb=frame.floor(frame.station(d.b.x,d.b.z));
+  included.add(spec);
+ }
+ const bridges=included.size?buildCrossings({project,heightAt,selected:crossings.filter(s=>included.has(s)),ramps:true}):null;
+ if(bridges)group.add(bridges.group);
  const strips=[],edges=[],truss=[];
  function quad(out,a,b,c,d){out.push(...a,...b,...c,...a,...c,...d);}
- for(const {a,b,ya,yb,half,normal:[nx,nz]} of segments){
+ for(const {id,a,b,ya,yb,half,normal:[nx,nz]} of segments){
+  if(bridges&&included.has(crossingFor(id)))continue;
   const p=(u,y,v)=>[u.x+nx*v,y,u.z+nz*v];
   quad(strips,p(a,ya,-half),p(a,ya,half),p(b,yb,half),p(b,yb,-half));
   for(const side of [-1,1]){
@@ -168,5 +182,9 @@ export function atlasBridgeDecks(decks,project,clip){
   const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color,roughness:.89,side:T.DoubleSide}));
   mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);
  }
- return {group,segments,heightAt:(x,z)=>deckHeightAt(x,z,segments)};
+ const vegetationExclusions=(bridges?.frames||[]).map(({frame,spec})=>{
+  const {length:L,location:p}=frame,low=spec.low-3.74,high=spec.high+3.74;
+  return [p(-2,low),p(L+2,low),p(L+2,high),p(-2,high)].map(([x,z])=>({x,z}));
+ });
+ return {group,segments,vegetationExclusions,heightAt:(x,z)=>Math.max(bridges?.heightAt(x,z)??-Infinity,deckHeightAt(x,z,segments))};
 }

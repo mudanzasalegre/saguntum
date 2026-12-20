@@ -35,6 +35,19 @@ function canopy(box,axis,mid,top,width,sign,p,seed,distance){
   }
 }
 
+// Two strings of registered flats, viewed from the river promenade.
+// Keep the original joinery and cadastral heights. Only their exposed
+// front receives the rails, continuous bands and roller doors.
+export function riverFront(id,axis){
+  if(axis==='roda'){
+    if(id?.startsWith('cat-4061801YJ3946A_'))return 1;
+    if(id?.startsWith('cat-4061802YJ3946A_'))return 2;
+    if(id?.startsWith('cat-4160901YJ3946A_'))return 3;
+  }
+  if(axis==='sants'&&(id?.startsWith('cat-3961102YJ3936B_')||id?.startsWith('cat-3961103YJ3936B_')))return 4;
+  return 0;
+}
+
 export function groundLevel({row:r,kind,j,seed,width,base,top,distance,sign,p,free,box,put,axis}){
   if(distance>39||kind==='c'||kind==='s'||r.type==='ciudadDormida'||r.style===3||width<1.46)return;
   const {w,sill,head,mid,span}=frontageBounds(r,kind,width,base,top);
@@ -90,10 +103,11 @@ export function groundLevel({row:r,kind,j,seed,width,base,top,distance,sign,p,fr
   }
   // A wide, non-commercial bay on a residential street. Keep the entrance
   // candidate and surveyed commercial uses independent of these infills.
-  const carriageStreet=axis==='major'||axis==='gilet'||axis==='valencia'||axis==='llibertat'||axis==='cendoya';
+  const river=riverFront(r.id,axis);
+  const carriageStreet=river===3||river===2&&(j+seed)%3!==0||river===1&&(j+seed)%2===0||axis==='major'||axis==='gilet'||axis==='valencia'||axis==='llibertat'||axis==='cendoya';
   if(!cash&&r.type==='urban'&&r.style!==5&&distance<38&&head-base>1.91&&w>1.48&&
      (carriageStreet||r.eaves-r.floor<13&&(seed+3*j)%7>2)){
-    const timber=axis==='major'||axis==='llibertat'&&!modern||!modern&&(seed+j)%3===1;
+    const timber=!river&&(axis==='major'||axis==='llibertat'&&!modern||!modern&&(seed+j)%3===1);
     const gate=timber?((seed+j)%4?'stable':'greenDoor'):'garage';
     const floor=base+.106;
     put(gate,mid,(head+floor)*.5,.063,w+.097,head-floor+.024,1);

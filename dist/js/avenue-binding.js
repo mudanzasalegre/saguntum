@@ -45,6 +45,7 @@ export function avenueLayer(options){
   return {update,maskRoad,
     get lamps(){return stream?.lamps??[];},
     get stats(){return stream?.stats;},
+    walkTop:(x,z)=>stream?.walkTop(x,z)??-Infinity,
     lift:(x,z)=>stream?.lift(x,z)||0,
     covers:(x,z)=>!!stream?.covers(x,z),
     collides:(x,z,r,y)=>stream?.collides(x,z,r,y)||false,

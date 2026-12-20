@@ -3,6 +3,7 @@
 import {createPavingTessellator} from './conforming-paving.js';
 import {drawBasins,ditchMask} from './courtyard-water.js';
 import {Color} from '../assets/vendor/three.core.js';
+import {fitBanks,drawBanks} from './palancia-walls.js';
 import {joinedHeight} from './avenue-joins.js';
 
 // Monochrome relief, sRGB base, rise (m) relative to traffic, metric period.
@@ -74,9 +75,10 @@ export function avenueGrade(raw,steps,atlas){
   return out;
 }
 
-export function drawAvenueTile({size,grid:raw,steps,frame,cells,layers,resolution,base,origin,atlas,basins,ties}){
+export function drawAvenueTile({size,grid:raw,steps,frame,cells,layers,resolution,base,origin,atlas,basins,ties,banks}){
   const grid=avenueGrade(raw,steps,atlas);
   const step=size/steps,width=steps+1;
+  fitBanks(banks,origin,grid,steps,step,base);
   const address=x=>Math.max(0,Math.min(steps,Math.round(x/step)));
   const ground=(x,z)=>grid[address(x)+address(z)*width];
   const sample=createPavingTessellator(ground,{step,offset:base});
@@ -125,6 +127,7 @@ export function drawAvenueTile({size,grid:raw,steps,frame,cells,layers,resolutio
     }
   }
   drawBasins(buffers,basins,frame,origin);
+  drawBanks(buffers,banks,frame,origin,grid,steps,step,base);
   for(const batch of Object.values(buffers)){
     batch.positions=new Float32Array(batch.positions);
     batch.uv=new Float32Array(batch.uv);

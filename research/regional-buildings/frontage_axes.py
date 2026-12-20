@@ -16,7 +16,7 @@ def collect():
                 continue
             for region in regions:
                 row = section(road,region)
-                if row and row.style!='circle':
+                if row and row.style not in ('circle','bank'):
                     source[row.style].append(row.line)
                     break
     groups = {}

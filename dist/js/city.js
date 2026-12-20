@@ -356,7 +356,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
       if(shapedRoof){if(plane||part.profile)fabricStats.lidarRoofProfiles++;else fabricStats.interpretedPitches++;}
     }
     buildingGrid.add(box,{p},7);buildingCount++;outlines.add(b.id);
-    const relief=part&&saguntoRelief?.record(part,rings,box,base,roofY,shapedRoof?.at,heightAt);
+    const relief=part&&saguntoRelief?.record(part,rings,box,base,roofY,shapedRoof?.at,heightAt,b.id);
     for(const ring of rings){
      const ringSign=ring===p?sign:-Math.sign(area(ring));
      const faceQuad=saguntoFabric&&ringSign>0?outwardQuad:quad;
