@@ -1911,6 +1911,13 @@
             "ha-fundacio"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "El fondo de cuchara expuesto al norte del pabellón es un resto de arrabio solidificado en la cuchara que lo transportaba. Se conserva sobre una base circular, separado del tapapiqueras.",
+          "sourceIds": [
+            "ha-upv-fondo-cuchara"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "El perfil inclinado del pabellón, el corredor de acceso y el límite del recinto. Junto al pabellón se distingue el gran disco horizontal del tapapiqueras y el cuerpo suspendido al otro lado de su pedestal.",
@@ -1920,7 +1927,8 @@
         "ha-europa2012",
         "ha-casa",
         "ha-upv-tapapiqueras",
-        "ha-memoria2008"
+        "ha-memoria2008",
+        "ha-upv-fondo-cuchara"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -2019,9 +2027,14 @@
             "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 14 del reportaje de la restauración · enlace al original, sin copia local"
           },
           {
-            "label": "La pieza sobre base circular al norte del pabellón",
+            "label": "El fondo de cuchara sobre la base circular",
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/e2531777-e926-4bfb-89b6-b5217de81bfd.jpg",
-            "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 10. Cerca del cerramiento se ve una pieza irregular sobre una base baja circular. Es distinta del tapapiqueras expuesto al otro lado del pabellón. No se conoce su identificación ni está reconstruida en 3D. En el mismo encuadre se distingue el relieve de la cara inferior del voladizo norte; la foto no lo mide."
+            "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 10. Cerezo González identifica en su figura 10 la pieza oscura sobre ese pedestal como fondo de cuchara. Es distinta del tapapiqueras expuesto al otro lado del pabellón. La pieza no está reconstruida en 3D. En el mismo encuadre se distingue el relieve de la cara inferior del voladizo norte; la foto no lo mide."
+          },
+          {
+            "label": "Fondo de cuchara fotografiado de frente · figura 10",
+            "url": "https://riunet.upv.es/server/api/core/bitstreams/c246f44b-3313-4f19-a5c4-8df7cd000496/content#page=21",
+            "note": "Patricia Cerezo González · UPV, p. 21. Su fotografía muestra el mismo fondo de cuchara en la peana circular, junto al voladizo norte y la curva de la vía. Sin medidas publicadas."
           },
           {
             "label": "Tapapiqueras junto al pabellón, fotografía de 2023",
@@ -2443,6 +2456,17 @@
       "locator": "pp. 25–28; figs. 19, 21, 24 y 26.",
       "note": "Identifica su procedencia y registra su silueta y medidas exteriores. No proporciona coordenadas ni orientación medidas.",
       "accessed": "2026-12-18"
+    },
+    {
+      "id": "ha-upv-fondo-cuchara",
+      "title": "Fondo de cuchara expuesto junto al Alto Horno",
+      "author": "Patricia Cerezo González · Universitat Politècnica de València",
+      "url": "https://riunet.upv.es/server/api/core/bitstreams/c246f44b-3313-4f19-a5c4-8df7cd000496/content#page=21",
+      "type": "fotografía propia y registro directo en el trabajo de conservación",
+      "year": 2016,
+      "locator": "p. 21, epígrafe 6.2.4, figura 10 y nota 33; p. 45 para la autoría de la imagen.",
+      "note": "La fotografía muestra la pieza en el pedestal circular junto al pabellón y la curva de la vía. La figura 9 documenta otros dos ejemplares en otra ubicación. No da medidas de la pieza.",
+      "accessed": "2026-12-20"
     }
   ],
   "timeline": [

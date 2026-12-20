@@ -1,0 +1,165 @@
+{
+  "base": "379e079d0dca1cd5e6ef85b9de7b4f4c508f925b",
+  "distBase": "7ee63928db08093c7f164264d59aa3236f7343e1",
+  "browser": "WebKit WPE emulado",
+  "guia": {
+    "base": "2eb0d5f638235859640439debab692271b30aa03",
+    "stopId": "horno-entorno",
+    "order": 19,
+    "registryAdded": "ha-upv-fondo-cuchara",
+    "unchangedOtherGalleries": 19,
+    "unchangedImageCount": true,
+    "addedArchiveUrl": "https://riunet.upv.es/server/api/core/bitstreams/c246f44b-3313-4f19-a5c4-8df7cd000496/content#page=21",
+    "unchangedOtherExternalUrls": true,
+    "onlyAddedLinkComparedToR1271": true,
+    "orderedArchiveLinks": [
+      10,
+      11
+    ],
+    "unchangedPositionCameraGeometryRoutes": true,
+    "files": {
+      "dist/assets/data/horno-visit.json": "6193c31a608f8162a6a57ef47cc44f2d29913c92bd17558918a2958effa3f629",
+      "docs/sagunto-miniatura/visita22-horno-pieza-cilindrica-entorno.md": "dab5f96eddd9277f013b78b7c1262ccb49205e9c311955ee44186472afddfe31"
+    }
+  },
+  "atlasPlano": {
+    "ok": true,
+    "rows": [
+      {
+        "place": "horno",
+        "stop": "horno-entorno",
+        "triangles": null,
+        "loaded": null,
+        "mode": "2d",
+        "registerLabel": "El fondo de cuchara sobre la base circular",
+        "sourceLinkPreserved": true,
+        "primaryFigureLink": "https://riunet.upv.es/server/api/core/bitstreams/c246f44b-3313-4f19-a5c4-8df7cd000496/content#page=21"
+      },
+      {
+        "place": "horno",
+        "stop": "horno-memoria",
+        "triangles": null,
+        "loaded": null,
+        "mode": "2d"
+      },
+      {
+        "place": "horno",
+        "stop": "horno-entorno",
+        "triangles": null,
+        "loaded": null,
+        "mode": "2d",
+        "registerLabel": "El fondo de cuchara sobre la base circular",
+        "sourceLinkPreserved": true,
+        "primaryFigureLink": "https://riunet.upv.es/server/api/core/bitstreams/c246f44b-3313-4f19-a5c4-8df7cd000496/content#page=21"
+      }
+    ]
+  },
+  "simPlano": {
+    "ok": true,
+    "rows": [
+      {
+        "place": "horno",
+        "stop": "horno-entorno",
+        "triangles": null,
+        "loaded": null,
+        "mode": "2d",
+        "registerLabel": "El fondo de cuchara sobre la base circular",
+        "sourceLinkPreserved": true,
+        "primaryFigureLink": "https://riunet.upv.es/server/api/core/bitstreams/c246f44b-3313-4f19-a5c4-8df7cd000496/content#page=21"
+      },
+      {
+        "place": "horno",
+        "stop": "horno-memoria",
+        "triangles": null,
+        "loaded": null,
+        "mode": "2d"
+      },
+      {
+        "place": "horno",
+        "stop": "horno-entorno",
+        "triangles": null,
+        "loaded": null,
+        "mode": "2d",
+        "registerLabel": "El fondo de cuchara sobre la base circular",
+        "sourceLinkPreserved": true,
+        "primaryFigureLink": "https://riunet.upv.es/server/api/core/bitstreams/c246f44b-3313-4f19-a5c4-8df7cd000496/content#page=21"
+      }
+    ]
+  },
+  "atlas3d": {
+    "ok": true,
+    "rows": [
+      {
+        "place": "horno",
+        "stop": "horno-entorno",
+        "triangles": 1623721,
+        "loaded": [
+          "horno"
+        ],
+        "mode": "webgl2",
+        "registerLabel": "El fondo de cuchara sobre la base circular",
+        "sourceLinkPreserved": true,
+        "primaryFigureLink": "https://riunet.upv.es/server/api/core/bitstreams/c246f44b-3313-4f19-a5c4-8df7cd000496/content#page=21"
+      },
+      {
+        "place": "horno",
+        "stop": "horno-memoria",
+        "triangles": 1589801,
+        "loaded": [
+          "horno"
+        ],
+        "mode": "webgl2"
+      },
+      {
+        "place": "horno",
+        "stop": "horno-entorno",
+        "triangles": 2155341,
+        "loaded": [
+          "horno"
+        ],
+        "mode": "webgl2",
+        "registerLabel": "El fondo de cuchara sobre la base circular",
+        "sourceLinkPreserved": true,
+        "primaryFigureLink": "https://riunet.upv.es/server/api/core/bitstreams/c246f44b-3313-4f19-a5c4-8df7cd000496/content#page=21"
+      }
+    ]
+  },
+  "sim3d": {
+    "ok": true,
+    "rows": [
+      {
+        "place": "horno",
+        "stop": "horno-entorno",
+        "triangles": 1628137,
+        "loaded": [
+          "horno"
+        ],
+        "mode": "webgl2",
+        "registerLabel": "El fondo de cuchara sobre la base circular",
+        "sourceLinkPreserved": true,
+        "primaryFigureLink": "https://riunet.upv.es/server/api/core/bitstreams/c246f44b-3313-4f19-a5c4-8df7cd000496/content#page=21"
+      },
+      {
+        "place": "horno",
+        "stop": "horno-memoria",
+        "triangles": 2185818,
+        "loaded": [
+          "horno"
+        ],
+        "mode": "webgl2"
+      },
+      {
+        "place": "horno",
+        "stop": "horno-entorno",
+        "triangles": 2209649,
+        "loaded": [
+          "horno"
+        ],
+        "mode": "webgl2",
+        "registerLabel": "El fondo de cuchara sobre la base circular",
+        "sourceLinkPreserved": true,
+        "primaryFigureLink": "https://riunet.upv.es/server/api/core/bitstreams/c246f44b-3313-4f19-a5c4-8df7cd000496/content#page=21"
+      }
+    ]
+  }
+}
