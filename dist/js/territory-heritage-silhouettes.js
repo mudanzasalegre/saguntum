@@ -192,8 +192,43 @@ function theatre(env,place,record){
   last={sector,inEnd:zIn,outEnd:zOut};
  }
  g.box(0,-3.3,44,6.4,base-1,base+1.2,C.stage);
- g.box(0,-21.25,53.6,3.9,base-5,base+20.20,C.stage);
- for(const [x,z,w,d] of [[-29.2,-15.65,13.7,17.2],[29.1,-15.15,13.3,15.8]])g.box(x,z,w,d,base-6,base+20.20,C.stage,C.ashlar);
+ // Two faces of the open rear gallery, not a solid block that seals
+ // both the roof margin and the rear terraces of the narrow bodies.
+ g.box(0,-22.75,53.6,.85,base-5,base+20.20,C.stage);
+ g.box(0,-18.35,52.75,.72,base-5,base+20.20,C.stage);
+ g.quad([-22.35,base+16.40,-22.325],[22.45,base+16.40,-22.325],
+  [22.45,base+16.40,-18.71],[-22.35,base+16.40,-18.71],C.ashlar);
+ // Avoid restoring the old boxes when the full wings leave the distance
+ // window. This compact outline mirrors theatre-scenic-wings.js without
+ // introducing a startup import, lateral roof, or new geometric claim.
+ const walls=[
+  {sign:-1,low:[-29.2,-15.65,13.7,17.2],inner:-22.35,outer:-27.22,front:-4.63,back:-22.86,
+   slot:[-18.40,-9.92,1.75],terraces:[19.41,16.55],screen:[-35.64,-27.07,-4.09,-2.24],join:[-27.31,-26.57]},
+  {sign:1,low:[29.1,-15.15,13.3,15.8],inner:22.45,outer:27.55,front:-4.73,back:-22.78,
+   slot:[-14.46,-9.89,2.08],terraces:[16.55,16.55],screen:[27.38,36.03,-4.16,-2.20],join:[26.87,27.61]}
+ ];
+ for(const {sign,low,inner,outer,front,back,slot:[far,near,depth],terraces,screen:[sx0,sx1,sz0,sz1],join:[jx0,jx1]} of walls){
+  const y0=base-6,y1=base+20.20,notch=outer-sign*depth;
+  g.box(...low,y0,base+1.05,C.stage,C.ashlar);
+  const ring=[[inner,back],[outer,back],[outer,far],[notch,far],[notch,near],[outer,near],[outer,front],[inner,front]];
+  // A thin coping ribbon follows the perimeter; the terraces stay
+  // recessed and the central notch reads open. No interior above it.
+  const inside=ring.map(([x,z],i)=>{
+   const [px,pz]=ring.at(i-1),[nx,nz]=ring[(i+1)%ring.length];
+   return [x-sign*.6*(Math.sign(z-pz)+Math.sign(nz-z)),z+sign*.6*(Math.sign(x-px)+Math.sign(nx-x))];
+  });
+  const point=([x,z],y)=>[x,y,z];
+  for(let i=0;i<ring.length;i++){
+   const j=(i+1)%ring.length;
+   g.quad(point(ring[i],y0),point(ring[j],y0),point(ring[j],y1),point(ring[i],y1),C.stage);
+   g.quad(point(ring[i],y1),point(ring[j],y1),point(inside[j],y1),point(inside[i],y1),C.ashlar);
+  }
+  const lo=Math.min(inner,outer)+.6,hi=Math.max(inner,outer)-.6;
+  for(const [a,b,y] of [[back+.6,far-.24,terraces[0]],[near+.24,front-.6,terraces[1]]])
+   g.quad([lo,base+y,a],[hi,base+y,a],[hi,base+y,b],[lo,base+y,b],C.ashlar);
+  g.box((sx0+sx1)/2,(sz0+sz1)/2,sx1-sx0,sz1-sz0,y0,y1,C.stage,C.ashlar);
+  g.box((jx0+jx1)/2,(sz0+front)/2,jx1-jx0,sz0-front,y0,y1,C.stage,C.ashlar);
+ }
  const z0=-18.70,z1=-4.55,h=z=>base+20.20+(z-z1)*.075;
  g.quad([-23.05,h(z0),z0],[23.05,h(z0),z0],[23.05,h(z1),z1],[-23.05,h(z1),z1],C.metal);
  return g.mesh();

@@ -1,0 +1,9 @@
+# Teatro Romano · La forma de los laterales desde la ciudad
+
+Desde la zona de Santa María, el modelo lejano volvía a mostrar dos bloques macizos que el detalle cercano ya no tenía. La silueta actual del Atlas progresivo y del Simulador conserva las bases bajas, separa los cuerpos estrechos y deja ver los entrantes. Desde arriba se distingue la franja abierta tras la cubierta, que ya no aparece tapada. No se ha movido el faldón ni se ha abierto un acceso.
+
+La planta se contrastó con la [ortofoto verdadera ICV 2025](https://datos.gob.es/es/catalogo/a10002983-ortofoto-rapida-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion), los [planos de Grassi y Portaceli](https://lacasadelaarquitectura.es/recurso/restauracion-y-rehabilitacion-del-teatro-romano/3a26830f-f701-4c15-9cc6-c75f14d29933) y una [vista oblicua de 2015](https://commons.wikimedia.org/wiki/File:Sagunto,_teatro_romano_01-02b.JPG). Las alturas provienen del detalle ya contrastado, no de una nueva medición de obra. Desde la calle aún predomina el gran paño trasero; el graderío se lee mejor desde la ladera.
+
+[Antes y después](visita15-silueta-laterales-visores.webp) en un encuadre virtual desde Santa María (~261 m) y otro sobre la cávea (~119 m). La comprobación de cada lateral separa los píxeles de la cubierta, que permanecen iguales en las muestras verificadas. La geometría cercana y la visita anterior a la reforma no se han modificado. La prueba Actual → Antes de la reforma → Actual volvió a la misma parada sin dibujar a la vez la silueta moderna y la histórica.
+
+Es la misma malla de reserva, con 124 triángulos más y sin peticiones nuevas. Las pruebas de comparación se hicieron en WebKit emulado; no equivalen a Safari físico, WebGPU ni a medir el umbral al que cambia de detalle en cada móvil. [Registro de pruebas](visita15-silueta-laterales-prueba.json).
