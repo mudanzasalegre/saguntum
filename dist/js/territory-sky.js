@@ -1,10 +1,11 @@
 import * as T from 'three';
+import {moonGLSL} from './lunar-light.js';
 
 // Photograph-derived opacity and luminance of the upper hemisphere. The
 // geographic sun, sky colour and radiance are evaluated at the selected hour.
-export function territorySky(renderer,scene,direction,horizon,zenith,nativeEnvironment=null) {
+export function territorySky(renderer,scene,direction,horizon,zenith,nativeEnvironment=null,moon) {
   const uniforms={
-    horizon:{value:horizon},zenith:{value:zenith},sunDir:{value:direction},
+    horizon:{value:horizon},zenith:{value:zenith},sunDir:{value:direction},moonDir:{value:moon||new T.Vector3(960,490,-400).normalize()},
     daylight:{value:1},warmth:{value:0},cloudiness:{value:0},haze:{value:0},
     cloudMap:{value:null},hasClouds:{value:0},probe:{value:0}
   };
@@ -13,7 +14,8 @@ export function territorySky(renderer,scene,direction,horizon,zenith,nativeEnvir
     side:T.BackSide,depthWrite:false,fog:false,uniforms,
     vertexShader:'varying vec3 skyDir; void main(){skyDir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
     fragmentShader:`
-      uniform vec3 horizon,zenith,sunDir;
+      uniform vec3 horizon,zenith,sunDir,moonDir;
+      ${moonGLSL}
       uniform float daylight,warmth,probe,hasClouds,cloudiness,haze;
       uniform sampler2D cloudMap;
       varying vec3 skyDir;
@@ -50,6 +52,7 @@ export function territorySky(renderer,scene,direction,horizon,zenith,nativeEnvir
           // The broad cloud deck also hides stars between the photographic
           // cloud patches. An overcast night should not remain star-filled.
           float starVisibility=(1.-cover)*(1.-cover)*(1.-cloudiness);
+          sky+=lunarLight(d,moonDir,starVisibility*(1.-daylight*5.));
           sky+=vec3(.33,.38,.45)*star*(1.-daylight*5.)*starVisibility*smoothstep(.06,.42,h);
         }
         if(d.y<0. && probe>.5){

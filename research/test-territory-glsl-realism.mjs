@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import * as T from 'three';
+import {receiveNight} from '../dist/js/night-webgl.js';
 
 // Offline GLSL compiler check. No browser, application screenshot or GPU
 // performance claim. Use the vendored r180 WebGLProgram verbatim to assemble
@@ -51,6 +52,10 @@ for(const [name,material,options] of [
 ]){
   variants.push({name:name+'-lit-shadow-fog-pmrem',...expand(material,options)});
   variants.push({name:name+'-contact-linear-target',...expand(material,{...options,toneMapping:T.NoToneMapping,outputColorSpace:T.LinearSRGBColorSpace})});
+  assert.ok(receiveNight(material,{amount:{value:1},blocks:{},layers:{},frame:{}}));
+  const night=expand(material,{...options,numDirLights:2,numSpotLights:4,numPointLights:8});
+  assert.ok(night.fragment.includes('saguntLight('));
+  variants.push({name:name+'-night',...night});
 }
 const scene=new T.Scene();
 const sky=territorySky({extensions:{has:()=>false}},scene,new T.Vector3(1,1,0).normalize(),new T.Color('#9caac3'),new T.Color('#527d99'));

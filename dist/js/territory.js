@@ -34,6 +34,9 @@ import {createAtmosphere} from './territory-atmosphere.js';
 import {contactRenderer} from './territory-contact.js';
 import {createGpuTimer} from './territory-gpu-timer.js';
 import {createTerritoryRenderer,pixelRatioFor,qualityNames} from './territory-graphics.js';
+import {nightLighting} from './night-lighting.js';
+import {sharedLight,rememberLight,pressLight} from './light-choice.js';
+import {matchPhase,daylightChoice} from './territory-light-choice.js';
 import {solarDateInSagunto,solarPreset,validSolarDate} from './territory-solar.js';
 import {surfacePhotoMetrics,setTerrainAppearance} from './territory-surface-photo.js';
 import {terrainMap} from './territory-map.js';
@@ -500,7 +503,7 @@ export async function openSimulator({atlasMode=false}={}){
   document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>panel(null,false));
   function save(){
     const previous=readVisit()||{};
-    const state=nav?{camera:nav.snapshot(),flags,quality:$('quality').value,hour,solarDate,lighting,lightPreference,terrain:terrainPreference,weather:weather.preset,wetness:weather.wetness,historical,jets:$('jets').checked,minimap:!$('map-box').hidden,torch:!!torch?.visible}:previous;
+    const state=nav?{camera:nav.snapshot(),flags,quality:$('quality').value,hour,solarDate,lighting,lightPreference,returnToDay,preset:$('sun-preset').value,terrain:terrainPreference,weather:weather.preset,wetness:weather.wetness,historical,jets:$('jets').checked,minimap:!$('map-box').hidden,torch:!!torch?.visible}:previous;
     // The alternate orbit is optional and is never embedded in the visit link.
     if((marjalTableView&&nav?.atVisitFrame)||!nav&&(previous.selected!==selected?.id||savedStop(previous)!==activeStop?.id))delete state.camera;
     try{sessionStorage.setItem(sessionKey,JSON.stringify({...state,selected:selected?.id,stop:activeStop?.id,exterior}));}catch{}
@@ -824,6 +827,8 @@ export async function openSimulator({atlasMode=false}={}){
   buildings.group.add(createFornas({projectUtm:(x,z)=>({x,z}),heightAt:ground.grade,compact:mobile}));
   buildings.group.add(createSantMiquel({projectUtm:(x,z)=>({x,z}),heightAt:ground.grade,compact:mobile,pavedStreet:true}));
   atmosphere=createAtmosphere(scene,renderer,sea,buildings,network,registerFrame(sag,project),native?.environment,graphics.ultra);
+  const nocturne=nightLighting({scene,renderer,native});
+  status.illumination=nocturne.stats;
   canopy=createCanopy(scene,heightAt,heritage);
   const render=native?native.environment.contactRenderer(renderer):contactRenderer(renderer),gpuTimer=createGpuTimer(renderer);
   window.addEventListener('pagehide',e=>{
@@ -832,7 +837,7 @@ export async function openSimulator({atlasMode=false}={}){
     lost=true;gpuTimer.dispose();render.dispose?.();
     try{
       nav?.controls.dispose();heritage.dispose();buildings.dispose();network.dispose();
-      atmosphere.dispose?.();sea.dispose?.();native?.materials.dispose();
+      nocturne.dispose();atmosphere.dispose?.();sea.dispose?.();native?.materials.dispose();
     }finally{closeRenderer();}
   });
   function setLight(h){
@@ -841,7 +846,26 @@ export async function openSimulator({atlasMode=false}={}){
     heritage.setAtlasLighting(lighting!=='solar');
     $('date').value=solarDate;
     $('light').value=lightPreference;status.lighting=lighting;status.hour=hour;status.solarDate=solarDate;
+    const dark=lighting==='solar'&&atmosphere.daylight<.45;
+    status.night=dark;nocturne.set(atmosphere.night);pressLight($('night'),dark);
   }
+  function changeLight(){
+    applyPresentation();
+    if(!status.night)returnToDay=null;
+    rememberLight(status.night?'night':lighting==='solar'?'day':lighting);
+  }
+  let returnToDay=null;
+  $('night').onclick=()=>{
+    if(status.night){
+      const choice=daylightChoice(returnToDay,solarDate);
+      lightPreference=choice.light;hour=choice.hour;$('sun-preset').value=choice.preset;
+      returnToDay=null;
+    }else{
+      returnToDay={light:lightPreference,hour,preset:$('sun-preset').value};
+      lightPreference='solar';hour=solarPreset('night',solarDate);$('sun-preset').value='night';
+    }
+    changeLight();
+  };
   function applyPresentation(){
     // A continuous world keeps one solar sky and environment while moving
     // between landmarks. The original Atlas looks remain explicit choices.
@@ -961,6 +985,7 @@ export async function openSimulator({atlasMode=false}={}){
   $('show-ui').onclick=()=>command('escape');
   Object.defineProperty(status,'navigation',{get:()=>({...nav.snapshot(),speed:nav.speed,landing:nav.landing,locked:document.pointerLockElement===renderer.domElement})});
   function applyFlags(){
+    nocturne.layers(flags.streets,flags.land,flags.heritage);
     ground.showBuildings?.(flags.buildings);
     if(heritage.group.visible!==flags.heritage)buildings.changed();
     buildings.group.visible=flags.buildings;heritage.group.visible=flags.heritage;$('markers').hidden=!flags.labels;
@@ -979,23 +1004,23 @@ export async function openSimulator({atlasMode=false}={}){
   }
   document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{nav.setMode(b.dataset.mode);renderer.domElement.focus({preventScroll:true});});
   document.querySelectorAll('[data-flag]').forEach(b=>b.onchange=()=>{flags[b.dataset.flag]=b.checked;applyFlags();});
-  $('time').oninput=e=>{lightPreference='solar';$('sun-preset').value='';hour=Number(e.target.value);applyPresentation();};
-  $('light').onchange=e=>{lightPreference=e.target.value;$('sun-preset').value='';applyPresentation();};
+  $('time').oninput=e=>{lightPreference='solar';$('sun-preset').value='';hour=Number(e.target.value);changeLight();};
+  $('light').onchange=e=>{lightPreference=e.target.value;$('sun-preset').value='';changeLight();};
   $('date').onchange=e=>{
     if(!e.target.validity.valid||!validSolarDate(e.target.value)){e.target.value=solarDate;return;}
     solarDate=e.target.value;lightPreference='solar';
     if($('sun-preset').value)hour=solarPreset($('sun-preset').value,solarDate);
-    applyPresentation();
+    changeLight();
   };
-  $('sun-preset').onchange=e=>{if(e.target.value){hour=solarPreset(e.target.value,solarDate);lightPreference='solar';applyPresentation();}};
-  $('weather').onchange=e=>{lightPreference='solar';applyWeather(e.target.value);applyPresentation();};
+  $('sun-preset').onchange=e=>{if(e.target.value){hour=solarPreset(e.target.value,solarDate);lightPreference='solar';changeLight();}};
+  $('weather').onchange=e=>{lightPreference='solar';applyWeather(e.target.value);changeLight();};
   $('wetness').oninput=e=>{
     applyWeather(weather.preset,Number(e.target.value)/100);
-    if(lighting!=='solar'){lightPreference='solar';applyPresentation();}
+    if(lighting!=='solar'){lightPreference='solar';changeLight();}
   };
   $('rain-sunset').onclick=()=>{
     hour=solarPreset('blue',solarDate);lightPreference='solar';$('sun-preset').value='blue';
-    applyWeather('after-rain');applyPresentation();
+    applyWeather('after-rain');changeLight();
   };
   $('terrain').onchange=e=>{terrainPreference=e.target.value;applyPresentation();};
   $('quality').onchange=e=>{tier=e.target.value==='auto'?graphics.initial:Number(e.target.value);budget=Math.min(2,tier);pixelScale=1;peripheralPenalty=0;slow=0;resize();};
@@ -1088,6 +1113,12 @@ export async function openSimulator({atlasMode=false}={}){
   terrainPreference=['natural','photo','auto'].includes(state?.terrain)?state.terrain:atlasMode?'natural':'auto';
   hour=Number.isFinite(state?.hour)?state.hour:15;
   if(validSolarDate(state?.solarDate))solarDate=state.solarDate;
+  const shared=sharedLight();
+  const saved={light:lightPreference,hour,preset:state?.preset??(hour===23?'night':'')};
+  const choice=matchPhase(saved,shared,solarDate);
+  if(choice!==saved&&shared==='night')returnToDay=saved;
+  else if(choice===saved&&state?.returnToDay)returnToDay=daylightChoice(state.returnToDay,solarDate);
+  hour=choice.hour;lightPreference=choice.light;$('sun-preset').value=choice.preset;
   applyWeather(state?.weather,state?.wetness);
   $('jets').checked=state?.jets!==false;
   applyFlags();resize();nav.panorama(true);

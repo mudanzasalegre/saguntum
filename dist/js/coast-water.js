@@ -212,6 +212,14 @@ export function installCoastalWaterShader(water,shore){
 
 export function setCoastalLight(water,mode){
  const day=mode==='day',u=water.material.uniforms;
+ if(mode==='night'){
+   u.sunColor.value.set('#bddbfb');
+   u.sunDirection.value.set(960,490,-400).normalize();
+   u.waterColor.value.set('#071c30');
+   u.shallowColor.value.set('#143345');
+   u.foamColor.value.set('#627884');
+   u.sunStrength.value=.47;return;
+ }
  u.sunColor.value.set(day?'#fff5df':'#ffdfa4');
  u.sunDirection.value.set(...(day?[-650,1600,-700]:[-1000,700,100])).normalize();
  u.waterColor.value.set(day?'#195f73':'#205b69');

@@ -176,11 +176,16 @@ export function createLandscapeEnvironment({data,project,mask,mobile=false,reduc
     },
     invalidate(){for(const state of planar)state.force=true;},
     setLight(mode){
-      const day=mode==='day';
+      const day=mode==='day',night=mode==='night';
       for(const state of planar){
         if(state.sea&&coastal){setCoastalLight(state.mesh,mode);state.force=true;continue;}
-        const uniforms=state.mesh.material.uniforms;uniforms.sunColor.value.set(day?'#fff5df':'#ffdfa4');uniforms.sunDirection.value.set(...(day?[-650,1600,-700]:[-1000,700,100])).normalize();uniforms.waterColor.value.set(state.sea?(day?'#286b79':'#315e63'):(day?'#4a7162':'#566750'));state.force=true;}
-      for(const state of ordinary)state.mesh.material.color.set(state.sea?(day?'#356d79':'#3b6267'):(day?'#4c7367':'#5a6b59'));
+        const uniforms=state.mesh.material.uniforms;
+        if(night){
+          uniforms.sunColor.value.set('#6c809e');uniforms.sunDirection.value.set(960,490,-400).normalize();
+          uniforms.waterColor.value.set(state.sea?'#12293a':'#122b2d');state.force=true;continue;
+        }
+        uniforms.sunColor.value.set(day?'#fff5df':'#ffdfa4');uniforms.sunDirection.value.set(...(day?[-650,1600,-700]:[-1000,700,100])).normalize();uniforms.waterColor.value.set(state.sea?(day?'#286b79':'#315e63'):(day?'#4a7162':'#566750'));state.force=true;}
+      for(const state of ordinary)state.mesh.material.color.set(night?(state.sea?'#182f44':'#173333'):state.sea?(day?'#356d79':'#3b6267'):(day?'#4c7367':'#5a6b59'));
     },
     dispose(){
       if(disposed)return;disposed=true;group.visible=false;

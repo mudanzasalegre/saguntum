@@ -320,8 +320,10 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
         if(tile.summitRoad)tile.summitRoad.visible=!hasSummitWalk();
         if(tile.dunePaths)tile.dunePaths.visible=!hasDuneWalks();
       }
-      const sources=night>.025&&flags.land&&alt<=125?Array.from(stream.live.values()).flatMap(tile=>tile.lamps||[]).concat(avenues.lamps,bridges?.lamps??[]):[];
-      localLights.update(sources,{x,z,range:alt,budget,night,enabled:flags.land,
+      const nearby=night>.025&&alt<=125;
+      const sources=nearby&&flags.land?Array.from(stream.live.values()).flatMap(tile=>tile.lamps||[]):[];
+      if(nearby&&flags.streets)sources.push(...avenues.lamps,...(bridges?.lamps??[]));
+      localLights.update(sources,{x,z,range:alt,budget,night,enabled:flags.land||flags.streets,
         blocked:(px,pz)=>heritage?.isReplaced('',px,pz)||heritage?.ownsFurniture(px,pz)});
       populate(vehicles,true,flags.cars?[9,18,maxCars][budget]:0);
       populate(people,false,flags.people?[8,20,maxPeople][budget]:0);

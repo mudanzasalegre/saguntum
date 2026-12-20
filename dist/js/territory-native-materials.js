@@ -1,4 +1,5 @@
 import {BufferAttribute,InstancedBufferAttribute,Material,MathUtils} from 'three';
+import {fieldNodes,nativeLens} from './night-webgpu.js';
 import {urbanNodeMaterial} from './territory-node-urban.js';
 import {groundNodeMaterial} from './territory-node-ground.js';
 
@@ -7,6 +8,7 @@ import {groundNodeMaterial} from './territory-node-ground.js';
 export function nativeMaterials(renderer){
   const cache=new WeakMap(),live=new Set(),stats={variants:0,prepared:0,unsupported:null};
   const layouts=new WeakSet();
+  let receiveNight;
   function alignGeometry(geometry){
     if(!geometry||layouts.has(geometry))return;
     // WebGPU has no normalized RGB8/SNORM8x3 vertex format. These are
@@ -37,13 +39,18 @@ export function nativeMaterials(renderer){
       live.add(entry);cache.set(source,entry);
     }
     const attrs=object.geometry?.attributes;
-    const key=(attrs?.archMetric?1:0)|(attrs?.instanceMatrix||object.isInstancedMesh?2:0)|(attrs?.uv?4:0);
+    const lit=!!receiveNight&&(source.isMeshStandardMaterial||source.isMeshLambertMaterial||source.isMeshPhongMaterial);
+    const key=(lit?8:0)|(attrs?.archMetric?1:0)|(attrs?.instanceMatrix||object.isInstancedMesh?2:0)|(attrs?.uv?4:0);
     if(entry.variants.has(key))return entry.variants.get(key);
     const urban=urbanNodeMaterial(source,object,renderer);
-    const node=groundNodeMaterial(source,object,urban,renderer)||urban;
+    let node=groundNodeMaterial(source,object,urban,renderer)||urban;
     if(!node&&(source.isShaderMaterial||source.onBeforeCompile!==Material.prototype.onBeforeCompile)){
       stats.unsupported=source.name||object.name||source.type;
       throw Error('Material pendiente de adaptación · '+stats.unsupported);
+    }
+    if(lit){
+      if(!node||node===source)node=renderer.library.fromMaterial(source);
+      if(node?.setupLighting)receiveNight(node);
     }
     if(node&&node!==source){
       if(node._listeners===source._listeners)delete node._listeners;
@@ -84,5 +91,5 @@ export function nativeMaterials(renderer){
       for(const object of empty)object.visible=true;
     }
   }
-  return {draw,stats,dispose(){for(const entry of live)remove(entry);}};
+  return {draw,stats,nativeLens,lightField(field){receiveNight=fieldNodes(field);},dispose(){for(const entry of live)remove(entry);}};
 }

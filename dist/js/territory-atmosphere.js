@@ -31,7 +31,8 @@ export function createAtmosphere(scene,renderer,sea,buildings,network,registrati
   atlasDirection(atlasRim.direction,rim.position);
   scene.add(ambient,sun,sun.target,rim);
   const horizon=new T.Color(),zenith=new T.Color(),direction=new T.Vector3(),tint=new T.Color();
-  const sky=territorySky(renderer,scene,direction,horizon,zenith,nativeEnvironment);
+  const moon=atlasDirection(atlasLights.night.direction,new T.Vector3());
+  const sky=territorySky(renderer,scene,direction,horizon,zenith,nativeEnvironment,moon);
   scene.fog=new T.FogExp2('#ced9df',.000035);
   if(nativeEnvironment)scene.fogNode=nativeEnvironment.atlasDistanceFog(scene,renderer);
   const right=new T.Vector3(),upPlane=new T.Vector3(),worldUp=new T.Vector3(0,1,0);
@@ -45,7 +46,8 @@ export function createAtmosphere(scene,renderer,sea,buildings,network,registrati
       scene.background=nativeEnvironment.atlasBackdrop(horizon,renderer.toneMappingExposure);
       sea.setReflectionSky(horizon);
     }
-    atlasDirection(atlasLights[mode].direction,direction);rim.intensity=atlasRim.intensity;
+    atlasDirection(atlasLights[mode].direction,direction);
+    atlasDirection(atlasRim.direction,rim.position);rim.color.set(atlasRim.color);rim.intensity=atlasRim.intensity;
     sky.show(false);sea.setSunVisibility?.(1);sea.setAtlasLight(mode,direction);
     realismUniforms.night.value=0;buildings.night.value=0;network.setNight(0);invalid=true;
   }
@@ -69,7 +71,17 @@ export function createAtmosphere(scene,renderer,sea,buildings,network,registrati
     ambient.color.set('#7992b8').lerp(tint.set('#ccdae7'),light).lerp(tint.set('#d7dbdf'),cloudiness*light*.52);
     ambient.groundColor.set('#373b46').lerp(tint.set('#867c69'),light);
     ambient.intensity=plan.ambientIntensity;scene.environmentIntensity=plan.environmentIntensity;
-    sky.setWeather(cloudiness,haze);sky.setLight(light,dusk);sea.setSun(direction,light);
+    const lunar=1-T.MathUtils.smoothstep(light,0,.2);
+    // Keep the real solar direction for the almanac, the cloud field and
+    // shadow selection. Moonlit water and masonry use a single marine bearing.
+    if(lunar>0){
+      rim.position.copy(moon);rim.color.set(atlasLights.night.sun);
+      rim.intensity=.42*lunar*(1-.82*cloudiness);
+      ambient.intensity+=.26*lunar;
+      horizon.lerp(tint.set('#405673'),.42*lunar);
+      scene.fog.color.copy(horizon);
+    }
+    sky.setWeather(cloudiness,haze);sky.setLight(light,dusk);sea.setSun(light<.07?moon:direction,light);
     sea.setSunVisibility?.(plan.sunVisibility);
     realismUniforms.night.value=plan.night;buildings.night.value=plan.night;
     network.setNight(buildings.night.value);invalid=true;
@@ -117,6 +129,6 @@ export function createAtmosphere(scene,renderer,sea,buildings,network,registrati
     }
   }
   return {atlas,setHour,update,refreshWeather(){if(atlasMode)atlas(atlasPreset);else if(lastDate)setHour(lastHour,lastDate);},
-    dispose(){sky.dispose();sun.shadow.dispose();},get daylight(){return atlasMode?1:light;},
+    dispose(){sky.dispose();sun.shadow.dispose();},get daylight(){return atlasMode?1:light;},get night(){return realismUniforms.night.value;},
     get shadowSize(){return shadowEnabled?sun.shadow.mapSize.x:0;}};
 }

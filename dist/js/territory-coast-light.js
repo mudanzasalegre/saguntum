@@ -12,6 +12,10 @@ export function solarWater(u,sunHeight,daylight){
  u.foamColor.value.copy(foam[0]).lerp(foam[1],sunset).lerp(foam[2],dark);
  u.sunColor.value.copy(sun[0]).lerp(sun[1],sunset);
  u.sunStrength.value=(1+.2*sunset)*daylight;
+ if(daylight<.07&&sunHeight>0){
+   u.sunColor.value.set('#bddbfb');
+   u.sunStrength.value+=.47*(1-MathUtils.smoothstep(daylight,0,.07));
+ }
 }
 
 export function projectedShorelines(shorelines,project){

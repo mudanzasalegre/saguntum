@@ -4,6 +4,7 @@ import * as T from 'three';
 import {decodeAtlasPayload} from './atlas-runtime-json.js';
 import {atlasToUtm} from './sagunto-urban-extension.js';
 import {buildBuildingBatch} from './territory-building-geometry.js';
+import {realismUniforms} from './territory-realism.js';
 import {architecturalMaterial} from './territory-building-material.js';
 import {nearFacades} from './territory-facades.js';
 import {addSurfaceGround,openSurfacePhotography,setTerrainAppearance,setSurfaceBuildings} from './territory-surface-photo.js';
@@ -176,7 +177,7 @@ export function createRegionalBuildings(data,{compact=false,safe=false,crowns=[]
   }
   function finish(group,bounds,heightAt){
     lightFrame(frame,(bounds.minX+bounds.maxX)*.5,(bounds.minZ+bounds.maxZ)*.5);
-    const material=architecturalMaterial({value:0},null,frame);
+    const material=architecturalMaterial(realismUniforms.night,null,frame);
     for(const [key,items] of pending){
       const rows=[];
       // Bound the lifetime of intermediate JS arrays on dense city blocks.

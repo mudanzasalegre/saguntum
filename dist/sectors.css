@@ -261,3 +261,23 @@ body.sector-mode :is(#editorial,#editorial-show,#hotspots,.scene-caption,#sim-re
 @media(max-height:700px) and (orientation:portrait){
   body.sector-mode:has(.sb-street:not([hidden])) #map-card{display:none!important}
 }
+
+/* Both 3D viewers expose the same night switch, independent of the UI theme. */
+.sim-tools #sim-night{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:42px}
+#sim-night svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.sim-tools #sim-night[aria-pressed=true]{background:var(--accent);color:#23362f}
+.map-only .sim-tools #sim-night{display:none}
+@media (max-width:980px),(max-height:540px){
+  .sim-tools #sim-night{padding-inline:6px}
+  #sim-night span{display:none}
+  .view-toolbar .time-options .tool-button span{display:none}
+}
+@media (max-width:359px){
+  .sim-tools #sim-search-open{font-size:0}
+  .sim-tools #sim-search-open span{display:inline;font-size:23px}
+  .sim-tools #sim-search-open{min-width:42px}
+  body.detail-mode .view-toolbar{padding-inline:2px;gap:0}
+  body.detail-mode .view-toolbar .time-options{gap:0}
+  body.detail-mode .view-toolbar .toolbar-divider{display:none}
+  body.detail-mode .view-toolbar .tool-button{width:calc((100vw - 86px) / 6);min-width:0;justify-content:center;padding-inline:0}
+}

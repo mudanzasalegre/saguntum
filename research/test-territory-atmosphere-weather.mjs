@@ -52,6 +52,7 @@ try{
   const savedCamera=camera.matrixWorld.toArray(),focus=new T.Vector3();
   const atmosphere=createAtmosphere(scene,renderer,sea,buildings,network,{a:1,b:0,c:0,d:1},environment);
   const sun=scene.children.find(o=>o.isDirectionalLight&&o.castShadow);
+  const moon=scene.children.find(o=>o.isDirectionalLight&&!o.castShadow);
   setTerritoryWeather('clear');atmosphere.setHour(12,'2026-06-21');
   await Promise.resolve();clock+=300;atmosphere.update(camera,focus,35,2);
   const sunBefore=sun.intensity,fogBefore=scene.fog.density;
@@ -77,6 +78,9 @@ try{
   }
   atmosphere.setHour(23,'2026-06-21');
   assert.equal(sun.intensity,0);assert.equal(network.night,1);assert.equal(realismUniforms.night.value,1);
+  assert.ok(moon.intensity>0&&moon.intensity<.2);
+  assert.ok(moon.position.y>0&&sea.direction.distanceTo(moon.position)<1e-6);
+  assert.equal(atmosphere.night,1);
   setTerritoryWeather('after-rain');atmosphere.refreshWeather();
   assert.equal(network.night,1,'Changing weather must preserve the current solar hour');
   atmosphere.atlas('golden');

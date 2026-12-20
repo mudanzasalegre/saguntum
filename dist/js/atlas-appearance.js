@@ -1,5 +1,6 @@
 // Presentation calibrated in the original Atlas. Both renderers use these values.
 export const atlasLights={
+  night:{sun:'#95b8ef',power:.48,sky:'#8cabe1',ground:'#645d5d',fill:.64,background:'#192a40',exposure:1.04,direction:[960,490,-400]},
   golden:{sun:'#ffdfa4',power:3.8,sky:'#c5d2cc',ground:'#72654b',fill:1.8,background:'#7e9086',exposure:1.10,direction:[-1000,700,100]},
   day:{sun:'#fff5df',power:3.1,sky:'#c2dbe0',ground:'#776b51',fill:2.25,background:'#809a99',exposure:1.08,direction:[-650,1600,-700]}
 };

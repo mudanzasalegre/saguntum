@@ -31,10 +31,10 @@ export function createSkyMaterial(uniforms){
   empty.needsUpdate=true;
   // Use the same mutable uniforms as the WebGL controller, including the
   // ground hemisphere switch made while rendering the radiance probe.
-  for(const key of ['horizon','zenith','sunDir','daylight','warmth','cloudiness','haze','hasClouds','probe']){
+  for(const key of ['horizon','zenith','sunDir','moonDir','daylight','warmth','cloudiness','haze','hasClouds','probe']){
     uniforms[key]=uniform(uniforms[key].value);
   }
-  const {horizon,zenith,sunDir,daylight,warmth,cloudiness,haze,hasClouds,probe}=uniforms;
+  const {horizon,zenith,sunDir,moonDir,daylight,warmth,cloudiness,haze,hasClouds,probe}=uniforms;
   const d=normalize(positionLocal),h=max(0,d.y),angle=asin(clamp(h,0,1));
   const azimuth=atan(d.z,d.x),sunAzimuth=atan(sunDir.z,sunDir.x);
   const coordinates=vec2(fract(azimuth.sub(sunAzimuth).div(2*Math.PI).add(.595)),clamp(angle.div(.5*Math.PI),.001,.999));
@@ -58,6 +58,9 @@ export function createSkyMaterial(uniforms){
   const fraction=fract(st).sub(.5),hash=fract(sin(dot(floor(st),vec2(127.1,311.7))).mul(43758.5453));
   const stars=step(.992,hash).mul(exp(dot(fraction,fraction).mul(-18)));
   const starVisibility=cover.oneMinus().pow(2).mul(cloudiness.oneMinus());
+  const mu=clamp(dot(d,moonDir),0,1);
+  const moonGlow=smoothstep(.999976,.999991,mu).mul(2.5).add(pow(mu,1250).mul(.105)).add(pow(mu,55).mul(.028));
+  sky=sky.add(vec3(.73,.84,1).mul(moonGlow).mul(starVisibility).mul(max(0,daylight.mul(5).oneMinus())));
   sky=sky.add(vec3(.33,.38,.45).mul(stars).mul(max(0,daylight.mul(5).oneMinus())).mul(starVisibility).mul(smoothstep(.06,.42,h)));
   const ground=mix(vec3(.005,.007,.011),vec3(.16,.14,.115),daylight);
   material.colorNode=d.y.lessThan(0).and(probe.greaterThan(.5)).select(mix(horizon,ground,smoothstep(0,.25,d.y.negate())),sky);

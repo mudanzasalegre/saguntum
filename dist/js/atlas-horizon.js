@@ -1,13 +1,14 @@
 import * as T from 'three';
+import {moonGLSL} from './lunar-light.js';
 import {atlasLights} from './atlas-appearance.js';
 
 // A camera-centred sky for street views only. Keep the miniature's original
 // background, visibility and scene lights at the regional scale.
 export function atlasHorizon(scene){
-  const sun={value:new T.Vector3()},golden={value:0},weight={value:0},back={value:scene.background};
+  const sun={value:new T.Vector3()},golden={value:0},night={value:0},weight={value:0},back={value:scene.background};
   const material=new T.ShaderMaterial({
     depthWrite:false,depthTest:true,side:T.BackSide,toneMapped:false,
-    uniforms:{uSun:sun,uWarm:golden,uSkyWeight:weight,uBackdrop:back},
+    uniforms:{uSun:sun,uWarm:golden,uNight:night,uSkyWeight:weight,uBackdrop:back},
     vertexShader:`
       varying vec3 vSky;
       void main(){
@@ -17,7 +18,8 @@ export function atlasHorizon(scene){
       }`,
     fragmentShader:`
       uniform vec3 uSun,uBackdrop;
-      uniform float uWarm,uSkyWeight;
+      uniform float uWarm,uSkyWeight,uNight;
+      ${moonGLSL}
       varying vec3 vSky;
       float hashSky(vec2 p){
         vec3 p3=fract(p.xyx*vec3(.1031,.1030,.0973));
@@ -43,6 +45,18 @@ export function atlasHorizon(scene){
         float cloud=smoothstep(.525,.86,noise)*smoothstep(.022,.23,y);
         sky=mix(sky,mix(vec3(.98),vec3(.99,.88,.734),uWarm),.52*cloud);
         sky+=warm*(.42*pow(mu,860.)+smoothstep(.999935,.999988,mu));
+        if(uNight>.5){
+          float air=1.-exp(-5.3*y);
+          vec3 coast=mix(vec3(.053,.081,.132),vec3(.118,.086,.084),
+                         (1.-smoothstep(-.8,.4,d.x))*.89);
+          sky=mix(coast,vec3(.002,.006,.022),air);
+          sky=mix(sky,vec3(.035,.045,.080),cloud*.71);
+          vec2 pos=vec2(atan(d.z,d.x)*148.,asin(min(1.,y))*241.);
+          vec2 local=fract(pos)-.5;
+          float star=step(.992,hashSky(floor(pos)))*exp(-17.*dot(local,local));
+          sky+=vec3(.34,.38,.48)*star*smoothstep(.08,.38,y)*(1.-cloud);
+          sky+=lunarLight(d,uSun,1.-cloud);
+        }
         gl_FragColor=vec4(mix(uBackdrop,sky,uSkyWeight),1.);
         #include <colorspace_fragment>
       }`
@@ -50,7 +64,7 @@ export function atlasHorizon(scene){
   const sky=new T.Mesh(new T.BoxGeometry(2,2,2),material);
   sky.frustumCulled=false;sky.visible=false;sky.renderOrder=9999;sky.name='Horizonte mediterráneo';
   scene.add(sky);
-  const day=new T.Color('#dfecef'),evening=new T.Color('#f7e1c1');
+  const day=new T.Color('#dfecef'),evening=new T.Color('#f7e1c1'),dusk=new T.Color('#3d5066');
   let lastLight='';
   return (range,mode,density,allow)=>{
     const amount=allow?1-T.MathUtils.smoothstep(range,210,670):0;
@@ -58,9 +72,9 @@ export function atlasHorizon(scene){
     sky.visible=amount>0;weight.value=amount;
     if(lastLight!==mode){
       lastLight=mode;sun.value.fromArray(atlasLights[mode].direction).normalize();
-      golden.value=mode==='golden'?1:0;
+      golden.value=mode==='golden'?1:0;night.value=mode==='night'?1:0;
     }
-    scene.fog.color.copy(scene.background).lerp(golden.value?evening:day,amount);
-    scene.fog.density=T.MathUtils.lerp(density,.00075,amount);
+    scene.fog.color.copy(scene.background).lerp(night.value?dusk:golden.value?evening:day,amount);
+    scene.fog.density=T.MathUtils.lerp(density,night.value?.00058:.00075,amount);
   };
 }
