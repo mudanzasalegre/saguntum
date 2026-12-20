@@ -4284,6 +4284,17 @@
           "confidence": "documented"
         },
         {
+          "title": "La hipótesis de una necrópolis ibérica",
+          "text": "González Simancas interpretó las cenizas y los huesos calcinados de los sondeos de San Fernando como indicios de una necrópolis ibérica de incineración. Carmen Aranegui señaló en 2021 que las excavaciones posteriores no habían confirmado esa identificación. No se dibuja una necrópolis en la maqueta. La propuesta no se refiere a la cimentación excavada en 1999 junto al Antiquarium ni a las sepulturas judías medievales de Estudiantes.",
+          "sourceIds": [
+            "san-fernando-sondeos-plan-director",
+            "aranegui-necropolis-2021",
+            "plan-director-2000",
+            "arse-obras-2019"
+          ],
+          "confidence": "interpretive"
+        },
+        {
           "title": "Una cimentación junto al Antiquarium",
           "text": "El Plan Director registra junto al Museo Epigráfico la cimentación de una torre de planta cuadrada, excavada por Ignacio Hortelano en 1999. No es el basamento excavado junto a la puerta medieval de Estudiantes. No se representa en la maqueta: la fuente no da una planta medida ni confirma que siga a la vista.",
           "sourceIds": [
@@ -4422,6 +4433,11 @@
             "label": "El Plan Director documenta la cimentación de San Fernando",
             "url": "https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=176",
             "note": "El Plan Director registra junto al Museo Epigráfico la cimentación de una torre de planta cuadrada, excavada por Ignacio Hortelano en 1999. No es el basamento excavado junto a la puerta medieval de Estudiantes. No se representa en la maqueta: la fuente no da una planta medida ni confirma que siga a la vista."
+          },
+          {
+            "label": "La hipótesis de una necrópolis ibérica · Aranegui, 2021",
+            "url": "https://www.man.es/man/dam/jcr%3A060797d7-c633-4bf4-986f-8c065c42e097/abantos-hpc2.pdf#page=31",
+            "note": "La nota 4 de la p. 30 distingue los indicios que describió González Simancas de una necrópolis ibérica confirmada: las excavaciones posteriores no corroboraron esa identificación."
           },
           {
             "label": "La barandilla de la subida a Ciudadela · 12 de julio de 2025",
@@ -6925,6 +6941,26 @@
     }
   ],
   "sources": [
+    {
+      "id": "san-fernando-sondeos-plan-director",
+      "title": "Plan Director · Los sondeos de González Simancas en San Fernando",
+      "author": "INTEINCO / Ministerio de Educación, Cultura y Deporte",
+      "url": "https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=38",
+      "type": "plan técnico",
+      "year": 2000,
+      "locator": "Documento 1, hojas 37–38, apartado 4.2.3.b, nivel III.",
+      "note": "Recoge los sondeos junto al muro que separa San Fernando de Estudiantes y la lectura funeraria propuesta por el excavador. Los enterramientos de Armas se tratan en las hojas 39 y 90; no pertenecen a este sondeo."
+    },
+    {
+      "id": "aranegui-necropolis-2021",
+      "title": "Abantos · Una identificación funeraria no confirmada",
+      "author": "Carmen Aranegui Gascó",
+      "url": "https://www.man.es/man/dam/jcr%3A060797d7-c633-4bf4-986f-8c065c42e097/abantos-hpc2.pdf#page=31",
+      "type": "investigación arqueológica",
+      "year": 2021,
+      "locator": "La tumba de la cratera del Pintor de la Amazona (Orlell, La Vall d’Uixó) reconsiderada, p. impresa 30, nota 4 (p. 31 del PDF).",
+      "note": "La nota remite a la memoria de González Simancas publicada en 1923. Aranegui deja sin confirmar la identificación como necrópolis ibérica. No ofrece una planta ni afirma que no hubiera enterramientos."
+    },
     {
       "id": "civera-foro-2010-cisterna-templo",
       "title": "La cisterna delante del templo · dos dimensiones documentadas",

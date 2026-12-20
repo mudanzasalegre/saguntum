@@ -79,6 +79,27 @@ export function hornoOverview({place,heightAt,maskRing,frame}){
  group.matrix.makeRotationY(HORNO_FRAME.yaw).premultiply(new THREE.Matrix4().set(
   frame.a,0,frame.b,place.x,0,1,0,heightAt(place.x,place.z),frame.c,0,frame.d,place.z,0,0,0,1
  ));
+ // Reuse the authored reception envelope in the same registered drawing frame.
+ // Coordinates are the four mainCoordinates of horno-context (not the corridor).
+ const shell=[[8.2743378,29.3248061,4.4,10.7],[2.0177709,34.183887,4.3947908,10.6883978],[-10.1786584,18.7307775,2.2,5.8],[-4.0797642,13.9241667,2.2020223,5.8045043]];
+ const pos=[],q=(a,b,c,d)=>pos.push(...a,...b,...c,...a,...c,...d);
+ const box=(low,high)=>{q(...low);q(...high.slice().reverse());
+  for(let i=0;i<4;i++){const j=(i+1)%4;q(low[i],high[i],high[j],low[j]);}};
+ box(shell.map(([x,z,b])=>[x,b,z]),shell.map(([x,z,b,t])=>[x,t,z]));
+ const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+ const base=group.matrix.elements[13];
+ for(const t of [.62,.86])for(const u of [.18,.82]){
+  const [x,z,b]=mix(mix(shell[0],shell[3],t),mix(shell[1],shell[2],t),u);
+  const wp=v(x,0,z).applyMatrix4(group.matrix),low=heightAt(wp.x,wp.z)-base-.12;
+  const ring=y=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[x+i*.12,y,z+j*.12]);
+  if(low<b)box(ring(low),ring(b));
+ }
+ const building=new THREE.BufferGeometry();building.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ building.computeVertexNormals();
+ const cabin=new THREE.Mesh(building,new THREE.MeshStandardMaterial({color:0xbabbb3,roughness:.88,side:THREE.DoubleSide}));
+ cabin.name='Pabellón audiovisual · reserva';group.add(cabin);
+ // Replace the exact vertical proxy only for drawing; it still guards walking.
+ group.userData.legacyVisualClaimIds=['cat-8532501YJ3983S_part3-0'];
  // Preserve the deployed legacy mask byte-for-byte, including its current
  // navigation semantics. The visual representation is not a new exclusion.
  group.userData.claims=[maskRing(Array.from({length:16},(_,i)=>({x:place.x+8.8*Math.cos(i*Math.PI/8),z:place.z+8.8*Math.sin(i*Math.PI/8)})))];
