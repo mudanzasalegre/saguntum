@@ -8,6 +8,10 @@ import {joinedHeight} from './avenue-joins.js';
 
 // Monochrome relief, sRGB base, rise (m) relative to traffic, metric period.
 const colours={
+  clay:['asphalt',0xbf6d56,0,2.4],courtGreen:['asphalt',0x81987c,0,2.4],
+  checker:['checker',0xe8c5ab,.096,3.2],play:['asphalt',0x77a0b7,.096,2.4],
+  sandstone:['paving',0xd9c7ad,.096,3.84],shoreBand:['paving',0x878a8b,.106,3.84],
+  boards:['boards',0xdaba94,.062,2.08],accessible:['asphalt',0x6693ad,.006,2.23],
   court:['asphalt',0x467ca5,0,2.4],courtKey:['asphalt',0xab594b,0,2.4],
   courtLine:['asphalt',0xf3efe1,.013,1.39],
   oxideTile:['paving',0xc16e56,.103,2.4],rimRed:['paving',0xcc4a39,.124,3.2],rimWhite:['paving',0xf3eddd,.124,3.2],
@@ -28,7 +32,7 @@ const colours={
   oxide:['asphalt',0xb7645b,.009,3.47],bikeLane:['asphalt',0x98675c,.008,2.13]
 };
 const tones=Object.fromEntries(Object.entries(colours).map(([k,[,colour]])=>[k,new Color(colour)]));
-const masks=new Set(['trail','trackbed','ford','strand','court','courtKey','granite','header','rodeno','asphalt','sett','ashlar','slab','cream','apricot','dust','earth','garden','shingle','rose','kerb','ramp','brick','cycle','oxideTile','rimRed','rimWhite','ditch','reedBank']);
+const masks=new Set(['trail','trackbed','ford','strand','court','courtKey','granite','header','rodeno','asphalt','sett','ashlar','slab','cream','apricot','dust','earth','garden','shingle','rose','kerb','ramp','brick','cycle','oxideTile','rimRed','rimWhite','ditch','reedBank','checker','clay','courtGreen','play','sandstone','boards']);
 
 // Even/odd scan conversion, keeping the open centres of rings and courtyards.
 // The masked channel is sampled by both the original street renderer and the

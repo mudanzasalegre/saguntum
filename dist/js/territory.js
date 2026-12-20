@@ -17,6 +17,7 @@ import {readSector,sectorPose,sectorHash} from './atlas-sectors.js';
 import {renderStopRelatedPlaces} from './visit-related-places.js';
 import {renderStopPhotoCollection,renderTheatreHistoricalAlbums,changeTheatreHistoricalAlbum,CASTLE_OVERVIEW_ALBUM} from './castle-panel.js';
 import {project} from './territory-coordinates.js';
+import {beachSlope} from './puerto-orilla.js';
 import {resource,territoryBase,networkBase,loadElevation,makeSampler,buildGround} from './territory-ground.js';
 import {createHeritage} from './territory-heritage.js';
 import {movementLead} from './territory-stream-policy.js';
@@ -796,7 +797,8 @@ export async function openSimulator({atlasMode=false}={}){
   const heightAt=makeSampler(grids);stopCamera=stopModule.stopCamera;cameras=visitCameras;
   const sea=createTerritorySea({polygons:world.water,bounds:world.bounds,shorelines:world.shorelines,project,heightAt,mobile,nativeEnvironment:native?.environment,reduced:matchMedia('(prefers-reduced-motion:reduce)').matches});
   scene.add(sea.group);
-  const underSea=sea.mask.groundHeight(heightAt);
+  const sandHeight=beachSlope(heightAt);
+  const underSea=sea.mask.groundHeight(sandHeight);
   const lightSlots=native?2:graphics.initial>=2?8:4;
   const [ground,heritageResult]=await Promise.all([buildGround(scene,grids,underSea,renderer),createHeritage({scene,renderer,project,heightAt,grids,mobile,lightSlots,onError:error=>{
     if(native&&error.cause?.name==='BackendCompatibilityError')failRender(error.message);else console.warn(error);
@@ -806,7 +808,7 @@ export async function openSimulator({atlasMode=false}={}){
   let warmStreetAfterFirstDraw=!native&&readVisit()===null&&
     (atlasMode?['','#atlas','#overview'].includes(location.hash):location.hash==='#simulador');
   if(warmStreetAfterFirstDraw)deferNearTreeCrownUntilDraw();
-  heritage=heritageResult;ground.setHeritage(heritage);buildings=createBuildings({scene,world,grids,heritage,photography:ground.photography,dockOptions:{projectUtm:(x,z)=>({x,z}),heightAt,compact:mobile}});
+  heritage=heritageResult;ground.setHeritage(heritage);buildings=createBuildings({scene,world,grids,heritage,photography:ground.photography,dockOptions:{sandHeight,projectUtm:(x,z)=>({x,z}),heightAt,compact:mobile}});
   network=createNetwork({scene,index,heightAt,heritage,mobile,getPathContact:ground.getPathContact,deferStreetMaterial:warmStreetAfterFirstDraw});
   network.streets.add(createPedresBlavesLower({T,project,heightAt:ground.grade}));
   network.streets.add(createPiSquare({projectUtm:(x,z)=>({x,z}),heightAt:ground.grade,compact:mobile}));

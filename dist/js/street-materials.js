@@ -23,10 +23,11 @@ function develop(kind){
   let seed=9421;
   const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
   const slate=kind==='slate',sett=kind==='sett',flags=kind==='limestone'||slate||sett;
-  const slabs=flags||kind==='paving',road=kind==='asphalt';
+  const checker=kind==='checker',boards=kind==='boards';
+  const slabs=flags||checker||kind==='paving',road=kind==='asphalt';
   const rows=slate?15:sett?22:8;
   const gravel=kind==='gravel';
-  const n=flags||gravel?384:slabs||road?256:128,rgba=new Uint8Array(n*n*4);
+  const n=flags||gravel?384:slabs||road||kind==='sand'?256:128,rgba=new Uint8Array(n*n*4);
   const broad=field(n,5,random),wear=field(n,17,random),fleck=field(n,57,random);
   const courses=[];
   if(slabs){
@@ -48,7 +49,13 @@ function develop(kind){
     for(let x=0;x<n;x++){
       const index=(y*n+x)*4,grain=random()-.5,cloud=broad(x,y),patch=wear(x,y),speck=fleck(x,y);
       let value,shift=0;
-      if(slabs){
+      if(boards){
+        const edge=Math.abs(Math.abs(((x+.5)*16/n)%1-.5)-.5)*n/16;
+        const streak=Math.sin(x*5+.087*y+patch+cloud*3);
+        value=206+grain*21+streak*9+patch*22+speck*17+cloud*38-139*clamp(1.02-edge);
+        if(Math.min(Math.abs(y-14),Math.abs(y-n+14))<1&&Math.abs(edge-4)<1.15)value-=114;
+        shift=7+patch*13;
+      }else if(slabs){
         let u,tile;
         for(let i=0;i<course.length;i++){
           tile=course[i];u=(x+.5-tile.start+n)%n;
@@ -65,6 +72,15 @@ function develop(kind){
         if(sett)value+=grain*35+fleck((x+44)%n,y)*31-14;
         if(slate)value+=grain*14+cloud*23-5;
         shift=tile.tint+patch*4;
+        if(checker){
+          if((row+Math.floor(x*8/n))%2){value*=.72;shift-=20;}
+          else shift+=9;
+        }
+      }else if(kind==='sand'){
+        const wind=Math.sin((x*21+y*2)*2*Math.PI/n+patch*3+cloud*4);
+        value=213+wind*5+grain*43+speck*29+cloud*21+patch*18;
+        if(speck*grain>.18)value-=36;
+        shift=7+grain*9+cloud*6;
       }else if(gravel){
         value=210+cloud*27+patch*25+grain*66+speck*29;shift=patch*10+grain*9;
       }else if(road){

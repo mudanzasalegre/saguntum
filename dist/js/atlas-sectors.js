@@ -59,6 +59,9 @@ const views=[
   ['puerto','alts-forns','Avinguda Alts Forns','Entre las dos calzadas se abre una mediana. Hacia el sur, la silueta del horno se levanta sobre el recinto industrial.',[8509.6,1753,6.65,5,-35,7.9,55],[8518,1785,16,115,-179,196,47]],
   ['puerto','ojos-negros','Ojos Negros','Entre los grandes portones de las naves y los jardines del otro lado hay espacio para maniobras, aparcamiento y arbolado.',[7895.1,1562.5,4.3,20,11.4,3.5,62]],
   ['puerto','llibertat','Carrer de la Llibertat','Los portones y las ventanas enrejadas de las casas más bajas se alternan con cuerpos de varias plantas.',[8354.8,1351.9,3.4,14.4,9.3,2.38,64]],
+  ['puerto','concordia','Plaça de la Concòrdia','Desde la acera de damero se abren dos caminos hacia la arena. Al lado del pabellón rojo, las lonas azules y blancas dan sombra a la plaza. Más al sur se ven las tres pistas de tenis.',[9310,1063,1.77,-20.6,-11.68,2.38,54],[9307.5,1097.38,1.9,81.4,58.4,98,53]],
+  ['puerto','espigo','Espigó de la platja','El muro bajo de piedra separa la última hilera de palmeras de la arena. Sigue la orilla hacia la curva de la escollera, junto a la desembocadura del Palancia.',[9582.3,691,1.15,-67.3,32.34,11.58,51],[9576,673,1,-57,142,107,55]],
+  ['puerto','travessia','Travessia de la Mediterrània','Dos hileras de palmeras acompañan las plazas de aparcamiento. Hacia el Pantalán, los caminos transversales atraviesan la franja verde y las dunas.',[9181.34,1598.82,2.57,-13.21,29.52,2.98,57],[9194,1584,3.8,121,63,103,54]],
   ['puerto','mediterrani','Avinguda del Mediterrani','En primera línea, los balcones y las terrazas miran a la playa. Aleja la cámara para seguir la curva del paseo.',[9141,1268.7,6,-21,18.7,4.2,61]],
   ['puerto','sagasta','Carrer Sagasta','Las casas y los bloques del Fornàs llegan hasta el borde del campo. Desde arriba se ven los patios traseros.',[8741,1021.7,4,-18,-12,3,62]],
   ['puerto','fornas','Alcalà Galiano y el Fornàs','La rotonda y los parterres de la avenida señalan el paso a las manzanas del Fornàs.',[8391.5,732.5,4.2,23.1,8.7,6.8,58]],
@@ -73,7 +76,10 @@ const views=[
 export const sectors=views.map(([region,id,name,note,near,high])=>{
   const [x,z,h,dx,dz]=near,scale=68/Math.hypot(dx,dz);
   const visit=id==='frares'?['marjal-moros','ceacv']:id==='grau-vell'?['grau-vell','grau-poblado']:null;
-  return {region,id,name,note,near,visit,high:high||[x,z,h,dx*scale,dz*scale,95,46],key:gridKey(x,z)};
+  // The breakwater is over sand and sea. Use the actual urban access
+  // (OSM 451055431) for the adjacent building inventory.
+  const key=id==='espigo'?gridKey(9480.3,685.1):gridKey(x,z);
+  return {region,id,name,note,near,visit,high:high||[x,z,h,dx*scale,dz*scale,95,46],key};
 });
 export function gridKey(x,z){return Math.floor(x/500)+'_'+Math.floor(z/500);}
 // A second angle within the same street sheet. It has no visit or map marker.

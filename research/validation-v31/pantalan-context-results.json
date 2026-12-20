@@ -7,7 +7,11 @@
     },
     {
       "pass": true,
-      "label": "Twelve selected building envelopes represented"
+      "label": "Eleven surveyed parts and both photo-derived envelopes"
+    },
+    {
+      "pass": true,
+      "label": "Each envelope represented exactly once"
     },
     {
       "pass": true,
@@ -19,7 +23,7 @@
     },
     {
       "pass": true,
-      "label": "Only owned twelve envelopes excluded from generic city"
+      "label": "Only owned envelopes excluded from generic city"
     },
     {
       "pass": true,
@@ -28,6 +32,10 @@
     {
       "pass": true,
       "label": "Road complement metadata is passed through unchanged"
+    },
+    {
+      "pass": true,
+      "label": "Six crowns use one masked leaf batch"
     },
     {
       "pass": true,
@@ -55,7 +63,7 @@
       "pass": true,
       "label": "Context detail has bounded render cost",
       "meshes": 8,
-      "triangles": 84385
+      "triangles": 83393
     },
     {
       "pass": true,
@@ -65,7 +73,7 @@
   "failures": [],
   "stats": {
     "sourceBuildingParts": 11,
-    "photoDerivedEnvelopes": 1,
+    "photoDerivedEnvelopes": 2,
     "mainWarehouses": 4,
     "backdropBuildingIds": 214,
     "roadSegments": 12,
@@ -74,13 +82,13 @@
     "photoReadTrees": 6,
     "modelVersion": "v31",
     "bindCount": 1,
-    "renderedBuildings": 12,
+    "renderedBuildings": 13,
     "renderedTrees": 6,
     "meshes": 8,
-    "triangles": 84385,
+    "triangles": 83393,
     "terrainConforming": true,
     "ownershipClipped": true,
     "flattenedTerrain": false
   },
-  "sourceSHA256": "a028dd2830d0fc376bf1fd56d87e4d78a66b7b553d9b8e51007f2ae4384a8a96"
+  "sourceSHA256": "16c5fc250909938f16cc4a1542520c9ef8d95d0fbd3447ddfe7ff7629f6935fd"
 }

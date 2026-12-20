@@ -11,6 +11,7 @@ import {nogueraParts,occupiedLot} from './street-infill.js';
 import {infantSchoolParts,infantSchoolBoundary} from './sagunto-blasco.js';
 import {agermanatsParts,agermanatsBoundary} from './sagunto-agermanats.js';
 import {marigilParts,sportsBoundary} from './sagunto-marigil.js';
+import {shoreIds,openShades} from './puerto-playa-data.js';
 import {dockParts} from './puerto-darsena-data.js';
 import {stadiumParts,stadiumBoundary} from './puerto-fornas.js';
 import {santMiquelPart} from './sagunto-sant-miquel.js';
@@ -47,10 +48,17 @@ export class SectorStream {
   }
 }
 export function createBuildings({scene,world,grids,heritage,photography,dockOptions}) {
-  let port=null,dockReady=false;
+  let port=null,beach=null,dockReady=false;
+  const canopies=new Set(openShades);
   function requestDock(x,z){
     if(!dockOptions||dockReady||x<6120||x>12200||z< -320||z>5150)return;
     dockReady=true;
+    import('./puerto-playa.js').then(({beachfront})=>{
+      if(closed)return;
+      beach=beachfront(dockOptions);
+      group.add(beach.group);
+      maskStamp++;shadowRevision++;
+    }).catch(error=>{console.warn('Playa con cartografía general',error);});
     import('./puerto-darsena.js').then(({harbour})=>{
       if(closed)return;
       port=harbour(dockOptions);
@@ -99,8 +107,8 @@ export function createBuildings({scene,world,grids,heritage,photography,dockOpti
   for(const sector of sectors)indexBounds(sectorGrid,sector,sector.geometryBounds||sector.bounds);
   const stream=new SectorStream(sectors,async s=>{
     const tile=mesh(await read(s.id,s.url),s.id,false);
-    tile.footprints=footprintGrid(tile.rows.filter(r=>!cavallersOverhangs.has(r.id)));
-    tile.detailChunks=facadeChunks(s.id,tile.rows.filter(r=>r.id!==santMiquelPart&&!stadiumParts.has(r.id)&&!marigilParts.has(r.id)&&!infantSchoolParts.has(r.id)&&!agermanatsParts.has(r.id)&&!nogueraParts.has(r.id)&&!dockParts.has(r.id)&&!cavallersOverhangs.has(r.id)));
+    tile.footprints=footprintGrid(tile.rows.filter(r=>!cavallersOverhangs.has(r.id)&&!canopies.has(r.id)));
+    tile.detailChunks=facadeChunks(s.id,tile.rows.filter(r=>r.id!==santMiquelPart&&!stadiumParts.has(r.id)&&!marigilParts.has(r.id)&&!infantSchoolParts.has(r.id)&&!agermanatsParts.has(r.id)&&!nogueraParts.has(r.id)&&!dockParts.has(r.id)&&!shoreIds.has(r.id)&&!cavallersOverhangs.has(r.id)));
     return tile;
   },v=>{
     group.remove(v.mesh);v.mesh.geometry.dispose();shadowRevision++;
@@ -111,7 +119,7 @@ export function createBuildings({scene,world,grids,heritage,photography,dockOpti
   const cache=new Map(),retryDetail=new Map();
   // Keep the original footprint in the grid for pedestrian collisions. Suppress
   // all generic visual layers, including the independent instanced balconies.
-  const visibleBuilding=r=>(!port||!dockParts.has(r.id))&&r.id!==santMiquelPart&&!stadiumParts.has(r.id)&&!marigilParts.has(r.id)&&!infantSchoolParts.has(r.id)&&!agermanatsParts.has(r.id)&&!nogueraParts.has(r.id)&&!cavallersOverhangs.has(r.id)&&!heritage.isReplaced(r.id,r.x,r.z,r.rings);
+  const visibleBuilding=r=>(!beach||!shoreIds.has(r.id))&&(!port||!dockParts.has(r.id))&&r.id!==santMiquelPart&&!stadiumParts.has(r.id)&&!marigilParts.has(r.id)&&!infantSchoolParts.has(r.id)&&!agermanatsParts.has(r.id)&&!nogueraParts.has(r.id)&&!cavallersOverhangs.has(r.id)&&!heritage.isReplaced(r.id,r.x,r.z,r.rings);
   function mask(v,far=false){
     if(!v)return;
     const stamp=String(maskStamp)+'|'+(far?v.sectors.filter(id=>stream.live.has(id)).join(','):v.detail?'detail':detailRevision);
@@ -249,6 +257,7 @@ export function createBuildings({scene,world,grids,heritage,photography,dockOpti
   const facades=nearFacades(group);
   scene.add(group);
   return {group,stream,ready,night,get aerialStats(){return aerialStats;},get shadowRevision(){return shadowRevision;},get fabricStats(){return {buildings:detailIds.size,openings:[...active].reduce((n,k)=>n+(cache.get(k)?.openings||0),0),loading:busy||!!incoming,stagedBytes:incoming?.bytes||0,chunks:active.size,cached:cache.size,bytes:cacheBytes,byteLimit,peakBytes,hits,builds,evictions,refused};},changed(){maskStamp++;shadowRevision++;},
+    get beach(){return beach;},
     get harbour(){return port;},
     get workerStats(){return {active:!closed,pending:requests.size};},
     get approachStats(){return {preparedAhead,aheadBuilds,aheadHits};},
@@ -280,7 +289,7 @@ export function createBuildings({scene,world,grids,heritage,photography,dockOpti
         shadowRevision++;
     },
     safeToWalk(x,z,radius=.32){
-      if(stadiumBoundary(x,z,radius)||sportsBoundary(x,z,radius)||infantSchoolBoundary(x,z,radius)||agermanatsBoundary(x,z,radius)||occupiedLot(x,z,radius))return false;
+      if(beach?.blocked(x,z,radius)||stadiumBoundary(x,z,radius)||sportsBoundary(x,z,radius)||infantSchoolBoundary(x,z,radius)||agermanatsBoundary(x,z,radius)||occupiedLot(x,z,radius))return false;
       return !nearCell(sectorGrid,x,z,radius,sector=>{
         if(distanceTo(x,z,sector.geometryBounds||sector.bounds)>radius)return false;
         const tile=stream.live.get(sector.id);

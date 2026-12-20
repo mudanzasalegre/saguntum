@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import {grove} from './planted-grove.js';
+import {leafPrint} from './context-trees.js';
 // Present-day cartographic context. Roof shapes, cladding and small details are
 // visual interpretations; neither interiors nor current port access are inferred.
 const UP=new THREE.Vector3(0,1,0),ID=new THREE.Matrix4();
@@ -37,6 +39,11 @@ class Batch{
 export function createPantalanContext({contextData={},project=projectDefault,heightAt=()=>0}={}){
  const group=new THREE.Group(),buildings=new THREE.Group(),surfaces=new THREE.Group(),details=new THREE.Group(),vegetation=new THREE.Group();group.name='Pantalán · contexto portuario y acceso';buildings.name='Pantalán · naves y edificios cartografiados';surfaces.name='Pantalán · viales y accesos';details.name='Pantalán · bordillos y detalles';vegetation.name='Pantalán · arbolado de contexto';group.add(buildings,surfaces,details,vegetation);
  const groups={buildings,surfaces,details,vegetation},resources={geometries:[],materials:[],textures:[]},maps=Object.fromEntries(['asphalt','paving','concrete','roof','metal'].map(k=>[k,texture(k)])),materials={};resources.textures.push(...Object.values(maps));for(const kind of['asphalt','paving','concrete','roof','metal','leaf','wood']){const map=maps[kind]||null,m=new THREE.MeshStandardMaterial({color:'#ffffff',vertexColors:true,map,bumpMap:map,bumpScale:kind==='roof'?.016:kind==='paving'?.008:.006,roughness:kind==='metal'?.59:kind==='roof'?.77:.94,metalness:kind==='metal'?.32:kind==='roof'?.13:0,side:THREE.DoubleSide});materials[kind]=m;resources.materials.push(m);}group.userData.ownedResources=resources;
+ if(contextData.trees?.length){
+   const foliage=leafPrint();
+   resources.textures.push(foliage);
+   Object.assign(materials.leaf,{map:foliage,alphaTest:.33,side:THREE.FrontSide});
+ }
  const axis=contextData.axis||{},origin=axis.originWorld||[5748.957323,2732.471755],u=axis.unit||[.85600447,.51696842],at=(s,c)=>({x:origin[0]+u[0]*s-u[1]*c,z:origin[1]+u[1]*s+u[0]*c}),local=p=>({s:(p.x-origin[0])*u[0]+(p.z-origin[1])*u[1],c:-(p.x-origin[0])*u[1]+(p.z-origin[1])*u[0]});
  const ownershipMasks=[[-130,480,-24,15]].map(([a,b,c,d])=>[[a,c],[b,c],[b,d],[a,d]].map(([s,c])=>at(s,c)));
  const approach=[[-130.29,-49.55],[-124.86,-31.54],[-119.54,-13.87],[-127.64,-1.67]].map(([s,c])=>at(s,c));for(let i=1;i<approach.length;i++){const a=approach[i-1],b=approach[i],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz),nx=-dz/l*1.85,nz=dx/l*1.85;ownershipMasks.push([{x:a.x+nx,z:a.z+nz},{x:b.x+nx,z:b.z+nz},{x:b.x-nx,z:b.z-nz},{x:a.x-nx,z:a.z-nz}]);}
@@ -68,7 +75,24 @@ export function createPantalanContext({contextData={},project=projectDefault,hei
   const subdivide=(a,c,d,offset,color,kind,depth=0)=>{const sides=[[a,c,d],[c,d,a],[d,a,c]].map(q=>({q,l:Math.hypot(q[0].x-q[1].x,q[0].z-q[1].z)})).sort((x,y)=>y.l-x.l);if(sides[0].l>2.8&&depth<18){const[p,q,r]=sides[0].q,m=lerp(p,q,.5);subdivide(p,m,r,offset,color,kind,depth+1);subdivide(m,q,r,offset,color,kind,depth+1);return;}const y=[a,c,d].map(p=>gh(p.x,p.z));if(Math.max(...y)<-.15)return;b.raw('surfaces',kind,[a.x,y[0]+offset,a.z,c.x,y[1]+offset,c.z,d.x,y[2]+offset,d.z],color);qa.surfaceSamples.push({x:(a.x+c.x+d.x)/3,z:(a.z+c.z+d.z)/3,offset});};
   for(const r of contextData.surfaces||[]){const outer=ring(r.coordinates,project),holes=(r.holes||[]).map(h=>ring(h,project)),vertices=[outer,...holes].flat(),indices=THREE.ShapeUtils.triangulateShape(outer.map(p=>new THREE.Vector2(p.x,p.z)),holes.map(h=>h.map(p=>new THREE.Vector2(p.x,p.z))));for(const ix of indices){let pieces=[ix.map(i=>vertices[i])];for(const mask of ownershipMasks)pieces=pieces.flatMap(p=>outsideConvex(p,mask));qa.maskedPieces+=pieces.length;for(const p of pieces)for(let i=1;i<p.length-1;i++)subdivide(p[0],p[i],p[i+1],r.heightOffsetM??r.heightOffset??.04,r.color||'#bdb5a4',r.material==='asphalt'?'asphalt':r.material==='concrete'?'concrete':'paving');}}
   for(const r of contextData.curbLines||[]){const p=r.coordinates.map(q=>project(...q)),width=r.widthM||.16,h=r.heightM||.11;for(let i=1;i<p.length;i++){const a=p[i-1],c=p[i],L=Math.hypot(c.x-a.x,c.z-a.z),n=Math.ceil(L/.9);for(let j=0;j<n;j++){const q=lerp(a,c,j/n),v=lerp(a,c,(j+1)/n),mid=lerp(q,v,.5);if(ownershipMasks.some(mask=>contains(mid,mask)||contains(q,mask)||contains(v,mask)))continue;if(gh(mid.x,mid.z)<-.15)continue;b.beam('details','concrete',[q.x,gh(q.x,q.z)+h/2+.025,q.z],[v.x,gh(v.x,v.z)+h/2+.025,v.z],width,h,'#c4c1b3');qa.curbSegments++;}}}
-  for(const [i,r]of(contextData.trees||[]).entries()){const p=project(...r.coordinate),floor=gh(p.x,p.z),h=r.heightM||5.5,radius=r.crownRadiusM||2;if(ownershipMasks.some(mask=>contains(p,mask)))continue;b.cylinder('vegetation','wood',[p.x,floor+h*.29,p.z],.11,.20,h*.58,'#7f6b4b',10);for(let j=0;j<7;j++){const a=j*Math.PI*2/7,x=p.x+Math.cos(a)*radius*.43,z=p.z+Math.sin(a)*radius*.43,y=floor+h*.7+noise(i*10+j)*radius*.18,g=new THREE.IcosahedronGeometry(radius*.72,1),m=new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion(),new THREE.Vector3(1,.82,1));b.add('vegetation','leaf',g,j%2?'#6b8252':'#7e8e5c',m);g.dispose();}qa.treeCount++;}
+  const shade=grove();
+  for(const [i,r]of(contextData.trees||[]).entries()){
+    const p=project(...r.coordinate);
+    if(ownershipMasks.some(mask=>contains(p,mask)))continue;
+    shade.tree({i,p,base:gh(p.x,p.z),h:r.heightM||5.5,r:r.crownRadiusM||2,kind:'broadleaf'});
+    qa.treeCount++;
+  }
+  for(const [k,g]of Object.entries(shade.geometry())){
+    if(!g)continue;
+    const leaf=k==='foliage',kind=leaf?'leaf':'wood';
+    const mesh=new THREE.Mesh(g,materials[kind]);
+    mesh.name='Pantalán · contexto · vegetación · '+kind;
+    mesh.userData={pantalanContext:true,component:'vegetation',materialKind:kind,leafPrint:leaf,
+      baseMap:mesh.material.map,baseColor:mesh.material.color.clone()};
+    mesh.castShadow=true;mesh.receiveShadow=true;
+    g.computeBoundingBox();g.computeBoundingSphere();
+    resources.geometries.push(g);vegetation.add(mesh);
+  }
   b.finish();let triangles=0,meshCount=0;group.traverse(o=>{if(o.isMesh){meshCount++;triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;}});Object.assign(stats,{renderedBuildings:qa.buildings.length,sourceBuildingParts:(contextData.buildings||[]).length,photoDerivedEnvelopes:(contextData.photoDerivedBuildings||[]).length,renderedTrees:qa.treeCount,meshes:meshCount,triangles,terrainConforming:true,ownershipClipped:true,flattenedTerrain:false});
  }
  const bindGround=sampler=>{if(disposed||typeof sampler!=='function')return;ground=sampler;stats.bindCount++;build();},dispose=()=>{if(disposed)return;disposed=true;for(const list of Object.values(resources))for(const r of list)r.dispose();};build();return{group,buildings,architecture:buildings,surfaces,details,vegetation,excludedBuildingIds,excludedRoadIds,exclusions,roadReplacements,ownershipMasks,stats,qa,resources,bindGround,dispose,patches:[],vegetationExclusions:exclusions};

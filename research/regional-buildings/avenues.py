@@ -27,6 +27,7 @@ import placa_arse
 import golas
 import palancia
 import delta
+import platja
 from coastal_edges import signed_spacing, margins
 from coastal_marsh import corner, south_bays, corint_paving, corner_furniture, marsh
 from courtyards import pack_water, private_edges, fences
@@ -292,11 +293,14 @@ def align(rows, streets, walls):
 
 def parcels(area):
     all_parts, high = [], []
+    awnings = platja.codes(platja.OPEN)
     for path in sorted((TERRITORY/'b').glob('*.json')):
         x,z = (500*int(i) for i in path.stem.split('_'))
         if not box(x-110,z-110,x+610,z+610).intersects(area):
             continue
         for b in json.loads(path.read_bytes())['buildings']:
+            if b['id'] in awnings:
+                continue
             rings = b['rings']
             if len(rings[0]) >= 3:
                 g = Polygon(rings[0])
@@ -926,6 +930,12 @@ def pack_surfaces(rows, axes, layers, items):
                         p = s.representative_point()
                         row = rows[axes.nearest(p)]
                         direction = round(row.coords(row.line.project(p))[2]*1000)
+                        if key=='boards':
+                            # Wood slats are perpendicular to each access,
+                            # even at bends or when the avenue curves away.
+                            coords = list(s.minimum_rotated_rectangle.exterior.coords)
+                            a,b = max(zip(coords,coords[1:]),key=lambda e:math.dist(*e))
+                            direction = round(math.atan2(b[1]-a[1],b[0]-a[0])*1000)
                         rings = []
                         for ring in [s.exterior,*s.interiors]:
                             v = np.rint((np.asarray(ring.coords)[:-1]-[x,z])*100).astype(int).reshape(-1).tolist()
@@ -1026,6 +1036,8 @@ def survey(region, area, roads, objects, terrain, plans):
         corner_furniture(items)
         marsh(layers,items,local,plans,blocks,clean,union)
         golas.aprons(layers,items,blocks,plans,clean,union,rect)
+    if region=='puerto':
+        beachfront=platja.draw(layers,items,blocks,plans,roads,clean,union,rect)
     check_parking(items)
     print(region, 'packing',len(items),'placements')
     for k,g in layers.items():
@@ -1044,6 +1056,7 @@ def survey(region, area, roads, objects, terrain, plans):
     paths = Counter()
     if region=='puerto':
         paths['Canyada de la Mar']=delta_length
+        paths.update(beachfront)
     for r in rows:
         paths[r.road.get('name') or 'rotonda'] += r.line.length
     print(region,'bytes',len(payload))

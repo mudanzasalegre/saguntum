@@ -1,6 +1,5 @@
 import * as T from '../assets/vendor/three.core.js';
-import {streetBuilding} from './street-building.js';
-import {pavingTexture} from './street-materials.js';
+import {axes,origin,streetFrame} from './street-frames.js';
 import {createPavingTessellator} from './conforming-paving.js';
 import {insideRing} from './territory-coordinates.js';
 import {halls,berths,edges,slabs,dockParts} from './puerto-darsena-data.js';
@@ -11,12 +10,7 @@ import {harbourFleet} from './puerto-flota.js';
 // existing OSM edge in both renderers. No changes to the water or DGC data.
 const hyp=Math.hypot,iron=0x46525b,glass=0x486573,zinc=0xd4d8d6,ochre=0xcda040;
 export {dockParts};
-function axes([x,z],[u,v]){
- const L=hyp(u-x,v-z),c=(u-x)/L,s=(v-z)/L;
- return {L,c,s,x,z,at:(a,b)=>[x+a*c-b*s,z+a*s+b*c],local:(a,b)=>[(a-x)*c+(b-z)*s,(b-z)*c-(a-x)*s]};
-}
 export const quayAxes=berths.map(([a,b])=>axes(a,b));
-const origin=axes([0,0],[1,0]);
 const quayNames=['Norte 1','Centro 1','Sur 1','Pesquero','Varadero','Dique pesquero'];
 const inLot=(x,z)=>slabs.some(([o,...holes])=>insideRing(x,z,o)&&!holes.some(h=>insideRing(x,z,h)));
 export function dockLevel(x,z,h){
@@ -249,44 +243,7 @@ export function harbour({projectUtm,heightAt,meshHeightAt,compact=false}){
  const stats={halls:0,huts:0,defences:0,bollards:0,triangles:0,meshes:0,lamps:[]};
  const fields=pavingField(projectUtm,heightAt,meshHeightAt);
  const at=(x,z)=>fields.at(x,z);
- const batch=()=>{
-   let local;
-   const transform=(x,z)=>local(x,z);
-   const b=streetBuilding({projectUtm,heightAt,origin:[9000,2300],bearing:0,level:0,transform});
-   const frame=p=>{
-     if(p===origin){
-       // A small grid of exact anchors avoids projecting the large apron
-       // with a single linearisation. Same points on all shared edges.
-       const anchors=new Map();
-       const anchor=(i,j)=>{
-         const k=i*200+j;
-         if(!anchors.has(k))anchors.set(k,projectUtm(i*100,j*100));
-         return anchors.get(k);
-       };
-       local=(x,z)=>{
-         const i=Math.floor(x/100),j=Math.floor(z/100),u=x/100-i,v=z/100-j;
-         const a=anchor(i,j),b=anchor(i+1,j),c=anchor(i,j+1),d=anchor(i+1,j+1);
-         const mix=(A,B,C,D)=>(A+(B-A)*u)*(1-v)+(C+(D-C)*u)*v;
-         return {x:mix(a.x,b.x,c.x,d.x),z:mix(a.z,b.z,c.z,d.z)};
-       };
-     }else{
-       const a=projectUtm(p.x,p.z),b=projectUtm(...p.at(1,0)),d=projectUtm(...p.at(0,1));
-       const ux=b.x-a.x,uz=b.z-a.z,vx=d.x-a.x,vz=d.z-a.z;
-       local=(x,z)=>({x:a.x+x*ux+z*vx,z:a.z+x*uz+z*vz});
-     }
-   };
-   const finish=(name,kind='concrete',cast=true)=>{
-     const mesh=b.mesh(name,kind?pavingTexture(kind):null);
-     mesh.castShadow=cast;
-     if(!cast)Object.assign(mesh.material,{polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
-     stats.triangles+=mesh.geometry.index.count/3;stats.meshes++;
-     group.add(mesh);
-     return mesh;
-   };
-   frame(origin);
-   return {b,frame,finish};
- };
- const {b,frame,finish}=batch();
+ const {b,frame,finish}=streetFrame({projectUtm,heightAt,stats,group});
  const point=([x,z])=>({x,z});
  for(const [outer,...holes] of slabs){
    const colour=outer.some(([x])=>x<9000)?0x9c9b97:0xc2bdb2;

@@ -21,7 +21,7 @@ export function slatSurface(random){
 // A loose tussock, a denser mat and dry grasses in the sheltered fringe.
 // A few bent blades with dark root collars and lighter tips are enough at
 // eye height. The formations share three draws over all five clipped areas.
-function tuft(type,rnd){
+export function tuft(type,rnd){
  const p=[],tint=[];
  const dry=type===2,green=type===1;
  const stem=dry?'#937856':green?'#536531':'#6a7042',tip=dry?'#d0b181':green?'#9ca562':'#b2ae74';
