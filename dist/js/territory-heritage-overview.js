@@ -5,6 +5,61 @@ import {almenaraOverview} from './territory-almenara-overview.js';
 import {atlasProject,registerFrame} from './territory-heritage-catalog.js';
 import {maskRing} from './territory-heritage-models.js';
 import {addCoreSilhouettes} from './territory-heritage-silhouettes.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+
+// Archive geometry uses this registered anchor (glorieta-layout.anchors.romeu).
+// Only the distant statue/shaft is represented, never the park or nearby homes.
+const ROMEU=[-.27851761,39.6806614];
+function romeuOverview(place,project,heightAt){
+ const frame=registerFrame(place,project),origin=atlasProject(...ROMEU),q=frame.world(origin.x,origin.z);
+ const foot=heightAt(q.x,q.z)+.14,rot=-17*Math.PI/180,c=Math.cos(rot),s=Math.sin(rot);
+ const parts=[];
+ const stone=new THREE.Color(0xc0ad8e),dark=new THREE.Color(0xa6a59b),bronze=new THREE.Color(0x656e65);
+ function add(geometry,color,p=[0,0,0],rotation=null){
+  if(rotation)geometry.applyQuaternion(rotation);
+  geometry.translate(...p);
+  const g=geometry.index?geometry.toNonIndexed():geometry;
+  g.deleteAttribute('uv');
+  const pos=g.getAttribute('position'),rgb=new Float32Array(pos.count*3);
+  for(let i=0;i<pos.count;i++){
+   const x=pos.getX(i),z=pos.getZ(i),w=frame.world(origin.x+c*x+s*z,origin.z-s*x+c*z);
+   pos.setXYZ(i,w.x,foot+pos.getY(i),w.z);color.toArray(rgb,i*3);
+  }
+  g.setAttribute('color',new THREE.BufferAttribute(rgb,3));g.computeVertexNormals();
+  parts.push(g);if(geometry!==g)geometry.dispose();
+ }
+ const box=(w,h,d,x,y,z,color=stone)=>add(new THREE.BoxGeometry(w,h,d),color,[x,y,z]);
+ const ball=(x,y,z,a,b,d)=>{const g=new THREE.SphereGeometry(1,6,4);g.scale(a,b,d);add(g,bronze,[x,y,z]);};
+ const bar=(a,b,r0,r1)=>{
+  const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),v=B.clone().sub(A);
+  const rotation=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),v.clone().normalize());
+  add(new THREE.CylinderGeometry(r1,r0,v.length(),4,1,true),bronze,A.lerp(B,.5).toArray(),rotation);
+ };
+ box(3.75,.54,2.65,0,.27,0,dark);
+ const shaft=new THREE.BoxGeometry(1,1,1),p=shaft.getAttribute('position');
+ for(let i=0;i<p.count;i++){
+  const upper=p.getY(i)>0;
+  p.setXYZ(i,p.getX(i)*(upper?1.52:3.02),upper?6.46:.54,p.getZ(i)*(upper?1.06:1.64)-.25);
+ }
+ add(shaft,stone);
+ box(1.16,1.83,.76,0,1.455,.72);
+ // The standing figure is downsampled from the existing documented model.
+ bar([-.13,2.42,.73],[-.13,3.55,.73],.14,.20);
+ bar([.20,2.42,.91],[.11,3.53,.81],.11,.16);
+ bar([0,3.44,.72],[-.05,4.27,.68],.32,.22);
+ ball(-.05,4.46,.75,.115,.141,.116);
+ // Crown figure and lifted gesture, not a featureless upper slab.
+ ball(0,7.01,-.25,.25,.49,.16);
+ ball(.02,7.54,-.23,.117,.157,.122);
+ bar([-.18,7.26,-.24],[-.49,7.73,-.26],.092,.068);
+ bar([-.49,7.73,-.26],[-.10,7.58,-.30],.066,.045);
+ bar([.18,7.27,-.25],[.25,6.88,-.28],.087,.055);
+ const geometry=mergeGeometries(parts);for(const g of parts)g.dispose();
+ const mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.88}));
+ mesh.userData.visualClaimIds=[];mesh.userData.claims=[];
+ return mesh;
+}
+
 
 // Small distant silhouettes use the same mapped walls, furnace section and
 // jetty stationing as the visit. Ordinary urban buildings use their cadastral LOD.
@@ -89,5 +144,7 @@ export function overviewModels({places,records,area,project,heightAt}){
   groups.set('pantalan',group);
  }
  addCoreSilhouettes(groups,{THREE,atlasProject,registerFrame,maskRing,places,records,area,project,heightAt});
+ const glorieta=places.find(p=>p.id==='glorieta');
+ if(glorieta)groups.set('glorieta',romeuOverview(glorieta,project,heightAt));
  return groups;
 }

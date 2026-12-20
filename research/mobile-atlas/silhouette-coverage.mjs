@@ -79,7 +79,6 @@ const noMass={
  circo:'Restos arqueológicos, muro/umbral y excavación; una capa baja, no el volumen completo del circo',
  'forum-plaza':'Plaza y lectura arqueológica de piezas; no otro edificio ni duplicar el Foro dentro del Castillo',
  necropolis:'Recinto, tumbas y cavidades parcialmente excavadas: capa baja/estudio, no techos imaginados',
- glorieta:'Espacio abierto y jardines; la estatua o un frente sólo podrían tener continuidad como piezas, no volumen de la plaza',
  'barrio-obrero':'Tejido de manzanas y casas independientes; seguir por patios e hileras verificados, sin una gran masa del barrio',
  'puerto-antiguo':'Restos del Alter y depósitos marítimos; consulta/época separada, no puerto antiguo reconstruido en la escena actual',
  'marjal-moros':'Humedal, láminas de agua y pasarelas. Alqueria, observatorios y paisaje se tratan como piezas, no masa de la marjal',
@@ -87,7 +86,8 @@ const noMass={
  'rio-palancia':'Cauce, vegetación, puentes y desembocadura por tramos, no una masa genérica del río'
 };
 const pending={};
-const domain={dedicated,alias,reserve,noMass,pending};
+const piece={glorieta:['Únicamente el pedestal y las figuras de Romeu; no plaza, árboles ni viviendas','silueta-glorieta-romeu.md']};
+const domain={dedicated,alias,reserve,piece,noMass,pending};
 const rows=places.map(place=>{
  const id=place.id,key=modelId(id),bucket=Object.entries(domain).filter(([,data])=>Object.hasOwn(data,id));
  assert.equal(bucket.length,1,id+' lacks an explicit coverage label');
@@ -95,6 +95,7 @@ const rows=places.map(place=>{
  const mesh=low.get(key);
  if(state==='dedicated'||state==='alias')assert(mesh?.userData.visualClaimIds?.length,id+' should inherit an explicit visual-only form');
  if(state==='reserve')assert(mesh?.userData.claims?.length&&!mesh?.userData.visualClaimIds,id+' should use an older reserve');
+ if(state==='piece'){assert(mesh,id+' needs a piece');assert.deepEqual(mesh.userData.claims,[]);assert.deepEqual(mesh.userData.visualClaimIds,[]);}
  if(state==='noMass'||state==='pending')assert(!mesh,id+' new overview shape is not classified');
  let meshes=0,triangles=0;
  if(mesh)mesh.traverse(o=>{if(o.isMesh){meshes++;const g=o.geometry;triangles+=(g.index?.count??g.attributes.position.count)/3*(o.isInstancedMesh?o.count:1);}});
@@ -110,8 +111,8 @@ for(const group of Object.values(groups)){
  modelStatus[main.state]=(modelStatus[main.state]||0)+1;
 }
 const visitStatus=Object.fromEntries(Object.keys(domain).map(k=>[k,rows.filter(r=>r.state===k).length]));
-assert.deepEqual(visitStatus,{dedicated:20,alias:2,reserve:4,noMass:11,pending:0});
-assert.deepEqual({...modelStatus},{dedicated:20,reserve:3,noMass:11});
-assert.equal(rows.filter(row=>row.overview.meshes>0).length,26);
-assert.equal(rows.length,37);assert.equal(Object.keys(groups).length,34);assert.equal(low.size,23);
+assert.deepEqual(visitStatus,{dedicated:20,alias:2,reserve:4,piece:1,noMass:10,pending:0});
+assert.deepEqual({...modelStatus},{dedicated:20,reserve:3,piece:1,noMass:10});
+assert.equal(rows.filter(row=>row.overview.meshes>0).length,27);
+assert.equal(rows.length,37);assert.equal(Object.keys(groups).length,34);assert.equal(low.size,24);
 console.log(JSON.stringify({visits:rows.length,models:Object.keys(groups).length,lowModels:low.size,visitStatus,modelStatus,requests,rows},null,2));
