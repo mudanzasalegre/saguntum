@@ -1,0 +1,9 @@
+# Marjal · el cartel «Un món en l’aire» de la llegada a l’Estany
+
+En octubre de 2025, [Alatriste1967 fotografió este panel blanco con cabecera amarilla](https://s2.wklcdn.com/image_18/549368/236728716/141008195.700x525.jpg) en el [recorrido publicado el 19 de octubre](https://es.wikiloc.com/rutas-mountain-bike/mirador-marjal-dels-moros-observatori-de-lera-y-observatori-de-lestany-desde-la-pobla-de-farnals-236728713). Es un panel vertical interpretativo, no la mesa inclinada con aves junto a la torre. La foto no se incluye en el repositorio: la fototeca enlaza al original.
+
+La identificación se contrasta con [el nodo OSM 10577688163](https://www.openstreetmap.org/node/10577688163), versión 1 fechada el 23/01/2023, que ya registra el título exacto y el punto −0,2567527°, 39,6190432°. En las dos cuadrículas nativas, el punto queda a 1,65 m del eje 1134646169, aproximadamente al primer cuarto del tramo si se entra desde el camino y a 16,33 m de la parada de la torre. Quedan 0,75 m del punto al canto del tablero digital (el modelo usa un ancho total de 1,80 m), no una separación medida del cartel en campo.
+
+En la ortofoto ICV 2025 el tablero es reconocible, pero la vegetación y las sombras de la margen impiden confirmar la base y el azimut del panel. La foto cercana confirma identidad y tipología, no dónde se hincan ambos apoyos, orientación o dimensiones. Las tres vistas vecinas de lacarmelilla de diciembre de 2024 muestran la laguna y el canal desde arriba, no enmarcan el panel con la pasarela. No se crea modelo ni marcador, ni se afirma que el paso o la señal estén hoy abiertos/accesibles.
+
+La fototeca se comprobó en Atlas progresivo y Simulador, en WebKit emulado y en plano: el enlace aparece sólo en l’Estany y vuelve al regresar desde les Fotges. Sin cambios de suelo, plano, paradas, recorridos o textos compartidos.

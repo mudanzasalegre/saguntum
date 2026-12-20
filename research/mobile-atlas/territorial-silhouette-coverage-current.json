@@ -1,18 +1,20 @@
 {
   "visits": 37,
   "models": 34,
-  "lowModels": 23,
+  "lowModels": 24,
   "visitStatus": {
     "dedicated": 20,
     "alias": 2,
     "reserve": 4,
-    "noMass": 11,
+    "piece": 1,
+    "noMass": 10,
     "pending": 0
   },
   "modelStatus": {
     "dedicated": 20,
-    "noMass": 11,
-    "reserve": 3
+    "noMass": 10,
+    "reserve": 3,
+    "piece": 1
   },
   "requests": [],
   "rows": [
@@ -305,13 +307,13 @@
       "name": "La Glorieta · Plaza Cronista Chabret",
       "area": "sagunto",
       "model": "glorieta",
-      "state": "noMass",
-      "note": "Espacio abierto y jardines; la estatua o un frente sólo podrían tener continuidad como piezas, no volumen de la plaza",
-      "evidence": null,
+      "state": "piece",
+      "note": "Únicamente el pedestal y las figuras de Romeu; no plaza, árboles ni viviendas",
+      "evidence": "silueta-glorieta-romeu.md",
       "overview": {
-        "meshes": 0,
-        "triangles": 0,
-        "visualIds": null
+        "meshes": 1,
+        "triangles": 192,
+        "visualIds": []
       }
     },
     {

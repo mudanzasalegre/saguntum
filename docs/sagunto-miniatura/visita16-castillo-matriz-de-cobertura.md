@@ -2,6 +2,8 @@
 
 **Abierta. Revisión: 19 de diciembre de 2026. Base:** `b1c0d02a2b5c0ad26de7b0c16538b6475feadb89`. El [catálogo de la visita](../../dist/assets/data/castle-visit.json) contiene una vista de conjunto y 24 fichas asignadas a siete recintos, 17 hitos cronológicos y 142 fuentes, de las que 141 se citan por identificador. No hay un denominador evaluado de plantas, alzados, entornos e interiores aplicables para estimar la fidelidad total. La medida relevante para la maqueta es si cada frente conserva planta, altura, contactos, aperturas y una lectura reconocible a pie y desde arriba.
 
+El catálogo agrupa la visita en siete plazas: no es un recuento de todos los recintos del conjunto. El [Plan Director, Documento 1, hojas 95–96](https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=96) enumera ocho ámbitos y diferencia Els Tres Castellets, sin cierre completo según aquel informe, de la Conejera. El modelo territorial ya representa tres trazas abiertas en Els Tres Castellets; sus fuentes y estudios se reúnen en la galería de Conejera. No se computa como otra parada ni se dibuja un cierre faltante.
+
 ## Inventario verificable
 
 Recuento por plaza de paradas, identificadores de fuente citados en sus fichas y hechos, recursos de imagen, fichas con al menos una imagen no clasificada como diagrama y estudios HTML locales distintos referenciados directamente en sus galerías. Una imagen puede ser una **fotografía, lámina o captura**; no todas son fotos de campo. Se deduplica dentro de cada fila, no entre filas. Los estudios de detalle no equivalen a interiores transitables en la maqueta.
@@ -30,3 +32,5 @@ Recuento por plaza de paradas, identificadores de fuente citados en sus fichas y
 3. **Interior y épocas.** Si la documentación permite una sección o un fragmento, mostrar hasta dónde llega, indicar su fecha y no confundirlo con una puerta practicable ni con una restitución antigua. Si no existen pruebas, declarar el límite, no fabricar una visita.
 4. **Prueba de uso.** Abrir la parada en el Atlas y el Simulador, recorrer sus transiciones, revisar cámara cercana y vista aérea, el apoyo del firme, el gálibo, las referencias y la alternativa de plano sin 3D. Adjuntar comparación con el mismo encuadre; la emulación no sustituye la comprobación física en Safari móvil.
 5. **Resultado.** Registrar por separado geometría que cambió, documentación añadida, controles superados e incógnitas. Un render atractivo, muchas fuentes o un conteo completo de paradas no acreditan el 100 % del castillo.
+
+Verificado en WebKit emulado y en plano: el Atlas clásico muestra 25 paradas y siete plazas en sus dos tamaños de prueba, y ambos visores territoriales abren la referencia de Els Tres Castellets sólo desde la Conejera. No se ha añadido una parada, una cámara ni un acceso.

@@ -1,6 +1,6 @@
 # Visita 01 · Santa María de Sagunt · revisión a fondo
 
-**Estado: revisión cerrada para Atlas y Simulador.** Se conserva la escena y el recorrido anteriores. Esta revisión añade detalle al templo y a lo que se ve al llegar desde Tarongers, Cavallers y el Sagrari. La fachada del Mediodía y la cruz se mantienen como una parada distinta de la entrada del Evangelio con su doble escalinata.
+**Registro de una revisión anterior para Atlas y Simulador.** No es el estado de cierre de la visita: consulta la [auditoría integral vigente](visita01-santa-maria-auditoria-integral.md). Se conserva la escena y el recorrido anteriores. Esta revisión añade detalle al templo y a lo que se ve al llegar desde Tarongers, Cavallers y el Sagrari. La fachada del Mediodía y la cruz se mantienen como una parada distinta de la entrada del Evangelio con su doble escalinata.
 
 ## Qué queda modelado y documentado
 
@@ -15,4 +15,4 @@
 
 [Registro compacto de comprobaciones](visita01-santa-maria-revision-a-fondo-qa.json). El plano y las pruebas de navegación no certifican accesibilidad física. Algunos paños de cubierta, medidas de peldaños y formas de capillas siguen siendo estimaciones documentadas. La fotografía de archivo no confirma el estado actual de cada fachada, y no se reconstruyen elementos desaparecidos por simetría. Las visualizaciones iniciales de algunos edificios simplificados pueden verse oscuras mientras se carga el detalle; se comprobó que la fachada vecina de Tarongers aparece al estabilizar la escena.
 
-**Entrega en la rama de trabajo del Atlas.** No se publica el Site ni se integra en Unreal. Siguiente revisión: **02 · Plaça Major**, incluidos soportales, frentes, pavimento, paso hacia Cavallers y sus fotos de archivo.
+**Entrega en la rama de trabajo del Atlas.** No se publica el Site ni se integra en Unreal.

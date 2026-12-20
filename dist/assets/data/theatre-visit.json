@@ -1479,6 +1479,11 @@
             "note": "Hernández, López, Pascual y Aranegui (1993). Distingue restos y restituciones."
           },
           {
+            "label": "Consultar el georradar bajo las gradas senatoriales · Vega Pérez Gracia",
+            "url": "https://upcommons.upc.edu/bitstream/handle/2117/93528/27capitulo18.pdf#page=13",
+            "note": "Georradar realizado tras la reforma, en 1996 (tesis de 2001, p. 777). Una señal bajo las dos gradas visibles podría corresponder a una tercera bajo el relleno. No confirma su forma, si estaba al descubierto antes de 1990 ni que todo el suelo de la orchestra estuviera más bajo."
+          },
+          {
             "label": "Ver el frente del escenario desde el graderío",
             "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Roman_Theatre_-_20200225_PvE_(Q3896297).jpg",
             "note": "Pieter van Everdingen, 25 de febrero de 2020, CC BY-SA 4.0. El encuadre permite contrastar los peldaños y la T descentrada en el suelo."
@@ -3418,6 +3423,16 @@
         ],
         "archiveLinks": [
           {
+            "label": "Por qué el tablado queda por encima de la orchestra",
+            "url": "https://www.cgate.es/cercha/pdf/18.pdf#page=57",
+            "note": "La intervención de Grassi y Portaceli tomó como referencia el zócalo de los pasos laterales. El nivel del tablado restaurado y la altura del muro reconstruido al fondo son dos cotas distintas."
+          },
+          {
+            "label": "Qué altura de la escena romana se podía deducir de la excavación",
+            "url": "https://revistas.um.es/car/article/download/68181/65651/283861#page=7",
+            "note": "Hernández, López, Pascual y Aranegui (1993), p. 31. Los restos del foso y del frente inferior no bastaban por sí solos para restituir la altura del tablado romano."
+          },
+          {
             "label": "Leer qué quedaba del frente escénico en 1987 · Consell Valencià de Cultura",
             "url": "https://cvcultura.es/wp-content/uploads/5.pdf#page=2",
             "note": "Informe aprobado el 21 de diciembre de 1987, pp. 2–3. Describe hormigón visible en el arranque de dos huecos, uno lateral y otro central, y la unión inacabada entre el graderío y la escena. No identifica ese resto con toda la plataforma de 1970."
@@ -4126,6 +4141,11 @@
             "label": "Ver la cubierta desde un lateral del escenario",
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/8c718f2d-51db-446a-9beb-37dbba0e3507_670.jpg",
             "note": "Manuel Portaceli, imagen «Escena» facilitada por La Casa de la Arquitectura. Permite distinguir las diagonales finas; no se usa como plano de estructura ni se redistribuye."
+          },
+          {
+            "label": "Las lamas y el fondo de la cubierta · mediciones de PIAATRE",
+            "url": "https://idus.us.es/server/api/core/bitstreams/43863756-4ce2-4e10-8a27-51333bba4ec0/content#page=40",
+            "note": "Girón y colaboradores (2021), § 5.2.2, p. 39 del manuscrito; el esquema de la fig. 15b está en la p. 36. La campaña de 2019 describe las lamas inclinadas y separadas delante de un plano continuo. El esquema no fija el despiece ni las cotas construidas. El Atlas no reproduce las mediciones de sonido."
           },
           {
             "label": "Ver la cubierta de frente y los perfiles que la cruzan",
@@ -5249,7 +5269,7 @@
           },
           {
             "label": "La huella de un sillar junto a la cloaca central · lámina II",
-            "url": "https://roderic.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content#page=9",
+            "url": "https://roderic.uv.es/server/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content#page=9",
             "note": "Emilia Hernández Hervás, 1986, pp. 251–252. La foto muestra una huella en el muro de cierre; la autora describe improntas de sillares que ya no se conservaban. No es otra boca ni indica sus cotas."
           },
           {
@@ -5515,6 +5535,11 @@
             "label": "Panorámica histórica del Teatro y el Castillo · Josep Santesmases, 1984",
             "url": "https://www.ccepc.cat/documents/ambit-2-plafo-4-final.pdf#page=1",
             "note": "La foto de Josep Santesmases i Ollé es de 1984; el texto de Vicent Ventura es de 1978. Se distinguen la franja baja detrás de la cávea y el muro curvo que sostiene el camino alto. La foto no permite medir la altura del muro."
+          },
+          {
+            "label": "Qué pasó con las huellas del muro de cierre · Almagro, 1993",
+            "url": "https://aespa.revistas.csic.es/index.php/aespa/article/download/485/482/522#page=3",
+            "note": "En la p. 326, Antonio Almagro explica que de los grandes sillares del cierre posterior sólo quedaban huellas y relleno. Según su lectura, el muro nuevo ocultó esas huellas. No da el estado de cada tramo antes de desmontar el tablero de 1970."
           },
           {
             "label": "Separar los restos de la solución propuesta · informe de 1987",

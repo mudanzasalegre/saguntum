@@ -155,6 +155,12 @@ export function createHorno({record,site,project=projectDefault,heightAt=()=>3.8
   for(const side of[-1,1]){iBeam(b,key('zancas','estructura','frame'),[stairX+side*.60,low-.1,start],[stairX+side*.60,low+flight-.1,end],.105,.16,.026);b.beam(key('pasamanos-escalera','estructura','white'),[stairX+side*.63,low+1.0,start],[stairX+side*.63,low+flight+1.0,end],.025);for(let st=0;st<=steps;st+=4){const z=start+(end-start)*st/steps,y=low+flight*st/steps;b.box(key('montantes-escalera','estructura',st%8?'white':'red'),stairX+side*.63,y+.5,z,.035,1.0,.035);}}
   b.box(key('descansillos','estructura','dark'),stairX,low+flight-.07,end+dir*.40,1.55,.12,1.10);rail(b,'barandilla-escalera','estructura',[stairX-.76,end+dir*.94],[stairX+.76,end+dir*.94],low+flight,1.05,1.5);
  }
+ // Two documented intermediate bars on the lower service flight. Stop at existing posts.
+ {const low=stairLevels[2],rise=stairLevels[3]-low,steps=Math.ceil(rise/.18),t=Math.floor(steps/4)*4/steps;
+  for(const side of[-1,1])for(const h of[.35,.67]){const x=stairX+side*.63;
+   b.beam(key('pasamanos-escalera','estructura','white'),[x,low+h,-2.75],[x,low+rise*t+h,-2.75+5.5*t],.019);
+  }
+ }
  // Throat, real pair of closing bells, and the preserved mechanical crown.
  const throatBottom=26.15;for(const side of[0,1]){const batch=side?fb:b;const p=[];for(let i=0;i<48;i++){const a=(side?-PI/2:PI/2)+PI*i/48,c=a+PI/48,at=(angle,r,y)=>[Math.sin(angle)*r,y,Math.cos(angle)*r];quad(p,at(a,2.78,throatBottom),at(c,2.78,throatBottom),at(c,2.23,28.6),at(a,2.23,28.6));quad(p,at(a,2.23,28.6),at(c,2.23,28.6),at(c,1.45,31.8),at(a,1.45,31.8));}batch.raw(key('tragante','estructura','silver'),p);}
  b.cylinder(key('campanas','proceso','dark'),0,27.45,0,0,1.53,1.14,48);b.cylinder(key('campanas','proceso','dark'),0,30.10,0,0,1.16,.90,48);b.cylinder(key('eje-campanas','proceso','silver'),0,35.9,0,.08,.08,17.2,16);
@@ -184,6 +190,27 @@ export function createHorno({record,site,project=projectDefault,heightAt=()=>3.8
   const poly=[{x:-1.6,z:z-1.5},{x:1.6,z:z-1.5},{x:1.6,z:z+1.5},{x:-1.6,z:z+1.5}];grating(b,key('plataformas-valvulas','estructura','dark'),poly,60.5,.19,.035);for(let i=0;i<4;i++){const a=poly[i],c=poly[(i+1)%4];rail(b,'barandillas-valvulas','estructura',[a.x,a.z],[c.x,c.z],60.5,1.05,1.6);}}
  // Reconstructed crane decks with visible cantilever triangles, rails and lifting trolley.
  const bridges=[];for(const [index,y,end]of[[0,42,16.45],[1,51,11.1]]){const start=-5.2,depth=8.1,poly=[{x:start,z:-depth/2},{x:end,z:-depth/2},{x:end,z:depth/2},{x:start,z:depth/2}];grating(b,key('puente'+(index?51:42),'estructura','dark'),poly,y,.24,.04);for(const z of[-depth/2,depth/2]){iBeam(b,key('puente'+(index?51:42),'estructura','frame'),[start,y-.23,z],[end,y-.23,z],.34,.62,.06);rail(b,'barandilla-puentes','estructura',[start,z],[end,z],y,1.08,1.35);iBeam(b,key('mensulas-puentes','estructura','frame'),[4.75,y-(index?6.0:9.0),z],[end-.12,y-.32,z],.28,.38,.05);iBeam(b,key('mensulas-puentes','estructura','frame'),[4.75,y-.35,z],[(4.75+end-.12)/2,y-((index?6.0:9.0)+.32)/2,z],.20,.28,.04);}if(index===0)b.box(key('puente42','estructura','frame'),end-.18,y-.26,0,.24,.42,depth);rail(b,'barandilla-puentes','estructura',[end,-depth/2],[end,depth/2],y,1.08,1.4);for(const z of[-2.65,2.65])iBeam(b,key('carriles-puentes','estructura','silver'),[start+.2,y+.12,z],[end-.3,y+.12,z],.12,.16,.025);const trolleyX=index?7.7:12.9;b.box(key('carros-grua','estructura','frame'),trolleyX,y+.48,0,1.25,.64,6.2);for(const z of[-2.65,2.65])b.cylinder(key('ruedas-grua','estructura','dark'),trolleyX,y+.29,z,.22,.22,.16,16);b.beam(key('cables-grua','estructura','cable'),[trolleyX,y+.25,0],[trolleyX,y-3.8,0],.022);bridges.push({id:index?'puente51':'puente42',elevation:y,extents:[start,end,depth]});}
+ // Closing girder of the documented short upper bridge, inside its existing outline.
+ {const upper=bridges[1],end=upper.extents[1],depth=upper.extents[2];
+  b.box(key('puente51','estructura','frame'),end-.10,upper.elevation-.25,0,.20,.38,depth);
+ }
+ // Two primary longitudinal girders under the short bridge, from tower beam to end girder.
+ {const upper=bridges[1],end=upper.extents[1],halfGauge=upper.extents[2]*.18,y=upper.elevation-.24;
+  for(const z of[-halfGauge,halfGauge])iBeam(b,key('puente51','estructura','frame'),[HORNO_TOWER.x,y,z],[end-.10,y,z],.17,.45,.027);
+ }
+ // Two primary longitudinal girders under the long bridge, separate from the edge trusses.
+ {const lower=bridges[0],end=lower.extents[1],halfGauge=lower.extents[2]*.347,y=lower.elevation-.27;
+  for(const z of[-halfGauge,halfGauge])iBeam(b,key('puente42','estructura','frame'),[HORNO_TOWER.x,y,z],[end-.18,y,z],.19,.50,.029);
+ }
+ // Alternating bracing confined to the two narrow bands under the long bridge.
+ {const lower=bridges[0],depth=lower.extents[2],inner=depth*.347,outer=depth/2;
+  const start=lower.extents[1]-.18,end=HORNO_TOWER.x,y=lower.elevation-.28,bays=11;
+  for(const side of[-1,1])for(let i=0;i<bays;i++){
+   const x0=start+(end-start)*i/bays,x1=start+(end-start)*(i+1)/bays;
+   const z0=side*(i%2?outer:inner),z1=side*(i%2?inner:outer),dx=x1-x0,dz=z1-z0;
+   b.box(key('puente42','estructura','frame'),(x0+x1)/2,y,(z0+z1)/2,Math.hypot(dx,dz),.12,.052,-Math.atan2(dz,dx));
+  }
+ }
  // A transverse profile joins the two existing middle joints of the lower cantilever.
  {const lower=bridges[0],x=(4.75+lower.extents[1]-.12)/2,y=lower.elevation-(9+.32)/2,z=lower.extents[2]/2;
   iBeam(b,key('mensulas-puentes','estructura','frame'),[x,y,-z],[x,y,z],.20,.28,.04);}

@@ -48,7 +48,8 @@ assert(catalog.length===31&&new Set(catalog.map(c=>c.id)).size===31,'31 unique a
 // Verify the assembled context, not a parallel reconstruction of its integration.
 const context=coastHeritage.pantalanContext;
 assert(context&&context.group.parent===coastHeritage.group,'Detailed context belongs to the coastal region root');
-assert(context?.stats.renderedBuildings===12&&context.stats.renderedTrees===6,'Twelve owned buildings and six documented trees are integrated');
+assert(context?.stats.renderedBuildings===13&&context.stats.renderedTrees===6,'Thirteen owned buildings and six documented trees are integrated');
+assert(context?.qa.buildings.some(row=>row.id==='pantalan-photo-nave-blanca-central'),'The independently recorded white port canopy is a single context envelope');
 assert(context?.stats.bindCount===1,'Context binds exactly once after the final coastal terrain is built');
 for(const row of context?.qa.buildings||[]){const footprint=row.coordinates.slice(0,-1).map(c=>project(...c)),x=footprint.reduce((n,p)=>n+p.x,0)/footprint.length,z=footprint.reduce((n,p)=>n+p.z,0)/footprint.length;assert(Math.abs(row.floor-coastTerrain.meshHeightAt(x,z))<1e-7,row.id+' starts on final rendered terrain');assert(coastHeritage.excludedIds.has(row.id)&&cityBuildOptions.excludeBuildingIds.has(row.id),row.id+' is excluded from automatic city geometry');}
 assert(cityBuildOptions.terrainHeightAt===coastTerrain.meshHeightAt,'Automatic city and detailed context share final terrain sampler');

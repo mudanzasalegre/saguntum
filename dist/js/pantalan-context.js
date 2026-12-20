@@ -3,6 +3,18 @@ import * as THREE from 'three';
 // visual interpretations; neither interiors nor current port access are inferred.
 const UP=new THREE.Vector3(0,1,0),ID=new THREE.Matrix4();
 const naveRoja={id:'cat-8526165YJ3982N_part3-0',edge:3,color:'#99534f'};
+const naveAzul={id:'cat-8526119YJ3982N_part1-0',edge:2,faces:new Set([1,2,3]),color:'#4b7fa8'};
+function portSiding(record,edge,fallback){
+ if(record.id===naveRoja.id&&edge===naveRoja.edge&&edge===record.promenadeFacingEdge?.index)return naveRoja.color;
+ if(record.id===naveAzul.id&&record.promenadeFacingEdge?.index===naveAzul.edge&&naveAzul.faces.has(edge))return naveAzul.color;
+ return fallback;
+}
+// Relative roof profiles read from ICV 2025 I3S and two adjacent yard controls.
+// A registered building footprint is never moved to compensate for the mesh.
+const measuredSheds={
+ 'cat-8526165YJ3982N_part1-0':{ridge:10.8,beach:8.5,port:8.3,t:.47,edge:0},
+ 'cat-8526165YJ3982N_part2-0':{ridge:10.5,beach:8.4,port:8.0,t:.47,edge:2}
+};
 const projectDefault=(lon,lat)=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
 const noise=n=>{const x=Math.sin(n*127.17+43.13)*43758.5453;return x-Math.floor(x);};
 const ring=(coords,project)=>{const p=coords.map(q=>project(...q));if(p.length>1&&Math.hypot(p[0].x-p.at(-1).x,p[0].z-p.at(-1).z)<.001)p.pop();return p;};
@@ -32,9 +44,24 @@ export function createPantalanContext({contextData={},project=projectDefault,hei
  let ground=heightAt,disposed=false;const gh=(x,z)=>{const y=ground(x,z);return Number.isFinite(y)?y:0;};
  function build(){for(const g of resources.geometries)g.dispose();resources.geometries.length=0;for(const g of Object.values(groups))g.clear();qa.buildings=[];qa.surfaceSamples=[];qa.curbSegments=qa.maskedPieces=qa.treeCount=0;const b=new Batch(resources,groups,materials);
   const flat=(dest,kind,outer,holes,y,color)=>{const verts=[outer,...holes].flat(),ix=THREE.ShapeUtils.triangulateShape(outer.map(p=>new THREE.Vector2(p.x,p.z)),holes.map(h=>h.map(p=>new THREE.Vector2(p.x,p.z)))),pts=[];for(const t of ix)pts.push(...t.flatMap(i=>[verts[i].x,y,verts[i].z]));b.raw(dest,kind,pts,color);};
-  for(const {record:r,outer,holes}of footprints){if(outer.length<3)continue;const cx=outer.reduce((s,p)=>s+p.x,0)/outer.length,cz=outer.reduce((s,p)=>s+p.z,0)/outer.length,floor=gh(cx,cz),height=r.displayHeightM||3,top=Math.max(floor+height,...outer.map(p=>gh(p.x,p.z)+1.2)),industrial=r.renderingType==='industrial'&&r.footprintUnchanged!==false,roofRise=industrial?Math.min(1.5,height*.14):0,eaves=top-roofRise,facade=r.facadeColor||(industrial?(r.id.includes('part2')?'#b0b0a3':r.id.includes('part3')?'#b29d89':'#c6c5b8'):'#d4cebd'),roofColor=r.roofColor||'#b5b4aa';
-   for(const outline of[outer,...holes])for(let i=0;i<outline.length;i++){const a=outline[i],c=outline[(i+1)%outline.length],L=Math.hypot(c.x-a.x,c.z-a.z);if(L<.05)continue;const bottomA=gh(a.x,a.z)-.20,bottomC=gh(c.x,c.z)-.20;const wallColor=outline===outer&&r.id===naveRoja.id&&i===naveRoja.edge&&i===r.promenadeFacingEdge?.index?naveRoja.color:facade;b.raw('buildings','concrete',quad([a.x,bottomA,a.z],[c.x,bottomC,c.z],[c.x,eaves,c.z],[a.x,eaves,a.z]),wallColor);b.beam('details','metal',[a.x,eaves+.045,a.z],[c.x,eaves+.045,c.z],.12,.13,'#939c96');if(industrial&&outline===outer&&i===r.promenadeFacingEdge?.index){const sign=area(outer)>=0?1:-1,nx=(c.z-a.z)/L*sign,nz=-(c.x-a.x)/L*sign,count=Math.max(1,Math.floor(L/1.4));for(let j=1;j<count;j++){const p=lerp(a,c,j/count),y=gh(p.x,p.z)+.72;b.beam('details','metal',[p.x+nx*.025,y,p.z+nz*.025],[p.x+nx*.025,eaves-.15,p.z+nz*.025],j%5===0?.10:.028,.035,j%5===0?'#9caaa2':'#bbbeb1');}b.beam('details','concrete',[a.x+nx*.035,floor+.45,a.z+nz*.035],[c.x+nx*.035,floor+.45,c.z+nz*.035],.9,.07,'#989f92');}}
-   if(industrial&&outer.length===4&&!holes.length){const edges=outer.map((p,i)=>({i,l:Math.hypot(outer[(i+1)%4].x-p.x,outer[(i+1)%4].z-p.z)})).sort((a,c)=>c.l-a.l),i=edges[0].i,A=outer[i],B=outer[(i+1)%4],C=outer[(i+2)%4],D=outer[(i+3)%4],RA=lerp(A,D,.5),RB=lerp(B,C,.5),p=(q,y)=>[q.x,y,q.z];b.raw('buildings','roof',[...quad(p(A,eaves),p(B,eaves),p(RB,top),p(RA,top)),...quad(p(RA,top),p(RB,top),p(C,eaves),p(D,eaves))],roofColor);b.raw('buildings','concrete',[...p(A,eaves),...p(RA,top),...p(D,eaves),...p(B,eaves),...p(C,eaves),...p(RB,top)],facade);b.beam('details','metal',p(RA,top+.045),p(RB,top+.045),.10,.13,'#bfc1b7');const n=Math.max(2,Math.ceil(edges[0].l/2.8));for(let j=1;j<n;j++){const a=lerp(A,B,j/n),d=lerp(D,C,j/n),r=lerp(a,d,.5);b.beam('details','metal',p(a,eaves+.027),p(r,top+.027),.028,.045,'#b6bbb3');b.beam('details','metal',p(r,top+.027),p(d,eaves+.027),.028,.045,'#b6bbb3');}}
+  for(const {record:r,outer,holes}of footprints){if(outer.length<3)continue;const cx=outer.reduce((s,p)=>s+p.x,0)/outer.length,cz=outer.reduce((s,p)=>s+p.z,0)/outer.length,floor=gh(cx,cz),survey=outer.length===4&&!holes.length&&measuredSheds[r.id]?.edge===r.promenadeFacingEdge?.index?measuredSheds[r.id]:null,height=survey?.ridge||r.displayHeightM||3,top=Math.max(floor+height,...outer.map(p=>gh(p.x,p.z)+1.2)),industrial=r.renderingType==='industrial'&&r.footprintUnchanged!==false,profile=r.roofForm==='four-facet-canopy'&&outer.length===4&&!holes.length?r.roofSection:null,roofRise=profile?Math.max(...profile.map(q=>q[1])):industrial?Math.min(1.5,height*.14):0,eaves=top-roofRise,facade=r.facadeColor||(industrial?(r.id.includes('part2')?'#b0b0a3':r.id.includes('part3')?'#b29d89':'#c6c5b8'):'#d4cebd'),roofColor=r.roofColor||'#b5b4aa';
+   const beachVertex=i=>survey&&(i===survey.edge||i===(survey.edge+1)%4);
+   const edgeTop=i=>survey?top-height+(beachVertex(i)?survey.beach:survey.port):eaves;
+   const crossRidge=(a,d,i)=>lerp(a,d,survey?(beachVertex(i)?survey.t:1-survey.t):.5);
+   for(const outline of[outer,...holes])for(let i=0;i<outline.length;i++){const a=outline[i],c=outline[(i+1)%outline.length],L=Math.hypot(c.x-a.x,c.z-a.z);if(L<.05)continue;const bottomA=gh(a.x,a.z)-.20,bottomC=gh(c.x,c.z)-.20,ya=edgeTop(i),yc=edgeTop((i+1)%outline.length);const wallColor=outline===outer?portSiding(r,i,facade):facade;b.raw('buildings','concrete',quad([a.x,bottomA,a.z],[c.x,bottomC,c.z],[c.x,yc,c.z],[a.x,ya,a.z]),wallColor);if(!profile)b.beam('details','metal',[a.x,ya+.045,a.z],[c.x,yc+.045,c.z],.12,.13,'#939c96');if(industrial&&outline===outer&&i===r.promenadeFacingEdge?.index){const sign=area(outer)>=0?1:-1,nx=(c.z-a.z)/L*sign,nz=-(c.x-a.x)/L*sign,count=Math.max(1,Math.floor(L/1.4));for(let j=1;j<count;j++){const p=lerp(a,c,j/count),y=gh(p.x,p.z)+.72;b.beam('details','metal',[p.x+nx*.025,y,p.z+nz*.025],[p.x+nx*.025,ya+(yc-ya)*(j/count)-.15,p.z+nz*.025],j%5===0?.10:.028,.035,wallColor===naveAzul.color?(j%5===0?'#4c7da4':'#5685ae'):(j%5===0?'#9caaa2':'#bbbeb1'));}b.beam('details','concrete',[a.x+nx*.035,floor+.45,a.z+nz*.035],[c.x+nx*.035,floor+.45,c.z+nz*.035],.9,.07,'#989f92');}}
+   if(profile){
+    // Bounded reconstruction of one modern port canopy; roof stations run
+    // along the first ring edge on the promenade-facing gable, not along c.
+    const [A,B,C,D]=outer, p=(q,y)=>[q.x,y,q.z];
+    const near=profile.map(([t,h])=>p(lerp(A,B,t),eaves+h)),far=profile.map(([t,h])=>p(lerp(D,C,t),eaves+h));
+    for(let i=1;i<profile.length;i++){
+     const n=near[i-1],m=near[i],f=far[i-1],g=far[i];
+     b.raw('buildings','roof',quad(n,f,g,m),roofColor);
+     b.raw('buildings','concrete',quad([n[0],eaves,n[2]],n,m,[m[0],eaves,m[2]]),facade);
+     b.raw('buildings','concrete',quad([f[0],eaves,f[2]],[g[0],eaves,g[2]],g,f),facade);
+    }
+   }
+   else if(industrial&&outer.length===4&&!holes.length){const edges=outer.map((p,i)=>({i,l:Math.hypot(outer[(i+1)%4].x-p.x,outer[(i+1)%4].z-p.z)})).sort((a,c)=>c.l-a.l),i=edges[0].i,A=outer[i],B=outer[(i+1)%4],C=outer[(i+2)%4],D=outer[(i+3)%4],RA=crossRidge(A,D,i),RB=crossRidge(B,C,(i+1)%4),[ya,yb,yc,yd]=[0,1,2,3].map(l=>edgeTop((i+l)%4)),p=(q,y)=>[q.x,y,q.z];b.raw('buildings','roof',[...quad(p(A,ya),p(B,yb),p(RB,top),p(RA,top)),...quad(p(RA,top),p(RB,top),p(C,yc),p(D,yd))],roofColor);if(r.id===naveAzul.id&&r.promenadeFacingEdge?.index===naveAzul.edge){b.raw('buildings','concrete',[...p(A,ya),...p(RA,top),...p(D,yd)],portSiding(r,(i+3)%4,facade));b.raw('buildings','concrete',[...p(B,yb),...p(C,yc),...p(RB,top)],portSiding(r,(i+1)%4,facade));}else b.raw('buildings','concrete',[...p(A,ya),...p(RA,top),...p(D,yd),...p(B,yb),...p(C,yc),...p(RB,top)],facade);b.beam('details','metal',p(RA,top+.045),p(RB,top+.045),.10,.13,'#bfc1b7');const n=Math.max(2,Math.ceil(edges[0].l/2.8));for(let j=1;j<n;j++){const a=lerp(A,B,j/n),d=lerp(D,C,j/n),r=survey?lerp(RA,RB,j/n):lerp(a,d,.5);b.beam('details','metal',p(a,ya+(yb-ya)*(j/n)+.027),p(r,top+.027),.028,.045,'#b6bbb3');b.beam('details','metal',p(r,top+.027),p(d,yd+(yc-yd)*(j/n)+.027),.028,.045,'#b6bbb3');}}
    else flat('buildings','roof',outer,holes,top,roofColor);
    qa.buildings.push({id:r.id,coordinates:r.coordinates,holes:r.holes||[],displayHeightM:height,floor,top,source:r.footprintStatus||'cartographic-footprint',heightInterpretive:r.heightInterpretive!==false});
   }
