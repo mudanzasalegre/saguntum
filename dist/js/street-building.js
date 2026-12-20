@@ -22,6 +22,12 @@ export function streetBuilding({projectUtm,heightAt,origin,bearing,level}){
     }
     for(let j=2;j<points.length;j++)index.push(i,i+j-1,i+j);
   }
+  function panel(tint,[u,v,U,V],a,b,c,d){
+    const first=uv.length;
+    face(tint,a,b,c,d);
+    uv[first]=u;uv[first+1]=v;uv[first+2]=U;uv[first+3]=v;
+    uv[first+4]=U;uv[first+5]=V;uv[first+6]=u;uv[first+7]=V;
+  }
   function box(x,y,z,w,h,depth,tint){
     const l=x-w*.5,r=x+w*.5,b=y-h*.5,u=y+h*.5,f=z+depth*.5,k=z-depth*.5;
     face(tint,[l,b,f],[r,b,f],[r,u,f],[l,u,f]);
@@ -73,7 +79,7 @@ export function streetBuilding({projectUtm,heightAt,origin,bearing,level}){
     for(const k of Object.keys(parts))delete parts[k];
     return m;
   }
-  return {at,ground,level,face,box,tube,arch,section,mesh};
+  return {at,ground,level,face,panel,box,tube,arch,section,mesh};
 }
 
 const letters={

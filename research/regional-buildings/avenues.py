@@ -58,6 +58,8 @@ PROFILES = {
     'assagador': (1.83, 2.53, 'coast', 20.6, '', 0),
     'italia': (3.24, 6.23, 'coast', 24, 'small', 1),
     'marjal': (3.12, 4.57, 'coast', 24, '', 0),
+    'ensanche': (3.61, 8.08, 'disc', 24, 'small', 0),
+    'jardines': (3.58, 8.31, 'coast', 26, 'palm', 0),
     'corint': (3.94, 10.7, 'coast', 27, 'palm', 0),
     'gola': (3.26, 5.14, 'coast', 26, '', 0),
     'salines': (4.38, 8.3, 'double', 29, 'small', 2),
@@ -82,6 +84,11 @@ NAMES = {
     'Avinguda de la Hispanitat': 'hispanitat', "Avinguda de la Corona d'Aragó": 'hispanitat',
     'Carrer Assagador de la Mar': 'assagador', 'Avinguda Itàlia': 'italia',
     'Avinguda de la Marjal': 'marjal', 'Avinguda de Cecina': 'marjal',
+    'Carrer de Giacomo Puccini':'ensanche', "Carrer de l'Aljubet":'ensanche',
+    'Carrer Assalí de Gudal':'ensanche', 'Carrer Muntanya de Ponera':'ensanche',
+    'Carrer La Rodana':'ensanche', 'Avinguda de la Palmera':'jardines',
+    "Avinguda d'Alemanya":'jardines', 'Carrer de Juan Molinero':'ensanche',
+    'Carrer de Luis Cuadau Marco':'ensanche', 'Carrer Frédéric Chopin':'ensanche',
     'Avinguda Corinto': 'corint', 'Avinguda de la Toscana': 'gola',
     'Carrer de la Gola': 'gola', 'Avinguda de les Salines': 'salines',
     "Avinguda d'Europa": 'europa', 'Carrer del Cigne': 'cigne'
@@ -397,7 +404,7 @@ def build_surfaces(rows, walls, plans, terrain, other):
         layers['bikeLane'] = clean(annex.intersection(roads).difference(crosses.buffer(.4)))
     layers['cycle'] = bike
     flats = clean(flats.difference(bike))
-    for key,kinds in [('cream',['nou','mediterrani','cami','major','sants','corint','salines']),
+    for key,kinds in [('cream',['nou','mediterrani','cami','major','sants','corint','salines','jardines']),
                       ('apricot',['pais','gola','marjal']),('dust',['assagador','alts'])]:
         keep = union(r.cover(r.total) for r in rows if r.style in kinds)
         layers[key] = clean(flats.intersection(keep))
@@ -480,6 +487,8 @@ def stripes(rows, ground, reserved):
             if not row.road.get('oneway'):
                 for s in [-1,1]:
                     strip('joint',(row.car-.17)*s,.107)
+        if kind in ['ensanche','jardines']:
+            strip('white',0,.094)
         if kind in ['sants','camp','corint','nou','mediterrani','ojos','pais','port','alts'] and row.car>3.74:
             if kind in ['sants','nou','camp','mediterrani'] and not row.road.get('oneway'):
                 strip('white',0)

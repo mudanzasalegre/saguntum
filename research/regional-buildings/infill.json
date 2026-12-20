@@ -1,0 +1,70 @@
+{
+  "allegro": {
+    "url": "https://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx?service=wfs&request=getfeature&typenames=BU.BUILDINGPART&bbox=738104,4394396,738110,4394402&srsname=EPSG::25830",
+    "version": "2026-11-06",
+    "parts": 33,
+    "below": 1,
+    "ground": 1841.37,
+    "levels": 9,
+    "centres": [
+      [
+        8107.13,
+        601.42
+      ],
+      [
+        8156.11,
+        599.83
+      ]
+    ]
+  },
+  "noguera": {
+    "url": "https://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx?service=wfs&request=getfeature&typenames=BU.BUILDINGPART&bbox=738385,4394284,738391,4394290&srsname=EPSG::25830",
+    "version": "2026-12-03",
+    "parts": 29,
+    "below": 3,
+    "ground": 1354.19,
+    "levels": 9,
+    "centres": [
+      [
+        8388.2,
+        713.13
+      ],
+      [
+        8409.19,
+        681.11
+      ]
+    ]
+  },
+  "puccini": {
+    "url": "https://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx?service=wfs&request=getfeature&typenames=BU.BUILDINGPART&bbox=738538,4394344,738544,4394350&srsname=EPSG::25830",
+    "version": "2026-10-19",
+    "parts": 4,
+    "below": 0,
+    "ground": 122.75,
+    "levels": 2
+  },
+  "aljubet": {
+    "url": "https://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx?service=wfs&request=getfeature&typenames=BU.BUILDINGPART&bbox=734029,4396591,734035,4396597&srsname=EPSG::25830",
+    "version": "2026-12-03",
+    "parts": 4,
+    "below": 0,
+    "ground": 147.59,
+    "levels": 2
+  },
+  "almarda": {
+    "url": "https://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx?service=wfs&request=getfeature&typenames=BU.BUILDINGPART&bbox=739900,4397855,739906,4397861&srsname=EPSG::25830",
+    "version": "2026-10-19",
+    "parts": 4,
+    "below": 0,
+    "ground": 123.65,
+    "levels": 2
+  },
+  "rodana": {
+    "url": "https://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx?service=wfs&request=getfeature&typenames=BU.BUILDINGPART&bbox=732841,4396460,732847,4396466&srsname=EPSG::25830",
+    "version": "2026-09-03",
+    "parts": 18,
+    "below": 0,
+    "ground": 330.93,
+    "levels": 3
+  }
+}

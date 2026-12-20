@@ -7,6 +7,7 @@ import {architecturalMaterial,skylineMaterial} from './territory-building-materi
 import {beginAerialLayers} from './territory-aerial-queue.js';
 import {sectorsWithContext} from './territory-adjoining.js';
 import {selectSectors} from './territory-stream-policy.js';
+import {nogueraParts,occupiedLot} from './street-infill.js';
 import {stadiumParts,stadiumBoundary} from './puerto-fornas.js';
 import {santMiquelPart} from './sagunto-sant-miquel.js';
 import {facadeChunks,planChunks,detailLimits,detailBytes} from './territory-local-detail.js';
@@ -82,7 +83,7 @@ export function createBuildings({scene,world,grids,heritage,photography}) {
   const stream=new SectorStream(sectors,async s=>{
     const tile=mesh(await read(s.id,s.url),s.id,false);
     tile.footprints=footprintGrid(tile.rows);
-    tile.detailChunks=facadeChunks(s.id,tile.rows.filter(r=>r.id!==santMiquelPart&&!stadiumParts.has(r.id)));
+    tile.detailChunks=facadeChunks(s.id,tile.rows.filter(r=>r.id!==santMiquelPart&&!stadiumParts.has(r.id)&&!nogueraParts.has(r.id)));
     return tile;
   },v=>{
     group.remove(v.mesh);v.mesh.geometry.dispose();shadowRevision++;
@@ -93,7 +94,7 @@ export function createBuildings({scene,world,grids,heritage,photography}) {
   const cache=new Map(),retryDetail=new Map();
   // Keep the original footprint in the grid for pedestrian collisions. Suppress
   // all generic visual layers, including the independent instanced balconies.
-  const visibleBuilding=r=>r.id!==santMiquelPart&&!stadiumParts.has(r.id)&&!heritage.isReplaced(r.id,r.x,r.z,r.rings);
+  const visibleBuilding=r=>r.id!==santMiquelPart&&!stadiumParts.has(r.id)&&!nogueraParts.has(r.id)&&!heritage.isReplaced(r.id,r.x,r.z,r.rings);
   function mask(v,far=false){
     if(!v)return;
     const stamp=String(maskStamp)+'|'+(far?v.sectors.filter(id=>stream.live.has(id)).join(','):v.detail?'detail':detailRevision);
@@ -260,7 +261,7 @@ export function createBuildings({scene,world,grids,heritage,photography}) {
         shadowRevision++;
     },
     safeToWalk(x,z,radius=.32){
-      if(stadiumBoundary(x,z,radius))return false;
+      if(stadiumBoundary(x,z,radius)||occupiedLot(x,z,radius))return false;
       return !nearCell(sectorGrid,x,z,radius,sector=>{
         if(distanceTo(x,z,sector.geometryBounds||sector.bounds)>radius)return false;
         const tile=stream.live.get(sector.id);

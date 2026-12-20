@@ -21,6 +21,7 @@ import {createBonSuccesAtlasSidewalk} from './sagunto-bon-succes-sidewalk.js';
 import {createGiletSidewalk} from './sagunto-gilet-sidewalk.js';
 import {PALANCIA_RAMP_CONTACT,palanciaRampWeight,drapePalanciaRamp} from './sagunto-palancia-ramp.js';
 import {SANTS_RING,createSantsRing,replacesSantsRing,santsApproachAsphalt} from './sagunto-sants-ring.js';
+import {streetInfill} from './street-infill.js';
 import {gardenWater} from './courtyard-margins.js';
 import {atlasToUtm,utmToAtlas} from './sagunto-urban-extension.js';
 import {SANT_RAMON_REAR_PART,santRamonRearRoof} from './sagunto-sector21-sant-ramon-roof.js';
@@ -253,8 +254,13 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
   const roofColors=['#a65c43','#ad654a','#b77455','#bc7050','#95604b','#c37c58','#af5b40'];
   let buildingCount=0,petresHistoricalHeightCount=0,measuredHeights=0,levelHeights=0,cadastralLevelHeights=0,surfaceHeights=0,sampledRoofs=0,contextFacades=0,terrainRoofCorrections=0,maximumRoofCorrectionM=0;
   let emitRomaParent=null;const drawnRomaRoofs=new Set();
+  const additions=streetInfill({inside:inBounds,projectUtm:ringProject,compact:balconyLimit===420,
+    heightAt:(x,z)=>Math.max(heightAt(x,z),terrainHeightAt?.(x,z)??-Infinity)});
+  if(additions.group.children.length)buildings.add(additions.group);
+  for(const p of additions.reserved)buildingGrid.add(bounds(p),{p},7);
   const outlines=atlasOutlines(data.buildings||[]);
   for(const source of outlines.ordered()) {
+    if(additions.replace.has(source.id))continue;
     const trimmed=sector20VisualBuilding(source);if(!trimmed)continue;
     const b=data.title?trimmed:piVisualFootprint(trimmed);
     const p=cleanPolygon(b.coordinates,project);if(p.length<3)continue;
