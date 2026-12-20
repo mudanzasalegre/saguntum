@@ -37,3 +37,13 @@ Otro ensayo separa las clases y desacopla la consulta de grano de la condición 
 El [censo reproducible de materiales](../../research/audit-surface-class-mixing.py) encuentra 296 vecindades con dos clases entre 7.419.340, todas de tierra y grava y ninguna de tres clases. Es una cuenta de la textura, no de píxeles de pantalla ni un dato de rendimiento. La mezcla de esos casos necesita conservar el periodo de cada grano por separado. Se generó el shader de WebGPU sin abrir un dispositivo, lo que comprueba el ensamblaje del material, no su compilación en un controlador ni sus fotogramas. No se ha medido el coste en un móvil físico. **El ensayo no se incorporó al render.**
 
 Para repetir sólo el inventario de las cartas sin pedir ortofotos ni regenerar imágenes: `python research/terrain-visual.py --grain-budget print > /tmp/indice-superficie.json`. La opción `--grain-budget check --index /tmp/indice-superficie.json` coteja el índice con los 115 WebP de este corte. El índice distribuido todavía no lleva el campo experimental.
+
+## Corrección incorporada en WebGL2
+
+El Atlas progresivo y el Simulador en WebGL2 ya interpretan las clases antes de interpolar sus pesos y mantienen el periodo propio de cada grano. La arena y el terreno dejan de generar las trazas negras de estas comprobaciones sin quitar el microrrelieve ni cambiar colisiones, mapas, mallas o rutas. **El material de WebGPU no cambia**: se mantuvo fuera de este ajuste porque no se probó en un dispositivo nativo.
+
+El visor empieza calculando hasta tres fases. Sólo baja el límite cuando se verifican los bytes de las cartas que están dibujadas, no cuando llega una petición nueva para otra celda. Dos imágenes del Pantalán con una y tres fases coincidieron exactamente; dos encuadres de una transición real de tierra y grava coincidieron con dos y tres. El límite al alejarse no cambió los fotogramas de prueba en ninguno de los dos visores. El índice trae datos adicionales, pero no se pide otro archivo para comprobarlos. No se ha medido una mejora de velocidad en un móvil físico.
+
+[Regresiones WebKit emulado y CPU](../../research/mobile-atlas/costa-arena-webgl2-regresion.json). Reproducir el orden de carga y el fallback con `node research/check-surface-grain-loader.mjs`.
+
+La prueba del arranque en frío de la vista general se agotó antes del primer fotograma incluso con la versión de referencia. Los resultados validados aquí son de los recorridos y encuadres de prueba, no una certificación de la carga inicial.

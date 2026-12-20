@@ -19,7 +19,7 @@ const uniforms={
   uSurfaceWindow:{value:new T.Vector2()},uSurfaceTexels:{value:2048},
   uSurfaceCells:{value:Array.from({length:4},()=>new T.Vector2(absent,absent))}
 };
-const grains={uSurfaceGrains:{value:null},uGrainTone:{value:null},uSurfaceGrainsReady:{value:0},uSurfaceBuildingMask:{value:1}};
+const grains={uSurfaceGrains:{value:null},uGrainTone:{value:null},uSurfaceGrainsReady:{value:0},uSurfaceBuildingMask:{value:1},uSurfaceGrainBudget:{value:3}};
 let residentSheets=0,atlasUploads=0,visibleCount=0,sourceSpacings=[];
 export function setSurfaceBuildings(visible){
   grains.uSurfaceBuildingMask.value=visible?1:0;urbanBuildingsVisible(visible);
@@ -44,7 +44,7 @@ export function surfacePhotoMetrics(){
   const cells=weight>0?uniforms.uSurfaceCells.value.filter(c=>c.x*cell>=w.x&&c.x*cell<w.x+512&&c.y*cell>=w.y&&c.y*cell<w.y+512):[];
   return {cells:cells.map(c=>c.toArray()),requestedCells:visibleCount,sheetCount:residentSheets,
     sampleMetres:uniforms.uSurfacePhoto.value?512/uniforms.uSurfaceTexels.value:null,
-    sourceMetres:weight>0?sourceSpacings:[],photographedCoverage:weight,grains:!!grains.uSurfaceGrainsReady.value,atlasUploads};
+    sourceMetres:weight>0?sourceSpacings:[],photographedCoverage:weight,grains:!!grains.uSurfaceGrainsReady.value,grainLanes:grains.uSurfaceGrainBudget.value,atlasUploads};
 }
 const sampling=`
 uniform sampler2D uSurfacePhoto,uSurfaceLand;
@@ -115,7 +115,7 @@ export function addSurfaceGround(shader){
   attach(shader);
   Object.assign(shader.uniforms,grains,{uAtlasGround:atlasGround,uNaturalTint:{value:groundTint}});
   shader.fragmentShader='uniform float uAtlasGround;uniform vec3 uNaturalTint;\n'+shader.fragmentShader;
-  shader.fragmentShader='uniform sampler2D uSurfaceGrains,uGrainTone; uniform float uSurfaceGrainsReady,uSurfaceBuildingMask;\n'+shader.fragmentShader;
+  shader.fragmentShader='uniform sampler2D uSurfaceGrains,uGrainTone; uniform float uSurfaceGrainsReady,uSurfaceBuildingMask,uSurfaceGrainBudget;\n'+shader.fragmentShader;
   shader.fragmentShader=shader.fragmentShader.replace('#include <alphatest_fragment>',`
     vec2 groundDx=dFdx(vTerritory),groundDy=dFdy(vTerritory),groundUV;
     float coverage=surfaceAddress(vTerritory,groundUV);
@@ -155,25 +155,49 @@ export function addSurfaceGround(shader){
       }
       // Sand, alluvial gravel and dry soil use the actual sample dimensions.
       // The local image still supplies the colour of each metre of terrain.
-      float soil=smoothstep(.827,.85,land.a)*(1.-smoothstep(.891,.92,land.a));
-      float sand=1.-smoothstep(.012,.030,abs(land.a-176./255.));
-      float gravel=1.-smoothstep(.012,.030,abs(land.a-160./255.));
-      vec3 materialWeight=vec3(soil,sand,gravel);
-      float confidence=max(soil,max(sand,gravel));
-      float close=1.-smoothstep(.028,.17,max(length(groundDx),length(groundDy)));
-      if(close*confidence*uSurfaceGrainsReady>.001){
-        vec3 selection=materialWeight/max(.001,dot(materialWeight,vec3(1.)));
-        float span=dot(selection,vec3(4.,2.,2.25));
-        vec3 scanned=textureGrad(uSurfaceGrains,vTerritory/span,groundDx/span,groundDy/span).rgb;
-        vec3 scannedTone=textureGrad(uGrainTone,vTerritory/span,groundDx/span,groundDy/span).rgb;
-        float relief=dot(scanned,selection)-.5;
-        float blend=close*confidence*(1.-inside);
-        surfaceDeltaHeight=relief*dot(selection,vec3(.022,.014,.031))*coverage*blend;
-        // Inside an affirmative mapped natural surface, retain the local hue
-        // over a 3 m neighbourhood and use the measured grain for close detail.
-        vec3 localTone=textureLod(uSurfacePhoto,groundUV,log2(3.*uSurfaceTexels/512.)).rgb;
-        groundColour=mix(groundColour,localTone,dot(selection,vec3(.12,.73,.53))*blend);
-        groundColour*=1.+((dot(scannedTone,selection)-.5)*.66+relief*.17)*blend;
+      // Keep coverage rejection outside the class transition. The .02 m guard
+      // samples a whole extra band after the .17 m colour fade reaches zero.
+      if(uSurfaceGrainsReady>.5&&areaPerPixel<.19){
+        ivec2 size=textureSize(uSurfaceLand,0);
+        vec2 texel=groundUV*vec2(size)-.5;
+        ivec2 p=ivec2(floor(texel));
+        ivec2 slotSize=max(ivec2(1),size/2);
+        ivec2 slotFirst=clamp(ivec2(floor(groundUV*2.)),ivec2(0),ivec2(1))*slotSize;
+        ivec2 slotLast=min(size-ivec2(1),slotFirst+slotSize-ivec2(1));
+        vec2 f=fract(texel);
+        vec3 materialWeight=vec3(0.);
+        for(int y=0;y<2;y++)for(int x=0;x<2;x++){
+          ivec2 sampleTexel=clamp(p+ivec2(x,y),slotFirst,slotLast);
+          float a=texelFetch(uSurfaceLand,sampleTexel,0).a;
+          vec3 w=vec3(smoothstep(.827,.85,a)*(1.-smoothstep(.891,.92,a)),
+                      1.-smoothstep(.012,.030,abs(a-176./255.)),
+                      1.-smoothstep(.012,.030,abs(a-160./255.)));
+          materialWeight+=w*(x==0?1.-f.x:f.x)*(y==0?1.-f.y:f.y);
+        }
+        float confidence=max(materialWeight.x,max(materialWeight.y,materialWeight.z));
+        float close=1.-smoothstep(.028,.17,max(length(groundDx),length(groundDy)));
+        {
+          vec3 left=materialWeight;
+          vec2 result=vec2(0.);
+          for(int tap=0;tap<3;tap++){
+            if(float(tap)>=uSurfaceGrainBudget)break;
+            float a=step(max(left.y,left.z),left.x);
+            float b=(1.-a)*step(left.z,left.y);
+            vec3 channel=vec3(a,b,1.-a-b);
+            float w=dot(left,channel);
+            left-=channel*w;
+            float span=dot(channel,vec3(4.,2.,2.25));
+            vec2 p=vTerritory/span,dx=groundDx/span,dy=groundDy/span;
+            float h=dot(textureGrad(uSurfaceGrains,p,dx,dy).rgb,channel)-.5;
+            float t=dot(textureGrad(uGrainTone,p,dx,dy).rgb,channel)-.5;
+            result+=w*vec2(h*dot(channel,vec3(.022,.014,.031)),.66*t+.17*h);
+          }
+          float factor=close*(1.-inside)*confidence/max(dot(materialWeight,vec3(1.)),.001);
+          surfaceDeltaHeight=result.x*coverage*factor;
+          vec3 localTone=textureLod(uSurfacePhoto,groundUV,log2(3.*uSurfaceTexels/512.)).rgb;
+          groundColour=mix(groundColour,localTone,dot(materialWeight,vec3(.12,.73,.53))*factor);
+          groundColour*=1.+result.y*factor;
+        }
       }
       diffuseColor.rgb=mix(diffuseColor.rgb,groundColour,coverage*(1.-uAtlasGround*atlasPlate));
     }
@@ -184,7 +208,8 @@ export function addSurfaceGround(shader){
     vec3 axisX=cross(pDy,normal),axisY=cross(normal,pDx);
     float area=dot(pDx,axisX);
     vec3 gradient=dFdx(surfaceDeltaHeight)*axisX+dFdy(surfaceDeltaHeight)*axisY;
-    if(abs(area)>.00000001)normal=normalize(abs(area)*normal-sign(area)*gradient);`);
+    if(abs(area)>.00000001)normal=normalize(abs(area)*normal-sign(area)*gradient);
+    `);
   urbanLighting(shader);
 }
 
@@ -196,10 +221,15 @@ function canvasTexture(side,alpha,anisotropy){
   return {ctx,texture};
 }
 
-async function bitmap(url,maxSize,signal){
+async function sheetBlob(url,signal){
   const response=await fetch(url,{signal});
   if(!response.ok)throw new Error(response.status+' '+url);
-  const blob=await response.blob();
+  return response.blob();
+}
+async function bitmap(url,maxSize,signal){
+  return decodeBitmap(await sheetBlob(url,signal),maxSize,signal);
+}
+async function decodeBitmap(blob,maxSize,signal){
   if(typeof createImageBitmap==='function'){
     try{
       return await createImageBitmap(blob,{resizeWidth:maxSize,resizeHeight:maxSize,resizeQuality:'high'});
@@ -211,13 +241,31 @@ async function bitmap(url,maxSize,signal){
   }finally{URL.revokeObjectURL(objectURL);}
 }
 
+// Metadata may lower work only after matching the bytes of this painted sheet.
+export function admitGrainSheet(index,key){
+  const budget=index?.grainBudget;
+  if(budget?.schema!==1||budget.decoder!=='class-weight-1')return null;
+  const desc=budget.sheets?.[key];
+  if(!desc||typeof desc.sha256!=='string'||!/^[0-9a-f]{64}$/.test(desc.sha256)||
+     !Array.isArray(desc.max)||desc.max.length!==4||!desc.max.every(x=>Number.isInteger(x)&&x>=1&&x<=3))return null;
+  // A sheet-wide maximum is conservative even if texture UV orientation differs.
+  return {digest:desc.sha256,max:Math.max(...desc.max)};
+}
+export async function checkGrainSheet(blob,desc,subtle=globalThis.crypto?.subtle){
+  if(!desc||desc.max===3||!subtle)return 3;
+  try{
+    const digest=await subtle.digest('SHA-256',await blob.arrayBuffer());
+    const hex=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+    return hex===desc.digest?desc.max:3;
+  }catch{return 3;}
+}
 export async function openSurfacePhotography(renderer,signal){
   if(signal?.aborted)return ()=>false;
-  let catalog,mobileSuffix;
+  let catalog,mobileSuffix,metadata;
   try{
     const response=await fetch(origin+'index.json',{signal});
     if(!response.ok)return ()=>false;
-    const index=await response.json();catalog=index?.sheets;mobileSuffix=index?.mobileNativeSuffix;
+    const index=await response.json();catalog=index?.sheets;mobileSuffix=index?.mobileNativeSuffix;metadata=index;
     if(signal?.aborted||!catalog||Array.isArray(catalog)||typeof catalog!=='object'||
        Object.entries(catalog).some(([key,spacing])=>!/^-?\d+_-?\d+$/.test(key)||!Number.isFinite(spacing)||spacing<=0)||
        (mobileSuffix!=null&&mobileSuffix!=='.half.webp'))return ()=>false;
@@ -226,7 +274,23 @@ export async function openSurfacePhotography(renderer,signal){
   const limits=terrainTextureLimits(renderer);
   const slotPx=mobile||limits.size<2048?512:1024;
   const anisotropy=Math.min(8,limits.anisotropy);
-  const sheets=new Map();
+  // Only the measured WebGL renderer switches to categorical grain phases.
+  // The separate WebGPU material does not consume this budget.
+  const optimisesGrain=renderer.isWebGLRenderer===true;
+  const sheets=new Map(),painted=Array(4).fill(null);
+  function refreshBudget(){
+    const occupied=painted.filter(Boolean);
+    grains.uSurfaceGrainBudget.value=occupied.length?Math.max(...occupied.map(x=>x.verifiedBudget??3)):3;
+  }
+  async function loadLand(key,entry){
+    const signal=entry.controller.signal,blob=await sheetBlob(origin+key+'-land.webp',signal);
+    const desc=optimisesGrain?admitGrainSheet(metadata,key):null,token=entry.grainToken;
+    if(desc)void checkGrainSheet(blob,desc).then(budget=>{
+      token.verifiedBudget=budget;
+      if(painted.includes(token))refreshBudget();
+    });
+    return decodeBitmap(blob,256,signal);
+  }
   let photo,land,wanted=new Map(),visible=[],idleSince=0,generation=0;
   function close(entry){
     entry.controller?.abort();
@@ -256,16 +320,16 @@ export async function openSurfacePhotography(renderer,signal){
       const image=sheets.get(c.key);
       if(!image?.photo)continue;
       const sx=T.MathUtils.euclideanModulo(c.x,2),sz=T.MathUtils.euclideanModulo(c.z,2);
-      const slot=uniforms.uSurfaceCells.value[sx+2*sz];
+      const slotIndex=sx+2*sz,slot=uniforms.uSurfaceCells.value[slotIndex];
       if(slot.x===c.x&&slot.y===c.z)continue;
       for(const [atlas,src,size] of [[photo,image.photo,slotPx],[land,image.land,128]]){
         const half=src.width/2;
         atlas.ctx.clearRect(sx*size,sz*size,size,size);
         atlas.ctx.drawImage(src,sx*half,sz*half,half,half,sx*size,sz*size,size,size);
       }
-      slot.set(c.x,c.z);dirty=true;
+      slot.set(c.x,c.z);painted[slotIndex]=image.grainToken;dirty=true;
     }
-    if(dirty){photo.texture.needsUpdate=true;land.texture.needsUpdate=true;atlasUploads++;}
+    if(dirty){photo.texture.needsUpdate=true;land.texture.needsUpdate=true;atlasUploads++;refreshBudget();}
     const ready=Array.from(sheets.entries()).filter(([,entry])=>entry.photo);
     residentSheets=ready.length;
     sourceSpacings=Array.from(new Set(ready.map(([key])=>catalog[key]))).sort();
@@ -277,14 +341,14 @@ export async function openSurfacePhotography(renderer,signal){
       if(active>=2)return;
       const prior=sheets.get(key);
       if(prior&&(prior.photo||prior.pending||performance.now()-prior.failed<60000))continue;
-      const entry={controller:new AbortController(),pending:true};
+      const entry={controller:new AbortController(),pending:true,grainToken:{}};
       sheets.set(key,entry);active++;
       // Never enlarge a 50 cm file before decoding. A narrow display also
       // subsamples the native 25 cm sheet before it enters the canvas.
       const decoded=Math.min(slotPx*2,Math.round(512/spacing));
       const suffix=slotPx===512&&spacing<.5&&mobileSuffix?mobileSuffix:'.webp';
       const work=[bitmap(origin+key+suffix,decoded,entry.controller.signal),
-                  bitmap(origin+key+'-land.webp',256,entry.controller.signal)];
+                  loadLand(key,entry)];
       Promise.allSettled(work).then(results=>{
         entry.pending=false;
         if(sheets.get(key)!==entry||results.some(r=>r.status==='rejected')){
@@ -313,7 +377,7 @@ export async function openSurfacePhotography(renderer,signal){
     grains.uSurfaceGrainsReady.value=0;
     uniforms.uSurfacePhoto.value=uniforms.uSurfaceLand.value=null;
     for(const slot of uniforms.uSurfaceCells.value)slot.set(absent,absent);
-    photo=land=null;
+    painted.fill(null);refreshBudget();photo=land=null;
   }
   function idle(){
     if(!photo)return;
