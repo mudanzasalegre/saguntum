@@ -202,6 +202,15 @@ export function createHorno({record,site,project=projectDefault,heightAt=()=>3.8
  {const lower=bridges[0],end=lower.extents[1],halfGauge=lower.extents[2]*.347,y=lower.elevation-.27;
   for(const z of[-halfGauge,halfGauge])iBeam(b,key('puente42','estructura','frame'),[HORNO_TOWER.x,y,z],[end-.18,y,z],.19,.50,.029);
  }
+ // Alternating bracing confined to the two narrow bands under the long bridge.
+ {const lower=bridges[0],depth=lower.extents[2],inner=depth*.347,outer=depth/2;
+  const start=lower.extents[1]-.18,end=HORNO_TOWER.x,y=lower.elevation-.28,bays=11;
+  for(const side of[-1,1])for(let i=0;i<bays;i++){
+   const x0=start+(end-start)*i/bays,x1=start+(end-start)*(i+1)/bays;
+   const z0=side*(i%2?outer:inner),z1=side*(i%2?inner:outer),dx=x1-x0,dz=z1-z0;
+   b.box(key('puente42','estructura','frame'),(x0+x1)/2,y,(z0+z1)/2,Math.hypot(dx,dz),.12,.052,-Math.atan2(dz,dx));
+  }
+ }
  // A transverse profile joins the two existing middle joints of the lower cantilever.
  {const lower=bridges[0],x=(4.75+lower.extents[1]-.12)/2,y=lower.elevation-(9+.32)/2,z=lower.extents[2]/2;
   iBeam(b,key('mensulas-puentes','estructura','frame'),[x,y,-z],[x,y,z],.20,.28,.04);}
