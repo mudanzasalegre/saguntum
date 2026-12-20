@@ -1,0 +1,20 @@
+import {strict as assert} from 'node:assert';
+import {readFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+const base=pathToFileURL(process.cwd()+'/');
+const T=await import(new URL('dist/assets/vendor/three.core.js',base));
+const {createCoastPier}=await import(new URL('dist/js/coast-pier.js',base));
+const opts={heightAt:()=>0,project:(lon,lat)=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320}),data:JSON.parse(readFileSync(new URL('dist/assets/data/coast-pier.json',base)))};
+const scene=createCoastPier(opts), p=scene.sites['pantalan-paseo'];scene.group.updateWorldMatrix(true,true);
+const set=p.currentGroup.children.filter(m=>m.userData.publicWalkingSurface===true);
+const rack=p.currentGroup.children.find(m=>m.userData.component==='mirador'&&m.userData.materialKind==='steel'),bb=rack.geometry.boundingBox;
+assert.equal(rack.geometry.attributes.position.count,432);
+assert.ok(bb.min.z> -1.735&&bb.max.z<-.57,'Six old rectangular hoops are not at the port edge');
+const cols=(a,d,c1,c2)=>{let n=0,hits=0,kind={};for(let s=a;s<=d+.001;s+=.25)for(let c=c1;c<=c2+.001;c+=.20){
+const origin=p.group.localToWorld(new T.Vector3(s,30,c)), ray=new T.Raycaster(origin,new T.Vector3(0,-1,0));const h=ray.intersectObjects(set,false)[0];n++;if(h){hits++;const k=h.object.userData.component+'|'+h.object.userData.materialKind;kind[k]=(kind[k]||0)+1;}}return {n,hits,kind};};
+const observedFenceBand=cols(429,449,8.9,9.7),neighborhood=cols(429,449,7.7,9.7),oldRack=cols(437.9,442.4,-1.7,-.5);
+assert.deepEqual(observedFenceBand,{n:405,hits:0,kind:{}});
+assert.deepEqual(neighborhood,{n:891,hits:20,kind:{'carril|grey':20}});
+assert.deepEqual(oldRack,{n:133,hits:122,kind:{'mirador|paving':99,'carril|grey':23}});
+console.log(JSON.stringify({barCount:rack.geometry.index.count/(3*12*3),localBounds:[bb.min.toArray(),bb.max.toArray()],observedFenceBand,neighborhood,oldRack}));
+scene.dispose();
