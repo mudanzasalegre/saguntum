@@ -3,6 +3,15 @@ import {atlasEngine,atlasLink} from './atlas-render-policy.js';
 import {attachAtlasDiagnostic,noteAtlasFailure} from './atlas-diagnostic.js';
 import {useMobileAtlas,mobileAtlasUrl} from './mobile-entry-policy.js';
 const mobileBoot=useMobileAtlas();
+// Keep the individually editable modules on a local HTTP server. The published
+// edition sends the same constructors together, without waterfall requests.
+const modules=new URL(location.href).searchParams.get('modules');
+const packedAtlas=modules==='packed'||(modules!=='source'&&location.protocol==='https:');
+if(packedAtlas&&!mobileBoot&&atlasEngine(location.href)==='atlas'){
+ const preload=document.createElement('link');
+ preload.rel='modulepreload';preload.href=new URL('./atlas-packed.js',import.meta.url).href;
+ document.head.append(preload);
+}
 const styles=mobileBoot?['./mobile-atlas.css']:Array.from(document.querySelectorAll('[data-full-style]'),el=>el.dataset.fullStyle);
 await Promise.all(styles.map(href=>new Promise(resolve=>{
  const link=document.createElement('link');link.rel='stylesheet';link.href=href;link.onload=link.onerror=resolve;document.head.append(link);
@@ -59,7 +68,13 @@ if (simulator||progressive) {
     fallback.querySelector('h2').textContent='Visita en plano';
     fallback.querySelector('p').textContent='Puedes recorrer las paradas y consultar su historia en el plano.';
   }
-  import('./app.js').catch(error=>{console.error('Atlas module',error);if(!wantsPlan()){recoverAtlas3D(error.message);return;}
+  const start=packedAtlas?import('./atlas-packed.js').catch(error=>{
+   // A missing file or an unsupported syntax fails *before* app evaluation.
+   // An error in the actual WebGL session must go through its recovery guard.
+   if(error.name==='SyntaxError'||(error.name==='TypeError'&&/load|fetch|import/i.test(error.message)))return import('./app.js');
+   throw error;
+  }):import('./app.js');
+  start.catch(error=>{console.error('Atlas module',error);if(!wantsPlan()){recoverAtlas3D(error.message);return;}
     document.getElementById('loading').classList.add('loaded');fallback.hidden=false;
     fallback.querySelector('h2').textContent='No se pudo abrir el Atlas';
     fallback.querySelector('p').textContent='Comprueba la conexión, reintenta el 3D o abre esta visita en el Atlas compatible.';

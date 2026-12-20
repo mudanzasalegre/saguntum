@@ -14,9 +14,16 @@ try {
  const page=await browser.newPage({viewport:{width,height},screen:{width,height},hasTouch:touch,isMobile:touch,deviceScaleFactor:1,reducedMotion:'reduce'});
  page.on('pageerror',e=>errors.push(String(e)));
  page.on('response',r=>{if(r.status()>=400||/\/mobile\/[^/]+\.mesh(\?|$)/.test(r.url()))errors.push(r.url())});
- await page.route('**/js/app.js*',async route=>{
-  const response=await route.fetch();
-  await route.fulfill({response,body:await response.text()+'\nwindow.__snapshotRoots=()=>regionRoots.get(activeRegion);'});
+ await page.route(/\/js\/(?:app|atlas-packed)\.js(?:\?.*)?$/,async route=>{
+  const response=await route.fetch(),src=await response.text();
+  let body=src;
+  if(route.request().url().includes('atlas-packed.js')){
+   // Match the one region registration, independent of minified symbol names.
+   const pattern=/\.add\(([\w$]+)\),([\w$]+)\.set\(\1,([\w$]+)\),[\w$]+\.set\(\1,performance\.now/g;
+   assert.equal([...src.matchAll(pattern)].length,1,'expected one region registration');
+   body=src.replace(pattern,(line,region,roots,list)=>line.replace('.set('+region+','+list+')','.set('+region+',(window.__snapshotRoots=()=>'+list+','+list+'))'));
+  }else body+='\nwindow.__snapshotRoots=()=>regionRoots.get(activeRegion);';
+  await route.fulfill({response,body});
  });
  await page.goto(base+'#'+region,{waitUntil:'domcontentloaded',timeout:120000});
  await page.waitForFunction(()=>window.__snapshotRoots?.()?.length&&window.atlasStatus?.ready&&atlasStatus.graphics?.triangleCount&&document.querySelector('#loading.loaded'),null,{timeout:240000});

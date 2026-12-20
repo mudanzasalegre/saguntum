@@ -1,4 +1,5 @@
 import {gridSampler} from './territory-coordinates.js';
+import {fetchTerritoryHeightBytes} from './territory-height-transport.js';
 import {atlasToUtm as locate,utmBoundsFor,overlaps,boundedMap,saguntoNetworkIndex} from './sagunto-urban-extension.js';
 
 const root=new URL('../assets/territory/',import.meta.url);
@@ -10,9 +11,12 @@ function worldSource(){
   const response=await fetch(new URL('world.json',root));
   if(!response.ok)throw Error('Cartografía territorial no disponible');
   const {terrain,sectors}=await response.json(),detail=terrain.detail;
-  const heights=await fetch(new URL(detail.heights,root));
-  if(!heights.ok)throw Error('Elevación del Palancia no disponible');
-  const values=new Int16Array(await heights.arrayBuffer());
+  const bytes=await fetchTerritoryHeightBytes(detail,async file=>{
+   const response=await fetch(new URL(file,root));
+   if(!response.ok)throw Error('Elevación del Palancia no disponible');
+   return response.arrayBuffer();
+  });
+  const values=new Int16Array(bytes);
   if(values.length!==detail.width*detail.height)throw Error('Malla territorial incompleta');
   return {detail,sectors,sample:gridSampler(detail,values)};
  })().catch(error=>{pending=null;throw error;});

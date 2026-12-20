@@ -1,5 +1,11 @@
 # Paquete estático y promoción diaria de Saguntum
 
+## Código del Atlas en la publicación
+
+En HTTPS la entrada clásica del Atlas inicia la descarga de `dist/js/atlas-packed.js` mientras se preparan los estilos. El Simulador, el motor progresivo y la lectura ligera conservan sus propias rutas. El paquete mantiene externos el controlador de sesión, Three, el lector de documentos y los modelos independientes de mayor tamaño. Las direcciones relativas de archivos y trabajadores siguen resolviéndose en `dist/js/`.
+
+Para desarrollar en HTTP se leen los módulos por separado. Se puede fijar la variante en cualquier servidor con `?modules=packed#atlas` o `?modules=source#atlas`. Regenerar el paquete desde la raíz con `node research/site-pack/build-atlas.mjs` después de cambiar una fuente incluida. El compilador es esbuild 0.25.12. La opción `--check` comprueba la coincidencia byte a byte. El control de geometría de [arranque](../../docs/edificios/arranque.md) admite las dos variantes, incluidas las piezas fuera de cámara.
+
 El árbol de GitHub, el commit del repositorio de servicio de Sites, la versión guardada y el despliegue son identificadores distintos. Un commit de investigación no certifica una visita terminada ni una publicación.
 
 ## Datos íntegros, mismo origen

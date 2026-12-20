@@ -37,6 +37,7 @@ jobs:
           node research/mobile-atlas/validate-policy.mjs
           node research/mobile-atlas/validate-v56.mjs
           node research/mobile-atlas/validate-session.mjs
+          node research/mobile-atlas/test-territory-height-transport.mjs
           node research/test-regional-buildings.mjs
           node research/test-street-coverage.mjs
           node research/test-terrain-query.mjs
@@ -61,7 +62,8 @@ jobs:
           rm /tmp/saguntum-v56.tar
       - name: Install browser test dependency
         run: |
-          npm install --no-save --package-lock=false playwright@1.51.1
+          npm install --no-save --package-lock=false playwright@1.51.1 esbuild@0.25.12
+          node research/site-pack/build-atlas.mjs --check
           npx playwright install --with-deps chromium
       - name: Browser smoke tests (emulation and software GPU)
         env:
