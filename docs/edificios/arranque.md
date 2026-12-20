@@ -1,5 +1,33 @@
 # Apertura del Atlas
 
+## Visitas en pantallas de alta densidad · versión 84
+
+El informe que motivó esta revisión describía una ventana de 375 × 664, densidad 3 y cuatro hilos. La señal de «arranque interrumpido» se registra cuando el navegador vuelve a abrir el documento con una marca reciente de inicio de WebGL. Por sí sola no indica la causa. El número 59 procedía de una constante obsoleta. El diagnóstico lee ahora la versión de la página e incluye la visita y las dimensiones del primer fotograma si llegaron a registrarse.
+
+El cambio de visita libera los objetos de la escena anterior. Antes, una función que limitaba el alumbrado al contorno de Sagunto retenía también los grupos, la cartografía y las texturas de la construcción anterior. En una comparación local de portada a Santa María, el montón de JavaScript tras solicitar la recolección de basura en Chromium pasó de 704 a 451 MB al aislar el contorno. Con los atributos compactados se midieron 381 MB en la misma secuencia. Estas cifras excluyen la memoria del navegador y de la GPU.
+
+Los teléfonos y las tabletas táctiles con memoria limitada o desconocida cargan los exteriores del ámbito y el modelo completo de la visita activa. El Teatro ya está preparado al abrir Sagunto. Volver a la vista general, cambiar de parada o alternar Santa María y la Plaça Major conserva la escena. La entrada a otro conjunto puede tardar varios segundos. Se mantiene la última imagen durante la preparación del nuevo modelo.
+
+La resolución automática prioriza el movimiento durante el giro y sube al detener la cámara. Puede adaptarse si el dispositivo tarda mucho en dibujar. El modo de ahorro sigue disponible en Capas. En caso de interrupción, el Atlas intenta el perfil seguro y conserva la dirección de la parada. Hay una segunda alternativa 3D progresiva. Si no se puede iniciar el contexto en el teléfono, el plano conserva los contenidos.
+
+| Prueba local en Windows | Búfer observado en reposo |
+| --- | --- |
+| 375 × 664, densidad 3, versión anterior con cuatro hilos en Chromium | 543 × 962 |
+| WebKit, 375 × 664, densidad 3 | 1125 × 1992 |
+| WebKit, 375 × 664, tras simular una interrupción | 750 × 1328 |
+| WebKit, 820 × 1110, densidad 2 y cuatro hilos | 1537 × 2081 |
+| La misma tableta en horizontal | 2081 × 1537 |
+
+Para repetir la prueba con un servidor local en el puerto 8249 se utiliza [retina-visits.py](../../research/mobile-atlas/retina-visits.py). Comprueba el anclaje del Castillo, la continuidad del documento y del contexto, las zonas táctiles, la cobertura de 21 lugares en Sagunto y el uso de los modelos completos al entrar en una visita.
+
+```sh
+python research/mobile-atlas/retina-visits.py "http://127.0.0.1:8249/?modules=packed" resultados webkit
+node research/mobile-atlas/validate-session.mjs
+node research/mobile-atlas/validate-buffers.mjs
+```
+
+Los perfiles reproducen las dimensiones y la entrada táctil. Los límites de memoria del proceso de Safari y la temperatura de un iPhone o iPad físico pueden ser diferentes.
+
 ## Primer corte del 19 de diciembre de 2026
 
 El tiempo empieza al navegar a [la portada pública](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) en Chromium nuevo y termina cuando el Atlas declara la escena 3D lista, el contador de triángulos es positivo y el indicador de carga lleva la clase `loaded`. Se utiliza el mismo criterio en las dos versiones. No incluye abrir otra parada ni agotar las tareas diferidas. Las pruebas se hicieron en Windows con aceleración de una RTX 3090, sin limitar la red ni la CPU, y con un proceso nuevo por intento. La red, la caché del servidor y otras tareas del equipo pueden variar.

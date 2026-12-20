@@ -53,10 +53,13 @@ A.deepEqual(p0.viewport,{width:375,height:629});
   await page.evaluate(()=>location.hash='#theatre/teatro-aditus-oriental');
   const past=page.locator('#theatre-panel button[data-visit-presentation=historical]');
   await past.waitFor({state:'visible',timeout:33000});await past.tap();
-  const img=page.locator('#theatre-panel img[src$="/preobra-aditus-este-arco-exterior-visores.webp"]');
+  // The same comparison is present in two guide entries.
+  const img=page.locator('#theatre-panel img[src$="/preobra-aditus-este-arco-exterior-visores.webp"]').first();
   await img.waitFor({state:'attached',timeout:22000});
   A.deepEqual(await img.evaluate(async e=>{e.closest('details').open=true;e.loading='eager';await e.decode();return[e.naturalWidth,e.naturalHeight];}),[1240,694]);
   A.equal((await atlas('theatre-historical','theatre')).probe.id,cold.probe.id);
+  await page.locator('#theatre-panel button[data-visit-presentation=current]').tap();
+  await page.waitForFunction(()=>location.hash==='#theatre/teatro-aditus-oriental');
   const next=page.locator('#theatre-panel').getByRole('button',{name:'Siguiente',exact:true});
   if(!(await next.isVisible())){
    const start=page.locator('#theatre-panel').getByRole('button',{name:/Iniciar visita|Empezar/});
