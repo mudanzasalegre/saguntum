@@ -16,6 +16,24 @@ En [una fotografía de Samuel Aded tomada en enero de 2026](https://es.wikiloc.c
 
 La maqueta conserva seis formas rectangulares provisionales entre s≈438…442 y c≈−1,73…−0,57, hacia la tarima, no junto al borde portuario. En la ortofoto ICV de 2025 se distingue el borde de la plaza después del rojo, alrededor de c≈8,9…9,7 en el recorte, pero no los apoyos individuales. En el modelo, 0 de 405 rayos verticales en esa franja (s=429…449, paso 0,25 m; c=8,9…9,7, paso 0,20 m) encontraron una superficie pública de la malla del Paseo. No se trasladan los aros, se abre ningún paso ni se recalifica el carril: primero hay que fijar el pavimento del lado portuario y sus cotas.
 
+### Tramo pavimentado junto al borde portuario
+
+En la [toma original de COMSA, DJI_0464](https://www.comsa.com/wp-content/uploads/DJI_0464.jpg), el detalle entre x≈1.100…1.350 e y≈1.220…1.400 píxeles de la imagen de 4.000 × 2.250 sitúa los aros tras el STOP, entre la barandilla y el resto del pavimento. Se ve el firme gris continuo con la plaza, no una plataforma elevada aparte ni una abertura en el cerramiento. No se determina la posición de cada pie: ajustar una sola perspectiva con las esquinas de la pintura y los pies de varias farolas no mantiene la precisión fuera de los controles. La ortofoto ICV 2025 sitúa el corredor de interés entre s≈428,3…449 y c≈8,9…9,7 sin resolver anclajes individuales. La textura PNOA 18_4 y la ortofoto ICV 2024 muestran maquinaria temporal en las mismas posiciones y aún no muestran el rojo ni la tarima acabada; no cuentan como dos comprobaciones independientes de los acabados.
+
+La [malla fotogramétrica ICV Norte](https://gvagis.icv.gva.es/server/rest/services/Malla3D_Norte/SceneServer/layers/0) da las siguientes medianas al sondear ventanas longitudinales de ±0,50 m, en m EGM2008:
+
+| Estación (m) | Borde portuario, c 8,9…9,7 | Plaza contigua, c 4,5…6,1 |
+| ---: | ---: | ---: |
+| 428,25 | 7,02 | 6,89 |
+| 435 | 7,25 | 7,34 |
+| 440 | 7,36 | 7,50 |
+| 445 | 7,47 | 7,64 |
+| 449 | 7,63 | 7,77 |
+
+Son 1.872 intersecciones en la franja portuaria entre los extremos usando una rejilla de 0,10 m, sobre una **malla visual de arista mediana 4,52 m**, no una medición a 10 cm. El ascenso relativo del borde ronda 0,61 m en el intervalo, frente a 0,88 m en la ventana interior. Estas lecturas acotan la forma general; no fijan peralte, cota de desagüe, rasante de entronque ni altura individual de los aros. La malla pública del Paseo no cubre esa banda y el terreno desnudo del Atlas no es el firme de la plaza elevada. Se conserva el modelo actual hasta poder anclar longitudinalmente el pavimento junto a la junta roja y cerca de la farola de s≈448, ligar su sección con la plaza y comprobar al menos dos cotas de obra en la misma referencia vertical. No se ha dibujado un paso nuevo.
+
+El [muestreo y su huella de entrada](../../research/mobile-atlas/pantalan-seccion-portuaria-icv.json) separan estas secciones de las pruebas sobre la maqueta. Para repetirlo con la cuadrícula I3S extraída: `python research/check-pantalan-icv-band.py <cuadrícula.npz>`.
+
 ## Comprobación
 
 `node research/check-pantalan-aparcabicis-window.mjs`: repite el muestreo local de la franja del lado portuario y el control junto a los soportes del modelo. Es una prueba de cobertura de malla, no de transitabilidad real.
