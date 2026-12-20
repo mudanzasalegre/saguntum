@@ -1,3 +1,4 @@
+import {grove,preserveLeaves} from './planted-grove.js';
 import {createJuderiaContext} from './juderia-context.js';
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -116,24 +117,11 @@ export function createSalvadorContext(options={}){
     for(let j=0;j<n;j++){const t=(j+.5)/n,x=a.x+(c.x-a.x)*t,z=a.z+(c.z-a.z)*t,y=ground(x,z);b.box('stone',x,y+.18,z,length/n+.005,.3,.22,-Math.atan2(c.z-a.z,c.x-a.x),'#aaa896');}
    }
   }
+  const planting=grove();
   for(const [index,tree]of (originalData.plantedPositions||[]).entries()){
    const p=project(...tree.coordinate),base=ground(p.x,p.z),height=tree.heightM,seed=index*31+4;
-   const trunkTop=tree.type==='palm'?height*.78:tree.type==='cypress'?height*.5:height*.53;
-   const trunk=new THREE.CylinderGeometry(tree.type==='palm'?.18:.12,tree.type==='palm'?.23:.21,trunkTop,8);trunk.translate(p.x,base+trunkTop/2,p.z);b.add('wood',trunk,'#73634d');
-   if(tree.type==='cypress'){
-    for(let k=0;k<4;k++){const g=new THREE.IcosahedronGeometry(1,2);g.scale(.83-k*.12,height*.25-k*.12,.78-k*.11);g.translate(p.x+(noise(seed+k)-.5)*.16,base+height*(.43+k*.13),p.z);b.add('foliage',g,['#455e3a','#4e663e','#536b42','#405735'][k]);}
-   }else if(tree.type==='palm'){
-    for(let k=0;k<10;k++){
-     const angle=k*Math.PI/5,length=height*.4,tip=[p.x+Math.cos(angle)*length,base+height*.74,p.z+Math.sin(angle)*length],root=[p.x,base+height*.88,p.z];
-     const side=.42,mid=[p.x+Math.cos(angle)*length*.5,base+height*.98,p.z+Math.sin(angle)*length*.5],normal=[-Math.sin(angle)*side,0,Math.cos(angle)*side];
-     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([...root,mid[0]+normal[0],mid[1],mid[2]+normal[2],...tip,...root,...tip,mid[0]-normal[0],mid[1],mid[2]-normal[2]],3));g.computeVertexNormals();b.add('foliage',g,k%2?'#587141':'#647e4b');
-    }
-   }else{
-    for(let k=0;k<7;k++){
-     const a=k*2.399,spread=k?1.25:0,px=p.x+Math.cos(a)*spread,pz=p.z+Math.sin(a)*spread,py=base+height*(.64+noise(seed+k)*.13);b.beam('wood',[p.x,base+trunkTop*.7,p.z],[px,py,pz],.075,'#73634d');
-     const g=new THREE.IcosahedronGeometry(1,2);g.scale(1.35+noise(seed+k)*.35,1.45,1.3+noise(seed+k+10)*.35);g.translate(px,py,pz);b.add('foliage',g,['#637746','#748451','#586e43'][k%3]);
-    }
-   }
+   const radius=tree.type==='cypress'?.84:tree.type==='palm'?height*.394:2.48;
+   planting.tree({i:seed,p,base,h:height,r:radius,kind:tree.type});
    qa.planting.push({coordinate:tree.coordinate,type:tree.type,baseM:base,heightM:height,interpretive:true});
   }
   for(const road of originalData.stairways||[]){
@@ -175,10 +163,12 @@ export function createSalvadorContext(options={}){
    }
    qa.roofTerrace={sourcePartId:terraceId,sidePartId:frontStripId,dividerCount:separators.length,positionFractions:separators,dividerHeightsM:heights,terrainSource:'Inherited cadastral-storey estimate',measuredPitch:false,publicWalkSurface:false};
   }
+  planting.attach(vegetation,context.ownedResources,{salvadorContext:true,component:'salvador-entorno',period:'context',bark:'wood'},'Salvador',own);
   b.finish(detail,vegetation,context.ownedResources,own,context.ownedResources.textures[0]);context.qa.publicSpaceDetails=qa;context.stats.gardenAreaM2=originalData.gardenMesh?.areaM2||0;context.stats.interpretiveTrees=qa.planting.length;context.stats.stairTreads=qa.stairs.reduce((n,s)=>n+s.modeledSteps,0);
  }
  function style(){context.group.traverse(object=>{
   if(!object.isMesh)return;const data=object.userData,material=object.material;delete data.juderiaContext;data.salvadorContext=true;data.period='context';data.baseBumpMap=data.baseMap||null;
+  if(preserveLeaves(object,mode==='periods',contextColor))return;
   const map=mode==='periods'?null:data.baseBumpMap;if(material.bumpMap!==map){material.bumpMap=map;material.needsUpdate=true;}material.bumpScale=['tile','stone','stairs'].includes(data.materialKind)?.02:.01;
   material.vertexColors=mode!=='periods';material.map=mode==='periods'?null:data.baseMap||null;material.color.copy(data.baseColor);if(mode==='periods')material.color.set(contextColor);
  });}

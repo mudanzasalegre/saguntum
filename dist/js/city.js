@@ -43,7 +43,7 @@ import {CRIST_REI_CONTACTS,cristReiContactWeight,drapeCristReiContact} from './s
 import {GILET_CONTACT_ANCHOR,giletContactWeight,drapeGiletContact,giletJunctionWeight,drapeGiletJunction} from './sagunto-gilet-contact.js';
 import {applyContextFinish} from './heritage-context-finish.js';
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import {plantAtlas} from './planted-grove.js';
 import {roofCourse} from './roof-finish.js';
 import {saguntoPart,drawSaguntoRoof,detailsOnEdge,saguntoJoineryMaterial} from './sagunto-fachadas.js';
 import {majorFront,emitMajorFront} from './sagunto-major-elevations.js';
@@ -793,30 +793,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
     const t={x,z,y:h,type,s:.75+rand()*.55,rot:rand()*TAU,tint:.88+rand()*.22};trees.push(t);
     planted.add({minX:x,maxX:x,minZ:z,maxZ:z},t,10);
   }
-  // Smooth irregular umbrella crowns are assembled once, then instanced.
-  const pineParts=[];
-  for(const [x,y,z,sx,sy,sz] of [[0,10.8,0,4.7,2.6,4.3],[-2.6,9.5,.6,2.7,2.0,3.0],[2.8,10.0,1,2.9,2.1,2.9],[.4,10.0,-2.5,3.2,2.1,2.7]]){
-    const g=new THREE.IcosahedronGeometry(1,1);g.scale(sx,sy,sz);g.translate(x,y,z);pineParts.push(g);
-  }
-  const pineGeo=mergeGeometries(pineParts);pineParts.forEach(g=>g.dispose());
-  const oliveParts=[];
-  for(const [x,y,z,sx,sy,sz] of [[0,6.4,0,3.6,2.8,3.5],[-2.1,5.6,.6,2.2,2.0,2.1],[2.0,6,-.4,2.3,2.2,2.3]]){const g=new THREE.IcosahedronGeometry(1,1);g.scale(sx,sy,sz);g.translate(x,y,z);oliveParts.push(g);}
-  const oliveGeo=mergeGeometries(oliveParts);oliveParts.forEach(g=>g.dispose());
-  const cypressGeo=new THREE.SphereGeometry(1,7,6);cypressGeo.scale(1.8,6.8,1.8);cypressGeo.translate(0,8.5,0);
-  const trunkGeo=new THREE.CylinderGeometry(.37,.61,8.2,6);trunkGeo.translate(0,4.1,0);
-  const trunkMat=new THREE.MeshStandardMaterial({color:'#66503a',roughness:1});
-  const canopyColors=['#405b35','#6f7c49','#354b30'];
-  const trunk=new THREE.InstancedMesh(trunkGeo,trunkMat,trees.length);trunk.name='Troncos';
-  const matrix=new THREE.Matrix4(),pos=new THREE.Vector3(),scale=new THREE.Vector3(),quat=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0);
-  function place(mesh,index,t,ys=1) {pos.set(t.x,t.y-.3,t.z);scale.set(t.s,t.s*ys,t.s);quat.setFromAxisAngle(up,t.rot);matrix.compose(pos,quat,scale);mesh.setMatrixAt(index,matrix);}
-  trees.forEach((t,i)=>place(trunk,i,t,t.type===1?.57:t.type===2?.8:1));trunk.castShadow=true;trunk.receiveShadow=true;trunk.instanceMatrix.needsUpdate=true;vegetation.add(trunk);
-  [pineGeo,oliveGeo,cypressGeo].forEach((geometry,type)=>{
-    const list=trees.filter(t=>t.type===type);if(!list.length)return;
-    const material=new THREE.MeshStandardMaterial({color:canopyColors[type],roughness:1,flatShading:false});
-    const canopy=new THREE.InstancedMesh(geometry,material,list.length);canopy.name=['Pinos mediterráneos','Olivos','Cipreses'][type];
-    list.forEach((t,i)=>{place(canopy,i,t);canopy.setColorAt(i,new THREE.Color().setScalar(t.tint));});
-    canopy.castShadow=true;canopy.receiveShadow=true;canopy.instanceMatrix.needsUpdate=true;vegetation.add(canopy);
-  });
+  plantAtlas(vegetation,trees);
   vegetation.userData={treeCount:trees.length,mappedPositions:mappedTreeCount,interpretive:true};
   const updateCanopy=(regionalBuildings||saguntoRelief)?.canopy(vegetation,(x,z,r)=>
     inBounds(x,z)&&!heritage(x,z,3)&&!monument(x,z,6)&&!plantedLandscape(x,z)&&

@@ -1,3 +1,4 @@
+import {grove,preserveLeaves} from './planted-grove.js';
 import {pavingTexture} from './street-materials.js';
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -46,16 +47,10 @@ export function createPorticContext(options={}){
    if(!batches.has(kind))batches.set(kind,[]);batches.get(kind).push(g);
   };
   const box=(kind,x,y,z,w,h,d,yaw,color)=>{const g=new THREE.BoxGeometry(w,h,d);g.rotateY(yaw);g.translate(x,y,z);add(kind,g,color);};
+  const garden=grove();
   for(const[index,item]of(original.trees||[]).entries()){
    const p=project(...item.coordinate),base=ground(p.x,p.z)+.11,h=item.heightM,r=item.crownRadiusM;
-   const trunk=new THREE.CylinderGeometry(.12,.24,h*.65,9);trunk.translate(p.x,base+h*.325,p.z);add('trunk',trunk,'#7e7560');
-   for(let k=0;k<5;k++){
-    const a=k*2.399+index,spread=r*.38,branch=new THREE.CylinderGeometry(.045,.11,h*.28,7);
-    branch.rotateZ(.46);branch.rotateY(a);branch.translate(p.x+Math.cos(a)*r*.18,base+h*.52,p.z+Math.sin(a)*r*.18);add('trunk',branch,'#827765');
-    const leaf=new THREE.IcosahedronGeometry(1,2);leaf.scale(r*(.62+noise(k+index)*.14),h*(.23+noise(k+81)*.04),r*(.61+noise(k+21)*.12));
-    leaf.rotateY(a);leaf.translate(p.x+Math.cos(a)*spread,base+h*.73+(noise(k+index+4)-.5)*h*.1,p.z+Math.sin(a)*spread);
-    add('foliage',leaf,['#6f7f53','#7a8760','#8b9468','#657d50','#75905c'][(index+k)%5]);
-   }
+   garden.tree({i:index,p,base,h,r,kind:item.kind||'broadleaf'});
    treeQA.push({id:item.id,coordinate:item.coordinate,baseM:base,heightM:h,canopyRadiusM:r,interpretive:true});
   }
   for(const[index,item]of(original.benches||[]).entries()){
@@ -122,6 +117,7 @@ export function createPorticContext(options={}){
    (['trunk','foliage'].includes(kind)?vegetation:details).add(mesh);
    own.geometries.push(geometry);own.materials.push(material);context.ownedResources.geometries.push(geometry);context.ownedResources.materials.push(material);
   }
+  garden.attach(vegetation,context.ownedResources,{porticContext:true,component:'portic-plaza',period:'contemporary'},'Antiga Moreria',own);
   context.qa.publicSpaceDetails={trees:treeQA,benches:benchQA,curvedSeating:seatingQA,curbSegments,note:original.furnitureNote};
  }
  function normalizeSurfaces(){
@@ -140,6 +136,7 @@ export function createPorticContext(options={}){
  function style(){
   context.group.traverse(mesh=>{
    if(!mesh.isMesh)return;const d=mesh.userData,m=mesh.material,periods=mode==='periods',map=periods?null:d.baseMap||null;
+   if(preserveLeaves(mesh,periods,readingColor))return;
    if(m.bumpMap!==map){m.bumpMap=map;m.needsUpdate=true;}
    m.bumpScale=d.surfaceKind==='asphalt'?.007:d.surfaceKind==='planting'?.018:['tile','stone','paving'].includes(d.materialKind)?.018:.008;
    m.map=map;m.vertexColors=!periods;m.color.copy(d.baseColor);if(periods)m.color.set(readingColor);

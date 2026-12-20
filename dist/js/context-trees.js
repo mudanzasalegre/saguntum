@@ -57,44 +57,73 @@ export function leafPrint(){
 const combine=(a,b,f)=>[a[0]+b[0]*f,a[1]+b[1]*f,a[2]+b[2]*f];
 export function orchard(batches){
  const pos=[],tint=[],norm=[],uv=[],ix=[],c=new T.Color(),up=new T.Vector3();
- function leaf(a,b,d,e,id,color,light,dx,dz,ny=1){
+ function leaf(a,b,d,e,id,color,light,dx,dz,ny=1,v0=.018,v1=.982){
   const k=pos.length/3,cell=uvRow(id);
   c.set(color).multiplyScalar(light);
   up.set(dx,ny,dz).normalize();
   for(const p of [a,b,d,e]){
    pos.push(...p);tint.push(c.r,c.g,c.b);norm.push(up.x,up.y,up.z);
   }
-  uv.push(cell[0],cell[1],cell[2],cell[1],cell[2],cell[3],cell[0],cell[3]);
+  uv.push(cell[0],v0,cell[2],v0,cell[2],v1,cell[0],v1);
   // Both faces share the outward crown normal. Flipping the lighting for
   // a back face would expose the internal planes as dark seams.
   ix.push(k,k+1,k+2,k,k+2,k+3,k+2,k+1,k,k+3,k+2,k);
  }
- function tree({i,p,base,h,r,kind,cylinder,beam}){
+ function tree({i,p,base,h,r,kind,cylinder,beam,density}){
   if(!(r>.035&&h>.8))return;
   const {x,z}=p,palm=kind==='palm',pine=kind==='pine';
   const random=randomSeed(Math.imul(i+1,428057)+Math.round(x*20+z*13));
+  if(kind==='cypress'||kind==='columnar'){
+   // An upright crown, carried almost down to the foot of the tree.
+   // Staggering the panels avoids a hard silhouette at the base of each tier.
+   const rot=random()*6.28,n=density||38;
+   const trunk=Math.min(.163,r*.22,h*.017);
+   cylinder('wood',x,base+.399*h,z,.29*trunk,trunk,.798*h,'#817562',8);
+   for(let j=0;j<n;j++){
+    const a=rot+j*2.399963,c=Math.cos(a),s=Math.sin(a),t=(j+.06)/n;
+    const shape=Math.min(1,Math.sqrt(.35+t*6))*(1-.53*t-.156*t*t);
+    const height=h*(.177+t*.763),d=r*shape*(.29+random()*.23)*(j%6?.99:.3);
+    const breadth=r*shape*(.51+random()*.145),depth=Math.min(height-h*.084,h*(.17+.05*random()),h-height);
+    const k=j%4,col=['#415c3e','#3f603a','#58734c','#456e49'][k],shade=.97+random()*.23;
+    const pt=[x+c*d,base+height,z+s*d];
+    for(let b=0;b<2;b++){
+     const dir=b?[c*breadth*.86,0,s*breadth*.86]:[s*breadth,0,-c*breadth];
+     const rise=[c*r*.073,depth,s*r*.073];
+     const left=combine(pt,dir,-1),right=combine(pt,dir,1);
+     leaf(combine(left,rise,-1),combine(right,rise,-1),combine(right,rise,1),combine(left,rise,1),2,col,shade,c,s,.48+t);
+    }
+   }
+   return;
+  }
   if(palm){
    const H=h*.835,trunk=Math.min(.23,.13+r*.025);
    cylinder('wood',x,base+H*.5,z,trunk*.78,trunk,H,'#92785a',8);
    cylinder('wood',x,base+H*.975,z,trunk*1.41,trunk*.82,H*.11,'#746549',9);
-   for(let j=0;j<21;j++){
-    const a=2.399963*j+i*.45,c=Math.cos(a),s=Math.sin(a),l=r*(.66+.36*random())*(j<5?.62:1);
-    const arc=j<5?.16:j<14?.092:.043,drop=j<5?.067:j<14?.17:.25;
-    const point=(t,d)=>[x+c*l*t-s*d,base+H+h*(arc*Math.sin(t*2.7)+.09*t-drop*t*t),z+s*l*t+c*d];
-    const w=Math.min(r*.24,.34+random()*.16),hue=['#799356','#839963','#647e4d','#89a659','#657f41'][j%5];
-    leaf(point(0,-w*.49),point(0,w*.49),point(.58,w),point(.58,-w),3,hue,.95,c,s);
-    leaf(point(.54,-w),point(.54,w),point(1,w*.38),point(1,-w*.38),3,hue,1.14,c,s,.68);
+   // The leaflets continue along the same bent rachis. The upright spears
+   // are shorter, the lower crown droops and its older tips are less green.
+   for(let j=0;j<27;j++){
+    const a=2.399963*j+i*.45,c=Math.cos(a),s=Math.sin(a),l=r*(.785+.265*random())*(j<6?.54:j>22?.69:1);
+    const arc=j<6?.144:j<17?.098:.051,drop=(j<6?.061:j<17?.162:j<23?.254:.314)*(.9+.2*random());
+    const tilt=(random()-.5)*.49;
+    const point=(t,d)=>[x+c*l*t-s*d,base+H+h*(arc*Math.sin(t*2.7)+.089*t-drop*t*t)+d*tilt,z+s*l*t+c*d];
+    const w=Math.min(r*.24,.334+random()*.167),hue=j>23?'#91804d':['#6e9051','#839963','#527442','#86a059','#6a7c43'][j%5];
+    for(let k=0;k<4;k++){
+     const t=k*.25,u=t+.25,v=1.09-.172*t,q=1.09-.172*u;
+     leaf(point(t,-w*v),point(t,w*v),point(u,w*q),point(u,-w*q),3,hue,
+       (.91+.31*u)*(j<6?1.13:j<17?1.03:.91),c,s,1.4-t,.018+.964*t,.018+.964*u);
+    }
    }
    return;
   }
-  const trunk=Math.min(.235,h*.022+.026,r*.19),join=h*(pine?.61:.48);
+  const olive=kind==='olive';
+  const trunk=Math.min(.351,h*(olive?.037:.022)+.026,r*.19),join=h*(pine?.61:olive?.376:.48);
   cylinder('wood',x,base+join*.57,z,trunk*.61,trunk,join*1.14,'#89775e',9);
-  const wood=[x,base+join,z],colour=pine?['#64804d','#648556','#526d4d']:['#7c984e','#748e44','#81a34d','#84a263','#628849'];
-  const count=pine?30:24;
+  const wood=[x,base+join,z],colour=pine?['#64804d','#648556','#526d4d']:olive?['#869064','#8a946e','#677953','#728366']:['#7c984e','#748e44','#81a34d','#84a263','#628849'];
+  const count=density||(pine?30:24);
   for(let j=0;j<count;j++){
    const a=i*.76+2.399963*j,c=Math.cos(a),s=Math.sin(a),v=(j+.37)/count;
    const band=Math.sqrt(1-(2*v-1)**2),d=r*(.54+.17*random())*band*(j%5===0?.34:1);
-   const cy=base+h*((pine?.69:.53)+v*(pine?.231:.37)),pt=[x+c*d,cy,z+s*d];
+   const cy=base+h*((pine?.69:olive?.49:.53)+v*(pine?.231:olive?.395:.37)),pt=[x+c*d,cy,z+s*d];
    const wide=Math.min(r*(.43+.094*random()),(1.19*r-d)*.91),depth=Math.min(pine?h*.124:h*.184,wide*1.49);
    if(j%5===0||j===3||j===9||j===13||j===21){
     const R=Math.max(d,r*.28);

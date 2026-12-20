@@ -1,3 +1,4 @@
+import {grove,preserveLeaves} from './planted-grove.js';
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -84,23 +85,29 @@ export function createNecropolisContext({contextData={},visitData={},project=pro
    }
    qa.walls.push({id:row.id,scope:row.scope,lengthM:length,heightAboveGradeM:row.heightAboveGradeM,interpretiveHeight:true});
   }
+  const gardens=new Map();
+  function garden(scope){
+   if(!gardens.has(scope))gardens.set(scope,grove());
+   return gardens.get(scope);
+  }
   for(const[i,row]of(contextData.trees||[]).entries()){
-   const p=project(...row.coordinate),base=ground(p.x,p.z),h=row.heightM,r=row.crownRadiusM,component=row.scope==='cementerio'?'necro-ladera':'necro-contexto';
-   const trunk=new THREE.CylinderGeometry(row.kind==='cypress'?.10:.16,row.kind==='cypress'?.16:.24,h*.77,8);trunk.translate(p.x,base+h*.385,p.z);add('wood',row.scope,component,trunk,'#75674f');
-   if(row.kind==='cypress'){
-    const crown=new THREE.ConeGeometry(r,h*.88,12,7),pos=crown.attributes.position;
-    for(let j=0;j<pos.count;j++){const x=pos.getX(j),z=pos.getZ(j),n=.90+noise(j+i*80)*.18;pos.setXYZ(j,x*n,pos.getY(j),z*n);}crown.computeVertexNormals();crown.translate(p.x,base+h*.56,p.z);add('foliage',row.scope,component,crown,['#526344','#5d704c','#6b7954'][i%3]);
-   }else{
-    for(let k=0;k<5;k++){
-     const a=k*2.399+i,spread=r*.38,crown=new THREE.IcosahedronGeometry(1,2);crown.scale(r*.73,h*.19,r*.75);crown.rotateY(a);crown.translate(p.x+Math.cos(a)*spread,base+h*.80+(noise(k+i)-.5)*h*.1,p.z+Math.sin(a)*spread);add('foliage',row.scope,component,crown,['#6e7b50','#7c855b','#667448','#818c62','#778457'][(i+k)%5]);
-    }
-   }
+   const p=project(...row.coordinate),base=ground(p.x,p.z),h=row.heightM,r=row.crownRadiusM;
+   garden(row.scope).tree({i,p,base,h,r,kind:row.kind});
    qa.vegetation.push({id:row.id,scope:row.scope,baseM:base,heightM:h,coordinate:row.coordinate,interpretive:true});
   }
   for(const[i,row]of(contextData.details||[]).entries()){
    const p=project(...row.coordinate),base=ground(p.x,p.z),r=row.radiusM,h=row.heightM,component=row.scope==='cementerio'?'necro-ladera':'necro-contexto';
+   if(row.kind==='shrub'){
+    garden(row.scope).shrub({x:p.x,y:base+h*.405,z:p.z,rx:r*.95,ry:h*.55,rz:r*.91,seed:i+33,count:8,
+     colours:['#718049','#828753','#85915e','#757d52']});
+    continue;
+   }
    const g=new THREE.IcosahedronGeometry(1,1);g.scale(r,h*.6,r*(.75+noise(i)*.5));g.rotateY(row.yawRadians);g.translate(p.x,base+h*.35-.04,p.z);
-   add(row.kind==='rock'?'limestone':'foliage',row.scope,component,g,row.kind==='rock'?['#b3ab93','#c0b59d','#a99f88'][i%3]:['#84906b','#8d956d','#707d53','#969875'][i%4]);
+   add('limestone',row.scope,component,g,['#b3ab93','#c0b59d','#a99f88'][i%3]);
+  }
+  for(const [scope,row]of gardens){
+   const component=scope==='cementerio'?'necro-ladera':'necro-contexto';
+   row.attach(vegetation,resources,{necropolisContext:true,component,scope,archFocus:scope,period:'rupestre',bark:'wood'},'Necrópolis · '+scope);
   }
   for(const[key,parts]of batches){
    const[kind,scope,component]=key.split('|'),geometry=mergeGeometries(parts,false);parts.forEach(g=>g.dispose());geometry.computeBoundingBox();geometry.computeBoundingSphere();
@@ -110,7 +117,7 @@ export function createNecropolisContext({contextData={},visitData={},project=pro
    (['soil','asphalt'].includes(kind)?surfaces:['wood','foliage'].includes(kind)?vegetation:landscape).add(mesh);resources.geometries.push(geometry);resources.materials.push(material);
   }
   updateFocuses();style();group.updateMatrixWorld(true);bounds.setFromObject(group);
-  stats.meshes=resources.geometries.length;stats.triangles=resources.geometries.reduce((n,g)=>n+g.attributes.position.count/3,0);
+  stats.meshes=resources.geometries.length;stats.triangles=resources.geometries.reduce((n,g)=>n+(g.index||g.attributes.position).count/3,0);
  }
  function updateFocuses(){
   for(const[id,spec]of Object.entries(contextData.focusSpecs||{})){
@@ -125,6 +132,7 @@ export function createNecropolisContext({contextData={},visitData={},project=pro
  }
  function style(){
   group.traverse(mesh=>{if(!mesh.isMesh)return;const d=mesh.userData,m=mesh.material,periods=readingMode==='periods',map=periods?null:d.baseMap;
+   if(preserveLeaves(mesh,periods,palette[d.period]||'#b1aaa0'))return;
    if(m.map!==map||m.bumpMap!==map){m.map=m.bumpMap=map;m.needsUpdate=true;}if(m.vertexColors===periods){m.vertexColors=!periods;m.needsUpdate=true;}
    m.color.copy(d.baseColor);if(periods)m.color.set(palette[d.period]||(d.period==='rupestre'?'#b1aaa0':'#80a7ac'));
    m.emissive.set(selected===d.component?'#403923':'#000000');m.emissiveIntensity=selected===d.component?.10:0;
