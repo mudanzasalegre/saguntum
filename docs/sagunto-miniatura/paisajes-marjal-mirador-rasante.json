@@ -1,0 +1,665 @@
+{
+  "base": "b11d0f01c98cfd7c5cac14f803dd96fe7a5a071d",
+  "outline": "164648414",
+  "table": [
+    -0.2612318,
+    39.62936875
+  ],
+  "planOutBearing": 139.24963,
+  "entry": [
+    {
+      "viewer": "classic",
+      "layout": "wide",
+      "eye": [
+        1754.829,
+        259.41282,
+        5821.15221
+      ],
+      "target": [
+        1434.829,
+        9.41282,
+        5521.15221
+      ],
+      "FOV": 38,
+      "eyeSideM": 432.10237,
+      "distance": 504.87622,
+      "lookBearing": 313.15239,
+      "tablePx": [
+        4.68998,
+        0.62508
+      ],
+      "tableFrustum": true,
+      "tableRays": [
+        20,
+        20
+      ],
+      "tableScreenMaxY": -0.01636,
+      "tableScreenMinY": -0.01775,
+      "fenceScreenMaxY": -0.01829,
+      "fenceScreenMinY": -0.02673
+    },
+    {
+      "viewer": "classic",
+      "layout": "phone",
+      "eye": [
+        2127.34182,
+        550.43846,
+        6170.38298
+      ],
+      "target": [
+        1434.829,
+        9.41282,
+        5521.15221
+      ],
+      "FOV": 38,
+      "eyeSideM": 939.8291,
+      "distance": 1092.60393,
+      "lookBearing": 313.15239,
+      "tablePx": [
+        2.02486,
+        0.26635
+      ],
+      "tableFrustum": true,
+      "tableRays": [
+        20,
+        20
+      ],
+      "tableScreenMaxY": -0.00754,
+      "tableScreenMinY": -0.00817,
+      "fenceScreenMaxY": -0.00842,
+      "fenceScreenMinY": -0.01228
+    },
+    {
+      "viewer": "territorial",
+      "layout": "wide",
+      "eye": [
+        5384.15232,
+        259.24557,
+        5078.83108
+      ],
+      "target": [
+        5054.39056,
+        9.24557,
+        4789.46531
+      ],
+      "FOV": 38,
+      "eyeSideM": 432.19339,
+      "distance": 504.95086,
+      "lookBearing": 311.26693,
+      "tablePx": [
+        4.68874,
+        0.63492
+      ],
+      "tableFrustum": true,
+      "tableRays": [
+        20,
+        20
+      ],
+      "tableScreenMaxY": -0.01618,
+      "tableScreenMinY": -0.01759,
+      "fenceScreenMaxY": -0.01741,
+      "fenceScreenMinY": -0.02729
+    },
+    {
+      "viewer": "territorial",
+      "layout": "phone",
+      "eye": [
+        5768.02881,
+        550.27127,
+        5415.68255
+      ],
+      "target": [
+        5054.39056,
+        9.24557,
+        4789.46531
+      ],
+      "FOV": 38,
+      "eyeSideM": 940.01847,
+      "distance": 1092.76548,
+      "lookBearing": 311.26694,
+      "tablePx": [
+        2.02432,
+        0.27062
+      ],
+      "tableFrustum": true,
+      "tableRays": [
+        20,
+        20
+      ],
+      "tableScreenMaxY": -0.00746,
+      "tableScreenMinY": -0.0081,
+      "fenceScreenMaxY": -0.00802,
+      "fenceScreenMinY": -0.01254
+    }
+  ],
+  "candidate": [
+    {
+      "viewer": "classic",
+      "layout": "wide",
+      "code": "A",
+      "insidePlaza": true,
+      "classicXZ": [
+        1434.38082,
+        5522.52913
+      ],
+      "groundClear5pts": [
+        1.65,
+        1.43918,
+        1.26891,
+        1.12358,
+        1
+      ],
+      "eye": [
+        1434.38082,
+        9.37258,
+        5522.52913
+      ],
+      "target": [
+        1460.12537,
+        6.87258,
+        5552.22294
+      ],
+      "FOV": 53,
+      "eyeSideM": -3.3,
+      "distance": 39.37962,
+      "lookBearing": 139.07468,
+      "tablePx": [
+        525.12497,
+        160.01795
+      ],
+      "tableFrustum": true,
+      "tableRays": [
+        20,
+        20
+      ],
+      "tableScreenMaxY": -0.38897,
+      "tableScreenMinY": -0.74457,
+      "fenceScreenMaxY": -0.30013,
+      "fenceScreenMinY": -0.98895
+    },
+    {
+      "viewer": "classic",
+      "layout": "wide",
+      "code": "B",
+      "insidePlaza": true,
+      "classicXZ": [
+        1433.51707,
+        5521.55736
+      ],
+      "groundClear5pts": [
+        1.65,
+        1.43151,
+        1.22772,
+        1.09276,
+        1
+      ],
+      "eye": [
+        1433.51707,
+        9.47355,
+        5521.55736
+      ],
+      "target": [
+        1460.12537,
+        6.47355,
+        5552.22294
+      ],
+      "FOV": 57,
+      "eyeSideM": -4.6,
+      "distance": 40.71093,
+      "lookBearing": 139.05206,
+      "tablePx": [
+        333.73617,
+        94.1767
+      ],
+      "tableFrustum": true,
+      "tableRays": [
+        20,
+        20
+      ],
+      "tableScreenMaxY": -0.25288,
+      "tableScreenMinY": -0.46216,
+      "fenceScreenMaxY": -0.20952,
+      "fenceScreenMinY": -0.64123
+    },
+    {
+      "viewer": "classic",
+      "layout": "wide",
+      "code": "C",
+      "insidePlaza": true,
+      "classicXZ": [
+        1432.79146,
+        5520.73057
+      ],
+      "groundClear5pts": [
+        1.65,
+        1.42306,
+        1.2123,
+        1.06677,
+        1
+      ],
+      "eye": [
+        1432.79146,
+        9.54863,
+        5520.73057
+      ],
+      "target": [
+        1461.4309,
+        6.04863,
+        5553.73806
+      ],
+      "FOV": 58,
+      "eyeSideM": -5.7,
+      "distance": 43.84019,
+      "lookBearing": 139.05296,
+      "tablePx": [
+        259.51812,
+        70.02021
+      ],
+      "tableFrustum": true,
+      "tableRays": [
+        20,
+        20
+      ],
+      "tableScreenMaxY": -0.19054,
+      "tableScreenMinY": -0.34614,
+      "fenceScreenMaxY": -0.16461,
+      "fenceScreenMinY": -0.4946
+    },
+    {
+      "viewer": "classic",
+      "layout": "phone",
+      "code": "A",
+      "insidePlaza": true,
+      "classicXZ": [
+        1434.38082,
+        5522.52913
+      ],
+      "groundClear5pts": [
+        1.65,
+        1.43918,
+        1.26891,
+        1.12358,
+        1
+      ],
+      "eye": [
+        1434.38082,
+        9.37258,
+        5522.52913
+      ],
+      "target": [
+        1460.12537,
+        6.87258,
+        5552.22294
+      ],
+      "FOV": 53,
+      "eyeSideM": -3.3,
+      "distance": 39.37962,
+      "lookBearing": 139.07468,
+      "tablePx": [
+        492.45053,
+        150.06128
+      ],
+      "tableFrustum": false,
+      "tableRays": [
+        20,
+        20
+      ],
+      "tableScreenMaxY": -0.38897,
+      "tableScreenMinY": -0.74457,
+      "fenceScreenMaxY": -0.30013,
+      "fenceScreenMinY": -0.98895
+    },
+    {
+      "viewer": "classic",
+      "layout": "phone",
+      "code": "B",
+      "insidePlaza": true,
+      "classicXZ": [
+        1433.51707,
+        5521.55736
+      ],
+      "groundClear5pts": [
+        1.65,
+        1.43151,
+        1.22772,
+        1.09276,
+        1
+      ],
+      "eye": [
+        1433.51707,
+        9.47355,
+        5521.55736
+      ],
+      "target": [
+        1460.12537,
+        6.47355,
+        5552.22294
+      ],
+      "FOV": 57,
+      "eyeSideM": -4.6,
+      "distance": 40.71093,
+      "lookBearing": 139.05206,
+      "tablePx": [
+        312.97037,
+        88.31682
+      ],
+      "tableFrustum": true,
+      "tableRays": [
+        20,
+        20
+      ],
+      "tableScreenMaxY": -0.25288,
+      "tableScreenMinY": -0.46216,
+      "fenceScreenMaxY": -0.20952,
+      "fenceScreenMinY": -0.64123
+    },
+    {
+      "viewer": "classic",
+      "layout": "phone",
+      "code": "C",
+      "insidePlaza": true,
+      "classicXZ": [
+        1432.79146,
+        5520.73057
+      ],
+      "groundClear5pts": [
+        1.65,
+        1.42306,
+        1.2123,
+        1.06677,
+        1
+      ],
+      "eye": [
+        1432.79146,
+        9.54863,
+        5520.73057
+      ],
+      "target": [
+        1461.4309,
+        6.04863,
+        5553.73806
+      ],
+      "FOV": 58,
+      "eyeSideM": -5.7,
+      "distance": 43.84019,
+      "lookBearing": 139.05296,
+      "tablePx": [
+        243.37032,
+        65.6634
+      ],
+      "tableFrustum": true,
+      "tableRays": [
+        20,
+        20
+      ],
+      "tableScreenMaxY": -0.19054,
+      "tableScreenMinY": -0.34614,
+      "fenceScreenMaxY": -0.16461,
+      "fenceScreenMinY": -0.4946
+    },
+    {
+      "viewer": "territorial",
+      "layout": "wide",
+      "code": "A",
+      "insidePlaza": true,
+      "classicXZ": [
+        1434.38082,
+        5522.52913
+      ],
+      "groundClear5pts": [
+        1.65,
+        1.49316,
+        1.3404,
+        1.1702,
+        1
+      ],
+      "eye": [
+        5053.98343,
+        9.30545,
+        4790.85208
+      ],
+      "target": [
+        5080.68258,
+        6.80545,
+        4819.67472
+      ],
+      "FOV": 53,
+      "eyeSideM": -3.29954,
+      "distance": 39.368,
+      "lookBearing": 137.19026,
+      "tablePx": [
+        524.50108,
+        165.16307
+      ],
+      "tableFrustum": true,
+      "tableRays": [
+        20,
+        20
+      ],
+      "tableScreenMaxY": -0.42468,
+      "tableScreenMinY": -0.79171,
+      "fenceScreenMaxY": -0.36416,
+      "fenceScreenMinY": -0.9694
+    },
+    {
+      "viewer": "territorial",
+      "layout": "wide",
+      "code": "B",
+      "insidePlaza": true,
+      "classicXZ": [
+        1433.51707,
+        5521.55736
+      ],
+      "groundClear5pts": [
+        1.65,
+        1.42892,
+        1.28835,
+        1.15023,
+        1
+      ],
+      "eye": [
+        5053.0884,
+        9.43009,
+        4789.90947
+      ],
+      "target": [
+        5080.68258,
+        6.43009,
+        4819.67472
+      ],
+      "FOV": 57,
+      "eyeSideM": -4.59923,
+      "distance": 40.69901,
+      "lookBearing": 137.16762,
+      "tablePx": [
+        333.32604,
+        97.32468
+      ],
+      "tableFrustum": true,
+      "tableRays": [
+        20,
+        20
+      ],
+      "tableScreenMaxY": -0.28576,
+      "tableScreenMinY": -0.50204,
+      "fenceScreenMaxY": -0.26371,
+      "fenceScreenMinY": -0.63566
+    },
+    {
+      "viewer": "territorial",
+      "layout": "wide",
+      "code": "C",
+      "insidePlaza": true,
+      "classicXZ": [
+        1432.79146,
+        5520.73057
+      ],
+      "groundClear5pts": [
+        1.65,
+        1.39282,
+        1.21765,
+        1.1224,
+        1
+      ],
+      "eye": [
+        5052.33619,
+        9.49226,
+        4789.10721
+      ],
+      "target": [
+        5082.03681,
+        5.99226,
+        4821.14563
+      ],
+      "FOV": 58,
+      "eyeSideM": -5.69894,
+      "distance": 43.82736,
+      "lookBearing": 137.16852,
+      "tablePx": [
+        259.31916,
+        71.80174
+      ],
+      "tableFrustum": true,
+      "tableRays": [
+        20,
+        20
+      ],
+      "tableScreenMaxY": -0.21336,
+      "tableScreenMinY": -0.37292,
+      "fenceScreenMaxY": -0.20782,
+      "fenceScreenMinY": -0.48554
+    },
+    {
+      "viewer": "territorial",
+      "layout": "phone",
+      "code": "A",
+      "insidePlaza": true,
+      "classicXZ": [
+        1434.38082,
+        5522.52913
+      ],
+      "groundClear5pts": [
+        1.65,
+        1.49316,
+        1.3404,
+        1.1702,
+        1
+      ],
+      "eye": [
+        5053.98343,
+        9.30545,
+        4790.85208
+      ],
+      "target": [
+        5080.68258,
+        6.80545,
+        4819.67472
+      ],
+      "FOV": 53,
+      "eyeSideM": -3.29954,
+      "distance": 39.368,
+      "lookBearing": 137.19026,
+      "tablePx": [
+        491.86546,
+        154.88626
+      ],
+      "tableFrustum": false,
+      "tableRays": [
+        20,
+        20
+      ],
+      "tableScreenMaxY": -0.42468,
+      "tableScreenMinY": -0.79171,
+      "fenceScreenMaxY": -0.36416,
+      "fenceScreenMinY": -0.9694
+    },
+    {
+      "viewer": "territorial",
+      "layout": "phone",
+      "code": "B",
+      "insidePlaza": true,
+      "classicXZ": [
+        1433.51707,
+        5521.55736
+      ],
+      "groundClear5pts": [
+        1.65,
+        1.42892,
+        1.28835,
+        1.15023,
+        1
+      ],
+      "eye": [
+        5053.0884,
+        9.43009,
+        4789.90947
+      ],
+      "target": [
+        5080.68258,
+        6.43009,
+        4819.67472
+      ],
+      "FOV": 57,
+      "eyeSideM": -4.59923,
+      "distance": 40.69901,
+      "lookBearing": 137.16762,
+      "tablePx": [
+        312.58575,
+        91.26892
+      ],
+      "tableFrustum": true,
+      "tableRays": [
+        20,
+        20
+      ],
+      "tableScreenMaxY": -0.28576,
+      "tableScreenMinY": -0.50204,
+      "fenceScreenMaxY": -0.26371,
+      "fenceScreenMinY": -0.63566
+    },
+    {
+      "viewer": "territorial",
+      "layout": "phone",
+      "code": "C",
+      "insidePlaza": true,
+      "classicXZ": [
+        1432.79146,
+        5520.73057
+      ],
+      "groundClear5pts": [
+        1.65,
+        1.39282,
+        1.21765,
+        1.1224,
+        1
+      ],
+      "eye": [
+        5052.33619,
+        9.49226,
+        4789.10721
+      ],
+      "target": [
+        5082.03681,
+        5.99226,
+        4821.14563
+      ],
+      "FOV": 58,
+      "eyeSideM": -5.69894,
+      "distance": 43.82736,
+      "lookBearing": 137.16852,
+      "tablePx": [
+        243.18374,
+        67.33408
+      ],
+      "tableFrustum": true,
+      "tableRays": [
+        20,
+        20
+      ],
+      "tableScreenMaxY": -0.21336,
+      "tableScreenMinY": -0.37292,
+      "fenceScreenMaxY": -0.20782,
+      "fenceScreenMinY": -0.48554
+    }
+  ]
+}
