@@ -1,0 +1,306 @@
+{
+  "revisionBefore": "ee83f42cb8658c5a8d9329aabaaf9dea61c1f9ea",
+  "reference": "La referencia A/B también lleva la actualización de máscara. Sólo el candidato muestra las tres campanas actuales.",
+  "cases": [
+    {
+      "tag": "atlas-base",
+      "ok": true,
+      "steps": [
+        {
+          "expectedEra": "current",
+          "lux": "day",
+          "view": 0,
+          "matches": [
+            {
+              "tri": 158,
+              "xyz": [
+                3458.669921875,
+                73.74600219726562,
+                -481.2699890136719
+              ]
+            }
+          ],
+          "blockByReplace": false,
+          "tileLive": true,
+          "stop": "teatro-basilicas",
+          "sha256": "87bbfbe0ae277d29fddc4cc07a03d518e16ec167e971bd0f4495910818fc1f4f"
+        },
+        {
+          "expectedEra": "current",
+          "lux": "dusk",
+          "view": 1,
+          "matches": [
+            {
+              "tri": 158,
+              "xyz": [
+                3458.669921875,
+                73.74600219726562,
+                -481.2699890136719
+              ]
+            }
+          ],
+          "blockByReplace": false,
+          "tileLive": true,
+          "stop": "teatro-basilicas",
+          "sha256": "7847f08762494eff71f00f979b42c0b211c99cf6856a3ce4260fe43743237222"
+        },
+        {
+          "expectedEra": "historical",
+          "lux": "day",
+          "view": 0,
+          "matches": [],
+          "blockByReplace": true,
+          "tileLive": true,
+          "stop": null,
+          "sha256": null
+        },
+        {
+          "expectedEra": "current",
+          "lux": "day",
+          "view": 0,
+          "matches": [
+            {
+              "tri": 158,
+              "xyz": [
+                3458.669921875,
+                73.74600219726562,
+                -481.2699890136719
+              ]
+            }
+          ],
+          "blockByReplace": false,
+          "tileLive": true,
+          "stop": "teatro-basilicas",
+          "sha256": null
+        }
+      ],
+      "missing": [],
+      "errors": []
+    },
+    {
+      "tag": "atlas-test",
+      "ok": true,
+      "steps": [
+        {
+          "expectedEra": "current",
+          "lux": "day",
+          "view": 0,
+          "matches": [
+            {
+              "tri": 1008,
+              "xyz": [
+                3458.669921875,
+                73.74600219726562,
+                -481.2699890136719
+              ]
+            }
+          ],
+          "blockByReplace": false,
+          "tileLive": true,
+          "stop": "teatro-basilicas",
+          "sha256": "71963225a7bcc36c6f1f738337e20936ed2d3e08b077567140fe01f37a5a8d13"
+        },
+        {
+          "expectedEra": "current",
+          "lux": "dusk",
+          "view": 1,
+          "matches": [
+            {
+              "tri": 1008,
+              "xyz": [
+                3458.669921875,
+                73.74600219726562,
+                -481.2699890136719
+              ]
+            }
+          ],
+          "blockByReplace": false,
+          "tileLive": true,
+          "stop": "teatro-basilicas",
+          "sha256": "32510bdd09c766dbc30401c69641fa26c2aef4f32720f2d3e20e72b8df5fc18a"
+        },
+        {
+          "expectedEra": "historical",
+          "lux": "day",
+          "view": 0,
+          "matches": [],
+          "blockByReplace": true,
+          "tileLive": true,
+          "stop": null,
+          "sha256": null
+        },
+        {
+          "expectedEra": "current",
+          "lux": "day",
+          "view": 0,
+          "matches": [
+            {
+              "tri": 1008,
+              "xyz": [
+                3458.669921875,
+                73.74600219726562,
+                -481.2699890136719
+              ]
+            }
+          ],
+          "blockByReplace": false,
+          "tileLive": true,
+          "stop": "teatro-basilicas",
+          "sha256": null
+        }
+      ],
+      "missing": [],
+      "errors": []
+    },
+    {
+      "tag": "sim-base",
+      "ok": true,
+      "steps": [
+        {
+          "expectedEra": "current",
+          "lux": "day",
+          "view": 0,
+          "matches": [
+            {
+              "tri": 158,
+              "xyz": [
+                3458.669921875,
+                73.74600219726562,
+                -481.2699890136719
+              ]
+            }
+          ],
+          "blockByReplace": false,
+          "tileLive": true,
+          "stop": "teatro-basilicas",
+          "sha256": "090ac7440d347f43f5c783827759a71e5b221a5efb27e08331e73098e28775b7"
+        },
+        {
+          "expectedEra": "current",
+          "lux": "dusk",
+          "view": 1,
+          "matches": [
+            {
+              "tri": 158,
+              "xyz": [
+                3458.669921875,
+                73.74600219726562,
+                -481.2699890136719
+              ]
+            }
+          ],
+          "blockByReplace": false,
+          "tileLive": true,
+          "stop": "teatro-basilicas",
+          "sha256": "d445f038adde7f1e38d5b8b121a19619618fb0c6228eed5e5eedee3cb972f7ff"
+        },
+        {
+          "expectedEra": "historical",
+          "lux": "day",
+          "view": 0,
+          "matches": [],
+          "blockByReplace": true,
+          "tileLive": true,
+          "stop": null,
+          "sha256": null
+        },
+        {
+          "expectedEra": "current",
+          "lux": "day",
+          "view": 0,
+          "matches": [
+            {
+              "tri": 158,
+              "xyz": [
+                3458.669921875,
+                73.74600219726562,
+                -481.2699890136719
+              ]
+            }
+          ],
+          "blockByReplace": false,
+          "tileLive": true,
+          "stop": "teatro-basilicas",
+          "sha256": null
+        }
+      ],
+      "missing": [],
+      "errors": []
+    },
+    {
+      "tag": "sim-test",
+      "ok": true,
+      "steps": [
+        {
+          "expectedEra": "current",
+          "lux": "day",
+          "view": 0,
+          "matches": [
+            {
+              "tri": 1008,
+              "xyz": [
+                3458.669921875,
+                73.74600219726562,
+                -481.2699890136719
+              ]
+            }
+          ],
+          "blockByReplace": false,
+          "tileLive": true,
+          "stop": "teatro-basilicas",
+          "sha256": "d5c61b2fb4933d54f06838d648342206f4cc6b9ea8afe1e11f456f04c4500e2c"
+        },
+        {
+          "expectedEra": "current",
+          "lux": "dusk",
+          "view": 1,
+          "matches": [
+            {
+              "tri": 1008,
+              "xyz": [
+                3458.669921875,
+                73.74600219726562,
+                -481.2699890136719
+              ]
+            }
+          ],
+          "blockByReplace": false,
+          "tileLive": true,
+          "stop": "teatro-basilicas",
+          "sha256": "212de546104ce048f433f672a3e1f67eef33fa55c0fcc331c520dedf5e991f30"
+        },
+        {
+          "expectedEra": "historical",
+          "lux": "day",
+          "view": 0,
+          "matches": [],
+          "blockByReplace": true,
+          "tileLive": true,
+          "stop": null,
+          "sha256": null
+        },
+        {
+          "expectedEra": "current",
+          "lux": "day",
+          "view": 0,
+          "matches": [
+            {
+              "tri": 1008,
+              "xyz": [
+                3458.669921875,
+                73.74600219726562,
+                -481.2699890136719
+              ]
+            }
+          ],
+          "blockByReplace": false,
+          "tileLive": true,
+          "stop": "teatro-basilicas",
+          "sha256": null
+        }
+      ],
+      "missing": [],
+      "errors": []
+    }
+  ]
+}

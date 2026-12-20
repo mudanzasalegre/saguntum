@@ -253,7 +253,10 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       stream.update(x,z,alt>1800?0:[620,1050,1500][budget],alt>1800?0:[6,12,20][budget],hint);graph(x,z);
       streets.visible=flags.streets;green.visible=flags.land;
       const visit=heritage?.stats.visit;
-      const key=(heritage?.group.visible?'on/':'off/')+(heritage?.stats.loaded||[]).join(',')+'/'+(visit?.place||'')+'/'+(visit?.stop||'')+'/'+(visit?.mode||'');
+      // Theatre history changes the context cut even when the loaded visit key
+      // is unchanged. Refresh packed furniture on both sides of that switch.
+      const theatreCut=heritage?.stats.theatreEra==='historical';
+      const key=(heritage?.group.visible?'on/':'off/')+(heritage?.stats.loaded||[]).join(',')+'/'+(visit?.place||'')+'/'+(visit?.stop||'')+'/'+(visit?.mode||'')+(theatreCut?'/theatre-pre-1990':'');
       const contact=getPathContact?.()??null;
       const coveredWest=hasDetailedCastleWalks();
       for(const tile of stream.live.values()){
