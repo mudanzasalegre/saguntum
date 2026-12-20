@@ -43,6 +43,7 @@ import {CRIST_REI_CONTACTS,cristReiContactWeight,drapeCristReiContact} from './s
 import {GILET_CONTACT_ANCHOR,giletContactWeight,drapeGiletContact,giletJunctionWeight,drapeGiletJunction} from './sagunto-gilet-contact.js';
 import {applyContextFinish} from './heritage-context-finish.js';
 import * as THREE from 'three';
+import {shelterFor,shelterFrame} from './marjal-shelters.js';
 import {plantAtlas} from './planted-grove.js';
 import {roofCourse} from './roof-finish.js';
 import {saguntoPart,drawSaguntoRoof,detailsOnEdge,saguntoJoineryMaterial} from './sagunto-fachadas.js';
@@ -246,8 +247,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
   const buildingGrid=new SpatialGrid(),roadGrid=new SpatialGrid();
   const wallBuffer=buffers(),contextWallBuffer=buffers(),roofBuffer=buffers(),flatRoofBuffer=buffers(),windowBuffer=buffers(),trimBuffer=buffers();
   roofBuffer.repeat=2.6;flatRoofBuffer.repeat=2;
-  const reserve=()=>({walls:buffers(128),roof:buffers(128),trim:buffers(128)});
-  const era=marjalEraReserve&&data.title==='Marjal dels Moros'?reserve():null,senillar=era?reserve():null;
+  const shelters=marjalEraReserve&&data.title==='Marjal dels Moros'?new Map():null;
   const brickWalls=buffers(),joinery=buffers(),cavallersWalls=buffers(),surveyedFronts=buffers(),santaAnnaFronts=buffers(),cristReiFronts=buffers(),giletFronts=buffers(),sector21Fronts=buffers(),escolaSolar=buffers();
   const balconyLimit=typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matches?420:2400;
   const fabricStats={parts:0,years:0,streetEdges:0,sharedEdges:0,courtEdges:0,openings:0,portals:0,balconies:0,lidarRoofProfiles:0,interpretedPitches:0};
@@ -309,9 +309,17 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
     else measuredHeights++;
     h=Math.min(data.title?75:42,Math.max(2.5,h));
     if(b.kind==='ruins')h=2.5;
-    // Preserve the independently toggled l’Era placeholder. Every other
-    // regional building passes the same exclusions, ground and water checks.
-    if(regionalBuildings&&!(era&&String(b.id)==='1134646161')){
+    // Resolve these mapped canopies before the regional height estimator.
+    const hut=shelters&&!holes.length&&shelterFor(b,p,surface);
+    if(hut){
+      const shape=buffers(256);
+      shelterFrame(p,hut,terrainHeightAt||heightAt,
+        (a,b,c,tint)=>tri(shape,a,b,c,color(tint)),(a,b,c,d,tint)=>quad(shape,a,b,c,d,color(tint)));
+      shelters.set(hut.key,{shape,name:hut.name});
+      buildingGrid.add(box,{p},7);buildingCount++;outlines.add(b.id);
+      continue;
+    }
+    if(regionalBuildings){
       const high=terrainHeightAt?Math.max(...p.map(v=>terrainHeightAt(v.x,v.z))):ground.at(-1);
       if(regionalBuildings.add(b,rings,base,high,h,box)){
         buildingGrid.add(box,{p},7);buildingCount++;outlines.add(b.id);
@@ -349,11 +357,6 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
     }
     buildingGrid.add(box,{p},7);buildingCount++;outlines.add(b.id);
     const relief=part&&saguntoRelief?.record(part,rings,box,base,roofY,shapedRoof?.at,heightAt);
-    // Isolate the exact mapped roof proxies only after indexing their physical outlines.
-    const proxy=era&&b.kind==='roof'&&rings.length===1&&surface<22&&textureFacade&&!part&&!gabled&&!shapedRoof&&
-      localRoof===null&&documentedRoof===undefined&&b.roofColor&&!roofRed;
-    const marjalLot=!proxy?null:String(b.id)==='1134646161'&&p.length===4?era:
-      String(b.id)==='1134646146'&&p.length===5&&b.tags?.building==='roof'&&b.tags.layer==='1'?senillar:null;
     for(const ring of rings){
      const ringSign=ring===p?sign:-Math.sign(area(ring));
      const faceQuad=saguntoFabric&&ringSign>0?outwardQuad:quad;
@@ -430,7 +433,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
         continue;
       }
       const [topA,topC]=plane?[plane.at([a.x,a.z]),plane.at([c.x,c.z])]:[roofY,roofY];
-      faceQuad(marjalLot?marjalLot.walls:textureFacade?contextWallBuffer:wallBuffer,[a.x,bottomA,a.z],[c.x,bottomC,c.z],[c.x,topC,c.z],[a.x,topA,a.z],wallColor,textureFacade?[0,(bottomA-base)/12,l/12,(bottomC-base)/12,l/12,(topC-base)/12,0,(topA-base)/12]:[0,0,l/3,0,l/3,h/3,0,h/3]);
+      faceQuad(textureFacade?contextWallBuffer:wallBuffer,[a.x,bottomA,a.z],[c.x,bottomC,c.z],[c.x,topC,c.z],[a.x,topA,a.z],wallColor,textureFacade?[0,(bottomA-base)/12,l/12,(bottomC-base)/12,l/12,(topC-base)/12,0,(topA-base)/12]:[0,0,l/3,0,l/3,h/3,0,h/3]);
       if(drawnCrist||drawnGilet||drawnCasa)continue;
       // Small, deep window openings add scale without separate meshes.
       if(detailed(cx,cz)&&surface<3000&&l>4&&l<90&&h>=5) {
@@ -481,7 +484,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
       tri(wallBuffer,[b.x,roofY,b.z],[c.x,roofY,c.z],rb,facade);
     } else {
 
-      const isTile=surface<900&&(b.roofColor?roofRed:rand()>.55), buffer=marjalLot?marjalLot.roof:isTile?roofBuffer:flatRoofBuffer;
+      const isTile=surface<900&&(b.roofColor?roofRed:rand()>.55), buffer=isTile?roofBuffer:flatRoofBuffer;
       const rc=b.roofColor?roof:isTile?roof:facade.clone().multiplyScalar(.84+rand()*.10);
       const emitCover=([outline,...voids])=>{
         const triangles=THREE.ShapeUtils.triangulateShape(outline.map(v=>new THREE.Vector2(v.x,-v.z)),voids.map(r=>r.map(v=>new THREE.Vector2(v.x,-v.z)))),allPoints=[outline,...voids].flat();
@@ -499,7 +502,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
       else emitCover(rings);
       // A low stone parapet turns flat footprints into Mediterranean roof terraces.
       if(localRoof===null&&documentedRoof===undefined&&!isTile&&surface<1800)for(const ring of rings)for(let i=0;i<ring.length;i++){
-        const a=ring[i],b=ring[(i+1)%ring.length];quad(marjalLot?marjalLot.trim:trimBuffer,[a.x,roofY,a.z],[b.x,roofY,b.z],[b.x,roofY+.4,b.z],[a.x,roofY+.4,a.z],facade.clone().multiplyScalar(1.03));
+        const a=ring[i],b=ring[(i+1)%ring.length];quad(trimBuffer,[a.x,roofY,a.z],[b.x,roofY,b.z],[b.x,roofY+.4,b.z],[a.x,roofY+.4,a.z],facade.clone().multiplyScalar(1.03));
       }
     }
   }
@@ -508,24 +511,18 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
   const contextWallMat=new THREE.MeshStandardMaterial({vertexColors:true,map:contextFacadeTexture(),roughness:.92,side:THREE.DoubleSide});
   const tileMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.98,side:THREE.DoubleSide});
   const windowMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.66,side:THREE.DoubleSide});
-  const contextFinish=new Map(),reserveMaterials=era?.walls.p.length||senillar?.walls.p.length?new Map():null;
+  const contextFinish=new Map();
   for(const [b,m,n] of [[wallBuffer,wallMat,'Fachadas'],[contextWallBuffer,contextWallMat,'Fachadas de contexto · vanos interpretativos'],[roofBuffer,tileMat,'Tejados de terracota'],[flatRoofBuffer,wallMat,'Azoteas'],[windowBuffer,windowMat,'Ventanas'],[trimBuffer,wallMat,'Cornisas']])if(b.p.length){
     const mesh=meshFrom(b,m,n);if(b===roofBuffer||b===flatRoofBuffer){mesh.userData.saguntoRoof=true;mesh.userData.roofCourse=b.repeat;}
-    applyContextFinish(mesh,contextFinish,undefined,true);reserveMaterials?.set(n,mesh.material);buildings.add(mesh);
+    applyContextFinish(mesh,contextFinish,undefined,true);buildings.add(mesh);
   }
-  function fallbackReserve(lot,name){
-    if(!lot?.walls.p.length)return null;
-    const reserve=new THREE.Group();reserve.name=name;
-    for(const [b,m,n] of [[lot.walls,contextWallMat,'Fachadas de contexto · vanos interpretativos'],[lot.roof,wallMat,'Azoteas'],[lot.trim,wallMat,'Cornisas']])if(b.p.length){
-      const mesh=meshFrom(b,m,n);if(b===lot.roof)mesh.userData.saguntoRoof=true;
-      applyContextFinish(mesh,contextFinish,undefined,true);
-      const shared=reserveMaterials?.get(n);if(shared&&mesh.material!==shared){if(mesh.material!==m)mesh.material.dispose();mesh.material=shared;}
-      reserve.add(mesh);
-    }
-    buildings.add(reserve);return reserve;
+  function fallbackReserve(key){
+    const shed=shelters?.get(key);
+    if(!shed)return null;
+    const mesh=meshFrom(shed.shape,wallMat,shed.name+' · reserva urbana');
+    buildings.add(mesh);return mesh;
   }
-  const eraFallback=fallbackReserve(era,"Observatori de l’Era · reserva urbana"),
-    senillarFallback=fallbackReserve(senillar,'Observatori del Senillar · reserva urbana');
+  const eraFallback=fallbackReserve('era'),senillarFallback=fallbackReserve('senillar'),fotgesFallback=fallbackReserve('fotges');
   if(brickWalls.p.length){
     const mesh=meshFrom(brickWalls,wallMat,'Caserío · fábrica · brick');
     applyContextFinish(mesh,contextFinish,undefined,true);buildings.add(mesh);
@@ -802,5 +799,5 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
     !roadGrid.get(x,z).some(s=>distanceSegment(x,z,s.a,s.b)<Math.max(.7,s.margin-1.6)),
     terrainHeightAt||heightAt);
   group.userData={source:data.buildingFootprintProvenance?'Edificación derivada de Dirección General del Catastro · calles © OpenStreetMap contributors':'© OpenStreetMap contributors · ODbL',description:'Plantas y trazados cartográficos; cubiertas, alturas no registradas y vegetación interpretativas.'};
-  return {group,buildings,roads,vegetation,avenues,eraFallback,senillarFallback,updateFacades,updateCanopy,castellMountHeight:castellMountTriangles.length?castellMountSampler(castellMountTriangles):null};
+  return {group,buildings,roads,vegetation,avenues,eraFallback,senillarFallback,fotgesFallback,updateFacades,updateCanopy,castellMountHeight:castellMountTriangles.length?castellMountSampler(castellMountTriangles):null};
 }

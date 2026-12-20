@@ -44,7 +44,7 @@ const registeredScenes=atlasRegisteredScenes();
 import {registerCoastHeritage,createCoastHeritage,coastEvidence,coastShape,coastMeshOptions,inCoastBounds,coastalPeriods,applyCoastContextRoads} from './coast.js';
 import {createCoastEnvironment,createWaterMask} from './coast-environment.js';
 import {registerLandscapes,createLandscapeHeritage,landscapeEvidence,landscapeRegions,isLandscape,inLandscapeBounds,landscapeRoadExclusions} from './landscapes.js';
-import {eraVisualClaim,senillarVisualClaim} from './territory-marjal-era-claim.js';
+import {eraVisualClaim,senillarVisualClaim,fotgesVisualClaim} from './territory-marjal-era-claim.js';
 import {createLandscapeWaterMask,createLandscapeEnvironment} from './landscape-environment.js';
 import {registerPortHeritage,createPortHeritage,industrialEvidence,portShape,portMeshOptions,inPortBounds} from './port.js';
 import {REFECTORIO_STOP,refectorioMark,refectorioMarkView} from './castle-refectorio-view.js';
@@ -464,6 +464,7 @@ function applyRegionVisibility(){
  const marjal=landscapes.marjal,marjalModel=marjal?.heritage?.sites?.['marjal-moros']?.group;
  if(marjal?.city?.eraFallback)marjal.city.eraFallback.visible=!eraVisualClaim(marjalModel);
  if(marjal?.city?.senillarFallback)marjal.city.senillarFallback.visible=!senillarVisualClaim(marjalModel);
+ if(marjal?.city?.fotgesFallback)marjal.city.fotgesFallback.visible=!fotgesVisualClaim(marjalModel);
  if(renderer)renderer.shadowMap.needsUpdate=true;
 }
 function setRegion(region){
