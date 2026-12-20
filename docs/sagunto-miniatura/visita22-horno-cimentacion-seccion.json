@@ -1,0 +1,143 @@
+{
+  "base": "f6d526e84d656349cc7913d23eca7fd20847e122",
+  "modelPlanHash": "6ce097cc076969c315d5e5fba88024c0f8363add51bac864d538a8158b39ccb7",
+  "rasterHash": "95f3b08944a5ea35a88f2173c9b5c7469c141a5fcd2d440fe64b5ee8264ab534",
+  "runtimeProof": {
+    "dist/js/horno.js": "cb457603e50f83c32b1329c6f2592e137986fe510b805dc3254515638c40e5b8",
+    "dist/js/territory-heritage-worker.js": "1c12b996a22fd625970af08e58838730439e141b5b3b6efca892c69daa9f60ff"
+  },
+  "bands": [
+    {
+      "y_band": [
+        3630,
+        3710
+      ],
+      "x_edges": [
+        1121,
+        2586
+      ],
+      "width_px": 1465,
+      "sum_black_control": [
+        0,
+        0
+      ]
+    },
+    {
+      "y_band": [
+        3553,
+        3590
+      ],
+      "x_edges": [
+        1445,
+        2262
+      ],
+      "width_px": 817,
+      "sum_black_control": [
+        0,
+        1040
+      ]
+    },
+    {
+      "y_band": [
+        3507,
+        3525
+      ],
+      "x_edges": [
+        1534,
+        2168
+      ],
+      "width_px": 634,
+      "sum_black_control": [
+        0,
+        0
+      ]
+    },
+    {
+      "y_band": [
+        3463,
+        3493
+      ],
+      "x_edges": [
+        1637,
+        2070
+      ],
+      "width_px": 433,
+      "sum_black_control": [
+        0,
+        0
+      ]
+    }
+  ],
+  "verticalPixels": [
+    3731,
+    3604,
+    3542,
+    3503,
+    3461
+  ],
+  "modelFoundation": [
+    {
+      "bottom": -3.95,
+      "top": -1.85,
+      "radius": 15.5
+    },
+    {
+      "bottom": -1.85,
+      "top": -0.55,
+      "radius": 12
+    },
+    {
+      "bottom": -0.55,
+      "top": 0.6,
+      "radius": 8.7
+    },
+    {
+      "bottom": 0.6,
+      "top": 1.65,
+      "radius": 5.5
+    }
+  ],
+  "projectWidthRatios": [
+    1.0,
+    0.557679180887372,
+    0.4327645051194539,
+    0.2955631399317406
+  ],
+  "modelWidthRatios": [
+    1.0,
+    0.7741935483870968,
+    0.5612903225806452,
+    0.3548387096774194
+  ],
+  "projectHeightRatios": [
+    0.4703703703703704,
+    0.22962962962962963,
+    0.14444444444444443,
+    0.15555555555555556
+  ],
+  "modelHeightRatios": [
+    0.37500000000000006,
+    0.23214285714285718,
+    0.20535714285714285,
+    0.18749999999999997
+  ],
+  "nonMetrologicIllustrationIf31M": [
+    [
+      31.0,
+      31.0
+    ],
+    [
+      17.29,
+      24.0
+    ],
+    [
+      13.42,
+      17.4
+    ],
+    [
+      9.16,
+      11.0
+    ]
+  ],
+  "limits": "Project proportions only. Hatching and retained/added concrete not resolved. No direct physical diameter/height or access decision."
+}
