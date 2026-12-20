@@ -2,8 +2,9 @@
   "schemaVersion": 1,
   "id": "castle",
   "title": "Castillo de Sagunto",
-  "subtitle": "Siete recintos. Más de dos mil años de historia.",
-  "introduction": "El recorrido virtual del Castillo comienza con una vista de conjunto y continúa con 24 paradas por sus siete plazas. Desde las terrazas y aljibes de Almenara, el recorrido alcanza la plaza de San Fernando. Allí puedes explorar el Antiquarium y acercarte a las inscripciones que conservan los nombres de algunos habitantes de Sagunto.",
+  "subtitle": "Siete plazas del recorrido. Más de dos mil años de historia.",
+  "regionsLabel": "plazas",
+  "introduction": "El recorrido virtual del Castillo comienza con una vista de conjunto y continúa con 24 paradas por siete plazas del castillo. Desde las terrazas y aljibes de Almenara, el recorrido alcanza la plaza de San Fernando. Allí puedes explorar el Antiquarium y acercarte a las inscripciones que conservan los nombres de algunos habitantes de Sagunto.",
   "researchDate": "2026-11-30",
   "regions": [
     {
@@ -208,9 +209,10 @@
           "confidence": "documented"
         },
         {
-          "text": "Los siete recintos actuales organizan la visita; sus límites no reproducen íntegramente la ciudad ibérica ni la romana.",
+          "text": "La visita se organiza en siete plazas. El Plan Director también distingue Els Tres Castellets, un recinto vecino de la Conejera cuyo cierre no se conservaba completo. Sus restos se explican en la galería de la Conejera.",
           "sourceIds": [
-            "mapa-castell"
+            "mapa-castell",
+            "plan-director-2000"
           ],
           "confidence": "documented"
         },
@@ -3559,6 +3561,11 @@
             "label": "Distinguir Tres Castellets de la Conejera en el plano histórico",
             "url": "https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=63",
             "note": "El Plan Director reproduce el plano de González Simancas e identifica los dos recintos; no mide ni identifica esta abertura concreta."
+          },
+          {
+            "label": "Els Tres Castellets, un recinto distinto · Plan Director",
+            "url": "https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=96",
+            "note": "La hoja 96 distingue Els Tres Castellets de la Conejera e indica que el primero no conservaba el cierre completo. Se estudia desde esta galería, no como una plaza adicional del recorrido virtual."
           },
           {
             "label": "Fotografía del interior de Nueve Pilares · inventario de 2007",
@@ -7000,7 +7007,7 @@
       "type": "plan técnico",
       "year": 2000,
       "accessed": "2026-11-27",
-      "locator": "Documento 1: hojas 75–80, foro; 96–98 y 110–111, Almenara y recintos exteriores; 232–234 y 241, propuestas y objetivos de investigación. La hoja 132 sólo contiene un título; no se presenta como plano examinado. Antiquarium y dependencias de San Fernando en el documento 1, hoja 111, y el documento 3, hoja 14. Cimentaciones excavadas en Estudiantes y San Fernando: documento 2 (P-00026-P/02), hoja 22, p. 176 del PDF, nota 2.",
+      "locator": "Documento 1: hojas 75–80, foro; 95–96, clasificación de ocho ámbitos con Els Tres Castellets separado de la Conejera; 97–98 y 110–111, Almenara y recintos exteriores; 232–234 y 241, propuestas y objetivos de investigación. La hoja 132 sólo contiene un título; no se presenta como plano examinado. Antiquarium y dependencias de San Fernando en el documento 1, hoja 111, y el documento 3, hoja 14. Cimentaciones excavadas en Estudiantes y San Fernando: documento 2 (P-00026-P/02), hoja 22, p. 176 del PDF, nota 2.",
       "note": "Documento histórico fechado en 2000. La fecha informática del PDF no es su fecha de redacción; no representa por sí solo el estado de 2026."
     },
     {
@@ -8425,7 +8432,7 @@
   ],
   "methodology": [
     "La escena es una maqueta interpretativa geolocalizada. Las plantas cartografiadas, las mediciones publicadas y los volúmenes aproximados tienen niveles de precisión diferentes.",
-    "Las siete plazas se usan como referencias de navegación actuales; no equivalen a siete fases históricas ni a siete espacios de una misma época.",
+    "Las siete plazas organizan la visita virtual; no son un inventario de todos los recintos históricos ni equivalen a siete fases constructivas.",
     "Los hechos de cada parada enlazan con fuentes concretas. Documentado indica respaldo explícito; interpretación identifica una propuesta; discutido señala una atribución sin consenso o sin demostración suficiente.",
     "Los colores históricos sólo distinguen componentes identificados. Una plaza o un lienzo de cronología mixta conserva esa condición aunque se seleccione una época.",
     "Las coordenadas de recintos proceden del extracto OSM del proyecto. Los focos de edificios se contrastan con las plantas publicadas; su posición sirve a la navegación, no a mediciones arqueológicas.",
