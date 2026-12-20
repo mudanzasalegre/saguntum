@@ -73,3 +73,17 @@ La [foto del acceso de 2016](https://telagerencia2.wordpress.com/2016/04/06/cent
 Se han estimado los perfiles de las cubiertas a partir de la hoja 0696 del [modelo normalizado de edificios de 2015 del ICV](https://dadesobertes.gva.es/es/dataset/modelo-digital-de-superficies-normalizado-de-edificaciones-mdsne-de-lidar-de-1-metro-de-re-2015) y la distribución de los caminos y el arbolado a partir de la [ortofoto ICV de 2025](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A25830&BBOX=734500%2C4390420%2C734740%2C4390600&WIDTH=960&HEIGHT=720&LAYERS=2025PVAL0015_RGB&STYLES=&FORMAT=image%2Fjpeg). Las medidas de las molduras, los vanos bajos que tapa la vegetación y las especies de los jardines son interpretaciones.
 
 En los dos visores se ocultan las [tres partes catastrales coincidentes](../../../research/test-marjal-ceacv-visual-claim.mjs) únicamente cuando se ve el edificio de detalle. Se mantienen los edificios agrícolas de alrededor y los obstáculos físicos del Simulador. La [prueba de la visita](../../../research/test-marjal-saladar-boardwalk.mjs) comprueba las pendientes de las cubiertas, el vacío del patio, los aleros, el pozo y el paso por el porche.
+
+### Por los caminos de la Marjal
+
+| [El Senillar](https://saguntum-atlas-3d.monmode.chatgpt.site/#marjal-moros/senillar) | [L’Estany](https://saguntum-atlas-3d.monmode.chatgpt.site/#marjal-moros/estany) |
+| --- | --- |
+| ![Torre entre eneas y acceso por la pista](senillar.jpg) | ![Pasarela de madera hacia l’Estany](estany.jpg) |
+| [Les Fotges](https://saguntum-atlas-3d.monmode.chatgpt.site/#marjal-moros/fotges) | [L’Era](https://saguntum-atlas-3d.monmode.chatgpt.site/#marjal-moros/era) |
+| ![Caseta de madera en la franja entre dos caminos](fotges.jpg) | ![Claro junto a la caseta elevada y el borde de la laguna](era.jpg) |
+
+En el [Simulador](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/marjal-moros/senillar) y en el Atlas, 14 trazados de OpenStreetMap suman 8.256 m. Se mantienen los permisos de paso que recoge la red del proyecto. Los anchos de 3,2 m para las pistas y 1,35 m para las sendas, el desgaste y la textura de la grava son aproximados. No indican la apertura actual de los itinerarios.
+
+Se ha contrastado la posición de los claros con la ortofoto del ICV de 2025 en [el Senillar](../../../dist/assets/territory/edificios/marjal-senillar.jpg), [l’Estany](../../../dist/assets/territory/edificios/marjal-estany.jpg), [les Fotges](../../../dist/assets/territory/edificios/marjal-fotges.jpg) y [l’Era](../../../dist/assets/territory/edificios/marjal-era.jpg). La vegetación más densa se concentra donde se distinguen rodales oscuros y bordes de laguna. En el [mirador panorámico](https://saguntum-atlas-3d.monmode.chatgpt.site/#marjal-moros/panoramica) el perímetro cartografiado delimita una sola explanada y la pista se adapta al terreno. En la [prueba del encuentro oriental](../../../research/test-marjal-panoramica-ground.mjs) se comprobaron 1.314 puntos a lo largo y a lo ancho de la pista. Los 70 puntos que antes quedaban bajo el suelo ya se ven.
+
+El Atlas ajusta el borde de las nueve lagunas existentes al contorno de sus [polígonos e islas](../../../research/test-coastal-location.mjs). El [cambio de tono desde la orilla](../../../research/test-marjal-paths.mjs) solo ilustra la presencia de sedimentos. El Simulador conserva su [criterio de representación del agua](../../sagunto-miniatura/paisajes-marjal-inventario-agua.md). Los dos visores mantienen la exclusión de la lámina intermitente.

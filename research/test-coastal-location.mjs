@@ -187,3 +187,39 @@ test('The five Moncofa plots keep six individual fronts on both coordinate grids
   assert.deepEqual(types.sort(),['canal','corner','garage','green','porch','white']);
  }
 });
+
+test('Lagoon edges follow the concave water polygons and exclude all islands without moving the visitor',async ()=>{
+ const {lagoonReaches}=await import('../dist/js/channel-bed.js');
+ const {terrain,mask}=layer('marjal');
+ const reaches=lagoonReaches(mask.surfaces);
+ assert.equal(reaches.length,9);
+ assert(!reaches.some(r=>r.id.includes('14371582')));
+ const samples=[];
+ for(const r of reaches){
+   const source=mask.surfaces.find(s=>s.id===r.id);
+   assert.ok(Math.abs(amount(r)-source.areaM2)<.01,'Keep the islands of '+r.id);
+   for(const p of source.outer)samples.push([p,terrain.meshHeightAt(p.x,p.z)]);
+ }
+ const g=terrain.geometry;
+ function obstructed(){
+   let covered=0;
+   const p=g.attributes.position,index=g.index.array;
+   for(let i=0;i<index.length;i+=3){
+     const a=index[i],b=index[i+1],c=index[i+2];
+     const x=(p.getX(a)+p.getX(b)+p.getX(c))/3,z=(p.getZ(a)+p.getZ(b)+p.getZ(c))/3;
+     const s=mask.surfaceAt(x,z);
+     if(!s||s.kind!=='lagoon')continue;
+     const y=(p.getY(a)+p.getY(b)+p.getY(c))/3;
+     if(y<=s.levelM)continue;
+     covered+=Math.abs((p.getX(b)-p.getX(a))*(p.getZ(c)-p.getZ(a))-(p.getZ(b)-p.getZ(a))*(p.getX(c)-p.getX(a)))*.5;
+   }
+   return covered;
+ }
+ const before=obstructed();
+ const result=channelBed(g,reaches);
+ const after=obstructed();
+ assert.ok(before>800&&after<1,[before,after]);
+ for(const [p,h]of samples)assert.equal(terrain.meshHeightAt(p.x,p.z),h);
+ assert.ok(result.vertices<42000&&result.cut<9500);
+ assert.ok(g.attributes.normal.array.every(Number.isFinite));
+});

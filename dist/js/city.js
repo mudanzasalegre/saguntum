@@ -44,6 +44,9 @@ import {GILET_CONTACT_ANCHOR,giletContactWeight,drapeGiletContact,giletJunctionW
 import {applyContextFinish} from './heritage-context-finish.js';
 import * as THREE from 'three';
 import {fraresReserveHeight} from './territory-marjal-ceacv-claim.js';
+import {panoramaClearing} from './marjal-edges.js';
+import {marshPaths} from './marjal-paths.js';
+import {pavingTexture} from './street-materials.js';
 import {shelterFor,shelterFrame} from './marjal-shelters.js';
 import {plantAtlas} from './planted-grove.js';
 import {roofCourse} from './roof-finish.js';
@@ -634,6 +637,16 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
     }
   }
   const segments=urban?.segments||[],castellMountTriangles=[],palmeraTriangles=[],santJordiMasks=!data.title?santJordiRimPathMasks(project):[];
+  const trails=data.title==='Marjal dels Moros'?marshPaths({T:THREE,roads:data.roads,project,
+    heightAt:terrainHeightAt||heightAt,inside:inBounds,pavingTexture}):null;
+  if(trails){
+    roads.add(trails.mesh);
+    const apron=data.roads.find(r=>r.id==='164648414'&&r.tags?.area==='yes'&&r.kind==='pedestrian'&&r.coordinates?.length===11);
+    if(apron){
+      roads.add(panoramaClearing(apron,project,terrainHeightAt||heightAt));
+      trails.used.add(apron.id);
+    }
+  }
   for(const seg of segments){
     const {a,b,road,width:w}=seg,len=Math.hypot(b.x-a.x,b.z-a.z),mx=(a.x+b.x)/2,mz=(a.z+b.z)/2;
     if(!inBounds(a.x,a.z)||!inBounds(b.x,b.z)||monument(mx,mz,2)||heritage(mx,mz,0))continue;
@@ -655,7 +668,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
       const t=Math.max(0,Math.min(1,(20-Math.hypot(x+292,z-385.5))/7));
       return t*t*(3-2*t);
     };
-    if(replaceRing&&replacesSantsRing(road)){
+    if(trails?.used.has(road.id)||replaceRing&&replacesSantsRing(road)){
       visibleWays.add(road.id);
       roadGrid.add({minX:Math.min(a.x,b.x),maxX:Math.max(a.x,b.x),minZ:Math.min(a.z,b.z),maxZ:Math.max(a.z,b.z)},{a,b,margin:w/2+3.2},w/2+4);
       continue;

@@ -14,6 +14,19 @@ export function project(lon, lat) {
   return {x:east-730000,z:4395000-north};
 }
 
+// Invert the existing forward UTM projector in the metre grid. One local
+// Jacobian per checkout area; a second Newton step makes seam joins sub-cm.
+export function utmToAtlas(x,z){
+ let lon=-.278,lat=39.68;
+ for(let i=0;i<4;i++){
+  const p=project(lon,lat),e=project(lon+.0001,lat),n=project(lon,lat+.0001);
+  const a=e.x-p.x,b=n.x-p.x,c=e.z-p.z,d=n.z-p.z,det=a*d-b*c;
+  lon+=.0001*(d*(x-p.x)-b*(z-p.z))/det;
+  lat+=.0001*(-c*(x-p.x)+a*(z-p.z))/det;
+ }
+ return [lon,lat];
+}
+
 export function insideRing(x,z,ring) {
   let inside = false;
   for (let i=0,j=ring.length-1; i<ring.length; j=i++) {

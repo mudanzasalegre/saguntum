@@ -352,6 +352,10 @@ export async function buildHeritageModel(id,{places,records,area,heightAt,projec
   contextStats={id,paths:module.castleRoadIds?.size||0,mappedBuildings:visit.stats.mappedBuildings,
    pavingAreaM2:Math.round((pavement?.coverage||0)*(pavement?.metres||0)**2)};
  }
+ if(id==='marjal-moros'){
+  const green=(sites[id].vegetationExclusions||[]).map(ring=>maskRing(ring.map(p=>frame.world(p.x,p.z)))).filter(Boolean);
+  if(green.length)claims[0].green=green;
+ }
  if(id==='forum-plaza'){
   // Public paths share one mask and walking sampler, including the lower park
   // deck. Context streets keep their own footprints outside the irregular pit.

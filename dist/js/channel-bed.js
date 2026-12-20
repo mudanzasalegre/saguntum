@@ -22,6 +22,32 @@ export function channelReaches(project){
   return {...bounds(rows.flat()),cells,id,levelM,depthM};
  });
 }
+// Lagoons are concave. Use the same visible polygon and islands as the
+// existing water surface, wrapping only its external edges with bank skirts.
+// No grid change outside the wet polygon or to the physical terrain sampler.
+export function lagoonReaches(surfaces){
+ return surfaces.filter(s=>s.kind==='lagoon').map(({outer,holes,id,levelM,depthM})=>{
+  const rings=[outer,...holes],boundary=new Set(),all=[];
+  const pair=(a,b)=>a<b?a+':'+b:b+':'+a;
+  const paths=rings.map(ring=>{
+   const offset=all.length;
+   return ring.map((p,i)=>{
+    boundary.add(pair(offset+i,offset+(i+1)%ring.length));
+    all.push(p);
+    return new T.Vector2(p.x,p.z);
+   });
+  });
+  const cells=T.ShapeUtils.triangulateShape(paths[0],paths.slice(1)).map(ids=>{
+   const points=ids.map(i=>all[i]);
+   const edges=points.map((a,i)=>{
+    const j=(i+1)%3,b=points[j],dx=b.x-a.x,dz=b.z-a.z,scale=1/Math.hypot(dx,dz);
+    return {side:t=>((t.z-a.z)*dx-(t.x-a.x)*dz)*scale,bank:boundary.has(pair(ids[i],ids[j]))};
+   });
+   return {...bounds(points),points,edges};
+  });
+  return {...bounds(outer),id,levelM,depthM,cells,skipSubmerged:true};
+ });
+}
 function bounds(points){
  const x=points.map(p=>p.x),z=points.map(p=>p.z);
  return {minX:Math.min(...x),maxX:Math.max(...x),minZ:Math.min(...z),maxZ:Math.max(...z)};
@@ -90,6 +116,7 @@ export function channelBed(geometry,reaches){
   let dry=null;
   for(const reach of reaches){
    if(!meets(reach,x,z,X,Z))continue;
+   if(reach.skipSubmerged&&Math.max(xyz[a*3+1],xyz[b*3+1],xyz[c*3+1])<reach.levelM-.002)continue;
    for(const cell of reach.cells){
     if(!meets(cell,x,z,X,Z))continue;
     const prev=dry??[[read(a),read(b),read(c)]],next=[];

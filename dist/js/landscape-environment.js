@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {shallowLagoon} from './marjal-water-edge.js';
 import {waveNormals} from './landscape-ripples.js';
 import {Water} from '../assets/vendor/Water.js';
 
@@ -141,6 +142,7 @@ export function createLandscapeEnvironment({data,project,mask,mobile=false,reduc
       const material=mobile?new THREE.MeshStandardMaterial(options):new THREE.MeshPhysicalMaterial({...options,clearcoat:.85,clearcoatRoughness:.13,ior:1.333});
       mesh=new THREE.Mesh(geometry,material);ordinary.push({mesh,sea:batch.sea});
     }
+    if(data.region==='marjal'&&surface.kind==='lagoon')shallowLagoon(mesh.material,surface,batch.reflect,mobile);
     mesh.name=name+(batch.reflect?' · reflejo planar':' · agua a cota propia');
     mesh.rotation.x=-Math.PI/2;mesh.position.y=surface.levelM;mesh.receiveShadow=true;
     mesh.userData={water:true,landscapeWater:true,surfaceIds:batch.surfaces.map(s=>s.id),levelM:surface.levelM,depthM:surface.depthM,bathymetry:'Interpretative depression for display only; not a hydrographic survey.'};

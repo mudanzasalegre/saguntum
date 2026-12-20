@@ -1,6 +1,6 @@
 // Metric, repeatable finishes for walked and driven surfaces. No photos or
 // network requests. Cache only the small raw arrays. A scene owns its textures.
-import * as T from 'three';
+import * as T from '../assets/vendor/three.core.js';
 const samples=new Map();
 const clamp=x=>Math.min(1,Math.max(0,x));
 const byte=x=>Math.max(0,Math.min(255,Math.round(x)));

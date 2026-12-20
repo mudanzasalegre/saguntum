@@ -1,6 +1,7 @@
 import {makeDosMayoNetworkCut} from './castle-dos-mayo-recorrido.js';
 import {isSantJordiRimPath,santJordiRimPathMasks,santJordiNearMasks,clipSantJordiRimPath} from './castle-sant-jordi-brocles.js';
 import {castellPavingAxes,isCastellPavingRoad,coversCastellPavingCell,castellPavingUV} from './theatre-castell-paving.js';
+import {marshWidth,traceMarshTrail} from './marjal-paths.js';
 import {palePalanciaRamp} from './sagunto-palancia-ramp.js';
 import * as T from 'three';
 import {isMarjalPanoramaApron} from './territory-marjal-panoramica-ground.js';
@@ -140,6 +141,9 @@ export function streetMaterial(){
         }else if(mode==7.){
           float joint=streetBand(abs(fract(lateral/.96)-.5)*.96,.009,aa);
           bed=mix(vec3(.32,.30,.263),grain,.20)*(1.-joint*.37);
+        }else if(mode==11.){
+          float wear=.78+.91*dot(bed,vec3(.22,.70,.08));
+          bed=vec3(.507,.409,.312)*clamp(wear,.68,1.42)*along;
         }else if(mode==10.){
           float variation=.88+.35*dot(bed,vec3(.22,.70,.08));
           bed=mix(bed,vec3(.32,.30,.275)*variation,.82);
@@ -298,6 +302,11 @@ export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigola
   }
   for(const road of data.roads)if(!road.tunnel){
     if(isTheatreInteriorReference(road))continue;
+    const trackWidth=marshWidth(road);
+    if(trackWidth){
+      traceMarshTrail({points:road.points,width:trackWidth,heightAt,pos,idx,uv,profiles,way:road.osm});
+      continue;
+    }
     // This final fragment retraces the exterior ring of the theatre
     // across the surveyed portal. The theatre owns the rebuilt passage;
     // the two other stair fragments and the continuation stay in place.

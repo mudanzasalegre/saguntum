@@ -1252,9 +1252,10 @@ async function buildRegion(region,ids,place){
  const cityData={...land.geo,castlePolygon:region==='palancia'?historicContext.castlePolygon:[],theatrePolygon:region==='palancia'?historicContext.theatrePolygon:[],roads:land.geo.roads.filter(r=>!excludedRoads.has(String(r.osmId||r.id)))};
  land.urban=createUrbanSurface({data:cityData,project,heightAt:land.context?(x,z)=>land.context.surfaceHeight(x,z,ground(x,z)):ground,roadSampleStep:5});
  land.terrain=await createTerrain({data:land.elevation,heightAt:land.urban.groundHeight,renderer,shape:cfg.shape,meshOptions:{core:cfg.core,coreStep:cfg.coreStep,outerStep:cfg.outerStep},photoUrl:`./assets/data/${region}-orthophoto.jpg`});addToRegion(land.terrain.group);
- if(region==='almarda'){
-  const {channelBed,channelReaches}=await import('./channel-bed.js');
-  channelBed(land.terrain.mesh.geometry,channelReaches(project));
+ if(region==='almarda'||region==='marjal'){
+  const {channelBed,channelReaches,lagoonReaches}=await import('./channel-bed.js');
+  const reaches=region==='marjal'?lagoonReaches(land.mask.surfaces):channelReaches(project);
+  channelBed(land.terrain.mesh.geometry,reaches);
  }
  if(land.context){land.context.buildCastle(land.terrain.meshHeightAt);land.context.theatre.userData.visit.bindGround(land.terrain.meshHeightAt);}
  $('loading-status').textContent='Preparando la vegetación y los puntos de observación…';await pause();

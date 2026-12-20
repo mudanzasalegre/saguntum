@@ -9,18 +9,8 @@ export const atlasGeo=(x,z)=>[x/lonScale-.278,39.679-z/111320];
 const regionCorners=b=>[[b.minX,b.minZ],[b.maxX,b.minZ],[b.minX,b.maxZ],[b.maxX,b.maxZ]];
 export function atlasToUtm(x,z){return projectUtm(...atlasGeo(x,z));}
 
-// Invert the existing forward UTM projector in the metre grid. One local
-// Jacobian per checkout area; a second Newton step makes seam joins sub-cm.
-export function utmToAtlas(x,z){
- let lon=-.278,lat=39.68;
- for(let i=0;i<4;i++){
-  const p=projectUtm(lon,lat),e=projectUtm(lon+.0001,lat),n=projectUtm(lon,lat+.0001);
-  const a=e.x-p.x,b=n.x-p.x,c=e.z-p.z,d=n.z-p.z,det=a*d-b*c;
-  lon+=.0001*(d*(x-p.x)-b*(z-p.z))/det;
-  lat+=.0001*(-c*(x-p.x)+a*(z-p.z))/det;
- }
- return [lon,lat];
-}
+import {utmToAtlas} from './territory-coordinates.js';
+export {utmToAtlas};
 const within=([x,z],b)=>x>=b.minX&&x<=b.maxX&&z>=b.minZ&&z<=b.maxZ;
 const geographicIsWithin=(ll,b)=>within([(ll[0]+.278)*lonScale,(39.679-ll[1])*111320],b);
 export function utmBoundsFor(bounds){

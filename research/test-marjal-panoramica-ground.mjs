@@ -37,7 +37,8 @@ assert(!isMarjalPanoramaApron(proxy)&&!isMarjalPanoramaApron(shifted));
 assert.equal(streetAreas([area],grade).index.count,0);
 const before=streetAreas([proxy],grade),shiftedArea=streetAreas([shifted],grade);
 assert(before.index.count>0&&shiftedArea.index.count>0);
-const nativeTrack=streetGeometry({roads:[road]},grade);
+const nativeTrack=streetGeometry({roads:[{...road,osm:199999999,id:'199999999:2'}]},grade);
+const newTrack=streetGeometry({roads:[road]},grade);
 assert(nativeTrack.index.count>0);
 // The renderer uses precisely this regularly sampled top grid before adding
 // skirts. Extract its actual generator (including winding) without a browser.
@@ -56,7 +57,8 @@ const lift=(m,x,z)=>{
  return new T.Raycaster(target,new T.Vector3(0,-1,0),0,16).intersectObject(m).at(0)?.point.y;
 };
 let buried=0,worst=0,underEast=0,lowestEast=0;
-const old=mesh(before),track=mesh(nativeTrack);
+const old=mesh(before),track=mesh(nativeTrack),gravel=mesh(newTrack);
+let underNow=0,lowestNow=Infinity,highestNow=-Infinity,samples=0;
 for(let x=5043.125;x<5069;x+=.25)for(let z=4773.125;z<4798;z+=.25){
  if(!insideRing(x,z,area.rings[0]))continue;
  const oldDelta=lift(old,x,z)-grade(x,z);
@@ -69,9 +71,16 @@ const [a,b]=road.points.slice(5,7),dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)
 for(let d=.125;d<l;d+=.25)for(const o of [-1.4,-1.05,-.7,-.35,0,.35,.7,1.05,1.4]){
  const x=a[0]+d/l*dx+o*nx,z=a[1]+d/l*dz+o*nz,delta=lift(track,x,z)-grade(x,z);
  if(delta<0)underEast++;
+ const h=lift(gravel,x,z)-grade(x,z);
+ assert(Number.isFinite(h),'Patch lost at '+[x,z]);
+ if(h<0)underNow++;
+ lowestNow=Math.min(lowestNow,h);highestNow=Math.max(highestNow,h);samples++;
  lowestEast=Math.min(lowestEast,delta);
 }
 assert(rays.length===4517&&buried===4386&&underEast===70);
+console.log('Pista este',{underNow,lowestNow,highestNow,samples});
+assert.equal(samples,1314);assert.equal(underNow,0);
+assert(lowestNow>.10&&highestNow<.28,'La pista sigue la cota del camino');
 const checks=[];
 for(const div of [150,60,24,6]){
  const g=create(tileX,tileZ,size,size,div);
@@ -107,6 +116,6 @@ const alphas=tex.data.filter((_,i)=>i%4===3);
 assert(alphas.includes(0)&&alphas.includes(255)&&alphas.some(x=>x>20&&x<235));
 const trailHash=createHash('sha256');for(const k of ['position','uv','streetProfile'])trailHash.update(Buffer.from(nativeTrack.attributes[k].array.buffer));
 console.log(JSON.stringify({area:area.id,nativeTerrainM:5,identifiedRays:rays.length,oldBuried:buried,oldWorstBurialM:+(-worst).toFixed(4),
-  eastTrackNotModified:{id:road.id,samplesBelowGround:underEast,maxBurialM:+(-lowestEast).toFixed(4),sourceGeometry:trailHash.digest('hex')},
+  gravelTrack:{samples,underNow,lowestNow,highestNow},eastTrackControl:{id:road.id,samplesBelowGround:underEast,maxBurialM:+(-lowestEast).toFixed(4),sourceGeometry:trailHash.digest('hex')},
   verifiesExactTerrainContact:checks,maskTexture:[tex.width,tex.height],untouchedRoute:true},null,2));
-actual.map.dispose();actual.dispose();material.dispose();before.dispose();shiftedArea.dispose();nativeTrack.dispose();
+actual.map.dispose();actual.dispose();material.dispose();before.dispose();shiftedArea.dispose();nativeTrack.dispose();newTrack.dispose();
