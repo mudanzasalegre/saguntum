@@ -1,0 +1,168 @@
+{
+  "base": "4593f89c0a13fa9726c9fe01f4f188d2f9a0fdcb",
+  "tree": "aa96d7045bca735d07e920a76a1ef3d76c70e792",
+  "objectsCompared": 2790,
+  "sessionType": "WebKit emulado; no Safari físico ni WebGPU",
+  "candidate": {
+    "santa-maria-visit.json": "18745497e29b1018fcaad6c740beda69636db0e30cb726717cc39c198791b821",
+    "pantalan-paseo-visit.json": "4e112d9f2acb3154a9ad8dc60188b1608d2bc05a1e4d2f6002af3bdc9c228d2b"
+  },
+  "sessions": {
+    "sim-webgl2-all": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-naves",
+          "engine": "webgl2",
+          "triangles": 2963517,
+          "newLinks": [
+            "https://avamus.org/wp-content/uploads/2021/03/Cabanilles-033-033-Val-1990-01-a-1990-03-Els-Orgues-de-Santa-Maria-de-Morvedre-Valencia-i-el-mon-musical-de-llurs-voltants.pdf#page=24",
+            "https://avamus.org/wp-content/uploads/2021/03/Cabanilles-033-033-Val-1990-01-a-1990-03-Els-Orgues-de-Santa-Maria-de-Morvedre-Valencia-i-el-mon-musical-de-llurs-voltants.pdf#page=32"
+          ]
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-bovedas",
+          "engine": "webgl2",
+          "triangles": 3456030
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-cinta",
+          "engine": "webgl2",
+          "triangles": 673425,
+          "album": "Vuelo nacional 1982–1986 · Institut Cartogràfic ValenciàReferencia dentro de la serie catalogada como 1985. Se distinguen la continuidad del tablero y la antigua línea de costa, no el estado de cada máquina. El estudio de la Fundació registra cuatro vanos del tramo 1 que el proyecto situaba sobre el mar y que ya quedaban en tierra al redactarse el informe. El vuelo no fecha ese cambio.Ver original · Creative Commons Attribution · Recorte alineado con el eje del Pantalán, con cambio de escala y conversión a WebP."
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "webgl2",
+          "triangles": 987781
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    },
+    "atlas-webgl2-all": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-naves",
+          "engine": "webgl2",
+          "triangles": 1973358,
+          "newLinks": [
+            "https://avamus.org/wp-content/uploads/2021/03/Cabanilles-033-033-Val-1990-01-a-1990-03-Els-Orgues-de-Santa-Maria-de-Morvedre-Valencia-i-el-mon-musical-de-llurs-voltants.pdf#page=24",
+            "https://avamus.org/wp-content/uploads/2021/03/Cabanilles-033-033-Val-1990-01-a-1990-03-Els-Orgues-de-Santa-Maria-de-Morvedre-Valencia-i-el-mon-musical-de-llurs-voltants.pdf#page=32"
+          ]
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-bovedas",
+          "engine": "webgl2",
+          "triangles": 3265478
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-cinta",
+          "engine": "webgl2",
+          "triangles": 324212,
+          "album": "Vuelo nacional 1982–1986 · Institut Cartogràfic ValenciàReferencia dentro de la serie catalogada como 1985. Se distinguen la continuidad del tablero y la antigua línea de costa, no el estado de cada máquina. El estudio de la Fundació registra cuatro vanos del tramo 1 que el proyecto situaba sobre el mar y que ya quedaban en tierra al redactarse el informe. El vuelo no fecha ese cambio.Ver original · Creative Commons Attribution · Recorte alineado con el eje del Pantalán, con cambio de escala y conversión a WebP."
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "webgl2",
+          "triangles": 1425417
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    },
+    "sim-2d-all": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-naves",
+          "engine": "2d",
+          "triangles": null,
+          "newLinks": [
+            "https://avamus.org/wp-content/uploads/2021/03/Cabanilles-033-033-Val-1990-01-a-1990-03-Els-Orgues-de-Santa-Maria-de-Morvedre-Valencia-i-el-mon-musical-de-llurs-voltants.pdf#page=24",
+            "https://avamus.org/wp-content/uploads/2021/03/Cabanilles-033-033-Val-1990-01-a-1990-03-Els-Orgues-de-Santa-Maria-de-Morvedre-Valencia-i-el-mon-musical-de-llurs-voltants.pdf#page=32"
+          ]
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-bovedas",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-cinta",
+          "engine": "2d",
+          "triangles": null,
+          "album": "Vuelo nacional 1982–1986 · Institut Cartogràfic ValenciàReferencia dentro de la serie catalogada como 1985. Se distinguen la continuidad del tablero y la antigua línea de costa, no el estado de cada máquina. El estudio de la Fundació registra cuatro vanos del tramo 1 que el proyecto situaba sobre el mar y que ya quedaban en tierra al redactarse el informe. El vuelo no fecha ese cambio.Ver original · Creative Commons Attribution · Recorte alineado con el eje del Pantalán, con cambio de escala y conversión a WebP."
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "2d",
+          "triangles": null
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    },
+    "atlas-2d-all": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-naves",
+          "engine": "2d",
+          "triangles": null,
+          "newLinks": [
+            "https://avamus.org/wp-content/uploads/2021/03/Cabanilles-033-033-Val-1990-01-a-1990-03-Els-Orgues-de-Santa-Maria-de-Morvedre-Valencia-i-el-mon-musical-de-llurs-voltants.pdf#page=24",
+            "https://avamus.org/wp-content/uploads/2021/03/Cabanilles-033-033-Val-1990-01-a-1990-03-Els-Orgues-de-Santa-Maria-de-Morvedre-Valencia-i-el-mon-musical-de-llurs-voltants.pdf#page=32"
+          ]
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-bovedas",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-cinta",
+          "engine": "2d",
+          "triangles": null,
+          "album": "Vuelo nacional 1982–1986 · Institut Cartogràfic ValenciàReferencia dentro de la serie catalogada como 1985. Se distinguen la continuidad del tablero y la antigua línea de costa, no el estado de cada máquina. El estudio de la Fundació registra cuatro vanos del tramo 1 que el proyecto situaba sobre el mar y que ya quedaban en tierra al redactarse el informe. El vuelo no fecha ese cambio.Ver original · Creative Commons Attribution · Recorte alineado con el eje del Pantalán, con cambio de escala y conversión a WebP."
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "2d",
+          "triangles": null
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    }
+  }
+}

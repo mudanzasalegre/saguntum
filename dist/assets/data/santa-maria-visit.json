@@ -969,17 +969,27 @@
             "sm-interior-photo-east"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "A los pies de la nave, sobre el cancel de la puerta principal, estuvo el órgano perdido en 1936. Los contratos de 1787 distinguen el instrumento de Josep y Agustí Salanova de la caja tallada por Vicent Esteve.",
+          "sourceIds": [
+            "sm-orgue-1787-instrumento",
+            "sm-orgue-1787-caja"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Busca el pasillo central, las dos filas de pilares octogonales y los arcos que dejan pasar la vista a las naves laterales. Puedes abrir Corte para estudiar después la planta. Mira cómo cambia el ritmo del suelo entre el damero y el borde oscuro.",
-      "modelNote": "La vista conserva las cubiertas. El mobiliario sólo proporciona escala y deja libres los pasillos; su cantidad y disposición son esquemáticas. Las alturas secundarias y las posiciones de observación no son un levantamiento métrico. El damero recrea el contraste fotografiado en 2023. Su escala y el límite de la banda son aproximados; no se modifican el suelo, las cotas ni los pasos. El púlpito está documentado en las fotografías, pero aún no se representa en la maqueta. Los ventanales altos de la nave se representan de forma esquemática; la tracería de seis puntas se puede comparar en las dos fotografías enlazadas.",
+      "modelNote": "La vista conserva las cubiertas. El mobiliario sólo proporciona escala y deja libres los pasillos; su cantidad y disposición son esquemáticas. Las alturas secundarias y las posiciones de observación no son un levantamiento métrico. El damero recrea el contraste fotografiado en 2023. Su escala y el límite de la banda son aproximados; no se modifican el suelo, las cotas ni los pasos. El púlpito está documentado en las fotografías, pero aún no se representa en la maqueta. Los ventanales altos de la nave se representan de forma esquemática; la tracería de seis puntas se puede comparar en las dos fotografías enlazadas. La fotografía de 2011 hacia los pies muestra ese muro sin el antiguo órgano; su caja y el cancel histórico no se reconstruyen.",
       "sourceIds": [
         "sm-zaragoza-2000",
         "sm-cabrera-1987",
         "sm-interior-photo-east",
         "sm-interior-photo-west",
         "sm-interior-gomez-2023",
-        "sm-perales-2023"
+        "sm-perales-2023",
+        "sm-orgue-1787-instrumento",
+        "sm-orgue-1787-caja"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1053,6 +1063,16 @@
             "label": "Ver por dentro y por fuera el ventanal alto de la Epístola",
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2024/05/arse_57-107-150.pdf#page=25",
             "note": "Pablo Perales Cabrejas, ARSE 57 (2023), pp. 131–132. Las dos fotografías distinguen las luces apuntadas y la estrella sobre ellas. No aportan un alzado acotado."
+          },
+          {
+            "label": "Leer el contrato del órgano de los hermanos Salanova",
+            "url": "https://avamus.org/wp-content/uploads/2021/03/Cabanilles-033-033-Val-1990-01-a-1990-03-Els-Orgues-de-Santa-Maria-de-Morvedre-Valencia-i-el-mon-musical-de-llurs-voltants.pdf#page=24",
+            "note": "Cabanilles 33 (1990), documento IV; contrato del 9 de julio de 1787 con los hermanos Salanova. El órgano estuvo sobre el cancel de la puerta principal y se perdió en 1936 (PDF pp. 7 y 16)."
+          },
+          {
+            "label": "Leer el contrato de la caja sobre la puerta principal",
+            "url": "https://avamus.org/wp-content/uploads/2021/03/Cabanilles-033-033-Val-1990-01-a-1990-03-Els-Orgues-de-Santa-Maria-de-Morvedre-Valencia-i-el-mon-musical-de-llurs-voltants.pdf#page=32",
+            "note": "Cabanilles 33 (1990), documento VI; contrato del 20 de julio de 1787. El encargo a Esteve toma como referencia la puerta principal y su cancel. No permite fijar cotas ni reproducir la talla."
           }
         ]
       }
@@ -2691,6 +2711,28 @@
       "url": "https://semanasantasagunto.com/wp-content/libros/llibre_2001_opt.pdf#page=1",
       "locator": "Primera página del PDF: reproducción en color. La página 61 impresa reproduce el mismo lienzo en blanco y negro.",
       "note": "Comparación visual con la cabecera actual. No permite medir el interior ni reconstruir el retablo desaparecido."
+    },
+    {
+      "id": "sm-orgue-1787-instrumento",
+      "title": "Contrato del órgano de Santa María de Morvedre (1787)",
+      "author": "Josep Antoni Lluesma i Espanya (transcripción)",
+      "publisher": "Associació Cabanilles d’Amics de l’Orgue · digitalización de AVAMUS",
+      "url": "https://avamus.org/wp-content/uploads/2021/03/Cabanilles-033-033-Val-1990-01-a-1990-03-Els-Orgues-de-Santa-Maria-de-Morvedre-Valencia-i-el-mon-musical-de-llurs-voltants.pdf#page=24",
+      "year": 1990,
+      "type": "transcripción de un protocolo notarial",
+      "locator": "Cabanilles 33, documento IV, PDF pp. 23–30; Arxiu del Regne de València, Protocols 3862, fol. 397r y ss.",
+      "note": "Contrato del 9 de julio de 1787 con Josep y Agustí Salanova. La lectura del estudio (PDF pp. 7 y 16) localiza el instrumento sobre el cancel mayor y recoge su pérdida durante la guerra de 1936."
+    },
+    {
+      "id": "sm-orgue-1787-caja",
+      "title": "Contrato de la caja del órgano junto a la puerta principal (1787)",
+      "author": "Josep Antoni Lluesma i Espanya (transcripción)",
+      "publisher": "Associació Cabanilles d’Amics de l’Orgue · digitalización de AVAMUS",
+      "url": "https://avamus.org/wp-content/uploads/2021/03/Cabanilles-033-033-Val-1990-01-a-1990-03-Els-Orgues-de-Santa-Maria-de-Morvedre-Valencia-i-el-mon-musical-de-llurs-voltants.pdf#page=32",
+      "year": 1990,
+      "type": "transcripción de un protocolo notarial",
+      "locator": "Cabanilles 33, documento VI, PDF pp. 32–34; Arxiu del Regne de València, Protocols 3862, fol. 422r y ss.",
+      "note": "Contrato del 20 de julio de 1787 con Vicent Esteve para la caja. Toma la puerta principal como referencia del cancel; no se aporta la traza a escala para reproducirlo."
     }
   ],
   "methodology": [
