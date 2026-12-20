@@ -1,0 +1,177 @@
+{
+  "base": "fa378a0bbf3b7d71688cdfdbd9f2f31815547b3d",
+  "escenario": "WebKit emulado 375x664, Atlas progresivo y Simulador en WebGL2 y plano",
+  "cpu": {
+    "recipe": "R1373 CHJ only",
+    "base": "cedf4f137d8f782b50a77961fdab43849246dff842ce64c2886abff858067497",
+    "after": "70d4a75d406d87fb0699f9df8a8f1cef65e2da886527eae67792e0519a218403",
+    "byteDelta": 622,
+    "changedStop": [
+      "saladar"
+    ],
+    "unchangedStops": 7,
+    "planProjection": 8,
+    "archivedLinks": 6,
+    "nativePilot": "osm-1134806034-0",
+    "renderedAddedBytes": 596,
+    "immutable": {
+      "assets/data/marjal-water-pilot-style.json": "509b3ef8d2f52a675109f458c833daaf91b65aa0bfd906c4028e3b29dc01362f",
+      "assets/data/marjal-water.json": "1dd0d832ca3c6b23f84bcdb0cdf047c2ed6b57456f79f8521a46234861bacb90",
+      "assets/data/landscape-marjal.json": "a7c84cae30b562ec6a0879559829ad1ccbcc1044ca8b3f5321fae9590f58ad53",
+      "js/territory-marjal-water.js": "e614eb63c4f9e531e9eaf4bfefe39077148b2a6d2eb2d6ca27922fe46cbcdbad",
+      "assets/territory/visit-cameras.json": "0cc18388f1d79db162f457fa22afa413bb723de581ce69df825e72cf94406a55",
+      "assets/territory/visit-stops.json": "e7f8f677e54685b32b5e6254b36aec1d641e71bc6eb1c5aa8615654521ab69c4",
+      "assets/mobile/marjal-moros.json": "0440bc97af624b284bd16ba11905d5739668fa42e39377a45d49c253eb40fca3"
+    }
+  },
+  "pruebas": [
+    {
+      "caso": "atlas-2d-all",
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "marjal-moros",
+          "stop": "pasarela",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "saladar",
+          "engine": "2d",
+          "triangles": null,
+          "verifiedLink": "https://www.chj.es/es-es/medioambiente/planificacionhidrologica/Documents/Plan-Hidrologico-cuenca-2028-2033/EsquemaTemasImportantes/PHJ2833_EpTI_CP_Memoria.pdf#page=60"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "senillar",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "saladar",
+          "engine": "2d",
+          "triangles": null,
+          "verifiedLink": "https://www.chj.es/es-es/medioambiente/planificacionhidrologica/Documents/Plan-Hidrologico-cuenca-2028-2033/EsquemaTemasImportantes/PHJ2833_EpTI_CP_Memoria.pdf#page=60"
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    },
+    {
+      "caso": "atlas-webgl2-all",
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "marjal-moros",
+          "stop": "pasarela",
+          "engine": "webgl2",
+          "triangles": 712481
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "saladar",
+          "engine": "webgl2",
+          "triangles": 2165243,
+          "verifiedLink": "https://www.chj.es/es-es/medioambiente/planificacionhidrologica/Documents/Plan-Hidrologico-cuenca-2028-2033/EsquemaTemasImportantes/PHJ2833_EpTI_CP_Memoria.pdf#page=60"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "senillar",
+          "engine": "webgl2",
+          "triangles": 1328245
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "saladar",
+          "engine": "webgl2",
+          "triangles": 1328245,
+          "verifiedLink": "https://www.chj.es/es-es/medioambiente/planificacionhidrologica/Documents/Plan-Hidrologico-cuenca-2028-2033/EsquemaTemasImportantes/PHJ2833_EpTI_CP_Memoria.pdf#page=60"
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    },
+    {
+      "caso": "sim-2d-all",
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "marjal-moros",
+          "stop": "pasarela",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "saladar",
+          "engine": "2d",
+          "triangles": null,
+          "verifiedLink": "https://www.chj.es/es-es/medioambiente/planificacionhidrologica/Documents/Plan-Hidrologico-cuenca-2028-2033/EsquemaTemasImportantes/PHJ2833_EpTI_CP_Memoria.pdf#page=60"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "senillar",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "saladar",
+          "engine": "2d",
+          "triangles": null,
+          "verifiedLink": "https://www.chj.es/es-es/medioambiente/planificacionhidrologica/Documents/Plan-Hidrologico-cuenca-2028-2033/EsquemaTemasImportantes/PHJ2833_EpTI_CP_Memoria.pdf#page=60"
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    },
+    {
+      "caso": "sim-webgl2-all",
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "marjal-moros",
+          "stop": "pasarela",
+          "engine": "webgl2",
+          "triangles": 1129672
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "saladar",
+          "engine": "webgl2",
+          "triangles": 1958586,
+          "verifiedLink": "https://www.chj.es/es-es/medioambiente/planificacionhidrologica/Documents/Plan-Hidrologico-cuenca-2028-2033/EsquemaTemasImportantes/PHJ2833_EpTI_CP_Memoria.pdf#page=60"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "senillar",
+          "engine": "webgl2",
+          "triangles": 1887739
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "saladar",
+          "engine": "webgl2",
+          "triangles": 1825421,
+          "verifiedLink": "https://www.chj.es/es-es/medioambiente/planificacionhidrologica/Documents/Plan-Hidrologico-cuenca-2028-2033/EsquemaTemasImportantes/PHJ2833_EpTI_CP_Memoria.pdf#page=60"
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    }
+  ]
+}
