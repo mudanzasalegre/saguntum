@@ -35,3 +35,26 @@ node research/mobile-atlas/atlas-open.cjs 'https://saguntum-atlas-3d.monmode.cha
 node research/mobile-atlas/geometry-snapshot.mjs http://127.0.0.1:8250/ ../medidas/control.json atlas desktop
 node research/mobile-atlas/geometry-snapshot.mjs http://127.0.0.1:8249/ ../medidas/candidato.json atlas desktop ../medidas/control.json
 ```
+
+## Desplazamientos entre visitas del 20 de diciembre
+
+Estos tiempos proceden del servidor local en el mismo PC. Cada fila es un recorrido completo con capturas, perfil de CPU y pausas de comprobación. La medición de la portada pública de arriba es independiente. Las dos parejas de cortes aíslan cambios distintos.
+
+| Recorrido | Antes | Después |
+| --- | ---: | ---: |
+| Atlas desde el Museo, seis cambios de lugar | 33,742 s | 8,950 s |
+| Simulador desde cero, once lugares con su primera parada | 75,878 s | 50,510 s |
+| Primera visita a Santa María en ese recorrido del Simulador | 21,784 s | 11,288 s |
+
+En el Atlas, al cambiar de interior el navegador volvía a compilar materiales de toda la ciudad. Las luces propias del edificio ahora se calculan sobre sus materiales y las de cada sala siguen al modelo. Al volar hacia la Domus o la Vía del Pòrtic se anticipan los programas que usarán esas visitas. Las seis capturas salieron en 33,742 s en `983fbd98` y 8,950 s en `cca53105`. Hubo una segunda medición posterior de 9,077 s con los módulos agrupados en `70a1608b`. Cada captura incluye tres fotogramas y una pausa fija de 760 ms. Se separa la señal de selección de la toma de imagen porque la ciudad aún puede estar preparándose.
+
+En el Simulador se comprobó que la esfera que envuelve el mar entraba en la cámara incluso mirando desde Santa María. Se calculaba un segundo dibujo de la ciudad para un reflejo invisible. Ahora se comprueban las superficies reales contra los seis planos de la cámara. [Las pruebas](../../research/test-coast-reflection.mjs) cubren vistas oblicuas y a ras del agua. También se preparan en paralelo acabados del castillo y se reutilizan consultas de altura durante su construcción. El recorrido compara `cca53105` con `b3d07d38`. Incluye los 580 ms de espera y el JPEG de cada visita. Algunas paradas individuales tardaron más en la segunda ejecución.
+
+La comprobación de geometría en los tres ámbitos urbanos y en los perfiles de PC y teléfono conservó los datos de las mallas y sus posiciones al cambiar la carga. Por separado se compararon las 37 visitas con la generación directa, incluidas las 31 que se pueden preparar en un trabajador. Los cambios de modelo posteriores, por ejemplo el Trinquet, se validan con sus propias pruebas.
+
+Para repetir los recorridos, servir `dist` en la URL de prueba y ejecutar desde la raíz con Playwright. En Windows, definir `SAGUNTUM_HARDWARE=1` para usar la GPU en la segunda prueba. El muestreo de CPU adicional del Simulador se usó durante el diagnóstico.
+
+```sh
+node research/mobile-atlas/atlas-open.cjs 'http://127.0.0.1:8249/#museo' ../medidas/recorrido profile desktop 1 portic,domus,santa-maria,domus,portic,santa-maria
+node research/mobile-atlas/simulator-fidelity.mjs 'http://127.0.0.1:8249/' ../medidas/simulador desktop santa-maria,plaza-mayor,juderia,salvador,portic,diana,necropolis,theatre,castle,glorieta,ayuntamiento
+```
