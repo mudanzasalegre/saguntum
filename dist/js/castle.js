@@ -1563,6 +1563,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  const conejeraJoin={vertex:CONEJERA_TRANSVERSE[2],incoming:null,outgoing:null};
  const estudiantesProjectionJoints=[19].map(index=>({index,vertex:ESTUDIANTES_WEST_NEXT[index-17],incoming:null,outgoing:null}));
  const armasLowCorner={vertex:ARMAS_LOW_EAST_RETURN[1],incoming:null,outgoing:null};
+ const armasEastRiseCorner={vertex:ARMAS_EAST_RISE_RIBBON[0],incoming:null,outgoing:null};
  const centreEastJoin={index:266,incoming:null,outgoing:null},centreWestJoin={index:267,incoming:null,outgoing:null};
  // Keep the low footprint: the upper rim near the notch follows a separate
  // inward line, visible in the orthophoto and in both surface campaigns.
@@ -1678,7 +1679,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    dosMayoNorthUpper:northFace&&samePoint(outline[i],DOS_MAYO_NORTH_SETBACK[0])&&samePoint(outline[i+1],DOS_MAYO_NORTH_SETBACK[1]),
    dosMayoNorthSkin:northFace&&samePoint(outline[i],DOS_MAYO_NORTH_SETBACK[0])&&samePoint(outline[i+1],DOS_MAYO_NORTH_SETBACK[1])?inward:0,
    edgeJoints:[outline[i],outline[i+1]].map(p=>samePoint(p,crossingOutsideReturn.vertex)?
-    crossingOutsideReturn:samePoint(p,crossingInnerReturn.vertex)?crossingInnerReturn:[...ciudadelaDitchOuterJoints,...dosMayoOuterJoints].find(j=>samePoint(p,j.vertex))),
+    crossingOutsideReturn:samePoint(p,crossingInnerReturn.vertex)?crossingInnerReturn:samePoint(p,armasEastRiseCorner.vertex)?armasEastRiseCorner:[...ciudadelaDitchOuterJoints,...dosMayoOuterJoints].find(j=>samePoint(p,j.vertex))),
    insideFaceOffset:governorCourtInnerFace(outline[i],outline[i+1],inward),
    ...(centreShape??{}),
    ...(visitorNotch??{}),
@@ -1872,9 +1873,14 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   batch.raw(keyFor(i.region,lowerCiudadela?'ciudadela-junta-arranque':'estudiantes-junta-saliente','unknown','stone'),v,(i.tint+o.tint)/2);
   (qa[lowerCiudadela?'ciudadelaLowerJoints':'estudiantesProjectionJoints']??=[]).push({index,center,base,limits:[it,ot],triangleCount:v.length/9});
  }
- // Join only the outside mesh seam at the documented continuous turn.
- {
-  const {incoming:i,outgoing:o}=armasLowCorner;
+ // Two independent exterior seams on the Armas ascent. The ICV 2015/2025
+ // orthoimages show a continuous turn at both. Keep each existing top and
+ // share only the overlapping part of the end sections above their higher foot.
+ for(const [joint,index,component,name] of [
+  [armasLowCorner,180,'armas-junta-giro-bajo','armasLowCornerJoint'],
+  [armasEastRiseCorner,184,'armas-junta-subida-este','armasEastRiseCornerJoint']
+ ]){
+  const {incoming:i,outgoing:o}=joint;
   if(i&&o&&Math.hypot(i.q.x-o.q.x,i.q.z-o.q.z)<.02){
    const turn=i.dx*o.dz-i.dz*o.dx,side=turn>0?0:1;
    if(Math.abs(turn)>.16&&Math.abs(i.h.top-o.h.top)<.10&&Math.abs(i.h.base-o.h.base)<2.0){
@@ -1886,8 +1892,8 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
     const v=[],cross=(it[0]-center[0])*(ot[2]-center[2])-(it[2]-center[2])*(ot[0]-center[0]);
     if(cross>0){v.push(...center,...ot,...it,...base,...ia,...oa);quad(v,ia,it,ot,oa);}
     else{v.push(...center,...it,...ot,...base,...oa,...ia);quad(v,oa,ot,it,ia);}
-    batch.raw(keyFor(i.region,'armas-junta-giro-bajo','unknown','stone'),v,(i.tint+o.tint)/2);
-    qa.armasLowCornerJoint={index:180,center,base,limits:[it,ot],triangleCount:v.length/9};
+    batch.raw(keyFor(i.region,component,'unknown','stone'),v,(i.tint+o.tint)/2);
+    qa[name]={index,center,base,limits:[it,ot],triangleCount:v.length/9};
    }
   }
  }
