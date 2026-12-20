@@ -1,0 +1,11 @@
+# Alto Horno · La primera nave al suroeste, vista desde la avenida
+
+La [foto pública del Catastro](https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=8432308YJ3983S) distingue la chapa gris clara y una base más oscura en el frente que da a la avenida Hornos Altos. Las ortofotos [PNOA 2021](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&CRS=EPSG:25830&BBOX=738300,4392940,738460,4393060&WIDTH=800&HEIGHT=600&STYLES=&FORMAT=image/jpeg&LAYERS=PNOA2021) y [PNOA 2024](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&CRS=EPSG:25830&BBOX=738300,4392940,738460,4393060&WIDTH=800&HEIGHT=600&STYLES=&FORMAT=image/jpeg&LAYERS=PNOA2024) anclan ese frente por la anteplaza y el retorno del bordillo. La vista a pie de Street View de agosto de 2022 corrobora la lectura; no se han usado sus píxeles, tal como tampoco se ha usado la foto del Catastro como textura.
+
+Se colorean sólo nueve vértices del frente catastral de `8432308YJ3983S` orientado a la calle (23,29 m en la maqueta). El gris inferior es un degradado, no la altura medida de una junta. No se modifican techo, portón, huella, terreno, acera, pasos, colisiones ni edificios vecinos. No se añaden mallas, triángulos, dibujos ni peticiones de red.
+
+Para medir la cubierta hacen falta los recortes [MDT50 V2](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13152247) y [MDS50 V1](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13123933), ambos catalogados con año 2023, a 0,50 m, UTM 30N ETRS89 y alturas ortométricas de referencia Alicante. La segunda cobertura valenciana es anterior a la nave. Aún no se han descargado ni cotejado las dos teselas; la altura de la maqueta no se presenta como una medida.
+
+[Antes y después en ambos visores](visita22-avenida-hornos-altos-testero-visores.webp) · [Pruebas](visita22-avenida-hornos-altos-testero-prueba.json).
+
+Pasaron 16 comprobaciones dirigidas y las seis sesiones de regresión conjunta en WebKit emulado, entre Atlas, Simulador y modo 2D. En cada visor, los 35 puntos transitables y los 15 bloqueados por el muro conservaron el estado anterior. No se probó Safari en un dispositivo físico.
