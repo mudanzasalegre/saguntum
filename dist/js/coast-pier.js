@@ -723,6 +723,16 @@ function promenade({heightAt,project,site,data,f,resources}){
  currentGroup.traverse(mesh=>{
   if(!mesh.isMesh)return;
   const {component,materialKind}=mesh.userData;
+  // APV's walking-level view and the opening photo show compact reflections
+  // on the black and yellow lookout seats, distinct from the matte white.
+  // An interpreted finish only; keep the seats, deck and walking tests intact.
+  if(component==='asientos-mirador'&&(materialKind==='dark'||materialKind==='yellow')){
+   mesh.material.roughness=.43;
+   if(materialKind==='dark'){
+    mesh.material.color.set('#262525');
+    mesh.userData.baseColor.copy(mesh.material.color);
+   }
+  }
   // Splitting the light kiosk cap from the grey batch must not alter deck sampling.
   mesh.userData.publicWalkingSurface=['paving','grey','cycle','shoreGrey'].includes(materialKind)||
    (component==='quiosco'&&materialKind==='white')||
