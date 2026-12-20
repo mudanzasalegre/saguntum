@@ -1,0 +1,355 @@
+{
+  "dist": "60cb160d74c9e7e4bf1976d01b773953937c5301",
+  "frozenFromCommit": "3c5c649fbacb938340fb0b426aa5974e14dd91c5",
+  "viewport": [
+    375,
+    664
+  ],
+  "dpr": 3,
+  "engine": "WebKit WPE emulado",
+  "cases": {
+    "atlas-2d": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "radarLink": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "linkCurrent": true
+        }
+      ]
+    },
+    "sim-2d": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "radarLink": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "linkCurrent": true
+        }
+      ]
+    },
+    "atlas-webgl2": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": 1038019,
+          "loaded": [
+            "plaza-mayor"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": 2053202,
+          "loaded": [
+            "berenguer"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": 1408520,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": 2053905,
+          "loaded": [
+            "theatre"
+          ],
+          "mode": "webgl2",
+          "radarLink": true,
+          "otherEraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": 1734155,
+          "loaded": [
+            "horno"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": 1092472,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": 231159,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": 1249984,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2",
+          "linkCurrent": true
+        }
+      ]
+    },
+    "sim-webgl2": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": 2924028,
+          "loaded": [
+            "plaza-mayor"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": 1993881,
+          "loaded": [
+            "berenguer"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": 1412936,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": 1940181,
+          "loaded": [
+            "theatre"
+          ],
+          "mode": "webgl2",
+          "radarLink": true,
+          "otherEraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": 1099305,
+          "loaded": [
+            "horno"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": 775635,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": 515615,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": 833332,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2",
+          "linkCurrent": true
+        }
+      ]
+    }
+  },
+  "firstSimulatorAttempt": {
+    "error": "TargetClosedError('Page.wait_for_function: Target page, context or browser has been closed')",
+    "errors": [
+      "page crashed"
+    ],
+    "missing": [],
+    "rows": [
+      {
+        "place": "santa-maria",
+        "stop": "santa-maria-portada-sur",
+        "triangles": 2386155,
+        "loaded": [
+          "plaza-mayor"
+        ],
+        "mode": "webgl2"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "triangles": 2431616,
+        "loaded": [
+          "berenguer"
+        ],
+        "mode": "webgl2"
+      },
+      {
+        "place": "castle",
+        "stop": "san-fernando",
+        "triangles": 706711,
+        "loaded": [
+          "castle"
+        ],
+        "mode": "webgl2"
+      },
+      {
+        "place": "theatre",
+        "stop": "teatro-orchestra",
+        "triangles": 1856980,
+        "loaded": [
+          "theatre"
+        ],
+        "mode": "webgl2",
+        "radarLink": true,
+        "otherEraRestored": true
+      },
+      {
+        "place": "horno",
+        "stop": "horno-puente51",
+        "triangles": 866879,
+        "loaded": [
+          "horno"
+        ],
+        "mode": "webgl2"
+      }
+    ]
+  },
+  "note": "El primer intento de Simulador se cerró tras cinco paradas al pasar al Paseo del Pantalán. El recorrido completo pasó al repetirlo en un proceso nuevo. No se conoce la causa del cierre, no se afirma estabilidad general ni equivalencia con Safari físico."
+}

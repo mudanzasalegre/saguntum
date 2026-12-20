@@ -1,0 +1,3452 @@
+{
+  "distCandidateBase": "33151e6656fa5badbfa2166a7aee7e995f89f4e8",
+  "render": "WebKit WPE emulado WebGL2; no dispositivo físico",
+  "evidence": {
+    "mobile": {
+      "atlas-base": {
+        "tag": "atlas-base",
+        "steps": [
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-etalajes"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-toberas"
+          }
+        ],
+        "initial": {
+          "r": 7.666137370385058,
+          "eye": [
+            5.180172775146275,
+            16.1615995065785,
+            5.6511478658098895
+          ],
+          "nav": {
+            "mode": "orbit",
+            "eye": [
+              8481.598710127759,
+              19.94353998254155,
+              1911.1437960582152
+            ],
+            "target": [
+              8483.493107231294,
+              19.58193998254228,
+              1918.5553923322632
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 76,
+            "targetLift": 15.85999950657088,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "horno-revestimiento",
+          "section": false,
+          "interior": true
+        },
+        "restored": {
+          "r": 7.666137370385058,
+          "eye": [
+            5.180172775146275,
+            16.1615995065785,
+            5.6511478658098895
+          ],
+          "nav": {
+            "mode": "orbit",
+            "eye": [
+              8481.598710127759,
+              19.94353998254155,
+              1911.1437960582152
+            ],
+            "target": [
+              8483.493107231294,
+              19.58193998254228,
+              1918.5553923322632
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 76,
+            "targetLift": 15.85999950657088,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "horno-revestimiento",
+          "section": false,
+          "interior": true
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      "atlas-test": {
+        "tag": "atlas-test",
+        "steps": [
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-etalajes"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-interior"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-toberas"
+          }
+        ],
+        "initial": {
+          "r": 1.6278669222006856,
+          "eye": [
+            1.0999615469991113,
+            8.29999950657832,
+            1.200014713042492
+          ],
+          "nav": {
+            "mode": "orbit",
+            "eye": [
+              8483.0908619628,
+              12.081939982541371,
+              1916.9815874805608
+            ],
+            "target": [
+              8483.493107231294,
+              19.58193998254228,
+              1918.5553923322632
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 76,
+            "targetLift": 15.85999950657088,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "horno-revestimiento",
+          "section": false,
+          "interior": true
+        },
+        "sectionSettled": {
+          "r": 20.353097448248743,
+          "eye": [
+            9.50002316012069,
+            15.09999950657923,
+            17.999948213677726
+          ],
+          "nav": {
+            "mode": "orbit",
+            "eye": [
+              8483.638590026236,
+              18.88193998254228,
+              1898.2500054778527
+            ],
+            "target": [
+              8483.493107231294,
+              13.581939982542279,
+              1918.555392332263
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 52,
+            "targetLift": 9.859999506570869,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "horno-etalajes",
+          "section": true,
+          "interior": false
+        },
+        "restored": {
+          "r": 1.627866922200015,
+          "eye": [
+            1.0999615469991113,
+            8.29999950657923,
+            1.2000147130415826
+          ],
+          "nav": {
+            "mode": "orbit",
+            "eye": [
+              8483.0908619628,
+              12.08193998254228,
+              1916.9815874805618
+            ],
+            "target": [
+              8483.493107231294,
+              19.58193998254228,
+              1918.5553923322632
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 76,
+            "targetLift": 15.85999950657088,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "horno-revestimiento",
+          "section": false,
+          "interior": true
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      "sim-base": {
+        "tag": "sim-base",
+        "steps": [
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-etalajes"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-toberas"
+          }
+        ],
+        "initial": {
+          "r": 7.666137370385058,
+          "eye": [
+            5.180172775146275,
+            16.1615995065785,
+            5.6511478658098895
+          ],
+          "nav": {
+            "mode": "orbit",
+            "eye": [
+              8481.598710127759,
+              19.94353998254155,
+              1911.1437960582152
+            ],
+            "target": [
+              8483.493107231294,
+              19.58193998254228,
+              1918.5553923322632
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 76,
+            "targetLift": 15.85999950657088,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "horno-revestimiento",
+          "section": false,
+          "interior": true
+        },
+        "restored": {
+          "r": 7.673827076421868,
+          "eye": [
+            5.182935647777413,
+            16.16092053269761,
+            5.659045862141738
+          ],
+          "nav": {
+            "mode": "orbit",
+            "eye": [
+              8481.600014785985,
+              19.94286100866066,
+              1911.1355494992101
+            ],
+            "target": [
+              8483.493107231294,
+              19.578102526542278,
+              1918.5553923322632
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 75.984650176,
+            "targetLift": 15.856162050570877,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "horno-revestimiento",
+          "section": false,
+          "interior": true
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      "sim-test": {
+        "tag": "sim-test",
+        "steps": [
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-etalajes"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-interior"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-toberas"
+          }
+        ],
+        "initial": {
+          "r": 1.6278669222006856,
+          "eye": [
+            1.0999615469991113,
+            8.29999950657832,
+            1.200014713042492
+          ],
+          "nav": {
+            "mode": "orbit",
+            "eye": [
+              8483.0908619628,
+              12.081939982541371,
+              1916.9815874805608
+            ],
+            "target": [
+              8483.493107231294,
+              19.58193998254228,
+              1918.5553923322632
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 76,
+            "targetLift": 15.85999950657088,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "horno-revestimiento",
+          "section": false,
+          "interior": true
+        },
+        "sectionSettled": {
+          "r": 20.353097448248743,
+          "eye": [
+            9.50002316012069,
+            15.09999950657923,
+            17.999948213677726
+          ],
+          "nav": {
+            "mode": "orbit",
+            "eye": [
+              8483.638590026236,
+              18.88193998254228,
+              1898.2500054778525
+            ],
+            "target": [
+              8483.493107231294,
+              13.581939982542279,
+              1918.5553923322627
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 52,
+            "targetLift": 9.85999950657087,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "horno-etalajes",
+          "section": true,
+          "interior": false
+        },
+        "restored": {
+          "r": 1.627866922200015,
+          "eye": [
+            1.0999615469991113,
+            8.29999950657923,
+            1.2000147130415826
+          ],
+          "nav": {
+            "mode": "orbit",
+            "eye": [
+              8483.0908619628,
+              12.08193998254228,
+              1916.9815874805618
+            ],
+            "target": [
+              8483.493107231294,
+              19.58193998254228,
+              1918.5553923322632
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 76,
+            "targetLift": 15.85999950657088,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "horno-revestimiento",
+          "section": false,
+          "interior": true
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      }
+    },
+    "wide": {
+      "atlas-base": {
+        "tag": "atlas-base",
+        "steps": [
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-etalajes"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-toberas"
+          }
+        ],
+        "initial": {
+          "r": 7.666137370386622,
+          "eye": [
+            5.180172775148094,
+            16.16159950657941,
+            5.651147865810344
+          ],
+          "nav": {
+            "mode": "orbit",
+            "eye": [
+              8481.598710127759,
+              19.94353998254246,
+              1911.1437960582143
+            ],
+            "target": [
+              8483.493107231294,
+              19.58193998254228,
+              1918.5553923322632
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 76,
+            "targetLift": 15.85999950657088,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "horno-revestimiento",
+          "section": false,
+          "interior": true
+        },
+        "restored": {
+          "r": 7.667660882927995,
+          "eye": [
+            5.180720206028127,
+            16.161464975850038,
+            5.652712761359453
+          ],
+          "nav": {
+            "mode": "orbit",
+            "eye": [
+              8481.598968630518,
+              19.94340545181309,
+              1911.1421620990502
+            ],
+            "target": [
+              8483.493107231294,
+              19.581179635542284,
+              1918.5553923322634
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 75.996958612,
+            "targetLift": 15.859239159570892,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "horno-revestimiento",
+          "section": false,
+          "interior": true
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      "atlas-test": {
+        "tag": "atlas-test",
+        "steps": [
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-etalajes"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-interior"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-toberas"
+          }
+        ],
+        "initial": {
+          "r": 1.627866922200015,
+          "eye": [
+            1.0999615469991113,
+            8.29999950657923,
+            1.2000147130415826
+          ],
+          "nav": {
+            "mode": "orbit",
+            "eye": [
+              8483.0908619628,
+              12.08193998254228,
+              1916.9815874805618
+            ],
+            "target": [
+              8483.493107231294,
+              19.58193998254228,
+              1918.5553923322632
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 76,
+            "targetLift": 15.85999950657088,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "horno-revestimiento",
+          "section": false,
+          "interior": true
+        },
+        "sectionSettled": {
+          "r": 20.353097448249144,
+          "eye": [
+            9.50002316012069,
+            15.09999950657923,
+            17.99994821367818
+          ],
+          "nav": {
+            "mode": "orbit",
+            "eye": [
+              8483.638590026236,
+              18.88193998254228,
+              1898.2500054778523
+            ],
+            "target": [
+              8483.493107231294,
+              13.581939982542279,
+              1918.5553923322625
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 52.00000000000001,
+            "targetLift": 9.859999506570873,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "horno-etalajes",
+          "section": true,
+          "interior": false
+        },
+        "restored": {
+          "r": 1.627866922200015,
+          "eye": [
+            1.0999615469991113,
+            8.29999950657923,
+            1.2000147130415826
+          ],
+          "nav": {
+            "mode": "orbit",
+            "eye": [
+              8483.0908619628,
+              12.08193998254228,
+              1916.9815874805618
+            ],
+            "target": [
+              8483.493107231294,
+              19.58193998254228,
+              1918.5553923322632
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 76,
+            "targetLift": 15.85999950657088,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "horno-revestimiento",
+          "section": false,
+          "interior": true
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      "sim-base": {
+        "tag": "sim-base",
+        "steps": [
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-etalajes"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-toberas"
+          }
+        ],
+        "initial": {
+          "r": 7.666137370386622,
+          "eye": [
+            5.180172775148094,
+            16.16159950657941,
+            5.651147865810344
+          ],
+          "nav": {
+            "mode": "orbit",
+            "eye": [
+              8481.598710127759,
+              19.94353998254246,
+              1911.1437960582143
+            ],
+            "target": [
+              8483.493107231294,
+              19.58193998254228,
+              1918.5553923322632
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 76,
+            "targetLift": 15.85999950657088,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "horno-revestimiento",
+          "section": false,
+          "interior": true
+        },
+        "restored": {
+          "r": 7.668611583000153,
+          "eye": [
+            5.181061802897602,
+            16.161381028675013,
+            5.653689256183043
+          ],
+          "nav": {
+            "mode": "orbit",
+            "eye": [
+              8481.599129936241,
+              19.943321504638064,
+              1911.1411425085316
+            ],
+            "target": [
+              8483.493107231294,
+              19.58070517901428,
+              1918.5553923322634
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 75.995060785888,
+            "targetLift": 15.858764703042889,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "horno-revestimiento",
+          "section": false,
+          "interior": true
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      "sim-test": {
+        "tag": "sim-test",
+        "steps": [
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-etalajes"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-interior"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-toberas"
+          }
+        ],
+        "initial": {
+          "r": 1.627866922200015,
+          "eye": [
+            1.0999615469991113,
+            8.29999950657923,
+            1.2000147130415826
+          ],
+          "nav": {
+            "mode": "orbit",
+            "eye": [
+              8483.0908619628,
+              12.08193998254228,
+              1916.9815874805618
+            ],
+            "target": [
+              8483.493107231294,
+              19.58193998254228,
+              1918.5553923322632
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 76,
+            "targetLift": 15.85999950657088,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "horno-revestimiento",
+          "section": false,
+          "interior": true
+        },
+        "sectionSettled": {
+          "r": 20.353097448249144,
+          "eye": [
+            9.50002316012069,
+            15.09999950657923,
+            17.99994821367818
+          ],
+          "nav": {
+            "mode": "orbit",
+            "eye": [
+              8483.638590026236,
+              18.88193998254228,
+              1898.2500054778523
+            ],
+            "target": [
+              8483.493107231294,
+              13.581939982542279,
+              1918.5553923322625
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 52.00000000000001,
+            "targetLift": 9.859999506570873,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "horno-etalajes",
+          "section": true,
+          "interior": false
+        },
+        "restored": {
+          "r": 1.627866922200015,
+          "eye": [
+            1.0999615469991113,
+            8.29999950657923,
+            1.2000147130415826
+          ],
+          "nav": {
+            "mode": "orbit",
+            "eye": [
+              8483.0908619628,
+              12.08193998254228,
+              1916.9815874805618
+            ],
+            "target": [
+              8483.493107231294,
+              19.58193998254228,
+              1918.5553923322632
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 76,
+            "targetLift": 15.85999950657088,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "horno-revestimiento",
+          "section": false,
+          "interior": true
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      }
+    },
+    "plan": [
+      {
+        "tag": "atlas-test-plano",
+        "steps": [
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-etalajes"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-interior"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-toberas"
+          }
+        ],
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      {
+        "tag": "sim-test-plano",
+        "steps": [
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-etalajes"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-interior"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-toberas"
+          }
+        ],
+        "ok": true,
+        "missing": [],
+        "errors": []
+      }
+    ]
+  },
+  "cpuTween": {
+    "base": "86bcda5b81688ac144d8911b83161ea96c3ec47c",
+    "results": [
+      {
+        "layout": "mobile-390x844",
+        "from": "horno-etalajes",
+        "to": "horno-revestimiento",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "old",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          9.50002,
+          15.1,
+          17.99995
+        ],
+        "normAfter": [
+          5.18017,
+          16.1616,
+          5.65115
+        ],
+        "poses": 101,
+        "sampledWithinWall": 0,
+        "sampledWithinWallAt": [],
+        "actualRayIntersections": {
+          "shellSurfaces": 0,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            5.18017,
+            16.1616,
+            5.65115
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "mobile-390x844",
+        "from": "horno-revestimiento",
+        "to": "horno-toberas",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "old",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": false,
+        "normBefore": [
+          5.18017,
+          16.1616,
+          5.65115
+        ],
+        "normAfter": [
+          14.35001,
+          11.28842,
+          13.79997
+        ],
+        "poses": 101,
+        "sampledWithinWall": 0,
+        "sampledWithinWallAt": [],
+        "actualRayIntersections": {
+          "shellSurfaces": 0,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            14.35001,
+            11.28842,
+            13.79997
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "mobile-390x844",
+        "from": "horno-revestimiento",
+        "to": "horno-etalajes",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "old",
+        "sectionBeforeTween": true,
+        "interiorBeforeTween": false,
+        "normBefore": [
+          5.18017,
+          16.1616,
+          5.65115
+        ],
+        "normAfter": [
+          9.50002,
+          15.1,
+          17.99995
+        ],
+        "poses": 101,
+        "sampledWithinWall": 0,
+        "sampledWithinWallAt": [],
+        "actualRayIntersections": {
+          "shellSurfaces": 0,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            9.50002,
+            15.1,
+            17.99995
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "mobile-390x844",
+        "from": "horno-interior",
+        "to": "horno-revestimiento",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "old",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          -1.71526,
+          7.35143,
+          1.81871
+        ],
+        "normAfter": [
+          5.18017,
+          16.1616,
+          5.65115
+        ],
+        "poses": 101,
+        "sampledWithinWall": 11,
+        "sampledWithinWallAt": [
+          0.43,
+          0.53
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            5.18017,
+            16.1616,
+            5.65115
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "mobile-390x844",
+        "from": "horno-revestimiento",
+        "to": "horno-interior",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "old",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          5.18017,
+          16.1616,
+          5.65115
+        ],
+        "normAfter": [
+          -1.71526,
+          7.35143,
+          1.81871
+        ],
+        "poses": 101,
+        "sampledWithinWall": 11,
+        "sampledWithinWallAt": [
+          0.47,
+          0.57
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            -1.71526,
+            7.35143,
+            1.81871
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "mobile-390x844",
+        "from": "horno-acceso",
+        "to": "horno-revestimiento",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "old",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          -9.50255,
+          9.24319,
+          10.07592
+        ],
+        "normAfter": [
+          5.18017,
+          16.1616,
+          5.65115
+        ],
+        "poses": 101,
+        "sampledWithinWall": 0,
+        "sampledWithinWallAt": [],
+        "actualRayIntersections": {
+          "shellSurfaces": 0,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            5.18017,
+            16.1616,
+            5.65115
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "mobile-390x844",
+        "from": "horno-toberas",
+        "to": "horno-interior",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "old",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          14.35001,
+          11.28842,
+          13.79997
+        ],
+        "normAfter": [
+          -1.71526,
+          7.35143,
+          1.81871
+        ],
+        "poses": 101,
+        "sampledWithinWall": 9,
+        "sampledWithinWallAt": [
+          0.73,
+          0.81
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            -1.71526,
+            7.35143,
+            1.81871
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "mobile-390x844",
+        "from": "horno-etalajes",
+        "to": "horno-revestimiento",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          9.50002,
+          15.1,
+          17.99995
+        ],
+        "normAfter": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "poses": 101,
+        "sampledWithinWall": 7,
+        "sampledWithinWallAt": [
+          0.76,
+          0.82
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            1.09996,
+            8.3,
+            1.20001
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "mobile-390x844",
+        "from": "horno-revestimiento",
+        "to": "horno-toberas",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": false,
+        "normBefore": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "normAfter": [
+          14.35001,
+          11.28842,
+          13.79997
+        ],
+        "poses": 101,
+        "sampledWithinWall": 0,
+        "sampledWithinWallAt": [],
+        "actualRayIntersections": {
+          "shellSurfaces": 0,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 9.76645,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            14.35001,
+            11.28842,
+            13.79997
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "mobile-390x844",
+        "from": "horno-revestimiento",
+        "to": "horno-etalajes",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "interior",
+        "sectionBeforeTween": true,
+        "interiorBeforeTween": false,
+        "normBefore": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "normAfter": [
+          9.50002,
+          15.1,
+          17.99995
+        ],
+        "poses": 101,
+        "sampledWithinWall": 0,
+        "sampledWithinWallAt": [],
+        "actualRayIntersections": {
+          "shellSurfaces": 0,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 9.76645,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            9.50002,
+            15.1,
+            17.99995
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "mobile-390x844",
+        "from": "horno-interior",
+        "to": "horno-revestimiento",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          -1.71526,
+          7.35143,
+          1.81871
+        ],
+        "normAfter": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "poses": 101,
+        "sampledWithinWall": 0,
+        "sampledWithinWallAt": [],
+        "actualRayIntersections": {
+          "shellSurfaces": 0,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            1.09996,
+            8.3,
+            1.20001
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "mobile-390x844",
+        "from": "horno-revestimiento",
+        "to": "horno-interior",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "normAfter": [
+          -1.71526,
+          7.35143,
+          1.81871
+        ],
+        "poses": 101,
+        "sampledWithinWall": 9,
+        "sampledWithinWallAt": [
+          0.42,
+          0.5
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 9.76645,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            -1.71526,
+            7.35143,
+            1.81871
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "mobile-390x844",
+        "from": "horno-acceso",
+        "to": "horno-revestimiento",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          -9.50255,
+          9.24319,
+          10.07592
+        ],
+        "normAfter": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "poses": 101,
+        "sampledWithinWall": 7,
+        "sampledWithinWallAt": [
+          0.65,
+          0.71
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            1.09996,
+            8.3,
+            1.20001
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "mobile-390x844",
+        "from": "horno-toberas",
+        "to": "horno-interior",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          14.35001,
+          11.28842,
+          13.79997
+        ],
+        "normAfter": [
+          -1.71526,
+          7.35143,
+          1.81871
+        ],
+        "poses": 101,
+        "sampledWithinWall": 9,
+        "sampledWithinWallAt": [
+          0.73,
+          0.81
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            -1.71526,
+            7.35143,
+            1.81871
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1024x768",
+        "from": "horno-etalajes",
+        "to": "horno-revestimiento",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "old",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          9.50002,
+          15.1,
+          17.99995
+        ],
+        "normAfter": [
+          5.18017,
+          16.1616,
+          5.65115
+        ],
+        "poses": 101,
+        "sampledWithinWall": 0,
+        "sampledWithinWallAt": [],
+        "actualRayIntersections": {
+          "shellSurfaces": 0,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            5.18017,
+            16.1616,
+            5.65115
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1024x768",
+        "from": "horno-revestimiento",
+        "to": "horno-toberas",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "old",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": false,
+        "normBefore": [
+          5.18017,
+          16.1616,
+          5.65115
+        ],
+        "normAfter": [
+          14.35001,
+          11.28842,
+          13.79997
+        ],
+        "poses": 101,
+        "sampledWithinWall": 0,
+        "sampledWithinWallAt": [],
+        "actualRayIntersections": {
+          "shellSurfaces": 0,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            14.35001,
+            11.28842,
+            13.79997
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1024x768",
+        "from": "horno-revestimiento",
+        "to": "horno-etalajes",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "old",
+        "sectionBeforeTween": true,
+        "interiorBeforeTween": false,
+        "normBefore": [
+          5.18017,
+          16.1616,
+          5.65115
+        ],
+        "normAfter": [
+          9.50002,
+          15.1,
+          17.99995
+        ],
+        "poses": 101,
+        "sampledWithinWall": 0,
+        "sampledWithinWallAt": [],
+        "actualRayIntersections": {
+          "shellSurfaces": 0,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            9.50002,
+            15.1,
+            17.99995
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1024x768",
+        "from": "horno-interior",
+        "to": "horno-revestimiento",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "old",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          -1.71526,
+          7.35143,
+          1.81871
+        ],
+        "normAfter": [
+          5.18017,
+          16.1616,
+          5.65115
+        ],
+        "poses": 101,
+        "sampledWithinWall": 11,
+        "sampledWithinWallAt": [
+          0.43,
+          0.53
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            5.18017,
+            16.1616,
+            5.65115
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1024x768",
+        "from": "horno-revestimiento",
+        "to": "horno-interior",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "old",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          5.18017,
+          16.1616,
+          5.65115
+        ],
+        "normAfter": [
+          -1.71526,
+          7.35143,
+          1.81871
+        ],
+        "poses": 101,
+        "sampledWithinWall": 11,
+        "sampledWithinWallAt": [
+          0.47,
+          0.57
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            -1.71526,
+            7.35143,
+            1.81871
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1024x768",
+        "from": "horno-acceso",
+        "to": "horno-revestimiento",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "old",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          -9.50255,
+          9.24319,
+          10.07592
+        ],
+        "normAfter": [
+          5.18017,
+          16.1616,
+          5.65115
+        ],
+        "poses": 101,
+        "sampledWithinWall": 0,
+        "sampledWithinWallAt": [],
+        "actualRayIntersections": {
+          "shellSurfaces": 0,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            5.18017,
+            16.1616,
+            5.65115
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1024x768",
+        "from": "horno-toberas",
+        "to": "horno-interior",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "old",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          14.35001,
+          11.28842,
+          13.79997
+        ],
+        "normAfter": [
+          -1.71526,
+          7.35143,
+          1.81871
+        ],
+        "poses": 101,
+        "sampledWithinWall": 9,
+        "sampledWithinWallAt": [
+          0.73,
+          0.81
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            -1.71526,
+            7.35143,
+            1.81871
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1024x768",
+        "from": "horno-etalajes",
+        "to": "horno-revestimiento",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          9.50002,
+          15.1,
+          17.99995
+        ],
+        "normAfter": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "poses": 101,
+        "sampledWithinWall": 7,
+        "sampledWithinWallAt": [
+          0.76,
+          0.82
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            1.09996,
+            8.3,
+            1.20001
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1024x768",
+        "from": "horno-revestimiento",
+        "to": "horno-toberas",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": false,
+        "normBefore": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "normAfter": [
+          14.35001,
+          11.28842,
+          13.79997
+        ],
+        "poses": 101,
+        "sampledWithinWall": 0,
+        "sampledWithinWallAt": [],
+        "actualRayIntersections": {
+          "shellSurfaces": 0,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 9.76645,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            14.35001,
+            11.28842,
+            13.79997
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1024x768",
+        "from": "horno-revestimiento",
+        "to": "horno-etalajes",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "interior",
+        "sectionBeforeTween": true,
+        "interiorBeforeTween": false,
+        "normBefore": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "normAfter": [
+          9.50002,
+          15.1,
+          17.99995
+        ],
+        "poses": 101,
+        "sampledWithinWall": 0,
+        "sampledWithinWallAt": [],
+        "actualRayIntersections": {
+          "shellSurfaces": 0,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 9.76645,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            9.50002,
+            15.1,
+            17.99995
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1024x768",
+        "from": "horno-interior",
+        "to": "horno-revestimiento",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          -1.71526,
+          7.35143,
+          1.81871
+        ],
+        "normAfter": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "poses": 101,
+        "sampledWithinWall": 0,
+        "sampledWithinWallAt": [],
+        "actualRayIntersections": {
+          "shellSurfaces": 0,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            1.09996,
+            8.3,
+            1.20001
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1024x768",
+        "from": "horno-revestimiento",
+        "to": "horno-interior",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "normAfter": [
+          -1.71526,
+          7.35143,
+          1.81871
+        ],
+        "poses": 101,
+        "sampledWithinWall": 9,
+        "sampledWithinWallAt": [
+          0.42,
+          0.5
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 9.76645,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            -1.71526,
+            7.35143,
+            1.81871
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1024x768",
+        "from": "horno-acceso",
+        "to": "horno-revestimiento",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          -9.50255,
+          9.24319,
+          10.07592
+        ],
+        "normAfter": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "poses": 101,
+        "sampledWithinWall": 7,
+        "sampledWithinWallAt": [
+          0.65,
+          0.71
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            1.09996,
+            8.3,
+            1.20001
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1024x768",
+        "from": "horno-toberas",
+        "to": "horno-interior",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          14.35001,
+          11.28842,
+          13.79997
+        ],
+        "normAfter": [
+          -1.71526,
+          7.35143,
+          1.81871
+        ],
+        "poses": 101,
+        "sampledWithinWall": 9,
+        "sampledWithinWallAt": [
+          0.73,
+          0.81
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            -1.71526,
+            7.35143,
+            1.81871
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1440x900",
+        "from": "horno-etalajes",
+        "to": "horno-revestimiento",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "old",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          9.50002,
+          15.1,
+          17.99995
+        ],
+        "normAfter": [
+          5.18017,
+          16.1616,
+          5.65115
+        ],
+        "poses": 101,
+        "sampledWithinWall": 0,
+        "sampledWithinWallAt": [],
+        "actualRayIntersections": {
+          "shellSurfaces": 0,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            5.18017,
+            16.1616,
+            5.65115
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1440x900",
+        "from": "horno-revestimiento",
+        "to": "horno-toberas",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "old",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": false,
+        "normBefore": [
+          5.18017,
+          16.1616,
+          5.65115
+        ],
+        "normAfter": [
+          14.35001,
+          11.28842,
+          13.79997
+        ],
+        "poses": 101,
+        "sampledWithinWall": 0,
+        "sampledWithinWallAt": [],
+        "actualRayIntersections": {
+          "shellSurfaces": 0,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            14.35001,
+            11.28842,
+            13.79997
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1440x900",
+        "from": "horno-revestimiento",
+        "to": "horno-etalajes",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "old",
+        "sectionBeforeTween": true,
+        "interiorBeforeTween": false,
+        "normBefore": [
+          5.18017,
+          16.1616,
+          5.65115
+        ],
+        "normAfter": [
+          9.50002,
+          15.1,
+          17.99995
+        ],
+        "poses": 101,
+        "sampledWithinWall": 0,
+        "sampledWithinWallAt": [],
+        "actualRayIntersections": {
+          "shellSurfaces": 0,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            9.50002,
+            15.1,
+            17.99995
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1440x900",
+        "from": "horno-interior",
+        "to": "horno-revestimiento",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "old",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          -1.71526,
+          7.35143,
+          1.81871
+        ],
+        "normAfter": [
+          5.18017,
+          16.1616,
+          5.65115
+        ],
+        "poses": 101,
+        "sampledWithinWall": 11,
+        "sampledWithinWallAt": [
+          0.43,
+          0.53
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            5.18017,
+            16.1616,
+            5.65115
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1440x900",
+        "from": "horno-revestimiento",
+        "to": "horno-interior",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "old",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          5.18017,
+          16.1616,
+          5.65115
+        ],
+        "normAfter": [
+          -1.71526,
+          7.35143,
+          1.81871
+        ],
+        "poses": 101,
+        "sampledWithinWall": 11,
+        "sampledWithinWallAt": [
+          0.47,
+          0.57
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            -1.71526,
+            7.35143,
+            1.81871
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1440x900",
+        "from": "horno-acceso",
+        "to": "horno-revestimiento",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "old",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          -9.50255,
+          9.24319,
+          10.07592
+        ],
+        "normAfter": [
+          5.18017,
+          16.1616,
+          5.65115
+        ],
+        "poses": 101,
+        "sampledWithinWall": 0,
+        "sampledWithinWallAt": [],
+        "actualRayIntersections": {
+          "shellSurfaces": 0,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            5.18017,
+            16.1616,
+            5.65115
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1440x900",
+        "from": "horno-toberas",
+        "to": "horno-interior",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "old",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          14.35001,
+          11.28842,
+          13.79997
+        ],
+        "normAfter": [
+          -1.71526,
+          7.35143,
+          1.81871
+        ],
+        "poses": 101,
+        "sampledWithinWall": 9,
+        "sampledWithinWallAt": [
+          0.73,
+          0.81
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            -1.71526,
+            7.35143,
+            1.81871
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1440x900",
+        "from": "horno-etalajes",
+        "to": "horno-revestimiento",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          9.50002,
+          15.1,
+          17.99995
+        ],
+        "normAfter": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "poses": 101,
+        "sampledWithinWall": 7,
+        "sampledWithinWallAt": [
+          0.76,
+          0.82
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            1.09996,
+            8.3,
+            1.20001
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1440x900",
+        "from": "horno-revestimiento",
+        "to": "horno-toberas",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": false,
+        "normBefore": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "normAfter": [
+          14.35001,
+          11.28842,
+          13.79997
+        ],
+        "poses": 101,
+        "sampledWithinWall": 0,
+        "sampledWithinWallAt": [],
+        "actualRayIntersections": {
+          "shellSurfaces": 0,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 9.76645,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            14.35001,
+            11.28842,
+            13.79997
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1440x900",
+        "from": "horno-revestimiento",
+        "to": "horno-etalajes",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "interior",
+        "sectionBeforeTween": true,
+        "interiorBeforeTween": false,
+        "normBefore": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "normAfter": [
+          9.50002,
+          15.1,
+          17.99995
+        ],
+        "poses": 101,
+        "sampledWithinWall": 0,
+        "sampledWithinWallAt": [],
+        "actualRayIntersections": {
+          "shellSurfaces": 0,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 9.76645,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            9.50002,
+            15.1,
+            17.99995
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1440x900",
+        "from": "horno-interior",
+        "to": "horno-revestimiento",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          -1.71526,
+          7.35143,
+          1.81871
+        ],
+        "normAfter": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "poses": 101,
+        "sampledWithinWall": 0,
+        "sampledWithinWallAt": [],
+        "actualRayIntersections": {
+          "shellSurfaces": 0,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            1.09996,
+            8.3,
+            1.20001
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1440x900",
+        "from": "horno-revestimiento",
+        "to": "horno-interior",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "normAfter": [
+          -1.71526,
+          7.35143,
+          1.81871
+        ],
+        "poses": 101,
+        "sampledWithinWall": 9,
+        "sampledWithinWallAt": [
+          0.42,
+          0.5
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 9.76645,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            -1.71526,
+            7.35143,
+            1.81871
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1440x900",
+        "from": "horno-acceso",
+        "to": "horno-revestimiento",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          -9.50255,
+          9.24319,
+          10.07592
+        ],
+        "normAfter": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "poses": 101,
+        "sampledWithinWall": 7,
+        "sampledWithinWallAt": [
+          0.65,
+          0.71
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            1.09996,
+            8.3,
+            1.20001
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1440x900",
+        "from": "horno-toberas",
+        "to": "horno-interior",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          14.35001,
+          11.28842,
+          13.79997
+        ],
+        "normAfter": [
+          -1.71526,
+          7.35143,
+          1.81871
+        ],
+        "poses": 101,
+        "sampledWithinWall": 9,
+        "sampledWithinWallAt": [
+          0.73,
+          0.81
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            -1.71526,
+            7.35143,
+            1.81871
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1024x768-early-return",
+        "from": "horno-etalajes",
+        "to": "horno-revestimiento",
+        "previous": "horno-revestimiento",
+        "startOfInterruptFraction": 0.03,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          5.13355,
+          15.95237,
+          5.69283
+        ],
+        "normAfter": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "poses": 101,
+        "sampledWithinWall": 12,
+        "sampledWithinWallAt": [
+          0.52,
+          0.63
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            1.09996,
+            8.3,
+            1.20001
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1024x768-early-return",
+        "from": "horno-etalajes",
+        "to": "horno-revestimiento",
+        "previous": "horno-revestimiento",
+        "startOfInterruptFraction": 0.1,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          4.66299,
+          15.7959,
+          5.83377
+        ],
+        "normAfter": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "poses": 101,
+        "sampledWithinWall": 12,
+        "sampledWithinWallAt": [
+          0.51,
+          0.62
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            1.09996,
+            8.3,
+            1.20001
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1024x768-early-return",
+        "from": "horno-etalajes",
+        "to": "horno-revestimiento",
+        "previous": "horno-revestimiento",
+        "startOfInterruptFraction": 0.2,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          3.96525,
+          15.33238,
+          5.92144
+        ],
+        "normAfter": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "poses": 101,
+        "sampledWithinWall": 13,
+        "sampledWithinWallAt": [
+          0.49,
+          0.61
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            1.09996,
+            8.3,
+            1.20001
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1024x768-early-return",
+        "from": "horno-etalajes",
+        "to": "horno-revestimiento",
+        "previous": "horno-revestimiento",
+        "startOfInterruptFraction": 0.3,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          3.80805,
+          14.66572,
+          6.30952
+        ],
+        "normAfter": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "poses": 101,
+        "sampledWithinWall": 13,
+        "sampledWithinWallAt": [
+          0.5,
+          0.62
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            1.09996,
+            8.3,
+            1.20001
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1024x768-early-return",
+        "from": "horno-etalajes",
+        "to": "horno-revestimiento",
+        "previous": "horno-revestimiento",
+        "startOfInterruptFraction": 0.4,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          4.31963,
+          13.87934,
+          7.57449
+        ],
+        "normAfter": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "poses": 101,
+        "sampledWithinWall": 14,
+        "sampledWithinWallAt": [
+          0.55,
+          0.68
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            1.09996,
+            8.3,
+            1.20001
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1024x768-early-return",
+        "from": "horno-etalajes",
+        "to": "horno-revestimiento",
+        "previous": "horno-revestimiento",
+        "startOfInterruptFraction": 0.5,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          5.32543,
+          13.04178,
+          9.64605
+        ],
+        "normAfter": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "poses": 101,
+        "sampledWithinWall": 10,
+        "sampledWithinWallAt": [
+          0.64,
+          0.73
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            1.09996,
+            8.3,
+            1.20001
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1024x768-early-return",
+        "from": "horno-etalajes",
+        "to": "horno-revestimiento",
+        "previous": "horno-revestimiento",
+        "startOfInterruptFraction": 0.6,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          6.5432,
+          12.7064,
+          12.08637
+        ],
+        "normAfter": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "poses": 101,
+        "sampledWithinWall": 9,
+        "sampledWithinWallAt": [
+          0.69,
+          0.77
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            1.09996,
+            8.3,
+            1.20001
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1024x768-early-return",
+        "from": "horno-etalajes",
+        "to": "horno-revestimiento",
+        "previous": "horno-revestimiento",
+        "startOfInterruptFraction": 0.75,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          8.18751,
+          14.0375,
+          15.37496
+        ],
+        "normAfter": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "poses": 101,
+        "sampledWithinWall": 7,
+        "sampledWithinWallAt": [
+          0.74,
+          0.8
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            1.09996,
+            8.3,
+            1.20001
+          ],
+          "landingNotInWall": true
+        }
+      },
+      {
+        "layout": "desktop-1024x768-early-return",
+        "from": "horno-etalajes",
+        "to": "horno-revestimiento",
+        "previous": "horno-revestimiento",
+        "startOfInterruptFraction": 1,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          9.50002,
+          15.1,
+          17.99995
+        ],
+        "normAfter": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "poses": 101,
+        "sampledWithinWall": 7,
+        "sampledWithinWallAt": [
+          0.76,
+          0.82
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            1.09996,
+            8.3,
+            1.20001
+          ],
+          "landingNotInWall": true
+        }
+      }
+    ],
+    "summary": {
+      "settledToInterior": {
+        "layout": "desktop-1024x768",
+        "from": "horno-etalajes",
+        "to": "horno-revestimiento",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          9.50002,
+          15.1,
+          17.99995
+        ],
+        "normAfter": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "poses": 101,
+        "sampledWithinWall": 7,
+        "sampledWithinWallAt": [
+          0.76,
+          0.82
+        ],
+        "actualRayIntersections": {
+          "shellSurfaces": 2,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            1.09996,
+            8.3,
+            1.20001
+          ],
+          "landingNotInWall": true
+        }
+      },
+      "settledToExterior": {
+        "layout": "desktop-1024x768",
+        "from": "horno-revestimiento",
+        "to": "horno-toberas",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "interior",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": false,
+        "normBefore": [
+          1.09996,
+          8.3,
+          1.20001
+        ],
+        "normAfter": [
+          14.35001,
+          11.28842,
+          13.79997
+        ],
+        "poses": 101,
+        "sampledWithinWall": 0,
+        "sampledWithinWallAt": [],
+        "actualRayIntersections": {
+          "shellSurfaces": 0,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 9.76645,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            14.35001,
+            11.28842,
+            13.79997
+          ],
+          "landingNotInWall": true
+        }
+      },
+      "oldSameReturn": {
+        "layout": "desktop-1024x768",
+        "from": "horno-etalajes",
+        "to": "horno-revestimiento",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "old",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": true,
+        "normBefore": [
+          9.50002,
+          15.1,
+          17.99995
+        ],
+        "normAfter": [
+          5.18017,
+          16.1616,
+          5.65115
+        ],
+        "poses": 101,
+        "sampledWithinWall": 0,
+        "sampledWithinWallAt": [],
+        "actualRayIntersections": {
+          "shellSurfaces": 0,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            5.18017,
+            16.1616,
+            5.65115
+          ],
+          "landingNotInWall": true
+        }
+      },
+      "oldSameExit": {
+        "layout": "desktop-1024x768",
+        "from": "horno-revestimiento",
+        "to": "horno-toberas",
+        "previous": null,
+        "startOfInterruptFraction": 1,
+        "variant": "old",
+        "sectionBeforeTween": false,
+        "interiorBeforeTween": false,
+        "normBefore": [
+          5.18017,
+          16.1616,
+          5.65115
+        ],
+        "normAfter": [
+          14.35001,
+          11.28842,
+          13.79997
+        ],
+        "poses": 101,
+        "sampledWithinWall": 0,
+        "sampledWithinWallAt": [],
+        "actualRayIntersections": {
+          "shellSurfaces": 0,
+          "protectiveMesh": 0
+        },
+        "nearRange": [
+          0.12,
+          0.12
+        ],
+        "maxOrbitClampShiftM": 0,
+        "instant": {
+          "betweenPoses": 0,
+          "passesWall": false,
+          "landedPosition": [
+            14.35001,
+            11.28842,
+            13.79997
+          ],
+          "landingNotInWall": true
+        }
+      },
+      "earlyReturn": [
+        {
+          "frac": 0.03,
+          "camera": [
+            5.13355,
+            15.95237,
+            5.69283
+          ],
+          "inShell": 12,
+          "intercepts": 2,
+          "net": 0
+        },
+        {
+          "frac": 0.1,
+          "camera": [
+            4.66299,
+            15.7959,
+            5.83377
+          ],
+          "inShell": 12,
+          "intercepts": 2,
+          "net": 0
+        },
+        {
+          "frac": 0.2,
+          "camera": [
+            3.96525,
+            15.33238,
+            5.92144
+          ],
+          "inShell": 13,
+          "intercepts": 2,
+          "net": 0
+        },
+        {
+          "frac": 0.3,
+          "camera": [
+            3.80805,
+            14.66572,
+            6.30952
+          ],
+          "inShell": 13,
+          "intercepts": 2,
+          "net": 0
+        },
+        {
+          "frac": 0.4,
+          "camera": [
+            4.31963,
+            13.87934,
+            7.57449
+          ],
+          "inShell": 14,
+          "intercepts": 2,
+          "net": 0
+        },
+        {
+          "frac": 0.5,
+          "camera": [
+            5.32543,
+            13.04178,
+            9.64605
+          ],
+          "inShell": 10,
+          "intercepts": 2,
+          "net": 0
+        },
+        {
+          "frac": 0.6,
+          "camera": [
+            6.5432,
+            12.7064,
+            12.08637
+          ],
+          "inShell": 9,
+          "intercepts": 2,
+          "net": 0
+        },
+        {
+          "frac": 0.75,
+          "camera": [
+            8.18751,
+            14.0375,
+            15.37496
+          ],
+          "inShell": 7,
+          "intercepts": 2,
+          "net": 0
+        },
+        {
+          "frac": 1,
+          "camera": [
+            9.50002,
+            15.1,
+            17.99995
+          ],
+          "inShell": 7,
+          "intercepts": 2,
+          "net": 0
+        }
+      ]
+    },
+    "limitations": "Simulation uses rendered shell positions, selection visibility and no-input authored controls polar clamp at 101 samples. It does not instrument the browser crash, GPU state, frame scheduling, async streaming, depth buffers or DX memory. No causal inference between a geometric traversal and a page crash."
+  }
+}

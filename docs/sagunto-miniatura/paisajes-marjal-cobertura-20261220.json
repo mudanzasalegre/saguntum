@@ -1,0 +1,298 @@
+{
+  "base": "afc8d43dff7fdcabd22ae71b51f0893769b56f0c",
+  "doc": [
+    {
+      "id": "estany",
+      "photos": 1,
+      "references": 10,
+      "uniqueReferenceCount": 10,
+      "guideSynced": true,
+      "mobile": true,
+      "cameraWidePortrait": true
+    },
+    {
+      "id": "pasarela",
+      "photos": 1,
+      "references": 2,
+      "uniqueReferenceCount": 2,
+      "guideSynced": true,
+      "mobile": true,
+      "cameraWidePortrait": true
+    },
+    {
+      "id": "saladar",
+      "photos": 1,
+      "references": 5,
+      "uniqueReferenceCount": 5,
+      "guideSynced": true,
+      "mobile": true,
+      "cameraWidePortrait": true
+    },
+    {
+      "id": "senillar",
+      "photos": 1,
+      "references": 3,
+      "uniqueReferenceCount": 3,
+      "guideSynced": true,
+      "mobile": true,
+      "cameraWidePortrait": true
+    },
+    {
+      "id": "panoramica",
+      "photos": 1,
+      "references": 2,
+      "uniqueReferenceCount": 2,
+      "guideSynced": true,
+      "mobile": true,
+      "cameraWidePortrait": true
+    },
+    {
+      "id": "fotges",
+      "photos": 2,
+      "references": 4,
+      "uniqueReferenceCount": 4,
+      "guideSynced": true,
+      "mobile": true,
+      "cameraWidePortrait": true
+    },
+    {
+      "id": "era",
+      "photos": 1,
+      "references": 4,
+      "uniqueReferenceCount": 4,
+      "guideSynced": true,
+      "mobile": true,
+      "cameraWidePortrait": true
+    },
+    {
+      "id": "ceacv",
+      "photos": 4,
+      "references": 12,
+      "uniqueReferenceCount": 11,
+      "guideSynced": true,
+      "mobile": true,
+      "cameraWidePortrait": true
+    }
+  ],
+  "localVisuals": 12,
+  "directReferences": 42,
+  "sourceLabels": 17,
+  "observatories": [
+    "estany",
+    "era",
+    "senillar",
+    "fotges",
+    "mar",
+    "montcada"
+  ],
+  "dedicatedBoardwalks": [
+    "164647482",
+    "1134646148",
+    "1134646169",
+    "156435561"
+  ],
+  "nativeWaterPilot": "osm-1134806034-0",
+  "garden": {
+    "areas": [
+      {
+        "id": "77898461",
+        "kind": "garden",
+        "areaM2": 76012.92,
+        "name": null
+      },
+      {
+        "id": "226441797",
+        "kind": "park",
+        "areaM2": 59924.4,
+        "name": null
+      },
+      {
+        "id": "226441793",
+        "kind": "farmland",
+        "areaM2": 6921.28,
+        "name": null
+      }
+    ],
+    "roads": [
+      {
+        "id": "223352278",
+        "axisLengthM": 12.9,
+        "coords": [
+          [
+            -0.2657215,
+            39.6317792
+          ],
+          [
+            -0.2658717,
+            39.6317813
+          ]
+        ],
+        "bridgeTag": "yes",
+        "surface": null,
+        "width": null
+      },
+      {
+        "id": "223352281",
+        "axisLengthM": 10.72,
+        "coords": [
+          [
+            -0.2655472,
+            39.6318019
+          ],
+          [
+            -0.2654238,
+            39.6318164
+          ]
+        ],
+        "bridgeTag": "yes",
+        "surface": null,
+        "width": null
+      },
+      {
+        "id": "223352282",
+        "axisLengthM": 11.31,
+        "coords": [
+          [
+            -0.2647238,
+            39.6319961
+          ],
+          [
+            -0.2645923,
+            39.6319899
+          ]
+        ],
+        "bridgeTag": "yes",
+        "surface": null,
+        "width": null
+      },
+      {
+        "id": "223352284",
+        "axisLengthM": 8.25,
+        "coords": [
+          [
+            -0.2656518,
+            39.6316284
+          ],
+          [
+            -0.2656505,
+            39.6317027
+          ]
+        ],
+        "bridgeTag": "yes",
+        "surface": null,
+        "width": null
+      },
+      {
+        "id": "223352292",
+        "axisLengthM": 11.7,
+        "coords": [
+          [
+            -0.265177,
+            39.6319796
+          ],
+          [
+            -0.2650429,
+            39.6319982
+          ]
+        ],
+        "bridgeTag": "yes",
+        "surface": null,
+        "width": null
+      }
+    ],
+    "archivalBridgePhotoId": "148932104",
+    "confirmedUniqueBridgeLinksFromThatPhoto": 0
+  },
+  "notes": [
+    {
+      "name": "architecture",
+      "weight": 35,
+      "closed": [
+        "estany",
+        "era",
+        "senillar",
+        "fotges",
+        "mar",
+        "montcada",
+        "panoramica",
+        "ceacv",
+        "gola"
+      ],
+      "partial": [],
+      "open": [
+        "fanegas"
+      ],
+      "n": 10,
+      "score": 31.5
+    },
+    {
+      "name": "setting",
+      "weight": 25,
+      "closed": [
+        "landscapeBase",
+        "supportedDryContacts"
+      ],
+      "partial": [
+        "interiorWater",
+        "saladarEnd",
+        "linkage"
+      ],
+      "open": [],
+      "n": 5,
+      "score": 17.5
+    },
+    {
+      "name": "interiors",
+      "weight": 20,
+      "closed": [
+        "marReadability"
+      ],
+      "partial": [
+        "fotges",
+        "era",
+        "ceacv"
+      ],
+      "open": [],
+      "n": 4,
+      "score": 12.5
+    },
+    {
+      "name": "editorial",
+      "weight": 10,
+      "closed": [
+        "estany",
+        "pasarela",
+        "saladar",
+        "senillar",
+        "panoramica",
+        "fotges",
+        "era",
+        "ceacv",
+        "creditsAndReuse",
+        "sourceScope"
+      ],
+      "partial": [],
+      "open": [],
+      "n": 10,
+      "score": 10
+    },
+    {
+      "name": "qa",
+      "weight": 10,
+      "closed": [
+        "planAndStops",
+        "classicNativeWorker",
+        "targetedVisualWebGL2",
+        "localClaimsContacts"
+      ],
+      "partial": [],
+      "open": [
+        "full3DAndPhysicalSafari"
+      ],
+      "n": 5,
+      "score": 8
+    }
+  ],
+  "totalChecks": 34,
+  "coverage": 79.5
+}

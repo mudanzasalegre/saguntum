@@ -1,0 +1,497 @@
+{
+  "baseDesktop": "cd1d8fea71d1a490988a744d60ef8980a9c9d40a",
+  "baseExactMobile": "cda7db5937eee10bed0559cda1f428deda78fa30",
+  "basePlan": "cda7db5937eee10bed0559cda1f428deda78fa30",
+  "engine": "WebKit WPE emulado",
+  "cases": {
+    "exact-mobile": [
+      {
+        "tag": "atlas-test",
+        "steps": [
+          {
+            "place": "marjal-moros",
+            "stop": "panoramica"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "senillar"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "panoramica"
+          }
+        ],
+        "aerial": {
+          "mode": "orbit",
+          "eye": [
+            5768.028809821339,
+            550.2712650812755,
+            5415.682548240182
+          ],
+          "target": [
+            5054.390560973699,
+            9.24556508127575,
+            4789.465311994409
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 1.499800000000068,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "table": {
+          "mode": "orbit",
+          "eye": [
+            5052.336191370862,
+            9.492264046916569,
+            4789.1072074562235
+          ],
+          "target": [
+            5054.415233215057,
+            8.726264877900782,
+            4791.349893154229
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 58,
+          "targetLift": 1.1837711040831334,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "panelTop": 489.734375,
+        "restored": {
+          "mode": "orbit",
+          "eye": [
+            5768.028809821339,
+            550.2712650812757,
+            5415.682548240182
+          ],
+          "target": [
+            5054.390560973699,
+            9.24556508127575,
+            4789.465311994409
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 1.499800000000068,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      {
+        "tag": "sim-test",
+        "steps": [
+          {
+            "place": "marjal-moros",
+            "stop": "panoramica"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "senillar"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "panoramica"
+          }
+        ],
+        "aerial": {
+          "mode": "orbit",
+          "eye": [
+            5768.028809821339,
+            550.2712650812755,
+            5415.682548240182
+          ],
+          "target": [
+            5054.390560973699,
+            9.24556508127575,
+            4789.465311994409
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 1.499800000000068,
+          "visitPose": true,
+          "untouched": true
+        },
+        "table": {
+          "mode": "orbit",
+          "eye": [
+            5052.336191370862,
+            9.492264046916569,
+            4789.1072074562235
+          ],
+          "target": [
+            5054.415233215057,
+            8.726264877900782,
+            4791.349893154229
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 58,
+          "targetLift": 1.1837711040831334,
+          "visitPose": true,
+          "untouched": true
+        },
+        "panelTop": 489.734375,
+        "restored": {
+          "mode": "orbit",
+          "eye": [
+            5768.028809821339,
+            550.2712650812757,
+            5415.682548240182
+          ],
+          "target": [
+            5054.390560973699,
+            9.24556508127575,
+            4789.465311994409
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 1.499800000000068,
+          "visitPose": true,
+          "untouched": true
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      }
+    ],
+    "desktop": [
+      {
+        "tag": "atlas-test",
+        "steps": [
+          {
+            "place": "marjal-moros",
+            "stop": "panoramica"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "senillar"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "panoramica"
+          }
+        ],
+        "aerial": {
+          "mode": "orbit",
+          "eye": [
+            5384.15232009793,
+            259.24556508127534,
+            5078.831082047527
+          ],
+          "target": [
+            5054.390560973699,
+            9.24556508127575,
+            4789.465311994409
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 1.499800000000068,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "table": {
+          "mode": "orbit",
+          "eye": [
+            5052.336191370863,
+            9.492264046916569,
+            4789.1072074562235
+          ],
+          "target": [
+            5054.415233215058,
+            9.247264046916568,
+            4791.349893154229
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 58,
+          "targetLift": 1.7047702730990046,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "panelTop": 413.4375,
+        "restored": {
+          "mode": "orbit",
+          "eye": [
+            5384.15232009793,
+            259.24556508127574,
+            5078.831082047527
+          ],
+          "target": [
+            5054.390560973699,
+            9.24556508127575,
+            4789.465311994409
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 1.499800000000068,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      {
+        "tag": "sim-test",
+        "steps": [
+          {
+            "place": "marjal-moros",
+            "stop": "panoramica"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "senillar"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "panoramica"
+          }
+        ],
+        "aerial": {
+          "mode": "orbit",
+          "eye": [
+            5384.152320097929,
+            259.24556508127534,
+            5078.831082047527
+          ],
+          "target": [
+            5054.3905609736985,
+            9.24556508127575,
+            4789.465311994409
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 1.4998000000000342,
+          "visitPose": true,
+          "untouched": true
+        },
+        "table": {
+          "mode": "orbit",
+          "eye": [
+            5052.336191370863,
+            9.492264046916569,
+            4789.1072074562235
+          ],
+          "target": [
+            5054.415233215058,
+            9.247264046916568,
+            4791.349893154229
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 58,
+          "targetLift": 1.7047702730990046,
+          "visitPose": true,
+          "untouched": true
+        },
+        "panelTop": 413.4375,
+        "restored": {
+          "mode": "orbit",
+          "eye": [
+            5384.15232009793,
+            259.24556508127574,
+            5078.831082047527
+          ],
+          "target": [
+            5054.390560973699,
+            9.24556508127575,
+            4789.465311994409
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 1.499800000000068,
+          "visitPose": true,
+          "untouched": true
+        },
+        "ok": true,
+        "missing": [],
+        "errors": []
+      }
+    ],
+    "plan": [
+      {
+        "tag": "atlas-test-plano",
+        "steps": [
+          {
+            "place": "marjal-moros",
+            "stop": "panoramica"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "senillar"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "panoramica"
+          }
+        ],
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      {
+        "tag": "sim-test-plano",
+        "steps": [
+          {
+            "place": "marjal-moros",
+            "stop": "panoramica"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "senillar"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "panoramica"
+          }
+        ],
+        "ok": true,
+        "missing": [],
+        "errors": []
+      }
+    ]
+  },
+  "walk": {
+    "tag": "sim-test",
+    "steps": [
+      {
+        "place": "marjal-moros",
+        "stop": "panoramica"
+      },
+      {
+        "place": "marjal-moros",
+        "stop": "senillar"
+      },
+      {
+        "place": "marjal-moros",
+        "stop": "panoramica"
+      }
+    ],
+    "aerial": {
+      "mode": "orbit",
+      "eye": [
+        5768.028809821339,
+        550.2712650812755,
+        5415.682548240182
+      ],
+      "target": [
+        5054.390560973699,
+        9.24556508127575,
+        4789.465311994409
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "fov": 38,
+      "targetLift": 1.499800000000068,
+      "visitPose": true,
+      "untouched": true
+    },
+    "table": {
+      "mode": "orbit",
+      "eye": [
+        5052.336191370862,
+        9.492264046916569,
+        4789.1072074562235
+      ],
+      "target": [
+        5054.415233215057,
+        8.726264877900782,
+        4791.349893154229
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "fov": 58,
+      "targetLift": 1.1837711040831334,
+      "visitPose": true,
+      "untouched": true
+    },
+    "panelTop": 489.734375,
+    "restored": {
+      "mode": "orbit",
+      "eye": [
+        5768.028809821339,
+        550.2712650812757,
+        5415.682548240182
+      ],
+      "target": [
+        5054.390560973699,
+        9.24556508127575,
+        4789.465311994409
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "fov": 38,
+      "targetLift": 1.499800000000068,
+      "visitPose": true,
+      "untouched": true
+    },
+    "walk": {
+      "mode": "walk",
+      "eye": [
+        5054.415233215057,
+        9.442493773817647,
+        4791.349893154229
+      ],
+      "target": [
+        5054.415233215057,
+        8.726264877900782,
+        4791.349893154229
+      ],
+      "yaw": -2.3940417883584075,
+      "pitch": -0.035,
+      "fov": 68,
+      "targetLift": 1.1837711040831334,
+      "visitPose": false,
+      "untouched": false,
+      "walk": {
+        "feet": 7.742493773817648,
+        "vertical": 0,
+        "grounded": true,
+        "eyeHeight": 1.7,
+        "lastSafe": {
+          "x": 5054.415233215057,
+          "z": 4791.349893154229
+        }
+      }
+    },
+    "ok": true,
+    "missing": [],
+    "errors": []
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "ortofotos": {
+    "stationWindowM": 4,
+    "gradientAlongCPixelsSourceControlled": true,
+    "reading": "paving to vegetated embankment, not curb level or as-built trace",
+    "rows": [
+      {
+        "s": 167,
+        "c2024": 3.55,
+        "c2025": 3.2,
+        "minJumpRGB": 37.74,
+        "disagreement": 0.35,
+        "cDigital": 0.278,
+        "shift2025": 2.92
+      },
+      {
+        "s": 174,
+        "c2024": 3.45,
+        "c2025": 3.35,
+        "minJumpRGB": 40.07,
+        "disagreement": 0.1,
+        "cDigital": 0.263,
+        "shift2025": 3.09
+      },
+      {
+        "s": 205,
+        "c2024": 3.35,
+        "c2025": 3.95,
+        "minJumpRGB": 31.86,
+        "disagreement": 0.6,
+        "cDigital": 0.15,
+        "shift2025": 3.8
+      },
+      {
+        "s": 212,
+        "c2024": 3.25,
+        "c2025": 4.0,
+        "minJumpRGB": 51.22,
+        "disagreement": 0.75,
+        "cDigital": 0.122,
+        "shift2025": 3.88
+      },
+      {
+        "s": 222,
+        "c2024": 3.25,
+        "c2025": 2.9,
+        "minJumpRGB": 48.25,
+        "disagreement": 0.35,
+        "cDigital": 0.093,
+        "shift2025": 2.81
+      },
+      {
+        "s": 230,
+        "c2024": 3.2,
+        "c2025": 3.0,
+        "minJumpRGB": 51.94,
+        "disagreement": 0.2,
+        "cDigital": 0.065,
+        "shift2025": 2.94
+      },
+      {
+        "s": 242,
+        "c2024": 3.15,
+        "c2025": 2.9,
+        "minJumpRGB": 51.82,
+        "disagreement": 0.25,
+        "cDigital": 0.022,
+        "shift2025": 2.88
+      },
+      {
+        "s": 252,
+        "c2024": 3.05,
+        "c2025": 2.8,
+        "minJumpRGB": 49.22,
+        "disagreement": 0.25,
+        "cDigital": -0.02,
+        "shift2025": 2.82
+      },
+      {
+        "s": 268,
+        "c2024": 3.05,
+        "c2025": 2.95,
+        "minJumpRGB": 46.01,
+        "disagreement": 0.1,
+        "cDigital": -0.077,
+        "shift2025": 3.03
+      },
+      {
+        "s": 277,
+        "c2024": 2.9,
+        "c2025": 2.85,
+        "minJumpRGB": 46.68,
+        "disagreement": 0.05,
+        "cDigital": -0.105,
+        "shift2025": 2.96
+      },
+      {
+        "s": 286,
+        "c2024": 2.85,
+        "c2025": 2.85,
+        "minJumpRGB": 40.43,
+        "disagreement": 0.0,
+        "cDigital": -0.134,
+        "shift2025": 2.98
+      },
+      {
+        "s": 300,
+        "c2024": 2.95,
+        "c2025": 2.85,
+        "minJumpRGB": 24.79,
+        "disagreement": 0.1,
+        "cDigital": -0.19,
+        "shift2025": 3.04
+      },
+      {
+        "s": 330,
+        "c2024": 4.3,
+        "c2025": 3.2,
+        "minJumpRGB": 54.11,
+        "disagreement": 1.1,
+        "cDigital": -0.29,
+        "shift2025": 3.49
+      },
+      {
+        "s": 340,
+        "c2024": 4.35,
+        "c2025": 2.75,
+        "minJumpRGB": 25.51,
+        "disagreement": 1.6,
+        "cDigital": -0.332,
+        "shift2025": 3.08
+      },
+      {
+        "s": 350,
+        "c2024": 2.6,
+        "c2025": 2.55,
+        "minJumpRGB": 39.37,
+        "disagreement": 0.05,
+        "cDigital": -0.361,
+        "shift2025": 2.91
+      }
+    ]
+  },
+  "malla": {
+    "base": "95029b1",
+    "interpretation": "photographic break between paving and vegetation, not curb dimensions",
+    "controls": 11,
+    "comparison": [
+      2.81,
+      3.09
+    ],
+    "digitalMarkerSizeM": [
+      0.015,
+      0.015,
+      0.07
+    ],
+    "scan": {
+      "controlRaysPerZone": 935,
+      "pavedUnderDigitalMinus28Cm": 935,
+      "pavedNearObserved": 0,
+      "nearObservedExistingSlope": 935,
+      "pavedBetween": 0
+    },
+    "rows": [
+      {
+        "s": 167,
+        "c2024": 3.55,
+        "c2025": 3.2,
+        "minJumpRGB": 37.74,
+        "disagreement": 0.35,
+        "cDigital": 0.278,
+        "shift2025": 2.92,
+        "rays": 85,
+        "existingDeckNearDigital": 85,
+        "anyPresentMarker": 5,
+        "existingDeckAtObserved": 0,
+        "existingDeckBetween": 0,
+        "existingEmbankmentAtObserved": 85,
+        "slopeMinMaxM": [
+          4.57981,
+          4.78144
+        ]
+      },
+      {
+        "s": 174,
+        "c2024": 3.45,
+        "c2025": 3.35,
+        "minJumpRGB": 40.07,
+        "disagreement": 0.1,
+        "cDigital": 0.263,
+        "shift2025": 3.09,
+        "rays": 85,
+        "existingDeckNearDigital": 85,
+        "anyPresentMarker": 5,
+        "existingDeckAtObserved": 0,
+        "existingDeckBetween": 0,
+        "existingEmbankmentAtObserved": 85,
+        "slopeMinMaxM": [
+          4.50308,
+          4.70444
+        ]
+      },
+      {
+        "s": 222,
+        "c2024": 3.25,
+        "c2025": 2.9,
+        "minJumpRGB": 48.25,
+        "disagreement": 0.35,
+        "cDigital": 0.093,
+        "shift2025": 2.81,
+        "rays": 85,
+        "existingDeckNearDigital": 85,
+        "anyPresentMarker": 5,
+        "existingDeckAtObserved": 0,
+        "existingDeckBetween": 0,
+        "existingEmbankmentAtObserved": 85,
+        "slopeMinMaxM": [
+          4.63339,
+          4.83351
+        ]
+      },
+      {
+        "s": 230,
+        "c2024": 3.2,
+        "c2025": 3,
+        "minJumpRGB": 51.94,
+        "disagreement": 0.2,
+        "cDigital": 0.065,
+        "shift2025": 2.94,
+        "rays": 85,
+        "existingDeckNearDigital": 85,
+        "anyPresentMarker": 5,
+        "existingDeckAtObserved": 0,
+        "existingDeckBetween": 0,
+        "existingEmbankmentAtObserved": 85,
+        "slopeMinMaxM": [
+          4.57767,
+          4.77775
+        ]
+      },
+      {
+        "s": 242,
+        "c2024": 3.15,
+        "c2025": 2.9,
+        "minJumpRGB": 51.82,
+        "disagreement": 0.25,
+        "cDigital": 0.022,
+        "shift2025": 2.88,
+        "rays": 85,
+        "existingDeckNearDigital": 85,
+        "anyPresentMarker": 5,
+        "existingDeckAtObserved": 0,
+        "existingDeckBetween": 0,
+        "existingEmbankmentAtObserved": 85,
+        "slopeMinMaxM": [
+          4.60461,
+          4.80416
+        ]
+      },
+      {
+        "s": 252,
+        "c2024": 3.05,
+        "c2025": 2.8,
+        "minJumpRGB": 49.22,
+        "disagreement": 0.25,
+        "cDigital": -0.02,
+        "shift2025": 2.82,
+        "rays": 85,
+        "existingDeckNearDigital": 85,
+        "anyPresentMarker": 5,
+        "existingDeckAtObserved": 0,
+        "existingDeckBetween": 0,
+        "existingEmbankmentAtObserved": 85,
+        "slopeMinMaxM": [
+          4.63427,
+          4.83356
+        ]
+      },
+      {
+        "s": 268,
+        "c2024": 3.05,
+        "c2025": 2.95,
+        "minJumpRGB": 46.01,
+        "disagreement": 0.1,
+        "cDigital": -0.077,
+        "shift2025": 3.03,
+        "rays": 85,
+        "existingDeckNearDigital": 85,
+        "anyPresentMarker": 5,
+        "existingDeckAtObserved": 0,
+        "existingDeckBetween": 0,
+        "existingEmbankmentAtObserved": 85,
+        "slopeMinMaxM": [
+          4.54537,
+          4.74446
+        ]
+      },
+      {
+        "s": 277,
+        "c2024": 2.9,
+        "c2025": 2.85,
+        "minJumpRGB": 46.68,
+        "disagreement": 0.05,
+        "cDigital": -0.105,
+        "shift2025": 2.96,
+        "rays": 85,
+        "existingDeckNearDigital": 85,
+        "anyPresentMarker": 5,
+        "existingDeckAtObserved": 0,
+        "existingDeckBetween": 0,
+        "existingEmbankmentAtObserved": 85,
+        "slopeMinMaxM": [
+          4.57656,
+          4.77512
+        ]
+      },
+      {
+        "s": 286,
+        "c2024": 2.85,
+        "c2025": 2.85,
+        "minJumpRGB": 40.43,
+        "disagreement": 0,
+        "cDigital": -0.134,
+        "shift2025": 2.98,
+        "rays": 85,
+        "existingDeckNearDigital": 85,
+        "anyPresentMarker": 5,
+        "existingDeckAtObserved": 0,
+        "existingDeckBetween": 0,
+        "existingEmbankmentAtObserved": 85,
+        "slopeMinMaxM": [
+          4.56377,
+          4.76218
+        ]
+      },
+      {
+        "s": 300,
+        "c2024": 2.95,
+        "c2025": 2.85,
+        "minJumpRGB": 24.79,
+        "disagreement": 0.1,
+        "cDigital": -0.19,
+        "shift2025": 3.04,
+        "rays": 85,
+        "existingDeckNearDigital": 85,
+        "anyPresentMarker": 5,
+        "existingDeckAtObserved": 0,
+        "existingDeckBetween": 0,
+        "existingEmbankmentAtObserved": 85,
+        "slopeMinMaxM": [
+          4.54385,
+          4.74198
+        ]
+      },
+      {
+        "s": 350,
+        "c2024": 2.6,
+        "c2025": 2.55,
+        "minJumpRGB": 39.37,
+        "disagreement": 0.05,
+        "cDigital": -0.361,
+        "shift2025": 2.91,
+        "rays": 85,
+        "existingDeckNearDigital": 85,
+        "anyPresentMarker": 5,
+        "existingDeckAtObserved": 0,
+        "existingDeckBetween": 0,
+        "existingEmbankmentAtObserved": 85,
+        "slopeMinMaxM": [
+          4.75842,
+          4.95929
+        ]
+      }
+    ]
+  }
+}

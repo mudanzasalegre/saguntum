@@ -1,0 +1,798 @@
+{
+  "base": "86bcda5b81688ac144d8911b83161ea96c3ec47c",
+  "currentOuterFace": {
+    "radius": 38.65,
+    "visibleFrom": 17.15,
+    "copingFrom": 20.06,
+    "crown": 20.2,
+    "angles": [
+      [
+        0.7330382858376184,
+        1.5268140296446395
+      ],
+      [
+        1.6147786239451536,
+        2.1642082724729685
+      ]
+    ],
+    "source": "ICV RGB 2025 and IGN PNOA 2024 (ends in plan); Duccio Malagamba (treads and supporting wall); D01 p.35–36 (finish)",
+    "geometry": "two unequal ends read in plan; model elevations, radii, axial break and four seat rows unchanged"
+  },
+  "results": [
+    {
+      "viewer": "Atlas clásico",
+      "lidarBelowModeledCrest": [
+        {
+          "year": 2009,
+          "points": [
+            {
+              "x": 19.71,
+              "z": 33.168,
+              "r": 38.582,
+              "angle": 59.278,
+              "sourceOrthometricM": 103.02,
+              "cl": 6,
+              "modelLocalY": 20.2,
+              "component": "limestone"
+            },
+            {
+              "x": 11.602,
+              "z": 36.704,
+              "r": 38.494,
+              "angle": 72.459,
+              "sourceOrthometricM": 103.1,
+              "cl": 6,
+              "modelLocalY": 20.2,
+              "component": "limestone"
+            },
+            {
+              "x": 9.693,
+              "z": 37.32,
+              "r": 38.558,
+              "angle": 75.441,
+              "sourceOrthometricM": 103.17,
+              "cl": 6,
+              "modelLocalY": 20.2,
+              "component": "limestone"
+            }
+          ]
+        },
+        {
+          "year": 2015,
+          "points": [
+            {
+              "x": -3.656,
+              "z": 38.402,
+              "r": 38.576,
+              "angle": 95.439,
+              "sourceOrthometricM": 103.35,
+              "cl": 2,
+              "modelLocalY": 20.2,
+              "component": "limestone"
+            },
+            {
+              "x": -10.225,
+              "z": 37.064,
+              "r": 38.449,
+              "angle": 105.422,
+              "sourceOrthometricM": 103.25,
+              "cl": 2,
+              "modelLocalY": 20.2,
+              "component": "limestone"
+            },
+            {
+              "x": -6.55,
+              "z": 37.882,
+              "r": 38.444,
+              "angle": 99.81,
+              "sourceOrthometricM": 103.31,
+              "cl": 2,
+              "modelLocalY": 20.2,
+              "component": "limestone"
+            },
+            {
+              "x": 4.522,
+              "z": 38.233,
+              "r": 38.499,
+              "angle": 83.255,
+              "sourceOrthometricM": 103.21,
+              "cl": 2,
+              "modelLocalY": 20.2,
+              "component": "limestone"
+            },
+            {
+              "x": 14.009,
+              "z": 35.834,
+              "r": 38.475,
+              "angle": 68.647,
+              "sourceOrthometricM": 102.99,
+              "cl": 2,
+              "modelLocalY": 20.2,
+              "component": "limestone"
+            },
+            {
+              "x": 18.361,
+              "z": 33.801,
+              "r": 38.466,
+              "angle": 61.489,
+              "sourceOrthometricM": 102.95,
+              "cl": 2,
+              "modelLocalY": 20.2,
+              "component": "limestone"
+            },
+            {
+              "x": 19.354,
+              "z": 33.327,
+              "r": 38.539,
+              "angle": 59.855,
+              "sourceOrthometricM": 102.94,
+              "cl": 2,
+              "modelLocalY": 20.2,
+              "component": "limestone"
+            },
+            {
+              "x": 20.231,
+              "z": 32.823,
+              "r": 38.557,
+              "angle": 58.352,
+              "sourceOrthometricM": 102.93,
+              "cl": 2,
+              "modelLocalY": 20.2,
+              "component": "limestone"
+            }
+          ]
+        }
+      ],
+      "observedCrestBand": [
+        {
+          "year": 2009,
+          "points": [
+            {
+              "x": 18.526,
+              "z": 32.189,
+              "r": 37.14,
+              "angle": 60.079,
+              "sourceOrthometricM": 107.51,
+              "cl": 6,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 16.282,
+              "z": 33.336,
+              "r": 37.1,
+              "angle": 63.969,
+              "sourceOrthometricM": 107.46,
+              "cl": 6,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 13.362,
+              "z": 34.985,
+              "r": 37.45,
+              "angle": 69.096,
+              "sourceOrthometricM": 107.51,
+              "cl": 6,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 11.8,
+              "z": 35.906,
+              "r": 37.796,
+              "angle": 71.807,
+              "sourceOrthometricM": 107.44,
+              "cl": 6,
+              "modelLocalY": 20.2,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 6.89,
+              "z": 36.45,
+              "r": 37.096,
+              "angle": 79.296,
+              "sourceOrthometricM": 107.51,
+              "cl": 6,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": -7.843,
+              "z": 36.252,
+              "r": 37.091,
+              "angle": 102.208,
+              "sourceOrthometricM": 107.51,
+              "cl": 6,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            }
+          ]
+        },
+        {
+          "year": 2015,
+          "points": [
+            {
+              "x": -8.906,
+              "z": 36.503,
+              "r": 37.573,
+              "angle": 103.711,
+              "sourceOrthometricM": 107.41,
+              "cl": 5,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": -9.817,
+              "z": 36.059,
+              "r": 37.371,
+              "angle": 105.23,
+              "sourceOrthometricM": 107.43,
+              "cl": 5,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": -5.989,
+              "z": 37.045,
+              "r": 37.526,
+              "angle": 99.184,
+              "sourceOrthometricM": 107.45,
+              "cl": 5,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": -6.928,
+              "z": 36.593,
+              "r": 37.243,
+              "angle": 100.721,
+              "sourceOrthometricM": 107.44,
+              "cl": 5,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": -10.738,
+              "z": 35.62,
+              "r": 37.203,
+              "angle": 106.776,
+              "sourceOrthometricM": 107.43,
+              "cl": 5,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 6.316,
+              "z": 37.305,
+              "r": 37.836,
+              "angle": 80.39,
+              "sourceOrthometricM": 107.48,
+              "cl": 6,
+              "modelLocalY": 20.2,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 5.382,
+              "z": 36.861,
+              "r": 37.252,
+              "angle": 81.693,
+              "sourceOrthometricM": 107.44,
+              "cl": 5,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 8.269,
+              "z": 36.599,
+              "r": 37.522,
+              "angle": 77.269,
+              "sourceOrthometricM": 107.44,
+              "cl": 6,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 9.401,
+              "z": 36.111,
+              "r": 37.314,
+              "angle": 75.408,
+              "sourceOrthometricM": 107.43,
+              "cl": 6,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 11.325,
+              "z": 35.767,
+              "r": 37.518,
+              "angle": 72.43,
+              "sourceOrthometricM": 107.4,
+              "cl": 6,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 13.477,
+              "z": 35.319,
+              "r": 37.803,
+              "angle": 69.115,
+              "sourceOrthometricM": 107.44,
+              "cl": 5,
+              "modelLocalY": 20.2,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 12.507,
+              "z": 34.849,
+              "r": 37.026,
+              "angle": 70.258,
+              "sourceOrthometricM": 107.47,
+              "cl": 6,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 14.482,
+              "z": 34.693,
+              "r": 37.595,
+              "angle": 67.343,
+              "sourceOrthometricM": 107.43,
+              "cl": 5,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 15.799,
+              "z": 33.908,
+              "r": 37.408,
+              "angle": 65.017,
+              "sourceOrthometricM": 107.44,
+              "cl": 5,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 17.824,
+              "z": 33.278,
+              "r": 37.751,
+              "angle": 61.826,
+              "sourceOrthometricM": 107.43,
+              "cl": 5,
+              "modelLocalY": 20.2,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 18.817,
+              "z": 32.804,
+              "r": 37.818,
+              "angle": 60.16,
+              "sourceOrthometricM": 107.43,
+              "cl": 5,
+              "modelLocalY": 20.2,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 19.685,
+              "z": 32.305,
+              "r": 37.83,
+              "angle": 58.644,
+              "sourceOrthometricM": 107.43,
+              "cl": 5,
+              "modelLocalY": 20.2,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 20.407,
+              "z": 31.037,
+              "r": 37.145,
+              "angle": 56.674,
+              "sourceOrthometricM": 107.45,
+              "cl": 5,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 3.145,
+              "z": 37.319,
+              "r": 37.451,
+              "angle": 85.182,
+              "sourceOrthometricM": 107.45,
+              "cl": 5,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "viewer": "Simulador",
+      "lidarBelowModeledCrest": [
+        {
+          "year": 2009,
+          "points": [
+            {
+              "x": 19.71,
+              "z": 33.168,
+              "r": 38.582,
+              "angle": 59.278,
+              "sourceOrthometricM": 103.02,
+              "cl": 6,
+              "modelLocalY": 20.2,
+              "component": "limestone"
+            },
+            {
+              "x": 11.602,
+              "z": 36.704,
+              "r": 38.494,
+              "angle": 72.459,
+              "sourceOrthometricM": 103.1,
+              "cl": 6,
+              "modelLocalY": 20.2,
+              "component": "limestone"
+            },
+            {
+              "x": 9.693,
+              "z": 37.32,
+              "r": 38.558,
+              "angle": 75.441,
+              "sourceOrthometricM": 103.17,
+              "cl": 6,
+              "modelLocalY": 20.2,
+              "component": "limestone"
+            }
+          ]
+        },
+        {
+          "year": 2015,
+          "points": [
+            {
+              "x": -3.656,
+              "z": 38.402,
+              "r": 38.576,
+              "angle": 95.439,
+              "sourceOrthometricM": 103.35,
+              "cl": 2,
+              "modelLocalY": 20.2,
+              "component": "limestone"
+            },
+            {
+              "x": -10.225,
+              "z": 37.064,
+              "r": 38.449,
+              "angle": 105.422,
+              "sourceOrthometricM": 103.25,
+              "cl": 2,
+              "modelLocalY": 20.2,
+              "component": "limestone"
+            },
+            {
+              "x": -6.55,
+              "z": 37.882,
+              "r": 38.444,
+              "angle": 99.81,
+              "sourceOrthometricM": 103.31,
+              "cl": 2,
+              "modelLocalY": 20.2,
+              "component": "limestone"
+            },
+            {
+              "x": 4.522,
+              "z": 38.233,
+              "r": 38.499,
+              "angle": 83.255,
+              "sourceOrthometricM": 103.21,
+              "cl": 2,
+              "modelLocalY": 20.2,
+              "component": "limestone"
+            },
+            {
+              "x": 14.009,
+              "z": 35.834,
+              "r": 38.475,
+              "angle": 68.647,
+              "sourceOrthometricM": 102.99,
+              "cl": 2,
+              "modelLocalY": 20.2,
+              "component": "limestone"
+            },
+            {
+              "x": 18.361,
+              "z": 33.801,
+              "r": 38.466,
+              "angle": 61.489,
+              "sourceOrthometricM": 102.95,
+              "cl": 2,
+              "modelLocalY": 20.2,
+              "component": "limestone"
+            },
+            {
+              "x": 19.354,
+              "z": 33.327,
+              "r": 38.539,
+              "angle": 59.855,
+              "sourceOrthometricM": 102.94,
+              "cl": 2,
+              "modelLocalY": 20.2,
+              "component": "limestone"
+            },
+            {
+              "x": 20.231,
+              "z": 32.823,
+              "r": 38.557,
+              "angle": 58.352,
+              "sourceOrthometricM": 102.93,
+              "cl": 2,
+              "modelLocalY": 20.2,
+              "component": "limestone"
+            }
+          ]
+        }
+      ],
+      "observedCrestBand": [
+        {
+          "year": 2009,
+          "points": [
+            {
+              "x": 18.526,
+              "z": 32.189,
+              "r": 37.14,
+              "angle": 60.079,
+              "sourceOrthometricM": 107.51,
+              "cl": 6,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 16.282,
+              "z": 33.336,
+              "r": 37.1,
+              "angle": 63.969,
+              "sourceOrthometricM": 107.46,
+              "cl": 6,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 13.362,
+              "z": 34.985,
+              "r": 37.45,
+              "angle": 69.096,
+              "sourceOrthometricM": 107.51,
+              "cl": 6,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 11.8,
+              "z": 35.906,
+              "r": 37.796,
+              "angle": 71.807,
+              "sourceOrthometricM": 107.44,
+              "cl": 6,
+              "modelLocalY": 20.2,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 6.89,
+              "z": 36.45,
+              "r": 37.096,
+              "angle": 79.296,
+              "sourceOrthometricM": 107.51,
+              "cl": 6,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": -7.843,
+              "z": 36.252,
+              "r": 37.091,
+              "angle": 102.208,
+              "sourceOrthometricM": 107.51,
+              "cl": 6,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            }
+          ]
+        },
+        {
+          "year": 2015,
+          "points": [
+            {
+              "x": -8.906,
+              "z": 36.503,
+              "r": 37.573,
+              "angle": 103.711,
+              "sourceOrthometricM": 107.41,
+              "cl": 5,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": -9.817,
+              "z": 36.059,
+              "r": 37.371,
+              "angle": 105.23,
+              "sourceOrthometricM": 107.43,
+              "cl": 5,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": -5.989,
+              "z": 37.045,
+              "r": 37.526,
+              "angle": 99.184,
+              "sourceOrthometricM": 107.45,
+              "cl": 5,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": -6.928,
+              "z": 36.593,
+              "r": 37.243,
+              "angle": 100.721,
+              "sourceOrthometricM": 107.44,
+              "cl": 5,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": -10.738,
+              "z": 35.62,
+              "r": 37.203,
+              "angle": 106.776,
+              "sourceOrthometricM": 107.43,
+              "cl": 5,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 6.316,
+              "z": 37.305,
+              "r": 37.836,
+              "angle": 80.39,
+              "sourceOrthometricM": 107.48,
+              "cl": 6,
+              "modelLocalY": 20.2,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 5.382,
+              "z": 36.861,
+              "r": 37.252,
+              "angle": 81.693,
+              "sourceOrthometricM": 107.44,
+              "cl": 5,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 8.269,
+              "z": 36.599,
+              "r": 37.522,
+              "angle": 77.269,
+              "sourceOrthometricM": 107.44,
+              "cl": 6,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 9.401,
+              "z": 36.111,
+              "r": 37.314,
+              "angle": 75.408,
+              "sourceOrthometricM": 107.43,
+              "cl": 6,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 11.325,
+              "z": 35.767,
+              "r": 37.518,
+              "angle": 72.43,
+              "sourceOrthometricM": 107.4,
+              "cl": 6,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 13.477,
+              "z": 35.319,
+              "r": 37.803,
+              "angle": 69.115,
+              "sourceOrthometricM": 107.44,
+              "cl": 5,
+              "modelLocalY": 20.2,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 12.507,
+              "z": 34.849,
+              "r": 37.026,
+              "angle": 70.258,
+              "sourceOrthometricM": 107.47,
+              "cl": 6,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 14.482,
+              "z": 34.693,
+              "r": 37.595,
+              "angle": 67.343,
+              "sourceOrthometricM": 107.43,
+              "cl": 5,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 15.799,
+              "z": 33.908,
+              "r": 37.408,
+              "angle": 65.017,
+              "sourceOrthometricM": 107.44,
+              "cl": 5,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 17.824,
+              "z": 33.278,
+              "r": 37.751,
+              "angle": 61.826,
+              "sourceOrthometricM": 107.43,
+              "cl": 5,
+              "modelLocalY": 20.2,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 18.817,
+              "z": 32.804,
+              "r": 37.818,
+              "angle": 60.16,
+              "sourceOrthometricM": 107.43,
+              "cl": 5,
+              "modelLocalY": 20.2,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 19.685,
+              "z": 32.305,
+              "r": 37.83,
+              "angle": 58.644,
+              "sourceOrthometricM": 107.43,
+              "cl": 5,
+              "modelLocalY": 20.2,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 20.407,
+              "z": 31.037,
+              "r": 37.145,
+              "angle": 56.674,
+              "sourceOrthometricM": 107.45,
+              "cl": 5,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            },
+            {
+              "x": 3.145,
+              "z": 37.319,
+              "r": 37.451,
+              "angle": 85.182,
+              "sourceOrthometricM": 107.45,
+              "cl": 5,
+              "modelLocalY": 19.4,
+              "component": "caveaSlab"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "note": "Raw ICV returns used as x/z sample locations; Y reported in separate model-relative and source absolutedatum columns. Window is not a wall survey; see paired controls."
+}

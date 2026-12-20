@@ -1,0 +1,253 @@
+{
+  "base": "af68613acc5446c75d7b6cd819cfb62981ea1947",
+  "engine": "WebKit WPE emulado",
+  "files": {
+    "santa-maria-visit.json": "8689711bd14bcf08d1752d457bbaf03f380226c3369e09ac9819560668407a7b",
+    "theatre-visit.json": "56bc62f75089d91a77a7ca4c2cecd11e5352e9e40f526ce14beade40574d6db3",
+    "horno-visit.json": "0872d0b7c92169d25918cc74172ee7daf51b6adbdff3dc267b6ce8c8a701e0e6",
+    "pantalan-paseo-visit.json": "6335ecee9c9416869ebe04c7ed26a182d38e12b6db43b9b6389d5e9384d18e6a",
+    "marjal-visit.json": "cedf4f137d8f782b50a77961fdab43849246dff842ce64c2886abff858067497"
+  },
+  "results": {
+    "plan": {
+      "atlas-2d": {
+        "ok": true,
+        "rows": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-bovedas",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d",
+            "source": "https://www.academia.edu/78069190/B%C3%B3vedas_valencianas_de_cruceria_de_los_siglos_XIV_al_XVI_Traza_y_montea",
+            "limitsConfirmed": true
+          },
+          {
+            "place": "theatre",
+            "stop": "teatro-vomitoria",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d",
+            "source": "https://cecilioalcaraz.blogspot.com/2017/06/1987-excursio-sagunt.html",
+            "limitsConfirmed": true,
+            "returnedCurrent": true
+          },
+          {
+            "place": "horno",
+            "stop": "horno-entorno",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d",
+            "source": "https://patrindustrialquitectonico.blogspot.com/2013/10/entrevista-al-arquitecto-carmel-gradoli.html?m=0",
+            "limitsConfirmed": true
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-cinta",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d",
+            "source": "https://abandonedspain.com/wp-content/uploads/2020/01/Pantalan_Puerto_Sagunto_21_Pau-1024x683.jpg",
+            "limitsConfirmed": true
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "senillar",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d",
+            "source": "https://aytosagunto.es/media/5kknpxv1/terme07elscamins.pdf#page=20",
+            "limitsConfirmed": true
+          }
+        ]
+      },
+      "sim-2d": {
+        "ok": true,
+        "rows": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-bovedas",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d",
+            "source": "https://www.academia.edu/78069190/B%C3%B3vedas_valencianas_de_cruceria_de_los_siglos_XIV_al_XVI_Traza_y_montea",
+            "limitsConfirmed": true
+          },
+          {
+            "place": "theatre",
+            "stop": "teatro-vomitoria",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d",
+            "source": "https://cecilioalcaraz.blogspot.com/2017/06/1987-excursio-sagunt.html",
+            "limitsConfirmed": true,
+            "returnedCurrent": true
+          },
+          {
+            "place": "horno",
+            "stop": "horno-entorno",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d",
+            "source": "https://patrindustrialquitectonico.blogspot.com/2013/10/entrevista-al-arquitecto-carmel-gradoli.html?m=0",
+            "limitsConfirmed": true
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-cinta",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d",
+            "source": "https://abandonedspain.com/wp-content/uploads/2020/01/Pantalan_Puerto_Sagunto_21_Pau-1024x683.jpg",
+            "limitsConfirmed": true
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "senillar",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d",
+            "source": "https://aytosagunto.es/media/5kknpxv1/terme07elscamins.pdf#page=20",
+            "limitsConfirmed": true
+          }
+        ]
+      }
+    },
+    "sagunto": {
+      "atlas-webgl2": {
+        "ok": true,
+        "rows": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-bovedas",
+            "triangles": 2641379,
+            "loaded": [
+              "plaza-mayor"
+            ],
+            "mode": "webgl2",
+            "source": "https://www.academia.edu/78069190/B%C3%B3vedas_valencianas_de_cruceria_de_los_siglos_XIV_al_XVI_Traza_y_montea",
+            "limitsConfirmed": true
+          },
+          {
+            "place": "theatre",
+            "stop": "teatro-vomitoria",
+            "triangles": 2003294,
+            "loaded": [
+              "theatre"
+            ],
+            "mode": "webgl2",
+            "source": "https://cecilioalcaraz.blogspot.com/2017/06/1987-excursio-sagunt.html",
+            "limitsConfirmed": true,
+            "returnedCurrent": true
+          }
+        ]
+      },
+      "sim-webgl2": {
+        "ok": true,
+        "rows": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-bovedas",
+            "triangles": 2786714,
+            "loaded": [
+              "plaza-mayor"
+            ],
+            "mode": "webgl2",
+            "source": "https://www.academia.edu/78069190/B%C3%B3vedas_valencianas_de_cruceria_de_los_siglos_XIV_al_XVI_Traza_y_montea",
+            "limitsConfirmed": true
+          },
+          {
+            "place": "theatre",
+            "stop": "teatro-vomitoria",
+            "triangles": 1808809,
+            "loaded": [
+              "theatre"
+            ],
+            "mode": "webgl2",
+            "source": "https://cecilioalcaraz.blogspot.com/2017/06/1987-excursio-sagunt.html",
+            "limitsConfirmed": true,
+            "returnedCurrent": true
+          }
+        ]
+      }
+    },
+    "puerto-marjal": {
+      "atlas-webgl2": {
+        "ok": true,
+        "rows": [
+          {
+            "place": "horno",
+            "stop": "horno-entorno",
+            "triangles": 1028885,
+            "loaded": [
+              "horno"
+            ],
+            "mode": "webgl2",
+            "source": "https://patrindustrialquitectonico.blogspot.com/2013/10/entrevista-al-arquitecto-carmel-gradoli.html?m=0",
+            "limitsConfirmed": true
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-cinta",
+            "triangles": 327915,
+            "loaded": [
+              "pantalan"
+            ],
+            "mode": "webgl2",
+            "source": "https://abandonedspain.com/wp-content/uploads/2020/01/Pantalan_Puerto_Sagunto_21_Pau-1024x683.jpg",
+            "limitsConfirmed": true
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "senillar",
+            "triangles": 701090,
+            "loaded": [
+              "marjal-moros"
+            ],
+            "mode": "webgl2",
+            "source": "https://aytosagunto.es/media/5kknpxv1/terme07elscamins.pdf#page=20",
+            "limitsConfirmed": true
+          }
+        ]
+      },
+      "sim-webgl2": {
+        "ok": true,
+        "rows": [
+          {
+            "place": "horno",
+            "stop": "horno-entorno",
+            "triangles": 806315,
+            "loaded": [
+              "horno"
+            ],
+            "mode": "webgl2",
+            "source": "https://patrindustrialquitectonico.blogspot.com/2013/10/entrevista-al-arquitecto-carmel-gradoli.html?m=0",
+            "limitsConfirmed": true
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-cinta",
+            "triangles": 348757,
+            "loaded": [
+              "pantalan"
+            ],
+            "mode": "webgl2",
+            "source": "https://abandonedspain.com/wp-content/uploads/2020/01/Pantalan_Puerto_Sagunto_21_Pau-1024x683.jpg",
+            "limitsConfirmed": true
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "senillar",
+            "triangles": 1919445,
+            "loaded": [
+              "marjal-moros"
+            ],
+            "mode": "webgl2",
+            "source": "https://aytosagunto.es/media/5kknpxv1/terme07elscamins.pdf#page=20",
+            "limitsConfirmed": true
+          }
+        ]
+      }
+    }
+  }
+}

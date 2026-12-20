@@ -1,0 +1,1870 @@
+{
+  "ortofoto": {
+    "samples": 49,
+    "material": "ortho gamma luma proxies only, not CRC/true material",
+    "length": 14.682,
+    "stat": {
+      "axis": 170.341,
+      "left": 172.844,
+      "right": 170.757
+    },
+    "bolderBothSides": 0,
+    "medianCenterVsSide": 0.115
+  },
+  "sondeo": {
+    "ID": "1134646160:0",
+    "world": [
+      [
+        4626.2,
+        5324
+      ],
+      [
+        4627.5,
+        5336
+      ],
+      [
+        4636.5,
+        5347.6
+      ]
+    ],
+    "distance": [
+      12.07021,
+      14.68196
+    ],
+    "native": {
+      "width": 1.35,
+      "profile": [
+        2,
+        2,
+        0.675000011920929,
+        0
+      ],
+      "totalTriangles": 8,
+      "LOD": {
+        "24": [
+          {
+            "count": 141,
+            "hits": 141,
+            "visiblyAboveSurface": 141,
+            "riseRangeMedian": [
+              0.25758,
+              0.37246,
+              0.46957
+            ]
+          },
+          {
+            "count": 171,
+            "hits": 171,
+            "visiblyAboveSurface": 171,
+            "riseRangeMedian": [
+              0.20167,
+              0.27995,
+              0.47673
+            ]
+          }
+        ],
+        "60": [
+          {
+            "count": 141,
+            "hits": 141,
+            "visiblyAboveSurface": 102,
+            "riseRangeMedian": [
+              -0.16633,
+              0.13406,
+              0.19263
+            ]
+          },
+          {
+            "count": 171,
+            "hits": 171,
+            "visiblyAboveSurface": 171,
+            "riseRangeMedian": [
+              0.16997,
+              0.2297,
+              0.31922
+            ]
+          }
+        ],
+        "150": [
+          {
+            "count": 141,
+            "hits": 141,
+            "visiblyAboveSurface": 141,
+            "riseRangeMedian": [
+              0.12169,
+              0.15101,
+              0.19888
+            ]
+          },
+          {
+            "count": 171,
+            "hits": 171,
+            "visiblyAboveSurface": 171,
+            "riseRangeMedian": [
+              0.19331,
+              0.22961,
+              0.28814
+            ]
+          }
+        ]
+      },
+      "centerlineShift": [
+        0.04856,
+        0.04622,
+        0.02002
+      ]
+    },
+    "classic": {
+      "desktop": {
+        "totalTriangles": 10,
+        "urbanSegments": 6,
+        "heightAtRoute": [
+          {
+            "count": 141,
+            "hits": 141,
+            "visiblyAboveSurface": 141,
+            "riseRangeMedian": [
+              0.0612,
+              0.14734,
+              0.20667
+            ]
+          },
+          {
+            "count": 171,
+            "hits": 171,
+            "visiblyAboveSurface": 171,
+            "riseRangeMedian": [
+              0.06395,
+              0.10829,
+              0.1535
+            ]
+          }
+        ]
+      },
+      "eraReduced": {
+        "totalTriangles": 10,
+        "urbanSegments": 6,
+        "heightAtRoute": [
+          {
+            "count": 141,
+            "hits": 141,
+            "visiblyAboveSurface": 141,
+            "riseRangeMedian": [
+              0.07731,
+              0.14912,
+              0.19902
+            ]
+          },
+          {
+            "count": 171,
+            "hits": 171,
+            "visiblyAboveSurface": 171,
+            "riseRangeMedian": [
+              0.00554,
+              0.07601,
+              0.18244
+            ]
+          }
+        ]
+      }
+    },
+    "geo": [
+      [
+        -0.2664258,
+        39.6247091
+      ],
+      [
+        -0.2664151,
+        39.6246007
+      ],
+      [
+        -0.2663147,
+        39.6244944
+      ]
+    ]
+  },
+  "corte": {
+    "ID": "1134646160:0",
+    "world": [
+      [
+        4626.2,
+        5324
+      ],
+      [
+        4627.5,
+        5336
+      ],
+      [
+        4636.5,
+        5347.6
+      ]
+    ],
+    "distance": [
+      12.07021,
+      14.68196
+    ],
+    "native": {
+      "width": 1.35,
+      "profile": [
+        2,
+        2,
+        0.675000011920929,
+        0
+      ],
+      "totalTriangles": 8,
+      "LOD": {
+        "24": [
+          {
+            "count": 141,
+            "hits": 141,
+            "visiblyAboveSurface": 141,
+            "riseRangeMedian": [
+              0.25758,
+              0.37246,
+              0.46957
+            ]
+          },
+          {
+            "count": 171,
+            "hits": 171,
+            "visiblyAboveSurface": 171,
+            "riseRangeMedian": [
+              0.20167,
+              0.27995,
+              0.47673
+            ]
+          }
+        ],
+        "60": [
+          {
+            "count": 141,
+            "hits": 141,
+            "visiblyAboveSurface": 102,
+            "riseRangeMedian": [
+              -0.16633,
+              0.13406,
+              0.19263
+            ]
+          },
+          {
+            "count": 171,
+            "hits": 171,
+            "visiblyAboveSurface": 171,
+            "riseRangeMedian": [
+              0.16997,
+              0.2297,
+              0.31922
+            ]
+          }
+        ],
+        "150": [
+          {
+            "count": 141,
+            "hits": 141,
+            "visiblyAboveSurface": 141,
+            "riseRangeMedian": [
+              0.12169,
+              0.15101,
+              0.19888
+            ]
+          },
+          {
+            "count": 171,
+            "hits": 171,
+            "visiblyAboveSurface": 171,
+            "riseRangeMedian": [
+              0.19331,
+              0.22961,
+              0.28814
+            ]
+          }
+        ],
+        "150-open-cap": [
+          {
+            "x": 4628.15039,
+            "z": 5335.7373,
+            "rise": 0.19097
+          },
+          {
+            "x": 4628.02031,
+            "z": 5335.78984,
+            "rise": 0.19878
+          },
+          {
+            "x": 4627.89023,
+            "z": 5335.84238,
+            "rise": 0.2011
+          },
+          {
+            "x": 4627.76016,
+            "z": 5335.89492,
+            "rise": 0.2024
+          },
+          {
+            "x": 4627.63008,
+            "z": 5335.94746,
+            "rise": 0.2037
+          },
+          {
+            "x": 4627.5,
+            "z": 5336,
+            "rise": 0.205
+          },
+          {
+            "x": 4627.36992,
+            "z": 5336.05254,
+            "rise": 0.2063
+          },
+          {
+            "x": 4627.23984,
+            "z": 5336.10508,
+            "rise": 0.2076
+          },
+          {
+            "x": 4627.10977,
+            "z": 5336.15762,
+            "rise": 0.2089
+          },
+          {
+            "x": 4626.97969,
+            "z": 5336.21016,
+            "rise": 0.21021
+          },
+          {
+            "x": 4626.84961,
+            "z": 5336.2627,
+            "rise": 0.21151
+          }
+        ],
+        "60-open-cap": [
+          {
+            "x": 4628.15039,
+            "z": 5335.7373,
+            "rise": 0.15923
+          },
+          {
+            "x": 4628.02031,
+            "z": 5335.78984,
+            "rise": 0.16339
+          },
+          {
+            "x": 4627.89023,
+            "z": 5335.84238,
+            "rise": 0.16754
+          },
+          {
+            "x": 4627.76016,
+            "z": 5335.89492,
+            "rise": 0.17169
+          },
+          {
+            "x": 4627.63008,
+            "z": 5335.94746,
+            "rise": 0.17585
+          },
+          {
+            "x": 4627.5,
+            "z": 5336,
+            "rise": 0.18
+          },
+          {
+            "x": 4627.36992,
+            "z": 5336.05254,
+            "rise": 0.18415
+          },
+          {
+            "x": 4627.23984,
+            "z": 5336.10508,
+            "rise": 0.18831
+          },
+          {
+            "x": 4627.10977,
+            "z": 5336.15762,
+            "rise": 0.19246
+          },
+          {
+            "x": 4626.97969,
+            "z": 5336.21016,
+            "rise": 0.19661
+          },
+          {
+            "x": 4626.84961,
+            "z": 5336.2627,
+            "rise": 0.20077
+          }
+        ],
+        "24-open-cap": [
+          {
+            "x": 4628.15039,
+            "z": 5335.7373,
+            "rise": 0.28148
+          },
+          {
+            "x": 4628.02031,
+            "z": 5335.78984,
+            "rise": 0.28718
+          },
+          {
+            "x": 4627.89023,
+            "z": 5335.84238,
+            "rise": 0.29289
+          },
+          {
+            "x": 4627.76016,
+            "z": 5335.89492,
+            "rise": 0.29859
+          },
+          {
+            "x": 4627.63008,
+            "z": 5335.94746,
+            "rise": 0.3043
+          },
+          {
+            "x": 4627.5,
+            "z": 5336,
+            "rise": 0.31
+          },
+          {
+            "x": 4627.36992,
+            "z": 5336.05254,
+            "rise": 0.3157
+          },
+          {
+            "x": 4627.23984,
+            "z": 5336.10508,
+            "rise": 0.32141
+          },
+          {
+            "x": 4627.10977,
+            "z": 5336.15762,
+            "rise": 0.32711
+          },
+          {
+            "x": 4626.97969,
+            "z": 5336.21016,
+            "rise": 0.33282
+          },
+          {
+            "x": 4626.84961,
+            "z": 5336.2627,
+            "rise": 0.33852
+          }
+        ]
+      },
+      "centerlineShift": [
+        0.04856,
+        0.04622,
+        0.02002
+      ]
+    },
+    "classic": {
+      "desktop": {
+        "totalTriangles": 10,
+        "urbanSegments": 6,
+        "capJoints": [
+          [
+            [
+              993.24135,
+              6055.67605,
+              0.14456
+            ],
+            [
+              993.10175,
+              6055.68666,
+              0.1376
+            ],
+            [
+              992.96215,
+              6055.69726,
+              0.13063
+            ],
+            [
+              992.82255,
+              6055.70787,
+              0.12367
+            ],
+            [
+              992.68295,
+              6055.71847,
+              0.1167
+            ],
+            [
+              992.54336,
+              6055.72908,
+              0.10057
+            ],
+            [
+              992.40376,
+              6055.73968,
+              0.09319
+            ],
+            [
+              992.26416,
+              6055.75029,
+              0.08581
+            ],
+            [
+              992.12456,
+              6055.76089,
+              0.07843
+            ],
+            [
+              991.98497,
+              6055.7715,
+              0.07106
+            ],
+            [
+              991.84537,
+              6055.7821,
+              null
+            ]
+          ]
+        ],
+        "heightAtRoute": [
+          {
+            "count": 141,
+            "hits": 141,
+            "visiblyAboveSurface": 141,
+            "riseRangeMedian": [
+              0.0612,
+              0.14734,
+              0.20667
+            ]
+          },
+          {
+            "count": 171,
+            "hits": 171,
+            "visiblyAboveSurface": 171,
+            "riseRangeMedian": [
+              0.06395,
+              0.10829,
+              0.1535
+            ]
+          }
+        ]
+      },
+      "eraReduced": {
+        "totalTriangles": 10,
+        "urbanSegments": 6,
+        "capJoints": [
+          [
+            [
+              993.24135,
+              6055.67605,
+              0.10568
+            ],
+            [
+              993.10175,
+              6055.68666,
+              0.10664
+            ],
+            [
+              992.96215,
+              6055.69726,
+              0.10761
+            ],
+            [
+              992.82255,
+              6055.70787,
+              0.10858
+            ],
+            [
+              992.68295,
+              6055.71847,
+              0.11
+            ],
+            [
+              992.54336,
+              6055.72908,
+              0.10371
+            ],
+            [
+              992.40376,
+              6055.73968,
+              0.10618
+            ],
+            [
+              992.26416,
+              6055.75029,
+              0.10864
+            ],
+            [
+              992.12456,
+              6055.76089,
+              0.11111
+            ],
+            [
+              991.98497,
+              6055.7715,
+              0.11271
+            ],
+            [
+              991.84537,
+              6055.7821,
+              null
+            ]
+          ]
+        ],
+        "heightAtRoute": [
+          {
+            "count": 141,
+            "hits": 141,
+            "visiblyAboveSurface": 141,
+            "riseRangeMedian": [
+              0.07731,
+              0.14912,
+              0.19902
+            ]
+          },
+          {
+            "count": 171,
+            "hits": 171,
+            "visiblyAboveSurface": 171,
+            "riseRangeMedian": [
+              0.00554,
+              0.07601,
+              0.18244
+            ]
+          }
+        ]
+      }
+    },
+    "geo": [
+      [
+        -0.2664258,
+        39.6247091
+      ],
+      [
+        -0.2664151,
+        39.6246007
+      ],
+      [
+        -0.2663147,
+        39.6244944
+      ]
+    ]
+  },
+  "transicion": {
+    "ID": "1134646160:0",
+    "world": [
+      [
+        4626.2,
+        5324
+      ],
+      [
+        4627.5,
+        5336
+      ],
+      [
+        4636.5,
+        5347.6
+      ]
+    ],
+    "distance": [
+      12.07021,
+      14.68196
+    ],
+    "native": {
+      "width": 1.35,
+      "profile": [
+        2,
+        2,
+        0.675000011920929,
+        0
+      ],
+      "totalTriangles": 8,
+      "LOD": {
+        "24": [
+          {
+            "count": 141,
+            "hits": 141,
+            "visiblyAboveSurface": 141,
+            "riseRangeMedian": [
+              0.25758,
+              0.37246,
+              0.46957
+            ]
+          },
+          {
+            "count": 171,
+            "hits": 171,
+            "visiblyAboveSurface": 171,
+            "riseRangeMedian": [
+              0.20167,
+              0.27995,
+              0.47673
+            ]
+          }
+        ],
+        "60": [
+          {
+            "count": 141,
+            "hits": 141,
+            "visiblyAboveSurface": 102,
+            "riseRangeMedian": [
+              -0.16633,
+              0.13406,
+              0.19263
+            ]
+          },
+          {
+            "count": 171,
+            "hits": 171,
+            "visiblyAboveSurface": 171,
+            "riseRangeMedian": [
+              0.16997,
+              0.2297,
+              0.31922
+            ]
+          }
+        ],
+        "150": [
+          {
+            "count": 141,
+            "hits": 141,
+            "visiblyAboveSurface": 141,
+            "riseRangeMedian": [
+              0.12169,
+              0.15101,
+              0.19888
+            ]
+          },
+          {
+            "count": 171,
+            "hits": 171,
+            "visiblyAboveSurface": 171,
+            "riseRangeMedian": [
+              0.19331,
+              0.22961,
+              0.28814
+            ]
+          }
+        ],
+        "150-open-cap": [
+          {
+            "x": 4628.15039,
+            "z": 5335.7373,
+            "rise": 0.19097
+          },
+          {
+            "x": 4628.02031,
+            "z": 5335.78984,
+            "rise": 0.19878
+          },
+          {
+            "x": 4627.89023,
+            "z": 5335.84238,
+            "rise": 0.2011
+          },
+          {
+            "x": 4627.76016,
+            "z": 5335.89492,
+            "rise": 0.2024
+          },
+          {
+            "x": 4627.63008,
+            "z": 5335.94746,
+            "rise": 0.2037
+          },
+          {
+            "x": 4627.5,
+            "z": 5336,
+            "rise": 0.205
+          },
+          {
+            "x": 4627.36992,
+            "z": 5336.05254,
+            "rise": 0.2063
+          },
+          {
+            "x": 4627.23984,
+            "z": 5336.10508,
+            "rise": 0.2076
+          },
+          {
+            "x": 4627.10977,
+            "z": 5336.15762,
+            "rise": 0.2089
+          },
+          {
+            "x": 4626.97969,
+            "z": 5336.21016,
+            "rise": 0.21021
+          },
+          {
+            "x": 4626.84961,
+            "z": 5336.2627,
+            "rise": 0.21151
+          }
+        ],
+        "60-open-cap": [
+          {
+            "x": 4628.15039,
+            "z": 5335.7373,
+            "rise": 0.15923
+          },
+          {
+            "x": 4628.02031,
+            "z": 5335.78984,
+            "rise": 0.16339
+          },
+          {
+            "x": 4627.89023,
+            "z": 5335.84238,
+            "rise": 0.16754
+          },
+          {
+            "x": 4627.76016,
+            "z": 5335.89492,
+            "rise": 0.17169
+          },
+          {
+            "x": 4627.63008,
+            "z": 5335.94746,
+            "rise": 0.17585
+          },
+          {
+            "x": 4627.5,
+            "z": 5336,
+            "rise": 0.18
+          },
+          {
+            "x": 4627.36992,
+            "z": 5336.05254,
+            "rise": 0.18415
+          },
+          {
+            "x": 4627.23984,
+            "z": 5336.10508,
+            "rise": 0.18831
+          },
+          {
+            "x": 4627.10977,
+            "z": 5336.15762,
+            "rise": 0.19246
+          },
+          {
+            "x": 4626.97969,
+            "z": 5336.21016,
+            "rise": 0.19661
+          },
+          {
+            "x": 4626.84961,
+            "z": 5336.2627,
+            "rise": 0.20077
+          }
+        ],
+        "24-open-cap": [
+          {
+            "x": 4628.15039,
+            "z": 5335.7373,
+            "rise": 0.28148
+          },
+          {
+            "x": 4628.02031,
+            "z": 5335.78984,
+            "rise": 0.28718
+          },
+          {
+            "x": 4627.89023,
+            "z": 5335.84238,
+            "rise": 0.29289
+          },
+          {
+            "x": 4627.76016,
+            "z": 5335.89492,
+            "rise": 0.29859
+          },
+          {
+            "x": 4627.63008,
+            "z": 5335.94746,
+            "rise": 0.3043
+          },
+          {
+            "x": 4627.5,
+            "z": 5336,
+            "rise": 0.31
+          },
+          {
+            "x": 4627.36992,
+            "z": 5336.05254,
+            "rise": 0.3157
+          },
+          {
+            "x": 4627.23984,
+            "z": 5336.10508,
+            "rise": 0.32141
+          },
+          {
+            "x": 4627.10977,
+            "z": 5336.15762,
+            "rise": 0.32711
+          },
+          {
+            "x": 4626.97969,
+            "z": 5336.21016,
+            "rise": 0.33282
+          },
+          {
+            "x": 4626.84961,
+            "z": 5336.2627,
+            "rise": 0.33852
+          }
+        ]
+      },
+      "centerlineShift": [
+        0.04856,
+        0.04622,
+        0.02002
+      ]
+    },
+    "classic": {
+      "desktop": {
+        "totalTriangles": 10,
+        "urbanSegments": 6,
+        "capJoints": [
+          [
+            [
+              993.24135,
+              6055.67605,
+              0.14456
+            ],
+            [
+              993.10175,
+              6055.68666,
+              0.1376
+            ],
+            [
+              992.96215,
+              6055.69726,
+              0.13063
+            ],
+            [
+              992.82255,
+              6055.70787,
+              0.12367
+            ],
+            [
+              992.68295,
+              6055.71847,
+              0.1167
+            ],
+            [
+              992.54336,
+              6055.72908,
+              0.10057
+            ],
+            [
+              992.40376,
+              6055.73968,
+              0.09319
+            ],
+            [
+              992.26416,
+              6055.75029,
+              0.08581
+            ],
+            [
+              992.12456,
+              6055.76089,
+              0.07843
+            ],
+            [
+              991.98497,
+              6055.7715,
+              0.07106
+            ],
+            [
+              991.84537,
+              6055.7821,
+              null
+            ]
+          ]
+        ],
+        "heightAtRoute": [
+          {
+            "count": 141,
+            "hits": 141,
+            "visiblyAboveSurface": 141,
+            "riseRangeMedian": [
+              0.0612,
+              0.14734,
+              0.20667
+            ]
+          },
+          {
+            "count": 171,
+            "hits": 171,
+            "visiblyAboveSurface": 171,
+            "riseRangeMedian": [
+              0.06395,
+              0.10829,
+              0.1535
+            ]
+          }
+        ]
+      },
+      "eraReduced": {
+        "totalTriangles": 10,
+        "urbanSegments": 6,
+        "capJoints": [
+          [
+            [
+              993.24135,
+              6055.67605,
+              0.10568
+            ],
+            [
+              993.10175,
+              6055.68666,
+              0.10664
+            ],
+            [
+              992.96215,
+              6055.69726,
+              0.10761
+            ],
+            [
+              992.82255,
+              6055.70787,
+              0.10858
+            ],
+            [
+              992.68295,
+              6055.71847,
+              0.11
+            ],
+            [
+              992.54336,
+              6055.72908,
+              0.10371
+            ],
+            [
+              992.40376,
+              6055.73968,
+              0.10618
+            ],
+            [
+              992.26416,
+              6055.75029,
+              0.10864
+            ],
+            [
+              992.12456,
+              6055.76089,
+              0.11111
+            ],
+            [
+              991.98497,
+              6055.7715,
+              0.11271
+            ],
+            [
+              991.84537,
+              6055.7821,
+              null
+            ]
+          ]
+        ],
+        "heightAtRoute": [
+          {
+            "count": 141,
+            "hits": 141,
+            "visiblyAboveSurface": 141,
+            "riseRangeMedian": [
+              0.07731,
+              0.14912,
+              0.19902
+            ]
+          },
+          {
+            "count": 171,
+            "hits": 171,
+            "visiblyAboveSurface": 171,
+            "riseRangeMedian": [
+              0.00554,
+              0.07601,
+              0.18244
+            ]
+          }
+        ]
+      }
+    },
+    "geo": [
+      [
+        -0.2664258,
+        39.6247091
+      ],
+      [
+        -0.2664151,
+        39.6246007
+      ],
+      [
+        -0.2663147,
+        39.6244944
+      ]
+    ],
+    "termini": [
+      {
+        "L": 2,
+        "mode": "linear",
+        "triangles": 16,
+        "lengths": [
+          [
+            {
+              "d": 0,
+              "lastAbove": 1,
+              "peakArtificialFallPct": 17.64415,
+              "reappear": false,
+              "lastClear": -0.08892
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 1,
+              "peakArtificialFallPct": 16.00133,
+              "reappear": false,
+              "lastClear": -0.08976
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 1,
+              "peakArtificialFallPct": 21.79632,
+              "reappear": false,
+              "lastClear": -0.08808
+            }
+          ],
+          [
+            {
+              "d": 0,
+              "lastAbove": 1,
+              "peakArtificialFallPct": 18.56505,
+              "reappear": false,
+              "lastClear": -0.10585
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 1,
+              "peakArtificialFallPct": 16.6912,
+              "reappear": false,
+              "lastClear": -0.10754
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 0.75,
+              "peakArtificialFallPct": 21.68381,
+              "reappear": false,
+              "lastClear": -0.10416
+            }
+          ],
+          [
+            {
+              "d": 0,
+              "lastAbove": 1.5,
+              "peakArtificialFallPct": 21.37121,
+              "reappear": false,
+              "lastClear": -0.03198
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 1.5,
+              "peakArtificialFallPct": 19.49737,
+              "reappear": false,
+              "lastClear": -0.03197
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 1.5,
+              "peakArtificialFallPct": 24.48997,
+              "reappear": false,
+              "lastClear": -0.03199
+            }
+          ]
+        ]
+      },
+      {
+        "L": 2,
+        "mode": "smooth",
+        "triangles": 16,
+        "lengths": [
+          [
+            {
+              "d": 0,
+              "lastAbove": 1,
+              "peakArtificialFallPct": 23.10809,
+              "reappear": false,
+              "lastClear": -0.08893
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 1,
+              "peakArtificialFallPct": 22.85415,
+              "reappear": false,
+              "lastClear": -0.08978
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 1,
+              "peakArtificialFallPct": 24.43717,
+              "reappear": false,
+              "lastClear": -0.08808
+            }
+          ],
+          [
+            {
+              "d": 0,
+              "lastAbove": 1,
+              "peakArtificialFallPct": 21.86602,
+              "reappear": false,
+              "lastClear": -0.10587
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 1,
+              "peakArtificialFallPct": 22.06407,
+              "reappear": false,
+              "lastClear": -0.10757
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 0.75,
+              "peakArtificialFallPct": 23.03409,
+              "reappear": false,
+              "lastClear": -0.10417
+            }
+          ],
+          [
+            {
+              "d": 0,
+              "lastAbove": 1.5,
+              "peakArtificialFallPct": 24.67219,
+              "reappear": false,
+              "lastClear": -0.03199
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 1.5,
+              "peakArtificialFallPct": 24.87023,
+              "reappear": false,
+              "lastClear": -0.03199
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 1.5,
+              "peakArtificialFallPct": 25.84026,
+              "reappear": false,
+              "lastClear": -0.032
+            }
+          ]
+        ]
+      },
+      {
+        "L": 3,
+        "mode": "linear",
+        "triangles": 24,
+        "lengths": [
+          [
+            {
+              "d": 0,
+              "lastAbove": 1.75,
+              "peakArtificialFallPct": 13.37032,
+              "reappear": false,
+              "lastClear": -0.07491
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 1.75,
+              "peakArtificialFallPct": 12.26098,
+              "reappear": false,
+              "lastClear": -0.07575
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 1.75,
+              "peakArtificialFallPct": 15.91153,
+              "reappear": false,
+              "lastClear": -0.05751
+            }
+          ],
+          [
+            {
+              "d": 0,
+              "lastAbove": 1.5,
+              "peakArtificialFallPct": 13.72024,
+              "reappear": false,
+              "lastClear": -0.07781
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 1.5,
+              "peakArtificialFallPct": 12.47133,
+              "reappear": false,
+              "lastClear": -0.07951
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 1.5,
+              "peakArtificialFallPct": 15.79902,
+              "reappear": false,
+              "lastClear": -0.06307
+            }
+          ],
+          [
+            {
+              "d": 0,
+              "lastAbove": 2.5,
+              "peakArtificialFallPct": 16.52641,
+              "reappear": false,
+              "lastClear": -0.032
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 2.5,
+              "peakArtificialFallPct": 15.27749,
+              "reappear": false,
+              "lastClear": -0.03199
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 2.5,
+              "peakArtificialFallPct": 18.60518,
+              "reappear": false,
+              "lastClear": -0.01194
+            }
+          ]
+        ]
+      },
+      {
+        "L": 3,
+        "mode": "smooth",
+        "triangles": 24,
+        "lengths": [
+          [
+            {
+              "d": 0,
+              "lastAbove": 1.75,
+              "peakArtificialFallPct": 15.34131,
+              "reappear": false,
+              "lastClear": -0.07491
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 1.75,
+              "peakArtificialFallPct": 15.06554,
+              "reappear": false,
+              "lastClear": -0.07576
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 1.75,
+              "peakArtificialFallPct": 15.25244,
+              "reappear": false,
+              "lastClear": -0.07283
+            }
+          ],
+          [
+            {
+              "d": 0,
+              "lastAbove": 1.5,
+              "peakArtificialFallPct": 14.09924,
+              "reappear": false,
+              "lastClear": -0.07781
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 1.5,
+              "peakArtificialFallPct": 14.27546,
+              "reappear": false,
+              "lastClear": -0.07951
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 1.5,
+              "peakArtificialFallPct": 13.84936,
+              "reappear": false,
+              "lastClear": -0.0784
+            }
+          ],
+          [
+            {
+              "d": 0,
+              "lastAbove": 2.25,
+              "peakArtificialFallPct": 16.9054,
+              "reappear": false,
+              "lastClear": -0.032
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 2.25,
+              "peakArtificialFallPct": 17.08163,
+              "reappear": false,
+              "lastClear": -0.032
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 2.25,
+              "peakArtificialFallPct": 16.65553,
+              "reappear": false,
+              "lastClear": -0.02726
+            }
+          ]
+        ]
+      },
+      {
+        "L": 4,
+        "mode": "linear",
+        "triangles": 32,
+        "lengths": [
+          [
+            {
+              "d": 0,
+              "lastAbove": 2.5,
+              "peakArtificialFallPct": 11.2334,
+              "reappear": false,
+              "lastClear": -0.04922
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 2.5,
+              "peakArtificialFallPct": 10.39076,
+              "reappear": false,
+              "lastClear": -0.04989
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 2.5,
+              "peakArtificialFallPct": 12.96916,
+              "reappear": false,
+              "lastClear": -0.06002
+            }
+          ],
+          [
+            {
+              "d": 0,
+              "lastAbove": 2.5,
+              "peakArtificialFallPct": 11.29785,
+              "reappear": false,
+              "lastClear": -0.04161
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 2.5,
+              "peakArtificialFallPct": 10.36138,
+              "reappear": false,
+              "lastClear": -0.04312
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 2.25,
+              "peakArtificialFallPct": 12.85665,
+              "reappear": false,
+              "lastClear": -0.06461
+            }
+          ],
+          [
+            {
+              "d": 0,
+              "lastAbove": 3.25,
+              "peakArtificialFallPct": 14.10402,
+              "reappear": false,
+              "lastClear": -0.01684
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 3.25,
+              "peakArtificialFallPct": 13.16755,
+              "reappear": false,
+              "lastClear": -0.01666
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 3.25,
+              "peakArtificialFallPct": 15.66281,
+              "reappear": false,
+              "lastClear": -0.032
+            }
+          ]
+        ]
+      },
+      {
+        "L": 4,
+        "mode": "smooth",
+        "triangles": 32,
+        "lengths": [
+          [
+            {
+              "d": 0,
+              "lastAbove": 2.25,
+              "peakArtificialFallPct": 11.48779,
+              "reappear": false,
+              "lastClear": -0.06166
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 2.25,
+              "peakArtificialFallPct": 11.19926,
+              "reappear": false,
+              "lastClear": -0.06248
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 2.25,
+              "peakArtificialFallPct": 11.43845,
+              "reappear": false,
+              "lastClear": -0.06003
+            }
+          ],
+          [
+            {
+              "d": 0,
+              "lastAbove": 2.25,
+              "peakArtificialFallPct": 10.24572,
+              "reappear": false,
+              "lastClear": -0.05404
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 2.25,
+              "peakArtificialFallPct": 10.40918,
+              "reappear": false,
+              "lastClear": -0.05571
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 2.25,
+              "peakArtificialFallPct": 10.03537,
+              "reappear": false,
+              "lastClear": -0.06461
+            }
+          ],
+          [
+            {
+              "d": 0,
+              "lastAbove": 3,
+              "peakArtificialFallPct": 13.05189,
+              "reappear": false,
+              "lastClear": -0.02928
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 3,
+              "peakArtificialFallPct": 13.21535,
+              "reappear": false,
+              "lastClear": -0.02924
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 3,
+              "peakArtificialFallPct": 12.84153,
+              "reappear": false,
+              "lastClear": -0.032
+            }
+          ]
+        ]
+      },
+      {
+        "L": 5,
+        "mode": "linear",
+        "triangles": 40,
+        "lengths": [
+          [
+            {
+              "d": 0,
+              "lastAbove": 3.5,
+              "peakArtificialFallPct": 9.95126,
+              "reappear": false,
+              "lastClear": -0.03843
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 3.5,
+              "peakArtificialFallPct": 9.26868,
+              "reappear": false,
+              "lastClear": -0.04769
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 3.5,
+              "peakArtificialFallPct": 11.37054,
+              "reappear": false,
+              "lastClear": -0.03734
+            }
+          ],
+          [
+            {
+              "d": 0,
+              "lastAbove": 3.75,
+              "peakArtificialFallPct": 9.84439,
+              "reappear": false,
+              "lastClear": -0.03243
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 3.75,
+              "peakArtificialFallPct": 9.09538,
+              "reappear": false,
+              "lastClear": -0.03444
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 3.5,
+              "peakArtificialFallPct": 11.09122,
+              "reappear": false,
+              "lastClear": -0.0469
+            }
+          ],
+          [
+            {
+              "d": 0,
+              "lastAbove": 4.25,
+              "peakArtificialFallPct": 12.65055,
+              "reappear": false,
+              "lastClear": -0.02007
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 4.25,
+              "peakArtificialFallPct": 11.90155,
+              "reappear": false,
+              "lastClear": -0.032
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 4.25,
+              "peakArtificialFallPct": 13.89738,
+              "reappear": false,
+              "lastClear": -0.01983
+            }
+          ]
+        ]
+      },
+      {
+        "L": 5,
+        "mode": "smooth",
+        "triangles": 40,
+        "lengths": [
+          [
+            {
+              "d": 0,
+              "lastAbove": 3,
+              "peakArtificialFallPct": 9.42738,
+              "reappear": false,
+              "lastClear": -0.04862
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 3,
+              "peakArtificialFallPct": 9.13164,
+              "reappear": false,
+              "lastClear": -0.0477
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 3,
+              "peakArtificialFallPct": 9.40251,
+              "reappear": false,
+              "lastClear": -0.04774
+            }
+          ],
+          [
+            {
+              "d": 0,
+              "lastAbove": 3,
+              "peakArtificialFallPct": 8.18531,
+              "reappear": false,
+              "lastClear": -0.04263
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 3,
+              "peakArtificialFallPct": 8.34155,
+              "reappear": false,
+              "lastClear": -0.03445
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 3,
+              "peakArtificialFallPct": 7.99943,
+              "reappear": false,
+              "lastClear": -0.0573
+            }
+          ],
+          [
+            {
+              "d": 0,
+              "lastAbove": 3.75,
+              "peakArtificialFallPct": 10.99147,
+              "reappear": false,
+              "lastClear": -0.03027
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 3.75,
+              "peakArtificialFallPct": 11.14772,
+              "reappear": false,
+              "lastClear": -0.032
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 3.75,
+              "peakArtificialFallPct": 10.8056,
+              "reappear": false,
+              "lastClear": -0.03024
+            }
+          ]
+        ]
+      },
+      {
+        "L": 6,
+        "mode": "linear",
+        "triangles": 48,
+        "lengths": [
+          [
+            {
+              "d": 0,
+              "lastAbove": 4.5,
+              "peakArtificialFallPct": 9.09647,
+              "reappear": false,
+              "lastClear": -0.02666
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 4.5,
+              "peakArtificialFallPct": 8.52063,
+              "reappear": false,
+              "lastClear": -0.02752
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 4.5,
+              "peakArtificialFallPct": 10.38104,
+              "reappear": false,
+              "lastClear": -0.03202
+            }
+          ],
+          [
+            {
+              "d": 0,
+              "lastAbove": 5,
+              "peakArtificialFallPct": 8.87546,
+              "reappear": false,
+              "lastClear": -0.02777
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 5,
+              "peakArtificialFallPct": 8.25144,
+              "reappear": false,
+              "lastClear": -0.03071
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 4.25,
+              "peakArtificialFallPct": 9.91427,
+              "reappear": false,
+              "lastClear": -0.03646
+            }
+          ],
+          [
+            {
+              "d": 0,
+              "lastAbove": 5,
+              "peakArtificialFallPct": 11.68163,
+              "reappear": false,
+              "lastClear": -0.02234
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 5,
+              "peakArtificialFallPct": 11.05761,
+              "reappear": false,
+              "lastClear": -0.02234
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 5,
+              "peakArtificialFallPct": 12.72043,
+              "reappear": false,
+              "lastClear": -0.032
+            }
+          ]
+        ]
+      },
+      {
+        "L": 6,
+        "mode": "smooth",
+        "triangles": 48,
+        "lengths": [
+          [
+            {
+              "d": 0,
+              "lastAbove": 4,
+              "peakArtificialFallPct": 8.21473,
+              "reappear": false,
+              "lastClear": -0.03515
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 3.75,
+              "peakArtificialFallPct": 7.91469,
+              "reappear": false,
+              "lastClear": -0.036
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 4,
+              "peakArtificialFallPct": 8.20518,
+              "reappear": false,
+              "lastClear": -0.03202
+            }
+          ],
+          [
+            {
+              "d": 0,
+              "lastAbove": 4,
+              "peakArtificialFallPct": 6.97266,
+              "reappear": false,
+              "lastClear": -0.03626
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 4.25,
+              "peakArtificialFallPct": 7.12461,
+              "reappear": false,
+              "lastClear": -0.0392
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 3.75,
+              "peakArtificialFallPct": 6.8021,
+              "reappear": false,
+              "lastClear": -0.03646
+            }
+          ],
+          [
+            {
+              "d": 0,
+              "lastAbove": 4.5,
+              "peakArtificialFallPct": 9.77883,
+              "reappear": false,
+              "lastClear": -0.03083
+            },
+            {
+              "d": 0.48,
+              "lastAbove": 4.5,
+              "peakArtificialFallPct": 9.93078,
+              "reappear": false,
+              "lastClear": -0.03083
+            },
+            {
+              "d": -0.48,
+              "lastAbove": 4.5,
+              "peakArtificialFallPct": 9.60826,
+              "reappear": false,
+              "lastClear": -0.032
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -193,7 +193,7 @@ export function isTheatreInteriorReference(road){
    road.points?.length>=2&&road.points.every(([x,z])=>Math.hypot(x-caveaStreetOrigin.x,z-caveaStreetOrigin.z)<36);
 }
 
-export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigolaTriangles=null,castellPaving=null,pathContact=null,westGravel=null){
+export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigolaTriangles=null,castellPaving=null,pathContact=null,westGravel=null,estanyReserve=null){
   const rigola=rigolaTriangles?createTheatreRigola(project):null;
   const pos=[],uv=[],profiles=[],idx=[],castellIndices=new Set();
   const castellAxes=castellPaving?castellPavingAxes(project):null;
@@ -307,6 +307,7 @@ export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigola
     const shouldDrape=!road.deck&&!road.offset&&(pathContact||road.points?.some(([x,z])=>eastContextPathWeight(road,x,z,easternPathAnchor)>0));
     const start=idx.length;
     ribbon(road);
+    if(road===estanyReserve?.road){estanyReserve.start=start;estanyReserve.end=idx.length;}
     if(!shouldDrape&&castellAxes&&road.width>0&&road.width<5&&isCastellPavingRoad(road,true)){
       for(let i=start;i+5<idx.length;i+=6){
         const ids=idx.slice(i,i+6),points=ids.map(k=>pos.slice(k*3,k*3+3));
@@ -365,8 +366,20 @@ export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigola
     duplicate.setIndex(idx.filter((_,i)=>westGravel.indices.has(i)));
     westGravel.geometry=duplicate;
   }
-  if(castellIndices.size||westGravel?.indices.size)
-    result.setIndex(idx.filter((_,i)=>!castellIndices.has(i)&&!westGravel?.indices.has(i)));
+  if(estanyReserve?.end>estanyReserve?.start){
+    const reserve=new T.BufferGeometry();
+    for(const [name,attribute] of Object.entries(result.attributes))reserve.setAttribute(name,attribute);
+    reserve.setIndex(idx.slice(estanyReserve.start,estanyReserve.end));
+    // Bound the already existing strip; do not extend the cull volume of
+    // this additional draw across the whole street tile's shared vertices.
+    const box=new T.Box3(),point=new T.Vector3(),position=reserve.getAttribute('position');
+    for(const i of reserve.index.array)box.expandByPoint(point.fromBufferAttribute(position,i));
+    reserve.boundingBox=box;reserve.boundingSphere=box.getBoundingSphere(new T.Sphere());
+    estanyReserve.geometry=reserve;
+  }
+  if(castellIndices.size||westGravel?.indices.size||estanyReserve?.geometry)
+    result.setIndex(idx.filter((_,i)=>!castellIndices.has(i)&&!westGravel?.indices.has(i)&&
+      !(i>=estanyReserve?.start&&i<estanyReserve?.end)));
   return result;
 }
 

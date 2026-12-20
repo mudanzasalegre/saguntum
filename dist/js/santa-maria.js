@@ -26,7 +26,7 @@ const COMPONENTS={
  'santa-maria-naves':['pilares','arcadas','pavimento','bancos'],
  'santa-maria-bovedas':['nervios','bovedas','boveda-abside','revestimiento-bovedas','revestimiento-abside'],
  'santa-maria-capillas':['capillas','pilares-capillas','cupula','linterna-epistola'],
- 'santa-maria-abside':['abside','traceria-abside','contrafuertes-abside','faja-sagrari-abside'],
+ 'santa-maria-abside':['abside','traceria-abside','contrafuertes-abside','faja-sagrari-abside','faja-central-abside'],
  'santa-maria-contrafuertes':['puentes-agua','contrafuertes','gargolas','gargola-cavallers-baja'],
  'santa-maria-campanario':['campanario-base','campanario','campanas','corona-hierro'],
  'santa-maria-reloj':['reloj','campanario'],
@@ -69,6 +69,7 @@ const MATERIALS={
  relleuLlanterna:{color:'#58707c',roughness:.55},
  buitLlanterna:{color:'#847760',roughness:.94},
  sillarNaves:{color:'#dedbd0',roughness:.97,map:'sillarNaves'},
+ sillarPlaçaTorre:{color:'#ded7c6',roughness:.96,map:'stone'},
  dovelaNaves:{color:'#8d8980',roughness:.94},
  fileteCabecera:{color:'#b49a65',roughness:.84,metalness:.06},
  sombraClave:{color:'#63513b',roughness:.88},
@@ -78,6 +79,7 @@ const MATERIALS={
  vidrioInterior:{color:'#ece0c7',roughness:.48,map:'vidrioInterior'},
  panoMediodia:{color:'#a08f7e',roughness:.95},juntaMediodia:{color:'#b4aa99',roughness:.95},
  vidrioPilar:{color:'#d8d1c4',roughness:.86,transparent:true,opacity:.93},
+ vidrioNorteBajo:{color:'#dce1df',roughness:.86,transparent:true,opacity:.93},
  stone:{color:'#bdb4a0',roughness:.96,map:'stone'},trim:{color:'#d5cdb8',roughness:.9},
  brick:{color:'#b47461',roughness:.97,map:'brick'},tiles:{color:'#b78d63',roughness:.95,map:'tiles'},
  losetaCapillaClara:{color:'#dbd4c3',roughness:.80},losetaCapillaOscura:{color:'#504c44',roughness:.84},
@@ -89,6 +91,28 @@ const MATERIALS={
 };
 function texture(type){
  const c=document.createElement('canvas');c.width=c.height=256;const ctx=c.getContext('2d');
+ if(type==='brassMediodia'){
+  // Original quiet relief cue for the bottom two fields only. Leave the
+  // upper, already modelled relief and its colour exactly as before.
+  const W=256,H=384;c.width=W;c.height=H;
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+  for(const mid of[.25,.75]){
+   const x0=W*(mid-.203),x1=W*(mid+.203),y0=H*(1-.458),y1=H*(1-.053);
+   ctx.save();ctx.beginPath();ctx.rect(x0,y0,x1-x0,y1-y0);ctx.clip();
+   ctx.fillStyle='#faf9f5';ctx.fillRect(x0,y0,x1-x0,y1-y0);
+   const pitch=.0370*W,rs=.0134*H;
+   for(let j=0,yy=y0-rs;yy<y1+rs;yy+=rs,j++)for(let xx=x0-pitch+(j%2)*pitch*.5;xx<x1+pitch;xx+=pitch){
+    const r=pitch*.52,h=rs*.84;
+    ctx.beginPath();ctx.moveTo(xx-r,yy+h*.53);ctx.quadraticCurveTo(xx,yy-h*.77,xx+r,yy+h*.53);
+    ctx.lineWidth=.85;ctx.strokeStyle='rgba(99,80,48,.23)';ctx.stroke();
+    ctx.beginPath();ctx.moveTo(xx-r*.92,yy+h*.63);ctx.quadraticCurveTo(xx,yy-h*.53,xx+r*.92,yy+h*.63);
+    ctx.lineWidth=.53;ctx.strokeStyle='rgba(255,255,255,.82)';ctx.stroke();
+   }
+   ctx.restore();
+  }
+  const map=new THREE.CanvasTexture(c);map.name='Santa María · escata baixa del portal de migdia';
+  map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=4;return map;
+ }
  if(type==='orlaAltar'){
   const W=256,H=128;c.width=W;c.height=H;
   ctx.fillStyle='#efe9df';ctx.fillRect(0,0,W,17);ctx.strokeStyle='#e2dbce';
@@ -277,15 +301,19 @@ class Batch{
  cylinder(k,x,y,z,rTop,rBottom,h,n=12,tint=1){const g=new THREE.CylinderGeometry(rTop,rBottom,h,n);this.geom(k,g,new THREE.Matrix4().makeTranslation(x,y,z),tint);g.dispose();}
  beam(k,a,b,r=.07,tint=1,n=7){const va=new THREE.Vector3(...a),vb=new THREE.Vector3(...b),v=vb.clone().sub(va),h=v.length();if(h<1e-5)return;const g=new THREE.CylinderGeometry(r,r,h,n),m=new THREE.Matrix4().compose(va.add(vb).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(UP,v.normalize()),new THREE.Vector3(1,1,1));this.geom(k,g,m,tint);g.dispose();}
  finish(group){
-  const textures={stone:texture('stone'),brick:texture('brick'),tiles:texture('tiles'),floor:texture('floor'),dameroNaves:texture('dameroNaves'),vidrioInterior:texture('vidrioInterior'),negroRetablo:texture('negroRetablo'),orlaAltar:texture('orlaAltar'),sillarNaves:texture('sillarNaves')},materials=[],geometries=[];
+  const textures={stone:texture('stone'),brick:texture('brick'),tiles:texture('tiles'),floor:texture('floor'),dameroNaves:texture('dameroNaves'),vidrioInterior:texture('vidrioInterior'),negroRetablo:texture('negroRetablo'),orlaAltar:texture('orlaAltar'),sillarNaves:texture('sillarNaves'),...(this.parts.get('portada-sur|mixed|brass')?.lowerShellFaceUV?{brassMediodia:texture('brassMediodia')}:{})},materials=[],geometries=[];
   for(const[key,arr]of this.parts){
    const[component,period,kind]=key.split('|'),paleGlass=kind==='glass'&&['traceria-abside','cabecera-lateral'].includes(component),innerGlass=kind==='vidrioInterior';
    // The exterior remains diffuse and pale. The room-facing cap uses its
    // own stained-glass material and cannot be seen from outside.
    const def=paleGlass?{color:'#d9e3de',roughness:.52,transparent:true,opacity:.83}:MATERIALS[kind],
-    m=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,transparent:!!def.transparent,opacity:def.opacity??1,alphaTest:def.alphaTest??0,vertexColors:true,side:paleGlass||innerGlass?THREE.FrontSide:THREE.DoubleSide,
+    m=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:arr.lowerShellFaceUV?textures.brassMediodia:def.map?textures[def.map]:null,transparent:!!def.transparent,opacity:def.opacity??1,alphaTest:def.alphaTest??0,vertexColors:true,side:paleGlass||innerGlass?THREE.FrontSide:THREE.DoubleSide,
      ...(paleGlass?{emissive:'#adc6bf',emissiveIntensity:.15}:innerGlass?{emissive:'#f3d9b1',emissiveIntensity:.52,emissiveMap:textures.vidrioInterior}:{})});
-   const g=new THREE.BufferGeometry();for(const[name,a,size]of[['position',arr.p,3],['normal',arr.n,3],['uv',arr.u,2],['color',arr.c,3]])g.setAttribute(name,new THREE.Float32BufferAttribute(a,size));g.computeBoundingBox();g.computeBoundingSphere();
+   // In this formerly untextured batch, find a neutral sample for the
+   // jamb, ornaments and reverse. Only the recorded face uses door UVs.
+   const uv=arr.lowerShellFaceUV?new Float32Array(arr.u.length).fill(.75):arr.u;
+   if(arr.lowerShellFaceUV)for(const[i,u,v]of arr.lowerShellFaceUV){uv[i]=u;uv[i+1]=v;}
+   const g=new THREE.BufferGeometry();for(const[name,a,size]of[['position',arr.p,3],['normal',arr.n,3],['uv',uv,2],['color',arr.c,3]])g.setAttribute(name,new THREE.Float32BufferAttribute(a,size));g.computeBoundingBox();g.computeBoundingSphere();
    const mesh=new THREE.Mesh(g,m);mesh.name='Santa María · '+component+' · '+kind;mesh.castShadow=component!=='marca-sagrari-abside'&&kind!=='glass'&&kind!=='vidrioPilar'&&kind!=='orlaAltar'&&kind!=='panoMediodia'&&kind!=='juntaMediodia'&&!innerGlass;mesh.receiveShadow=!innerGlass;
    mesh.userData={santaMariaFabric:true,component,period,materialKind:kind,baseColor:m.color.clone(),baseMap:m.map,baseEmissiveMap:m.emissiveMap,sourceKeys:['sm-cabrera-1987','sm-zaragoza-2000','sm-turismo'],dimensionStatus:'Approximate visual / plan registration; not a measured elevation'};
    group.add(mesh);materials.push(m);geometries.push(g);
@@ -295,7 +323,7 @@ class Batch{
 }
 function quad(out,a,b,c,d){out.push(...a,...b,...c,...a,...c,...d);}
 function path(points,Class=THREE.Shape){const s=new Class();s.moveTo(...points[0]);for(const p of points.slice(1))s.lineTo(...p);s.closePath();return s;}
-function shapeMesh(b,k,s,x,y,z,depth=.7,yaw=0,tint=1,openFloorY=null){
+function shapeMesh(b,k,s,x,y,z,depth=.7,yaw=0,tint=1,openFloorY=null,frontStone=null){
  let g=new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:false,curveSegments:18,steps:1});g.translate(0,0,-depth/2);
  // Door reveals meet an independently owned floor/threshold. Their extruded
  // bottom caps otherwise coincide with that walkable surface and self-occlude.
@@ -338,6 +366,38 @@ function shapeMesh(b,k,s,x,y,z,depth=.7,yaw=0,tint=1,openFloorY=null){
   for(const [positions,key]of[[inside,k],[outside,b.key(part+'-cara-exterior',period,'stone')]]){
    if(!positions.length)continue;
    const tmp=new THREE.BufferGeometry();tmp.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+   tmp.computeVertexNormals();b.geom(key,tmp,m,tint);tmp.dispose();
+  }
+ }else if(frontStone){
+  // Repartition just the exterior cap of a tower wall. The two stone
+  // bands are part of the face, not added planes or full-depth pilasters.
+  const {start,clearHalf}=frontStone,brick=[],ashlar=[],p=g.attributes.position,n=g.attributes.normal;
+  const cut=(poly,axis,val,hi)=>{
+   const keep=q=>hi?q[axis]>=val:q[axis]<=val,out=[];
+   for(let j=0;j<poly.length;j++){
+    const a=poly[(j+poly.length-1)%poly.length],e=poly[j],A=keep(a),E=keep(e);
+    if(A!==E){const t=(val-a[axis])/(e[axis]-a[axis]);out.push(a.map((v,i)=>v+(e[i]-v)*t));}
+    if(E)out.push(e);
+   }
+   return out;
+  };
+  const emit=(out,poly)=>{
+   for(let j=1;j+1<poly.length;j++){
+    const a=poly[0],c=poly[j],d=poly[j+1];
+    if(Math.abs((c[0]-a[0])*(d[1]-a[1])-(c[1]-a[1])*(d[0]-a[0]))>1e-10)out.push(...a,...c,...d);
+   }
+  };
+  for(let i=0;i<p.count;i+=3){
+   const pts=Array.from({length:3},(_,j)=>[p.getX(i+j),p.getY(i+j),p.getZ(i+j)]);
+   if(n.getZ(i)<.999){brick.push(...pts.flat());continue;}
+   const top=cut(pts,1,start,true);
+   emit(brick,cut(pts,1,start,false));
+   emit(brick,cut(cut(top,0,-clearHalf,true),0,clearHalf,false));
+   emit(ashlar,cut(top,0,-clearHalf,false));emit(ashlar,cut(top,0,clearHalf,true));
+  }
+  for(const [vertices,key]of[[brick,k],[ashlar,b.key(part,period,'sillarPlaçaTorre')]]){
+   if(!vertices.length)continue;
+   const tmp=new THREE.BufferGeometry();tmp.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
    tmp.computeVertexNormals();b.geom(key,tmp,m,tint);tmp.dispose();
   }
  }else{
@@ -384,8 +444,8 @@ function arch(w,h,pointed=true){
  p.push([r,0]);return p;
 }
 const rect=(w,h)=>[[-w/2,0],[w/2,0],[w/2,h],[-w/2,h]];
-function wall(b,k,{x,y=0,z,w,h,d=.85,yaw=0,holes=[]}){
- const s=path(rect(w,h));for(const a of holes){const points=(a.rect?rect(a.w,a.h):arch(a.w,a.h,a.pointed!==false)).map(([u,v])=>[u+(a.u||0),v+(a.y||0)]);s.holes.push(path(points.reverse(),THREE.Path));}shapeMesh(b,k,s,x,y,z,d,yaw,1,holes.find(a=>a.walkThrough)?.y??null);
+function wall(b,k,{x,y=0,z,w,h,d=.85,yaw=0,holes=[],frontStone=null}){
+ const s=path(rect(w,h));for(const a of holes){const points=(a.rect?rect(a.w,a.h):arch(a.w,a.h,a.pointed!==false)).map(([u,v])=>[u+(a.u||0),v+(a.y||0)]);s.holes.push(path(points.reverse(),THREE.Path));}shapeMesh(b,k,s,x,y,z,d,yaw,1,holes.find(a=>a.walkThrough)?.y??null,frontStone);
 }
 function ring(b,k,{x,y,z,w,h,t=.22,d=.18,yaw=0,pointed=true,openBase=false,rebate=0}){
  const outer=arch(w+t*2,h+t,pointed).map(([u,v])=>[u,v-t*.3]),inner=arch(w-2*rebate,h-rebate,pointed).reverse();
@@ -465,6 +525,31 @@ function traceriedWindow(b,k,{x,y,z,w,h,yaw=0,starPoints=0,mullions=1,glazed=tru
   if(['traceria-abside','cabecera-lateral'].includes(k.split('|')[0]))headWindowGlass(b,k,{x,y,z,w,h,yaw});
   else shapeMesh(b,b.key(k.split('|')[0],k.split('|')[1],'glass'),path(arch(w-.08,h-.08)),x,y+.04,z,.018,yaw);
  }
+}
+// The lower lancet on the tower side of the Evangelio portal is a single
+// recessed light. The four joints and the lobed head are visible in
+// Joanbanjo (2011) and the separate Turisme view. Keep the existing glass plane.
+function evangelioTowerLancet(b,K,{x,y,z,w,h,yaw}){
+ const rim=K('muro-norte','medieval','trim'),pane=K('muro-norte','medieval','vidrioNorteBajo');
+ ring(b,rim,{x,y,z,w,h,t:.18,d:.20,yaw});
+ const innerX=x,innerZ=z;
+ shapeMesh(b,pane,path(arch(w-.08,h-.08)),innerX,y+.04,innerZ,.018,yaw);
+ const lightTop=h-1.42*w;
+ for(const f of [.20,.40,.60,.80]){
+  const [px,pz]=onFace(innerX,innerZ,yaw,0,.022);
+  b.box(rim,px,y+.08+(lightTop-.08)*f,pz,w-.095,.023,.024,yaw,.66);
+ }
+ const P=(u,v,d)=>{const [px,pz]=onFace(innerX,innerZ,yaw,w*u,d);return[px,y+v,pz];};
+ // A restrained shoulder below the small lobed head, not an exact carving.
+ const shoulder=[[-.41,-.09],[-.38,.02],[-.30,.125],[-.18,.165],[-.107,.105],
+  [-.094,.202],[0,.306],[.094,.202],[.107,.105],[.18,.165],[.30,.125],[.38,.02],[.41,-.09]];
+ const curve=new THREE.CatmullRomCurve3(shoulder.map(([u,v])=>new THREE.Vector3(...P(u,lightTop+v*w,.038))));
+ const rail=new THREE.TubeGeometry(curve,24,.023*w,6,false);
+ b.geom(rim,rail,ID,.94);rail.dispose();
+ const ringHead=path(Array.from({length:36},(_,i)=>{const a=i/36*TAU;return[Math.cos(a)*w*.225,Math.sin(a)*w*.225];}));
+ ringHead.holes.push(path(Array.from({length:36},(_,i)=>{const a=-i/36*TAU,r=w*(.149+.036*Math.cos(4*a));return[Math.cos(a)*r,Math.sin(a)*r];}),THREE.Path));
+ const [px,pz]=onFace(innerX,innerZ,yaw,0,.038);
+ shapeMesh(b,rim,ringHead,px,y+h-.84*w,pz,.039,yaw,.90);
 }
 // The low lancet beside the southern portal aligns with the Virgen del Pilar
 // chapel in the parish account. The 2019 and 2024 photos show a single light
@@ -577,6 +662,16 @@ function doorLeaves(b,K,{id,x,z,y=.12,yaw,w,h,finish='wood'}){
  const leaf=K(id,'mixed',finish),detail=K(id,'mixed',finish==='wood'?'metal':'brass');
  const leafStart=b.parts.get(leaf)?.p.length??0;
  b.box(leaf,x,y+h/2,z,w,h,.14,yaw);
+ if(id==='portada-sur'){
+  // Mark the same six front vertices for local texture coordinates; retain
+  // the mesh, faces and collision order, with no second slab or decal.
+  const part=b.parts.get(leaf),cos=Math.cos(yaw),sin=Math.sin(yaw);
+  part.lowerShellFaceUV=[];
+  for(let i=leafStart;i<part.p.length;i+=3)if(part.n[i]*sin+part.n[i+2]*cos>.999){
+   const u=(part.p[i]-x)*cos-(part.p[i+2]-z)*sin;
+   part.lowerShellFaceUV.push([i/3*2,u/w+.5,(part.p[i+1]-y)/h]);
+  }
+ }
  if(id==='portada-norte'){
   // Joanbanjo (2011) and politronko (published 2025) distinguish a
   // muted ochre/olive exterior from the inner face (photo 264, 2024).
@@ -897,7 +992,12 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  wall(b,K('muro-sur','mixed','stone'),{x:-21.55,z:-6.35,w:42.2,h:13.45,yaw:-PI/2,holes:southHoles});
  portal(b,K,{id:'portada-norte',x:19.86,z:.35,yaw:PI/2,w:3.45,h:4.7,archH:7.45,rings:4});
  portal(b,K,{id:'portada-sur',x:-21.99,z:.35,yaw:-PI/2,w:3.35,h:4.65,archH:7.2,rings:3,finish:'brass'});
- for(const z of[5.55,-5.75,-11.85]){traceriedWindow(b,K('muro-norte','medieval','trim'),{x:19.87,y:4.45,z,w:.92,h:7.1,yaw:PI/2});recordOpening('capilla-norte-'+z,20.4,7,z,PI/2,.6,3,2.1);}
+ for(const z of[5.55,-5.75,-11.85]){
+  const light={x:19.87,y:4.45,z,w:.92,h:7.1,yaw:PI/2};
+  if(z===5.55)evangelioTowerLancet(b,K,light);
+  else traceriedWindow(b,K('muro-norte','medieval','trim'),light);
+  recordOpening('capilla-norte-'+z,20.4,7,z,PI/2,.6,3,2.1);
+ }
  pilarChapelWindow(b,K,{x:-22.0,y:4.4,z:5.7,w:1.25,h:6.6,yaw:-PI/2});recordOpening('capilla-sur',-22.6,7,5.7,-PI/2,.8,3,2.1);
  // Two wall lanterns bracket the Mediodía door, not a row of street lights.
  // Rutas Jaume I views establish the pair. The close 2021 view establishes
@@ -948,6 +1048,21 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  for(const x of[-8.2,5.8])for(const z of bayEnds.slice(0,-1)){
   const zz=z===bayEnds[0]?z+.92:z; // west supports remain inside the later facade
   b.cylinder(K('pilares','medieval','sillarNaves'),x,7.9,zz,.89,.96,15.8,8);b.cylinder(K('pilares','medieval','dovelaNaves'),x,.31,zz,1.12,1.19,.62,8);b.cylinder(K('pilares','mixed','dovelaNaves'),x,15.72,zz,1.02,.92,.36,8);
+ }
+ // Open brackets on the aisle-facing, footward faces of the two eastern
+ // Evangelio piers (Joanbanjo 2011; April 2024 oblique). Only the visible
+ // low metal frames are registered; no bulbs, uplight, wiring or fittings
+ // inferred on unseen faces. Heights and hardware profile are approximate.
+ {
+  const fix=K('pilares','contemporary','metal'),angle=PI+PI/8,y=2.90;
+  const normX=Math.sin(angle),normZ=Math.cos(angle),apothem=(.96+(.89-.96)*y/15.8)*Math.cos(PI/8);
+  for(const z of[-3.45,8.8]){
+   const at=(u,dy,depth,w,h,l)=>b.box(fix,5.8+normX*(apothem+depth)+Math.cos(angle)*u,y+dy,
+    z+normZ*(apothem+depth)-Math.sin(angle)*u,w,h,l,angle,.92);
+   for(const u of[-.29,.29])at(u,0,.048,.041,.19,.156);
+   for(const dy of[-.064,.061])at(0,dy,.112,.54,.033,.036);
+   for(const u of[-.185,0,.185])at(u,-.001,.109,.029,.108,.028);
+  }
  }
  for(const x of[-8.2,5.8])for(let i=0;i<bayEnds.length-1;i++){
   const z0=bayEnds[i],z1=bayEnds[i+1],z=(z0+z1)/2,w=z1-z0,pointed=i===3,openH=pointed?16.8:18.65,period=i===0?'modern':'mixed',holes=[{u:0,w:w-1.55,h:openH,y:.12,pointed}];
@@ -1071,6 +1186,18 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
    const mark=[],s=(u,y)=>at(u,[.487,y]);
    quad(mark,s(-1.61,6.25),s(-1.43,6.25),s(-1.43,6.41),s(-1.61,6.41));
    b.raw(K('marca-sagrari-abside','medieval','dark'),mark,.82);
+  }
+  if(i===2){
+   // A narrow weather course crosses the central face immediately under
+   // the five-point lancet (Joanbanjo 2011; 2024 view from Sagrari; Gomis).
+   // Its exposed profile is interpretive. The back is sunk into the stone;
+   // no copied ashlar, continuation on the buttresses or altered opening.
+   const run=w/2-.16,profile=[[.438,3.151],[.628,3.151],[.628,3.214],[.561,3.273],[.438,3.308]];
+   const at=(u,[depth,y])=>{const [px,pz]=onFace(x,z,yaw,u,depth);return[px,y,pz];};
+   const a=profile.map(p=>at(-run,p)),c=profile.map(p=>at(run,p)),strip=[];
+   for(let j=0;j<a.length;j++){const k=(j+1)%a.length;quad(strip,a[j],c[j],c[k],a[k]);}
+   for(let j=1;j<a.length-1;j++)strip.push(...a[0],...a[j],...a[j+1],...c[0],...c[j+1],...c[j]);
+   b.raw(K('faja-central-abside','mixed','stone'),strip,.92);
   }
   b.box(K('abside','mixed','trim'),x,25.02,z,w+.12,.28,1.12,yaw);
  }
@@ -1316,7 +1443,22 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  qa.sanctuaryFittings={existingPlatformUnchanged:true,screen:'Three sections with dark veined stone and four ochre panels',iconography:'Interpretive silhouette only; not the historical altarpiece or a surveyed position.',approximate:true};
  // Reversible furnishing only establishes human scale and a central aisle.
  // Its count/layout is schematic; it is not an inventory of movable heritage.
- let pewCount=0;for(let z=-21.5;z<7.0;z+=1.8){if(Math.abs(z-.35)<2.0)continue;for(const x of[-4.75,2.35]){const wood=K('bancos','interpretation','wood');b.box(wood,x,.60,z,4.45,.11,.52);b.box(wood,x,.91,z-.26,4.45,.57,.105);for(const dx of[-1.65,1.65])b.box(wood,x+dx,.35,z,.11,.48,.46);pewCount++;}}
+ // Only the raised, pointed head of the aisle-end cheek seen in the
+ // April 2024 photographs. Seat, supports, back and occupied plan are
+ // unchanged; the full foot of the cheek is not inferred.
+ const pewHead=path([[.144,1.151],[.292,1.151],[.292,1.190],[.257,1.233],
+  [.190,1.316],[.131,1.247],[.128,1.189]]);
+ let pewCount=0;
+ for(let z=-21.5;z<7.0;z+=1.8){
+  if(Math.abs(z-.35)<2.0)continue;
+  for(const x of[-4.75,2.35]){
+   const wood=K('bancos','interpretation','wood');
+   b.box(wood,x,.60,z,4.45,.11,.52);b.box(wood,x,.91,z-.26,4.45,.57,.105);
+   for(const dx of[-1.65,1.65])b.box(wood,x+dx,.35,z,.11,.48,.46);
+   for(const end of[-2.169,2.169])shapeMesh(b,wood,pewHead,x+end,0,z,.104,PI/2,.83);
+   pewCount++;
+  }
+ }
  qa.furnishings={pewCount,interpretive:true,centralAisleWidthM:2.65,crossAisleAtLocalZ:.35,sourceKeys:['sm-interior-photo-east','sm-interior-photo-west'],note:'Schematic seating for scale; no claim to the current number or movable-heritage inventory.'};
 
  // Three height levels, tiled roofs and round drainage bridges. These bridges
@@ -1618,6 +1760,12 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  for(const side of[-1,1])b.box(upper,-1.1+side*1.49,23.0,-28.24,.24,3.88,.31);
  for(const y of[21.10,24.90])b.box(upper,-1.1,y,-28.24,3.21,.24,.34);
  b.box(upper,-1.1,25.12,-28.30,3.65,.23,.47);
+ // Tarongers, south of the ornamental portal: Joanbanjo (2011) and the
+ // April 2024 oblique show a narrow projecting stone course beside the
+ // shafts of the upper order. Keep it separate from the portal cornice
+ // and the wing roof; the unreconciled north arm and returns stay out.
+ // The simple profile is visually registered, not a measured section.
+ b.box(upper,-13.68,11.58,-28.19,15.46,.21,.23,0,.81);
  const tops=[[-21.55,-16.5,13.85],[-16.5,-8.55,20.4],[-8.55,6.15,28.1],[6.15,14.4,17.35],[14.4,19.42,13.85]];
  for(const[x0,x1,y]of tops){b.box(upper,(x0+x1)/2,y+.08,-27.88,x1-x0+.14,.26,1.02);b.box(K('muro-occidental','modern','stone'),(x0+x1)/2,y+.43,-27.67,x1-x0,.46,.72);}
  // The horizontal screens conceal most of the roofs, but the steeper inner
@@ -1650,7 +1798,11 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  for(const[y0,y1]of[[brickStart,belfryBase]]){
   wall(b,K('campanario','contemporary','brick'),{x:tx,z:tz+tdepth/2,w:twid,h:y1-y0,y:y0,d:.65});
   wall(b,K('campanario','contemporary','brick'),{x:tx,z:tz-tdepth/2,w:twid,h:y1-y0,y:y0,d:.65,yaw:PI});
-  for(const side of[-1,1])wall(b,K('campanario','contemporary','brick'),{x:tx+side*twid/2,z:tz,w:tdepth,h:y1-y0,y:y0,d:.65,yaw:side*PI/2});
+  // Two dated Plaça photographs show the red clock panel flanked by
+  // broad pale ashlar. Apply only that outer face above its lower cornice;
+  // the lower toothed stage and the walls on the unseen sides stay intact.
+  for(const side of[-1,1])wall(b,K('campanario','contemporary','brick'),{x:tx+side*twid/2,z:tz,w:tdepth,h:y1-y0,y:y0,d:.65,yaw:side*PI/2,
+   frontStone:side===1?{start:ty(25.8)-y0,clearHalf:tdepth*.352}:null});
  }
  for(const x of[tx-twid/2,tx+twid/2])for(const z of[tz-tdepth/2,tz+tdepth/2]){b.box(K('campanario','contemporary','trim'),x,(brickStart+roofY)/2,z,.58,roofY-brickStart,.58);for(let y=brickStart+.3;y<belfryBase-5;y+=.55){b.box(K('campanario','contemporary','trim'),x,y,z,.92,.24,.82,0,.92);}}
  for(const y of[brickStart,ty(25.8),belfryBase,roofY])cornice(b,K('campanario','contemporary','trim'),tx,tz,twid+.12,tdepth+.12,y);
@@ -1660,7 +1812,7 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  for(let side=0;side<4;side++){
   const a=side*PI/2,x=tx+Math.sin(a)*twid/2,z=tz+Math.cos(a)*tdepth/2,w=side%2?tdepth:twid,openW=2.6;
   const sillY=side===1?.94:.65,archH=7.15-(sillY-.65);
-  wall(b,K('campanario','contemporary','brick'),{x,z,w,h:roofY-belfryBase-.1,y:belfryBase,d:.58,yaw:a,holes:[{w:openW,h:archH,y:sillY}]});ring(b,K('campanario','contemporary','trim'),{x:x+Math.sin(a)*.32,y:belfryBase+sillY,z:z+Math.cos(a)*.32,w:openW,h:archH,t:.23,d:.20,yaw:a});
+  wall(b,K('campanario','contemporary','brick'),{x,z,w,h:roofY-belfryBase-.1,y:belfryBase,d:.58,yaw:a,holes:[{w:openW,h:archH,y:sillY}],frontStone:side===1?{start:0,clearHalf:tdepth*.352}:null});ring(b,K('campanario','contemporary','trim'),{x:x+Math.sin(a)*.32,y:belfryBase+sillY,z:z+Math.cos(a)*.32,w:openW,h:archH,t:.23,d:.20,yaw:a});
   if(side===1){
    // Two dated views show a blind ashlar panel from the lower cornice to
    // the opening above the dial. Keep its local head and bronze unchanged;

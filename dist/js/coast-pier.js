@@ -5,12 +5,33 @@ import {paseoCentre,paseoFloor,roofTrace,canopyHalfWidth,atSpine,tripodProfile,t
 // a disclosed interpretation of ca. 1984–1987, not a proposal for future works.
 const UP=new THREE.Vector3(0,1,0),IDENTITY=new THREE.Matrix4(),TAU=Math.PI*2;
 const rand=n=>{const v=Math.sin(n*71.31+83.17)*43813.51;return v-Math.floor(v);};
-const colors={concrete:'#d2ccba',edge:'#e2ddce',aged:'#aaa795',pile:'#544c3e',rust:'#915d3e',steel:'#748783',rail:'#c6ceca',dark:'#34433e',wood:'#8e6743',shoreGrey:'#b7bcc7',paving:'#b99d8f',grey:'#b2b8b0',cycle:'#a8493c',soil:'#8d8b63',leaf:'#697a43',rock:'#a8a597',orange:'#d96b28',machine:'#a99672',rubber:'#333d37',white:'#ede8d9',yellow:'#d8b533',bio:'#53614b',tactile:'#c8b997',lampBlack:'#262629',lampLens:'#b9c8c8'};
-const SURFACES={concrete:'concrete',edge:'concrete',aged:'weathered',pile:'metal',rust:'metal',steel:'metal',rail:'metal',wood:'wood',shoreGrey:'shore-grey-tiles',paving:'paving',grey:'grey',cycle:'asphalt',rock:'stone',soil:'soil',orange:'paint',machine:'paint',rubber:'asphalt',tactile:'tactile'};
+const colors={concrete:'#d2ccba',edge:'#e2ddce',aged:'#aaa795',pile:'#544c3e',rust:'#915d3e',steel:'#748783',rail:'#c6ceca',dark:'#34433e',wood:'#8e6743',shoreGrey:'#b7bcc7',paving:'#b99d8f',grey:'#b2b8b0',cycle:'#a8493c',soil:'#8d8b63',leaf:'#697a43',rock:'#a8a597',tolvaGravel:'#e3c9b8',orange:'#d96b28',machine:'#a99672',rubber:'#333d37',white:'#ede8d9',yellow:'#d8b533',bio:'#53614b',tactile:'#c8b997',lampBlack:'#262629',lampLens:'#b9c8c8'};
+const SURFACES={concrete:'concrete',edge:'concrete',aged:'weathered',pile:'metal',rust:'metal',steel:'metal',rail:'metal',wood:'wood',shoreGrey:'shore-grey-tiles',paving:'paving',grey:'grey',cycle:'asphalt',rock:'stone',tolvaGravel:'tolva-gravel',soil:'soil',orange:'paint',machine:'paint',rubber:'asphalt',tactile:'tactile'};
 export const pantalanPeriods=[{id:'edificio',label:'Conjunto y plataforma',color:'#cbb889'},{id:'espacios',label:'Recorridos y espacios',color:'#98bfc1'},{id:'construccion',label:'Estructura y materiales',color:'#c59377'},{id:'memoria',label:'Memoria industrial',color:'#b49dc0'},{id:'entorno',label:'Costa y entorno',color:'#9aac78'}];
+// The installed hopper sits on pale, angular gravel (IMG 4474 and 4478).
+// Periodic procedural grain only: stone size and colour are illustrative.
+function fillTolvaGravel(pixels,size){
+ const period=27,wrap=x=>(x+period)%period;
+ const seeds=Array.from({length:period*period},(_,i)=>[
+  .16+.68*rand(i*3+1602),.16+.68*rand(i*3+1603),rand(i*3+1604)]);
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  const u=(x+.5)*period/size,v=(y+.5)*period/size,bx=Math.floor(u),by=Math.floor(v);
+  let nearest=Infinity,next=Infinity,tone=.5,dx=0,dz=0;
+  for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++){
+   const ix=bx+k,iy=by+j,[lx,ly,t]=seeds[wrap(iy)*period+wrap(ix)];
+   const a=u-ix-lx,b=v-iy-ly,d=a*a+b*b;
+   if(d<nearest){next=nearest;nearest=d;tone=t;dx=a;dz=b;}else if(d<next)next=d;
+  }
+  const shade=Math.min(1,(next-nearest)*8);
+  const grain=182+tone*63+(.49*dx-.67*dz)*30;
+  const g=Math.min(255,Math.max(0,126+(grain-126)*shade+(rand(x*2.7+y*13.97+101)-.5)*7));
+  const i=(y*size+x)*4;pixels[i]=g;pixels[i+1]=g;pixels[i+2]=g;pixels[i+3]=255;
+ }
+}
 function surfaceTexture(kind){
  const size=kind==='shore-grey-tiles'?256:128,pixels=new Uint8Array(size*size*4),fract=x=>x-Math.floor(x),value=(x,y)=>rand(x*1.37+y*113.71);
- for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+ if(kind==='tolva-gravel')fillTolvaGravel(pixels,size);
+ else for(let y=0;y<size;y++)for(let x=0;x<size;x++){
   const n=value(x,y),wide=value(Math.floor(x/15),Math.floor(y/15));let v=231+(n-.5)*16;
   if(kind==='concrete')v=234+(n-.5)*15+(wide-.5)*8;
   if(kind==='weathered')v=216+(n-.5)*24+(wide-.5)*27-14*Math.max(0,Math.sin(x*.055)*Math.cos(y*.043));
@@ -250,7 +271,46 @@ function landSupport(b,s){
  b.raw('concrete',quad(...slices[0]));b.raw('concrete',quad(...slices.at(-1).slice().reverse()));
 }
 function transitionSupport(b,s,{current=false,c=0}={}){const {mainOffset,pairOffset,pairHead,pairFoot}=transitionProfile,{top,bottom,radius}=tripodProfile;tripod(b,s,c+mainOffset,{current,cap:s>=1260?'steel':'concrete'});const k=s>=1260?'steel':'concrete';for(const sign of [-1,1])b.tube(current?'pile':'steel',[s+sign*pairFoot,bottom,c+pairOffset],[s+sign*pairHead,top,c+pairOffset],radius,.88,16);b.box(k,s,3.8,c+pairOffset,1.8,.7,4.4);b.box(k,s,3.25,c+pairOffset,1.7,.4,1.8);}
-function concreteSpan(b,a,d,width=7.2,wide=false){const cs=wide?[-6.25,-4.94,-3.09,-.79,1.06,3.36,5.21,7.06].map(v=>v-.4):[-3,-1.15,1.15,3];for(const c of cs){b.box('aged',(a+d)/2,4.25,c,d-a-.08,.2,.6);b.box('concrete',(a+d)/2,4.9,c,d-a-.08,1.1,.2);b.box('concrete',(a+d)/2,5.55,c,d-a-.08,.2,1.2);}b.box('aged',(a+d)/2,5.71,0,d-a-.08,.12,width);for(const c of [-width/2+.13,width/2-.13]){b.box('concrete',(a+d)/2,5.84,c,d-a,.26,.24);rail(b,[a,5.97,c],[d,5.97,c],{kind:'steel',height:1.04});}b.box('dark',(a+d)/2,5.785,width/2-1.78,d-a-.05,.025,3.15);}
+// The historic land spans only. Fundació diagnosis, pp. 5–7: these are
+// the two dimensioned cross-sections, not a reconstruction of hidden steel.
+// The short transition between the two profiles is a visual approximation.
+function archiveLandBeam(b,a,d,c){
+ const section=full=>[
+  [-.60,0],[-.60,.20],[-.30,.235],[-full,.295],[-full,1.20],[-.30,1.40],[-.30,1.50],
+  [ .30,1.50],[ .30,1.40],[ full,1.20],[ full,.295],[ .30,.235],[ .60,.20],[ .60,0]
+ ];
+ const center=section(.10),support=section(.30),hi=5.65;
+ const slices=[[a+.04,support],[a+1,center],[d-1,center],[d-.04,support]]
+   .map(([s,shape])=>shape.map(([w,h])=>[s,hi-h,c+w]));
+ const faces=[];
+ for(let i=1;i<slices.length;i++){
+  const p=slices[i-1],q=slices[i];
+  for(let j=0;j<p.length;j++){
+   const k=(j+1)%p.length;
+   faces.push(...quad(p[j],q[j],q[k],p[k]));
+  }
+ }
+ for(const [which,sign] of [[0,-1],[slices.length-1,1]]){
+  const ring=slices[which],tri=THREE.ShapeUtils.triangulateShape(ring.map(p=>new THREE.Vector2(p[2],p[1])),[]);
+  for(const [i,j,k] of tri){
+   const p=ring[i],q=ring[j],z=ring[k],nx=(q[1]-p[1])*(z[2]-p[2])-(q[2]-p[2])*(z[1]-p[1]);
+   faces.push(...(nx*sign>0?[...p,...q,...z]:[...p,...z,...q]));
+  }
+ }
+ b.raw('concrete',faces);
+}
+function concreteSpan(b,a,d,width=7.2,wide=false,archiveLand=false){const cs=wide?[-6.25,-4.94,-3.09,-.79,1.06,3.36,5.21,7.06].map(v=>v-.4):[-3,-1.15,1.15,3];for(const c of cs){if(archiveLand){archiveLandBeam(b,a,d,c);continue;}b.box('aged',(a+d)/2,4.25,c,d-a-.08,.2,.6);b.box('concrete',(a+d)/2,4.9,c,d-a-.08,1.1,.2);b.box('concrete',(a+d)/2,5.55,c,d-a-.08,.2,1.2);}b.box('aged',(a+d)/2,5.71,0,d-a-.08,.12,width);for(const c of [-width/2+.13,width/2-.13]){const serviceOuter=!wide&&width===7.2&&a>=360&&d<=480&&c>0;b.box('concrete',(a+d)/2,5.84,serviceOuter?3.51:c,d-a,.26,serviceOuter?.18:.24);rail(b,[a,5.97,c],[d,5.97,c],{kind:'steel',height:1.04});}// The first four Tramo 1 spans (360–480) still belong to Paseo 31.
+ if(!wide&&width===7.2&&a>=360&&d<=480)archiveServiceDeck(b,a,d);
+ else b.box('dark',(a+d)/2,5.785,width/2-1.78,d-a-.05,.025,3.15);
+}
+function archiveServiceDeck(b,a,d){
+ // Fundació, p. 14: asphalt c=.18…3.42; documented .56 m sidewalk
+ // and .18 m rim of cable channel. Modelled rise only, no service access.
+ const mid=(a+d)*.5,length=d-a-.08;
+ b.box('dark',mid,5.785,1.8,d-a-.05,.025,3.24);
+ b.box('concrete',mid,5.865,-.28,length,.19,.56);
+ b.box('concrete',mid,5.855,.09,length,.17,.18);
+}
 function coveredConveyor(b,start,end,{cross=-1.65,y=6.8}={}){for(let s=start;s<end-.01;s+=5){const d=Math.min(s+5,end),mid=(s+d)/2;b.box('rubber',mid,y,cross,d-s,.09,1.15);for(const c of [cross-.88,cross+.88]){b.box('steel',s,6.35,c,.075,1.14,.075);b.box('steel',mid,y-.20,c,d-s,.12,.12);}b.box('steel',s,y-.17,cross,.10,.11,1.85);const profile=[[-1.20,0],[-1.20,.75],[-.88,1.20],[0,1.45],[.88,1.20],[1.20,.75],[1.20,0]];for(let j=1;j<profile.length;j++){const A=profile[j-1],D=profile[j];b.raw('steel',quad([s,y+A[1],cross+A[0]],[d,y+A[1],cross+A[0]],[d,y+D[1],cross+D[0]],[s,y+D[1],cross+D[0]]),.87+rand(Math.floor(s)+j)*.14);b.beam('dark',[s,y+A[1],cross+A[0]],[s,y+D[1],cross+D[0]],.03,.03);}}
 }
 function terminalPlatform(b,{current=false}={}){const a=1320,d=1592,c=1.4,y=5.78;b.box(current?'aged':'concrete',(a+d)/2,y-.20,c,d-a,.4,20);for(const cross of [-8,0,8]){b.box('concrete',(a+d)/2,y-1.15,c+cross,d-a,1.5,cross===0?2.5:1.1);for(let s=a+3;s<d;s+=cross===0?12:6){if(cross===0)for(const side of [-1,1])b.tube(current?'pile':'steel',[s,-11,c+side*3.6],[s,y-1.88,c+side*.5],.381,.88,16);else b.tube(current?'pile':'steel',[s,-11,c+cross],[s,y-1.88,c+cross],.381,.9,16);}}
@@ -371,7 +431,9 @@ function paintedCycle(b,route){
  for(const [letter,points] of glyph.entries()){
   let last=null;
   for(const p of points){
-   const transformed=p?[word+(p[1]-.5)*.64,1.43-(letter+p[0])*.31]:null;
+   // Increasing c is right when approaching the plaza from land (IMG_4494).
+   // Reflect across c=.81325 within this lane, preserving the old ink bounds.
+   const transformed=p?[word+(p[1]-.5)*.64,.1965+(letter+p[0])*.31]:null;
    if(last&&transformed)stroke(last,transformed,.049);
    last=transformed;
   }
@@ -562,7 +624,7 @@ function promenade({heightAt,project,site,data,f,resources}){
  current.box('white',across?s:s-1.15,y+6.60,across?c-1.15:c,.6,.04,.16,yaw);
  const low=s+10,lowC=cc(s)-11.5;if(illustratedPaseoLamps.has(low))documentedLowLamp(current,low,y,lowC);else if(low!==112){current.cylinder('dark',low,y+1.6,lowC,.055,.055,3.2,1,8);current.cylinder('white',low,y+3.2,lowC,.13,.13,.28,1,10);}}
  // Hopper position is an OSM feature, not a convenient free placement.
- current.tag('tolva','memoria');const hp=f.local(project(...(site.hopperCoordinate??[-.2079099,39.6531477])));current.box('rock',hp.s,floor(hp.s)+.03,hp.c,8.0,.06,6.1);hopper(current,hp.s,floor(hp.s)+.05,hp.c);
+ current.tag('tolva','memoria');const hp=f.local(project(...(site.hopperCoordinate??[-.2079099,39.6531477])));current.box('tolvaGravel',hp.s,floor(hp.s)+.03,hp.c,8.0,.06,6.1);hopper(current,hp.s,floor(hp.s)+.05,hp.c);
  // Seven modest play elements. Their exact commercial shapes are interpreted.
  current.tag('juegos','espacios');const play=f.local(project(-.2087403,39.6535287)),py=floor(play.s);current.box('soil',play.s,py+.025,play.c,20,.05,7);for(const [i,ds,dc]of [[0,-6,-1],[1,-3,2],[2,0,-1],[3,4,2],[4,7,-1],[5,9,2],[6,-8,2]]){const x=play.s+ds,z=play.c+dc;if(i===2){
  // Cylindrical metal play tower and closed curved slide seen in the 2024 municipal photo.
@@ -608,14 +670,14 @@ function promenade({heightAt,project,site,data,f,resources}){
    for(let j=1;j<=4;j++){const h=y+1.7*j/5,w=.006;wire(s,h-w,s+3,h+w);}
    const grid=new THREE.BufferGeometry();grid.setAttribute('position',new THREE.Float32BufferAttribute(position,3));grid.setIndex(indices);current.add('rail',grid);grid.dispose();
   }else for(let j=0;j<5;j++)current.beam('rail',[s+j*.6,y,z],[s+j*.6+.6,y+1.7,z],.012,.012);}
- historic.tag('tablero','construccion');for(let a=0;a<480;a+=30)concreteSpan(historic,a,a+30);historic.tag('apoyos','construccion');for(let s=0;s<480;s+=30)s<360?landSupport(historic,s):tripod(historic,s);historic.tag('cinta','memoria');coveredConveyor(historic,0,480);
+ historic.tag('tablero','construccion');for(let a=0;a<480;a+=30)concreteSpan(historic,a,a+30,7.2,false,a<360);historic.tag('apoyos','construccion');for(let s=0;s<480;s+=30)s<360?landSupport(historic,s):tripod(historic,s);historic.tag('cinta','memoria');coveredConveyor(historic,0,480);
 
  // The planted embankment physically joins promenade and lower cycleway.
  current.tag('talud','entorno');
  for(let s=-25;s<425;s+=2.5){const d=Math.min(s+2.5,425),ca=cc(s)+3.35,cb=cc(d)+3.35,ea=10.2-(s+136)/570*1.5-1.575,eb=10.2-(d+136)/570*1.5-1.575,ya=s<340?2.65:2.65+(s-340)/103*(floor(443)-2.65),yb=d<340?2.65:2.65+(d-340)/103*(floor(443)-2.65);current.raw('soil',quad([s,floor(s)-.08,ca],[d,floor(d)-.08,cb],[d,yb-.03,eb],[s,ya-.03,ea]));for(let j=0;j<3;j++){const x=s+.4+j*.65,t=.25+.55*rand(s+j+70),near=cc(x)+3.35,far=10.2-(x+136)/570*1.5-1.575,z=near+(far-near)*t,h=(x<340?2.65:2.65+(x-340)/103*(floor(443)-2.65)),y=floor(x)-.08+(h-floor(x)+.05)*t;for(let k=0;k<3;k++){const a=k*Math.PI/3,r=.13+.15*rand(s+j+k);current.raw('leaf',[x-Math.cos(a)*r,y,z-Math.sin(a)*r,x+Math.cos(a)*r,y,z+Math.sin(a)*r,x,y+.25+rand(s+j)*.25,z],.78+rand(s+j)*.3);}}}
 
  // Cartographic kiosk owned by this promenade footprint; heights are interpreted.
- if(site.promenadeKiosk?.coordinates?.length){current.tag('quiosco','entorno');const ring=site.promenadeKiosk.coordinates.map(q=>f.local(project(...q))),pts=ring.slice(0,-1),y=floor(pts.reduce((a,q)=>a+q.s,0)/pts.length),h=site.promenadeKiosk.height||2.8,shape=new THREE.Shape(pts.map(q=>new THREE.Vector2(q.s,-q.c))),g=new THREE.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false}),m=new THREE.Matrix4().makeRotationX(-Math.PI/2);m.setPosition(0,y,0);current.add('edge',g,m);g.dispose();const roof=new THREE.ExtrudeGeometry(shape,{depth:.16,bevelEnabled:false}),rm=new THREE.Matrix4().makeRotationX(-Math.PI/2);rm.setPosition(0,y+h,0);current.add('grey',roof,rm);roof.dispose();const cx=pts.reduce((a,q)=>a+q.s,0)/pts.length,cz=Math.max(...pts.map(q=>q.c));current.box('steel',cx,y+1.55,cz+.012,3.1,1.25,.04);for(let j=0;j<13;j++)current.box('grey',cx,y+.96+j*.095,cz+.041,3.07,.025,.03);current.box('steel',cx,y+.91,cz+.09,3.35,.09,.2);}
+ if(site.promenadeKiosk?.coordinates?.length){current.tag('quiosco','entorno');const ring=site.promenadeKiosk.coordinates.map(q=>f.local(project(...q))),pts=ring.slice(0,-1),y=floor(pts.reduce((a,q)=>a+q.s,0)/pts.length),h=site.promenadeKiosk.height||2.8,shape=new THREE.Shape(pts.map(q=>new THREE.Vector2(q.s,-q.c))),g=new THREE.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false}),m=new THREE.Matrix4().makeRotationX(-Math.PI/2);m.setPosition(0,y,0);current.add('edge',g,m);g.dispose();const roof=new THREE.ExtrudeGeometry(shape,{depth:.16,bevelEnabled:false}),rm=new THREE.Matrix4().makeRotationX(-Math.PI/2);rm.setPosition(0,y+h,0);current.add('white',roof,rm);roof.dispose();const cx=pts.reduce((a,q)=>a+q.s,0)/pts.length,cz=Math.max(...pts.map(q=>q.c));current.box('steel',cx,y+1.55,cz+.012,3.1,1.25,.04);for(let j=0;j<13;j++)current.box('grey',cx,y+.96+j*.095,cz+.041,3.07,.025,.03);current.box('steel',cx,y+.91,cz+.09,3.35,.09,.2);}
  // Podotactile orientation at the ramp and before the final sloping plaza.
  current.tag('accesibilidad','espacios');for(const [x,z,w,d]of[[-125,cc(-125),1.8,.65],[-27,cc(-27),2.8,.6],[366.9,cc(366.9)+1.8,.85,.85]])current.box('tactile',x,floor(x)+.018,z,w,.028,d);
  for(let s=-123;s< -30;s+=2)current.box('tactile',s,floor(s)+.015,cc(s)+1.52,1.98,.025,.34);
@@ -652,7 +714,9 @@ function promenade({heightAt,project,site,data,f,resources}){
  currentGroup.traverse(mesh=>{
   if(!mesh.isMesh)return;
   const {component,materialKind}=mesh.userData;
+  // Splitting the light kiosk cap from the grey batch must not alter deck sampling.
   mesh.userData.publicWalkingSurface=['paving','grey','cycle','shoreGrey'].includes(materialKind)||
+   (component==='quiosco'&&materialKind==='white')||
    (materialKind==='edge'&&['acceso','escalera-mar'].includes(component))||
    (materialKind==='wood'&&component==='mirador');
  });
@@ -685,7 +749,7 @@ function attachVisit(made,f,resources,guide={}){
   ['pergolas','Lamas de madera y hormigón',[160,11.1,centre(160)-3],[-32,22,-46],[121,212,-15,6,5.3,17],'construccion',['pergola-3','pergola-4','pergola-5'],['current']],
   ['tolva','La tolva recuperada',[hp.s,9.1,hp.c],[-20,5.2,-21],[hp.s-5,hp.s+5,hp.c-13.3,hp.c+3.4,5.5,13],'memoria',['tolva'],['current']],
   ['juegos','Estancia y juegos junto al mar',[jp.s,8.2,jp.c],[-26,14,-29],[jp.s-15,Math.max(jp.s+15,237.4),-14,3,5.5,11.2],'espacios',['juegos','estancia','banco-juegos','asientos-juegos'],['current']],
-  ['carril','Dos recorridos a distinta altura',[336,5,7],[35,23,37],[297,389,-4,15,1.5,13],'entorno',['carril','carril-stop','talud','cerramiento'],['current']],
+  ['carril','Dos recorridos a distinta altura',[426.22,7.05,7.97],[7.4,4.14,-1.815],[424.8,429.2,6.2,10.2,6.6,7.5],'entorno',['carril','carril-stop','talud','cerramiento'],['current']],
   ['mirador','El mirador a +8,80 m',[439,8,-7],[46,27,-52],[402,470,-17,11,2.3,11],'entorno',['mirador','asientos-mirador','bancos-mirador'],['current']],
   ['escollera','El paseo y la orilla',[111.1,4.4,-16.3],[-27,18,-36],[99,128,-27,3,0,11],'entorno',['escollera','escalera-mar'],['current']],
   ['recorrido','A la altura del paseo',[106,6.7,centre(106)],[-29,.55,-.10],[102,110,centre(106)-2,centre(106)+2,5.6,7.6],'espacios',['pavimento'],['current']],
@@ -702,7 +766,7 @@ function attachVisit(made,f,resources,guide={}){
   ['tolvas','Las cinco tolvas de la plataforma',[1516,9.5,1.4],[-50,32,62],[1459,1575,-4,7,5.6,13.1],'memoria',['tolvas'],['historical']],
   ['pasarela','Pasarela y duques de alba',[1620,5.7,7.4],[-32,22,45],[1589,1656,3.5,11.5,.08,8.5],'construccion',['pasarela'],['historical']]
  ];
- const focuses=Object.fromEntries(specs.map(([short,label,local,offset,bbox,period,components,modes])=>{const id=prefix+short,target=f.point(...local),low=short==='recorrido'||short==='pilotes',b=focusBounds(f,bbox),delta=f.vector(...offset),close=delta.map(v=>v*(low?1:.7));return[id,{id,label,target,point:target,offset:delta,closeOffset:close,bounds:b,kind:short==='conjunto'?'overview':'feature',coordinates:f.geo(local[0],local[2]),localTarget:local,elevation:local[1],modes,components,readingLayer:period,regionId:period,minDistance:low?.4:.8,fov:low?46:38,closeScale:false,interiorView:false,structuralView:short==='pilotes',pedestrianView:short==='recorrido',sourceConfidence:short==='conjunto'?'documented-section-dimensions-cartographic-registration':'primary-sources-with-interpreted-photographic-details',...(low?{position:target.clone().add(new THREE.Vector3(...delta))}:{})}];}));
+ const focuses=Object.fromEntries(specs.map(([short,label,local,offset,bbox,period,components,modes])=>{const id=prefix+short,target=f.point(...local),low=short==='recorrido'||short==='pilotes',b=focusBounds(f,bbox),delta=f.vector(...offset),close=delta.map(v=>v*(low?1:.7));return[id,{id,label,target,point:target,offset:delta,closeOffset:close,bounds:b,kind:short==='conjunto'?'overview':'feature',coordinates:f.geo(local[0],local[2]),localTarget:local,elevation:local[1],modes,components,readingLayer:period,regionId:period,minDistance:low?.4:.8,fov:short==='carril'?49:low?46:38,closeScale:false,interiorView:false,structuralView:short==='pilotes',pedestrianView:short==='recorrido',sourceConfidence:short==='conjunto'?'documented-section-dimensions-cartographic-registration':'primary-sources-with-interpreted-photographic-details',...(low?{position:target.clone().add(new THREE.Vector3(...delta))}:{})}];}));
  const meshes=[];made.group.traverse(o=>{if(o.isMesh&&o.userData.pantalanFabric)meshes.push(o);});const state={selected:null,readingMode:'realistic'},periodColors=Object.fromEntries(pantalanPeriods.map(p=>[p.id,p.color]));
  const repaint=()=>{const selected=focuses[state.selected];for(const mesh of meshes){const q=mesh.userData,m=mesh.material;m.color.copy(q.baseColor);m.map=q.baseMap;m.bumpMap=q.baseBumpMap;if(state.readingMode==='periods'){m.color.set(periodColors[q.period]||'#b8b6aa');m.map=null;m.bumpMap=null;}m.emissive.set(selected?.components.includes(q.component)?'#987744':'#000000');m.emissiveIntensity=.055;m.needsUpdate=true;}};
  const features=[];const feature=(id,label,kind,a,d,c1,c2,mode='current',elevation=5.6,extra={})=>features.push({id,label,kind,mode,elevation,coordinates:[[a,c1],[d,c1],[d,c2],[a,c2]].map(([s,c])=>f.geo(s,c)),localBounds:[a,d,c1,c2],...extra});

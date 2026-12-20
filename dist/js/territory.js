@@ -22,7 +22,7 @@ import {createHeritage} from './territory-heritage.js';
 import {movementLead} from './territory-stream-policy.js';
 import {qualityStep} from './territory-local-detail.js';
 import {requestedBackend,chooseBackend,recoverWebGL} from './territory-backend-session.js';
-import {loadHeritageCatalog,registerFrame,documentData} from './territory-heritage-catalog.js';
+import {loadHeritageCatalog,registerFrame,documentData,isMarjalTableStop,marjalTableLabel,marjalTablePose} from './territory-heritage-catalog.js';
 import {createTerritorySea} from './territory-sea.js';
 import {createBuildings} from './territory-stream.js';
 import {createNetwork} from './territory-network.js';
@@ -43,6 +43,7 @@ import {modelId} from './territory-heritage-models.js';
 import {cameraNearPlane} from './camera-depth.js';
 import {requestedVisitMode} from './visit-presentation.js';
 import {santaMariaSectionControls} from './santa-maria-section-control.js';
+import {deferNearTreeCrownUntilDraw,warmNearTreeCrown} from './territory-street-trees.js';
 import {atlasLink,progressiveRoute,compatibilityUrl,detailedPlanLink} from './atlas-render-policy.js';
 import {attachAtlasDiagnostic,noteAtlasFailure} from './atlas-diagnostic.js';
 
@@ -147,7 +148,7 @@ export async function openSimulator({atlasMode=false}={}){
     p.guide??=guides[p.id];
     for(const [i,s] of (p.guide?.stops||[]).entries())Object.assign(s,project(...s.coordinate),{number:i+1});
   }
-  let activeStop=null,cameras={},stopCamera;
+  let activeStop=null,cameras={},stopCamera,marjalTableView=false;
   const [sag,port,grau]=['plaza-mayor','horno','grau-vell'].map(id=>byId.get(id));
   const zones=[{...sag,name:'Sagunto histórico',short:'Sagunto'},{...port,name:'Puerto de Sagunto',short:'Puerto'},{...grau,name:'Grau Vell',short:'Grau Vell'}].map(p=>({...p,zone:true}));
   const core={x:(sag.x+port.x)/2,z:(sag.z+grau.z)/2,anchors:zones,range:Math.max(6100,Math.hypot(port.x-sag.x,grau.z-sag.z)*.94)};
@@ -499,7 +500,8 @@ export async function openSimulator({atlasMode=false}={}){
   function save(){
     const previous=readVisit()||{};
     const state=nav?{camera:nav.snapshot(),flags,quality:$('quality').value,hour,solarDate,lighting,lightPreference,terrain:terrainPreference,weather:weather.preset,wetness:weather.wetness,historical,jets:$('jets').checked,minimap:!$('map-box').hidden,torch:!!torch?.visible}:previous;
-    if(!nav&&(previous.selected!==selected?.id||savedStop(previous)!==activeStop?.id))delete state.camera;
+    // The alternate orbit is optional and is never embedded in the visit link.
+    if((marjalTableView&&nav?.atVisitFrame)||!nav&&(previous.selected!==selected?.id||savedStop(previous)!==activeStop?.id))delete state.camera;
     try{sessionStorage.setItem(sessionKey,JSON.stringify({...state,selected:selected?.id,stop:activeStop?.id,exterior}));}catch{}
   }
   function savedStop(state){
@@ -528,7 +530,7 @@ export async function openSimulator({atlasMode=false}={}){
       sectorUI.sync(null);status.sector=null;status.sectorAerial=false;
       if(!atlasMode)document.querySelector('.sim-atlas').href=atlasLink(location.href,'auto','#atlas');
     }
-    clearTheatreEra(false);
+    clearTheatreEra(false);marjalTableView=false;
     if(historical)heritage?.setHistorical(selected.id,false);selected=null;activeStop=null;historical=false;
     status.stop=null;status.stopIndex=0;status.stopCount=0;status.presentationMode=null;
     if(refresh){heritage?.setVisitStop(null,null);map.setVisit(null);nav?.leaveVisit();}
@@ -545,17 +547,37 @@ export async function openSimulator({atlasMode=false}={}){
     const vector=([x,y,z])=>{const v=local.world(x,z);return new T.Vector3(v.x,y+dy,v.z);};
     return {target:vector(sample.target),eye:vector(sample.eye),fov:sample.fov};
   }
-  function framePlace(p,move){
+  function syncMarjalTableFrame(p){
+    if(!isMarjalTableStop(p?.id,activeStop?.id))return false;
+    const frame=$('frame');
+    frame.hidden=!nav;frame.disabled=!nav||(!flags.heritage&&!marjalTableView);
+    if(nav){frame.textContent=marjalTableLabel(marjalTableView);frame.setAttribute('aria-pressed',String(marjalTableView));}
+    return true;
+  }
+  function framePlace(p,move,instant=false){
     const views=frames[p.id],which=exterior?views?.exterior:views;
     const sample=which?.[innerWidth/innerHeight<.85?'portrait':'wide'];
-    $('frame').hidden=!nav||(!activeStop&&!views?.exterior);
-    $('frame').textContent=activeStop?'Vista del conjunto':(views?.exterior?.label||'Vista cercana');
+    const table=syncMarjalTableFrame(p);
+    if(!table){
+      const frame=$('frame');frame.hidden=!nav||(!activeStop&&!views?.exterior);
+      frame.disabled=false;frame.removeAttribute('aria-pressed');
+      frame.textContent=activeStop?'Vista del conjunto':(views?.exterior?.label||'Vista cercana');
+    }
     const hash=p.href+(activeStop?'/'+activeStop.id:'');$('visit').href=atlasMode?detailedPlanLink(location.href,hash):atlasLink(location.href,'auto',hash);
     if(!move||!nav)return;
     // At a direct link no panorama has been shown. Start on its own frame,
     // including the right road and parcel tiles. Keep flights within a visit.
-    const instant=!presentationReady;
+    instant=instant||!presentationReady;
     if(activeStop){
+      if(table&&marjalTableView){
+        // The portrait visit card shares the view. Take its actual top
+        // after changing the button label (which can wrap on narrow screens).
+        const card=innerWidth<=800&&innerWidth<innerHeight?$('location').getBoundingClientRect():null;
+        const pose=marjalTablePose(heightAt,registerFrame(p,project).world,card?{top:card.top,height:innerHeight}:null);
+        // This is a fixed observation, so do not animate across the fence.
+        if(pose){nav.frame(new T.Vector3(...pose.target),new T.Vector3(...pose.eye),pose.fov,true,true);return;}
+        marjalTableView=false;syncMarjalTableFrame(p);
+      }
       const frame=cameras[p.id]?.[activeStop.id];
       if(frame){
         const pose=stopCamera(activeStop,p,{heightAt,project,aspect:innerWidth/innerHeight,frame});
@@ -593,7 +615,7 @@ export async function openSimulator({atlasMode=false}={}){
   function select(p,move=true,stopId=null){
     network?.prepareStreetMaterial();
     if(move)tourPanel?.close('selection',false);
-    const previous=selected;clear(false);panel(null,false);map.close();
+    const previous=selected,previousStop=activeStop?.id;clear(false);panel(null,false);map.close();
     activeStop=p.guide?.stops.find(s=>s.id===stopId)||null;
     focus2D=activeStop||p;
     exterior=!!activeStop&&frames[p.id]?.exterior?.stop===activeStop.id;
@@ -620,7 +642,11 @@ export async function openSimulator({atlasMode=false}={}){
       $('stop-reading').hidden=!activeStop?.intro;$('stop-reading').open=false;$('stop-note').textContent=activeStop?.intro||'';
       refreshRelatedLinks();
 
-      framePlace(p,move);
+      // The refractory viewpoint lies inside the complete vessel. An orbit
+      // interpolated through its closed shell is not part of this visit.
+      const closeFurnaceView=p.id==='horno'&&previous?.id===p.id&&previousStop&&activeStop&&previousStop!==activeStop.id&&
+        (previousStop==='horno-revestimiento'||activeStop.id==='horno-revestimiento');
+      framePlace(p,move,!!closeFurnaceView);
       const phase=requestedVisitMode(p,activeStop,presentation);status.presentationMode=phase;
       const circus=p.id==='circo',wholeCircus=circus&&phase==='historical';
       $('circo-presentation').hidden=!circus;
@@ -671,7 +697,14 @@ export async function openSimulator({atlasMode=false}={}){
   }
   window.addEventListener('hashchange',()=>{if(!openLinkedPlace()&&(location.hash===(atlasMode?'#atlas':'#simulador')||atlasMode&&!location.hash)){clear();nav?.panorama();focus2D=core;update2D();}updateAtlasLinks();});
   $('visit').onclick=save;$('clear').onclick=()=>{tourPanel?.close('selection',false);clear();writeLink();};
-  $('frame').onclick=()=>chooseStop(activeStop?null:frames[selected.id]?.exterior?.stop);
+  $('frame').onclick=()=>{
+    if(!selected)return;
+    if(isMarjalTableStop(selected.id,activeStop?.id)){
+      if(!nav||$('frame').disabled)return;
+      marjalTableView=!marjalTableView;framePlace(selected,true,true);return;
+    }
+    chooseStop(activeStop?null:frames[selected.id]?.exterior?.stop);
+  };
   $('circo-current').onclick=()=>chooseStop('circo-conjunto');
   $('circo-historical').onclick=()=>chooseStop('circo-historica');
   $('history').onclick=()=>{
@@ -772,6 +805,7 @@ export async function openSimulator({atlasMode=false}={}){
   // Keep the eager path for a visit, a session restore or the native backend.
   let warmStreetAfterFirstDraw=!native&&readVisit()===null&&
     (atlasMode?['','#atlas','#overview'].includes(location.hash):location.hash==='#simulador');
+  if(warmStreetAfterFirstDraw)deferNearTreeCrownUntilDraw();
   heritage=heritageResult;ground.setHeritage(heritage);buildings=createBuildings({scene,world,grids,heritage,photography:ground.photography});
   network=createNetwork({scene,index,heightAt,heritage,mobile,getPathContact:ground.getPathContact,deferStreetMaterial:warmStreetAfterFirstDraw});
   network.streets.add(createPedresBlavesLower({T,project,heightAt:ground.grade}));
@@ -929,7 +963,7 @@ export async function openSimulator({atlasMode=false}={}){
     else if(sectorUI.active?.visit)heritage.setVisitStop(...sectorUI.active.visit,focus2D);
     else if(selected&&activeStop)heritage.setVisitStop(selected.id,activeStop.id,activeStop,cameras[selected.id]?.[activeStop.id]?.presentation);
     document.querySelectorAll('[data-flag]').forEach(b=>b.checked=flags[b.dataset.flag]);
-    updateSantaSectionControls();
+    syncMarjalTableFrame(selected);updateSantaSectionControls();
   }
   let autoResizePending=false;
   function resize(){
@@ -1127,7 +1161,7 @@ export async function openSimulator({atlasMode=false}={}){
     markRendered();if(ms>0)samples.push(ms);
     if(warmStreetAfterFirstDraw){
       warmStreetAfterFirstDraw=false;
-      try{network.prepareStreetMaterial();}catch(error){failRender(error.message);return;}
+      try{warmNearTreeCrown();network.prepareStreetMaterial();}catch(error){failRender(error.message);return;}
     }
     if(now-prevStats>900){
       const sorted=samples.sort((a,b)=>a-b),median=sorted[Math.floor(sorted.length/2)]||16;

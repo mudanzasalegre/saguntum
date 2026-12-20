@@ -1477,6 +1477,11 @@
             "label": "Vista exterior al anochecer",
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/a8491c71-4f73-4ecc-9c3e-56230741fc4e.jpg",
             "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 14 del reportaje de la restauración · enlace al original, sin copia local"
+          },
+          {
+            "label": "La boca de carga vista desde arriba · 2012",
+            "url": "https://patrindustrialquitectonico.blogspot.com/2012/11/visita-al-horno-alto-de-puerto-de_5.html#:~:text=Tragante%2C%20por%20donde%20entraba%20la%20carga%20al%20horno.",
+            "note": "Diana Sánchez Mustieles · Parte II, foto 41. Se ven la boca circular y las varillas desde arriba. El reportaje menciona aparte una compuerta alta (foto 34), sin precisar su posición ni el acceso actual."
           }
         ]
       }
@@ -1906,16 +1911,32 @@
             "ha-fundacio"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "El fondo de cuchara expuesto al norte del pabellón es un resto de arrabio solidificado en la cuchara que lo transportaba. Se conserva sobre una base circular, separado del tapapiqueras.",
+          "sourceIds": [
+            "ha-upv-fondo-cuchara"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "Según el arquitecto Carmel Gradolí, las inclinaciones de los dos cuerpos del pabellón responden a sus distintas funciones. La horizontalidad del conjunto contrasta con la vertical del horno.",
+          "sourceIds": [
+            "ha-gradoli2013-entorno"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "El perfil inclinado del pabellón, el corredor de acceso y el límite del recinto. Junto al pabellón se distingue el gran disco horizontal del tapapiqueras y el cuerpo suspendido al otro lado de su pedestal.",
+      "lookFor": "Compara las distintas inclinaciones de los dos cuerpos del pabellón con la vertical del horno. Fíjate también en el corredor y el límite del recinto. Junto al pabellón se distingue el gran disco horizontal del tapapiqueras y el cuerpo suspendido al otro lado de su pedestal.",
       "modelNote": "Las huellas urbanas se contrastan con OSM y PNOA. Fachadas de contexto, alturas y mobiliario se aproximan y no reconstruyen la factoría desaparecida. Los raíles de la maqueta todavía siguen un eje aproximado; los vuelos muestran la curva más exterior y una prolongación hacia el norte que no está representada. El tapapiqueras se reproduce por su contorno documentado de 4,50 m de largo y 2,55 m de alto; su orientación y los pequeños detalles de la malla son aproximados. La altura exterior del pabellón se ajusta con la sección del proyecto y un recorte de elevaciones IGN; no se ha medido el techo interior en el estado actual. Bajo el voladizo norte se ven franjas escalonadas de lado a lado. La maqueta lo representa liso mientras no se conozcan la profundidad y la extensión de esos escalones.",
       "sourceIds": [
         "ha-boe2024",
         "ha-europa2012",
         "ha-casa",
         "ha-upv-tapapiqueras",
-        "ha-memoria2008"
+        "ha-memoria2008",
+        "ha-upv-fondo-cuchara",
+        "ha-gradoli2013-entorno"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -2014,9 +2035,14 @@
             "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 14 del reportaje de la restauración · enlace al original, sin copia local"
           },
           {
-            "label": "La pieza sobre base circular al norte del pabellón",
+            "label": "El fondo de cuchara sobre la base circular",
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/e2531777-e926-4bfb-89b6-b5217de81bfd.jpg",
-            "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 10. Cerca del cerramiento se ve una pieza irregular sobre una base baja circular. Es distinta del tapapiqueras expuesto al otro lado del pabellón. No se conoce su identificación ni está reconstruida en 3D. En el mismo encuadre se distingue el relieve de la cara inferior del voladizo norte; la foto no lo mide."
+            "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 10. Cerezo González identifica en su figura 10 la pieza oscura sobre ese pedestal como fondo de cuchara. Es distinta del tapapiqueras expuesto al otro lado del pabellón. La pieza no está reconstruida en 3D. En el mismo encuadre se distingue el relieve de la cara inferior del voladizo norte; la foto no lo mide."
+          },
+          {
+            "label": "Fondo de cuchara fotografiado de frente · figura 10",
+            "url": "https://riunet.upv.es/server/api/core/bitstreams/c246f44b-3313-4f19-a5c4-8df7cd000496/content#page=21",
+            "note": "Patricia Cerezo González · UPV, p. 21. Su fotografía muestra el mismo fondo de cuchara en la peana circular, junto al voladizo norte y la curva de la vía. Sin medidas publicadas."
           },
           {
             "label": "Tapapiqueras junto al pabellón, fotografía de 2023",
@@ -2047,6 +2073,11 @@
             "label": "Bancos y gradas en el congreso de 2025",
             "url": "https://aytosagunto.es/es/actualidad/2025-11-06-inaugurado-el-i-congreso-de-archivos-historicos-industriales-en-el-horno-alto-2-de-puerto-de-sagunto/",
             "note": "Ayuntamiento de Sagunto · encuadre lateral del graderío en uso, 6 de noviembre. Enlace al reportaje, sin copiar fotografías."
+          },
+          {
+            "label": "Por qué se inclinan los dos cuerpos del pabellón",
+            "url": "https://patrindustrialquitectonico.blogspot.com/2013/10/entrevista-al-arquitecto-carmel-gradoli.html?m=0",
+            "note": "Carmel Gradolí, entrevistado por Diana Sánchez Mustieles en 2013. En la respuesta 8 explica las distintas inclinaciones y el contraste del pabellón con la vertical del horno."
           }
         ]
       }
@@ -2072,6 +2103,13 @@
           "sourceIds": [
             "ha-europa2012",
             "ha-boe2024"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "En enero de 2025 el Ayuntamiento informó de que el pabellón de visitantes ya llevaba una placa con el nombre «Pabellón Sindicalista Ángel Olmos Gauses», en reconocimiento al sindicalista de Puerto de Sagunto.",
+          "sourceIds": [
+            "ha-ayto-olmos2025"
           ],
           "confidence": "documented"
         }
@@ -2163,6 +2201,11 @@
             "label": "Escuchar la sirena de la fábrica desde Ciudad Jardín",
             "url": "https://memoriaindustrial.es/2023/09/06/patrimonio-sonoro/",
             "note": "Memoria Industrial publica una grabación de Sagunt Territori Acústic. No indica la fecha de la toma. El audio se escucha en la página de origen."
+          },
+          {
+            "label": "La placa del pabellón en memoria de Ángel Olmos",
+            "url": "https://aytosagunto.es/es/actualidad/el-pabell%C3%B3n-para-visitantes-del-horno-alto-n%C2%BA2-recibe-el-nombre-de-pabell%C3%B3n-sindicalista-%C3%A1ngel-olmos-gauses/",
+            "note": "Ayuntamiento de Sagunto · 9 de enero de 2025. Crónica del homenaje y del nombre inscrito en el pabellón de visitantes. La crónica no fija su ubicación exacta en la maqueta."
           }
         ]
       }
@@ -2341,6 +2384,17 @@
       "accessed": "2026-11-20"
     },
     {
+      "id": "ha-gradoli2013-entorno",
+      "title": "Entrevista a Carmel Gradolí sobre la restauración del Alto Horno nº 2",
+      "author": "Carmel Gradolí · entrevista de Diana Sánchez Mustieles",
+      "url": "https://patrindustrialquitectonico.blogspot.com/2013/10/entrevista-al-arquitecto-carmel-gradoli.html?m=0",
+      "type": "entrevista a uno de los autores de la intervención",
+      "year": 2013,
+      "locator": "24 de octubre, respuesta 8, sobre el pabellón de recepción.",
+      "note": "Testimonio del arquitecto sobre el diseño de los dos cuerpos. Explica su intención, no mide las pendientes de la obra.",
+      "accessed": "2026-12-20"
+    },
+    {
       "id": "ha-coacv",
       "title": "Rehabilitación del Horno Alto número 2 de Sagunto",
       "author": "Carmel Gradolí, Luis Francisco Herrero y Arturo Sanz · Premios COACV 2013",
@@ -2438,6 +2492,28 @@
       "locator": "pp. 25–28; figs. 19, 21, 24 y 26.",
       "note": "Identifica su procedencia y registra su silueta y medidas exteriores. No proporciona coordenadas ni orientación medidas.",
       "accessed": "2026-12-18"
+    },
+    {
+      "id": "ha-upv-fondo-cuchara",
+      "title": "Fondo de cuchara expuesto junto al Alto Horno",
+      "author": "Patricia Cerezo González · Universitat Politècnica de València",
+      "url": "https://riunet.upv.es/server/api/core/bitstreams/c246f44b-3313-4f19-a5c4-8df7cd000496/content#page=21",
+      "type": "fotografía propia y registro directo en el trabajo de conservación",
+      "year": 2016,
+      "locator": "p. 21, epígrafe 6.2.4, figura 10 y nota 33; p. 45 para la autoría de la imagen.",
+      "note": "La fotografía muestra la pieza en el pedestal circular junto al pabellón y la curva de la vía. La figura 9 documenta otros dos ejemplares en otra ubicación. No da medidas de la pieza.",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "ha-ayto-olmos2025",
+      "title": "La denominación del pabellón de visitantes en homenaje a Ángel Olmos",
+      "author": "Ayuntamiento de Sagunto",
+      "url": "https://aytosagunto.es/es/actualidad/el-pabell%C3%B3n-para-visitantes-del-horno-alto-n%C2%BA2-recibe-el-nombre-de-pabell%C3%B3n-sindicalista-%C3%A1ngel-olmos-gauses/",
+      "type": "crónica municipal del acto de reconocimiento",
+      "year": 2025,
+      "locator": "9 de enero; titular, entradilla y dos primeros párrafos.",
+      "note": "Confirma el nombre y la placa instalada. No indica el muro, la orientación ni las dimensiones de la placa.",
+      "accessed": "2026-12-20"
     }
   ],
   "timeline": [

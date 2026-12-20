@@ -1,0 +1,1013 @@
+{
+  "base": "199226b6544aed478cff571b922ad05595bc1db0",
+  "updatedAsset": "js/santa-maria.js",
+  "sha256": {
+    "base": "adeacef4b192aeed52ed537fc4e08906f2b3c0f9bbe89fdd4dcd23cdfbc476c9",
+    "test": "ee677d6060417d8f6a8e0f2f67be54dbc09896119c0fe2bb5a98474bb8fde9f0"
+  },
+  "cpuProofSha256": {
+    "campanar": {
+      "base": "d36ecd1d46973c332470446880db405a9b6c3bf66cb489669c578c01f366fefd",
+      "test": "7a8533f78a62f224d97646db10e6cbdf8a21240c95e732e28582273105cdb8c4"
+    },
+    "escata": {
+      "base": "2bd25c4e0ad00a9fd9be37b9cacb63579bbc1c83078cd653956cc24537ffb407",
+      "test": "348c76cf272f064f9e7400c0cdf6c8bf070cda9e1f3a61b911898e372e0d9022"
+    },
+    "evangelio": {
+      "base": "c64d0ea2f8e32806da8a3bc7aae7b33cb36b5c78503b6877f9b54b4397638ec5",
+      "test": "fc62295f76ac64a2d06e58e57fdbc54539ef83880f99a9497ee3fe809c71b63e"
+    }
+  },
+  "meshChecks": {
+    "campanar": {
+      "area": 138.9017875342788,
+      "rectArea": 87.94715932303461,
+      "triAshlar": 52,
+      "unchanged": 539
+    },
+    "evangelio": {
+      "triangles": [
+        2832,
+        304,
+        152
+      ],
+      "unchanged": 538
+    },
+    "escata": {
+      "unchanged": 540,
+      "resourceRequestsAdded": 0
+    }
+  },
+  "engine": "WebKit WPE emulado; no Safari físico",
+  "plan": [
+    {
+      "tag": "atlas-test-plano",
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-campanario"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-reloj"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-norte"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur"
+        }
+      ],
+      "dpr": 2,
+      "ok": true,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "tag": "sim-test-plano",
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-campanario"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-reloj"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-norte"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur"
+        }
+      ],
+      "dpr": 2,
+      "ok": true,
+      "missing": [],
+      "errors": []
+    }
+  ],
+  "ab": [
+    {
+      "tag": "atlas-base",
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-campanario"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-reloj"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-norte"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur"
+        }
+      ],
+      "dpr": 2,
+      "views": {
+        "escata-portada": {
+          "probe": {
+            "lancetTriangles": 0,
+            "door": null,
+            "doorTris": 7668,
+            "tower": 0,
+            "stop": "santa-maria-portada-sur",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                3348.5780559999994,
+                61.84790700000004,
+                -645.140911
+              ],
+              "target": [
+                3347.6857989999994,
+                60.887907000000006,
+                -652.688439
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 56,
+              "targetLift": 1.7066188999999738,
+              "visitPose": true,
+              "untouched": true,
+              "look": {
+                "aimed": false,
+                "bank": 0
+              }
+            }
+          },
+          "sha256": "fb0fd5fb75add8d6da73570b7c0b4c117f2cd475d8c477c256eb7e62cfcf5bc7"
+        },
+        "sillar-torre": {
+          "probe": {
+            "lancetTriangles": 0,
+            "door": null,
+            "doorTris": 7668,
+            "tower": 0,
+            "stop": "santa-maria-campanario",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                3383.5638378,
+                80.6923677,
+                -708.1265509
+              ],
+              "target": [
+                3372.0137422,
+                87.6923677,
+                -687.9652822
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 49,
+              "targetLift": 33.292693139999976,
+              "visitPose": true,
+              "untouched": true,
+              "look": {
+                "aimed": false,
+                "bank": 0
+              }
+            }
+          },
+          "sha256": "23c8db94d69f70fb0313db05fe36dc2a9a89e67f93f6c72033170904fa8aa1a5"
+        },
+        "luz-evangelio": {
+          "probe": {
+            "lancetTriangles": 0,
+            "door": null,
+            "doorTris": 7668,
+            "tower": 0,
+            "stop": "santa-maria-portada-norte",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                3369.97877,
+                65.827907,
+                -697.446994
+              ],
+              "target": [
+                3366.782684,
+                67.277907,
+                -689.595707
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 51,
+              "targetLift": 11.934443799999954,
+              "visitPose": true,
+              "untouched": true,
+              "look": {
+                "aimed": false,
+                "bank": 0
+              }
+            }
+          },
+          "sha256": "cf20ef1d8f8340219dc4f0fb0210131270935af7178c33540dbc87776e629cc5"
+        },
+        "luz-evangelio-frontal": {
+          "probe": {
+            "lancetTriangles": 0,
+            "door": null,
+            "doorTris": 7668,
+            "tower": 0,
+            "stop": "santa-maria-portada-norte",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                3372.380013,
+                64.727907,
+                -695.8851289999999
+              ],
+              "target": [
+                3366.782684,
+                67.377907,
+                -689.5957069999998
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 50,
+              "targetLift": 12.034443799999949,
+              "visitPose": true,
+              "untouched": true,
+              "look": {
+                "aimed": false,
+                "bank": 0
+              }
+            }
+          },
+          "sha256": "d5b049de6f212454ff8a8240acfd4e9b5a22ac0370f03a83657cc8dd670566c2"
+        }
+      },
+      "ok": true,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "tag": "atlas-test",
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-campanario"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-reloj"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-norte"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur"
+        }
+      ],
+      "dpr": 2,
+      "views": {
+        "escata-portada": {
+          "probe": {
+            "lancetTriangles": 152,
+            "door": "Santa María · escata baixa del portal de migdia",
+            "doorTris": 7668,
+            "tower": 52,
+            "stop": "santa-maria-portada-sur",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                3348.5780559999994,
+                61.847907000000035,
+                -645.140911
+              ],
+              "target": [
+                3347.6857989999994,
+                60.887907000000006,
+                -652.688439
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 56,
+              "targetLift": 1.7066188999999738,
+              "visitPose": true,
+              "untouched": true,
+              "look": {
+                "aimed": false,
+                "bank": 0
+              }
+            }
+          },
+          "sha256": "5287b74f2c24b8f44e672ee7d50659980c0d54978dd205125a3884d70352c8c8"
+        },
+        "sillar-torre": {
+          "probe": {
+            "lancetTriangles": 152,
+            "door": "Santa María · escata baixa del portal de migdia",
+            "doorTris": 7668,
+            "tower": 52,
+            "stop": "santa-maria-campanario",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                3383.5638378,
+                80.6923677,
+                -708.1265509
+              ],
+              "target": [
+                3372.0137422,
+                87.6923677,
+                -687.9652822
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 49,
+              "targetLift": 33.292693139999976,
+              "visitPose": true,
+              "untouched": true,
+              "look": {
+                "aimed": false,
+                "bank": 0
+              }
+            }
+          },
+          "sha256": "65a7756eea337c52ce7ab4a6e3cda0c4562cd72d1981bb3cc0e86884a7c090ae"
+        },
+        "luz-evangelio": {
+          "probe": {
+            "lancetTriangles": 152,
+            "door": "Santa María · escata baixa del portal de migdia",
+            "doorTris": 7668,
+            "tower": 52,
+            "stop": "santa-maria-portada-norte",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                3369.97877,
+                65.827907,
+                -697.446994
+              ],
+              "target": [
+                3366.782684,
+                67.277907,
+                -689.595707
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 51,
+              "targetLift": 11.934443799999954,
+              "visitPose": true,
+              "untouched": true,
+              "look": {
+                "aimed": false,
+                "bank": 0
+              }
+            }
+          },
+          "sha256": "9f9605572669410e9a8fa9ea188e4f2252bacfc33abf52e7e216223a2b121084"
+        },
+        "luz-evangelio-frontal": {
+          "probe": {
+            "lancetTriangles": 152,
+            "door": "Santa María · escata baixa del portal de migdia",
+            "doorTris": 7668,
+            "tower": 52,
+            "stop": "santa-maria-portada-norte",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                3372.380013,
+                64.727907,
+                -695.8851289999999
+              ],
+              "target": [
+                3366.782684,
+                67.377907,
+                -689.5957069999998
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 50,
+              "targetLift": 12.034443799999949,
+              "visitPose": true,
+              "untouched": true,
+              "look": {
+                "aimed": false,
+                "bank": 0
+              }
+            }
+          },
+          "sha256": "9396c823c5161a99896dbb4df8c7880e655be539520f6de75fcf2a1b0e5f5f14"
+        }
+      },
+      "ok": true,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "tag": "sim-base",
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-campanario"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-reloj"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-norte"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur"
+        }
+      ],
+      "dpr": 2,
+      "views": {
+        "escata-portada": {
+          "probe": {
+            "lancetTriangles": 0,
+            "door": null,
+            "doorTris": 7668,
+            "tower": 0,
+            "stop": "santa-maria-portada-sur",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                3348.5780559999994,
+                61.84790700000002,
+                -645.140911
+              ],
+              "target": [
+                3347.6857989999994,
+                60.887907000000006,
+                -652.688439
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 56,
+              "targetLift": 1.7066188999999738,
+              "visitPose": true,
+              "untouched": true
+            }
+          },
+          "sha256": "fb0fd5fb75add8d6da73570b7c0b4c117f2cd475d8c477c256eb7e62cfcf5bc7"
+        },
+        "sillar-torre": {
+          "probe": {
+            "lancetTriangles": 0,
+            "door": null,
+            "doorTris": 7668,
+            "tower": 0,
+            "stop": "santa-maria-campanario",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                3383.5638378,
+                80.6923677,
+                -708.1265509
+              ],
+              "target": [
+                3372.0137422,
+                87.6923677,
+                -687.9652822
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 49,
+              "targetLift": 33.292693139999976,
+              "visitPose": true,
+              "untouched": true
+            }
+          },
+          "sha256": "0635ce940d32285a3abe893b6183f2354a08b20694903bb0a3d25b2ec7b3d450"
+        },
+        "luz-evangelio": {
+          "probe": {
+            "lancetTriangles": 0,
+            "door": null,
+            "doorTris": 7668,
+            "tower": 0,
+            "stop": "santa-maria-portada-norte",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                3369.9787700000006,
+                65.827907,
+                -697.446994
+              ],
+              "target": [
+                3366.7826840000002,
+                67.277907,
+                -689.595707
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 51,
+              "targetLift": 11.934443800000047,
+              "visitPose": true,
+              "untouched": true
+            }
+          },
+          "sha256": "cf20ef1d8f8340219dc4f0fb0210131270935af7178c33540dbc87776e629cc5"
+        },
+        "luz-evangelio-frontal": {
+          "probe": {
+            "lancetTriangles": 0,
+            "door": null,
+            "doorTris": 7668,
+            "tower": 0,
+            "stop": "santa-maria-portada-norte",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                3372.380013,
+                64.727907,
+                -695.8851289999999
+              ],
+              "target": [
+                3366.782684,
+                67.377907,
+                -689.5957069999998
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 50,
+              "targetLift": 12.034443799999949,
+              "visitPose": true,
+              "untouched": true
+            }
+          },
+          "sha256": "d5b049de6f212454ff8a8240acfd4e9b5a22ac0370f03a83657cc8dd670566c2"
+        }
+      },
+      "ok": true,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "tag": "sim-test",
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-campanario"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-reloj"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-norte"
+        },
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur"
+        }
+      ],
+      "dpr": 2,
+      "views": {
+        "escata-portada": {
+          "probe": {
+            "lancetTriangles": 152,
+            "door": "Santa María · escata baixa del portal de migdia",
+            "doorTris": 7668,
+            "tower": 52,
+            "stop": "santa-maria-portada-sur",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                3348.5780559999994,
+                61.847907000000035,
+                -645.140911
+              ],
+              "target": [
+                3347.6857989999994,
+                60.887907000000006,
+                -652.688439
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 56,
+              "targetLift": 1.7066188999999738,
+              "visitPose": true,
+              "untouched": true
+            }
+          },
+          "sha256": "5287b74f2c24b8f44e672ee7d50659980c0d54978dd205125a3884d70352c8c8"
+        },
+        "sillar-torre": {
+          "probe": {
+            "lancetTriangles": 152,
+            "door": "Santa María · escata baixa del portal de migdia",
+            "doorTris": 7668,
+            "tower": 52,
+            "stop": "santa-maria-campanario",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                3383.5638378,
+                80.6923677,
+                -708.1265509
+              ],
+              "target": [
+                3372.0137422,
+                87.6923677,
+                -687.9652822
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 49,
+              "targetLift": 33.292693139999976,
+              "visitPose": true,
+              "untouched": true
+            }
+          },
+          "sha256": "f0e0f83e6a6d1d4a6d96d62a2314a293f016fa890a214b1910da4b61719d9970"
+        },
+        "luz-evangelio": {
+          "probe": {
+            "lancetTriangles": 152,
+            "door": "Santa María · escata baixa del portal de migdia",
+            "doorTris": 7668,
+            "tower": 52,
+            "stop": "santa-maria-portada-norte",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                3369.97877,
+                65.827907,
+                -697.446994
+              ],
+              "target": [
+                3366.782684,
+                67.277907,
+                -689.595707
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 51,
+              "targetLift": 11.934443799999954,
+              "visitPose": true,
+              "untouched": true
+            }
+          },
+          "sha256": "9f9605572669410e9a8fa9ea188e4f2252bacfc33abf52e7e216223a2b121084"
+        },
+        "luz-evangelio-frontal": {
+          "probe": {
+            "lancetTriangles": 152,
+            "door": "Santa María · escata baixa del portal de migdia",
+            "doorTris": 7668,
+            "tower": 52,
+            "stop": "santa-maria-portada-norte",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                3372.380013,
+                64.727907,
+                -695.8851289999999
+              ],
+              "target": [
+                3366.782684,
+                67.377907,
+                -689.5957069999998
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 50,
+              "targetLift": 12.034443799999949,
+              "visitPose": true,
+              "untouched": true
+            }
+          },
+          "sha256": "9396c823c5161a99896dbb4df8c7880e655be539520f6de75fcf2a1b0e5f5f14"
+        }
+      },
+      "ok": true,
+      "missing": [],
+      "errors": []
+    }
+  ],
+  "joint": {
+    "atlas-webgl2": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": 3136868,
+          "loaded": [
+            "plaza-mayor"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": 2431659,
+          "loaded": [
+            "berenguer"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": 704503,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": 2346642,
+          "loaded": [
+            "theatre"
+          ],
+          "mode": "webgl2",
+          "radarLink": true,
+          "otherEraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": 428595,
+          "loaded": [
+            "horno"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": 1028642,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": 872252,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": 1203623,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2",
+          "linkCurrent": true
+        }
+      ]
+    },
+    "sim-webgl2": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": 2186847,
+          "loaded": [
+            "plaza-mayor"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": 2135556,
+          "loaded": [
+            "berenguer"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": 1868275,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": 1364999,
+          "loaded": [
+            "theatre"
+          ],
+          "mode": "webgl2",
+          "radarLink": true,
+          "otherEraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": 1699913,
+          "loaded": [
+            "horno"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": 957725,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": 115359,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": 970187,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2",
+          "linkCurrent": true
+        }
+      ]
+    },
+    "atlas-2d": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "radarLink": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "linkCurrent": true
+        }
+      ]
+    },
+    "sim-2d": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "radarLink": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "linkCurrent": true
+        }
+      ]
+    }
+  }
+}

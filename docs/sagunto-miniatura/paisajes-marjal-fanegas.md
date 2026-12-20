@@ -1,6 +1,6 @@
 # Marjal dels Moros · observatorio de Fanegas
 
-**Caseta confirmada, posición de su huella sin resolver.** Se mantiene como pendiente de la misma visita `marjal-moros`, no se abre una novena parada ni se modifica el modelo. El [Ayuntamiento de Sagunto](https://aytosagunto.es/es/actualidad/la-colla-verda-celebra-los-40-anos-de-ae-agro-defendiendo-la-marjal-dels-moros/) identifica la Puerta de Fanegas; [Saggas](https://www.saggas.com/es/saggas-colabora-en-la-construccion-de-un-nuevo-observatorio-de-aves-en-el-marjal-dels-moros/), copartícipe con el CEACV, documenta la inauguración en marzo de 2024.
+**Caseta confirmada, posición de su huella sin resolver.** Se mantiene como pendiente de la misma visita `marjal-moros`, no se abre una novena parada ni se modifica el modelo. El [Ayuntamiento de Sagunto](https://aytosagunto.es/es/actualidad/la-colla-verda-celebra-los-40-anos-de-ae-agro-defendiendo-la-marjal-dels-moros/) identifica la Puerta de Fanegas; [Saggas](https://www.saggas.com/es/saggas-colabora-en-la-construccion-de-un-nuevo-observatorio-de-aves-en-el-marjal-dels-moros/), copartícipe con el CEACV, documenta la inauguración en marzo de 2024. La [memoria de la entidad de 2023, p. 34](https://www.saggas.com/pdf/MEMORIA_SAGGAS_23.pdf#page=34) registra que la colaboración en la construcción ya estaba en marcha ese año. El vuelo de 2021 precede a la actuación; no permite situar la huella posterior ni fechar el día en que se instaló la caseta.
 
 ## Qué se puede reproducir cuando esté situado
 

@@ -4134,26 +4134,26 @@
       "id": "pantalan-paseo-carril",
       "label": "Dos recorridos a distinta altura",
       "offset": [
-        10.83232506660499,
-        23,
-        49.766060057547264
+        7.2727307676618995,
+        4.14,
+        2.271918172184899
       ],
       "closeOffset": [
-        7.582627546623493,
-        16.099999999999998,
-        34.83624204028308
+        5.090911537363329,
+        2.8979999999999997,
+        1.5903427205294294
       ],
       "kind": "feature",
       "coordinates": [
-        -0.20758374392818954,
-        39.652839694802964
+        -0.20668818847700654,
+        39.652413255574174
       ],
       "localTarget": [
-        336,
-        5,
-        7
+        426.22,
+        7.05,
+        7.97
       ],
-      "elevation": 5,
+      "elevation": 7.05,
       "modes": [
         "current"
       ],
@@ -4166,27 +4166,27 @@
       "readingLayer": "entorno",
       "regionId": "entorno",
       "minDistance": 0.8,
-      "fov": 38,
+      "fov": 49,
       "closeScale": false,
       "interiorView": false,
       "structuralView": false,
       "pedestrianView": false,
       "sourceConfidence": "primary-sources-with-interpreted-photographic-details",
       "point": [
-        6032.956046582156,
-        5,
-        2912.165174534606
+        6109.6833106496215,
+        7.05,
+        2959.6363894834717
       ],
       "bounds": {
         "min": [
-          5995.436124849174,
-          1.5,
-          2882.5873570706485
+          6107.314944729236,
+          6.6,
+          2957.3871664160447
         ],
         "max": [
-          6084.010936170224,
-          13,
-          2946.4125364262104
+          6113.14923807381,
+          7.5,
+          2963.0858453388896
         ]
       }
     },

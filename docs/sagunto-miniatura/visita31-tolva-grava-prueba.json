@@ -1,0 +1,789 @@
+{
+  "baseCommit": "95029b150d00ef10a49aa7ebca4413f7f532ff07",
+  "baseDist": "60cb160d74c9e7e4bf1976d01b773953937c5301",
+  "baseModuleSHA256": "22c5fc794a9ad84f905efecab51823ba91ed264574270b3d69d5a996d09f2051",
+  "candidateModuleSHA256": "82170a66899fb9df2c4337422f16c31e7b169f7d98774e956b680af9ef698214",
+  "engine": "WPE WebKit, WebGL2; no dispositivo físico",
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 2,
+  "cpu": {
+    "base": "c916485bacf33be537e633a8336b66a407f45a84",
+    "partBefore": "a8a597",
+    "partAfter": "e3c9b8",
+    "currentOnly": true,
+    "texture": {
+      "wh": [
+        128,
+        128
+      ],
+      "bytes": 65536,
+      "range": [
+        122,
+        255
+      ],
+      "colors": 134
+    },
+    "procedural": true,
+    "existingBedTriangles": 12,
+    "totalMeshCount": 160,
+    "nativeWorkerParity": true,
+    "unchangedOutsideBed": true,
+    "texturesAdded": 1,
+    "walkBarriersExact": [
+      12937,
+      12937
+    ],
+    "publicDeckPavementClaimsReliefExact": true,
+    "kioskAndCarrilPreserved": true,
+    "staticPlanAndRouteExact": true,
+    "localBounds": {
+      "min": [
+        290.3547668,
+        5.5999999,
+        -10.9539738
+      ],
+      "max": [
+        298.3547668,
+        5.6599998,
+        -4.8539739
+      ]
+    },
+    "localPoses": [
+      {
+        "label": "rasante mirando hacia el mar",
+        "eye": [
+          281.3547668457031,
+          7.9799998760223385,
+          -1.4039738178248626
+        ],
+        "target": [
+          294.65476684570314,
+          6.779999876022339,
+          -7.903973817824863
+        ],
+        "fov": 48
+      },
+      {
+        "label": "oblicua con la piedra y el solado en cuadro",
+        "eye": [
+          285.3547668457031,
+          15.129999876022339,
+          2.5960261821751374
+        ],
+        "target": [
+          294.3547668457031,
+          6.829999876022339,
+          -7.903973817824863
+        ],
+        "fov": 45
+      }
+    ],
+    "territoryPoses": [
+      {
+        "label": "rasante mirando hacia el mar",
+        "eye": [
+          9536.6982588,
+          7.9799999,
+          2011.823894
+        ],
+        "target": [
+          9551.5069819,
+          6.7799999,
+          2012.672443
+        ],
+        "fov": 48
+      },
+      {
+        "label": "oblicua con la piedra y el solado en cuadro",
+        "eye": [
+          9538.2268792,
+          15.1299999,
+          2017.2581509
+        ],
+        "target": [
+          9551.2449708,
+          6.8299999,
+          2012.5257882
+        ],
+        "fov": 45
+      }
+    ]
+  },
+  "visores": {
+    "atlas": {
+      "webgl2": [
+        {
+          "tag": "atlas-base",
+          "steps": [
+            {
+              "place": "pantalan-paseo",
+              "stop": "pantalan-paseo-tolva"
+            },
+            {
+              "place": "pantalan-paseo",
+              "stop": "pantalan-paseo-mirador"
+            },
+            {
+              "place": "pantalan-paseo",
+              "stop": "pantalan-paseo-tolva"
+            }
+          ],
+          "views": [
+            {
+              "probe": {
+                "n": 12,
+                "kind": "rock",
+                "tex": 128,
+                "stop": "pantalan-paseo-tolva",
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    9536.6982588,
+                    7.9799999,
+                    2011.8238940000003
+                  ],
+                  "target": [
+                    9551.5069819,
+                    6.779999899999999,
+                    2012.6724430000002
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 48,
+                  "targetLift": 4.422471293999989,
+                  "visitPose": true,
+                  "untouched": true,
+                  "look": {
+                    "aimed": false,
+                    "bank": 0
+                  }
+                }
+              },
+              "sha256": "17391083b7d6972820a558333d8446edfbb26f3e9bcd96e92a6b8a3698cec82b"
+            },
+            {
+              "probe": {
+                "n": 12,
+                "kind": "rock",
+                "tex": 128,
+                "stop": "pantalan-paseo-tolva",
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    9538.2268792,
+                    15.1299999,
+                    2017.2581509
+                  ],
+                  "target": [
+                    9551.2449708,
+                    6.829999899999999,
+                    2012.5257882
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 45,
+                  "targetLift": 4.506219751999962,
+                  "visitPose": true,
+                  "untouched": true,
+                  "look": {
+                    "aimed": false,
+                    "bank": 0
+                  }
+                }
+              },
+              "sha256": "d41f3d97da2ff19f74f919bd4015cb1e0a839c1f21767e20d61e8eb8580d1d98"
+            }
+          ],
+          "ok": true,
+          "missing": [],
+          "errors": []
+        },
+        {
+          "tag": "atlas-test",
+          "steps": [
+            {
+              "place": "pantalan-paseo",
+              "stop": "pantalan-paseo-tolva"
+            },
+            {
+              "place": "pantalan-paseo",
+              "stop": "pantalan-paseo-mirador"
+            },
+            {
+              "place": "pantalan-paseo",
+              "stop": "pantalan-paseo-tolva"
+            }
+          ],
+          "views": [
+            {
+              "probe": {
+                "n": 12,
+                "kind": "tolvaGravel",
+                "tex": 128,
+                "stop": "pantalan-paseo-tolva",
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    9536.6982588,
+                    7.9799999,
+                    2011.8238940000003
+                  ],
+                  "target": [
+                    9551.5069819,
+                    6.779999899999999,
+                    2012.6724430000002
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 48,
+                  "targetLift": 4.422471293999989,
+                  "visitPose": true,
+                  "untouched": true,
+                  "look": {
+                    "aimed": false,
+                    "bank": 0
+                  }
+                }
+              },
+              "sha256": "a90c3dbc6b44193a055991f1980bb68297c53595b0dac66e6ea632d048058862"
+            },
+            {
+              "probe": {
+                "n": 12,
+                "kind": "tolvaGravel",
+                "tex": 128,
+                "stop": "pantalan-paseo-tolva",
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    9538.2268792,
+                    15.1299999,
+                    2017.2581509
+                  ],
+                  "target": [
+                    9551.2449708,
+                    6.829999899999999,
+                    2012.5257882
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 45,
+                  "targetLift": 4.506219751999962,
+                  "visitPose": true,
+                  "untouched": true,
+                  "look": {
+                    "aimed": false,
+                    "bank": 0
+                  }
+                }
+              },
+              "sha256": "d90ff46746e1fac4e6812e16d3d1536937f3b2f08dd9d3f350dc2b9b0dec41a6"
+            }
+          ],
+          "ok": true,
+          "missing": [],
+          "errors": []
+        }
+      ],
+      "plan": {
+        "tag": "atlas-test-plano",
+        "steps": [
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-tolva"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-mirador"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-tolva"
+          }
+        ],
+        "ok": true,
+        "missing": [],
+        "errors": []
+      }
+    },
+    "sim": {
+      "webgl2": [
+        {
+          "tag": "sim-base",
+          "steps": [
+            {
+              "place": "pantalan-paseo",
+              "stop": "pantalan-paseo-tolva"
+            },
+            {
+              "place": "pantalan-paseo",
+              "stop": "pantalan-paseo-mirador"
+            },
+            {
+              "place": "pantalan-paseo",
+              "stop": "pantalan-paseo-tolva"
+            }
+          ],
+          "views": [
+            {
+              "probe": {
+                "n": 12,
+                "kind": "rock",
+                "tex": 128,
+                "stop": "pantalan-paseo-tolva",
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    9536.6982588,
+                    7.9799999,
+                    2011.8238940000003
+                  ],
+                  "target": [
+                    9551.5069819,
+                    6.779999899999999,
+                    2012.6724430000002
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 48,
+                  "targetLift": 4.422471293999989,
+                  "visitPose": true,
+                  "untouched": true
+                }
+              },
+              "sha256": "17391083b7d6972820a558333d8446edfbb26f3e9bcd96e92a6b8a3698cec82b"
+            },
+            {
+              "probe": {
+                "n": 12,
+                "kind": "rock",
+                "tex": 128,
+                "stop": "pantalan-paseo-tolva",
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    9538.2268792,
+                    15.1299999,
+                    2017.2581509
+                  ],
+                  "target": [
+                    9551.2449708,
+                    6.829999899999999,
+                    2012.5257882
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 45,
+                  "targetLift": 4.506219751999962,
+                  "visitPose": true,
+                  "untouched": true
+                }
+              },
+              "sha256": "d41f3d97da2ff19f74f919bd4015cb1e0a839c1f21767e20d61e8eb8580d1d98"
+            }
+          ],
+          "ok": true,
+          "missing": [],
+          "errors": []
+        },
+        {
+          "tag": "sim-test",
+          "steps": [
+            {
+              "place": "pantalan-paseo",
+              "stop": "pantalan-paseo-tolva"
+            },
+            {
+              "place": "pantalan-paseo",
+              "stop": "pantalan-paseo-mirador"
+            },
+            {
+              "place": "pantalan-paseo",
+              "stop": "pantalan-paseo-tolva"
+            }
+          ],
+          "views": [
+            {
+              "probe": {
+                "n": 12,
+                "kind": "tolvaGravel",
+                "tex": 128,
+                "stop": "pantalan-paseo-tolva",
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    9536.6982588,
+                    7.9799999,
+                    2011.8238940000003
+                  ],
+                  "target": [
+                    9551.5069819,
+                    6.779999899999999,
+                    2012.6724430000002
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 48,
+                  "targetLift": 4.422471293999989,
+                  "visitPose": true,
+                  "untouched": true
+                }
+              },
+              "sha256": "a90c3dbc6b44193a055991f1980bb68297c53595b0dac66e6ea632d048058862"
+            },
+            {
+              "probe": {
+                "n": 12,
+                "kind": "tolvaGravel",
+                "tex": 128,
+                "stop": "pantalan-paseo-tolva",
+                "pose": {
+                  "mode": "orbit",
+                  "eye": [
+                    9538.2268792,
+                    15.1299999,
+                    2017.2581509
+                  ],
+                  "target": [
+                    9551.2449708,
+                    6.829999899999999,
+                    2012.5257882
+                  ],
+                  "yaw": 0,
+                  "pitch": 0,
+                  "fov": 45,
+                  "targetLift": 4.506219751999962,
+                  "visitPose": true,
+                  "untouched": true
+                }
+              },
+              "sha256": "d90ff46746e1fac4e6812e16d3d1536937f3b2f08dd9d3f350dc2b9b0dec41a6"
+            }
+          ],
+          "ok": true,
+          "missing": [],
+          "errors": []
+        }
+      ],
+      "plan": {
+        "tag": "sim-test-plano",
+        "steps": [
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-tolva"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-mirador"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-tolva"
+          }
+        ],
+        "ok": true,
+        "missing": [],
+        "errors": []
+      }
+    }
+  },
+  "joint": {
+    "viewport": [
+      375,
+      664
+    ],
+    "dpr": 3,
+    "engine": "WebKit WPE, lanzamiento nuevo por visor en 3D",
+    "suites": {
+      "atlas-2d": {
+        "ok": true,
+        "rows": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-portada-sur",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "diana",
+            "stop": "diana-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "castle",
+            "stop": "san-fernando",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "theatre",
+            "stop": "teatro-orchestra",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d",
+            "radarLink": true
+          },
+          {
+            "place": "horno",
+            "stop": "horno-puente51",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-acceso",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "ceacv",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "estany",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d",
+            "linkCurrent": true
+          }
+        ]
+      },
+      "sim-2d": {
+        "ok": true,
+        "rows": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-portada-sur",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "diana",
+            "stop": "diana-conjunto",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "castle",
+            "stop": "san-fernando",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "theatre",
+            "stop": "teatro-orchestra",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d",
+            "radarLink": true
+          },
+          {
+            "place": "horno",
+            "stop": "horno-puente51",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-acceso",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "ceacv",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "estany",
+            "triangles": null,
+            "loaded": null,
+            "mode": "2d",
+            "linkCurrent": true
+          }
+        ]
+      },
+      "atlas-webgl2": {
+        "ok": true,
+        "rows": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-portada-sur",
+            "triangles": 2180869,
+            "loaded": [
+              "plaza-mayor"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "diana",
+            "stop": "diana-conjunto",
+            "triangles": 2176221,
+            "loaded": [
+              "berenguer"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "castle",
+            "stop": "san-fernando",
+            "triangles": 1408520,
+            "loaded": [
+              "castle"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "theatre",
+            "stop": "teatro-orchestra",
+            "triangles": 1951880,
+            "loaded": [
+              "theatre"
+            ],
+            "mode": "webgl2",
+            "radarLink": true,
+            "otherEraRestored": true
+          },
+          {
+            "place": "horno",
+            "stop": "horno-puente51",
+            "triangles": 584257,
+            "loaded": [
+              "horno"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-acceso",
+            "triangles": 1087240,
+            "loaded": [
+              "pantalan"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "ceacv",
+            "triangles": 474020,
+            "loaded": [
+              "marjal-moros"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "estany",
+            "triangles": 1267592,
+            "loaded": [
+              "marjal-moros"
+            ],
+            "mode": "webgl2",
+            "linkCurrent": true
+          }
+        ]
+      },
+      "sim-webgl2": {
+        "ok": true,
+        "rows": [
+          {
+            "place": "santa-maria",
+            "stop": "santa-maria-portada-sur",
+            "triangles": 1033051,
+            "loaded": [
+              "plaza-mayor"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "diana",
+            "stop": "diana-conjunto",
+            "triangles": 2398411,
+            "loaded": [
+              "berenguer"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "castle",
+            "stop": "san-fernando",
+            "triangles": 1868275,
+            "loaded": [
+              "castle"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "theatre",
+            "stop": "teatro-orchestra",
+            "triangles": 1365062,
+            "loaded": [
+              "theatre"
+            ],
+            "mode": "webgl2",
+            "radarLink": true,
+            "otherEraRestored": true
+          },
+          {
+            "place": "horno",
+            "stop": "horno-puente51",
+            "triangles": 1093977,
+            "loaded": [
+              "horno"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-acceso",
+            "triangles": 722941,
+            "loaded": [
+              "pantalan"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "ceacv",
+            "triangles": 765725,
+            "loaded": [
+              "marjal-moros"
+            ],
+            "mode": "webgl2"
+          },
+          {
+            "place": "marjal-moros",
+            "stop": "estany",
+            "triangles": 815341,
+            "loaded": [
+              "marjal-moros"
+            ],
+            "mode": "webgl2",
+            "linkCurrent": true
+          }
+        ]
+      }
+    }
+  }
+}

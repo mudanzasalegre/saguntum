@@ -9,3 +9,9 @@ En CPU, 21 combinaciones de tamaño y presentación conservan los doce puntos en
 [Comparativa 980 × 700](visita15-aditus-este-escritorio-visores.webp) · [Comparativa 390 × 680](visita15-aditus-este-retrato-visores.webp) · [Registro WebKit](../../research/mobile-atlas/theatre-aditus-este-webkit.json) · [Controles CPU](../../research/mobile-atlas/theatre-aditus-este-cpu.json).
 
 El hueco libre más estrecho en retrato queda junto al minimapa, alrededor de 5 px en la emulación. La prueba visual no cubre todas las alturas ni un iPhone con Safari físico. El Atlas clásico comparte el cálculo de cámara, pero aquí sólo se comprobó su proyección por CPU, no su render en navegador.
+
+### Desnivel hacia las dependencias laterales
+
+El [informe de excavación de Aranegui y equipo](https://www.academia.edu/88926143/Nuevas_aportaciones_al_conocimiento_del_teatro_romano_de_Sagunto), *Empúries* 45–46, pp. 316–323, §3 y figs. 6–7, registra **1,475 m de diferencia entre restos de pavimento** en el entorno del acceso oriental (*aditus*) y la *hospitalia* (dependencias laterales). El informe cuestiona cómo comunicaría la puerta del muro separador, que ya estaba restaurada. La diferencia no mide la altura de la puerta, la de la orquesta ni la de una escalera. Los 6 m que cita el estudio corresponden a otra abertura exterior, estimada a partir de sus apoyos.
+
+No se aplana la diferencia ni se recrea una transición no localizada. Hace falta una sección que ate los dos pavimentos y el umbral al mismo origen; el estado a finales del siglo XX y el actual deben verificarse aparte. No cambian las cámaras, la geometría ni los pasos.

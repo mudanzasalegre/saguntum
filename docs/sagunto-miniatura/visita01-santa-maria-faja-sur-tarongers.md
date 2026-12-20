@@ -1,0 +1,13 @@
+# Santa María · faja horizontal de la fachada de Tarongers
+
+**Visita 01, parada 07, portada barroca. Forma aproximada; no es un alzado medido.**
+
+La [foto de Joanbanjo del 8 de enero de 2011](https://commons.wikimedia.org/wiki/File:Fa%C3%A7ana_dels_peus_de_l%27esgl%C3%A9sia_de_santa_Maria_de_Sagunt.JPG), ya en el álbum de esta parada, muestra un relieve horizontal estrecho a la derecha mirando desde la plaza, que se corta antes del orden alto de la portada. La [oblicua 240 de Recorriendo Europa](https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html) (18-04-2024, 18:44:52 en EXIF; publicada en 2026) lo vuelve a mostrar y deja distinguir el paño sur hasta el escalonamiento de la fachada. Se lee cerca de los fustes altos, por encima de la cornisa inferior de la portada. No es el dintel de las hojas, el cerco del vano ciego ni el alero lateral.
+
+Se representa sólo el tramo recto de ese paño, separado del adorno de la portada (un relieve bajo frente al cuerpo del portal). Coordenadas locales interpretativas: x −21,41 a −5,95, y 11,475–11,685 y z −28,305 a −28,075; cara de fábrica existente z −28,105. No se asigna dimensión real, litología, despiece, perfil ornamental, unión de sus extremos ni su retorno al otro lado. El tramo norte de la faja, la eventual moldura de encuentro con los ornamentos, cubiertas, hoja, umbral y alzados altos quedan tal cual. No se incorpora ninguna imagen nueva. La fachada sigue formando parte del grupo que se oculta en el corte interior.
+
+La prueba CPU genera el modelo patrimonial nativo en la revisión 6236c99 (mismo archivo de edificio que afc8d43). El relieve añade 12 triángulos cerrados al lote de molduras, sin un nuevo material ni una llamada de dibujo independiente. Los 24 rayos frontales pasan de la fábrica lisa a la faja. Coinciden, en esa comparación aislada, 18 controles fuera de la pieza, la geometría de 536 mallas ajenas y los bytes de barrera en vista entera, corte y retorno. Los 31 puntos de la línea se encuadran en la cámara territorial normal de la parada en 1440 × 900 y 390 × 844. Los otros dos encuadres son de revisión, no nuevas cámaras de visita. La prueba por rayos no verifica el render ni Safari físico.
+
+![Antes y después en Atlas y Simulador](visita01-faja-y-bancos-faja-visores.webp)
+
+Se comprobaron en WebKit emulado ambos detalles conjuntamente en Atlas progresivo y Simulador, con 4/4 sesiones WebGL2 y 2/2 sesiones de plano. Se pasó de la portada principal a las naves, se abrió y cerró el corte y se regresó desde las capillas. Los controles CPU combinados conservaron las mismas barreras y decisiones de paso. [Registros y cámaras](visita01-faja-y-bancos-prueba.json). No son pruebas en el Atlas clásico, WebGPU ni Safari físico.

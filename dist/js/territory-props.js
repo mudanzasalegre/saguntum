@@ -504,7 +504,8 @@ export async function streetFurniture(){
       const eraSensitive=items.some(row=>row.era);
       const apply=(x,z,budget,heritageKey)=>{
         const isTree=isCeacvPalm||Boolean(tree.material[kind])||kind==='treeContact'||kind==='treePit';
-        const key=heritageKey+(isTree&&!isCeacvPalm?'/'+Math.round(x/12)+'/'+Math.round(z/12)+'/'+budget:
+        const crownReady=tree.crownReady();
+        const key=heritageKey+(isTree&&!isCeacvPalm?'/'+Math.round(x/12)+'/'+Math.round(z/12)+'/'+budget+'/'+crownReady:
           kind==='crossing'?'/'+(avenues?.stats?.revision||0):'');
         const era=heritage?.stats?.theatreEra==='historical'?'historical':'current',revision=eraSensitive?key+'/'+era:key;
         if(revision===previous)return;previous=revision;
@@ -514,7 +515,7 @@ export async function streetFurniture(){
           if(row.era&&row.era!==era)continue;
           if(row.centre&&avenues?.covers(row.centre.x,row.centre.z))continue;
           if(isTree&&!isCeacvPalm){
-            const near=Math.hypot(row.x-x,row.z-z)<radius;
+            const near=crownReady&&Math.hypot(row.x-x,row.z-z)<radius;
             if((kind==='treeView')===near)continue;
           }
           if(heritage?.isReplaced('',row.x,row.z)||(isTree?heritage?.ownsVegetation(row.x,row.z):heritage?.ownsFurniture(row.x,row.z)))continue;

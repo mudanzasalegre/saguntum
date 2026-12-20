@@ -2,10 +2,24 @@ import * as T from 'three';
 import {registerUrbanMaterial} from './territory-urban-material-record.js';
 
 const base=new URL('../assets/materials/streets/',import.meta.url);
+let crownDeferred=false,crownKick=null;
+export function deferNearTreeCrownUntilDraw(){crownDeferred=true;}
+export function warmNearTreeCrown(){
+  crownDeferred=false;
+  if(crownKick){const load=crownKick;crownKick=null;load();}
+}
 function cutout(name){
-  const map=new T.TextureLoader().load(new URL(name,base).href);
+  const href=new URL(name,base).href;
+  const delayed=name==='tree-crown.webp'&&crownDeferred;
+  let ready=!delayed;
+  const map=delayed?new T.Texture():new T.TextureLoader().load(href);
+  if(delayed)crownKick=()=>new T.ImageLoader().load(href,image=>{
+    // Keep the same Texture instance shared with the shadow material.
+    map.image=image;map.needsUpdate=true;ready=true;
+  });
   map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
-  return new T.MeshStandardMaterial({map,roughness:.94,alphaTest:.26,alphaToCoverage:true,side:T.DoubleSide});
+  const material=new T.MeshStandardMaterial({map,roughness:.94,alphaTest:.26,alphaToCoverage:true,side:T.DoubleSide});
+  return {material,ready:()=>ready};
 }
 
 let shared;
@@ -42,7 +56,7 @@ async function buildTrees(){
   for(const [name,list,width] of [['position',pos,3],['normal',normals,3],['uv',uv,2],['leafAxis',axes,3]])
     crown.setAttribute(name,new T.Float32BufferAttribute(list,width));
   crown.setIndex(indices);
-  const leaves=cutout('tree-crown.webp');
+  const near=cutout('tree-crown.webp'),leaves=near.material;
   const wind={value:new T.Vector2()};
   const crownDepth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map:leaves.map,alphaTest:leaves.alphaTest});
   function projectCrown(s){
@@ -65,7 +79,7 @@ async function buildTrees(){
   leaves.onBeforeCompile=crownDepth.onBeforeCompile=projectCrown;
   registerUrbanMaterial(leaves,'crown',{wind});
   registerUrbanMaterial(crownDepth,'crown-depth',{wind});
-  const view=new T.PlaneGeometry(6.30,6.30),far=cutout('tree-views.webp');
+  const view=new T.PlaneGeometry(6.30,6.30),far=cutout('tree-views.webp').material;
   // Use the photographed model's azimuth and elevation closest to the live
   // camera. The trunk centre stays fixed during every change of view.
   far.onBeforeCompile=s=>{
@@ -94,5 +108,5 @@ async function buildTrees(){
       normal=normalize(mat3(viewMatrix)*crownNormal);`);
   };
   registerUrbanMaterial(far,'tree-view');
-  return {geometry:{trunk,crown,treeView:view},material:{trunk:woodMat,crown:leaves,treeView:far},crownDepth,wind};
+  return {geometry:{trunk,crown,treeView:view},material:{trunk:woodMat,crown:leaves,treeView:far},crownDepth,wind,crownReady:near.ready};
 }

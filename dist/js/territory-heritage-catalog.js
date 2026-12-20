@@ -155,3 +155,28 @@ export function registerFrame(place,project){
  const tx=place.x-a*p.x-b*p.z,tz=place.z-c*p.x-d*p.z;
  return {a,b,c,d,tx,tz,world:(x,z)=>({x:a*x+b*z+tx,z:c*x+d*z+tz})};
 }
+
+// Optional camera of the existing Mirador stop, not a way to enter or walk.
+// Keep the pivot on the gravel side: Simulator walk mode can land at it.
+// Atlas metre coordinates from the surveyed table/fence direction (R1265).
+export const isMarjalTableStop=(place,stop)=>place==='marjal-moros'&&stop==='panoramica';
+export const marjalTableLabel=near=>near?'Volver a la vista aérea':'Desde la mesa';
+export function marjalTablePose(heightAt,world=(x,z)=>({x,z}),portraitPanel){
+ const eye=world(1432.79146,5520.73057);
+ const pivot=world(1434.79622,5523.04109);
+ const y=heightAt(eye.x,eye.z),fov=58;
+ if(![eye.x,eye.z,pivot.x,pivot.z,y].every(Number.isFinite))return null;
+ let targetY=y+1.405;
+ const top=portraitPanel?.top,h=portraitPanel?.height;
+ if(Number.isFinite(top)&&Number.isFinite(h)&&top>0&&top<h){
+  // The table's lowest projected ray is about -16.3 degrees. Allow loose
+  // tolerance for terrain and keep its bottom above the visible visit card.
+  // Limit pitch, and leave the eye and the walk landing XZ unchanged.
+  const limit=Math.max(h*.35,Math.min(h*.78,top-22)),rad=Math.PI/180;
+  const clearance=Math.atan((1-2*limit/h)*Math.tan(fov*.5*rad));
+  const span=Math.hypot(pivot.x-eye.x,pivot.z-eye.z);
+  const pitch=Math.max(-22*rad,Math.min(Math.atan2(-.245,span),-17.5*rad-clearance));
+  targetY=y+1.65+span*Math.tan(pitch);
+ }
+ return {eye:[eye.x,y+1.65,eye.z],target:[pivot.x,targetY,pivot.z],fov};
+}

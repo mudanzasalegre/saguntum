@@ -2763,6 +2763,11 @@
             "note": "Las fotografías publicadas por Almagro en 1979 distinguen los arcos intermedios de los huecos con dintel del remate alto."
           },
           {
+            "label": "Ver el graderío junto a una abertura · 5 de marzo de 1987",
+            "url": "https://cecilioalcaraz.blogspot.com/2017/06/1987-excursio-sagunt.html",
+            "note": "Foto en color publicada por Cecilio Alcaraz, testigo de la visita. Se ven gradas irregulares, dos postes y parte de una reja junto a una abertura. La vista posterior que anota orienta el tramo, pero no identifica el vano exacto ni documenta la forma completa de la reja."
+          },
+          {
             "label": "Otra época: consolidación de pilares y bóvedas · 1933",
             "url": "https://www.coam.org/media/Default%20Files/fundacion/biblioteca/revista-arquitectura-100/1932-1936/docs/revista-completa/revista-arquitectura-1933-n172.pdf#page=20",
             "note": "Leopoldo Torres Balbás, Arquitectura, n.º 172, agosto de 1933, p. 214 (PDF 20). Dos fotos muestran los refuerzos de bóvedas y pilares; el texto indica rellenos de hormigón y mampostería, sobre todo al oeste. No identifican las dos bocas ni qué refuerzos seguían visibles en 1979."
@@ -4958,6 +4963,11 @@
             "label": "El pie de la jamba oriental desde la grada · postal circulada en 1976",
             "url": "https://www.andreas-praefcke.de/carthalia/europe/e_sagunto_teatroromano.htm",
             "note": "García Garrabella y Cía., n.º 1 (última imagen). El archivo de Andreas Praefcke registra el envío en 1976. El encuadre confirma el saliente junto al paso, no sus cotas ni la fecha de toma."
+          },
+          {
+            "label": "El paso junto al antiguo museo · postal de García Garrabella n.º 7",
+            "url": "https://cloud10.todocoleccion.online/postales-comunidad-valenciana/tc/2021/05/17/16/263300375.jpg",
+            "note": "García Garrabella y Cía., postal n.º 7, «Accesos al Teatro Romano y Museo Arqueológico». Al lado de la terraza elevada se distinguen dos tramos de peldaños, separados del arco del fondo. La fecha de toma y sus cotas no constan; no acredita un recorrido continuo ni que perdurara hasta 1990."
           }
         ]
       }
@@ -5900,9 +5910,9 @@
             "note": "Archivo Joaquín Rodrigo, ficha P 05-09. El catálogo describe también una postal sin reformar; no indica la fecha de toma ni permite emplearla como un plano."
           },
           {
-            "label": "Joaquín Rodrigo en el Teatro Romano · marzo de 1977",
-            "url": "https://joaquin-rodrigo.com/index.php/en/photos-archive?start=120",
-            "note": "Archivo fotográfico Joaquín Rodrigo, dos retratos de 1977, uno con sus nietas. Cronología distinta del montaje de 1948; son retratos de archivo, no mediciones del teatro."
+            "label": "Ficha F-0139 · Joaquín Rodrigo en el Teatro Romano, marzo de 1977",
+            "url": "https://webantigua.joaquin-rodrigo.com/index.php/es/foto-archivo/item/7417-",
+            "note": "El catálogo documenta el retrato familiar F-0139. La prensa de marzo de 1977 confirma la visita a Sagunto. No se asigna la foto a una parte concreta del Teatro."
           },
           {
             "label": "Programa original del estreno de La destrucción de Sagunto · 8 de junio de 1954",
@@ -7015,14 +7025,14 @@
     },
     {
       "id": "teatro-rodrigo-archivo-1977",
-      "title": "Álbum de Joaquín Rodrigo · visita de marzo de 1977",
+      "title": "Archivo Joaquín Rodrigo · retrato F-0139 de marzo de 1977",
       "author": "Archivo Joaquín Rodrigo",
-      "url": "https://joaquin-rodrigo.com/index.php/en/photos-archive?start=120",
-      "type": "fichas de retratos",
+      "url": "https://webantigua.joaquin-rodrigo.com/index.php/es/foto-archivo/item/7417-",
+      "type": "ficha de catálogo",
       "year": 1977,
-      "locator": "Página de fotos 120, registros del Teatro Romano de Sagunto.",
-      "note": "La foto que apareció en ABC en noviembre de 1984 se describe como una toma de 1977. No se redistribuyen fotografías.",
-      "accessed": "2026-12-12"
+      "locator": "Ficha F-0139. La Vanguardia, 23 de marzo de 1977, p. 47, corrobora la visita familiar a Sagunto.",
+      "note": "La otra toma, publicada en ABC en 1984, aparece en F-0138 (1977) y F-0740 (1967). El catálogo la identifica como la misma imagen, pero las fechas no coinciden. No se data con ella el recinto ni se redistribuyen fotos.",
+      "accessed": "2026-12-20"
     },
     {
       "id": "teatro-foto-trasera-2019-tarrestnom",

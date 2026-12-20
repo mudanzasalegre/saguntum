@@ -1,0 +1,640 @@
+{
+  "base": "62698d610e3441fee88f7dc8f79f8071c2f18690",
+  "distBase": "6aa37ce811dcdbdf696f79db472aab93692314b2",
+  "engine": "WebKit WPE emulado",
+  "scope": "Sólo unión visible, ninguna inferencia sobre movimiento, seguridad o acceso",
+  "cpu": {
+    "base": "199226b6544aed478cff571b922ad05595bc1db0",
+    "packetCounts": {
+      "allObjects": 144,
+      "walkBarriers": 21852,
+      "pavementCells": 709632,
+      "deckCells": 0
+    },
+    "sameOtherGeo": 143,
+    "sameMetadata": [
+      "name",
+      "objects",
+      "materials",
+      "lights",
+      "claims",
+      "relief",
+      "pavement",
+      "publicDeck",
+      "walkBarriers"
+    ],
+    "onlyStatsDelta": {
+      "triangles": [
+        67673,
+        67685
+      ]
+    },
+    "changedIndex": 137,
+    "preservedPrefixes": [
+      "position",
+      "normal",
+      "uv",
+      "color"
+    ],
+    "addedTriangles": 12,
+    "local": {
+      "gapPos": 19,
+      "neg": 76,
+      "contacts": 18
+    },
+    "actualContextHits": [
+      0,
+      17
+    ],
+    "sameContextGroups": 25,
+    "sameContextPlanPosesAndBarriers": true,
+    "visible": [
+      {
+        "eye": [
+          0.5,
+          2.4,
+          5.1
+        ],
+        "visible": 15,
+        "total": 15,
+        "occluders": []
+      },
+      {
+        "eye": [
+          0.5,
+          2.4,
+          -5.1
+        ],
+        "visible": 0,
+        "total": 15,
+        "occluders": [
+          "Horno · entorno · pavilion-panel · horno-entorno"
+        ]
+      }
+    ]
+  },
+  "visual": {
+    "atlas": {
+      "base": {
+        "tag": "atlas-base",
+        "steps": [
+          {
+            "place": "horno",
+            "stop": "horno-entorno"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-entorno"
+          }
+        ],
+        "views": [
+          {
+            "probe": {
+              "tris": 7442,
+              "stop": "horno-entorno",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  8500.5936,
+                  7.239,
+                  1916.6092
+                ],
+                "target": [
+                  8499.6667,
+                  5.989,
+                  1911.5938
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 51,
+                "targetLift": 1.1156640000001277,
+                "visitPose": true,
+                "untouched": true,
+                "look": {
+                  "aimed": false,
+                  "bank": 0
+                }
+              }
+            },
+            "sha256": "7dfe8a3b580ccec5eba7cd319a2bffc8c4b452bb49e117cf8d6817e465da2b8c"
+          }
+        ],
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      "test": {
+        "tag": "atlas-test",
+        "steps": [
+          {
+            "place": "horno",
+            "stop": "horno-entorno"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-entorno"
+          }
+        ],
+        "views": [
+          {
+            "probe": {
+              "tris": 7454,
+              "stop": "horno-entorno",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  8500.5936,
+                  7.239,
+                  1916.6092
+                ],
+                "target": [
+                  8499.6667,
+                  5.989,
+                  1911.5938
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 51,
+                "targetLift": 1.1156640000001277,
+                "visitPose": true,
+                "untouched": true,
+                "look": {
+                  "aimed": false,
+                  "bank": 0
+                }
+              }
+            },
+            "sha256": "faf89dbe436310f4939bef87b140b474dbb5d73355b12ca90d2561cd2ab26ec3"
+          }
+        ],
+        "ok": true,
+        "missing": [],
+        "errors": []
+      }
+    },
+    "sim": {
+      "base": {
+        "tag": "sim-base",
+        "steps": [
+          {
+            "place": "horno",
+            "stop": "horno-entorno"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-entorno"
+          }
+        ],
+        "views": [
+          {
+            "probe": {
+              "tris": 7442,
+              "stop": "horno-entorno",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  8500.5936,
+                  7.239,
+                  1916.6092
+                ],
+                "target": [
+                  8499.6667,
+                  5.989,
+                  1911.5938
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 51,
+                "targetLift": 1.1156640000001277,
+                "visitPose": true,
+                "untouched": true
+              }
+            },
+            "sha256": "6ada5e848256889a843f6a8d44f923d755ccfbbea9f992e434239a344dfadbda"
+          }
+        ],
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      "test": {
+        "tag": "sim-test",
+        "steps": [
+          {
+            "place": "horno",
+            "stop": "horno-entorno"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-revestimiento"
+          },
+          {
+            "place": "horno",
+            "stop": "horno-entorno"
+          }
+        ],
+        "views": [
+          {
+            "probe": {
+              "tris": 7454,
+              "stop": "horno-entorno",
+              "pose": {
+                "mode": "orbit",
+                "eye": [
+                  8500.5936,
+                  7.239,
+                  1916.6092
+                ],
+                "target": [
+                  8499.6667,
+                  5.989,
+                  1911.5938
+                ],
+                "yaw": 0,
+                "pitch": 0,
+                "fov": 51,
+                "targetLift": 1.1156640000001277,
+                "visitPose": true,
+                "untouched": true
+              }
+            },
+            "sha256": "992bbe873994929bb93a85a3c1030f9c84f7143c481d3779fe4014a12963cad9"
+          }
+        ],
+        "ok": true,
+        "missing": [],
+        "errors": []
+      }
+    }
+  },
+  "visualDiff": {
+    "atlas": {
+      "changedPixelBox": [
+        183,
+        787,
+        664,
+        1013
+      ],
+      "insidePixelsExact": true,
+      "interiorSHA256": [
+        "3497dde6c9bb5e7090806f0ce51b708dbbba3cf5499e16b3cbc813f2c1ec234d",
+        "3497dde6c9bb5e7090806f0ce51b708dbbba3cf5499e16b3cbc813f2c1ec234d"
+      ]
+    },
+    "sim": {
+      "changedPixelBox": [
+        183,
+        787,
+        664,
+        1013
+      ],
+      "insidePixelsExact": true,
+      "interiorSHA256": [
+        "3497dde6c9bb5e7090806f0ce51b708dbbba3cf5499e16b3cbc813f2c1ec234d",
+        "3497dde6c9bb5e7090806f0ce51b708dbbba3cf5499e16b3cbc813f2c1ec234d"
+      ]
+    }
+  },
+  "plans": [
+    {
+      "tag": "atlas-test-plano",
+      "steps": [
+        {
+          "place": "horno",
+          "stop": "horno-entorno"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-revestimiento"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-entorno"
+        }
+      ],
+      "ok": true,
+      "missing": [],
+      "errors": []
+    },
+    {
+      "tag": "sim-test-plano",
+      "steps": [
+        {
+          "place": "horno",
+          "stop": "horno-entorno"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-revestimiento"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-entorno"
+        }
+      ],
+      "ok": true,
+      "missing": [],
+      "errors": []
+    }
+  ],
+  "joint": {
+    "sim-webgl2": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": 2172603,
+          "loaded": [
+            "plaza-mayor"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": 2397265,
+          "loaded": [
+            "berenguer"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": 3427430,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": 1815323,
+          "loaded": [
+            "theatre"
+          ],
+          "mode": "webgl2",
+          "radarLink": true,
+          "otherEraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": 1114425,
+          "loaded": [
+            "horno"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": 771375,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": 115359,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": 475402,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2",
+          "linkCurrent": true
+        }
+      ]
+    },
+    "atlas-webgl2": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": 2181565,
+          "loaded": [
+            "plaza-mayor"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": 2423637,
+          "loaded": [
+            "berenguer"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": 703493,
+          "loaded": [
+            "castle"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": 2386516,
+          "loaded": [
+            "theatre"
+          ],
+          "mode": "webgl2",
+          "radarLink": true,
+          "otherEraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": 1719379,
+          "loaded": [
+            "horno"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": 1054706,
+          "loaded": [
+            "pantalan"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": 437696,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": 1226699,
+          "loaded": [
+            "marjal-moros"
+          ],
+          "mode": "webgl2",
+          "linkCurrent": true
+        }
+      ]
+    },
+    "sim-2d": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "radarLink": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "linkCurrent": true
+        }
+      ]
+    },
+    "atlas-2d": {
+      "ok": true,
+      "rows": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "radarLink": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d",
+          "linkCurrent": true
+        }
+      ]
+    }
+  }
+}

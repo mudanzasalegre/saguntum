@@ -42,6 +42,7 @@ track=false;assert.deepEqual(requests,[]);
 // A positive label means the named footprint/anchor was visually tested, not
 // that the entire monument or visit was rebuilt to survey accuracy.
 const dedicated={
+ 'marjal-moros':['Solo el observatorio de les Fotges sobre la huella de su cubierta','paisajes-marjal-fotges-reserva.md'],
  'santa-maria':['Iglesia y torre, no el pavimento de Plaça Major','siluetas-territoriales-piloto.jpg'],
  juderia:['Solamente el arco abierto del Portalet, no todas las fachadas','siluetas-soledad-portalet-qa-webkit.json'],
  calvario:['Ermita de la Soledad, no itinerario completo ni ladera','siluetas-soledad-portalet-qa-webkit.json'],
@@ -90,7 +91,6 @@ const noMass={
  necropolis:'Recinto, tumbas y cavidades parcialmente excavadas: capa baja/estudio, no techos imaginados',
  'barrio-obrero':'Tejido de manzanas y casas independientes; seguir por patios e hileras verificados, sin una gran masa del barrio',
  'puerto-antiguo':'Restos del Alter y depósitos marítimos; consulta/época separada, no puerto antiguo reconstruido en la escena actual',
- 'marjal-moros':'Humedal, láminas de agua y pasarelas. Alqueria, observatorios y paisaje se tratan como piezas, no masa de la marjal',
  'dunas-almarda':'Relieve, vegetación y elementos lineales; no edificio para representar un sistema dunar',
  'rio-palancia':'Cauce, vegetación, puentes y desembocadura por tramos, no una masa genérica del río'
 };
@@ -105,6 +105,10 @@ const rows=places.map(place=>{
  if(state==='dedicated'||state==='alias')assert(mesh?.userData.visualClaimIds?.length,id+' should inherit an explicit visual-only form');
  if(state==='reserve')assert(mesh?.userData.claims?.length&&!mesh?.userData.visualClaimIds,id+' should use an older reserve');
  if(state==='piece'){assert(mesh,id+' needs a piece');assert.deepEqual(mesh.userData.claims,[]);assert.deepEqual(mesh.userData.visualClaimIds,[]);}
+ if(id==='marjal-moros'){
+  assert.deepEqual(mesh.userData.visualClaimIds,['osm-1134646154']);
+  assert.deepEqual(mesh.userData.claims,[]);
+ }
  if(state==='noMass'||state==='pending')assert(!mesh,id+' new overview shape is not classified');
  let meshes=0,triangles=0;
  if(mesh)mesh.traverse(o=>{if(o.isMesh){meshes++;const g=o.geometry;triangles+=(g.index?.count??g.attributes.position.count)/3*(o.isInstancedMesh?o.count:1);}});
@@ -120,8 +124,8 @@ for(const group of Object.values(groups)){
  modelStatus[main.state]=(modelStatus[main.state]||0)+1;
 }
 const visitStatus=Object.fromEntries(Object.keys(domain).map(k=>[k,rows.filter(r=>r.state===k).length]));
-assert.deepEqual(visitStatus,{dedicated:20,alias:2,reserve:4,piece:1,noMass:10,pending:0});
-assert.deepEqual({...modelStatus},{dedicated:20,reserve:3,piece:1,noMass:10});
-assert.equal(rows.filter(row=>row.overview.meshes>0).length,27);
-assert.equal(rows.length,37);assert.equal(Object.keys(groups).length,34);assert.equal(low.size,24);
+assert.deepEqual(visitStatus,{dedicated:21,alias:2,reserve:4,piece:1,noMass:9,pending:0});
+assert.deepEqual({...modelStatus},{dedicated:21,reserve:3,piece:1,noMass:9});
+assert.equal(rows.filter(row=>row.overview.meshes>0).length,28);
+assert.equal(rows.length,37);assert.equal(Object.keys(groups).length,34);assert.equal(low.size,25);
 console.log(JSON.stringify({visits:rows.length,models:Object.keys(groups).length,lowModels:low.size,visitStatus,modelStatus,requests,rows},null,2));

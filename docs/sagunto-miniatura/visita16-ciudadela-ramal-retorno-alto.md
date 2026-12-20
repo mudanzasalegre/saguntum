@@ -1,0 +1,19 @@
+# Castillo, visita 16 · El ramal de Ciudadela junto al retorno de la plataforma alta
+
+El ramal cartográfico [733222858](https://www.openstreetmap.org/way/733222858) gira junto al retorno de la plataforma de los almacenes, en E733122,15 / N4395369,02 (ETRS89 / UTM 30N). No es el camino principal de [Ciudadela a Dos de Mayo junto al foso](visita16-ciudadela-dos-mayo-continuidad-firme.md), el trazado por la ladera ni el [frente oriental de los dos vanos](visita16-ciudadela-almacenes-borde.md). El ramal [733222859](https://www.openstreetmap.org/way/733222859) pertenece al mismo entorno pero no cruza ese rincón.
+
+![Dos ortofotos y el entorno de los puntos bloqueados del ramal](visita16-ciudadela-ramal-retorno-alto.webp)
+
+## Qué comprueba la maqueta
+
+Se abrió `castle/ciudadela` por el constructor territorial nativo y se seleccionó la parada en modo actual con su controlador. La malla de firme y su colisión se muestrearon en eje y a ±0,55 y ±0,92 m, con separación longitudinal de hasta 0,28 m. En el primer ramal hay **11 rechazos locales de 955 sondas**, entre los metros 31,90 y 32,73 desde el extremo oriental, dos de ellos en el eje. En el otro, **0 de 760** en el mismo banco. No es una prueba de navegación física.
+
+- En la estación **32,45 m**, el firme dibujado se ve en un rayo vertical a 169,59 m y el apoyo que consulta el motor queda a 169,43 m. Encima, el mismo rayo intercepta **170,94 m** en la malla de fábrica. A 0,50 y 1,35 m sobre el apoyo, las sondas cortas desde ambos sentidos alcanzan la misma fábrica en las dos estaciones del eje que resultan bloqueadas.
+- Separar la colisión por componente da un rechazo en **11/11** al consultar sólo la pieza `ciudadela-baluarte`, y en **0/11** al consultar el resto. La línea del retorno alto del generador pasa a 0,39 m del centro de la sonda de 32,45 m. No es el fallo de dibujo de la capa de roca ni una ausencia de pavimento.
+- La [ortofoto ICV de 2024](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2024-de-la-comunitat-valenciana-en-rgbi-y-de-25-cm-de-resolucion) y la [ortofoto verdadera ICV de 2025](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion) muestran una superficie clara junto al quiebro, sin definir el contacto exacto del pie. Ambas se recortaron en la misma ventana (ICV, CC BY). Dos pares ICV de 2009–2015 cerca de las estaciones 32–33 registran 169,37/169,30 y 169,53/169,50 m, respectivamente. Son ecos con clase 6 o 4 en 2009 y clase 2 en 2015, no medidas contemporáneas de la fábrica ni de la anchura del paso. El material fino y las sombras de las fotografías aéreas no permiten certificar un acceso.
+
+**Decisión:** conservar el baluarte, firme y colisión. Hay un solape digital localizado, pero no se sabe si debe cambiar la huella de la fábrica o sólo el tramo de firme que se ve. Haría falta una toma baja junto al quiebro que muestre ambos extremos del retorno frente a referencias fijas, o una sección actual de la fábrica y su apoyo. No se suprime una barrera ni se empeora la continuidad de otros ramales por aproximación.
+
+Banco exacto `0173c0268232fc32f8029f347737992f32644015`, `historic-context.json`, relieve territorial y controlador real de parada. Las cotas del modelo no son cotas de obra. Créditos: [ICV LiDAR 2009](https://datos.gob.es/es/catalogo/a10002983-lidar-2009-de-05-puntos-por-metro-cuadrado-de-la-comunitat-valenciana1) e [ICV/PNOA LiDAR 2015](https://datos.gob.es/es/catalogo/a10002983-lidar-2015-de-05-puntos-por-metro-cuadrado-de-la-provincia-de-valencia), tesela 732–4396; recorte de ortos sobre E733073–733161 / N4395366–4395432; [OpenStreetMap, ODbL](https://www.openstreetmap.org/copyright). No se cambian código, cámaras, itinerario ni Site.
+
+[Resultado numérico de los dos ramales y sondas bloqueadas](visita16-ciudadela-ramal-retorno-alto-prueba.json).

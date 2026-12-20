@@ -73,7 +73,7 @@ function almenaraEastRim(a,b,from,to,original){
 
 export function isEastPerimeterSegment(a,b){const x=(a[0]+b[0])/2,z=(a[1]+b[1])/2;return x>-.27606&&z>39.67587&&z<39.67689;}
 
-export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outline,qa,stats,detail='full'}){
+export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outline,qa,stats,detail='full',captureArmasAlmenaraStart}){
  const features=Object.values(EAST_PLAN_FEATURES).flat().filter(f=>f.id!=='north-round-projection').map(f=>({...f,period:'unknown',component:f.id,
   closed:['platform','standing-ruin','open-deposit','rock-patch','rock-slope'].includes(f.kind),interpretive:true}));
  const record={features,walkingRoutes:[],walkSamples:[],platforms:[],ruins:[],openDeposits:[],stairs:[],perimeterSegments:0,
@@ -88,7 +88,7 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
   for(const t of triangles){const a=poly[t[0]],b=poly[t[1]],c=poly[t[2]],cross=(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x);for(const p of cross>0?[a,c,b]:[a,b,c])out.push(p.x,y,p.z);}
   batch.raw(key(id,kind),out,tint);
  }
- function section(a,b,{id,top,bottom,thickness=.7,kind='east-masonry',broken=false,seed=1,tint=1,crownTint=1,salient=0,hallSide=0,hallFloor=0,ledge=null}={}){
+ function section(a,b,{id,top,bottom,thickness=.7,kind='east-masonry',broken=false,seed=1,tint=1,crownTint=1,salient=0,hallSide=0,hallFloor=0,ledge=null,captureStart}={}){
   const dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);if(l<.02)return;
   const nx=-dz/l,nz=dx/l,n=Math.ceil(l/1.05);
   const base=p=>typeof bottom==='function'?bottom(p):Number.isFinite(bottom)?bottom:Math.min(heightAt(p.x+nx*thickness*.6,p.z+nz*thickness*.6),heightAt(p.x-nx*thickness*.6,p.z-nz*thickness*.6))-.35;
@@ -119,6 +119,8 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
    if(almenaraRenderOnCourtFace(id,kind,thickness)){batch.raw(key(id,ALMENARA_RENDER),v,tint*(.94+rand(i*13+seed)*.08));v=[];}
    quad(v,c(q,lo[1],-1,false),c(p,lo[0],-1,false),c(p,hi[0],-1,true),c(q,hi[1],-1,true));
    const tone=tint*(.94+rand(i*13+seed)*.08);
+   if(i===0&&captureStart)captureStart({q:p,h:{base:lo[0],top:hi[0]},dx:dx/l,dz:dz/l,tint:tone,
+    corners:[-1,1].map(side=>[c(p,lo[0],side,false),c(p,hi[0],side,true)])});
    if(hallSide<0){appendAlmenaraHallFace(batch,key(id,ALMENARA_HALL),v.splice(v.length-18),tone,hallFloor);}
    if(crownTint!==1){batch.raw(key(id,kind),v,tone);v=[];}
    quad(v,c(p,hi[0],-1,true),c(p,hi[0],1,true),c(q,hi[1],1,true),c(q,hi[1],-1,true));
@@ -281,7 +283,9 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
   };
   const salient=bastion?almenaraSalientFace(outline[i],outline[i+1]):0;
   section(a,b,{id:angleRise?'battery-n-angle-rise':k<0?id:'battery-n-angle',top:crown,ledge:landing?.shape,thickness:bastion?1.35:northern?1.25:1.55,broken:!bastion&&!northern,seed:900+i,salient,
-   hallSide:id==='battery-e'?almenaraHallFace(outline[i],outline[i+1]):0,hallFloor:id==='battery-e'?ground.east.plane(f.center.x,f.center.z)-.80:0});
+   hallSide:id==='battery-e'?almenaraHallFace(outline[i],outline[i+1]):0,hallFloor:id==='battery-e'?ground.east.plane(f.center.x,f.center.z)-.80:0,
+   captureStart:id==='east-south-curtain'&&[outline[i],outline[i+1]].every((p,j)=>
+    Math.hypot(p[0]-ARMAS_ALMENARA_JOIN[j][0],p[1]-ARMAS_ALMENARA_JOIN[j][1])<.00000006)?captureArmasAlmenaraStart:undefined});
   if(bastion)bastionRim.push({a,b,top});
   record.perimeterSegments++;
   // Splayed corners are reinforced by irregular pale ashlar blocks.

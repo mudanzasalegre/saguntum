@@ -1,0 +1,165 @@
+{
+  "testDist": "8da7fc457d29b15ad8ee7123978bd5825af3b8c6",
+  "testCommit": "c916485bacf33be537e633a8336b66a407f45a84",
+  "engine": "WebKit WPE emulado; CSS 375 × 664, DPR 3; ficheros locales; contexto nuevo por prueba",
+  "samples": [
+    {
+      "case": "atlas",
+      "first": {
+        "at": 5646,
+        "engine": "webgl2",
+        "readyMs": 905,
+        "webglTriangles": 836975,
+        "renderWidth": 637,
+        "renderHeight": 1128
+      },
+      "completedCount": 229,
+      "completedLocalBytes": 9128973,
+      "phases": {
+        "readyAwait": 971,
+        "frameTick": 1495,
+        "ground": 1495,
+        "heritage": 1496,
+        "buildings": 1498,
+        "network": 1499,
+        "networkDone": 1500,
+        "canopy": 1500,
+        "map": 1506,
+        "render": 1514,
+        "drawComplete": 5646
+      },
+      "nearCrown": {
+        "start": 5647,
+        "end": 6036,
+        "firstDraw": 5646
+      },
+      "renderWallMs": 4132,
+      "instrumentation": "startup-phases"
+    },
+    {
+      "case": "sim",
+      "first": {
+        "at": 7430,
+        "engine": "webgl2",
+        "readyMs": 1387,
+        "webglTriangles": 632311,
+        "renderWidth": 637,
+        "renderHeight": 1128
+      },
+      "completedCount": 229,
+      "completedLocalBytes": 9128973,
+      "phases": {
+        "readyAwait": 1047,
+        "frameTick": 1843,
+        "ground": 1844,
+        "heritage": 1845,
+        "buildings": 1848,
+        "network": 1849,
+        "networkDone": 1850,
+        "canopy": 1850,
+        "map": 1857,
+        "render": 2454,
+        "drawComplete": 7430
+      },
+      "nearCrown": {
+        "start": 7430,
+        "end": 7767,
+        "firstDraw": 7430
+      },
+      "renderWallMs": 4976,
+      "instrumentation": "startup-phases"
+    },
+    {
+      "case": "atlas",
+      "first": {
+        "at": 5535,
+        "engine": "webgl2",
+        "readyMs": 893,
+        "webglTriangles": 836975,
+        "renderWidth": 637,
+        "renderHeight": 1128
+      },
+      "completedCount": 229,
+      "completedLocalBytes": 9128973,
+      "phases": {
+        "readyAwait": 947,
+        "frameTick": 1648,
+        "ground": 1649,
+        "heritage": 1650,
+        "buildings": 1652,
+        "network": 1654,
+        "networkDone": 1654,
+        "canopy": 1654,
+        "map": 1662,
+        "render": 1673,
+        "drawComplete": 5535
+      },
+      "nearCrown": {
+        "start": 5536,
+        "end": 6030,
+        "firstDraw": 5535
+      },
+      "shadow": [
+        {
+          "at": 1692,
+          "enabled": true,
+          "due": false,
+          "auto": false,
+          "programs": 0
+        },
+        {
+          "at": 1692,
+          "programs": 0
+        }
+      ],
+      "renderWallMs": 3862,
+      "instrumentation": "startup-shadow"
+    },
+    {
+      "case": "sim",
+      "first": {
+        "at": 7122,
+        "engine": "webgl2",
+        "readyMs": 919,
+        "webglTriangles": 841391,
+        "renderWidth": 637,
+        "renderHeight": 1128
+      },
+      "completedCount": 229,
+      "completedLocalBytes": 9128973,
+      "phases": {
+        "readyAwait": 1039,
+        "frameTick": 1694,
+        "ground": 1696,
+        "heritage": 1697,
+        "buildings": 1698,
+        "network": 1700,
+        "networkDone": 1700,
+        "canopy": 1700,
+        "map": 1708,
+        "render": 2260,
+        "drawComplete": 7122
+      },
+      "nearCrown": {
+        "start": 7122,
+        "end": 7489,
+        "firstDraw": 7122
+      },
+      "shadow": [
+        {
+          "at": 2336,
+          "enabled": true,
+          "due": false,
+          "auto": false,
+          "programs": 4
+        },
+        {
+          "at": 2336,
+          "programs": 4
+        }
+      ],
+      "renderWallMs": 4862,
+      "instrumentation": "startup-shadow"
+    }
+  ]
+}

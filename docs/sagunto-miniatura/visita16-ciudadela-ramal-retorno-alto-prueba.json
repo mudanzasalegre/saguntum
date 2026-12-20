@@ -1,0 +1,612 @@
+{
+  "base": "0173c0268232fc32f8029f347737992f32644015",
+  "parada": {
+    "place": "castle",
+    "stop": "ciudadela",
+    "mode": "current",
+    "section": false,
+    "interior": false,
+    "archFocus": null,
+    "inspection": false,
+    "waterCut": null,
+    "contextCut": null
+  },
+  "fullAssaySha256": "36aac677326dae8ecacef31572f392e80a34443eea35a20367d2dde6689d16e6",
+  "recorridos": [
+    {
+      "id": "733222858",
+      "distance": 52.59619590015744,
+      "controls": 955,
+      "blocked": [
+        {
+          "i": 3,
+          "s": 31.897674483575507,
+          "v": 0.55,
+          "E": 733122.8857342461,
+          "N": 4395368.765655864,
+          "H": 169.21102263479693,
+          "P": 169.43,
+          "D": null,
+          "floor": 169.43,
+          "hit": [
+            [
+              "caminos",
+              "path",
+              169.30433
+            ]
+          ],
+          "surf": [
+            "caminos",
+            "path",
+            169.30433
+          ],
+          "cross": null,
+          "safe": false,
+          "models": [
+            false,
+            true
+          ]
+        },
+        {
+          "i": 3,
+          "s": 31.897674483575507,
+          "v": 0.92,
+          "E": 733123.2176711472,
+          "N": 4395368.929111956,
+          "H": 169.0277898848413,
+          "P": 169.14000000000001,
+          "D": null,
+          "floor": 169.14000000000001,
+          "hit": [
+            [
+              "caminos",
+              "path",
+              169.19796
+            ]
+          ],
+          "surf": [
+            "caminos",
+            "path",
+            169.19796
+          ],
+          "cross": null,
+          "safe": false,
+          "models": [
+            false,
+            true
+          ]
+        },
+        {
+          "i": 3,
+          "s": 32.17535226321093,
+          "v": 0,
+          "E": 733122.2696439218,
+          "N": 4395368.77179276,
+          "H": 169.41184889785563,
+          "P": 169.43,
+          "D": null,
+          "floor": 169.43,
+          "hit": [
+            [
+              "caminos",
+              "path",
+              169.52046
+            ]
+          ],
+          "surf": [
+            "caminos",
+            "path",
+            169.52046
+          ],
+          "cross": null,
+          "safe": false,
+          "models": [
+            false,
+            true
+          ],
+          "tallRays": [
+            [
+              "ciudadela-baluarte",
+              "east-masonry",
+              169.93
+            ],
+            [
+              "ciudadela-baluarte",
+              "east-masonry",
+              169.93
+            ],
+            [
+              "ciudadela-baluarte",
+              "east-masonry",
+              170.78
+            ],
+            [
+              "ciudadela-baluarte",
+              "east-masonry",
+              170.78
+            ]
+          ]
+        },
+        {
+          "i": 3,
+          "s": 32.17535226321093,
+          "v": 0.55,
+          "E": 733122.7630636395,
+          "N": 4395369.0147680305,
+          "H": 169.18440536796803,
+          "P": 169.43,
+          "D": null,
+          "floor": 169.43,
+          "hit": [
+            [
+              "ciudadela-baluarte",
+              "east-masonry",
+              170.14629
+            ],
+            [
+              "caminos",
+              "path",
+              169.36249
+            ]
+          ],
+          "surf": [
+            "caminos",
+            "path",
+            169.36249
+          ],
+          "solid": [
+            "ciudadela-baluarte",
+            "east-masonry",
+            170.14629
+          ],
+          "cross": 0.7162899999999865,
+          "safe": false,
+          "models": [
+            false,
+            true
+          ]
+        },
+        {
+          "i": 3,
+          "s": 32.17535226321093,
+          "v": 0.92,
+          "E": 733123.0950005406,
+          "N": 4395369.178224122,
+          "H": 169.00849962587026,
+          "P": null,
+          "D": null,
+          "floor": 169.00849962587026,
+          "hit": [
+            [
+              "ciudadela-baluarte",
+              "east-masonry",
+              169.89228
+            ],
+            [
+              "caminos",
+              "path",
+              169.26281
+            ]
+          ],
+          "surf": [
+            "caminos",
+            "path",
+            169.26281
+          ],
+          "solid": [
+            "ciudadela-baluarte",
+            "east-masonry",
+            169.89228
+          ],
+          "cross": 0.8837803741297421,
+          "safe": false,
+          "models": [
+            false,
+            true
+          ]
+        },
+        {
+          "i": 3,
+          "s": 32.453030042846365,
+          "v": 0,
+          "E": 733122.1469733152,
+          "N": 4395369.0209049275,
+          "H": 169.39123555011903,
+          "P": 169.43,
+          "D": null,
+          "floor": 169.43,
+          "hit": [
+            [
+              "ciudadela-baluarte",
+              "east-masonry",
+              170.93774
+            ],
+            [
+              "caminos",
+              "path",
+              169.59332
+            ]
+          ],
+          "surf": [
+            "caminos",
+            "path",
+            169.59332
+          ],
+          "solid": [
+            "ciudadela-baluarte",
+            "east-masonry",
+            170.93774
+          ],
+          "cross": 1.507739999999984,
+          "safe": false,
+          "models": [
+            false,
+            true
+          ],
+          "tallRays": [
+            [
+              "ciudadela-baluarte",
+              "east-masonry",
+              169.93
+            ],
+            [
+              "ciudadela-baluarte",
+              "east-masonry",
+              169.93
+            ],
+            [
+              "ciudadela-baluarte",
+              "east-masonry",
+              170.78
+            ],
+            [
+              "ciudadela-baluarte",
+              "east-masonry",
+              170.78
+            ]
+          ]
+        },
+        {
+          "i": 3,
+          "s": 32.453030042846365,
+          "v": -0.55,
+          "E": 733121.6535535973,
+          "N": 4395368.777929656,
+          "H": 169.58403443973984,
+          "P": 169.67000000000002,
+          "D": null,
+          "floor": 169.67000000000002,
+          "hit": [
+            [
+              "caminos",
+              "path",
+              169.68661
+            ],
+            [
+              "ciudadela-baluarte",
+              "east-masonry",
+              169.63559
+            ]
+          ],
+          "surf": [
+            "caminos",
+            "path",
+            169.68661
+          ],
+          "solid": [
+            "ciudadela-baluarte",
+            "east-masonry",
+            169.63559
+          ],
+          "cross": -0.03441000000000827,
+          "safe": false,
+          "models": [
+            false,
+            true
+          ]
+        },
+        {
+          "i": 3,
+          "s": 32.453030042846365,
+          "v": -0.92,
+          "E": 733121.3216166963,
+          "N": 4395368.6144735655,
+          "H": 169.65663338295678,
+          "P": 169.67000000000002,
+          "D": null,
+          "floor": 169.67000000000002,
+          "hit": [
+            [
+              "caminos",
+              "path",
+              169.75831
+            ]
+          ],
+          "surf": [
+            "caminos",
+            "path",
+            169.75831
+          ],
+          "cross": null,
+          "safe": false,
+          "models": [
+            false,
+            true
+          ]
+        },
+        {
+          "i": 3,
+          "s": 32.453030042846365,
+          "v": 0.92,
+          "E": 733122.972329934,
+          "N": 4395369.427336289,
+          "H": 169.00363732649208,
+          "P": null,
+          "D": null,
+          "floor": 169.00363732649208,
+          "hit": [
+            [
+              "ciudadela-baluarte",
+              "east-masonry",
+              171.05338
+            ],
+            [
+              "caminos",
+              "path",
+              169.33762
+            ]
+          ],
+          "surf": [
+            "caminos",
+            "path",
+            169.33762
+          ],
+          "solid": [
+            "ciudadela-baluarte",
+            "east-masonry",
+            171.05338
+          ],
+          "cross": 2.0497426735079216,
+          "safe": false,
+          "models": [
+            false,
+            true
+          ]
+        },
+        {
+          "i": 3,
+          "s": 32.73070782248179,
+          "v": -0.55,
+          "E": 733121.5308829908,
+          "N": 4395369.027041824,
+          "H": 169.5511540313452,
+          "P": 169.67000000000002,
+          "D": null,
+          "floor": 169.67000000000002,
+          "hit": [
+            [
+              "ciudadela-baluarte",
+              "east-masonry",
+              171.17479
+            ],
+            [
+              "caminos",
+              "path",
+              169.74722
+            ]
+          ],
+          "surf": [
+            "caminos",
+            "path",
+            169.74722
+          ],
+          "solid": [
+            "ciudadela-baluarte",
+            "east-masonry",
+            171.17479
+          ],
+          "cross": 1.5047899999999856,
+          "safe": false,
+          "models": [
+            false,
+            true
+          ]
+        },
+        {
+          "i": 3,
+          "s": 32.73070782248179,
+          "v": -0.92,
+          "E": 733121.1989460897,
+          "N": 4395368.863585732,
+          "H": 169.6709678067987,
+          "P": null,
+          "D": null,
+          "floor": 169.6709678067987,
+          "hit": [
+            [
+              "ciudadela-baluarte",
+              "east-masonry",
+              170.74699
+            ],
+            [
+              "caminos",
+              "path",
+              169.80984
+            ]
+          ],
+          "surf": [
+            "caminos",
+            "path",
+            169.80984
+          ],
+          "solid": [
+            "ciudadela-baluarte",
+            "east-masonry",
+            170.74699
+          ],
+          "cross": 1.076022193201311,
+          "safe": false,
+          "models": [
+            false,
+            true
+          ]
+        }
+      ],
+      "adjacent": [
+        {
+          "i": 3,
+          "s": 32.73070782248179,
+          "v": 0,
+          "E": 733122.0243027086,
+          "N": 4395369.270017094,
+          "H": 169.3706222023823,
+          "P": 171.07,
+          "D": null,
+          "floor": 171.07,
+          "hit": [
+            [
+              "ciudadela-baluarte",
+              "east-masonry",
+              171.1361
+            ],
+            [
+              "caminos",
+              "path",
+              169.66313
+            ]
+          ],
+          "surf": [
+            "caminos",
+            "path",
+            169.66313
+          ],
+          "solid": [
+            "ciudadela-baluarte",
+            "east-masonry",
+            171.1361
+          ],
+          "cross": 0.06610000000000582,
+          "safe": true,
+          "models": [
+            true,
+            true
+          ],
+          "tallRays": [
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "733222859",
+      "distance": 41.58444949427375,
+      "controls": 760,
+      "blocked": [],
+      "adjacent": [
+        {
+          "i": 4,
+          "s": 32.09733149784078,
+          "v": 0,
+          "E": 733119.6583679148,
+          "N": 4395361.312646346,
+          "H": 169.87551119238452,
+          "P": 169.9,
+          "D": null,
+          "floor": 169.9,
+          "hit": [
+            [
+              "caminos",
+              "path",
+              169.93655
+            ]
+          ],
+          "surf": [
+            "caminos",
+            "path",
+            169.93655
+          ],
+          "cross": null,
+          "safe": true
+        },
+        {
+          "i": 4,
+          "s": 32.36785779983125,
+          "v": 0,
+          "E": 733119.8746116809,
+          "N": 4395361.475198226,
+          "H": 169.86310668070544,
+          "P": 169.89000000000001,
+          "D": null,
+          "floor": 169.89000000000001,
+          "hit": [
+            [
+              "caminos",
+              "path",
+              169.90227
+            ]
+          ],
+          "surf": [
+            "caminos",
+            "path",
+            169.90227
+          ],
+          "cross": null,
+          "safe": true
+        },
+        {
+          "i": 4,
+          "s": 32.638384101821714,
+          "v": 0,
+          "E": 733120.0908554469,
+          "N": 4395361.637750106,
+          "H": 169.85084034993656,
+          "P": 169.89000000000001,
+          "D": null,
+          "floor": 169.89000000000001,
+          "hit": [
+            [
+              "caminos",
+              "path",
+              169.86466
+            ]
+          ],
+          "surf": [
+            "caminos",
+            "path",
+            169.86466
+          ],
+          "cross": null,
+          "safe": true
+        },
+        {
+          "i": 4,
+          "s": 32.90891040381218,
+          "v": 0,
+          "E": 733120.3070992129,
+          "N": 4395361.800301987,
+          "H": 169.8323046032129,
+          "P": 169.89000000000001,
+          "D": null,
+          "floor": 169.89000000000001,
+          "hit": [
+            [
+              "caminos",
+              "path",
+              169.82609
+            ]
+          ],
+          "surf": [
+            "caminos",
+            "path",
+            169.82609
+          ],
+          "cross": null,
+          "safe": true
+        }
+      ]
+    }
+  ]
+}

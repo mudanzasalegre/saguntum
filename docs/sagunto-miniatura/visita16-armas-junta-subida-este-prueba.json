@@ -1,0 +1,360 @@
+{
+  "distBaseline": "17443aab12231286cf994d3eee921edbbecaaa86",
+  "render": "WebKit WPE WebGL2; no dispositivo físico",
+  "evidence": {
+    "atlas-base": {
+      "tag": "atlas-base",
+      "steps": [
+        {
+          "place": "castle",
+          "stop": "puerta-almenara"
+        },
+        {
+          "place": "castle",
+          "stop": "foro"
+        },
+        {
+          "place": "castle",
+          "stop": "puerta-almenara"
+        }
+      ],
+      "views": [
+        {
+          "probe": {
+            "n": 0,
+            "stop": "puerta-almenara",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                3643.77532327736,
+                138.90000000000003,
+                -311.1228874095142
+              ],
+              "target": [
+                3635.4974050375836,
+                134.6,
+                -314.764301253239
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 46,
+              "targetLift": 11.568630758100298,
+              "visitPose": true,
+              "untouched": true,
+              "look": {
+                "aimed": false,
+                "bank": 0
+              }
+            }
+          },
+          "sha256": "534aa4ad7145fac9423e29a1e4f1c0c9089a1211b7a6657039d618d280a7fbb3"
+        },
+        {
+          "probe": {
+            "n": 0,
+            "stop": "puerta-almenara",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                3641.681852327378,
+                145.50000000000003,
+                -310.75992249477514
+              ],
+              "target": [
+                3635.497405037584,
+                136.72,
+                -314.7643012532391
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 45,
+              "targetLift": 13.68863075810033,
+              "visitPose": true,
+              "untouched": true,
+              "look": {
+                "aimed": false,
+                "bank": 0
+              }
+            }
+          },
+          "sha256": "3fadfce3d2840a22a51cad0572251ab5472f9d26999d9c1e5c0a627f7de79426"
+        }
+      ],
+      "ok": true,
+      "missing": [],
+      "errors": []
+    },
+    "atlas-test": {
+      "tag": "atlas-test",
+      "steps": [
+        {
+          "place": "castle",
+          "stop": "puerta-almenara"
+        },
+        {
+          "place": "castle",
+          "stop": "foro"
+        },
+        {
+          "place": "castle",
+          "stop": "puerta-almenara"
+        }
+      ],
+      "views": [
+        {
+          "probe": {
+            "n": 4,
+            "stop": "puerta-almenara",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                3643.77532327736,
+                138.90000000000003,
+                -311.1228874095142
+              ],
+              "target": [
+                3635.4974050375836,
+                134.6,
+                -314.764301253239
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 46,
+              "targetLift": 11.568630758100298,
+              "visitPose": true,
+              "untouched": true,
+              "look": {
+                "aimed": false,
+                "bank": 0
+              }
+            }
+          },
+          "sha256": "c2768ff19dd7601885094dbc3d33ca6f1d9d52832dffefea7e359d01dc0bac70"
+        },
+        {
+          "probe": {
+            "n": 4,
+            "stop": "puerta-almenara",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                3641.681852327378,
+                145.50000000000003,
+                -310.75992249477514
+              ],
+              "target": [
+                3635.497405037584,
+                136.72,
+                -314.7643012532391
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 45,
+              "targetLift": 13.68863075810033,
+              "visitPose": true,
+              "untouched": true,
+              "look": {
+                "aimed": false,
+                "bank": 0
+              }
+            }
+          },
+          "sha256": "e6fa9b8d77c14bff29b05eee72fdb4f9592b069d1c27e4f33783e78cffb4a1af"
+        }
+      ],
+      "ok": true,
+      "missing": [],
+      "errors": []
+    },
+    "sim-base": {
+      "tag": "sim-base",
+      "steps": [
+        {
+          "place": "castle",
+          "stop": "puerta-almenara"
+        },
+        {
+          "place": "castle",
+          "stop": "foro"
+        },
+        {
+          "place": "castle",
+          "stop": "puerta-almenara"
+        }
+      ],
+      "views": [
+        {
+          "probe": {
+            "n": 0,
+            "stop": "puerta-almenara",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                3643.77532327736,
+                138.90000000000003,
+                -311.1228874095142
+              ],
+              "target": [
+                3635.4974050375836,
+                134.6,
+                -314.764301253239
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 46,
+              "targetLift": 11.568630758100298,
+              "visitPose": true,
+              "untouched": true
+            }
+          },
+          "sha256": "feb2ca1683c4a33f35a89e51b8f3bfefbb17f5323c29da985c4fdcdac62ff0f6"
+        },
+        {
+          "probe": {
+            "n": 0,
+            "stop": "puerta-almenara",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                3641.681852327378,
+                145.50000000000003,
+                -310.75992249477514
+              ],
+              "target": [
+                3635.497405037584,
+                136.72,
+                -314.7643012532391
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 45,
+              "targetLift": 13.68863075810033,
+              "visitPose": true,
+              "untouched": true
+            }
+          },
+          "sha256": "37b8f5f5424725d7a8bde4967320273a22772848391fc5ff193d9fcb64ef54a9"
+        }
+      ],
+      "ok": true,
+      "missing": [],
+      "errors": []
+    },
+    "sim-test": {
+      "tag": "sim-test",
+      "steps": [
+        {
+          "place": "castle",
+          "stop": "puerta-almenara"
+        },
+        {
+          "place": "castle",
+          "stop": "foro"
+        },
+        {
+          "place": "castle",
+          "stop": "puerta-almenara"
+        }
+      ],
+      "views": [
+        {
+          "probe": {
+            "n": 4,
+            "stop": "puerta-almenara",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                3643.77532327736,
+                138.90000000000003,
+                -311.1228874095142
+              ],
+              "target": [
+                3635.4974050375836,
+                134.6,
+                -314.764301253239
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 46,
+              "targetLift": 11.568630758100298,
+              "visitPose": true,
+              "untouched": true
+            }
+          },
+          "sha256": "65be881b153101b418b1b412edba91ecebb0a399316dfeb5f06097850d128228"
+        },
+        {
+          "probe": {
+            "n": 4,
+            "stop": "puerta-almenara",
+            "pose": {
+              "mode": "orbit",
+              "eye": [
+                3641.681852327378,
+                145.50000000000003,
+                -310.75992249477514
+              ],
+              "target": [
+                3635.497405037584,
+                136.72,
+                -314.7643012532391
+              ],
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 45,
+              "targetLift": 13.68863075810033,
+              "visitPose": true,
+              "untouched": true
+            }
+          },
+          "sha256": "0b85be54b1991ffffd00b4ea2598b83b1d2c645081fc0dcabe22a068c02b7639"
+        }
+      ],
+      "ok": true,
+      "missing": [],
+      "errors": []
+    },
+    "plan": [
+      {
+        "tag": "atlas-test-plano",
+        "steps": [
+          {
+            "place": "castle",
+            "stop": "puerta-almenara"
+          },
+          {
+            "place": "castle",
+            "stop": "foro"
+          },
+          {
+            "place": "castle",
+            "stop": "puerta-almenara"
+          }
+        ],
+        "ok": true,
+        "missing": [],
+        "errors": []
+      },
+      {
+        "tag": "sim-test-plano",
+        "steps": [
+          {
+            "place": "castle",
+            "stop": "puerta-almenara"
+          },
+          {
+            "place": "castle",
+            "stop": "foro"
+          },
+          {
+            "place": "castle",
+            "stop": "puerta-almenara"
+          }
+        ],
+        "ok": true,
+        "missing": [],
+        "errors": []
+      }
+    ]
+  }
+}
