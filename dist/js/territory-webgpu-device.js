@@ -32,6 +32,7 @@ export async function openDevice(adapter,mobile,signal,onFailure){
     const canvas=document.createElement('canvas'),context=canvas.getContext('webgpu');
     if(!context)throw Error('No se obtuvo contexto WebGPU');
     renderer=new G.WebGPURenderer({canvas,context,device,antialias:!mobile,alpha:true});
+    renderer.preferInstanceAttributes=true;
     renderer.onDeviceLost=info=>{if(!closed)onFailure(info.message||'Dispositivo WebGPU perdido');};
     await renderer.init();
     if(!renderer.backend.isWebGPUBackend)throw Error('El renderizador no inicializó WebGPU nativo');

@@ -10,6 +10,20 @@ import {applyUrbanLightNodes} from './territory-node-urban-light.js';
 const sunNormalBias=uniform(0).onRenderUpdate(({scene})=>
   scene?.children.find(light=>light.isDirectionalLight&&light.castShadow)?.shadow.normalBias??0);
 
+// The same section polygon, paving grid and excavation arrays are used by
+// many independent surfaces. In r180 each fresh uniformArray receives a new
+// buffer identifier inside the generated WGSL. Keep one node per live array
+// so identical programs can be reused by the scene and shadow passes.
+const liveArrays=new WeakMap();
+function boundArray(values,type){
+  let node=liveArrays.get(values);
+  if(!node){
+    node=uniformArray(values,type);
+    liveArrays.set(values,node);
+  }
+  return node;
+}
+
 function excavationInside(p,rect,across){
   const delta=p.sub(rect.xy);
   return abs(dot(delta,rect.zw)).lessThanEqual(1).and(abs(dot(delta,across)).lessThanEqual(1));
@@ -20,19 +34,19 @@ function visibleSurface(effects){
     if(effects.excavation){
       const {rectangles,cuts,cross,nCuts,coarse,triangles,triangleCross,nTriangles}=effects.excavation;
       if(coarse){
-        const boxes=uniformArray(rectangles,'vec4');
+        const boxes=boundArray(rectangles,'vec4');
         for(let i=0;i<rectangles.length;i++){
           const r=boxes.element(i);
           keep.assign(keep.and(p.greaterThanEqual(r.xy).all().and(p.lessThanEqual(r.zw).all()).not()));
         }
       }
-      const spans=uniformArray(cuts,'vec4'),axes=uniformArray(cross,'vec2');
+      const spans=boundArray(cuts,'vec4'),axes=boundArray(cross,'vec2');
       for(let i=0;i<cuts.length;i++){
         const cut=bound(nCuts).greaterThan(i).and(excavationInside(p,spans.element(i),axes.element(i)));
         keep.assign(keep.and(cut.not()));
       }
       if(triangles){
-        const starts=uniformArray(triangles,'vec4'),basis=uniformArray(triangleCross,'vec2');
+        const starts=boundArray(triangles,'vec4'),basis=boundArray(triangleCross,'vec2');
         Loop({start:0,end:bound(nTriangles),type:'int'},({i})=>{
           const t=starts.element(i),delta=p.sub(t.xy),u=dot(delta,t.zw),v=dot(delta,basis.element(i));
           const cut=u.greaterThanEqual(0).and(v.greaterThanEqual(0)).and(u.add(v).lessThanEqual(1));
@@ -48,7 +62,7 @@ function visibleSurface(effects){
     }
     if(effects.paving){
       const {ground,uniforms,names,packedMask}=effects.paving,pack=packedMask();
-      const image=boundTexture(pack.map),rects=uniformArray(pack.rects,'vec4');
+      const image=boundTexture(pack.map),rects=boundArray(pack.rects,'vec4');
       for(let i=0;i<names.length;i++){
         const r=bound(uniforms[names[i]+'Box']),t=p.sub(r.xy).mul(r.zw);
         const inside=t.greaterThanEqual(vec2(0)).all().and(t.lessThan(vec2(1)).all());
@@ -64,7 +78,7 @@ function visibleSurface(effects){
       If(open,()=>{
         const inside=excavationInside(positionWorld.xz,bound(rect),bound(across)).toVar();
         if(triangles){
-          const starts=uniformArray(triangles,'vec4'),basis=uniformArray(triangleCross,'vec2');
+          const starts=boundArray(triangles,'vec4'),basis=boundArray(triangleCross,'vec2');
           If(bound(nTriangles).greaterThan(0),()=>{
             inside.assign(false);
             Loop({start:0,end:bound(nTriangles),type:'int'},({i})=>{

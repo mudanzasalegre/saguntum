@@ -85,5 +85,11 @@ patched=replaceOnce(patched,
 patched=replaceOnce(patched,
   "geometry.removeEventListener( 'dispose', onDispose );\n\n\t\t};\n\n\t\tgeometry.addEventListener( 'dispose', onDispose );",
   "this.delete( geometry );\n\t\t\tthis.wireframes.delete( geometry );\n\t\t\tgeometry.removeEventListener( 'dispose', onDispose );\n\n\t\t};\n\n\t\tgeometry.addEventListener( 'dispose', onDispose );");
+// A separate uniform block for every matrix count makes even identical
+// façades compile different pipelines. Opt in to the built-in interleaved
+// path used by large batches. Allow room for the instance basis, colour and
+// an auxiliary stream, within WebGPU's minimum 8 buffers and 16 locations.
+patched=replaceOnce(patched,'if ( count <= 1000 ) {',
+  'const attributes = builder.renderer.preferInstanceAttributes === true && count > 0 && Object.keys( builder.geometry.attributes ).length <= 5;\n\t\t\tif ( count <= 1000 && ! attributes ) {');
 const {code:output}=await transform(patched,{format:'esm',minifyWhitespace:true,legalComments:'inline'});
 await writeFile(new URL('../dist/assets/vendor/three.webgpu.js',import.meta.url),output);
