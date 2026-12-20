@@ -19,16 +19,21 @@ function measure(line){
  }
  return {segments,walk};
 }
-function nearest({segments,walk},x,z){
- let d=Infinity,sd=0,toe=0,along=0;
+function nearest({segments,walk},x,z,limit){
+ let best,weight,squared=limit*limit,bx,bz;
  for(const s of segments){
   const {a,b,len}=s,dx=x-s.x,dz=z-s.z;
   const u=clamp((a*dx+b*dz)/(len*len)),rx=dx-a*u,rz=dz-b*u;
-  if(rx*rx+rz*rz>d*d+1e-10)continue;
-  const dist=Math.hypot(rx,rz);
-  if(dist<d){d=dist;sd=(b*dx-a*dz)/len;toe=s.y+s.rise*u;along=s.offset+len*u;}
+  const next=rx*rx+rz*rz;
+  if(next>squared+1e-10)continue;
+  // Resolve shared endpoints and nearly equal distances in the original order.
+  if(best&&next>=squared-1e-10&&Math.hypot(rx,rz)>=Math.hypot(bx,bz))continue;
+  best=s;weight=u;squared=next;bx=rx;bz=rz;
  }
- return {d,sd,toe,along,walk};
+ if(!best)return {d:Infinity};
+ const {a,b,len}=best;
+ return {d:Math.hypot(bx,bz),sd:(b*(x-best.x)-a*(z-best.z))/len,
+  toe:best.y+best.rise*weight,along:best.offset+len*weight,walk};
 }
 export function createCiudadelaFosoEastToe(project){
  const path=measure(route.map(p=>{const q=project(...p);return [q.x,q.z,0];}));
@@ -41,9 +46,9 @@ export function createCiudadelaFosoEastToe(project){
   minZ:Math.min(...corners.map(p=>p.z)),maxZ:Math.max(...corners.map(p=>p.z))};
  function grade(x,z,y){
   if(x<=detail.minX||x>=detail.maxX||z<=detail.minZ||z>=detail.maxZ)return y;
-  const {d,sd,toe,along,walk}=nearest(toeLine,x,z);
+  const {d,sd,toe,along,walk}=nearest(toeLine,x,z,4.5);
   if(sd<-.74||d>4.5)return y;
-  const r=nearest(path,x,z).d;
+  const r=nearest(path,x,z,2.28).d;
   if(r<=1.50)return y;
   const end=smooth(along/1.30)*smooth((walk-along)/1.50);
   // A small overlap is hidden within the existing battered face. Leave

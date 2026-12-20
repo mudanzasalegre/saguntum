@@ -10,13 +10,16 @@ const h=(r,x,y)=>{
  const i=Math.floor(x),j=Math.floor(y),p=x-i,q=y-j;
  return .01*mix(mix(r[j][i],r[j][i+1],p),mix(r[j+1][i],r[j+1][i+1],p),q);
 };
+const benchSegments=S.slice(0,-1).map(([p,q],i)=>{
+ const [e,n]=S[i+1],dx=e-p,dy=n-q,L=stations[i+1]-stations[i];
+ return {p,q,dx,dy,L,start:stations[i]};
+});
 function nearest(x,y){
  let a=Infinity,t=0,u=0;
- for(let i=0;i<S.length-1;i++){
-  const [p,q]=S[i],[e,n]=S[i+1],dx=e-p,dy=n-q,L=stations[i+1]-stations[i];
+ for(const {p,q,dx,dy,L,start} of benchSegments){
   const k=Math.max(0,Math.min(1,((x-p)*dx+(y-q)*dy)/(L*L)));
   const d=(x-p-k*dx)**2+(y-q-k*dy)**2;
-  if(d<a){a=d;t=stations[i]+k*L;u=(-(x-p)*dy+(y-q)*dx)/L;}
+  if(d<a){a=d;t=start+k*L;u=(-(x-p)*dy+(y-q)*dx)/L;}
  }
  return [t,u];
 }

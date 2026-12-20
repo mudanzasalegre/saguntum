@@ -43,7 +43,40 @@ function shape(b,k,points,f,y,z,depth=.35,holes=[]){const s=path(points);for(con
 function flat(b,k,poly,height,tint=1){const tri=THREE.ShapeUtils.triangulateShape(poly.map(p=>new THREE.Vector2(p.x,-p.z)),[]),verts=[];for(const ix of tri)verts.push(...ix.flatMap(i=>[poly[i].x,typeof height==='function'?height(poly[i].x,poly[i].z):height,poly[i].z]));b.raw(k,verts,tint);}
 function archRing(b,k,f,w,h,base,depth=.30,thick=.17,z=0){const inn=arch(w,h),out=arch(w+2*thick,h+thick);const pts=[...out,...inn.slice().reverse()];shape(b,k,pts,f,base,z,depth);}
 function cross(b,k,f,x,y,z,size){f.box(b,k,x,y+size*.5,z,.035,size,.035);f.box(b,k,x,y+size*.70,z,size*.58,.035,.035);}
-function ellipsoid(b,k,p,r,seed=0,detail=1,tint=1){const foliage=/\|leaf(?:Light)?$/.test(k),g=new THREE.IcosahedronGeometry(1,foliage?detail+1:detail),a=g.attributes.position,keys=[];for(let i=0;i<a.count;i++){const v=new THREE.Vector3().fromBufferAttribute(a,i);keys.push([v.x,v.y,v.z].map(n=>n.toFixed(5)).join(','));const s=foliage?.96+.045*Math.sin(v.x*12+seed)+.035*Math.sin(v.y*9+seed*.7)+.025*Math.cos(v.z*15+seed*.4):.88+noise(seed+i*.39)*.22;v.multiplyScalar(s);a.setXYZ(i,v.x,v.y,v.z);}g.computeVertexNormals();if(foliage){const normals=g.attributes.normal,shared=new Map();for(let i=0;i<a.count;i++){let n=shared.get(keys[i]);if(!n){n=new THREE.Vector3();shared.set(keys[i],n);}n.add(new THREE.Vector3().fromBufferAttribute(normals,i));}for(const n of shared.values())n.normalize();for(let i=0;i<a.count;i++){const n=shared.get(keys[i]);normals.setXYZ(i,n.x,n.y,n.z);}}b.geom(k,g,new THREE.Matrix4().compose(new THREE.Vector3(...p),new THREE.Quaternion(),new THREE.Vector3(...r)),tint);g.dispose();}
+// Batch.geom copies the attributes synchronously. Tessellation, UV seams
+// and welded normal groups depend on detail alone, never on a tree's seed.
+const ellipsoids=new Map();
+function ellipsoidShell(detail){
+ if(ellipsoids.has(detail))return ellipsoids.get(detail);
+ const g=new THREE.IcosahedronGeometry(1,detail),base=g.attributes.position.clone();
+ const keys=[],shared=new Map(),v=new THREE.Vector3();
+ for(let i=0;i<base.count;i++){
+  v.fromBufferAttribute(base,i);
+  const k=[v.x,v.y,v.z].map(n=>n.toFixed(5)).join(',');
+  if(!shared.has(k))shared.set(k,new THREE.Vector3());
+  keys.push(shared.get(k));
+ }
+ const shell={g,base,keys,shared:[...shared.values()]};
+ ellipsoids.set(detail,shell);return shell;
+}
+function ellipsoid(b,k,p,r,seed=0,detail=1,tint=1){
+ const foliage=/\|leaf(?:Light)?$/.test(k);
+ const {g,base,keys,shared}=ellipsoidShell(foliage?detail+1:detail),a=g.attributes.position,v=new THREE.Vector3();
+ for(let i=0;i<a.count;i++){
+  v.fromBufferAttribute(base,i);
+  const s=foliage?.96+.045*Math.sin(v.x*12+seed)+.035*Math.sin(v.y*9+seed*.7)+.025*Math.cos(v.z*15+seed*.4):.88+noise(seed+i*.39)*.22;
+  v.multiplyScalar(s);a.setXYZ(i,v.x,v.y,v.z);
+ }
+ g.computeVertexNormals();
+ if(foliage){
+  const normals=g.attributes.normal;
+  for(const n of shared)n.set(0,0,0);
+  for(let i=0;i<a.count;i++)keys[i].add(v.fromBufferAttribute(normals,i));
+  for(const n of shared)n.normalize();
+  for(let i=0;i<a.count;i++){const n=keys[i];normals.setXYZ(i,n.x,n.y,n.z);}
+ }
+ b.geom(k,g,new THREE.Matrix4().compose(new THREE.Vector3(...p),new THREE.Quaternion(),new THREE.Vector3(...r)),tint);
+}
 function ceramic(b,K,f,x,y,z,w,h,seed){f.box(b,K('joint'),x,y+h/2,z,w+.16,h+.16,.08);f.box(b,K('blue'),x,y+h/2,z-.05,w,h,.045);f.box(b,K('cream'),x,y+h/2,z-.083,w-.08,h-.08,.018);const cols=3,rows=4;for(let r=1;r<rows;r++)f.box(b,K('joint'),x,y+h*r/rows,z-.097,w-.05,.008,.009);for(let c=1;c<cols;c++)f.box(b,K('joint'),x-w/2+w*c/cols,y+h/2,z-.097,.008,h-.05,.009);
  // Restrained coloured relief is an interpretative ceramic reading, not a
  // counterfeit copy or an attribution of a particular historic painted panel.

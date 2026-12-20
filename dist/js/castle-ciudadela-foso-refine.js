@@ -47,7 +47,7 @@ export function refineFosoTerrain(geometry,previous,{grade,detail,meshStep=.35,n
   const at=geometry.attributes,old=at.position.array,idx=geometry.index.array;
   // Only keep the newly cut vertices as JS numbers. Each local correction
   // touches a few square metres, not the whole municipal mesh.
-  const pos=[],uv=[],norm=[],indices=[],offsets=[];
+  const pos=[],uv=[],norm=[],indices=[],offsets=[],rawY=[];
   const X=[],Z=[],cells=new Map(),vertices=new Map(),step=meshStep,bin=.25;
   const {minX,maxX,minZ,maxZ}=detail;
   const originX=Math.round(minX*100000),originZ=Math.round(minZ*100000);
@@ -65,11 +65,18 @@ export function refineFosoTerrain(geometry,previous,{grade,detail,meshStep=.35,n
  const xgrid=unique(X),zgrid=unique(Z);
   const point=i=>[old[3*i],old[3*i+1],old[3*i+2],at.uv.array[2*i],at.uv.array[2*i+1],at.normal.array[3*i],at.normal.array[3*i+1],at.normal.array[3*i+2]];
   const add=([x,y,z,u,v,nx,ny,nz])=>{
-    const yy=grade(x,z,y),ix=Math.round(x*100000)-originX,iz=Math.round(z*100000)-originZ,iy=Math.round(yy*100000);
+    const ix=Math.round(x*100000)-originX,iz=Math.round(z*100000)-originZ;
     // Same 10-micrometre identity as the coordinate strings. The common
     // case has one elevation per planar point and fits in a safe integer.
     let k=Math.abs(ix)<134217728&&Math.abs(iz)<16777216?ix*33554432+iz:ix+','+iz;
     const existing=vertices.get(k);
+    // Adjacent clipped faces often repeat the exact same vertex. Quantised
+    // matches still need the full grade test if any source ordinate differs.
+    if(existing!==undefined){
+      const j=existing*3-old.length;
+      if(pos[j]===x&&pos[j+2]===z&&rawY[j/3]===y)return existing;
+    }
+    const yy=grade(x,z,y),iy=Math.round(yy*100000);
     if(existing!==undefined){
       if(Math.round(pos[existing*3-old.length+1]*100000)===iy)return existing;
       k=ix+','+iz+','+iy;
@@ -79,7 +86,7 @@ export function refineFosoTerrain(geometry,previous,{grade,detail,meshStep=.35,n
     const gx=(grade(x+dx,z,y+dx*sx)-grade(x-dx,z,y-dx*sx))/(2*dx);
     const gz=(grade(x,z+dx,y+dx*sz)-grade(x,z-dx,y-dx*sz))/(2*dx);
     const length=Math.hypot(gx,1,gz);
-    pos.push(x,yy,z);uv.push(u,v);norm.push(-gx/length,1/length,-gz/length);vertices.set(k,i);return i;
+    pos.push(x,yy,z);rawY.push(y);uv.push(u,v);norm.push(-gx/length,1/length,-gz/length);vertices.set(k,i);return i;
   };
   function addFace(a,b,c,changed){
     const offset=old.length/3;

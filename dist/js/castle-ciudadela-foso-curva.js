@@ -48,13 +48,18 @@ export function createFosoCurveToe(project){
  const segments=pts.slice(1).map((b,i)=>{
   const a=pts[i],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);return {a,dx,dz,l,i};
  });
+ const edges=road.slice(1).map((b,i)=>{
+  const a=road[i],dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz;
+  return {a,dx,dz,l};
+ }).filter(s=>s.l>=1e-6);
  function roadDistance(x,z){
   let d=Infinity;
-  for(let i=1;i<road.length;i++){
-   const a=road[i-1],b=road[i],dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz;
-   if(l<1e-6)continue;
+  for(const {a,dx,dz,l} of edges){
    const t=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/l));
-   d=Math.min(d,Math.hypot(x-a.x-t*dx,z-a.z-t*dz));
+   const rx=x-a.x-t*dx,rz=z-a.z-t*dz,r2=rx*rx+rz*rz;
+   // The blend is identically 0 below 1.10 m and 1 above 1.42 m.
+   if(r2<1.10**2-1e-10)return 0;
+   if(r2<=Math.min(d*d,1.42**2)+1e-10)d=Math.min(d,Math.hypot(rx,rz));
   }
   return d;
  }
