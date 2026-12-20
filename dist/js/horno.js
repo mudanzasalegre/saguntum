@@ -231,7 +231,20 @@ export function createHorno({record,site,project=projectDefault,heightAt=()=>3.8
  for(const z of[-1.45,1.45])for(const x of[px-.6,px+.6]){const g=new THREE.CylinderGeometry(.22,.22,.15,14);g.rotateX(PI/2);g.translate(x,py-.43,z);b.geom(key('ruedas-skip','estructura','silver'),g);g.dispose();}
  for(const z of[-1.05,1.05])b.beam(key('cables-skip','estructura','cable'),[skipStart[0],skipStart[1]+.45,z],[skipEnd[0],skipEnd[1]+.45,z],.017);
  // Protective overhead mesh, visible in the interior photographs, with genuine apertures.
- const netY=11.35,netR=rAt(netY,'innerRadius')-.06;for(let axis=0;axis<2;axis++)for(let v=-netR;v<=netR;v+=.25){const length=Math.sqrt(Math.max(0,netR*netR-v*v));if(length<.1)continue;if(axis)b.beam(key('red-proteccion','memoria','cable'),[-length,netY,v],[length,netY,v],.006,4);else b.beam(key('red-proteccion','memoria','cable'),[v,netY,-length],[v,netY,length],.006,4);}
+ const netY=11.35,netR=rAt(netY,'innerRadius')-.06;
+ // Finer visual weave, not a measured opening size. Each strand uses two
+ // narrow crossed strips instead of a solid plate or a cylindrical beam.
+ {
+  const pitch=.078,half=.0025,p=[],count=Math.floor(netR/pitch);
+  for(const axis of[0,1])for(let i=-count;i<=count;i++){
+   const v=i*pitch,l=Math.sqrt(Math.max(0,netR*netR-(Math.abs(v)+half)**2)),y=netY+(axis?.0017:-.0017);
+   if(l<.1)continue;
+   const at=(along,across,up)=>axis?[along,y+up,v+across]:[v+across,y+up,along];
+   quad(p,at(-l,-half,0),at(l,-half,0),at(l,half,0),at(-l,half,0));
+   quad(p,at(-l,0,-half),at(l,0,-half),at(l,0,half),at(-l,0,half));
+  }
+  b.raw(key('red-proteccion','memoria','cable'),p);
+ }
  for(const y of[7.6,17.0]){const light=new THREE.PointLight('#e4cc9e',y<10?8:10,14,1.7);light.position.set(0,y,0);light.name='Horno · iluminación de lectura interior';group.add(light);}
  b.finish(permanent,resources,textures);fb.finish(front,resources,textures);sb.finish(section,resources,textures);
  const meshes=[];group.traverse(o=>{if(o.isMesh)meshes.push(o);});group.updateMatrixWorld(true);
