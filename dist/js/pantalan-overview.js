@@ -4,7 +4,7 @@ import {paseoFloor,roofTrace,atSpine,canopyHalfWidth,tripodProfile,transitionPro
 // A spatial reading of the retained supports and seven current pergolas.
 // Existing decks stay unchanged and never bridge removed gaps. Never derive
 // current elements from the historical reconstruction or proposed works.
-export function pantalanComponents({pier,a,frame,atlasProject}){
+export function pantalanComponents({pier,paseo,a,frame,atlasProject}){
  const [ux,uz]=pier.axis.unit,point=(s,y,c)=>{
   const p=frame.world(a.x+ux*s-uz*c,a.z+uz*s+ux*c);
   return [p.x,y,p.z];
@@ -108,6 +108,32 @@ export function pantalanComponents({pier,a,frame,atlasProject}){
   for(const s of posts){
    if(roofTrace.some(q=>q.h<h&&s>=q.start&&s<=q.end&&Math.abs(atSpine(q.knots,s)-c(s))<canopyHalfWidth+.28))continue;
    pergolas.tube([s,paseoFloor(s),c(s)],[s,roof(s),c(s)],.46,pale,3);
+  }
+ }
+ // Reuse the terrestrial visual batch. IMG4474 shows one open orange
+ // hopper and an inclined arm at the seaward side of the footway. The
+ // placement and the envelope come from the already-tested detail; this
+ // coarse view does not add a collision, access, or second machine offshore.
+ if(paseo?.id==='pantalan-paseo'&&paseo.hopperCoordinate?.length===2&&paseo.hopperCoordinate.every(Number.isFinite)){
+  const {s,c}=local(paseo.hopperCoordinate),y=paseoFloor(s)+.05;
+  const orange=color(0xd25b2c),shadow=color(0xb24b25),lip=color(0xd76332);
+  const corners=[[-1,-1],[1,-1],[1,1],[-1,1]],p=(dx,dy,dz)=>[s+dx,y+dy,c+dz];
+  for(let i=0;i<corners.length;i++){
+   const [u,v]=corners[i],[w,z]=corners[(i+1)%corners.length];
+   pergolas.quad(p(u*.92,3.90,v*.92),p(w*.92,3.90,z*.92),p(w*3.25,7,z*3.25),p(u*3.25,7,v*3.25),i%2?orange:shadow);
+  }
+  for(const z of [-2.2,2.2]){
+   pergolas.box(s,y+1.05,c+z,7,.32,.28,shadow);
+   for(const x of [-2.7,2.7]){
+    pergolas.box(s+x,y+2.38,c+z,.20,4.86,.20,orange);
+    pergolas.tube(p(x,4.68,z),p(x*.77,5.55,z*.90),.095,shadow,4);
+   }
+  }
+  const row=(t,h)=>[-.68,.68].map(x=>p(x-.43*t,2.1+2.1*t+h,.4-10.7*t));
+  pergolas.ribbon([0,1].map(t=>[...row(t,-.14),...row(t,-.53).reverse()]),orange);
+  for(const x of [-1,1]) {
+   const q=(t,h)=>row(t,h)[x<0?0:1];
+   pergolas.quad(q(0,.27),q(1,.27),q(1,.38),q(0,.38),lip);
   }
  }
  return [piles.finish(),pergolas.finish()];

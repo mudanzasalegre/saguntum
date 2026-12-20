@@ -133,7 +133,7 @@ export function overviewModels({places,records,area,project,heightAt}){
   }
   deck(1320,1592,1.4,20,5.78,1.5);
   const group=new THREE.Group(),deckMesh=boxes(decks,0xa59789);
-  deckMesh.name='Tableros existentes · reserva';group.add(deckMesh,...pantalanComponents({pier,a,frame,atlasProject}));
+  deckMesh.name='Tableros existentes · reserva';group.add(deckMesh,...pantalanComponents({pier,paseo:records['pantalan-paseo'],a,frame,atlasProject}));
   // Keep the legacy navigation/extents over exactly the former rings;
   // the new pillars and roofs are a visual layer, not a broader exclusion.
   const legacy=pier.preservedSupports.map(support=>{
