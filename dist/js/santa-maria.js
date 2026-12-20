@@ -77,6 +77,7 @@ const MATERIALS={
  vidrioFarol:{color:'#bdc2c0',roughness:.7},
  vidrioInterior:{color:'#ece0c7',roughness:.48,map:'vidrioInterior'},
  panoMediodia:{color:'#a08f7e',roughness:.95},juntaMediodia:{color:'#b4aa99',roughness:.95},
+ vidrioPilar:{color:'#d8d1c4',roughness:.86,transparent:true,opacity:.93},
  stone:{color:'#bdb4a0',roughness:.96,map:'stone'},trim:{color:'#d5cdb8',roughness:.9},
  brick:{color:'#b47461',roughness:.97,map:'brick'},tiles:{color:'#b78d63',roughness:.95,map:'tiles'},
  losetaCapillaClara:{color:'#dbd4c3',roughness:.80},losetaCapillaOscura:{color:'#504c44',roughness:.84},
@@ -282,7 +283,7 @@ class Batch{
     m=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,transparent:!!def.transparent,opacity:def.opacity??1,alphaTest:def.alphaTest??0,vertexColors:true,side:paleGlass||innerGlass?THREE.FrontSide:THREE.DoubleSide,
      ...(paleGlass?{emissive:'#adc6bf',emissiveIntensity:.15}:innerGlass?{emissive:'#f3d9b1',emissiveIntensity:.52,emissiveMap:textures.vidrioInterior}:{})});
    const g=new THREE.BufferGeometry();for(const[name,a,size]of[['position',arr.p,3],['normal',arr.n,3],['uv',arr.u,2],['color',arr.c,3]])g.setAttribute(name,new THREE.Float32BufferAttribute(a,size));g.computeBoundingBox();g.computeBoundingSphere();
-   const mesh=new THREE.Mesh(g,m);mesh.name='Santa María · '+component+' · '+kind;mesh.castShadow=component!=='marca-sagrari-abside'&&kind!=='glass'&&kind!=='orlaAltar'&&kind!=='panoMediodia'&&kind!=='juntaMediodia'&&!innerGlass;mesh.receiveShadow=!innerGlass;
+   const mesh=new THREE.Mesh(g,m);mesh.name='Santa María · '+component+' · '+kind;mesh.castShadow=component!=='marca-sagrari-abside'&&kind!=='glass'&&kind!=='vidrioPilar'&&kind!=='orlaAltar'&&kind!=='panoMediodia'&&kind!=='juntaMediodia'&&!innerGlass;mesh.receiveShadow=!innerGlass;
    mesh.userData={santaMariaFabric:true,component,period,materialKind:kind,baseColor:m.color.clone(),baseMap:m.map,baseEmissiveMap:m.emissiveMap,sourceKeys:['sm-cabrera-1987','sm-zaragoza-2000','sm-turismo'],dimensionStatus:'Approximate visual / plan registration; not a measured elevation'};
    group.add(mesh);materials.push(m);geometries.push(g);
   }
@@ -461,6 +462,40 @@ function traceriedWindow(b,k,{x,y,z,w,h,yaw=0,starPoints=0,mullions=1,glazed=tru
   if(['traceria-abside','cabecera-lateral'].includes(k.split('|')[0]))headWindowGlass(b,k,{x,y,z,w,h,yaw});
   else shapeMesh(b,b.key(k.split('|')[0],k.split('|')[1],'glass'),path(arch(w-.08,h-.08)),x,y+.04,z,.018,yaw);
  }
+}
+// The low lancet beside the southern portal aligns with the Virgen del Pilar
+// chapel in the parish account. The 2019 and 2024 photos show a single light
+// with three horizontal joints, a trefoil and a circled lobed head. Keep the
+// existing wall opening and surround. This is a reading of the stone shapes,
+// not a measured carving or a claim about the pane's material.
+function pilarChapelWindow(b,K,{x,y,z,w,h,yaw}){
+ const rim=K('muro-sur','medieval','trim'),pane=K('muro-sur','medieval','vidrioPilar');
+ ring(b,rim,{x,y,z,w,h,t:.18,d:.20,yaw});
+ shapeMesh(b,pane,path(arch(w-.08,h-.08)),x,y+.04,z,.018,yaw);
+ const lightTop=h-1.42*w;
+ for(const f of [.25,.5,.75]){
+  const [px,pz]=onFace(x,z,yaw,0,.023);
+  b.box(rim,px,y+.08+(lightTop-.08)*f,pz,w-.095,.023,.032,yaw,.61);
+ }
+ const at=(u,v,d=.046)=>{
+  const [px,pz]=onFace(x,z,yaw,u*w,d);return new THREE.Vector3(px,y+v,pz);
+ };
+ // One trefoil shoulder, not two side-by-side lancets.
+ const points=[[-.42,-.01],[-.38,.096],[-.33,.16],[-.25,.182],[-.19,.132],
+  [-.17,.23],[-.097,.293],[0,.333],[.097,.293],[.17,.23],[.19,.132],
+  [.25,.182],[.33,.16],[.38,.096],[.42,-.01]];
+ const profile=new THREE.CatmullRomCurve3(points.map(([u,v])=>at(u,lightTop+v*w)));
+ const band=new THREE.TubeGeometry(profile,44,.023*w,6,false);
+ b.geom(rim,band,ID,.94);band.dispose();
+ // The lobe outline is schematic. No fine rib pattern or iconography is traced.
+ const rose=path(Array.from({length:48},(_,i)=>{
+  const a=i*TAU/48;return[Math.cos(a)*w*.220,Math.sin(a)*w*.220];
+ }));
+ rose.holes.push(path(Array.from({length:48},(_,i)=>{
+  const a=-i*TAU/48,r=w*(.151+.034*Math.cos(4*a));return[Math.cos(a)*r,Math.sin(a)*r];
+ }),THREE.Path));
+ const [cx,cz]=onFace(x,z,yaw,0,.044);
+ shapeMesh(b,rim,rose,cx,y+h-.83*w,cz,.052,yaw,.92);
 }
 function flatSolid(b,k,poly,y,h,tint=1){const shape=path(poly.map(([x,z])=>[x,-z])),g=new THREE.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false,steps:1});g.rotateX(-PI/2);g.translate(0,y,0);b.geom(k,g,ID,tint);g.dispose();}
 // Compare Joanbanjo (2011) and the Wikiloc detail (2025 publication).
@@ -860,7 +895,7 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  portal(b,K,{id:'portada-norte',x:19.86,z:.35,yaw:PI/2,w:3.45,h:4.7,archH:7.45,rings:4});
  portal(b,K,{id:'portada-sur',x:-21.99,z:.35,yaw:-PI/2,w:3.35,h:4.65,archH:7.2,rings:3,finish:'brass'});
  for(const z of[5.55,-5.75,-11.85]){traceriedWindow(b,K('muro-norte','medieval','trim'),{x:19.87,y:4.45,z,w:.92,h:7.1,yaw:PI/2});recordOpening('capilla-norte-'+z,20.4,7,z,PI/2,.6,3,2.1);}
- traceriedWindow(b,K('muro-sur','medieval','trim'),{x:-22.0,y:4.4,z:5.7,w:1.25,h:6.6,yaw:-PI/2});recordOpening('capilla-sur',-22.6,7,5.7,-PI/2,.8,3,2.1);
+ pilarChapelWindow(b,K,{x:-22.0,y:4.4,z:5.7,w:1.25,h:6.6,yaw:-PI/2});recordOpening('capilla-sur',-22.6,7,5.7,-PI/2,.8,3,2.1);
  // Two wall lanterns bracket the Mediodía door, not a row of street lights.
  // Rutas Jaume I views establish the pair. The close 2021 view establishes
  // the tapered glass, iron hood and scrolls, not their measured sizes.
