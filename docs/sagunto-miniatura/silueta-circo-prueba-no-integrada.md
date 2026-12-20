@@ -1,0 +1,7 @@
+# Puerta del Circo: prueba de silueta lejana no incorporada
+
+Se probó una geometría de 60 triángulos para la puerta meridional conservada, no para el circo histórico. Mantiene el anclaje y la rasante estimada del modelo detallado: sus dos remates se alzan unos 1,6–1,9 m sobre los seis puntos próximos a la puerta muestreados en el relieve simplificado. No son mediciones del lugar. El hueco se dejó abierto en la malla, pero queda por debajo de la rasante mientras no se cargue la excavación. [La publicación arqueológica](https://centroarqueologicosaguntino.es/wp-content/uploads/2018/11/5.-Nuevos-apuntes-para-el-estudio-del-circo-romano-de-Sagunto.pdf#page=9) documenta la puerta; no autoriza a subir su base para que destaque.
+
+![Recortes ampliados con cámara idéntica antes y después](silueta-circo-prueba-no-integrada.webp)
+
+A 503 m se distingue el remate de piedra desde el encuadre este, pero no se reconoce la puerta como tal: la proyección vertical del máximo expuesto es de unos 2,7 píxeles CSS. Desde el rumbo opuesto a 411 m, la manzana delante del recinto la oculta. Cuatro sesiones antes/después en WebKit emulado y dos recorridos en plano probaron el regreso a la parada y el cambio de época. El candidato no hacía peticiones en la construcción del registro y se retiraba al entrar en la visita. No se integra: un pequeño bloque claro no mejora la identificación como monumento. Para retomarlo, comparar el tramo intermedio con el recinto sin levantar ninguna ruina por encima de la calle ni adelantar cargas que ralenticen el arranque.
