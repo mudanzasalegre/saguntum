@@ -1,5 +1,27 @@
 # Sincronización de Sites a GitHub
 
+## Giro de pantalla y arranque del Atlas · 20 de diciembre de 2026
+
+[Abrir el Atlas](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) · [Teatro de noche](https://saguntum-atlas-3d.monmode.chatgpt.site/?luz=noche#theatre) · [Horno en el Simulador](https://saguntum-atlas-3d.monmode.chatgpt.site/?luz=noche#simulador/horno) · [Guía de la iluminación](edificios/noche/README.md) · [Pruebas de rendimiento](edificios/arranque.md)
+
+Al volver de horizontal a vertical, el lienzo 3D del Atlas y del Simulador recupera el tamaño de la pantalla. Los controles del mapa conservan su espacio en móviles pequeños. Se mantienen los entornos y la iluminación de la versión 82.
+
+En la comparación de Sagunto, Puerto y Costa en tres tamaños de pantalla coincidieron las mallas, las matrices de posición y los atributos e índices. Se repitieron 335 comprobaciones locales en Chromium, incluidas las 37 visitas en cada visor y los acercamientos libres de ordenador y móvil. La batería de pruebas de [GitHub Actions](https://github.com/mudanzasalegre/saguntum/actions/runs/50615398623) pasó con el árbol de aplicación indicado abajo.
+
+Se verificaron los 3.030 archivos de la aplicación en el paquete. El único adicional corresponde a la configuración del alojamiento. En producción se comprobaron 211 archivos, incluidos los 17 nuevos o modificados. Los bytes de 210 coincidieron exactamente. El HTML de entrada también coincidió al retirar el script inyectado por Sites.
+
+En la URL pública pasaron las 43 vistas del Atlas en escritorio, la primera parada de las 37 visitas del Simulador en el perfil móvil y 13 comprobaciones de WebKit en tableta. Al girar de 820 × 1180 a 1180 × 820 y volver se conservaron la ruta, la iluminación nocturna y los botones de los dos visores. El cambio de noche a día se midió sobre el dibujo de la ciudad.
+
+| Registro | Valor |
+| --- | --- |
+| Versión de Sites | 83 · `appgprj_6afeb5aaef8c8191b0062318fb3a24f1~appgver_a7bea1593e008191816d68121c3a66e6` |
+| Despliegue | `appgdep_6b27b2ef8570819181ab22100237ce1a` · `succeeded` |
+| Fuente de Sites | `2a3a7ce307d290b62f7146eab608c89551330d4b` |
+| Aplicación probada | [bfee4b9](https://github.com/mudanzasalegre/saguntum/commit/bfee4b950f1114d032f69d13f00f1e72bb2d26c5) |
+| Árbol de `dist/` | `725ca92cd7f5053a0be318ecdbf543a6e702c311` |
+| Inventario de la aplicación | 3.030 archivos · 264.783.348 bytes · SHA-256 `bed153e0623403233ee5e11bf973ad057b4c1ecfda2ddb43432c59d956a7a788` |
+| Paquete de Sites, incluida la configuración | 3.031 archivos · 267.120.640 bytes · `sha256:80db49688c9d566562242d2ac38276ef0ead91d2bb8f1f38d4f25b469105c0cd` |
+
 ## Noche en el Atlas y el Simulador · 20 de diciembre de 2026
 
 [Abrir el Atlas](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) · [Teatro de noche](https://saguntum-atlas-3d.monmode.chatgpt.site/?luz=noche#theatre) · [Simulador en el Horno](https://saguntum-atlas-3d.monmode.chatgpt.site/?luz=noche#simulador/horno) · [Guía de la iluminación](edificios/noche/README.md) · [Pruebas de rendimiento](edificios/arranque.md)

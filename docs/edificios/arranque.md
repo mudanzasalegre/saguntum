@@ -113,3 +113,15 @@ Para aislar el tiempo de cálculo se alternaron diez aperturas en dos servidores
 | Relieve y montaje optimizados | 14,948 · 15,859 · 15,828 · 15,650 · 15,955 | 15,828 s | 2.073 MB |
 
 ¹ Mediana redondeada al MB, según `performance.memory.usedJSHeapSize` en la prueba de Chromium. Excluye la memoria propia de la GPU. El ahorro local de 1,122 s (6,6 %) corresponde a esta comparación controlada.
+
+### Versión 83 publicada en Sites
+
+Se volvieron a ejecutar las quince aperturas desde el dominio público una vez terminadas las pruebas de navegación. El criterio de escena lista y el equipo son los mismos. El móvil y la tableta son perfiles táctiles de navegador.
+
+| Perfil | Cinco aperturas, en segundos | Mediana | Solicitudes | Triángulos |
+| --- | --- | ---: | ---: | ---: |
+| 390 × 844 | 8,418 · 8,853 · 8,876 · 8,653 · 8,783 | 8,783 s | 183 | 1.878.447 |
+| 1024 × 768 | 17,515 · 16,673 · 16,808 · 16,956 · 16,526 | 16,808 s | 284 | 5.654.900 |
+| 1440 × 900 | 18,015 · 18,752 · 17,964 · 17,318 · 16,545 | 17,964 s | 284 | 5.703.186 |
+
+Se conservó el número de triángulos de la versión 82 en los tres tamaños. En las quince cargas se abrió la escena 3D sin errores ni solicitudes del fichero de alumbrado. El móvil tardó 0,852 s más que en la versión 82 y 2,409 s menos que en la 81. En escritorio se midieron 10,055 s menos que en la versión 82. Solo la prueba local con versiones alternas permite estimar por separado el ahorro de cálculo.
