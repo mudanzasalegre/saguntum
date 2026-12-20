@@ -107,6 +107,20 @@ with sync_playwright() as pw:
                 (!b||territoryStatus.illumination?.ready&&territoryStatus.illumination.receivers>0)""",night,130000)
         bars='.view-toolbar button'
         tools='.sim-tools button:not([hidden])'
+        def rotate(label,sel,ready):
+            global w,h
+            if not touch or max(w,h)>1180: return
+            route=page.url
+            for suffix in ['giro','regreso']:
+                w,h=h,w
+                page.set_viewport_size(dict(width=w,height=h))
+                until('size=>innerWidth===size[0]&&innerHeight===size[1]',[w,h])
+                ready()
+                page.wait_for_timeout(450)
+                assert page.url==route,(route,page.url)
+                canvas=page.locator('#world canvas, #sim-world canvas').first.bounding_box()
+                assert canvas and abs(canvas['width']-w)<1 and abs(canvas['height']-h)<1,(canvas,w,h)
+                checkpoint(label+'-'+suffix,sel,True)
         try:
             t=time.monotonic()
             page.goto(base+'#atlas',wait_until='domcontentloaded',timeout=65000)
@@ -118,6 +132,20 @@ with sync_playwright() as pw:
             atlas()
             page.wait_for_timeout(550)
             checkpoint('noche',bars,True,capture=True)
+            if w<360:
+                # The region names must fit and the camera controls must not
+                # obscure the place buttons even when space is scarce.
+                overlap=page.evaluate("""()=>{
+                    const r=document.querySelector('.right-tools').getBoundingClientRect();
+                    const bad=[...document.querySelectorAll('.hotspot')].filter(el=>{
+                        const b=el.getBoundingClientRect();
+                        return b.width && b.bottom>r.top && b.top<r.bottom && b.right>r.left && b.left<r.right;
+                    });
+                    return bad.concat([...document.querySelectorAll('.region-switch button')].filter(el=>
+                      el.scrollWidth>el.clientWidth+1)).map(el=>el.id||el.textContent);
+                }""")
+                assert not overlap,overlap
+            rotate('atlas',bars,atlas)
             assert len(downloads)==1,downloads
             go('#light-day')
             atlas('day')
@@ -150,6 +178,7 @@ with sync_playwright() as pw:
             assert urlparse(page.url).fragment=='simulador/glorieta',page.url
             page.wait_for_timeout(500)
             checkpoint('sim',tools,True,capture=True)
+            rotate('sim',tools,sim)
             if gpu: assert data['sim']['backend']=='webgpu',data['sim'].get('backend')
             # The four point lights in the Glorieta must fit on both renderers.
             # Changing the number of slots would rebuild every material.

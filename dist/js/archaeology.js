@@ -54,7 +54,7 @@ export function createArchaeology(options){
     const select=visit.selectFocus,reading=visit.setReadingMode,ground=visit.bindGround;
     visit.selectFocus=id=>{const result=select?.(id);context.selectFocus?.(id);return result;};
     visit.setReadingMode=mode=>{const result=reading?.(mode);context.setReadingMode?.(mode);return result;};
-    visit.bindGround=heightAt=>{context.bindGround?.(heightAt);Object.assign(visit.focuses,context.focuses||{});syncLabels();ground?.(heightAt);return site.group;};
+    visit.bindGround=heightAt=>{context.bindGround?.(heightAt);Object.assign(visit.focuses,context.focuses||{});syncLabels();ground?.(heightAt);if(options.waitForGround&&context.bounds)visit.bounds.union(context.bounds);return site.group;};
     visit.stats.context=context.stats;visit.stats.stops=Object.keys(visit.focuses).length;
    }
    site.group.userData.context=context;if(id==='circo'&&site.historicalMask)site.historicalMask.includeSiteContext=true;

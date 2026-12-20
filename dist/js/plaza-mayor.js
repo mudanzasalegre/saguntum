@@ -1,3 +1,4 @@
+import {HeritageBatch} from './heritage-batch.js';
 import * as THREE from 'three';
 
 // Conserved Plaça Major. Footprints are OSM / Catastro; the municipal PEP
@@ -91,13 +92,12 @@ class Batch{
  constructor(){this.parts=new Map();this.boxGeo=new THREE.BoxGeometry(1,1,1).toNonIndexed();}
  key(c,period='mixed',kind='stone'){return[c,period,kind].join('|');}
  geom(key,geo,m=ID,tint=1){
-  const g=geo.index?geo.toNonIndexed():geo;if(!g.attributes.normal)g.computeVertexNormals();let a=this.parts.get(key);if(!a){a={p:[],n:[],u:[],c:[]};this.parts.set(key,a);}
-  const p=g.attributes.position,n=g.attributes.normal,v=new THREE.Vector3(),nv=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(m),kind=key.split('|')[2];
-  for(let i=0;i<p.count;i++){
-   v.fromBufferAttribute(p,i).applyMatrix4(m);nv.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();a.p.push(v.x,v.y,v.z);a.n.push(nv.x,nv.y,nv.z);
-   const ax=Math.abs(nv.x),ay=Math.abs(nv.y),az=Math.abs(nv.z),scale=kind==='tiles'?2.8:kind==='wood'||kind==='darkWood'||kind==='honeyWood'?1.4:kind==='paving'?2.6:4;
-   a.u.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/scale,(ay>ax&&ay>az?v.z:v.y)/scale);a.c.push(tint,tint,tint);
-  }if(g!==geo)g.dispose();
+  let part=this.parts.get(key);
+  if(!part){
+   const kind=key.split('|')[2],scale=kind==='tiles'?2.8:kind==='wood'||kind==='darkWood'||kind==='honeyWood'?1.4:kind==='paving'?2.6:4;
+   this.parts.set(key,part=new HeritageBatch(scale));
+  }
+  part.append(geo,m,tint);
  }
  box(k,x,y,z,w,h,d,yaw=0,tint=1){if(w<=0||h<=0||d<=0)return;this.geom(k,this.boxGeo,new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromAxisAngle(UP,yaw),new THREE.Vector3(w,h,d)),tint);}
  raw(k,p,tint=1){if(!p.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geom(k,g,ID,tint);g.dispose();}
@@ -106,7 +106,7 @@ class Batch{
  finish(group,resources,textures){
   for(const[key,a]of this.parts){const[component,period,kind]=key.split('|'),portalStone=component==='almudin-portada'&&(kind==='stone'||kind==='trim'),
    def=portalStone?{color:kind==='trim'?'#b9a58d':'#ac9b86',roughness:.98,map:'portalStone'}:DEFS[kind],m=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,vertexColors:true,side:THREE.DoubleSide});
-   const g=new THREE.BufferGeometry();for(const[n,arr,size]of[['position',a.p,3],['normal',a.n,3],['uv',a.u,2],['color',a.c,3]])g.setAttribute(n,new THREE.Float32BufferAttribute(arr,size));g.computeBoundingBox();g.computeBoundingSphere();
+   const g=a.geometry();
    const mesh=new THREE.Mesh(g,m);mesh.name=`Plaça Major · ${component} · ${kind}`;mesh.castShadow=kind!=='glass';mesh.receiveShadow=true;mesh.userData={plazaMayorFabric:true,component,period,materialKind:kind,baseColor:m.color.clone(),baseMap:m.map,sourceKeys:['pm-pep','pm-rutas'],dimensionStatus:'Visual estimate registered to OSM / Catastro; not a measured survey'};
    group.add(mesh);resources.materials.push(m);resources.geometries.push(g);
   }this.boxGeo.dispose();

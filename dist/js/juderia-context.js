@@ -439,8 +439,16 @@ export function createJuderiaContext({data={},landmarks={},project=projectDefaul
     const columns=Math.max(1,Math.min(8,Math.floor(length/3.25))),floors=Math.min(5,Math.max(1,Math.floor((eave-Math.min(...groundSamples))/3.05)));
     quarters.plan({b,row:r,mx,mz,nx,nz,length,seed:seed+31*i,eave,floors,columns});
    }
-   const distance=(x,z)=>Math.min(...rings.flatMap(ring=>ring.map((a,i)=>segmentDistance(x,z,a,ring[(i+1)%ring.length]).distance)));
-   for(const triangle of triangles(p,holes))subdivide(...triangle,(a,c,d)=>{const yy=q=>(roof?roof.heightAt(q):baseEave+Math.min(roofRise,distance(q.x,q.z)*.38))+.035;b.triangle(roof?.kind||(roofRise?'tile':'plaster'),[a.x,yy(a),a.z],[c.x,yy(c),c.z],[d.x,yy(d),d.z],roof?.color||(roofRise?roofColor:scaleColor(roofColor,1.05)));},roof||roofRise?2.3:7);
+   const yy=q=>{
+    if(roof)return roof.heightAt(q)+.035;
+    if(!roofRise)return baseEave+.035;
+    // A pitched roof has no holes. Stop at the first edge hit and avoid
+    // building a temporary list of distances for each subdivided vertex.
+    let d=Infinity;
+    for(let i=0;i<p.length&&d>0;i++)d=Math.min(d,segmentDistance(q.x,q.z,p[i],p[(i+1)%p.length]).distance);
+    return baseEave+Math.min(roofRise,d*.38)+.035;
+   };
+   for(const triangle of triangles(p,holes))subdivide(...triangle,(a,c,d)=>{b.triangle(roof?.kind||(roofRise?'tile':'plaster'),[a.x,yy(a),a.z],[c.x,yy(c),c.z],[d.x,yy(d),d.z],roof?.color||(roofRise?roofColor:scaleColor(roofColor,1.05)));},roof||roofRise?2.3:7);
    if(!roof&&!roofRise&&area>25)for(let i=0;i<p.length;i++){const a=p[i],c=p[(i+1)%p.length],eave=baseEave;b.quad('plaster',[a.x,eave,a.z],[c.x,eave,c.z],[c.x,eave+.22,c.z],[a.x,eave+.22,a.z],scaleColor(facade,.95));}
    qa.buildings.push({id:r.id,parentId:r.parentId,method:magdalena?'relative municipal elevation':method,heightM:h,referenceBaseM:reference,roofSourceM:sourceRoof,roofDisplayM:roofTop,roofCorrectionM:roofTop-sourceRoof,courtyardCount:holes.length,areaM2:area});
   }

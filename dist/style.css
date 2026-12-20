@@ -397,6 +397,10 @@ body #excavation-opening label, body .archaeology-options label, body .marine-op
   .catalog-item small { font-size: 13px; }
   .region-switch { min-width: 0; }
   body .region-switch button { font-size: 14px; padding: 5px; min-height: 44px; }
+  @media(max-width:359px) {
+    body .region-switch { gap:1px; }
+    body .region-switch button { flex:1 1 auto; min-width:0; font-size:13px; padding-inline:2px; }
+  }
   .monument-list { background: var(--atlas-glass); }
   .tour-panel { top: 128px; }
   .tour-panel p { font-size: 16px; }

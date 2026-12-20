@@ -53,7 +53,10 @@ function refineTerrainCells({areas,xs,zs,vertices,positions,indices,eligible,add
   const max=splits.get(c.area)||[1,1];
   splits.set(c.area,[Math.max(max[0],c.nx),Math.max(max[1],c.nz)]);
  }
- const replacements=new Map(),mix=(a,b,t)=>a+(b-a)*t;
+ // Marked cells retain row-major insertion order and never overlap.
+ // Copy untouched triangles in runs instead of searching once per index.
+ const refined=[],mix=(a,b,t)=>a+(b-a)*t;
+ let next=0;
  for(const [key,{offset,area}] of marked){
   const [nx,nz]=splits.get(area),w=nx+1;
   const row=Math.floor(key/width),col=key%width;
@@ -80,15 +83,11 @@ function refineTerrainCells({areas,xs,zs,vertices,positions,indices,eligible,add
   for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){
    const k=j*w+i;sub.push(grid[k],grid[k+w],grid[k+w+1],grid[k],grid[k+w+1],grid[k+1]);
   }
-  replacements.set(offset,sub);
+  for(;next<offset;next++)refined.push(indices[next]);
+  refined.push(...sub);next=offset+6;
  }
  if(!detail.size||queryOnly)return {detail,indices};
- const refined=[];
- for(let i=0;i<indices.length;){
-  const sub=replacements.get(i);
-  if(sub){refined.push(...sub);i+=6;}
-  else refined.push(indices[i++]);
- }
+ for(;next<indices.length;next++)refined.push(indices[next]);
  return {detail,indices:refined};
 }
 
@@ -119,6 +118,7 @@ export function buildTerrainGeometry(data,sample,patches=[],options={}){
  // buffers for UVs, normals or triangles.
  const queryOnly=!!options.queryOnly;
  const corners=new Int32Array(gridVertices.length).fill(-1);
+ const rawCorners=options.keepSourceHeights?new Float64Array(gridVertices.length):null;
  const horizontal=xs.map(x=>((x-s.cx)/s.rx)**2),vertical=zs.map(z=>((z-s.cz)/s.rz)**2);
  // A triangle spanning a foundation edge can interpolate above its flat floor
  // even when all sample queries honor that floor. Lower only the shared vertices
@@ -179,7 +179,9 @@ export function buildTerrainGeometry(data,sample,patches=[],options={}){
   if(corners[key]!==-1)return corners[key];
   const x=xs[col],z=zs[row];
   if(horizontal[col]+vertical[row]>=rim)return corners[key]=add({x,z});
-  return corners[key]=put(x,z,sample(x,z));
+  const height=options.cornerHeight?options.cornerHeight(key,x,z):sample(x,z);
+  if(rawCorners)rawCorners[key]=height;
+  return corners[key]=put(x,z,height);
  }
  function writeCell(row,col,a,b,c,d){
   const i=row*xs.length+col,cell=i-row;
@@ -220,7 +222,7 @@ export function buildTerrainGeometry(data,sample,patches=[],options={}){
    for(let i=1;i<id.length-1;i++)if(id[0]!==id[i]&&id[i]!==id[i+1]&&id[0]!==id[i+1])indices.push(id[0],id[i],id[i+1]);
  }
  const refined=refineTerrainCells({areas,xs,zs,vertices:gridVertices,positions,indices,eligible,add,sample,queryOnly});
- if(queryOnly)return {meshHeightAt:createMeshHeightSampler(Float32Array.from(xs),Float32Array.from(zs),gridVertices,Float32Array.from(positions),sample,refined.detail)};
+ if(queryOnly)return {rawCorners,meshHeightAt:createMeshHeightSampler(Float32Array.from(xs),Float32Array.from(zs),gridVertices,Float32Array.from(positions),sample,refined.detail)};
  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));geo.setIndex(refined.indices);geo.computeVertexNormals();geo.computeBoundingSphere();
  const border=[...new Map(edge.map(p=>[`${p.x.toFixed(4)},${p.z.toFixed(4)}`,p])).values()].map(p=>({...p,y:positions[cache.get(`${p.x.toFixed(4)},${p.z.toFixed(4)}`)*3+1]})).sort((a,b)=>Math.atan2(a.z-s.cz,a.x-s.cx)-Math.atan2(b.z-s.cz,b.x-s.cx));
  let adjustedVertices=0,maximumLowering=0;for(let i=0;i<originalHeights.length;i++){const lowering=originalHeights[i]-positions[i*3+1];if(lowering>1e-8){adjustedVertices++;maximumLowering=Math.max(maximumLowering,lowering);}}
@@ -244,9 +246,14 @@ export async function createTerrain({data,heightAt,surfaceHeight,renderer,patche
   }
  }
  // A geographic crop as a sculpted landscape. Elliptical border is presentation only.
- const architecture=buildTerrainGeometry(data,sample,patches,{...meshOptions,shape,queryOnly:!!localSurface});
+ // Both grids have the same axes and outline. Save the original doubles
+ // before applying foundation caps. Only reuse them on the regular grid,
+ // never at a clipped boundary, a subdivision or on the final overlay.
+ const architecture=buildTerrainGeometry(data,sample,patches,{...meshOptions,shape,queryOnly:!!localSurface,keepSourceHeights:!!localSurface});
  const localOptions=localSurface?{...meshOptions,shape,localDetail:[localSurface.detail,...(meshOptions.localDetail||[])],queryOnly:!!localSurface.overlay}:null;
- const local=localSurface?buildTerrainGeometry(data,(x,z)=>localSurface.grade(x,z,sample(x,z)),patches,localOptions):architecture;
+ const local=localSurface?buildTerrainGeometry(data,(x,z)=>localSurface.grade(x,z,sample(x,z)),patches,
+   {...localOptions,cornerHeight:(key,x,z)=>localSurface.grade(x,z,architecture.rawCorners[key])}):architecture;
+ if(localSurface)architecture.rawCorners=null;
  // Resume from the existing fine triangulation, not from raw altitudes.
  // Adding a detail area can otherwise resample the unmodified track nearby.
  const overlay=localSurface?.overlay;

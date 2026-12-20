@@ -80,7 +80,12 @@ try{
   const response=await route.fetch();
   await route.fulfill({response,body:await response.text()+hook});
  });
- await page.goto(base+'#'+(wanted[0]==='sagunto'?'atlas':wanted[0]),{waitUntil:'domcontentloaded',timeout:120000});
+ // The camera hook above uses the original module bindings. Sites and
+ // ?modules=packed would otherwise skip it and wait for an absent handle.
+ const start=new URL(base);
+ start.searchParams.set('modules','source');
+ start.hash=wanted[0]==='sagunto'?'atlas':wanted[0];
+ await page.goto(start.href,{waitUntil:'domcontentloaded',timeout:120000});
  await page.addStyleTag({content:`
  body div:not(:has(canvas)), #map-card,body::after,body::before,main::after,main::before{display:none!important}
  body *:not(:has(canvas)):not(canvas){visibility:hidden!important}

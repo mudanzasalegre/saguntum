@@ -955,7 +955,9 @@ function toggleNearView(name=selected){if(!ready)return;refectorioDetail=false;i
  return;
  }closeView=!closeView;$('close-view').textContent=closeView?'Vista del conjunto':'Vista cercana';$('close-view').setAttribute('aria-pressed',String(closeView));castlePanel();fly(name);updateStatus();}
 function zoom(factor){if(!controls)return;framedSector=null;animation=null;const d=camera.position.clone().sub(controls.target),len=Math.max(controls.minDistance,Math.min(controls.maxDistance,d.length()*factor));camera.position.copy(controls.target).add(d.setLength(len));controls.update();}
-function resize(){trimRegionCache();if(renderer){const w=innerWidth,h=innerHeight;resolution?.resize();renderer.setSize(w,h);camera.aspect=w/h;const frame=(guidedVisit()||editorialVisibility?.collapsed)?castleFrame(w,h):null,offset=frame?frame.offsetX:mobile()?0:tourStep>=0?0:-Math.min(180,w*.12),vertical=frame?frame.offsetY:mobile()?-h*(selected==='overview'?.06:byId[selected]?.landscape?.112:(byId[selected]?.archaeological||byId[selected]?.industrial||byId[selected]?.coastal)?.21:.12):0;camera.setViewOffset(w,h,sectorView?0:offset,sectorView?(sectorView.id==='agermanats'&&!sectorView.aerial?0:w<=720?-h*.092:-22):vertical,w,h);camera.updateProjectionMatrix();}if(fallbackCanvas)refreshMap();redrawDialogMap?.();}
+// CSS owns the canvas box. A landscape width written inline can enlarge
+// the mobile viewport again when the device returns to portrait.
+function resize(){trimRegionCache();if(renderer){const w=document.documentElement.clientWidth||innerWidth,h=document.documentElement.clientHeight||innerHeight;resolution?.resize();renderer.setSize(w,h,false);camera.aspect=w/h;const frame=(guidedVisit()||editorialVisibility?.collapsed)?castleFrame(w,h):null,offset=frame?frame.offsetX:mobile()?0:tourStep>=0?0:-Math.min(180,w*.12),vertical=frame?frame.offsetY:mobile()?-h*(selected==='overview'?.06:byId[selected]?.landscape?.112:(byId[selected]?.archaeological||byId[selected]?.industrial||byId[selected]?.coastal)?.21:.12):0;camera.setViewOffset(w,h,sectorView?0:offset,sectorView?(sectorView.id==='agermanats'&&!sectorView.aerial?0:w<=720?-h*.092:-22):vertical,w,h);camera.updateProjectionMatrix();}if(fallbackCanvas)refreshMap();redrawDialogMap?.();}
 function setupUI(){
  sectorUI=sectorBrowser({
    region:()=>atlasHome?null:activeRegion,
@@ -996,22 +998,24 @@ function setupUI(){
 }
 const marker=new THREE.Vector3();
 function updateMarkers(){const occupied=[];
- const v=guidedVisit(),compactPins=!!v||camera.position.distanceTo(controls.target)<350;
+ const v=guidedVisit(),compactPins=!!v||innerWidth<360||camera.position.distanceTo(controls.target)<350;
  $('hotspots').classList.toggle('compact-pins',compactPins);
  function positionPin(el,x,y){
   el.style.left=x+'px';el.style.top=y+'px';
   if(compactPins)el.classList.toggle('pin-left',x>innerWidth/2);
  }
- let markerTop=360,markerBottom=innerHeight-170;
+ let markerTop=360,markerBottom=innerHeight-170,tools;
  if(phoneDetail&&!byId[selected]){
   const editor=$('editorial').getBoundingClientRect(),intro=$('intro-content').getBoundingClientRect();
   markerTop=Math.max(100,Math.min(editor.bottom,intro.bottom)+39);
   markerBottom=document.querySelector('.view-toolbar').getBoundingClientRect().top-10;
+  tools=document.querySelector('.right-tools').getBoundingClientRect();
  }
  const priority=['glorieta','marjal-moros','dunas-almarda','rio-palancia','pantalan-paseo','pantalan-maritimo','grau-vell','puerto-antiguo','horno','talleres','gerencia','sanatorio','barrio-obrero','museo-industrial','casino','begona','economato','castle','theatre','portic','circo','forum-plaza','domus','necropolis','santa-maria','calvario','salvador','plaza-mayor','sangre','museo','juderia','berenguer','diana'];
  for(const id of [...priority,...registeredScenes.ids()]){const el=$(`spot-${id}`),pt=points[id];if(!el)continue;if(!pt){el.style.display='none';continue;}marker.copy(pt);marker.y+=id==='castle'?25:id==='theatre'?18:8;marker.project(camera);const x=(marker.x*.5+.5)*innerWidth,y=(-marker.y*.5+.5)*innerHeight,width=compactPins?44:byId[id].short.length*6.5+55;
  let show=!v&&showLabels&&document.querySelector('[data-layer=monuments]').checked&&regionOf(byId[id])===activeRegion&&marker.z>-1&&marker.z<1&&x>width/2+10&&x<innerWidth-width/2-30&&y>115&&y<innerHeight-(mobile()?170:190)&&id!==selected;
  if(!mobile()&&tourStep<0&&x-width/2<390)show=false;if(mobile()&&tourStep<0&&(y<markerTop||y>markerBottom))show=false;
+ if(tools?.width&&x+width/2>tools.left-10&&y>tools.top&&y-48<tools.bottom)show=false;
  if(occupied.some(r=>Math.abs(r.x-x)<(r.w+width)/2+8&&Math.abs(r.y-y)<55))show=false;
  el.style.display=show?'flex':'none';if(show){positionPin(el,x,y);occupied.push({x,y,w:width});}
  }
@@ -1189,7 +1193,7 @@ async function buildRegion(region,ids,place){
  $('loading-status').textContent='Modelando el patrimonio del casco histórico…';await pause();
  monuments=createMonuments({include,heightAt:rawHeight,project,data:geo,castleVisit:castleData,theatreVisit:theatreData,deferCastle:true});addToRegion(monuments.group);
  sacred=createSacredHeritage({include,waitForGround:true,heightAt:rawHeight,project,landmarks,data:geo,santaMariaVisit:churchData,santaMariaContext:churchContextData,plazaContext:plazaContextData,calvarioVisit:calvarioData,calvarioContext:calvarioContextData,berenguerContext:berenguerContextData,sangreVisit:sangreData,sangreContext:sangreContextData,salvadorVisit:salvadorData,salvadorContext:salvadorContextData});addToRegion(sacred.group);await pause();civic=createCivicHeritage({include,waitForGround:true,heightAt:rawHeight,project,landmarks,data:geo,plazaVisit:plazaData,plazaContext:plazaContextData,santaMariaContext:churchContextData,juderiaVisit:juderiaData,juderiaContext:juderiaContextData,berenguerVisit:berenguerData,berenguerContext:berenguerContextData,museoVisit:museoData,museoContext:museoContextData});addToRegion(civic.group);await pause();
- archaeology=createArchaeology({include,heightAt:rawHeight,project,records:archaeologyRecords,data:geo,dianaSite:civic.dianaSite,porticVisit:porticData,porticContext:porticContextData,domusVisit:domusData,domusContext:domusContextData,circoVisit:circoData,circoContext:circoContextData,forumPlazaVisit:forumPlazaData,forumPlazaContext:forumPlazaContextData,necropolisVisit:necropolisData,necropolisContext:necropolisContextData});addToRegion(archaeology.group);
+ archaeology=createArchaeology({include,waitForGround:true,heightAt:rawHeight,project,records:archaeologyRecords,data:geo,dianaSite:civic.dianaSite,porticVisit:porticData,porticContext:porticContextData,domusVisit:domusData,domusContext:domusContextData,circoVisit:circoData,circoContext:circoContextData,forumPlazaVisit:forumPlazaData,forumPlazaContext:forumPlazaContextData,necropolisVisit:necropolisData,necropolisContext:necropolisContextData});addToRegion(archaeology.group);
  Object.assign(points,monuments.points,sacred.points,civic.points,archaeology.points);Object.assign(views,sacred.views,civic.views,archaeology.views);
  if(include('glorieta')){
  const {createGlorieta}=await import('./glorieta.js');

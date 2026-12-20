@@ -1001,8 +1001,10 @@ export async function openSimulator({atlasMode=false}={}){
   function resize(){
     autoResizePending=false;
     if(!renderer)return;
-    renderer.setPixelRatio(pixelRatioFor(tier,pixelScale,mobile));renderer.setSize(innerWidth,innerHeight);
-    camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+    // Match the layout viewport and leave the canvas CSS responsive on rotation.
+    const w=document.documentElement.clientWidth||innerWidth,h=document.documentElement.clientHeight||innerHeight;
+    renderer.setPixelRatio(pixelRatioFor(tier,pixelScale,mobile));renderer.setSize(w,h,false);
+    camera.aspect=w/h;camera.updateProjectionMatrix();
   }
   document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{nav.setMode(b.dataset.mode);renderer.domElement.focus({preventScroll:true});});
   document.querySelectorAll('[data-flag]').forEach(b=>b.onchange=()=>{flags[b.dataset.flag]=b.checked;applyFlags();});

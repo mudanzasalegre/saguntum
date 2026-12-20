@@ -64,7 +64,7 @@ export function createCivicHeritage({include=()=>true,waitForGround=false,height
       for(const v of context.excludedBuildingIds||[])excludedBuildingIds.add(String(v));for(const v of context.excludedRoadIds||[])excludedRoadIds.add(String(v));
     }
     if(id==='berenguer'){
-      const context=createBerenguerContext({data,landmarks:records,project,heightAt,visitData:berenguerVisit||data.berenguerVisit,contextData:selectedBerenguerContext}),visit=model.group.userData.visit;
+      const context=createBerenguerContext({waitForGround,data,landmarks:records,project,heightAt,visitData:berenguerVisit||data.berenguerVisit,contextData:selectedBerenguerContext}),visit=model.group.userData.visit;
       model.group.add(context.group);model.group.updateMatrixWorld(true);
       Object.assign(visit.focuses,context.focuses);visit.bounds.union(context.bounds);visit.plan.components.push(...context.plan.components);visit.plan.contextOutline=context.plan.outline;
       const documentaryStops=new Map((berenguerVisit||data.berenguerVisit)?.stops?.map(s=>[s.id,s])||[]);
@@ -73,14 +73,14 @@ export function createCivicHeritage({include=()=>true,waitForGround=false,height
       const select=visit.selectFocus,reading=visit.setReadingMode,ground=visit.bindGround;
       visit.selectFocus=id=>{const selected=select(id);context.selectFocus(id);return selected;};
       visit.setReadingMode=mode=>{const result=reading(mode);context.setReadingMode(mode);return result;};
-      visit.bindGround=finalHeightAt=>{context.bindGround(finalHeightAt);Object.assign(visit.focuses,context.focuses);syncLabels();ground?.(finalHeightAt);return model.group;};
+      visit.bindGround=finalHeightAt=>{context.bindGround(finalHeightAt);Object.assign(visit.focuses,context.focuses);syncLabels();ground?.(finalHeightAt);if(waitForGround){visit.bounds.union(context.bounds);measure();}return model.group;};
       visit.qa.context=context.qa;visit.stats.context=context.stats;visit.stats.stops=Object.keys(visit.focuses).length;
       model.group.userData.context=context;dianaSite=model.dianaSite;
       patches.push(...context.patches);exclusions.push(...context.exclusions);
       for(const v of context.excludedBuildingIds||[])excludedBuildingIds.add(String(v));for(const v of context.excludedRoadIds||[])excludedRoadIds.add(String(v));
     }
     if(id==='museo'){
-      const context=createMuseoContext({data,landmarks:records,project,heightAt,visitData:museoVisit||data.museoVisit,contextData:museoContext||data.museoContext||{}}),visit=model.group.userData.visit;
+      const context=createMuseoContext({waitForGround,data,landmarks:records,project,heightAt,visitData:museoVisit||data.museoVisit,contextData:museoContext||data.museoContext||{}}),visit=model.group.userData.visit;
       model.group.updateMatrixWorld(true);model.group.attach(context.group);model.group.updateMatrixWorld(true);
       if(context.vegetation)model.group.userData.vegetation=context.vegetation;
       Object.assign(visit.focuses,context.focuses);visit.bounds.union(context.bounds);visit.plan.components.push(...context.plan.components);visit.plan.contextOutline=context.plan.outline;
@@ -90,7 +90,7 @@ export function createCivicHeritage({include=()=>true,waitForGround=false,height
       const select=visit.selectFocus,reading=visit.setReadingMode,ground=visit.bindGround;
       visit.selectFocus=id=>{const chosen=select(id);context.selectFocus(id);return chosen;};
       visit.setReadingMode=mode=>{const value=reading(mode);context.setReadingMode(mode);return value;};
-      visit.bindGround=finalHeightAt=>{context.bindGround(finalHeightAt);Object.assign(visit.focuses,context.focuses);syncLabels();ground?.(finalHeightAt);return model.group;};
+      visit.bindGround=finalHeightAt=>{context.bindGround(finalHeightAt);Object.assign(visit.focuses,context.focuses);syncLabels();ground?.(finalHeightAt);if(waitForGround){visit.bounds.union(context.bounds);measure();}return model.group;};
       visit.qa.context=context.qa;visit.stats.context=context.stats;visit.stats.stops=Object.keys(visit.focuses).length;model.group.userData.context=context;
       // The nearby arch remains a single physical object owned by the Judería.
       visit.sharedSites={juderia:sites.juderia};
@@ -112,7 +112,7 @@ export function createCivicHeritage({include=()=>true,waitForGround=false,height
       });
       stats[id]={triangles,meshes,footprints:model.exclusions.length};
     }
-    if(!waitForGround||!(id==='plaza-mayor'||id==='juderia'))measure();
+    if(!waitForGround)measure();
   }
   group.userData.ownedResources={materials:[],textures:[],geometries:[]};
   return{group,sites,points,exclusions,patches,views,roofs,stats,dianaSite,excludedBuildingIds:[...excludedBuildingIds],excludedRoadIds:[...excludedRoadIds]};

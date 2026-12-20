@@ -1,3 +1,4 @@
+import {HeritageBatch} from './heritage-batch.js';
 import * as THREE from 'three';
 import {buildEntrance,entranceFrame,entranceFinishes,entranceTextures} from './calvario-entrada.js';
 
@@ -19,12 +20,19 @@ function texture(type){const c=document.createElement('canvas');c.width=c.height
 class Batch{
  constructor(){this.parts=new Map();this.boxGeo=new THREE.BoxGeometry(1,1,1).toNonIndexed();}
  key(component,period,kind){return[component,period,kind].join('|');}
- geom(key,geo,m=ID,tint=1){const g=geo.index?geo.toNonIndexed():geo;if(!g.attributes.normal)g.computeVertexNormals();let a=this.parts.get(key);if(!a){a={p:[],n:[],u:[],c:[]};this.parts.set(key,a);}const p=g.attributes.position,n=g.attributes.normal,v=new THREE.Vector3(),nv=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(m),kind=key.split('|')[2];for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);nv.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();a.p.push(v.x,v.y,v.z);a.n.push(nv.x,nv.y,nv.z);const ax=Math.abs(nv.x),ay=Math.abs(nv.y),az=Math.abs(nv.z),scale=(kind==='tiles'||kind.startsWith('tile'))?2.2:kind==='paving'?1.7:kind==='soledadFlank'?2.7:kind==='wood'?1.4:kind==='terraceStone'?1.97:3.0;a.u.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/scale,(ay>ax&&ay>az?v.z:v.y)/scale);a.c.push(tint,tint,tint);}if(g!==geo)g.dispose();}
+ geom(key,geo,m=ID,tint=1){
+  let part=this.parts.get(key);
+  if(!part){
+   const kind=key.split('|')[2],scale=(kind==='tiles'||kind.startsWith('tile'))?2.2:kind==='paving'?1.7:kind==='soledadFlank'?2.7:kind==='wood'?1.4:kind==='terraceStone'?1.97:3.0;
+   this.parts.set(key,part=new HeritageBatch(scale));
+  }
+  part.append(geo,m,tint);
+ }
  box(k,x,y,z,w,h,d,yaw=0,tint=1){if(w<=0||h<=0||d<=0)return;this.geom(k,this.boxGeo,new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromAxisAngle(UP,yaw),new THREE.Vector3(w,h,d)),tint);}
  raw(k,p,tint=1){if(!p.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geom(k,g,ID,tint);g.dispose();}
  cylinder(k,x,y,z,r1,r2,h,n=12,tint=1){const g=new THREE.CylinderGeometry(r1,r2,h,n);this.geom(k,g,new THREE.Matrix4().makeTranslation(x,y,z),tint);g.dispose();}
  beam(k,a,c,r=.035,tint=1,n=7){const va=new THREE.Vector3(...a),vb=new THREE.Vector3(...c),v=vb.clone().sub(va);if(v.length()<.001)return;const g=new THREE.CylinderGeometry(r,r,v.length(),n),m=new THREE.Matrix4().compose(va.add(vb).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(UP,v.normalize()),new THREE.Vector3(1,1,1));this.geom(k,g,m,tint);g.dispose();}
- finish(group,resources,textures){for(const[key,a]of this.parts){const[component,period,kind]=key.split('|'),def=DEFS[kind],m=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,vertexColors:true,side:THREE.DoubleSide});if(def.map&&kind!=='paving'){m.bumpMap=textures[def.map];m.bumpScale=kind==='rubbleLime'||kind==='terraceStone'?.036:kind==='soledadFlank'?.015:kind==='lime'||kind==='terraceCap'?.008:kind==='redSetts'?.005:kind==='stone'||kind==='whiteStone'?.035:.014;}const g=new THREE.BufferGeometry();for(const[n,arr,size]of[['position',a.p,3],['normal',a.n,3],['uv',a.u,2],['color',a.c,3]])g.setAttribute(n,new THREE.Float32BufferAttribute(arr,size));g.computeBoundingBox();g.computeBoundingSphere();const mesh=new THREE.Mesh(g,m);mesh.name='Calvario · '+component+' · '+kind;mesh.castShadow=kind!=='glass';mesh.receiveShadow=true;mesh.userData={calvarioFabric:true,component,period,materialKind:kind,baseColor:m.color.clone(),baseMap:m.map,baseBumpMap:m.bumpMap};group.add(mesh);resources.materials.push(m);resources.geometries.push(g);}this.boxGeo.dispose();}
+ finish(group,resources,textures){for(const[key,a]of this.parts){const[component,period,kind]=key.split('|'),def=DEFS[kind],m=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,vertexColors:true,side:THREE.DoubleSide});if(def.map&&kind!=='paving'){m.bumpMap=textures[def.map];m.bumpScale=kind==='rubbleLime'||kind==='terraceStone'?.036:kind==='soledadFlank'?.015:kind==='lime'||kind==='terraceCap'?.008:kind==='redSetts'?.005:kind==='stone'||kind==='whiteStone'?.035:.014;}const g=a.geometry();const mesh=new THREE.Mesh(g,m);mesh.name='Calvario · '+component+' · '+kind;mesh.castShadow=kind!=='glass';mesh.receiveShadow=true;mesh.userData={calvarioFabric:true,component,period,materialKind:kind,baseColor:m.color.clone(),baseMap:m.map,baseBumpMap:m.bumpMap};group.add(mesh);resources.materials.push(m);resources.geometries.push(g);}this.boxGeo.dispose();}
 }
 const quad=(p,a,b,c,d)=>p.push(...a,...b,...c,...a,...c,...d);
 const clean=(p,project)=>{const a=p.map(c=>Array.isArray(c)?project(...c):c);if(a.length>2&&Math.hypot(a[0].x-a.at(-1).x,a[0].z-a.at(-1).z)<.03)a.pop();return a;};

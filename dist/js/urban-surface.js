@@ -59,7 +59,11 @@ export function createUrbanSurface({data,project,heightAt,patches=[],exclusions=
       }
     }
   }
-  for(const patch of patches){if(patch.polygon?.length>=3&&Number.isFinite(patch.height))patchIndex.insert(bounds(patch.polygon),patch,patch.margin??1.5);}
+  for(const patch of patches){
+    if(!(patch.polygon?.length>=3&&Number.isFinite(patch.height)))continue;
+    const margin=patch.margin??1.5;
+    patchIndex.insert(bounds(patch.polygon),{patch,margin,distanceToPatch:distanceInMargin(patch.polygon,margin)},margin);
+  }
   for(const b of data.buildings||[]){
     if(openPassageIds.has(String(b.id)))continue;
     const p=b.coordinates.map(c=>project(...c));if(p.length<3)continue;
@@ -84,8 +88,8 @@ export function createUrbanSurface({data,project,heightAt,patches=[],exclusions=
       y+=(grade-y)*falloff*falloff*(3-2*falloff);
     }
     let weight=0,level=0,chosen=null;
-    for(const patch of patchIndex.at(x,z)){
-      const d=polygonDistance(x,z,patch.polygon),margin=patch.margin??1.5;
+    for(const {patch,margin,distanceToPatch} of patchIndex.at(x,z)){
+      const d=distanceToPatch(x,z);
       if(d>margin)continue;
       const w=d===0?1:1-d/Math.max(.01,margin);
       // Named access surfaces can share a boundary with a raised monument.
