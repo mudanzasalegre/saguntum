@@ -129,10 +129,8 @@ void main(){
  vec4 shore=texture2D(shoreSampler,clamp(uv,vec2(0.0),vec2(1.0)));
  float shoreDistance=max(0.0,dot(shore.rg,vec2(256.0,1.0))*(256.0/257.0)-32.0);
  float shoreCharacter=shore.b;
-#ifdef TERRITORIAL_COAST
  vec2 overflow=max(max(-uv,uv-1.0),0.0)*shoreBounds.zw;
  shoreDistance=min(224.0,shoreDistance+length(overflow));
-#endif
 
  vec2 coarseA=texture2D(normalSampler,p/241.0+vec2(time*.0004,time*.0002)).rg*2.0-1.0;
  vec2 coarseB=texture2D(normalSampler,vec2(p.y,-p.x)/79.3+vec2(-time*.0006,time*.0004)).rg*2.0-1.0;
