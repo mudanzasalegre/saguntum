@@ -1,5 +1,27 @@
 # Sincronización de Sites a GitHub
 
+## Visitas 3D en iPhone y iPad · 20 de diciembre de 2026
+
+[Abrir el Atlas](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) · [Santa María](https://saguntum-atlas-3d.monmode.chatgpt.site/#santa-maria) · [Teatro Romano](https://saguntum-atlas-3d.monmode.chatgpt.site/#theatre) · [Capturas y pruebas](edificios/arranque.md#capturas-del-atlas-publicado)
+
+La versión 84 ajusta el detalle a la memoria disponible y permite recuperar en 3D una visita interrumpida. El Castillo se identifica por el punto cartográfico del conjunto a la altura de la colina. Las visitas al Teatro y Santa María aprovechan mejor el espacio entre las herramientas y la guía.
+
+Pasaron las [pruebas de GitHub Actions](https://github.com/mudanzasalegre/saguntum/actions/runs/50684858912) para el árbol de aplicación de esta publicación. Se cotejaron 216 archivos en producción, incluidos los doce modificados. Los bytes de 215 coincidieron directamente y el HTML coincidió al retirar el script añadido por el alojamiento.
+
+En la dirección pública, Chromium dibujó los seis ámbitos y abrió las 37 visitas con sus modelos completos en el perfil móvil. En escritorio se comprobaron nueve vistas en Sagunto, Puerto y Costa.
+
+La primera apertura pública tras el despliegue aún devolvió el límite anterior de 1,45 en una pantalla de densidad 3. Al repetir la prueba sobre la misma dirección, la portada, el Teatro y Santa María alcanzaron los 1125 × 1992 píxeles. En el perfil de 375 × 629 se comprobó también la vista anterior a la reforma del Teatro, el regreso a la parada de origen, el Castillo y el viaje de ida y vuelta al Simulador. En tableta, el giro mantuvo la visita y la escena. La simulación de arranque interrumpido mantuvo Santa María en 3D con el perfil seguro.
+
+| Registro | Valor |
+| --- | --- |
+| Versión de Sites | 84 · `appgprj_6afeb5aaef8c8191b0062318fb3a24f1~appgver_13599ed34cbc819183d0798ff1ed9a5d` |
+| Despliegue | `appgdep_6b284ee5e3348191a8543af1a639b9e0` · `succeeded` |
+| Fuente de Sites | `987df1900bc5c2d2c3c9157b84328ec077e5438a` |
+| Aplicación probada | [3696c9c](https://github.com/mudanzasalegre/saguntum/commit/3696c9c2bfbeeecc893312a6161710130eef0e01) |
+| Árbol de `dist/` | `738f0e9d75587a029bfde6da7c21b052e1c6f0bc` |
+| Inventario de la aplicación | 3.031 archivos · 264.794.683 bytes · SHA-256 `ba289b45703f8831fc8dba8a43e08b5670c2041bcfa61e756e385c5f87b60598` |
+| TAR con la configuración de Sites | 3.032 archivos · 221.507.905 bytes comprimidos · SHA-256 `2a4ab405579cbbe6ac80d2807ccab376bc6f72549796d84212244e65622aa5de` |
+
 ## Giro de pantalla y arranque del Atlas · 20 de diciembre de 2026
 
 [Abrir el Atlas](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) · [Teatro de noche](https://saguntum-atlas-3d.monmode.chatgpt.site/?luz=noche#theatre) · [Horno en el Simulador](https://saguntum-atlas-3d.monmode.chatgpt.site/?luz=noche#simulador/horno) · [Guía de la iluminación](edificios/noche/README.md) · [Pruebas de rendimiento](edificios/arranque.md)

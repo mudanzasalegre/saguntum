@@ -2,6 +2,20 @@
 
 ## Visitas en pantallas de alta densidad · versión 84
 
+### Capturas del Atlas publicado
+
+Las imágenes proceden de [la versión pública de Sites](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) en WebKit con perfiles táctiles. Pulsa una imagen para verla a tamaño completo.
+
+| Portada en móvil | Santa María | Teatro Romano |
+| --- | --- | --- |
+| [![La etiqueta 16 termina en el recinto amurallado](movil/atlas-84.jpg)](movil/atlas-84.jpg) | [![Vista de la iglesia con el campanario y las portadas](movil/santa-maria-84.jpg)](movil/santa-maria-84.jpg) | [![Vista de las gradas del Teatro Romano](movil/teatro-84.jpg)](movil/teatro-84.jpg) |
+
+| Castillo en tableta | Santa María en tableta |
+| --- | --- |
+| [![El Castillo, el Teatro y el casco antiguo de Sagunto](movil/castillo-tableta-84.jpg)](movil/castillo-tableta-84.jpg) | [![La iglesia y las calles de su entorno](movil/santa-maria-tableta-84.jpg)](movil/santa-maria-tableta-84.jpg) |
+
+### Resolución y memoria
+
 El informe que motivó esta revisión describía una ventana de 375 × 664, densidad 3 y cuatro hilos. La señal de «arranque interrumpido» se registra cuando el navegador vuelve a abrir el documento con una marca reciente de inicio de WebGL. Por sí sola no indica la causa. El número 59 procedía de una constante obsoleta. El diagnóstico lee ahora la versión de la página e incluye la visita y las dimensiones del primer fotograma si llegaron a registrarse.
 
 El cambio de visita libera los objetos de la escena anterior. Antes, una función que limitaba el alumbrado al contorno de Sagunto retenía también los grupos, la cartografía y las texturas de la construcción anterior. En una comparación local de portada a Santa María, el montón de JavaScript tras solicitar la recolección de basura en Chromium pasó de 704 a 451 MB al aislar el contorno. Con los atributos compactados se midieron 381 MB en la misma secuencia. Estas cifras excluyen la memoria del navegador y de la GPU.
