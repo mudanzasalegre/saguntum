@@ -57,7 +57,7 @@ function packUnit(geometry,name){
  geometry.setAttribute(name,new BufferAttribute(dst,3,true));
 }
 
-export function packVisitBuffers(roots){
+function visitPacker(){
  const seen=new Set(),slots=new Int32Array(4096);
  function pack(mesh){
   const g=mesh.geometry,attrs=g?.attributes,count=attrs?.position?.count;
@@ -70,5 +70,27 @@ export function packVisitBuffers(roots){
   packUnit(g,'normal');
   packUnit(g,'color');
  }
+ return pack;
+}
+
+export function packVisitBuffers(roots){
+ const pack=visitPacker();
  for(const root of roots)root.traverse(pack);
+}
+
+// Yield between large meshes, keeping the same traversal order and a single
+// de-duplication table across all roots. No staged buffer is sent to WebGL.
+export async function prepareVisitBuffers(roots,checkpoint){
+ const pack=visitPacker();
+ let vertices=0;
+ for(const root of roots){
+  const meshes=[];
+  root.traverse(node=>{if(node.isMesh)meshes.push(node);});
+  for(const mesh of meshes){
+   pack(mesh);
+   vertices+=mesh.geometry?.attributes.position?.count||0;
+   if(vertices>=48000){vertices=0;await checkpoint();}
+  }
+  await checkpoint();
+ }
 }

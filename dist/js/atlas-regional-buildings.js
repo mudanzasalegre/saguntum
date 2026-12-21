@@ -180,15 +180,20 @@ export function createRegionalBuildings(data,{compact=false,safe=false,crowns=[]
     return true;
   }
   function finish(group,bounds,heightAt){
+    return finishBlocks(group,bounds,heightAt,false).next().value;
+  }
+  function* finishBlocks(group,bounds,heightAt,cooperate=true){
     lightFrame(frame,(bounds.minX+bounds.maxX)*.5,(bounds.minZ+bounds.maxZ)*.5);
     const material=architecturalMaterial(realismUniforms.night,null,frame);
     for(const [key,items] of pending){
       const rows=[];
       // Bound the lifetime of intermediate JS arrays on dense city blocks.
       for(let start=0;start<items.length;start+=440){
+        if(cooperate)yield;
         const slice=items.slice(start,start+440);
         const batch=buildBuildingBatch(slice.map(v=>v.shape),slice.map(v=>v.profile),heightAt,{atlas:true});
         if(!batch.index.length)continue;
+        if(cooperate)yield;
         const g=regionalGeometry(batch),mesh=new T.Mesh(g,material);
         mesh.name='Arquitectura · '+data.region+' · '+key;
         mesh.castShadow=mesh.receiveShadow=true;
@@ -231,5 +236,5 @@ export function createRegionalBuildings(data,{compact=false,safe=false,crowns=[]
     return safe?null:followCamera(group,live,compact);
   }
   const canopy=(group,canPlant,ground)=>prepareAtlasCanopy(crowns,compact,group,canPlant,ground);
-  return {add,finish,frame,registerRegionalGround,idleRegionalGround,canopy,createDormidaGround};
+  return {add,finish,finishBlocks,frame,registerRegionalGround,idleRegionalGround,canopy,createDormidaGround};
 }

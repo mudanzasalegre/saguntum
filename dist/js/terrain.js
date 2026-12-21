@@ -231,7 +231,7 @@ export function buildTerrainGeometry(data,sample,patches=[],options={}){
  const meshHeightAt=createMeshHeightSampler(Float32Array.from(xs),Float32Array.from(zs),gridVertices,geo.attributes.position.array,sample,refined.detail);
  return {geometry:geo,border,meshHeightAt};
 }
-export async function createTerrain({data,heightAt,surfaceHeight,renderer,patches=[],shape=terrainShape,photoUrl='./assets/data/orthophoto.jpg',meshOptions={},photoCanvas=null,localSurface=null}){
+export async function createTerrain({data,heightAt,surfaceHeight,renderer,patches=[],shape=terrainShape,photoUrl='./assets/data/orthophoto.jpg',meshOptions={},photoCanvas=null,localSurface=null,cooperate,photography}){
  const group=new THREE.Group();group.name='relieve-IGN';const {bounds}=data,s=shape;
  const sample=(x,z)=>surfaceHeight?surfaceHeight(x,z,heightAt(x,z)):heightAt(x,z);
  // Keep the source grid and the original ground sampling around the active visit.
@@ -250,19 +250,27 @@ export async function createTerrain({data,heightAt,surfaceHeight,renderer,patche
  // Both grids have the same axes and outline. Save the original doubles
  // before applying foundation caps. Only reuse them on the regular grid,
  // never at a clipped boundary, a subdivision or on the final overlay.
+ if(cooperate)await cooperate();
  const architecture=buildTerrainGeometry(data,sample,patches,{...meshOptions,shape,queryOnly:!!localSurface,keepSourceHeights:!!localSurface});
+ if(cooperate)await cooperate();
  const localOptions=localSurface?{...meshOptions,shape,localDetail:[localSurface.detail,...(meshOptions.localDetail||[])],queryOnly:!!localSurface.overlay}:null;
  const local=localSurface?buildTerrainGeometry(data,(x,z)=>localSurface.grade(x,z,sample(x,z)),patches,
    {...localOptions,cornerHeight:(key,x,z)=>localSurface.grade(x,z,architecture.rawCorners[key])}):architecture;
  if(localSurface)architecture.rawCorners=null;
  // Resume from the existing fine triangulation, not from raw altitudes.
  // Adding a detail area can otherwise resample the unmodified track nearby.
+ if(cooperate)await cooperate();
  const overlay=localSurface?.overlay;
  const refined=overlay?buildTerrainGeometry(data,(x,z)=>overlay.grade(x,z,local.meshHeightAt(x,z)),patches,
    {...localOptions,queryOnly:false,localDetail:[...localOptions.localDetail,overlay.detail,...(overlay.additionalDetails??[])]}):local;
  const {geometry:geo,border}=refined,meshHeightAt=overlay?.postMesh?.(geo,refined.meshHeightAt)??refined.meshHeightAt,segments=border.length,architectureHeightAt=architecture.meshHeightAt;
+ if(cooperate)await cooperate();
  let photo,natural,textureWarning=null;
- try{
+ // Only full, identically registered photographs can be carried to another
+ // drawing. Sagunto's focus-dependent mosaic always uses the normal path.
+ if(photography){
+  ({photo,natural}=photography);
+ }else try{
   const limit=Math.min(renderer.capabilities.maxTextureSize,renderer.atlasProfile?.textureSize??4096);
   if(photoCanvas)photo=new THREE.CanvasTexture(await photoCanvas(limit));
   // Resize while decoding where supported so the GPU never receives the full regional JPEG.
@@ -291,7 +299,10 @@ export async function createTerrain({data,heightAt,surfaceHeight,renderer,patche
    const c=document.createElement('canvas');c.width=width;c.height=height;
    const ctx=c.getContext('2d',{willReadFrequently:true});if(!ctx)throw Error('Canvas de color no disponible');
    ctx.drawImage(photo.image,0,0,width,height);
-   for(let y=0;y<height;y+=128){const pixels=ctx.getImageData(0,y,width,Math.min(128,height-y));naturalPixels(pixels.data);ctx.putImageData(pixels,0,y);}
+   for(let y=0;y<height;y+=128){
+    if(cooperate)await cooperate();
+    const pixels=ctx.getImageData(0,y,width,Math.min(128,height-y));naturalPixels(pixels.data);ctx.putImageData(pixels,0,y);
+   }
    natural=new THREE.CanvasTexture(c);natural.colorSpace=THREE.SRGBColorSpace;natural.anisotropy=photo.anisotropy;
   }catch(error){textureWarning=String(error.message||error);natural=photo;}
  }catch(error){
@@ -299,6 +310,7 @@ export async function createTerrain({data,heightAt,surfaceHeight,renderer,patche
   // An unavailable orthophoto must not prevent the geometry from opening.
   photo=new THREE.DataTexture(new Uint8Array([170,165,145,255]),1,1);photo.colorSpace=THREE.SRGBColorSpace;photo.needsUpdate=true;natural=photo;
  }
+ if(cooperate)await cooperate();
  group.userData.textureWarning=textureWarning;
  const mat=new THREE.MeshStandardMaterial({map:natural,roughness:1,color:terrainTint});const mesh=new THREE.Mesh(geo,mat);mesh.receiveShadow=true;group.add(mesh);
  // Below-floor skirts connect foundations to the tiny mesh accommodations.

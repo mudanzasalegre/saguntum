@@ -181,7 +181,22 @@ function contextFacadeTexture(){
  const texture=new THREE.CanvasTexture(c);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;return texture;
 }
 
-export function createCity({data,project,heightAt,urban,saguntoFabric=null,saguntoRelief=null,regionalBuildings=null,terrainHeightAt=null,castlePhoneSlope=false,excludeBuildingIds=new Set(),reserveReplacedBuildings=false,exclusions=[],vegetationExclusions=[],streetMasks,inBounds=(x,z)=>Math.hypot(x,z)<1100,detailBounds={minX:-330,maxX:570,minZ:-160,maxZ:330},treeLimit=580,marjalEraReserve=false}) {
+// The synchronous API and the idle builder consume the same geometry
+// generator. Yield points do not change iteration order or the seeded RNG.
+export function createCity(options){
+  return cityGeometry(options,false).next().value;
+}
+
+export async function prepareCity(options,checkpoint){
+  const steps=cityGeometry(options,true);
+  for(;;){
+    await checkpoint();
+    const step=steps.next();
+    if(step.done)return step.value;
+  }
+}
+
+function* cityGeometry({data,project,heightAt,urban,saguntoFabric=null,saguntoRelief=null,regionalBuildings=null,terrainHeightAt=null,castlePhoneSlope=false,excludeBuildingIds=new Set(),reserveReplacedBuildings=false,exclusions=[],vegetationExclusions=[],streetMasks,inBounds=(x,z)=>Math.hypot(x,z)<1100,detailBounds={minX:-330,maxX:570,minZ:-160,maxZ:330},treeLimit=580,marjalEraReserve=false},cooperate) {
   const group=new THREE.Group();group.name=data.title||'Sagunto · cartografía urbana';
   const crop=data.bounds||{minX:-950,maxX:1100,minZ:-850,maxZ:1100};
   const detailAreas=Array.isArray(detailBounds)?detailBounds:[detailBounds];
@@ -243,6 +258,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
   const streetIndex=streetMasks?.length?indexPolygons(streetMasks,0):null;
   const monument=(x,z,margin=10)=>monumentIndex.get(x,z).some(p=>nearPoly(x,z,p,margin));
   const heritage=(x,z,margin=.2)=>heritageIndex.get(x,z).some(p=>nearPoly(x,z,p,margin));
+  if(cooperate)yield;
   const heritagePolygons=new SpatialGrid(32);
   for(const p of exclusions)if(p.length>=3){const box=bounds(p);heritagePolygons.add(box,{p,box});}
   const overlapsHeritage=(p,b,id)=>heritagePolygons.some(b,h=>b.minX<h.box.maxX&&b.maxX>h.box.minX&&b.minZ<h.box.maxZ&&b.maxZ>h.box.minZ&&polygonsOverlap(p,h.p)&&!isEscolaSharedEdge(id,p,h.p,project)&&!isSector21MeasuredContact(id,p,h.p,project));
@@ -264,7 +280,9 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
   if(additions.group.children.length)buildings.add(additions.group);
   for(const p of additions.reserved)buildingGrid.add(bounds(p),{p},7);
   const outlines=atlasOutlines(data.buildings||[]);
+  let batch=0;
   for(const source of outlines.ordered()) {
+    if(cooperate&&++batch%64===0)yield;
     if(additions.replace.has(source.id))continue;
     const trimmed=sector20VisualBuilding(source);if(!trimmed)continue;
     const b=data.title?trimmed:piVisualFootprint(trimmed);
@@ -531,11 +549,14 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
   const contextWallMat=new THREE.MeshStandardMaterial({vertexColors:true,map:contextFacadeTexture(),roughness:.92,side:THREE.DoubleSide});
   const tileMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.98,side:THREE.DoubleSide});
   const windowMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.66,side:THREE.DoubleSide});
+  if(cooperate)yield;
   const contextFinish=new Map();
   for(const [b,m,n] of [[wallBuffer,wallMat,'Fachadas'],[contextWallBuffer,contextWallMat,'Fachadas de contexto · vanos interpretativos'],[roofBuffer,tileMat,'Tejados de terracota'],[flatRoofBuffer,wallMat,'Azoteas'],[windowBuffer,windowMat,'Ventanas'],[trimBuffer,wallMat,'Cornisas']])if(b.p.length){
+    if(cooperate)yield;
     const mesh=meshFrom(b,m,n);if(b===roofBuffer||b===flatRoofBuffer){mesh.userData.saguntoRoof=true;mesh.userData.roofCourse=b.repeat;}
     applyContextFinish(mesh,contextFinish,undefined,true);buildings.add(mesh);
   }
+  if(cooperate)yield;
   function fallbackReserve(key){
     const shed=shelters?.get(key);
     if(!shed)return null;
@@ -594,14 +615,21 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
   }
   buildings.userData={overlap:outlines.stats,...(saguntoFabric?{saguntoFabric:fabricStats}:{}),footprintCount:buildingCount,petresHistoricalHeightCount,empiricalHeightCount:measuredHeights,ignSurfaceHeightCount:surfaceHeights,osmLevelCount:levelHeights,cadastralLevelCount:cadastralLevelHeights,estimatedHeightCount:buildingCount-petresHistoricalHeightCount-measuredHeights-surfaceHeights-levelHeights-cadastralLevelHeights,sampledRoofColorCount:sampledRoofs,contextFacadeCount:contextFacades,terrainRoofCorrections,maximumRoofCorrectionM,terrainRoofNote:"Display roof raised only where source terrain would intersect it; original height estimates are retained in data.",otherHeights:'OSM height > IGN normalized surface estimate > attributed OSM / DGC storeys × 3 m > deterministic visual estimate.',facades:regionalBuildings?'Frentes registrados por parcela, uso y época. Puertas, ventanas y acabados interpretativos.':saguntoFabric?'Street-facing bays derived from Catastro/OSM frontage samples and cadastral use/year. Opening positions and finishes are interpretive.':'Generic repeated facade bays outside detailed areas; not surveyed window positions. Roof colours sampled from PNOA where available.'};
 
-  const updateFacades=(regionalBuildings||saguntoRelief)?.finish(buildings,crop,heightAt);
+  if(cooperate)yield;
+  const adapter=regionalBuildings||saguntoRelief;
+  const updateFacades=cooperate&&adapter?.finishBlocks
+    ?yield* adapter.finishBlocks(buildings,crop,heightAt)
+    :adapter?.finish(buildings,crop,heightAt);
+  if(cooperate)yield;
   const region=!data.title&&saguntoFabric?'sagunto':buildings.userData.regionalFabric?.region;
   let avenues;
   if(region){
     const streetOptions={region,projectUtm:(x,z)=>project(...utmToAtlas(x,z)),inside:inBounds,
       compact:balconyLimit===420,heightAt:(x,z)=>Math.max(heightAt(x,z),terrainHeightAt?.(x,z)??-Infinity)};
     roads.add(createSectorStreets(streetOptions));
+    if(cooperate)yield;
     if(region!=='marjal'&&region!=='coast')avenues=avenueLayer({...streetOptions,atlas:true,parent:roads,toUtm:atlasToUtm});
+    if(cooperate)yield;
     const parking=streetParking(streetOptions);
     if(parking)roads.add(parking);
     if(region==='sagunto')roads.add(createPiSquare(streetOptions));
@@ -615,6 +643,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
   const giletAnchor=project(...GILET_CONTACT_ANCHOR);let giletTriangles=0,cristReiTriangles=0;
   const cristReiAnchors=CRIST_REI_CONTACTS.map(({anchor,...spec})=>({...spec,...project(...anchor)}));
   const palanciaAnchor=ringProject(PALANCIA_RAMP_CONTACT.x,PALANCIA_RAMP_CONTACT.z);
+  if(cooperate)yield;
   const visibleWays=new Set();let stairTreads=0,supportCount=0;
   const theatreRear=!data.title?theatreRearRoadCoverage(project):null;
   const castell=!data.title?castellPavingAxes(project):null;
@@ -648,6 +677,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
     }
   }
   for(const seg of segments){
+    if(cooperate&&++batch%80===0)yield;
     const {a,b,road,width:w}=seg,len=Math.hypot(b.x-a.x,b.z-a.z),mx=(a.x+b.x)/2,mz=(a.z+b.z)/2;
     if(!inBounds(a.x,a.z)||!inBounds(b.x,b.z)||monument(mx,mz,2)||heritage(mx,mz,0))continue;
     if(streetIndex?.get(mx,mz).some(p=>inPoly(mx,mz,p)))continue;
@@ -765,6 +795,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
   const roadMat=new THREE.MeshStandardMaterial({vertexColors:true,map:data.title?null:stoneTexture,roughness:1,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
   const simpleMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide});
   avenues?.maskRoad(roadMat);avenues?.maskRoad(simpleMat);
+  if(cooperate)yield;
   for(const [buffer,mat,name] of [[paved,roadMat,'Pavimentos sobre trazado OSM'],[creuAsphalt,simpleMat,'Creu de Santa Anna · calzada'],[santsAsphalt,simpleMat,'Sants de la Pedra · accesos existentes'],[palanciaRamp,simpleMat,'Palancia · rampa este sobre el relieve'],[giletContact,roadMat,'Gilet · contacto con el relieve'],[cristReiContact,roadMat,'Crist Rei y Mestre · contacto con el relieve'],[paths,simpleMat,'Sendas sobre el relieve'],[easternPaths,simpleMat,'Sendas orientales ajustadas al terreno'],[stepsBuffer,roadMat,'Escalinatas con huellas y contrahuellas'],[curbs,simpleMat,'Bordes de piedra'],[supports,simpleMat,'Faldones bajo los pavimentos']])if(buffer.p.length){const mesh=meshFrom(buffer,mat,name);mesh.castShadow=false;if(buffer===easternPaths)mesh.userData={component:'east-context-paths',sourceIds:[...easternPathIds]};roads.add(mesh);}
   if(theatreAsphalt.p.length){
     const map=asphaltTexture(THREE);
@@ -806,12 +837,15 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
       buildingGrid.add(box,{p},7);
   }
   const naturalPolys=(data.landcover||[]).filter(l=>['wood','forest','scrub','park','garden','orchard','grass'].includes(l.kind)).map(l=>({kind:l.kind,p:cleanPolygon(l.coordinates,project)})).filter(l=>l.p.length>2);
+  if(cooperate)yield;
   const natureGrid=new SpatialGrid(80);
   for(const p of naturalPolys){const b=bounds(p.p);if(b.maxX<crop.minX||b.minX>crop.maxX||b.maxZ<crop.minZ||b.minZ>crop.maxZ)continue;natureGrid.add({minX:Math.max(crop.minX,b.minX),maxX:Math.min(crop.maxX,b.maxX),minZ:Math.max(crop.minZ,b.minZ),maxZ:Math.min(crop.maxZ,b.maxZ)},p);}
+  if(cooperate)yield;
   const planted=new SpatialGrid(14),trees=[],rocks=[],rand=random(482019);
   for(const item of data.trees||[]){const {x,z}=project(...item.coordinate);if(!inBounds(x,z)||heritage(x,z,5)||plantedLandscape(x,z)||buildingGrid.get(x,z).some(b=>nearPoly(x,z,b.p,2)))continue;const h=heightAt(x,z);if(!Number.isFinite(h))continue;const t={x,z,y:h,type:0,s:Math.max(.5,Math.min(1.5,(item.height||9)/10)),rot:rand()*TAU,tint:.9+rand()*.16,mapped:true};trees.push(t);planted.add({minX:x,maxX:x,minZ:z,maxZ:z},t,10);}
   const mappedTreeCount=trees.length;
   for(let n=0;n<40000&&trees.length<treeLimit;n++) {
+    if(cooperate&&n%512===0)yield;
     const x=crop.minX+rand()*(crop.maxX-crop.minX),z=crop.minZ+rand()*(crop.maxZ-crop.minZ);if(!inBounds(x,z)||monument(x,z,15)||heritage(x,z,5)||plantedLandscape(x,z))continue;
     const h=heightAt(x,z);if(!Number.isFinite(h)||h<(data.title ? .5 : 4))continue;
     let habitat=null;for(const q of natureGrid.get(x,z))if(inPoly(x,z,q.p)){habitat=q.kind;break;}

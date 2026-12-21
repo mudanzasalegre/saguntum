@@ -12,11 +12,23 @@ En un teléfono o una tableta con memoria limitada se mantiene una escena intera
 
 Al cambiar de conjunto se liberan los recursos gráficos anteriores. El navegador reutiliza los datos guardados, los exteriores de la región y un número limitado de programas gráficos. Sigue haciendo falta tiempo de cálculo para montar el nuevo modelo. La resolución se adapta durante el movimiento y recupera el límite de la pantalla y el perfil gráfico al detenerse. Los modos Ahorro y Seguro mantienen sus límites.
 
+## Preparación de la visita siguiente
+
+Desde la edición 87, en los dispositivos que construyen las visitas por separado, el Atlas usa los ratos en que la cámara está quieta para preparar otro monumento de la misma zona. Sigue el orden del recorrido o el del catálogo. Si dos visitas comparten modelo, como Santa María y la Plaza Mayor, salta a la primera que falte. También puede anticipar una elección al acotar la búsqueda a un lugar o al detener el puntero o el foco del teclado sobre una ficha.
+
+La preparación conserva en memoria una sola visita adicional. Usa los mismos modelos, materiales y relieve que la apertura directa. Las tareas ceden tiempo al navegador entre grupos de edificios, fases del relieve y mallas. Al elegir el destino previsto, el Atlas aprovecha lo que haya avanzado. Los elementos interactivos y la iluminación se activan al entrar. La vista usa el mismo lienzo y el mismo contexto WebGL. El Puerto y la Costa conservan sus texturas aéreas al cambiar de visita dentro de la misma zona. Sagunto recompone el mosaico según el encuadre.
+
+Elegir otro destino descarta la preparación. El cambio puede tardar más si todavía faltan recursos, se cambia de zona o se abre el Castillo. El Castillo se construye por separado por su consumo de memoria. El Atlas también reserva la memoria para la vista actual en modo Seguro o Ahorro, con ahorro de datos, con redes 2G detectadas o cuando el navegador indica muy pocos recursos. Ocultar la pestaña cancela el trabajo pendiente. Si el navegador cierra la página durante la preparación, se evita repetirla al recuperar la sesión.
+
+El parámetro `?preparar=0` permite comparar el recorrido con la apertura directa sin desactivar la caché. En `window.atlasStatus.preparation` se pueden consultar el destino, la fase y los contadores de aciertos completos, preparaciones reanudadas, cancelaciones y errores.
+
 ## Publicar y comprobar
 
 1. Aumenta `data-atlas-release` en `dist/index.html` al preparar una publicación. Cuando cambie el modelo del Simulador, ejecuta primero `node research/build-territory-heritage.mjs`.
 2. Ejecuta `node research/site-pack/build-atlas.mjs` después del último cambio en `dist`. Genera el módulo y el trabajador de servicio a partir de `research/site-pack/atlas-worker.js`. El índice contiene rutas locales y la huella SHA-256 de cada archivo. La activación retira únicamente las entradas obsoletas de la caché propia. La portada se consulta en línea y se usa una copia estática limpia al perder la conexión.
 3. Ejecuta `node research/site-pack/build-atlas.mjs --check` y `node research/mobile-atlas/validate-streaming.mjs`. Esta última prueba coteja los índices de cada triángulo, los límites de los bloques y el umbral de proximidad.
 4. Con un servidor local sobre `dist` y Playwright para Python, prueba `python research/mobile-atlas/cache-visits.py "http://127.0.0.1:8251/?modules=packed&cache=1" resultados webkit phone`. Cambia los dos últimos argumentos por `chromium tablet all` para comprobar la descarga completa y varias regiones sin conexión. La descarga completa de prueba está limitada al servidor local.
+
+5. Ejecuta `node research/mobile-atlas/validate-preparation.mjs` para comprobar la cola. Con el servidor local de la prueba anterior, ejecuta `python research/mobile-atlas/prepared-visits.py "http://127.0.0.1:8251/?modules=packed&cache=1" webkit tablet`. Admite también `chromium phone`. El recorrido comprueba el cambio de luz, una visita compartida, una selección anticipada, un desvío y la continuidad del visor.
 
 Las pruebas con perfiles táctiles de WebKit y Chromium comprueban el flujo de navegación y el tamaño de imagen. El consumo real de memoria y los tiempos varían según el dispositivo.
