@@ -372,6 +372,16 @@ export async function openSurfacePhotography(renderer,signal){
   const sharp=renderer.atlasProfile?.detailed&&!renderer.atlasProfile.constrained;
   const slotPx=(mobile&&!sharp)||limits.size<2048?512:1024;
   const anisotropy=Math.min(8,limits.anisotropy);
+  const photoFile=(key,spacing)=>key+(slotPx===512&&spacing<.5&&mobileSuffix?mobileSuffix:'.webp');
+  function windowAt(x,z){
+    const gx=Math.round(x/cell)-1,gz=Math.round(z/cell)-1,cells=[];
+    for(let iz=gz;iz<=gz+1;iz++)for(let ix=gx;ix<=gx+1;ix++){
+      const key=Math.floor(ix/2)+'_'+Math.floor(iz/2);
+      if(catalog[key])cells.push({key,x:ix,z:iz,dist:Math.hypot((ix+.5)*cell-x,(iz+.5)*cell-z)});
+    }
+    cells.sort((a,b)=>a.dist-b.dist);
+    return {gx,gz,cells};
+  }
   const detail=sheetStream(anisotropy);
   // Only the measured WebGL renderer switches to categorical grain phases.
   // The separate WebGPU material does not consume this budget.
@@ -453,8 +463,7 @@ export async function openSurfacePhotography(renderer,signal){
       // Never enlarge a 50 cm file before decoding. A narrow display also
       // subsamples the native 25 cm sheet before it enters the canvas.
       const decoded=Math.min(slotPx*2,Math.round(512/spacing));
-      const suffix=slotPx===512&&spacing<.5&&mobileSuffix?mobileSuffix:'.webp';
-      const work=[bitmap(origin+key+suffix,decoded,entry.controller.signal),
+      const work=[bitmap(origin+photoFile(key,spacing),decoded,entry.controller.signal),
                   loadLand(key,entry)];
       Promise.allSettled(work).then(results=>{
         entry.pending=false;
@@ -496,17 +505,11 @@ export async function openSurfacePhotography(renderer,signal){
     if(e.persisted)return;
     detail(0,0,Infinity);clear();releaseAtlas();
   });
-  return function update(x,z,range){
+  function update(x,z,range){
     detail(x,z,range);
     if(range>1250){if(wanted.size)clear();idle();return false;}
-    const gx=Math.round(x/cell)-1,gz=Math.round(z/cell)-1;
-    visible=[];wanted=new Map();
-    for(let iz=gz;iz<=gz+1;iz++)for(let ix=gx;ix<=gx+1;ix++){
-      const key=Math.floor(ix/2)+'_'+Math.floor(iz/2),spacing=catalog[key];
-      if(!spacing)continue;
-      visible.push({key,x:ix,z:iz,dist:Math.hypot((ix+.5)*cell-x,(iz+.5)*cell-z)});
-    }
-    visible.sort((a,b)=>a.dist-b.dist);
+    const {gx,gz,cells}=windowAt(x,z);
+    visible=cells;wanted=new Map();
     visibleCount=visible.length;
     for(const c of visible)wanted.set(c.key,catalog[c.key]);
     for(const [key,entry] of sheets)if(!wanted.has(key)){close(entry);sheets.delete(key);}
@@ -523,5 +526,16 @@ export async function openSurfacePhotography(renderer,signal){
     paint();pump();
     const center=Math.floor(x/512)+'_'+Math.floor(z/512);
     return !!catalog[center]&&!sheets.get(center)?.failed;
+  }
+  // Ask for the same files as the live view, without allocating bitmaps or
+  // changing any of the four slots while the previous monument is visible.
+  update.filesAt=(x,z)=>{
+    const paths=[],keys=new Set(windowAt(x,z).cells.map(c=>c.key));
+    for(const key of keys)paths.push(origin+photoFile(key,catalog[key]),origin+key+'-land.webp');
+    const detail=nearestSheet(x,z,0);
+    if(detail)paths.push('./assets/territory/edificios/'+detail+'.jpg');
+    if(keys.size||detail)paths.push(origin+'grains.png',origin+'grain-tone.png');
+    return paths.map(path=>path.slice(2));
   };
+  return update;
 }

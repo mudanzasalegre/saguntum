@@ -23,7 +23,8 @@ globalThis.document={
 globalThis.createImageBitmap=async (blob,{resizeWidth,resizeHeight})=>({width:resizeWidth,height:resizeHeight,close(){}});
 const descriptor=(label,max)=>({sha256:createHash('sha256').update(label).digest('hex'),max:Array(4).fill(max)});
 const index={
- sheets:{'0_0':.5,'1_0':.5,'2_0':.5},
+ sheets:{'0_0':.5,'1_0':.5,'2_0':.5,'6_-2':.25,'7_-2':.25,'6_-1':.25,'7_-1':.5},
+ mobileNativeSuffix:'.half.webp',
  grainBudget:{schema:1,decoder:'class-weight-1',
   sheets:{'0_0':descriptor('land0',1),'1_0':descriptor('land1',2),'2_0':descriptor('land2',1)}
  }};
@@ -49,6 +50,20 @@ const update=await open(renderer,new AbortController().signal);
 update(128,128,100);
 await eventually(()=>published()[0][0]===0&&pending.length===1,'first atlas');
 assertBudget(3,'pending verification');
+// The Roman theatre straddles four photographic sheets. Asking for its
+// local files must not disturb the pending decode from the previous visit.
+const before=published(),count=requests.length;
+const files=update.filesAt(3461,-436);
+assert.equal(new Set(files).size,files.length);
+assert(files.length<=11);
+for(const key of ['6_-2','7_-2','6_-1','7_-1']){
+ const path='assets/territory/surface-photo/'+key;
+ assert(files.includes(path+(key==='7_-1'?'.webp':'.half.webp')));
+ assert(files.includes(path+'-land.webp'));
+}
+assert.deepEqual(published(),before);
+assert.equal(requests.length,count);
+assert.deepEqual(update.filesAt(-5000,14000),[]);
 update(128,128,1300);
 assertBudget(3,'clear keeps published identity');
 assert.equal(surfaceBindings.uniforms.uSurfaceGain.value,0);
@@ -74,7 +89,8 @@ await pending[3].resolve();
 await new Promise(r=>setImmediate(r));
 assertBudget(3,'late mismatch cannot mutate released atlas');
 assert(published().every(c=>c[0]<-99999));
-const nativeUpdate=await open({...renderer,isWebGLRenderer:false},new AbortController().signal);
+const nativeUpdate=await open({...renderer,atlasProfile:{detailed:true},isWebGLRenderer:false},new AbortController().signal);
+assert(nativeUpdate.filesAt(3461,-436).includes('assets/territory/surface-photo/7_-2.webp'));
 nativeUpdate(128,128,100);
 await eventually(()=>published()[0][0]===0,'unmodified backend path');
 assert.equal(pending.length,4,'non-WebGL never starts digest');

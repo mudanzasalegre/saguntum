@@ -12,7 +12,9 @@ En un teléfono o una tableta con memoria limitada se mantiene una escena intera
 
 Al cambiar de conjunto se liberan los recursos gráficos anteriores. El navegador reutiliza los datos guardados, los exteriores de la región y un número limitado de programas gráficos. Sigue haciendo falta tiempo de cálculo para montar el nuevo modelo. La resolución se adapta durante el movimiento y recupera el límite de la pantalla y el perfil gráfico al detenerse. Los modos Ahorro y Seguro mantienen sus límites.
 
-## Elección libre desde la edición 89
+## Elección libre
+
+Desde la edición 90, al elegir un monumento en móvil o tableta, el Atlas pide las imágenes del suelo de esa zona mientras monta el modelo. Usa la resolución que corresponde al dispositivo y comparte la descarga con el visor. Al mover la cámara pueden hacer falta más imágenes. Para visitarlo todo sin conexión, conviene terminar la descarga desde Capas.
 
 Incluso si el destino no estaba previsto, el Atlas conserva los exteriores que ambas vistas tienen en común. En cada dibujo vuelve a comprobar las alturas del suelo y los apoyos del pavimento. El cálculo de una misma esquina se comparte solo mientras se construye esa vista y solo si coinciden sus coordenadas exactas.
 

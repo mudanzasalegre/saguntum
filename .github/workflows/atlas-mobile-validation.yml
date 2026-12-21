@@ -6,6 +6,7 @@ on:
       - 'dist/**'
       - 'research/mobile-atlas/**'
       - 'research/test-regional-buildings.mjs'
+      - 'research/check-surface-grain-loader.mjs'
       - 'research/test-street-coverage.mjs'
       - 'research/test-terrain-query.mjs'
       - 'research/test-heritage-batch.mjs'
@@ -44,6 +45,7 @@ jobs:
           node research/mobile-atlas/validate-streaming.mjs
           node research/mobile-atlas/validate-preparation.mjs
           node research/mobile-atlas/validate-manual-visits.mjs
+          node research/check-surface-grain-loader.mjs
           node --check dist/atlas-sw.js
           node research/mobile-atlas/test-atlas-opening.mjs
           node research/mobile-atlas/test-territory-height-transport.mjs

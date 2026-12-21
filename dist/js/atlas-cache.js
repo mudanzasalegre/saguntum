@@ -25,6 +25,20 @@ function send(type,paths){
  });
 }
 
+// Run only for a chosen destination. The worker shares in-flight requests
+// with the renderer and validates both the photo and its ground mask.
+export async function warmGround(plan,stillSelected){
+ const skip=()=>!current()||cleared||downloading||document.hidden||!navigator.onLine||
+  navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||'')||!stillSelected();
+ if(skip())return;
+ try{
+  const paths=(await plan()).filter(path=>!warmed.has(path));
+  if(!paths.length||skip())return;
+  const {failed}=await send('save',paths);
+  if(!failed)for(const path of paths)warmed.add(path);
+ }catch{ /* The visible view always requests its own files. */ }
+}
+
 function idle(){
  if(warming||!pending.size||downloading||cleared||document.hidden||!current())return;
  warming=true;

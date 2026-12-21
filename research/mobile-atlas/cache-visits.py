@@ -100,6 +100,11 @@ def check():
     saved = inventory()
     required = ['/js/atlas-packed.js', '/assets/data/santa-maria-context.json', '/assets/data/theatre-plan.json',
                 '/assets/data/cartography.json', '/assets/data/orthophoto.jpg']
+    if touch:
+        # Both profiles use the same local terrain cell at the Roman theatre.
+        # Have it before disconnecting, even when the image renderer is still idle.
+        tile = '/assets/territory/surface-photo/7_-2'
+        assert tile + '-land.webp' in saved and any(tile + suffix in saved for suffix in ('.webp', '.half.webp'))
     for _ in range(60):
         if all(asset in saved for asset in required):
             break

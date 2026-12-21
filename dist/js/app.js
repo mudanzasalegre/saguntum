@@ -5,7 +5,7 @@ import {fitTheatreGraniteTerrain} from './theatre-road-rigola.js';
 import {phoneScreen,stageVisits} from './mobile-entry-policy.js';
 import {partitionStreets} from './atlas-street-tiles.js';
 import {proximityVisitor} from './atlas-proximity.js';
-import {setupAtlasStorage,warmVisit} from './atlas-cache.js';
+import {setupAtlasStorage,warmVisit,warmGround} from './atlas-cache.js';
 import {phoneDetailPlaces,phoneContextNames,addDistantPlaces} from './atlas-phone-detail.js';
 import {packVisitBuffers,prepareVisitBuffers} from './atlas-visit-buffers.js';
 import {wantsPlan,armAtlasVisit,markRendered,recoverAtlas3D,atlasSafeMode} from './render-session.js';
@@ -902,6 +902,14 @@ async function focus(name,{instant=false,keepTour=false,castleFocus=null,theatre
  clearTimeout(visitProgressTimer);
  clearTimeout(hintTimer);
  if(transition&&preparation.status().target!==name)preparation.cancel();
+ if(transition&&phoneDetail&&c&&!isLandscape(nextRegion)&&!renderer.atlasProfile.safe){
+  const coordinate=mapSites.find(site=>site.id===name)?.coordinate;
+  if(coordinate)void warmGround(async()=>{
+   const {x,z}=project(...coordinate);
+   const {visitSurfaceFiles}=await import('./atlas-regional-buildings.js');
+   return visitSurfaceFiles(renderer,x,z);
+  },()=>serial===focusSerial);
+ }
  $('visit-progress').hidden=true;
  $('world').setAttribute('aria-busy',String(!!transition));
  const prepared=preparation.status();

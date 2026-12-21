@@ -53,6 +53,15 @@ function lightFrame(frame,x,z){
 // Reuse the Simulator's four photographic slots. They are shared between
 // regions and remain unallocated while looking at the whole municipality.
 let start,photographs;
+function startPhotography(renderer){
+  return start??=openSurfacePhotography(renderer).then(update=>{photographs=update;})
+    .catch(error=>{start=null;console.warn('Ortofoto de proximidad',error);});
+}
+export async function visitSurfaceFiles(renderer,x,z){
+  await startPhotography(renderer);
+  const point=atlasToUtm(x,z);
+  return photographs?.filesAt?.(point.x,point.z)??[];
+}
 const sunVector=new T.Vector3();
 export function registerRegionalGround(adapter,terrain,renderer){
   if(!adapter||renderer.atlasProfile.safe)return;
@@ -81,8 +90,7 @@ export function registerRegionalGround(adapter,terrain,renderer){
     urbanSun(sunVector,point,renderer.shadowMap.enabled?sun.shadow.camera.right:0);
     setTerrainAppearance(material.map===terrain.natural);
     setSurfaceBuildings(visible);
-    if(range<900&&!start)start=openSurfacePhotography(renderer).then(update=>{photographs=update;})
-      .catch(error=>console.warn('Ortofoto de proximidad',error));
+    if(range<900&&!start)startPhotography(renderer);
     photographs?.(point.x,point.z,range);
   };
 }
