@@ -111,7 +111,9 @@ function texture(type){
    ctx.restore();
   }
   const map=new THREE.CanvasTexture(c);map.name='Santa María · escata baixa del portal de migdia';
-  map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=4;return map;
+  // This map is also sampled at constant neutral UVs by the raised brass.
+  // Some anisotropic samplers return black there; retain the trilinear mips.
+  map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=1;return map;
  }
  if(type==='orlaAltar'){
   const W=256,H=128;c.width=W;c.height=H;

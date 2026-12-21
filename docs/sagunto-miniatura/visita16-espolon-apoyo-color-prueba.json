@@ -1,0 +1,730 @@
+{
+  "baseConjunta": "ac0e160e280b33ebfb70777022e3426caf7abce8",
+  "deltaDist": [
+    "js/castle-espolon-front.js"
+  ],
+  "revisionManual": "El aclarado es leve sólo en el apoyo curvo; no se observa una franja clara ni deriva en la roca, la cara alta o el retorno.",
+  "comparacionDirigida": {
+    "sim-plan-comparison": {
+      "ok": true,
+      "front": "sim",
+      "phase": "plan",
+      "base": "23206d106c95eff7e92b84d0b88e4f39641ec41e",
+      "dist": "b11baa0a7dc6cfbd255036959b7267ca0e93f0d9",
+      "patch": "3fd520f90e14ec0b7fd30287d898093eaedeff101e7983eb3e81a55cafb4acb5",
+      "scores": {},
+      "manualReview": false
+    },
+    "atlas-plan-comparison": {
+      "ok": true,
+      "front": "atlas",
+      "phase": "plan",
+      "base": "23206d106c95eff7e92b84d0b88e4f39641ec41e",
+      "dist": "b11baa0a7dc6cfbd255036959b7267ca0e93f0d9",
+      "patch": "3fd520f90e14ec0b7fd30287d898093eaedeff101e7983eb3e81a55cafb4acb5",
+      "scores": {},
+      "manualReview": false
+    },
+    "sim-webgl-comparison": {
+      "ok": true,
+      "front": "sim",
+      "phase": "webgl",
+      "base": "23206d106c95eff7e92b84d0b88e4f39641ec41e",
+      "dist": "b11baa0a7dc6cfbd255036959b7267ca0e93f0d9",
+      "patch": "3fd520f90e14ec0b7fd30287d898093eaedeff101e7983eb3e81a55cafb4acb5",
+      "scores": {
+        "frente": {
+          "apoyoPixels": 5738,
+          "visibleLumaGain25": 4155,
+          "p95LumaGain": 10.21259999999998,
+          "controls": {
+            "alto": {
+              "core": 7259,
+              "changedRgb9": 0
+            },
+            "retorno": {
+              "core": 29494,
+              "changedRgb9": 0
+            },
+            "roca": {
+              "core": 509,
+              "changedRgb9": 0
+            }
+          },
+          "exteriorChangedRgb11": 0,
+          "exteriorPixels": 1814,
+          "requiresVisualReview": true
+        },
+        "oblicua": {
+          "apoyoPixels": 1805,
+          "visibleLumaGain25": 1244,
+          "p95LumaGain": 10.000000000000028,
+          "controls": {
+            "alto": {
+              "core": 2429,
+              "changedRgb9": 0
+            },
+            "retorno": {
+              "core": 15848,
+              "changedRgb9": 0
+            },
+            "roca": {
+              "core": 106,
+              "changedRgb9": 0
+            }
+          },
+          "exteriorChangedRgb11": 0,
+          "exteriorPixels": 1080,
+          "requiresVisualReview": true
+        },
+        "vuelta-frente": {
+          "apoyoPixels": 5738,
+          "visibleLumaGain25": 4155,
+          "p95LumaGain": 10.21259999999998,
+          "controls": {
+            "alto": {
+              "core": 7259,
+              "changedRgb9": 0
+            },
+            "retorno": {
+              "core": 29494,
+              "changedRgb9": 0
+            },
+            "roca": {
+              "core": 509,
+              "changedRgb9": 0
+            }
+          },
+          "exteriorChangedRgb11": 0,
+          "exteriorPixels": 1814,
+          "requiresVisualReview": true
+        }
+      },
+      "manualReview": true
+    },
+    "atlas-webgl-comparison": {
+      "ok": true,
+      "front": "atlas",
+      "phase": "webgl",
+      "base": "23206d106c95eff7e92b84d0b88e4f39641ec41e",
+      "dist": "b11baa0a7dc6cfbd255036959b7267ca0e93f0d9",
+      "patch": "3fd520f90e14ec0b7fd30287d898093eaedeff101e7983eb3e81a55cafb4acb5",
+      "scores": {
+        "frente": {
+          "apoyoPixels": 5738,
+          "visibleLumaGain25": 4155,
+          "p95LumaGain": 10.21259999999998,
+          "controls": {
+            "alto": {
+              "core": 7259,
+              "changedRgb9": 0
+            },
+            "retorno": {
+              "core": 29494,
+              "changedRgb9": 0
+            },
+            "roca": {
+              "core": 509,
+              "changedRgb9": 0
+            }
+          },
+          "exteriorChangedRgb11": 0,
+          "exteriorPixels": 1814,
+          "requiresVisualReview": true
+        },
+        "oblicua": {
+          "apoyoPixels": 1805,
+          "visibleLumaGain25": 1244,
+          "p95LumaGain": 10.000000000000028,
+          "controls": {
+            "alto": {
+              "core": 2429,
+              "changedRgb9": 0
+            },
+            "retorno": {
+              "core": 15848,
+              "changedRgb9": 0
+            },
+            "roca": {
+              "core": 106,
+              "changedRgb9": 0
+            }
+          },
+          "exteriorChangedRgb11": 0,
+          "exteriorPixels": 1080,
+          "requiresVisualReview": true
+        },
+        "vuelta-frente": {
+          "apoyoPixels": 5738,
+          "visibleLumaGain25": 4155,
+          "p95LumaGain": 10.21259999999998,
+          "controls": {
+            "alto": {
+              "core": 7259,
+              "changedRgb9": 0
+            },
+            "retorno": {
+              "core": 29494,
+              "changedRgb9": 0
+            },
+            "roca": {
+              "core": 509,
+              "changedRgb9": 0
+            }
+          },
+          "exteriorChangedRgb11": 0,
+          "exteriorPixels": 1814,
+          "requiresVisualReview": true
+        }
+      },
+      "manualReview": true
+    }
+  },
+  "regresoReal": {
+    "sim-candidate-webgl-back-proof": {
+      "armed": 44,
+      "from": "#simulador/castle/ciudadela",
+      "to": "#simulador/castle/dos-mayo",
+      "n": 62,
+      "streak": 2,
+      "row": {
+        "n": 62,
+        "arc": 1,
+        "returning": 1,
+        "place": "castle",
+        "stop": "dos-mayo",
+        "detailStop": "dos-mayo",
+        "mode": "current",
+        "reserve": false,
+        "loaded": true,
+        "pose": {
+          "mode": "orbit",
+          "eye": [
+            3084.189578146094,
+            397.17131471452,
+            -223.14458329052775
+          ],
+          "target": [
+            3012.0375851470694,
+            161.88948358165874,
+            -421.42567163317545
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 37.99999999999999,
+          "targetLift": 2.0181999999999505,
+          "visitPose": true,
+          "untouched": true
+        },
+        "actualEye": [
+          3084.189578146094,
+          397.17131471452,
+          -223.14458329052775
+        ],
+        "actualGround": 94.99124945987333,
+        "direction": [
+          -0.22830298329244744,
+          -0.7444776191125902,
+          -0.6274000497770283
+        ],
+        "fov": 37.99999999999999,
+        "lightPreference": "day",
+        "lighting": "day",
+        "ready": true,
+        "tiles": true,
+        "hash": "#simulador/castle/dos-mayo",
+        "defaultDraw": true
+      },
+      "expected": {
+        "eye": [
+          3084.189578146094,
+          397.17131471452,
+          -223.14458329052775
+        ],
+        "target": [
+          3012.0375851470694,
+          161.88948358165877,
+          -421.4256716331755
+        ],
+        "fov": 37.99999999999999
+      },
+      "dist": 0,
+      "directionDot": 1,
+      "fovError": 0
+    },
+    "sim-base-webgl-back-proof": {
+      "armed": 45,
+      "from": "#simulador/castle/ciudadela",
+      "to": "#simulador/castle/dos-mayo",
+      "n": 62,
+      "streak": 2,
+      "row": {
+        "n": 62,
+        "arc": 1,
+        "returning": 1,
+        "place": "castle",
+        "stop": "dos-mayo",
+        "detailStop": "dos-mayo",
+        "mode": "current",
+        "reserve": false,
+        "loaded": true,
+        "pose": {
+          "mode": "orbit",
+          "eye": [
+            3084.189578146094,
+            397.17131471452,
+            -223.14458329052775
+          ],
+          "target": [
+            3012.0375851470694,
+            161.88948358165874,
+            -421.42567163317545
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 37.99999999999999,
+          "targetLift": 2.0181999999999505,
+          "visitPose": true,
+          "untouched": true
+        },
+        "actualEye": [
+          3084.189578146094,
+          397.17131471452,
+          -223.14458329052775
+        ],
+        "actualGround": 94.99124945987333,
+        "direction": [
+          -0.22830298329244744,
+          -0.7444776191125902,
+          -0.6274000497770283
+        ],
+        "fov": 37.99999999999999,
+        "lightPreference": "day",
+        "lighting": "day",
+        "ready": true,
+        "tiles": true,
+        "hash": "#simulador/castle/dos-mayo",
+        "defaultDraw": true
+      },
+      "expected": {
+        "eye": [
+          3084.189578146094,
+          397.17131471452,
+          -223.14458329052775
+        ],
+        "target": [
+          3012.0375851470694,
+          161.88948358165877,
+          -421.4256716331755
+        ],
+        "fov": 37.99999999999999
+      },
+      "dist": 0,
+      "directionDot": 1,
+      "fovError": 0
+    },
+    "atlas-candidate-webgl-back-proof": {
+      "armed": 37,
+      "from": "#castle/ciudadela",
+      "to": "#castle/dos-mayo",
+      "n": 56,
+      "streak": 2,
+      "row": {
+        "n": 56,
+        "arc": 1,
+        "returning": 1,
+        "place": "castle",
+        "stop": "dos-mayo",
+        "detailStop": "dos-mayo",
+        "mode": "current",
+        "reserve": false,
+        "loaded": true,
+        "pose": {
+          "mode": "orbit",
+          "eye": [
+            3084.189578146094,
+            397.17131471452,
+            -223.14458329052775
+          ],
+          "target": [
+            3012.0375851470694,
+            161.88948358165874,
+            -421.42567163317545
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 37.99999999999999,
+          "targetLift": 2.0181999999999505,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "actualEye": [
+          3084.189578146094,
+          397.17131471452,
+          -223.14458329052775
+        ],
+        "actualGround": 94.99124945987333,
+        "direction": [
+          -0.22830298329244744,
+          -0.7444776191125902,
+          -0.6274000497770283
+        ],
+        "fov": 37.99999999999999,
+        "lightPreference": "day",
+        "lighting": "day",
+        "ready": true,
+        "tiles": true,
+        "hash": "#castle/dos-mayo",
+        "defaultDraw": true
+      },
+      "expected": {
+        "eye": [
+          3084.189578146094,
+          397.17131471452,
+          -223.14458329052775
+        ],
+        "target": [
+          3012.0375851470694,
+          161.88948358165877,
+          -421.4256716331755
+        ],
+        "fov": 37.99999999999999
+      },
+      "dist": 0,
+      "directionDot": 1,
+      "fovError": 0
+    },
+    "atlas-base-webgl-back-proof": {
+      "armed": 44,
+      "from": "#castle/ciudadela",
+      "to": "#castle/dos-mayo",
+      "n": 59,
+      "streak": 2,
+      "row": {
+        "n": 59,
+        "arc": 1,
+        "returning": 1,
+        "place": "castle",
+        "stop": "dos-mayo",
+        "detailStop": "dos-mayo",
+        "mode": "current",
+        "reserve": false,
+        "loaded": true,
+        "pose": {
+          "mode": "orbit",
+          "eye": [
+            3084.189578146094,
+            397.17131471452,
+            -223.14458329052775
+          ],
+          "target": [
+            3012.0375851470694,
+            161.88948358165874,
+            -421.42567163317545
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 37.99999999999999,
+          "targetLift": 2.0181999999999505,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "actualEye": [
+          3084.189578146094,
+          397.17131471452,
+          -223.14458329052775
+        ],
+        "actualGround": 94.99124945987333,
+        "direction": [
+          -0.22830298329244744,
+          -0.7444776191125902,
+          -0.6274000497770283
+        ],
+        "fov": 37.99999999999999,
+        "lightPreference": "day",
+        "lighting": "day",
+        "ready": true,
+        "tiles": true,
+        "hash": "#castle/dos-mayo",
+        "defaultDraw": true
+      },
+      "expected": {
+        "eye": [
+          3084.189578146094,
+          397.17131471452,
+          -223.14458329052775
+        ],
+        "target": [
+          3012.0375851470694,
+          161.88948358165877,
+          -421.4256716331755
+        ],
+        "fov": 37.99999999999999
+      },
+      "dist": 0,
+      "directionDot": 1,
+      "fovError": 0
+    }
+  },
+  "casosConjuntos": {
+    "sim-webgl2-last": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 733327,
+          "eraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "webgl2",
+          "triangles": 1741559
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "webgl2",
+          "triangles": 963829
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "webgl2",
+          "triangles": 801471
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "webgl2",
+          "triangles": 801471
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "sim-webgl2-first": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "webgl2",
+          "triangles": 713929
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "webgl2",
+          "triangles": 1187530
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "webgl2",
+          "triangles": 706711
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 1564325,
+          "eraRestored": true
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "atlas-webgl2-last": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 811895,
+          "eraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "webgl2",
+          "triangles": 1110236
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "webgl2",
+          "triangles": 472788
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "webgl2",
+          "triangles": 705960
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "webgl2",
+          "triangles": 1261816
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "atlas-webgl2-first": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "webgl2",
+          "triangles": 710857
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "webgl2",
+          "triangles": 1380006
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "webgl2",
+          "triangles": 704503
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 1570418,
+          "eraRestored": true
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "sim-2d-all": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "2d",
+          "triangles": null
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "atlas-2d-all": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "2d",
+          "triangles": null
+        }
+      ],
+      "errors": [],
+      "missing": []
+    }
+  },
+  "limite": "WebKit emulado; no Safari físico, WebGPU ni reproducción del color a escala de obra."
+}

@@ -1,0 +1,593 @@
+{
+  "baseConjunta": "a5064bf68458bbf8edb985e9ab628aea8657208e",
+  "deltaDist": [
+    "js/coast-pier.js"
+  ],
+  "alcance": "WebKit emulado; no Safari físico, WebGPU ni confirmación de acceso físico.",
+  "comparacionesDirigidas": {
+    "sim-walk-comparison": {
+      "ok": true,
+      "front": "sim",
+      "phase": "walk",
+      "base": "8654c54c5ba5cf40f981a69a1765975c3db6ed3d",
+      "dist": "682e8773dc629d38e1b0e5ef2e9266c491b6447e",
+      "patch": "ffdd50edc581a915df9bb90f91a54ca3dcb2273fe1fbd3287591a1f4207798d4",
+      "result": {
+        "walk": [
+          {
+            "landing": [
+              50.075178125218386,
+              -0.9316666682439065,
+              5.6000000000000005
+            ],
+            "final": [
+              50.62556461608075,
+              -13.808663227050605,
+              5.6000000000000005
+            ],
+            "forwardDt": 10.967,
+            "maxFrameStride": 0.13599999999811868,
+            "lostSupportedFrames": 0,
+            "next": {
+              "deck": null,
+              "y": 2.8227746438259436,
+              "safe": true
+            }
+          },
+          {
+            "landing": [
+              50.075178125218386,
+              -0.9316666682439065,
+              5.6000000000000005
+            ],
+            "final": [
+              50.62556461608075,
+              -13.808663227050605,
+              5.6000000000000005
+            ],
+            "forwardDt": 10.999,
+            "maxFrameStride": 0.13599999999811868,
+            "lostSupportedFrames": 0,
+            "next": {
+              "deck": null,
+              "y": 2.8227746438259436,
+              "safe": true
+            }
+          }
+        ]
+      }
+    },
+    "atlas-walk-comparison": {
+      "ok": true,
+      "front": "atlas",
+      "phase": "walk",
+      "base": "8654c54c5ba5cf40f981a69a1765975c3db6ed3d",
+      "dist": "682e8773dc629d38e1b0e5ef2e9266c491b6447e",
+      "patch": "ffdd50edc581a915df9bb90f91a54ca3dcb2273fe1fbd3287591a1f4207798d4",
+      "result": {
+        "walk": [
+          {
+            "landing": [
+              50.075178125218386,
+              -0.9316666682439065,
+              5.6000000000000005
+            ],
+            "final": [
+              50.62556461608075,
+              -13.808663227050605,
+              5.6000000000000005
+            ],
+            "forwardDt": 11.046000000000001,
+            "maxFrameStride": 0.13599999999811868,
+            "lostSupportedFrames": 0,
+            "next": {
+              "deck": null,
+              "y": 2.8227746438259436,
+              "safe": true
+            }
+          },
+          {
+            "landing": [
+              50.075178125218386,
+              -0.9316666682439065,
+              5.6000000000000005
+            ],
+            "final": [
+              50.62556461608075,
+              -13.808663227050605,
+              5.6000000000000005
+            ],
+            "forwardDt": 10.904,
+            "maxFrameStride": 0.13599999999811868,
+            "lostSupportedFrames": 0,
+            "next": {
+              "deck": null,
+              "y": 2.8227746438259436,
+              "safe": true
+            }
+          }
+        ]
+      }
+    },
+    "sim-visual-comparison": {
+      "ok": true,
+      "front": "sim",
+      "phase": "visual",
+      "base": "8654c54c5ba5cf40f981a69a1765975c3db6ed3d",
+      "dist": "682e8773dc629d38e1b0e5ef2e9266c491b6447e",
+      "patch": "ffdd50edc581a915df9bb90f91a54ca3dcb2273fe1fbd3287591a1f4207798d4",
+      "result": {
+        "oblique": {
+          "firm": {
+            "points": 39,
+            "medianRGB8": 0,
+            "p90RGB8": 0
+          },
+          "sand-witness": {
+            "points": 39,
+            "medianRGB8": 0,
+            "p90RGB8": 0
+          },
+          "riprap-witness": {
+            "points": 31,
+            "medianRGB8": 0,
+            "p90RGB8": 0
+          },
+          "rockRays": [
+            48,
+            0
+          ],
+          "changed": {
+            "samples": 1619,
+            "pixelsChangedRGB8_13": 1217,
+            "newBlack": 0
+          }
+        },
+        "low": {
+          "firm": {
+            "points": 36,
+            "medianRGB8": 0.0,
+            "p90RGB8": 0
+          },
+          "sand-witness": {
+            "points": 39,
+            "medianRGB8": 0,
+            "p90RGB8": 0
+          },
+          "riprap-witness": {
+            "points": 31,
+            "medianRGB8": 0,
+            "p90RGB8": 0
+          },
+          "rockRays": [
+            48,
+            0
+          ],
+          "changed": {
+            "samples": 1768,
+            "pixelsChangedRGB8_13": 1631,
+            "newBlack": 0
+          }
+        },
+        "water": {
+          "firm": {
+            "points": 39,
+            "medianRGB8": 0,
+            "p90RGB8": 0
+          },
+          "sand-witness": {
+            "points": 39,
+            "medianRGB8": 0,
+            "p90RGB8": 0
+          },
+          "riprap-witness": {
+            "points": 31,
+            "medianRGB8": 0,
+            "p90RGB8": 0
+          },
+          "water": {
+            "points": 40,
+            "medianRGB8": 0.0,
+            "p90RGB8": 0
+          },
+          "rockRays": [
+            48,
+            0
+          ]
+        },
+        "return": {
+          "firm": {
+            "points": 39,
+            "medianRGB8": 0,
+            "p90RGB8": 0
+          },
+          "sand-witness": {
+            "points": 39,
+            "medianRGB8": 0,
+            "p90RGB8": 0
+          },
+          "riprap-witness": {
+            "points": 31,
+            "medianRGB8": 0,
+            "p90RGB8": 0
+          },
+          "rockRays": [
+            48,
+            0
+          ],
+          "changed": {
+            "samples": 1619,
+            "pixelsChangedRGB8_13": 1217,
+            "newBlack": 0
+          }
+        }
+      }
+    },
+    "atlas-visual-comparison": {
+      "ok": true,
+      "front": "atlas",
+      "phase": "visual",
+      "base": "8654c54c5ba5cf40f981a69a1765975c3db6ed3d",
+      "dist": "682e8773dc629d38e1b0e5ef2e9266c491b6447e",
+      "patch": "ffdd50edc581a915df9bb90f91a54ca3dcb2273fe1fbd3287591a1f4207798d4",
+      "result": {
+        "oblique": {
+          "firm": {
+            "points": 39,
+            "medianRGB8": 0,
+            "p90RGB8": 0
+          },
+          "sand-witness": {
+            "points": 39,
+            "medianRGB8": 0,
+            "p90RGB8": 0
+          },
+          "riprap-witness": {
+            "points": 31,
+            "medianRGB8": 0,
+            "p90RGB8": 0
+          },
+          "rockRays": [
+            48,
+            0
+          ],
+          "changed": {
+            "samples": 1619,
+            "pixelsChangedRGB8_13": 1217,
+            "newBlack": 0
+          }
+        },
+        "low": {
+          "firm": {
+            "points": 36,
+            "medianRGB8": 0.0,
+            "p90RGB8": 0
+          },
+          "sand-witness": {
+            "points": 39,
+            "medianRGB8": 0,
+            "p90RGB8": 0
+          },
+          "riprap-witness": {
+            "points": 31,
+            "medianRGB8": 0,
+            "p90RGB8": 0
+          },
+          "rockRays": [
+            48,
+            0
+          ],
+          "changed": {
+            "samples": 1768,
+            "pixelsChangedRGB8_13": 1631,
+            "newBlack": 0
+          }
+        },
+        "water": {
+          "firm": {
+            "points": 39,
+            "medianRGB8": 0,
+            "p90RGB8": 0
+          },
+          "sand-witness": {
+            "points": 39,
+            "medianRGB8": 0,
+            "p90RGB8": 0
+          },
+          "riprap-witness": {
+            "points": 31,
+            "medianRGB8": 0,
+            "p90RGB8": 0
+          },
+          "water": {
+            "points": 40,
+            "medianRGB8": 0.0,
+            "p90RGB8": 0
+          },
+          "rockRays": [
+            48,
+            0
+          ]
+        },
+        "return": {
+          "firm": {
+            "points": 39,
+            "medianRGB8": 0,
+            "p90RGB8": 0
+          },
+          "sand-witness": {
+            "points": 39,
+            "medianRGB8": 0,
+            "p90RGB8": 0
+          },
+          "riprap-witness": {
+            "points": 31,
+            "medianRGB8": 0,
+            "p90RGB8": 0
+          },
+          "rockRays": [
+            48,
+            0
+          ],
+          "changed": {
+            "samples": 1619,
+            "pixelsChangedRGB8_13": 1217,
+            "newBlack": 0
+          }
+        }
+      }
+    }
+  },
+  "casosConjuntos": {
+    "sim-webgl2-last": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 1119899,
+          "eraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "webgl2",
+          "triangles": 1775224
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "webgl2",
+          "triangles": 475020
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "webgl2",
+          "triangles": 488223
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "webgl2",
+          "triangles": 867517
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "sim-webgl2-first": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "webgl2",
+          "triangles": 713305
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "webgl2",
+          "triangles": 1349675
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "webgl2",
+          "triangles": 1412936
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 1207881,
+          "eraRestored": true
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "atlas-webgl2-last": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 736695,
+          "eraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "webgl2",
+          "triangles": 1733939
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "webgl2",
+          "triangles": 1091592
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "webgl2",
+          "triangles": 1212455
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "webgl2",
+          "triangles": 1212352
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "atlas-webgl2-first": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "webgl2",
+          "triangles": 2290165
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "webgl2",
+          "triangles": 1387254
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "webgl2",
+          "triangles": 2248990
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 1570840,
+          "eraRestored": true
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "sim-2d-all": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "2d",
+          "triangles": null
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "atlas-2d-all": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "2d",
+          "triangles": null
+        }
+      ],
+      "errors": [],
+      "missing": []
+    }
+  }
+}

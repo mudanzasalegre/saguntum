@@ -1,0 +1,917 @@
+{
+  "base": "a4aa955a5003390827d625d72b30eaafd331ae09",
+  "distBase": "94d4af9e3025342769fe79482d74fb83331716c3",
+  "engine": "WebKit WPE emulado",
+  "visual": {
+    "atlas": {
+      "ok": true,
+      "scope": "full",
+      "mode": "A/B matched pixel ROI plus same-callback first-visibility evidence",
+      "pairs": {
+        "origin06": {
+          "baseFrame": 2,
+          "candidateFrame": 2,
+          "eyeWorldMaxDelta": 0.0,
+          "projMaxDelta": 0.0,
+          "sizes": [
+            [
+              433,
+              767
+            ],
+            [
+              433,
+              767
+            ]
+          ],
+          "tier": [
+            1,
+            1
+          ],
+          "scale": [
+            0.68,
+            0.68
+          ],
+          "lighting": [
+            "golden",
+            "golden"
+          ],
+          "matchedForPixelComparison": true,
+          "region": [
+            0.15,
+            0.16,
+            0.85,
+            0.77
+          ],
+          "meanAbsoluteRGB": 0.0,
+          "fractionPixelsAbove12": 0.0,
+          "fullFrameEqual": true,
+          "roiWithinLimit": true
+        },
+        "to07": {
+          "baseFrame": 17,
+          "candidateFrame": 18,
+          "eyeWorldMaxDelta": 0.0,
+          "projMaxDelta": 0.0,
+          "sizes": [
+            [
+              357,
+              632
+            ],
+            [
+              357,
+              632
+            ]
+          ],
+          "tier": [
+            0,
+            0
+          ],
+          "scale": [
+            0.68,
+            0.68
+          ],
+          "lighting": [
+            "golden",
+            "golden"
+          ],
+          "matchedForPixelComparison": true,
+          "region": [
+            0.05,
+            0.085,
+            0.95,
+            0.18
+          ],
+          "meanAbsoluteRGB": 0.0,
+          "fractionPixelsAbove12": 0.0,
+          "fullFrameEqual": true,
+          "roiWithinLimit": true
+        },
+        "return06": {
+          "baseFrame": 33,
+          "candidateFrame": 33,
+          "eyeWorldMaxDelta": 0.0,
+          "projMaxDelta": 0.0,
+          "sizes": [
+            [
+              357,
+              632
+            ],
+            [
+              357,
+              632
+            ]
+          ],
+          "tier": [
+            0,
+            0
+          ],
+          "scale": [
+            0.68,
+            0.68
+          ],
+          "lighting": [
+            "golden",
+            "golden"
+          ],
+          "matchedForPixelComparison": true,
+          "region": [
+            0.15,
+            0.16,
+            0.85,
+            0.77
+          ],
+          "meanAbsoluteRGB": 0.003384869356528012,
+          "fractionPixelsAbove12": 2.0808623093409908e-05,
+          "fullFrameEqual": false,
+          "roiWithinLimit": true
+        },
+        "coast": {
+          "baseFrame": 63,
+          "candidateFrame": 63,
+          "eyeWorldMaxDelta": 0.0,
+          "projMaxDelta": 0.0,
+          "sizes": [
+            [
+              357,
+              632
+            ],
+            [
+              357,
+              632
+            ]
+          ],
+          "tier": [
+            0,
+            0
+          ],
+          "scale": [
+            0.68,
+            0.68
+          ],
+          "lighting": [
+            "golden",
+            "golden"
+          ],
+          "matchedForPixelComparison": true,
+          "region": [
+            0.12,
+            0.07,
+            0.87,
+            0.45
+          ],
+          "meanAbsoluteRGB": 0.0,
+          "fractionPixelsAbove12": 0.0,
+          "fullFrameEqual": false,
+          "roiWithinLimit": true
+        },
+        "marjal": {
+          "baseFrame": 88,
+          "candidateFrame": 86,
+          "eyeWorldMaxDelta": 0.0,
+          "projMaxDelta": 0.0,
+          "sizes": [
+            [
+              357,
+              632
+            ],
+            [
+              357,
+              632
+            ]
+          ],
+          "tier": [
+            0,
+            0
+          ],
+          "scale": [
+            0.68,
+            0.68
+          ],
+          "lighting": [
+            "golden",
+            "golden"
+          ],
+          "matchedForPixelComparison": true,
+          "region": [
+            0.18,
+            0.22,
+            0.82,
+            0.72
+          ],
+          "meanAbsoluteRGB": 0.0,
+          "fractionPixelsAbove12": 0.0,
+          "fullFrameEqual": true,
+          "roiWithinLimit": true
+        }
+      },
+      "blocked": [],
+      "plans": {
+        "routes": 5,
+        "added": [],
+        "removed": [],
+        "noNewLoads": true
+      },
+      "transition": {
+        "baseFirstDepthPositive": 11,
+        "candidateFirstDepthPositive": 12,
+        "candidateMirrorDraw": 12,
+        "mirrorAgeAtFrameEntryMs": 0,
+        "baseAndCandidateFirstViewMatrixDiff": [
+          0.0,
+          0.0
+        ],
+        "sameViewEnoughForNumericComparison": true,
+        "candidateUpdatedFromEarlierExterior": true,
+        "note": "The first positive GPU depth sample is attested, not assumed from mesh submission. Inspect paired moving images only if camera evidence matches; use settled controls otherwise."
+      }
+    },
+    "sim": {
+      "ok": true,
+      "scope": "full",
+      "mode": "A/B matched pixel ROI plus same-callback first-visibility evidence",
+      "pairs": {
+        "origin06": {
+          "baseFrame": 2,
+          "candidateFrame": 2,
+          "eyeWorldMaxDelta": 0.0,
+          "projMaxDelta": 0.0,
+          "sizes": [
+            [
+              433,
+              767
+            ],
+            [
+              433,
+              767
+            ]
+          ],
+          "tier": [
+            1,
+            1
+          ],
+          "scale": [
+            0.68,
+            0.68
+          ],
+          "lighting": [
+            "solar",
+            "solar"
+          ],
+          "matchedForPixelComparison": true,
+          "region": [
+            0.15,
+            0.16,
+            0.85,
+            0.77
+          ],
+          "meanAbsoluteRGB": 0.0,
+          "fractionPixelsAbove12": 0.0,
+          "fullFrameEqual": false,
+          "roiWithinLimit": true
+        },
+        "to07": {
+          "baseFrame": 18,
+          "candidateFrame": 18,
+          "eyeWorldMaxDelta": 0.0,
+          "projMaxDelta": 0.0,
+          "sizes": [
+            [
+              357,
+              632
+            ],
+            [
+              357,
+              632
+            ]
+          ],
+          "tier": [
+            0,
+            0
+          ],
+          "scale": [
+            0.68,
+            0.68
+          ],
+          "lighting": [
+            "solar",
+            "solar"
+          ],
+          "matchedForPixelComparison": true,
+          "region": [
+            0.05,
+            0.085,
+            0.95,
+            0.18
+          ],
+          "meanAbsoluteRGB": 0.0008134302526825891,
+          "fractionPixelsAbove12": 5.1921079958463136e-05,
+          "fullFrameEqual": false,
+          "roiWithinLimit": true
+        },
+        "return06": {
+          "baseFrame": 32,
+          "candidateFrame": 33,
+          "eyeWorldMaxDelta": 0.0,
+          "projMaxDelta": 0.0,
+          "sizes": [
+            [
+              357,
+              632
+            ],
+            [
+              357,
+              632
+            ]
+          ],
+          "tier": [
+            0,
+            0
+          ],
+          "scale": [
+            0.68,
+            0.68
+          ],
+          "lighting": [
+            "solar",
+            "solar"
+          ],
+          "matchedForPixelComparison": true,
+          "region": [
+            0.15,
+            0.16,
+            0.85,
+            0.77
+          ],
+          "meanAbsoluteRGB": 0.0,
+          "fractionPixelsAbove12": 0.0,
+          "fullFrameEqual": true,
+          "roiWithinLimit": true
+        },
+        "coast": {
+          "baseFrame": 60,
+          "candidateFrame": 66,
+          "eyeWorldMaxDelta": 0.0,
+          "projMaxDelta": 0.0,
+          "sizes": [
+            [
+              357,
+              632
+            ],
+            [
+              357,
+              632
+            ]
+          ],
+          "tier": [
+            0,
+            0
+          ],
+          "scale": [
+            0.68,
+            0.68
+          ],
+          "lighting": [
+            "solar",
+            "solar"
+          ],
+          "matchedForPixelComparison": true,
+          "region": [
+            0.12,
+            0.07,
+            0.87,
+            0.45
+          ],
+          "meanAbsoluteRGB": 0.0,
+          "fractionPixelsAbove12": 0.0,
+          "fullFrameEqual": false,
+          "roiWithinLimit": true
+        },
+        "marjal": {
+          "baseFrame": 86,
+          "candidateFrame": 94,
+          "eyeWorldMaxDelta": 0.0,
+          "projMaxDelta": 0.0,
+          "sizes": [
+            [
+              357,
+              632
+            ],
+            [
+              357,
+              632
+            ]
+          ],
+          "tier": [
+            0,
+            0
+          ],
+          "scale": [
+            0.68,
+            0.68
+          ],
+          "lighting": [
+            "solar",
+            "solar"
+          ],
+          "matchedForPixelComparison": true,
+          "region": [
+            0.18,
+            0.22,
+            0.82,
+            0.72
+          ],
+          "meanAbsoluteRGB": 0.0,
+          "fractionPixelsAbove12": 0.0,
+          "fullFrameEqual": true,
+          "roiWithinLimit": true
+        }
+      },
+      "blocked": [],
+      "plans": {
+        "routes": 5,
+        "added": [],
+        "removed": [],
+        "noNewLoads": true
+      },
+      "transition": {
+        "baseFirstDepthPositive": 12,
+        "candidateFirstDepthPositive": 12,
+        "candidateMirrorDraw": 12,
+        "mirrorAgeAtFrameEntryMs": 0,
+        "baseAndCandidateFirstViewMatrixDiff": [
+          0.0,
+          0.0
+        ],
+        "sameViewEnoughForNumericComparison": false,
+        "candidateUpdatedFromEarlierExterior": true,
+        "note": "The first positive GPU depth sample is attested, not assumed from mesh submission. Inspect paired moving images only if camera evidence matches; use settled controls otherwise."
+      }
+    }
+  },
+  "joint": {
+    "sim-webgl2-last": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 1342345,
+          "eraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "webgl2",
+          "triangles": 1749737
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "webgl2",
+          "triangles": 958341
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "webgl2",
+          "triangles": 474303
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "webgl2",
+          "triangles": 846733
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    },
+    "sim-webgl2-first": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "webgl2",
+          "triangles": 2284028
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "webgl2",
+          "triangles": 1539099
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "webgl2",
+          "triangles": 1412936
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 1569263,
+          "eraRestored": true
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {},
+      "overview": {
+        "startSampleMs": 12605,
+        "drawSampleMs": 12768,
+        "firstPending": 0,
+        "secondPending": 0,
+        "triangles": 842855,
+        "elapsedMs": 12870
+      },
+      "phase": "teatro-orchestra"
+    },
+    "atlas-webgl2-last": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 995787,
+          "eraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "webgl2",
+          "triangles": 907547
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "webgl2",
+          "triangles": 1301006
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "webgl2",
+          "triangles": 774528
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "webgl2",
+          "triangles": 1211501
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    },
+    "atlas-webgl2-first": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "webgl2",
+          "triangles": 1675313
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "webgl2",
+          "triangles": 1429599
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "webgl2",
+          "triangles": 3422483
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 2121111,
+          "eraRestored": true
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    },
+    "sim-2d-all": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "2d",
+          "triangles": null
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    },
+    "atlas-2d-all": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "2d",
+          "triangles": null
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    }
+  },
+  "teatroGaleria": {
+    "atlas-2d": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "theatre",
+          "stop": "teatro-basilicas",
+          "engine": "2d",
+          "triangles": null,
+          "historicalArchive": "https://www.centroarqueologicosaguntino.es/uploads/descargas/399_07_nuevas_aportaciones.pdf#page=18",
+          "returnedActual": true
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    },
+    "atlas-webgl2": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "theatre",
+          "stop": "teatro-basilicas",
+          "engine": "webgl2",
+          "triangles": 624231,
+          "historicalArchive": "https://www.centroarqueologicosaguntino.es/uploads/descargas/399_07_nuevas_aportaciones.pdf#page=18",
+          "returnedActual": true
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    },
+    "sim-2d": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "theatre",
+          "stop": "teatro-basilicas",
+          "engine": "2d",
+          "triangles": null,
+          "historicalArchive": "https://www.centroarqueologicosaguntino.es/uploads/descargas/399_07_nuevas_aportaciones.pdf#page=18",
+          "returnedActual": true
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    },
+    "sim-webgl2": {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "theatre",
+          "stop": "teatro-basilicas",
+          "engine": "webgl2",
+          "triangles": 1119671,
+          "actualGalleryBefore": 1,
+          "historicalArchive": "https://www.centroarqueologicosaguntino.es/uploads/descargas/399_07_nuevas_aportaciones.pdf#page=18",
+          "returnedActual": true
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {}
+    }
+  },
+  "teatroGaleriaDirectaSim3d": {
+    "ok": false,
+    "error": "TimeoutError('Locator.wait_for: Timeout 20000ms exceeded.\\nCall log:\\n  - waiting for locator(\"#sim-theatre-photos select[data-theatre-archive-select]\")\\n')",
+    "steps": [],
+    "blockedHosts": [],
+    "errors": [],
+    "missing": [],
+    "observed": {
+      "place": "theatre",
+      "stop": null,
+      "engine": "webgl2",
+      "heritage": {
+        "requested": [
+          "theatre"
+        ],
+        "loaded": [
+          "theatre"
+        ],
+        "loading": false,
+        "failures": {},
+        "lastPreparation": {
+          "id": "theatre",
+          "ms": 3685,
+          "level": "patrimonial",
+          "distanceM": 1406,
+          "rangeM": 9332,
+          "context": true
+        },
+        "theatreEra": "historical",
+        "theatreTerrain": "icv1977",
+        "silhouettes": [
+          "plaza-mayor",
+          "berenguer",
+          "sangre",
+          "salvador",
+          "calvario",
+          "juderia",
+          "museo",
+          "ermita-sant-cristofol",
+          "begona",
+          "museo-industrial",
+          "grau-vell",
+          "trinquet-municipal",
+          "alqueria-aigua-fresca",
+          "economato",
+          "sanatorio",
+          "talleres",
+          "casino",
+          "gerencia",
+          "ayuntamiento",
+          "marjal-moros",
+          "glorieta"
+        ],
+        "lights": 0,
+        "warming": 1,
+        "worker": "sin iniciar",
+        "warmed": [
+          "theatre",
+          "castle"
+        ],
+        "approach": null,
+        "theatreSectionD": false,
+        "theatreDrainagePlan": false,
+        "visit": null,
+        "levels": {
+          "theatre": "patrimonial"
+        },
+        "contexts": [
+          {
+            "id": "theatre",
+            "meshes": 27,
+            "triangles": 38001,
+            "trees": 21,
+            "paths": 5,
+            "pavingAreaM2": 254
+          }
+        ],
+        "landscapes": {}
+      }
+    }
+  },
+  "teatroCPU": {
+    "base": "a4aa955a5003390827d625d72b30eaafd331ae09",
+    "tree": "94d4af9e3025342769fe79482d74fb83331716c3",
+    "patchSha256": "8400140890b8cf58922ea7646f7fe72846b15e948b624e6fdfd0af4ba9ece5b7",
+    "dataSha256": "5d0276593b28b41ad20970445041e4ffdf863ce30fa3da285b6b482992762a59",
+    "targetId": "teatro-basilicas",
+    "url": "https://www.centroarqueologicosaguntino.es/uploads/descargas/399_07_nuevas_aportaciones.pdf#page=18",
+    "guideCounts": {
+      "actualStops": 16,
+      "historicalGalleries": 11,
+      "selectableHistoricalZones": 10,
+      "archiveLinksTargetBefore": 14,
+      "archiveLinksTargetAfter": 15
+    },
+    "states": {
+      "atlasActualSame": 64,
+      "atlasHistoricalSame": 18,
+      "atlasHistoricalOnlyTarget": 4,
+      "simActualSame": 16,
+      "simHistoricalSame": 18,
+      "simHistoricalOnlyTarget": 2
+    },
+    "wiringUnchanged": {
+      "dist/js/app.js": "45b05fbfd0683c5b3e9263025284b8afdeb07c954cc6bfdc9bebd22514d6f394",
+      "dist/js/territory.js": "26ba848ebfd7413f52c4ec9b69cc057e55c5a68d868b83c4cd664dbd0c026145"
+    },
+    "rowsOnlyDelta": 1,
+    "embeddedPhotosAdded": 0,
+    "geometryNavigationChanged": false,
+    "limits": "Native Atlas createMonumentVisit and shared Sim gallery helpers executed in Node using minimal DOM state; no browser, GPU, pixel or physical mobile claims."
+  }
+}

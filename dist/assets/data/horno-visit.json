@@ -1879,8 +1879,8 @@
       "label": "Pabellón y alrededores",
       "regionId": "conjunto",
       "period": "contemporary",
-      "intro": "Al bajar la mirada aparecen el pabellón, la plaza de acceso, el perímetro y las naves próximas. Sus escalas permiten situar la pieza industrial dentro del Puerto contemporáneo y recuperar la continuidad del paisaje fabril.",
-      "narrative": "Al bajar la mirada aparecen el pabellón, la plaza de acceso, el perímetro y las naves próximas. Sus escalas permiten situar la pieza industrial dentro del Puerto contemporáneo y recuperar la continuidad del paisaje fabril.",
+      "intro": "El pabellón y las naves sitúan el horno en el Puerto actual. Al sur del pabellón, junto al borde entre el pavimento de la plaza y la grava, está el tapapiqueras. Se reconoce por el disco horizontal y el cuerpo suspendido bajo el brazo.",
+      "narrative": "El pabellón y las naves sitúan el horno en el Puerto actual. Al sur del pabellón, junto al borde entre el pavimento de la plaza y la grava, está el tapapiqueras. Se reconoce por el disco horizontal y el cuerpo suspendido bajo el brazo.",
       "facts": [
         {
           "text": "El pabellón de recepción y la vía perimetral son incorporaciones posteriores a la etapa industrial del horno.",
@@ -2019,6 +2019,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "El frente inclinado y el voladizo del pabellón, 2012",
+            "url": "https://3.bp.blogspot.com/-63cn8sv-pqk/UJa4gEUs9jI/AAAAAAAAJ_g/heDAfpdFuIc/s1600/3.JPG",
+            "note": "Diana Sánchez Mustieles · 23 de octubre de 2012. Se ven la cara inclinada y el espacio bajo el voladizo. La foto no fija cotas ni documenta un acceso actual."
+          },
           {
             "label": "Vía curva entre la plaza y la calzada, 2023",
             "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_18.jpg",

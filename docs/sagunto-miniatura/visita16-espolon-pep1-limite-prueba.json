@@ -1,0 +1,102 @@
+{
+  "base": "f38891f6472ffa440fbcb45367212a3bb255949b",
+  "dist": "8b200720d88e78e7770c4ef6d092375b9b0a3b5f",
+  "pdfSHA256": "442eb4a23c3531ec71a37da94e0c8c9687210fa69408fcdac6fcd8aae9efc5db",
+  "pdfPage": 2,
+  "vector": "pdftoppm -f 2 -l 2 -scale-to 3300 -png",
+  "source": "https://www.sagunto.es/media/d5hjcujr/04-95pl_planos_opt.pdf",
+  "orthoGrid": {
+    "WN_EN": [
+      732940.0,
+      4395510.0
+    ],
+    "scale_px_per_m": 2.1,
+    "extent_px": [
+      1360,
+      820
+    ],
+    "crs": "ETRS89 / UTM zone 30N (EPSG:25830)"
+  },
+  "fitted": {
+    "small_square": [
+      [
+        2539.0,
+        635.0
+      ],
+      [
+        374.0,
+        324.0
+      ]
+    ],
+    "orchestra": [
+      [
+        1530.0,
+        940.0
+      ],
+      [
+        1082.0,
+        162.0
+      ]
+    ]
+  },
+  "check": {
+    "SW_corner_SF": [
+      [
+        2303.0,
+        410.0
+      ],
+      [
+        513.0,
+        496.0
+      ]
+    ],
+    "difference_m": 6.684
+  },
+  "confirmed_exact_blobs": {
+    "dist/assets/data/historic-context.json": "8cab0f3dd157d3ee6170b080a8df488f263df07e",
+    "dist/assets/data/orthophoto.json": "c8ae78fdd7baf7c013349377eb695b17be970bc5",
+    "dist/assets/territory/landscape/atlas-0_1.webp": "19a5fa30b80105cc7cdb3c43d5995937176d0c06",
+    "dist/assets/territory/landscape/atlas-1_1.webp": "dac1c2ae074a0e691c58792fdae2f48c09b5d604",
+    "dist/assets/territory/landscape/atlas-0_2.webp": "d59eca986e00d8ea07c36080586d846e764abbe0",
+    "dist/assets/territory/landscape/atlas-1_2.webp": "1609fdecc005dfa2aed878cc26f65c113d63a5e2"
+  },
+  "limit": {
+    "p": 2790,
+    "world_x_west_of_it": true
+  },
+  "points": {
+    "remate_norte": {
+      "world_EN": [
+        733010.12,
+        4395454.56
+      ],
+      "frame_E_m": 733042.338,
+      "west_of_frame_m": 32.218,
+      "frame_E_sensitivity_m": [
+        733031.756,
+        733052.462
+      ],
+      "sheet_pixel": [
+        2887.962,
+        912.991
+      ]
+    },
+    "extremo_oeste_del_contorno": {
+      "world_EN": [
+        732966.6469725806,
+        4395433.97144195
+      ],
+      "frame_E_m": 733040.923,
+      "west_of_frame_m": 74.276,
+      "frame_E_sensitivity_m": [
+        733030.765,
+        733050.623
+      ],
+      "sheet_pixel": [
+        3015.844,
+        841.307
+      ]
+    }
+  },
+  "claim": "The historical map does not cover the western head of the fortress. Not statement of fabric or access, historical or present. No measurement of heights."
+}

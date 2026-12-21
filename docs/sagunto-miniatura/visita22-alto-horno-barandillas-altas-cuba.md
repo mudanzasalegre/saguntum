@@ -17,3 +17,9 @@ Sincronizar las tres anclas del worker: `python research/validation-v22/sync-hor
 ![Dos ángulos fijos en Atlas y Simulador, antes y después](visita22-alto-horno-barandillas-visores.webp)
 
 [Resultados WebKit emulado, 375 × 664 DPR 3](../../research/validation-v22/horno-cuba-upper-rails-webkit.json). Las dos cámaras de diagnóstico no representan accesos públicos.
+
+## Un nivel inferior que todavía no se ha ajustado
+
+En la segunda pasarela visible por encima del tubo anular, se distinguen tres perfiles horizontales antes del canto de la rejilla. La [foto de María Sanz, publicada en 2025](https://www.traveler.es/articulos/en-el-interior-del-unico-alto-horno-de-espana-que-puede-visitarse-por-dentro) deja ver el pasamanos y dos travesaños; la [foto 22 de 19Tarrestnom65, de junio de 2023](https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_22.jpg) permite distinguirlos desde otro ángulo, entre las diagonales. El tubo anular y la primera rejilla directamente sobre él fijan el orden. No se cuenta el canto de la rejilla como travesaño ni se confunde con los tubos de la escalera.
+
+En ese nivel del modelo (y local 13,3; no cota de obra), 32 rayos alrededor del perímetro detectan el pasamanos y un único travesaño en ambos constructores; no detectan nada a las dos alturas de control que se usaron en las barandillas altas. Los niveles contiguos conservan la pauta anterior. Las dos fotos no registran todos los lados ni fijan un mismo vano con dos anclas en planta. No se extiende por ello el patrón al anillo completo, no se ajustan alturas ni se cambia el modelo o el recorrido. Falta una planta de ese piso o una vista que una la línea de escalera con un montante fijo, en ese mismo nivel.

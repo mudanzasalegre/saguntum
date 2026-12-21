@@ -42,7 +42,6 @@ track=false;assert.deepEqual(requests,[]);
 // A positive label means the named footprint/anchor was visually tested, not
 // that the entire monument or visit was rebuilt to survey accuracy.
 const dedicated={
- 'marjal-moros':['Solo el observatorio de les Fotges sobre la huella de su cubierta','paisajes-marjal-fotges-reserva.md'],
  'santa-maria':['Iglesia y torre, no el pavimento de Plaça Major','siluetas-territoriales-piloto.jpg'],
  juderia:['Solamente el arco abierto del Portalet, no todas las fachadas','siluetas-soledad-portalet-qa-webkit.json'],
  calvario:['Ermita de la Soledad, no itinerario completo ni ladera','siluetas-soledad-portalet-qa-webkit.json'],
@@ -74,12 +73,12 @@ const dedicated={
  'grau-vell':['Fortín conservado y cuerpos actuales, no toda la visita arqueológica','silueta-grau-vell.md']
 };
 const alias={
- 'plaza-mayor':'La reserva compartida dibuja Santa María; plaza, Almudín y entorno no tienen silueta propia aquí',
- diana:'Comparte Berenguer y añade un tramo visible del muro de Diana'
+ 'plaza-mayor':'La reserva compartida dibuja Santa María; plaza, Almudín y entorno no tienen silueta propia aquí'
 };
+const sharedPiece={diana:['Dos paños actuales visibles a 145 m desde la plaza; comparte la malla de Berenguer','visita13-diana-silueta.md']};
 const reserve={
  castle:['Reserva de murallas con piloto Almenara; no cubre todos los detalles de plazas y torres','siluetas-reserva-almenara.md'],
- horno:['Reserva del vaso y estructura principal; no equivale al detalle cercano','siluetas-reserva-horno-qa-webkit.json'],
+ horno:['Vaso, pasarelas, pabellón y tubo anular; no equivale al detalle cercano','visita22-silueta-tubo-anular.md'],
  'pantalan-paseo':['Reserva compartida con pérgolas y apoyos; el acceso y la rampa no quedan validados por ella','siluetas-reserva-pantalan.md'],
  'pantalan-maritimo':['La misma malla que el Paseo, no otra visita física ni tramos históricos reconstruidos','siluetas-reserva-pantalan.md']
 };
@@ -96,7 +95,8 @@ const noMass={
 };
 const pending={};
 const piece={glorieta:['Únicamente el pedestal y las figuras de Romeu; no plaza, árboles ni viviendas','silueta-glorieta-romeu.md']};
-const domain={dedicated,alias,reserve,piece,noMass,pending};
+const shelter={'marjal-moros':['Caseta de les Fotges, no una masa para el humedal; legible a unos 100 m','paisajes-marjal-fotges-reserva.md']};
+const domain={dedicated,alias,sharedPiece,reserve,piece,shelter,noMass,pending};
 const rows=places.map(place=>{
  const id=place.id,key=modelId(id),bucket=Object.entries(domain).filter(([,data])=>Object.hasOwn(data,id));
  assert.equal(bucket.length,1,id+' lacks an explicit coverage label');
@@ -105,13 +105,24 @@ const rows=places.map(place=>{
  if(state==='dedicated'||state==='alias')assert(mesh?.userData.visualClaimIds?.length,id+' should inherit an explicit visual-only form');
  if(state==='reserve')assert(mesh?.userData.claims?.length&&!mesh?.userData.visualClaimIds,id+' should use an older reserve');
  if(state==='piece'){assert(mesh,id+' needs a piece');assert.deepEqual(mesh.userData.claims,[]);assert.deepEqual(mesh.userData.visualClaimIds,[]);}
- if(id==='marjal-moros'){
+ if(state==='sharedPiece'){
+  const pos=mesh?.geometry.attributes.position;
+  assert.equal(mesh,low.get('berenguer'));
+  assert(Number.isInteger(mesh.userData.currentDianaFrom));
+  assert.equal((pos.count-mesh.userData.currentDianaFrom)/3,40);
+ }
+ if(state==='shelter'){
+  assert.deepEqual(mesh?.userData.claims,[]);
   assert.deepEqual(mesh.userData.visualClaimIds,['osm-1134646154']);
-  assert.deepEqual(mesh.userData.claims,[]);
  }
  if(state==='noMass'||state==='pending')assert(!mesh,id+' new overview shape is not classified');
  let meshes=0,triangles=0;
  if(mesh)mesh.traverse(o=>{if(o.isMesh){meshes++;const g=o.geometry;triangles+=(g.index?.count??g.attributes.position.count)/3*(o.isInstancedMesh?o.count:1);}});
+ if(state==='shelter')assert.equal(triangles,60);
+ if(id==='horno'){
+  const tube=mesh.getObjectByName('Tubo anular de aire · silueta');
+  assert.equal(tube.geometry.index.count/3,288+48);
+ }
  return {number:place.number,id,name:place.name,area:atlasArea(place).id,model:key,state,note,evidence,overview:{meshes,triangles,visualIds:mesh?.userData.visualClaimIds??null}};
 });
 assert.equal(rows.length,Object.values(domain).reduce((n,r)=>n+Object.keys(r).length,0));
@@ -119,13 +130,14 @@ assert.deepEqual(rows.map(r=>r.number),rows.map((_,i)=>i+1));
 assert.deepEqual([...low.keys()].sort(),[...new Set(rows.filter(r=>r.overview.meshes).map(r=>r.model))].sort());
 const groups=Object.groupBy(rows,row=>row.model),modelStatus={};
 for(const group of Object.values(groups)){
- const main=group.find(row=>row.state!=='alias');assert(main);
- assert(group.every(row=>row.state==='alias'||row.state===main.state));
+ const inherited=row=>row.state==='alias'||row.state==='sharedPiece';
+ const main=group.find(row=>!inherited(row));assert(main);
+ assert(group.every(row=>inherited(row)||row.state===main.state));
  modelStatus[main.state]=(modelStatus[main.state]||0)+1;
 }
 const visitStatus=Object.fromEntries(Object.keys(domain).map(k=>[k,rows.filter(r=>r.state===k).length]));
-assert.deepEqual(visitStatus,{dedicated:21,alias:2,reserve:4,piece:1,noMass:9,pending:0});
-assert.deepEqual({...modelStatus},{dedicated:21,reserve:3,piece:1,noMass:9});
+assert.deepEqual(visitStatus,{dedicated:20,alias:1,sharedPiece:1,reserve:4,piece:1,shelter:1,noMass:9,pending:0});
+assert.deepEqual({...modelStatus},{dedicated:20,reserve:3,piece:1,shelter:1,noMass:9});
 assert.equal(rows.filter(row=>row.overview.meshes>0).length,28);
 assert.equal(rows.length,37);assert.equal(Object.keys(groups).length,34);assert.equal(low.size,25);
 console.log(JSON.stringify({visits:rows.length,models:Object.keys(groups).length,lowModels:low.size,visitStatus,modelStatus,requests,rows},null,2));

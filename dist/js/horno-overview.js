@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {HORNO_FRAME,HORNO_SECTION_PROFILE,HORNO_TOWER,HORNO_SKIP,HORNO_BLEEDERS} from './horno-profile.js';
 
 // Drawing-frame LOD only: no textures, interior, controls, lamps, or visit I/O.
@@ -60,6 +61,10 @@ export function hornoOverview({place,heightAt,maskRing,frame}){
   const m=new THREE.InstancedMesh(geo,material(color),items.length);
   m.name=name;items.forEach((value,i)=>m.setMatrixAt(i,value));m.computeBoundingSphere();group.add(m);
  }
+ // Keep the near model's two transverse end girders between the side beams.
+ // The decks, railings and the bays under these cantilevers stay open here.
+ beam([16.27,41.74,-4.05],[16.27,41.74,4.05],.24,.42);
+ beam([11,50.75,-4.05],[11,50.75,4.05],.20,.38);
  mount(new THREE.BoxGeometry(1,1,1),'Celosía y skip abierto · silueta',0x667678,beams);
  mount(new THREE.CylinderGeometry(.5,.5,1,6),'Tubos pantalón y purgas · silueta',0x979e9d,ducts);
  // Carry the near model's maintenance tiers through the distant hand-off.
@@ -72,6 +77,17 @@ export function hornoOverview({place,heightAt,maskRing,frame}){
  lips.forEach(([y,r],i)=>rims.setMatrixAt(i,new THREE.Matrix4()
   .makeScale(r,y===24.9?.24:.08,r).setPosition(0,y-.045,0)));
  rims.computeBoundingSphere();group.add(rims);
+ // Preserve the main air ring below the maintenance tiers. These are the
+ // detailed model's local dimensions, with no small outlets or access geometry.
+ const airRing=new THREE.TorusGeometry(6,.43,6,24);
+ airRing.rotateX(-Math.PI/2);airRing.translate(0,9.20,0);
+ // Exterior air-feed bend from the detailed model, kept open at the mouth.
+ // Match the near alignment and outer radius, without interior lining or access.
+ const inletCurve=new THREE.CatmullRomCurve3([[-8.6,9.2,-2],[-7.3,9.2,-2],[-6,9.2,-1.2]].map(p=>v(...p)),false,'centripetal');
+ const inlet=new THREE.TubeGeometry(inletCurve,4,.43,6,false);
+ const air=new THREE.Mesh(mergeGeometries([airRing,inlet]),material(0xb4bebd));
+ airRing.dispose();inlet.dispose();
+ air.name='Tubo anular de aire · silueta';group.add(air);
  // The detail constructor rotates in the older drawing grid before
  // projecting to UTM. Register the extended skip in that exact local
  // frame as well, or the end of the incline slides sideways.
@@ -94,12 +110,26 @@ export function hornoOverview({place,heightAt,maskRing,frame}){
   const ring=y=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[x+i*.12,y,z+j*.12]);
   if(low<b)box(ring(low),ring(b));
  }
+ // Independent covered corridor, only its existing near-model envelope.
+ // Drawing-frame corners derived from the native corridor (not cat heights).
+ // Keep both ends and the space below its raised deck open.
+ const corridor=[[13.023412,23.5390787,1.2],[9.3066113,26.7209993,1.2],
+  [-6.6669883,8.0622416,5.7],[-2.9501877,4.880321,5.7]];
+ const at=(p,dy)=>[p[0],p[2]+dy,p[1]];
+ const roof=2.415,head=2.4,sill=.22;
+ const roofEnd=[mix(corridor[1],corridor[2],.9973333333),mix(corridor[0],corridor[3],.9973333333)];
+ q(at(corridor[0],roof),at(corridor[1],roof),...roofEnd.map(p=>at(p,roof)));
+ for(const [a,b] of [[corridor[0],corridor[3]],[corridor[1],corridor[2]]])
+  q(at(a,sill),at(b,sill),at(b,head),at(a,head));
+ const inset=(1-2.6/4.8927727935)/2;
+ q(at(mix(corridor[0],corridor[1],inset),.03),at(mix(corridor[1],corridor[0],inset),.03),
+  at(mix(corridor[2],corridor[3],inset),.03),at(mix(corridor[3],corridor[2],inset),.03));
  const building=new THREE.BufferGeometry();building.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
  building.computeVertexNormals();
  const cabin=new THREE.Mesh(building,new THREE.MeshStandardMaterial({color:0xbabbb3,roughness:.88,side:THREE.DoubleSide}));
  cabin.name='Pabellón audiovisual · reserva';group.add(cabin);
  // Replace the exact vertical proxy only for drawing; it still guards walking.
- group.userData.legacyVisualClaimIds=['cat-8532501YJ3983S_part3-0'];
+ group.userData.legacyVisualClaimIds=['cat-8532501YJ3983S_part3-0','cat-8532501YJ3983S_part2-0'];
  // Preserve the deployed legacy mask byte-for-byte, including its current
  // navigation semantics. The visual representation is not a new exclusion.
  group.userData.claims=[maskRing(Array.from({length:16},(_,i)=>({x:place.x+8.8*Math.cos(i*Math.PI/8),z:place.z+8.8*Math.sin(i*Math.PI/8)})))];

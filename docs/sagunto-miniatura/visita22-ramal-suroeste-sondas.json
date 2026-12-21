@@ -1,0 +1,406 @@
+{
+  "base": "fa378a0bbf3b7d71688cdfdbd9f2f31815547b3d",
+  "dist": "713083f537c0c41b7e0edb965eddde19a45d3e67",
+  "probes": 45,
+  "table": [
+    {
+      "id": "classic",
+      "surfaces": {
+        "asphalt": {
+          "triangles": 2958,
+          "positions": "a326afdccee14e4ccaf12d6f971380fd28ce7dd11d021ea1a033a2388e8af320"
+        },
+        "paving": {
+          "triangles": 4209,
+          "positions": "4b52a24af72d494bb83a10787d6e7752fa8f207bd81ae79a693457d590e8e266"
+        },
+        "gravel": {
+          "triangles": 303,
+          "positions": "38c8ce49d387e87f3792eb6bb9ded3d4e3e1c8bfa40bdf192fdb6ab245d4ca03"
+        }
+      },
+      "amount": {
+        "west": {
+          "asphalt": 15
+        },
+        "east": {
+          "asphalt": 3,
+          "paving": 11,
+          "no-local-overlay": 1
+        },
+        "island": {
+          "no-local-overlay": 15
+        }
+      },
+      "overlap": 0,
+      "bySection": [
+        [
+          [
+            738474.7,
+            4393048.8,
+            "asphalt",
+            0.035
+          ],
+          [
+            738475.2,
+            4393048.8,
+            "asphalt",
+            0.035
+          ],
+          [
+            738475.7,
+            4393048.8,
+            "asphalt",
+            0.035
+          ]
+        ],
+        [
+          [
+            738469.9,
+            4393041.3,
+            "paving",
+            0.035
+          ],
+          [
+            738470.4,
+            4393041.3,
+            "paving",
+            0.035
+          ],
+          [
+            738470.9,
+            4393041.3,
+            "paving",
+            0.035
+          ]
+        ],
+        [
+          [
+            738465.3,
+            4393033.8,
+            "paving",
+            0.035
+          ],
+          [
+            738465.8,
+            4393033.8,
+            "paving",
+            0.035
+          ],
+          [
+            738466.3,
+            4393033.8,
+            "paving",
+            0.035
+          ]
+        ],
+        [
+          [
+            738460,
+            4393026.3,
+            "paving",
+            0.034959
+          ],
+          [
+            738460.5,
+            4393026.3,
+            "paving",
+            0.035039
+          ],
+          [
+            738461,
+            4393026.3,
+            "paving",
+            0.035181
+          ]
+        ],
+        [
+          [
+            738455.5,
+            4393019.3,
+            "no-local-overlay",
+            null
+          ],
+          [
+            738456,
+            4393019.3,
+            "paving",
+            0.037312
+          ],
+          [
+            738456.5,
+            4393019.3,
+            "paving",
+            0.035689
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "territorial-native",
+      "surfaces": {
+        "asphalt": {
+          "triangles": 2958,
+          "positions": "4a55a52ac38c4ae0c676f9c62b900660abf18f56bdb60919466b332ed5686471"
+        },
+        "paving": {
+          "triangles": 4209,
+          "positions": "5596d704c159d7bda6339c085ef4401436b4e836b3349dc281f3f12b314d5d7d"
+        },
+        "gravel": {
+          "triangles": 303,
+          "positions": "31ed063c75fce403f7d0cfb038d18b9d7a8dabd68ab5d92e779df30854d2922d"
+        }
+      },
+      "amount": {
+        "west": {
+          "asphalt": 15
+        },
+        "east": {
+          "asphalt": 3,
+          "paving": 11,
+          "no-local-overlay": 1
+        },
+        "island": {
+          "no-local-overlay": 15
+        }
+      },
+      "overlap": 0,
+      "bySection": [
+        [
+          [
+            738474.7,
+            4393048.8,
+            "asphalt",
+            0.035
+          ],
+          [
+            738475.2,
+            4393048.8,
+            "asphalt",
+            0.035
+          ],
+          [
+            738475.7,
+            4393048.8,
+            "asphalt",
+            0.035
+          ]
+        ],
+        [
+          [
+            738469.9,
+            4393041.3,
+            "paving",
+            0.035
+          ],
+          [
+            738470.4,
+            4393041.3,
+            "paving",
+            0.035
+          ],
+          [
+            738470.9,
+            4393041.3,
+            "paving",
+            0.035
+          ]
+        ],
+        [
+          [
+            738465.3,
+            4393033.8,
+            "paving",
+            0.035
+          ],
+          [
+            738465.8,
+            4393033.8,
+            "paving",
+            0.035
+          ],
+          [
+            738466.3,
+            4393033.8,
+            "paving",
+            0.035
+          ]
+        ],
+        [
+          [
+            738460,
+            4393026.3,
+            "paving",
+            0.035
+          ],
+          [
+            738460.5,
+            4393026.3,
+            "paving",
+            0.035
+          ],
+          [
+            738461,
+            4393026.3,
+            "paving",
+            0.035
+          ]
+        ],
+        [
+          [
+            738455.5,
+            4393019.3,
+            "no-local-overlay",
+            null
+          ],
+          [
+            738456,
+            4393019.3,
+            "paving",
+            0.042232
+          ],
+          [
+            738456.5,
+            4393019.3,
+            "paving",
+            0.042505
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "territorial-packed",
+      "surfaces": {
+        "asphalt": {
+          "triangles": 2958,
+          "positions": "4a55a52ac38c4ae0c676f9c62b900660abf18f56bdb60919466b332ed5686471"
+        },
+        "paving": {
+          "triangles": 4209,
+          "positions": "5596d704c159d7bda6339c085ef4401436b4e836b3349dc281f3f12b314d5d7d"
+        },
+        "gravel": {
+          "triangles": 303,
+          "positions": "31ed063c75fce403f7d0cfb038d18b9d7a8dabd68ab5d92e779df30854d2922d"
+        }
+      },
+      "amount": {
+        "west": {
+          "asphalt": 15
+        },
+        "east": {
+          "asphalt": 3,
+          "paving": 11,
+          "no-local-overlay": 1
+        },
+        "island": {
+          "no-local-overlay": 15
+        }
+      },
+      "overlap": 0,
+      "bySection": [
+        [
+          [
+            738474.7,
+            4393048.8,
+            "asphalt",
+            0.035
+          ],
+          [
+            738475.2,
+            4393048.8,
+            "asphalt",
+            0.035
+          ],
+          [
+            738475.7,
+            4393048.8,
+            "asphalt",
+            0.035
+          ]
+        ],
+        [
+          [
+            738469.9,
+            4393041.3,
+            "paving",
+            0.035
+          ],
+          [
+            738470.4,
+            4393041.3,
+            "paving",
+            0.035
+          ],
+          [
+            738470.9,
+            4393041.3,
+            "paving",
+            0.035
+          ]
+        ],
+        [
+          [
+            738465.3,
+            4393033.8,
+            "paving",
+            0.035
+          ],
+          [
+            738465.8,
+            4393033.8,
+            "paving",
+            0.035
+          ],
+          [
+            738466.3,
+            4393033.8,
+            "paving",
+            0.035
+          ]
+        ],
+        [
+          [
+            738460,
+            4393026.3,
+            "paving",
+            0.035
+          ],
+          [
+            738460.5,
+            4393026.3,
+            "paving",
+            0.035
+          ],
+          [
+            738461,
+            4393026.3,
+            "paving",
+            0.035
+          ]
+        ],
+        [
+          [
+            738455.5,
+            4393019.3,
+            "no-local-overlay",
+            null
+          ],
+          [
+            738456,
+            4393019.3,
+            "paving",
+            0.042232
+          ],
+          [
+            738456.5,
+            4393019.3,
+            "paving",
+            0.042505
+          ]
+        ]
+      ]
+    }
+  ]
+}

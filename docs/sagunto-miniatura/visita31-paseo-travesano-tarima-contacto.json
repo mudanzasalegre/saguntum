@@ -1,0 +1,360 @@
+{
+  "base": "e8052a617e0e1ebc1b45f528b0b84fdb36995ffd",
+  "dist": "9fce64a70b645ec542639212ae51257237567cd4",
+  "modelSha256": "adb717adc5e229c1754368b01a35528ec0bd17f3f237885589b343b068a3cdd5",
+  "evidence": "Valenciaport (24-07-2024), foot-level frame; no photographic metric extrapolation",
+  "profiles": [
+    {
+      "s": 410.5,
+      "deckEdgeC": -11.15,
+      "railAxisC": -14.89865,
+      "railOuterFaceAtTop": -14.92115,
+      "railOuterFaceAtMid": -14.92115,
+      "railFaceAtBase": null,
+      "topAtY": 8.08272,
+      "midAtY": 7.51072,
+      "horizontalCentreGap": 3.74865,
+      "surface": [
+        [
+          -11.75,
+          "grey",
+          6.98272
+        ],
+        [
+          -12.5,
+          "grey",
+          6.98272
+        ],
+        [
+          -13.1,
+          "grey",
+          6.98272
+        ],
+        [
+          -13.75,
+          "grey",
+          6.98272
+        ]
+      ]
+    },
+    {
+      "s": 415,
+      "deckEdgeC": -11.15,
+      "railAxisC": -14.9146,
+      "railOuterFaceAtTop": -14.9371,
+      "railOuterFaceAtMid": -14.9371,
+      "railFaceAtBase": null,
+      "topAtY": 8.22672,
+      "midAtY": 7.65472,
+      "horizontalCentreGap": 3.7646,
+      "surface": [
+        [
+          -11.75,
+          "grey",
+          7.12672
+        ],
+        [
+          -12.5,
+          "grey",
+          7.12672
+        ],
+        [
+          -13.1,
+          "grey",
+          7.12672
+        ],
+        [
+          -13.75,
+          "grey",
+          7.12672
+        ]
+      ]
+    },
+    {
+      "s": 420.5,
+      "deckEdgeC": -11.15,
+      "railAxisC": -14.9341,
+      "railOuterFaceAtTop": -14.9566,
+      "railOuterFaceAtMid": -14.9566,
+      "railFaceAtBase": null,
+      "topAtY": 8.40272,
+      "midAtY": 7.83072,
+      "horizontalCentreGap": 3.7841,
+      "surface": [
+        [
+          -11.75,
+          "grey",
+          7.30272
+        ],
+        [
+          -12.5,
+          "grey",
+          7.30272
+        ],
+        [
+          -13.1,
+          "grey",
+          7.30272
+        ],
+        [
+          -13.75,
+          "grey",
+          7.30272
+        ]
+      ]
+    },
+    {
+      "s": 425,
+      "deckEdgeC": -11.15,
+      "railAxisC": -14.95006,
+      "railOuterFaceAtTop": -14.97256,
+      "railOuterFaceAtMid": -14.97256,
+      "railFaceAtBase": null,
+      "topAtY": 8.54672,
+      "midAtY": 7.97472,
+      "horizontalCentreGap": 3.80006,
+      "surface": [
+        [
+          -11.75,
+          "grey",
+          7.44672
+        ],
+        [
+          -12.5,
+          "grey",
+          7.44672
+        ],
+        [
+          -13.1,
+          "grey",
+          7.44672
+        ],
+        [
+          -13.75,
+          "grey",
+          7.44672
+        ]
+      ]
+    },
+    {
+      "s": 430.5,
+      "deckEdgeC": -11.15,
+      "railAxisC": -14.96956,
+      "railOuterFaceAtTop": -14.99206,
+      "railOuterFaceAtMid": -14.99206,
+      "railFaceAtBase": null,
+      "topAtY": 8.72272,
+      "midAtY": 8.15072,
+      "horizontalCentreGap": 3.81956,
+      "surface": [
+        [
+          -11.75,
+          "grey",
+          7.62272
+        ],
+        [
+          -12.5,
+          "grey",
+          7.62272
+        ],
+        [
+          -13.1,
+          "grey",
+          7.62272
+        ],
+        [
+          -13.75,
+          "grey",
+          7.62272
+        ]
+      ]
+    },
+    {
+      "s": 435,
+      "deckEdgeC": -11.15,
+      "railAxisC": -14.98551,
+      "railOuterFaceAtTop": -15.00801,
+      "railOuterFaceAtMid": -15.00801,
+      "railFaceAtBase": null,
+      "topAtY": 8.86672,
+      "midAtY": 8.29472,
+      "horizontalCentreGap": 3.83551,
+      "surface": [
+        [
+          -11.75,
+          "grey",
+          7.76672
+        ],
+        [
+          -12.5,
+          "grey",
+          7.76672
+        ],
+        [
+          -13.1,
+          "grey",
+          7.76672
+        ],
+        [
+          -13.75,
+          "grey",
+          7.76672
+        ]
+      ]
+    },
+    {
+      "s": 440.5,
+      "deckEdgeC": -11.15,
+      "railAxisC": -15.00501,
+      "railOuterFaceAtTop": -15.02751,
+      "railOuterFaceAtMid": -15.02751,
+      "railFaceAtBase": null,
+      "topAtY": 9.04272,
+      "midAtY": 8.47072,
+      "horizontalCentreGap": 3.85501,
+      "surface": [
+        [
+          -11.75,
+          "grey",
+          7.94272
+        ],
+        [
+          -12.5,
+          "grey",
+          7.94272
+        ],
+        [
+          -13.1,
+          "grey",
+          7.94272
+        ],
+        [
+          -13.75,
+          "grey",
+          7.94272
+        ]
+      ]
+    },
+    {
+      "s": 445,
+      "deckEdgeC": -11.15,
+      "railAxisC": -15.02097,
+      "railOuterFaceAtTop": -15.04347,
+      "railOuterFaceAtMid": -15.04347,
+      "railFaceAtBase": null,
+      "topAtY": 9.18672,
+      "midAtY": 8.61472,
+      "horizontalCentreGap": 3.87097,
+      "surface": [
+        [
+          -11.75,
+          "grey",
+          8.08672
+        ],
+        [
+          -12.5,
+          "grey",
+          8.08672
+        ],
+        [
+          -13.1,
+          "grey",
+          8.08672
+        ],
+        [
+          -13.75,
+          "grey",
+          8.08672
+        ]
+      ]
+    },
+    {
+      "s": 450.5,
+      "deckEdgeC": -11.15,
+      "railAxisC": -15.04047,
+      "railOuterFaceAtTop": -15.06297,
+      "railOuterFaceAtMid": -15.06297,
+      "railFaceAtBase": null,
+      "topAtY": 9.36272,
+      "midAtY": 8.79072,
+      "horizontalCentreGap": 3.89047,
+      "surface": [
+        [
+          -11.75,
+          "grey",
+          8.26272
+        ],
+        [
+          -12.5,
+          "grey",
+          8.26272
+        ],
+        [
+          -13.1,
+          "grey",
+          8.26272
+        ],
+        [
+          -13.75,
+          "grey",
+          8.26272
+        ]
+      ]
+    },
+    {
+      "s": 454.15,
+      "deckEdgeC": -11.15,
+      "railAxisC": -15.05341,
+      "railOuterFaceAtTop": -15.07591,
+      "railOuterFaceAtMid": -15.07591,
+      "railFaceAtBase": null,
+      "topAtY": 9.47952,
+      "midAtY": 8.90752,
+      "horizontalCentreGap": 3.90341,
+      "surface": [
+        [
+          -11.75,
+          "grey",
+          8.37952
+        ],
+        [
+          -12.5,
+          "grey",
+          8.37952
+        ],
+        [
+          -13.1,
+          "grey",
+          8.37952
+        ],
+        [
+          -13.75,
+          "grey",
+          8.37952
+        ]
+      ]
+    }
+  ],
+  "samples": {
+    "top": 10,
+    "mid": 10,
+    "walkGrey": 40,
+    "notInferredPhysicalClearance": true
+  },
+  "size": {
+    "railVertexCount": 81456,
+    "woodLimits": [
+      406.89999,
+      455.20001,
+      -11.15,
+      -3.2
+    ]
+  },
+  "rangeOfCentreGap": [
+    3.74865,
+    3.90341
+  ],
+  "staticPlanReconciled": true,
+  "phaseAndRuntimeEdited": false,
+  "webKit": false
+}

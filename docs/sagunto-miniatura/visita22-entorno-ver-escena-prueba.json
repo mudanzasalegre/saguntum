@@ -1,0 +1,1545 @@
+{
+  "base": "23206d106c95eff7e92b84d0b88e4f39641ec41e",
+  "distBefore": "b11baa0a7dc6cfbd255036959b7267ca0e93f0d9",
+  "applicationQA": "WebKit emulado",
+  "directed": [
+    {
+      "run": "atlas-plan",
+      "front": "atlas",
+      "group": "plan",
+      "observations": [
+        {
+          "label": "first",
+          "href": "#horno/horno-entorno",
+          "viewport": [
+            375,
+            664
+          ],
+          "mobile": true,
+          "phase": "current",
+          "mode": "mapa 2D",
+          "current": "horno",
+          "stop": "horno-entorno",
+          "clean": false,
+          "focus": "",
+          "show": false,
+          "enabledSceneButtons": 0
+        }
+      ],
+      "errors": [],
+      "bad": [],
+      "servedOverlays": {
+        "js/territory.js": "664184cb16e999a0e6a2067cc6e87586c6ce952de7dc2f589929e0e0f09c0e95",
+        "territory.css": "90606bf0a789af3e5251cf7ec33e121e8b91903c9e622cb3c4d929f766e51490"
+      },
+      "rows": []
+    },
+    {
+      "run": "sim-plan",
+      "front": "sim",
+      "group": "plan",
+      "observations": [
+        {
+          "label": "first",
+          "href": "#simulador/horno/horno-entorno",
+          "viewport": [
+            375,
+            664
+          ],
+          "mobile": true,
+          "phase": "current",
+          "mode": "mapa 2D",
+          "current": "horno",
+          "stop": "horno-entorno",
+          "clean": false,
+          "focus": "",
+          "show": false,
+          "enabledSceneButtons": 0
+        }
+      ],
+      "errors": [],
+      "bad": [],
+      "servedOverlays": {
+        "js/territory.js": "664184cb16e999a0e6a2067cc6e87586c6ce952de7dc2f589929e0e0f09c0e95",
+        "territory.css": "90606bf0a789af3e5251cf7ec33e121e8b91903c9e622cb3c4d929f766e51490"
+      },
+      "rows": []
+    },
+    {
+      "run": "atlas-3d",
+      "front": "atlas",
+      "group": "3d",
+      "observations": [
+        {
+          "label": "first",
+          "href": "#horno/horno-entorno",
+          "viewport": [
+            375,
+            664
+          ],
+          "mobile": true,
+          "phase": "current",
+          "mode": "orbit",
+          "current": "horno",
+          "stop": "horno-entorno",
+          "clean": false,
+          "focus": "",
+          "show": false,
+          "enabledSceneButtons": 1
+        },
+        {
+          "label": "native touch",
+          "href": "#horno/horno-entorno",
+          "viewport": [
+            375,
+            664
+          ],
+          "mobile": true,
+          "phase": "current",
+          "mode": "orbit",
+          "current": "horno",
+          "stop": "horno-entorno",
+          "clean": true,
+          "focus": "sim-show-ui",
+          "show": true,
+          "enabledSceneButtons": 1
+        },
+        {
+          "label": "native Show restore",
+          "href": "#horno/horno-entorno",
+          "viewport": [
+            375,
+            664
+          ],
+          "mobile": true,
+          "phase": "current",
+          "mode": "orbit",
+          "current": "horno",
+          "stop": "horno-entorno",
+          "clean": false,
+          "focus": "sim-horno-scene-view",
+          "show": false,
+          "enabledSceneButtons": 1
+        },
+        {
+          "label": "actual keyboard Tab and Enter",
+          "href": "#horno/horno-entorno",
+          "viewport": [
+            375,
+            664
+          ],
+          "mobile": true,
+          "phase": "current",
+          "mode": "orbit",
+          "current": "horno",
+          "stop": "horno-entorno",
+          "clean": true,
+          "focus": "sim-show-ui",
+          "show": true,
+          "enabledSceneButtons": 1
+        },
+        {
+          "label": "actual Escape restore",
+          "href": "#horno/horno-entorno",
+          "viewport": [
+            375,
+            664
+          ],
+          "mobile": true,
+          "phase": "current",
+          "mode": "orbit",
+          "current": "horno",
+          "stop": "horno-entorno",
+          "clean": false,
+          "focus": "sim-horno-scene-view",
+          "show": false,
+          "enabledSceneButtons": 1
+        },
+        {
+          "label": "before real history.back",
+          "href": "#horno/horno-entorno",
+          "viewport": [
+            375,
+            664
+          ],
+          "mobile": true,
+          "phase": "current",
+          "mode": "orbit",
+          "current": "horno",
+          "stop": "horno-entorno",
+          "clean": true,
+          "focus": "sim-show-ui",
+          "show": true,
+          "enabledSceneButtons": 1
+        },
+        {
+          "label": "history.back while clean",
+          "href": "#horno/horno-memoria",
+          "viewport": [
+            375,
+            664
+          ],
+          "mobile": true,
+          "phase": "current",
+          "mode": "orbit",
+          "current": "horno",
+          "stop": "horno-memoria",
+          "clean": false,
+          "focus": "sim-stop",
+          "show": false,
+          "enabledSceneButtons": 0
+        },
+        {
+          "label": "generic settings on neighbouring stop",
+          "href": "#horno/horno-memoria",
+          "viewport": [
+            375,
+            664
+          ],
+          "mobile": true,
+          "phase": "current",
+          "mode": "orbit",
+          "current": "horno",
+          "stop": "horno-memoria",
+          "clean": true,
+          "focus": "",
+          "show": false,
+          "enabledSceneButtons": 0
+        },
+        {
+          "label": "generic Show",
+          "href": "#horno/horno-memoria",
+          "viewport": [
+            375,
+            664
+          ],
+          "mobile": true,
+          "phase": "current",
+          "mode": "orbit",
+          "current": "horno",
+          "stop": "horno-memoria",
+          "clean": false,
+          "focus": "",
+          "show": false,
+          "enabledSceneButtons": 0
+        }
+      ],
+      "errors": [],
+      "bad": [],
+      "servedOverlays": {
+        "js/territory.js": "fea968af06a543b4fa76e2df45b190f52512b7c482a074f1052b89a4051b36ef",
+        "territory.css": "90606bf0a789af3e5251cf7ec33e121e8b91903c9e622cb3c4d929f766e51490"
+      },
+      "cameraRestorationAndCompositor": true,
+      "startupAssetDelta": {
+        "adds": [
+          "assets/territory/b/14_4.json",
+          "assets/territory/b/15_5.json",
+          "assets/territory/b/16_1.json",
+          "assets/territory/b/17_1.json",
+          "assets/territory/b/17_5.json",
+          "assets/territory/b/18_4.json"
+        ],
+        "missingRelativeToBaseline": []
+      },
+      "rows": [
+        {
+          "name": "initial",
+          "counts": {
+            "disk": {
+              "projected": 17,
+              "visible": 0,
+              "sceneClear": 17,
+              "cardOccluded": 17,
+              "otherOccluded": 0,
+              "areaCss": [
+                6.0183601350055085,
+                3.5968745339264387
+              ],
+              "shownAreaCss": [
+                0,
+                0
+              ],
+              "sampledRgb": 0,
+              "centre": [
+                132.84310369645902,
+                409.2754293441283
+              ]
+            },
+            "north": {
+              "projected": 5,
+              "visible": 0,
+              "sceneClear": 5,
+              "cardOccluded": 5,
+              "otherOccluded": 0,
+              "areaCss": [
+                13.192333066590606,
+                13.335147412895708
+              ],
+              "shownAreaCss": [
+                0,
+                0
+              ],
+              "sampledRgb": 0,
+              "centre": [
+                249.39312162738517,
+                415.1103393203365
+              ]
+            },
+            "south": {
+              "projected": 5,
+              "visible": 0,
+              "sceneClear": 5,
+              "cardOccluded": 5,
+              "otherOccluded": 0,
+              "areaCss": [
+                13.919682411741093,
+                11.603643009631753
+              ],
+              "shownAreaCss": [
+                0,
+                0
+              ],
+              "sampledRgb": 0,
+              "centre": [
+                166.71974805960355,
+                401.8929240810509
+              ]
+            },
+            "crown": {
+              "projected": 1,
+              "visible": 0,
+              "sceneClear": 1,
+              "cardOccluded": 0,
+              "otherOccluded": 1,
+              "areaCss": [
+                0.0,
+                0.0
+              ],
+              "shownAreaCss": [
+                0,
+                0
+              ],
+              "sampledRgb": 0,
+              "centre": [
+                168.1209944932441,
+                34.0742437422633
+              ]
+            }
+          },
+          "presented": {
+            "sentinel": [
+              215,
+              44,
+              177
+            ],
+            "expected": [
+              215,
+              44,
+              177
+            ],
+            "diff": 0,
+            "checked": 196,
+            "median": 7.0,
+            "share25": 0.9387755102040817,
+            "verified": true
+          },
+          "framebufferSha": "5b048e12dbf8fabc7f3bafd75285435ca6bd596a03bb5ca27f7bd336d9d89fbb",
+          "uiPngSha": "57dfd899b7c15261b66b2909bdde6df2ca6685b5f16f29b03200dd11b9bc2153"
+        },
+        {
+          "name": "colour-challenge",
+          "counts": {
+            "disk": {
+              "projected": 17,
+              "visible": 0,
+              "sceneClear": 17,
+              "cardOccluded": 17,
+              "otherOccluded": 0,
+              "areaCss": [
+                6.0183601350055085,
+                3.5968745339264387
+              ],
+              "shownAreaCss": [
+                0,
+                0
+              ],
+              "sampledRgb": 0,
+              "centre": [
+                132.84310369645902,
+                409.2754293441283
+              ]
+            },
+            "north": {
+              "projected": 5,
+              "visible": 0,
+              "sceneClear": 5,
+              "cardOccluded": 5,
+              "otherOccluded": 0,
+              "areaCss": [
+                13.192333066590606,
+                13.335147412895708
+              ],
+              "shownAreaCss": [
+                0,
+                0
+              ],
+              "sampledRgb": 0,
+              "centre": [
+                249.39312162738517,
+                415.1103393203365
+              ]
+            },
+            "south": {
+              "projected": 5,
+              "visible": 0,
+              "sceneClear": 5,
+              "cardOccluded": 5,
+              "otherOccluded": 0,
+              "areaCss": [
+                13.919682411741093,
+                11.603643009631753
+              ],
+              "shownAreaCss": [
+                0,
+                0
+              ],
+              "sampledRgb": 0,
+              "centre": [
+                166.71974805960355,
+                401.8929240810509
+              ]
+            },
+            "crown": {
+              "projected": 1,
+              "visible": 0,
+              "sceneClear": 1,
+              "cardOccluded": 0,
+              "otherOccluded": 1,
+              "areaCss": [
+                0.0,
+                0.0
+              ],
+              "shownAreaCss": [
+                0,
+                0
+              ],
+              "sampledRgb": 0,
+              "centre": [
+                168.1209944932441,
+                34.0742437422633
+              ]
+            }
+          },
+          "presented": {
+            "sentinel": [
+              62,
+              203,
+              87
+            ],
+            "expected": [
+              62,
+              203,
+              87
+            ],
+            "diff": 0,
+            "checked": 196,
+            "median": 7.0,
+            "share25": 0.9387755102040817,
+            "verified": true
+          },
+          "framebufferSha": "e639fe60ed01844a3caa088b0d1a661d5f915693baf0bafa3a25bb582aefb9a2",
+          "uiPngSha": "02553621470be1ada412bde2b2a626c8f6bfe60d1d9038aceab052c25cbb8c28"
+        },
+        {
+          "name": "ui-hidden",
+          "counts": {
+            "disk": {
+              "projected": 17,
+              "visible": 17,
+              "sceneClear": 17,
+              "cardOccluded": 0,
+              "otherOccluded": 0,
+              "areaCss": [
+                6.0183601350055085,
+                3.5968745339264387
+              ],
+              "shownAreaCss": [
+                6.0183601350055085,
+                3.5968745339264387
+              ],
+              "sampledRgb": 11,
+              "centre": [
+                132.84310369645902,
+                409.2754293441283
+              ]
+            },
+            "north": {
+              "projected": 5,
+              "visible": 5,
+              "sceneClear": 5,
+              "cardOccluded": 0,
+              "otherOccluded": 0,
+              "areaCss": [
+                13.192333066590606,
+                13.335147412895708
+              ],
+              "shownAreaCss": [
+                13.192333066590606,
+                13.335147412895708
+              ],
+              "sampledRgb": 5,
+              "centre": [
+                249.39312162738517,
+                415.1103393203365
+              ]
+            },
+            "south": {
+              "projected": 5,
+              "visible": 5,
+              "sceneClear": 5,
+              "cardOccluded": 0,
+              "otherOccluded": 0,
+              "areaCss": [
+                13.919682411741093,
+                11.603643009631753
+              ],
+              "shownAreaCss": [
+                13.919682411741093,
+                11.603643009631753
+              ],
+              "sampledRgb": 5,
+              "centre": [
+                166.71974805960355,
+                401.8929240810509
+              ]
+            },
+            "crown": {
+              "projected": 1,
+              "visible": 1,
+              "sceneClear": 1,
+              "cardOccluded": 0,
+              "otherOccluded": 0,
+              "areaCss": [
+                0.0,
+                0.0
+              ],
+              "shownAreaCss": [
+                0.0,
+                0.0
+              ],
+              "sampledRgb": 1,
+              "centre": [
+                168.1209944932441,
+                34.0742437422633
+              ]
+            }
+          },
+          "presented": {
+            "sentinel": [
+              108,
+              232,
+              218
+            ],
+            "expected": [
+              108,
+              232,
+              218
+            ],
+            "diff": 0,
+            "checked": 196,
+            "median": 3.0,
+            "share25": 0.9387755102040817,
+            "verified": true
+          },
+          "framebufferSha": "00f8a5dff7628f53780b0be2a60dc9a1f7db967e562478ebf7a6b3f46258bb0e",
+          "uiPngSha": "17ab43e93790fdceac1a0d75920d4d691fc7763d4bc7aadcd49e3234f50a0ef4"
+        },
+        {
+          "name": "ui-restored",
+          "counts": {
+            "disk": {
+              "projected": 17,
+              "visible": 0,
+              "sceneClear": 17,
+              "cardOccluded": 17,
+              "otherOccluded": 0,
+              "areaCss": [
+                6.0183601350055085,
+                3.5968745339264387
+              ],
+              "shownAreaCss": [
+                0,
+                0
+              ],
+              "sampledRgb": 0,
+              "centre": [
+                132.84310369645902,
+                409.2754293441283
+              ]
+            },
+            "north": {
+              "projected": 5,
+              "visible": 0,
+              "sceneClear": 5,
+              "cardOccluded": 5,
+              "otherOccluded": 0,
+              "areaCss": [
+                13.192333066590606,
+                13.335147412895708
+              ],
+              "shownAreaCss": [
+                0,
+                0
+              ],
+              "sampledRgb": 0,
+              "centre": [
+                249.39312162738517,
+                415.1103393203365
+              ]
+            },
+            "south": {
+              "projected": 5,
+              "visible": 0,
+              "sceneClear": 5,
+              "cardOccluded": 5,
+              "otherOccluded": 0,
+              "areaCss": [
+                13.919682411741093,
+                11.603643009631753
+              ],
+              "shownAreaCss": [
+                0,
+                0
+              ],
+              "sampledRgb": 0,
+              "centre": [
+                166.71974805960355,
+                401.8929240810509
+              ]
+            },
+            "crown": {
+              "projected": 1,
+              "visible": 0,
+              "sceneClear": 1,
+              "cardOccluded": 0,
+              "otherOccluded": 1,
+              "areaCss": [
+                0.0,
+                0.0
+              ],
+              "shownAreaCss": [
+                0,
+                0
+              ],
+              "sampledRgb": 0,
+              "centre": [
+                168.1209944932441,
+                34.0742437422633
+              ]
+            }
+          },
+          "presented": {
+            "sentinel": [
+              246,
+              134,
+              96
+            ],
+            "expected": [
+              246,
+              134,
+              96
+            ],
+            "diff": 0,
+            "checked": 196,
+            "median": 7.0,
+            "share25": 0.9387755102040817,
+            "verified": true
+          },
+          "framebufferSha": "ebe4fd122c1a2c48834d5085a2a81d1a6371fe0e2fbb510ddac2bbf9faf3b485",
+          "uiPngSha": "89873051ac8e9fbe5879fbcdfc77e1c5a5daf1bb145b378ce6a4aef5fb9518eb"
+        }
+      ]
+    },
+    {
+      "run": "sim-3d",
+      "front": "sim",
+      "group": "3d",
+      "observations": [
+        {
+          "label": "first",
+          "href": "#simulador/horno/horno-entorno",
+          "viewport": [
+            375,
+            664
+          ],
+          "mobile": true,
+          "phase": "current",
+          "mode": "orbit",
+          "current": "horno",
+          "stop": "horno-entorno",
+          "clean": false,
+          "focus": "",
+          "show": false,
+          "enabledSceneButtons": 1
+        },
+        {
+          "label": "native touch",
+          "href": "#simulador/horno/horno-entorno",
+          "viewport": [
+            375,
+            664
+          ],
+          "mobile": true,
+          "phase": "current",
+          "mode": "orbit",
+          "current": "horno",
+          "stop": "horno-entorno",
+          "clean": true,
+          "focus": "sim-show-ui",
+          "show": true,
+          "enabledSceneButtons": 1
+        },
+        {
+          "label": "native Show restore",
+          "href": "#simulador/horno/horno-entorno",
+          "viewport": [
+            375,
+            664
+          ],
+          "mobile": true,
+          "phase": "current",
+          "mode": "orbit",
+          "current": "horno",
+          "stop": "horno-entorno",
+          "clean": false,
+          "focus": "sim-horno-scene-view",
+          "show": false,
+          "enabledSceneButtons": 1
+        },
+        {
+          "label": "actual keyboard Tab and Enter",
+          "href": "#simulador/horno/horno-entorno",
+          "viewport": [
+            375,
+            664
+          ],
+          "mobile": true,
+          "phase": "current",
+          "mode": "orbit",
+          "current": "horno",
+          "stop": "horno-entorno",
+          "clean": true,
+          "focus": "sim-show-ui",
+          "show": true,
+          "enabledSceneButtons": 1
+        },
+        {
+          "label": "actual Escape restore",
+          "href": "#simulador/horno/horno-entorno",
+          "viewport": [
+            375,
+            664
+          ],
+          "mobile": true,
+          "phase": "current",
+          "mode": "orbit",
+          "current": "horno",
+          "stop": "horno-entorno",
+          "clean": false,
+          "focus": "sim-horno-scene-view",
+          "show": false,
+          "enabledSceneButtons": 1
+        },
+        {
+          "label": "before real history.back",
+          "href": "#simulador/horno/horno-entorno",
+          "viewport": [
+            375,
+            664
+          ],
+          "mobile": true,
+          "phase": "current",
+          "mode": "orbit",
+          "current": "horno",
+          "stop": "horno-entorno",
+          "clean": true,
+          "focus": "sim-show-ui",
+          "show": true,
+          "enabledSceneButtons": 1
+        },
+        {
+          "label": "history.back while clean",
+          "href": "#simulador/horno/horno-memoria",
+          "viewport": [
+            375,
+            664
+          ],
+          "mobile": true,
+          "phase": "current",
+          "mode": "orbit",
+          "current": "horno",
+          "stop": "horno-memoria",
+          "clean": false,
+          "focus": "sim-stop",
+          "show": false,
+          "enabledSceneButtons": 0
+        },
+        {
+          "label": "generic settings on neighbouring stop",
+          "href": "#simulador/horno/horno-memoria",
+          "viewport": [
+            375,
+            664
+          ],
+          "mobile": true,
+          "phase": "current",
+          "mode": "orbit",
+          "current": "horno",
+          "stop": "horno-memoria",
+          "clean": true,
+          "focus": "",
+          "show": false,
+          "enabledSceneButtons": 0
+        },
+        {
+          "label": "generic Show",
+          "href": "#simulador/horno/horno-memoria",
+          "viewport": [
+            375,
+            664
+          ],
+          "mobile": true,
+          "phase": "current",
+          "mode": "orbit",
+          "current": "horno",
+          "stop": "horno-memoria",
+          "clean": false,
+          "focus": "sim-show-ui",
+          "show": false,
+          "enabledSceneButtons": 0
+        }
+      ],
+      "errors": [],
+      "bad": [],
+      "servedOverlays": {
+        "js/territory.js": "fea968af06a543b4fa76e2df45b190f52512b7c482a074f1052b89a4051b36ef",
+        "territory.css": "90606bf0a789af3e5251cf7ec33e121e8b91903c9e622cb3c4d929f766e51490"
+      },
+      "cameraRestorationAndCompositor": true,
+      "nativeHitChecks": [
+        [
+          [
+            [
+              25,
+              479.15625,
+              154.15625,
+              44
+            ],
+            true,
+            "loaded"
+          ],
+          [
+            [
+              25,
+              479.15625,
+              154.15625,
+              44
+            ],
+            true,
+            "loaded"
+          ],
+          [
+            [
+              25,
+              479.15625,
+              154.15625,
+              44
+            ],
+            true,
+            "loaded"
+          ]
+        ],
+        [
+          [
+            [
+              25,
+              479.15625,
+              154.15625,
+              44
+            ],
+            true,
+            "loaded"
+          ],
+          [
+            [
+              25,
+              479.15625,
+              154.15625,
+              44
+            ],
+            true,
+            "loaded"
+          ],
+          [
+            [
+              25,
+              479.15625,
+              154.15625,
+              44
+            ],
+            true,
+            "loaded"
+          ]
+        ]
+      ],
+      "startupAssetDelta": {
+        "adds": [
+          "assets/network/8_0.json",
+          "assets/territory/street-fronts/8_0.bin"
+        ],
+        "missingRelativeToBaseline": []
+      },
+      "rows": [
+        {
+          "name": "initial",
+          "counts": {
+            "disk": {
+              "projected": 17,
+              "visible": 0,
+              "sceneClear": 17,
+              "cardOccluded": 17,
+              "otherOccluded": 0,
+              "areaCss": [
+                6.0183601350055085,
+                3.5968745339264387
+              ],
+              "shownAreaCss": [
+                0,
+                0
+              ],
+              "sampledRgb": 0,
+              "centre": [
+                132.84310369645902,
+                409.2754293441283
+              ]
+            },
+            "north": {
+              "projected": 5,
+              "visible": 0,
+              "sceneClear": 5,
+              "cardOccluded": 5,
+              "otherOccluded": 0,
+              "areaCss": [
+                13.192333066590606,
+                13.335147412895708
+              ],
+              "shownAreaCss": [
+                0,
+                0
+              ],
+              "sampledRgb": 0,
+              "centre": [
+                249.39312162738517,
+                415.1103393203365
+              ]
+            },
+            "south": {
+              "projected": 5,
+              "visible": 0,
+              "sceneClear": 5,
+              "cardOccluded": 5,
+              "otherOccluded": 0,
+              "areaCss": [
+                13.919682411741093,
+                11.603643009631753
+              ],
+              "shownAreaCss": [
+                0,
+                0
+              ],
+              "sampledRgb": 0,
+              "centre": [
+                166.71974805960355,
+                401.8929240810509
+              ]
+            },
+            "crown": {
+              "projected": 1,
+              "visible": 0,
+              "sceneClear": 1,
+              "cardOccluded": 0,
+              "otherOccluded": 1,
+              "areaCss": [
+                0.0,
+                0.0
+              ],
+              "shownAreaCss": [
+                0,
+                0
+              ],
+              "sampledRgb": 0,
+              "centre": [
+                168.1209944932441,
+                34.0742437422633
+              ]
+            }
+          },
+          "presented": {
+            "sentinel": [
+              215,
+              44,
+              177
+            ],
+            "expected": [
+              215,
+              44,
+              177
+            ],
+            "diff": 0,
+            "checked": 196,
+            "median": 6.0,
+            "share25": 0.8826530612244898,
+            "verified": true
+          },
+          "framebufferSha": "4e1896ec67b256354bfeabcfb76dd9706ba29825c8dc952e701e75f2e31eb1db",
+          "uiPngSha": "5b81c24d69db0678090b31a24d64f91fe8560557ecd45018a61ab1bda168fc74"
+        },
+        {
+          "name": "colour-challenge",
+          "counts": {
+            "disk": {
+              "projected": 17,
+              "visible": 0,
+              "sceneClear": 17,
+              "cardOccluded": 17,
+              "otherOccluded": 0,
+              "areaCss": [
+                6.0183601350055085,
+                3.5968745339264387
+              ],
+              "shownAreaCss": [
+                0,
+                0
+              ],
+              "sampledRgb": 0,
+              "centre": [
+                132.84310369645902,
+                409.2754293441283
+              ]
+            },
+            "north": {
+              "projected": 5,
+              "visible": 0,
+              "sceneClear": 5,
+              "cardOccluded": 5,
+              "otherOccluded": 0,
+              "areaCss": [
+                13.192333066590606,
+                13.335147412895708
+              ],
+              "shownAreaCss": [
+                0,
+                0
+              ],
+              "sampledRgb": 0,
+              "centre": [
+                249.39312162738517,
+                415.1103393203365
+              ]
+            },
+            "south": {
+              "projected": 5,
+              "visible": 0,
+              "sceneClear": 5,
+              "cardOccluded": 5,
+              "otherOccluded": 0,
+              "areaCss": [
+                13.919682411741093,
+                11.603643009631753
+              ],
+              "shownAreaCss": [
+                0,
+                0
+              ],
+              "sampledRgb": 0,
+              "centre": [
+                166.71974805960355,
+                401.8929240810509
+              ]
+            },
+            "crown": {
+              "projected": 1,
+              "visible": 0,
+              "sceneClear": 1,
+              "cardOccluded": 0,
+              "otherOccluded": 1,
+              "areaCss": [
+                0.0,
+                0.0
+              ],
+              "shownAreaCss": [
+                0,
+                0
+              ],
+              "sampledRgb": 0,
+              "centre": [
+                168.1209944932441,
+                34.0742437422633
+              ]
+            }
+          },
+          "presented": {
+            "sentinel": [
+              62,
+              203,
+              87
+            ],
+            "expected": [
+              62,
+              203,
+              87
+            ],
+            "diff": 0,
+            "checked": 196,
+            "median": 6.0,
+            "share25": 0.923469387755102,
+            "verified": true
+          },
+          "framebufferSha": "fe1d5bdc59b9b189cbbfb1ead7cc2cd0cb3be062aeeec302921bc8eba959f439",
+          "uiPngSha": "20cdb8410d90a299135ba3be1f10e7016904697888a6aa867a4c0c57921ec444"
+        },
+        {
+          "name": "ui-hidden",
+          "counts": {
+            "disk": {
+              "projected": 17,
+              "visible": 17,
+              "sceneClear": 17,
+              "cardOccluded": 0,
+              "otherOccluded": 0,
+              "areaCss": [
+                6.0183601350055085,
+                3.5968745339264387
+              ],
+              "shownAreaCss": [
+                6.0183601350055085,
+                3.5968745339264387
+              ],
+              "sampledRgb": 4,
+              "centre": [
+                132.84310369645902,
+                409.2754293441283
+              ]
+            },
+            "north": {
+              "projected": 5,
+              "visible": 5,
+              "sceneClear": 5,
+              "cardOccluded": 0,
+              "otherOccluded": 0,
+              "areaCss": [
+                13.192333066590606,
+                13.335147412895708
+              ],
+              "shownAreaCss": [
+                13.192333066590606,
+                13.335147412895708
+              ],
+              "sampledRgb": 4,
+              "centre": [
+                249.39312162738517,
+                415.1103393203365
+              ]
+            },
+            "south": {
+              "projected": 5,
+              "visible": 5,
+              "sceneClear": 5,
+              "cardOccluded": 0,
+              "otherOccluded": 0,
+              "areaCss": [
+                13.919682411741093,
+                11.603643009631753
+              ],
+              "shownAreaCss": [
+                13.919682411741093,
+                11.603643009631753
+              ],
+              "sampledRgb": 2,
+              "centre": [
+                166.71974805960355,
+                401.8929240810509
+              ]
+            },
+            "crown": {
+              "projected": 1,
+              "visible": 1,
+              "sceneClear": 1,
+              "cardOccluded": 0,
+              "otherOccluded": 0,
+              "areaCss": [
+                0.0,
+                0.0
+              ],
+              "shownAreaCss": [
+                0.0,
+                0.0
+              ],
+              "sampledRgb": 1,
+              "centre": [
+                168.1209944932441,
+                34.0742437422633
+              ]
+            }
+          },
+          "presented": {
+            "sentinel": [
+              108,
+              232,
+              218
+            ],
+            "expected": [
+              108,
+              232,
+              218
+            ],
+            "diff": 0,
+            "checked": 196,
+            "median": 2.0,
+            "share25": 0.9336734693877551,
+            "verified": true
+          },
+          "framebufferSha": "678c74cd6588a953fdbd4263e8b8d222577f52abaeae7391e567e3406187a607",
+          "uiPngSha": "ffdd9e82f12b819cba1fa57c330b5a3b30afea673a2bf764bf45796a66fa9e89"
+        },
+        {
+          "name": "ui-restored",
+          "counts": {
+            "disk": {
+              "projected": 17,
+              "visible": 0,
+              "sceneClear": 17,
+              "cardOccluded": 17,
+              "otherOccluded": 0,
+              "areaCss": [
+                6.0183601350055085,
+                3.5968745339264387
+              ],
+              "shownAreaCss": [
+                0,
+                0
+              ],
+              "sampledRgb": 0,
+              "centre": [
+                132.84310369645902,
+                409.2754293441283
+              ]
+            },
+            "north": {
+              "projected": 5,
+              "visible": 0,
+              "sceneClear": 5,
+              "cardOccluded": 5,
+              "otherOccluded": 0,
+              "areaCss": [
+                13.192333066590606,
+                13.335147412895708
+              ],
+              "shownAreaCss": [
+                0,
+                0
+              ],
+              "sampledRgb": 0,
+              "centre": [
+                249.39312162738517,
+                415.1103393203365
+              ]
+            },
+            "south": {
+              "projected": 5,
+              "visible": 0,
+              "sceneClear": 5,
+              "cardOccluded": 5,
+              "otherOccluded": 0,
+              "areaCss": [
+                13.919682411741093,
+                11.603643009631753
+              ],
+              "shownAreaCss": [
+                0,
+                0
+              ],
+              "sampledRgb": 0,
+              "centre": [
+                166.71974805960355,
+                401.8929240810509
+              ]
+            },
+            "crown": {
+              "projected": 1,
+              "visible": 0,
+              "sceneClear": 1,
+              "cardOccluded": 0,
+              "otherOccluded": 1,
+              "areaCss": [
+                0.0,
+                0.0
+              ],
+              "shownAreaCss": [
+                0,
+                0
+              ],
+              "sampledRgb": 0,
+              "centre": [
+                168.1209944932441,
+                34.0742437422633
+              ]
+            }
+          },
+          "presented": {
+            "sentinel": [
+              246,
+              134,
+              96
+            ],
+            "expected": [
+              246,
+              134,
+              96
+            ],
+            "diff": 0,
+            "checked": 196,
+            "median": 6.0,
+            "share25": 0.923469387755102,
+            "verified": true
+          },
+          "framebufferSha": "9845f9e3b149fe24a3904846ae4fa2f84f53f728dc69e9660307033b198b750f",
+          "uiPngSha": "91c4a50b159a74074d4bb8f935705a822e1c4174434f58b30f08b23499f0acf7"
+        }
+      ]
+    }
+  ],
+  "joint": {
+    "atlas-2d-all": [
+      {
+        "place": "santa-maria",
+        "stop": "santa-maria-portada-sur",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "castle",
+        "stop": "san-fernando",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "theatre",
+        "stop": "teatro-orchestra",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "horno",
+        "stop": "horno-puente51",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "pantalan-paseo",
+        "stop": "pantalan-paseo-acceso",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "marjal-moros",
+        "stop": "ceacv",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "marjal-moros",
+        "stop": "estany",
+        "engine": "2d",
+        "triangles": null
+      }
+    ],
+    "atlas-webgl2-first": [
+      {
+        "place": "santa-maria",
+        "stop": "santa-maria-portada-sur",
+        "engine": "webgl2",
+        "triangles": 1300735
+      },
+      {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "engine": "webgl2",
+        "triangles": 1386360
+      },
+      {
+        "place": "castle",
+        "stop": "san-fernando",
+        "engine": "webgl2",
+        "triangles": 1408520
+      },
+      {
+        "place": "theatre",
+        "stop": "teatro-orchestra",
+        "engine": "webgl2",
+        "triangles": 753559,
+        "eraRestored": true
+      }
+    ],
+    "atlas-webgl2-last": [
+      {
+        "place": "theatre",
+        "stop": "teatro-orchestra",
+        "engine": "webgl2",
+        "triangles": 1024021,
+        "eraRestored": true
+      },
+      {
+        "place": "horno",
+        "stop": "horno-puente51",
+        "engine": "webgl2",
+        "triangles": 869289
+      },
+      {
+        "place": "pantalan-paseo",
+        "stop": "pantalan-paseo-acceso",
+        "engine": "webgl2",
+        "triangles": 1293924
+      },
+      {
+        "place": "marjal-moros",
+        "stop": "ceacv",
+        "engine": "webgl2",
+        "triangles": 1217008
+      },
+      {
+        "place": "marjal-moros",
+        "stop": "estany",
+        "engine": "webgl2",
+        "triangles": 1217008
+      }
+    ],
+    "sim-2d-all": [
+      {
+        "place": "santa-maria",
+        "stop": "santa-maria-portada-sur",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "castle",
+        "stop": "san-fernando",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "theatre",
+        "stop": "teatro-orchestra",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "horno",
+        "stop": "horno-puente51",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "pantalan-paseo",
+        "stop": "pantalan-paseo-acceso",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "marjal-moros",
+        "stop": "ceacv",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "marjal-moros",
+        "stop": "estany",
+        "engine": "2d",
+        "triangles": null
+      }
+    ],
+    "sim-webgl2-first": [
+      {
+        "place": "santa-maria",
+        "stop": "santa-maria-portada-sur",
+        "engine": "webgl2",
+        "triangles": 2293964
+      },
+      {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "engine": "webgl2",
+        "triangles": 1342026
+      },
+      {
+        "place": "castle",
+        "stop": "san-fernando",
+        "engine": "webgl2",
+        "triangles": 1412936
+      },
+      {
+        "place": "theatre",
+        "stop": "teatro-orchestra",
+        "engine": "webgl2",
+        "triangles": 1416773,
+        "eraRestored": true
+      }
+    ],
+    "sim-webgl2-last": [
+      {
+        "place": "theatre",
+        "stop": "teatro-orchestra",
+        "engine": "webgl2",
+        "triangles": 733327,
+        "eraRestored": true
+      },
+      {
+        "place": "horno",
+        "stop": "horno-puente51",
+        "engine": "webgl2",
+        "triangles": 445422
+      },
+      {
+        "place": "pantalan-paseo",
+        "stop": "pantalan-paseo-acceso",
+        "engine": "webgl2",
+        "triangles": 475140
+      },
+      {
+        "place": "marjal-moros",
+        "stop": "ceacv",
+        "engine": "webgl2",
+        "triangles": 847215
+      },
+      {
+        "place": "marjal-moros",
+        "stop": "estany",
+        "engine": "webgl2",
+        "triangles": 847215
+      }
+    ]
+  }
+}

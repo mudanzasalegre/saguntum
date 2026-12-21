@@ -27,6 +27,65 @@ function offshoreHorizon(water,mask,bounds){
  const combined=mergeGeometries([base,extension]);water.geometry.dispose();base.dispose();extension.dispose();water.geometry=combined;
 }
 
+// Coarse renderer visibility is a sphere only. For the one territorial sea
+// prove a strict miss on one of the four side planes before skipping a mirror.
+// A compact hull proposes the separating plane, then the original vertices
+// verify it. Use a world-metre margin, no assumed stop/camera orientation.
+function territoryMirrorCull(geometry){
+ const position=geometry.attributes.position;
+ if(!position||position.itemSize!==3||position.normalized||position.isInterleavedBufferAttribute||!(position.array instanceof Float32Array)||position.count*3!==position.array.length)return ()=>false;
+ const version=position.version,source=position.array,unique=new Map();
+ for(let k=0;k<source.length;k+=3){
+   const x=source[k],y=source[k+1];
+   if(!Number.isFinite(x)||!Number.isFinite(y)||source[k+2]!==0)return ()=>false;
+   unique.set(x+','+y,[x,y]);
+ }
+ const vertices=Array.from(unique.values()).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ if(vertices.length<3)return ()=>false;
+ function half(points){
+   const out=[];
+   for(const p of points){
+     while(out.length>=2){
+       const a=out[out.length-2],b=out[out.length-1];
+       if((b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])>0)break;
+       out.pop();
+     }
+     out.push(p);
+   }
+   return out.slice(0,-1);
+ }
+ const hull=[...half(vertices),...half(vertices.slice().reverse())];
+ const clip=new THREE.Matrix4(),frustum=new THREE.Frustum(),margin=.5;
+ return (mesh,renderer,camera)=>{
+   if(renderer.isWebGLRenderer!==true||renderer.xr?.isPresenting===true||camera.isPerspectiveCamera!==true||camera.isArrayCamera===true||
+      camera.coordinateSystem!==THREE.WebGLCoordinateSystem||camera.reversedDepth!==false||camera.view?.enabled||
+      mesh.geometry!==geometry||geometry.attributes.position!==position||position.version!==version||position.array!==source)return false;
+   const p=camera.projectionMatrix.elements,v=camera.matrixWorldInverse.elements,m=mesh.matrixWorld.elements;
+   // Unknown, oblique, offset, or non-finite projections/transforms fail open.
+   if(!p.every(Number.isFinite)||!v.every(Number.isFinite)||!m.every(Number.isFinite)||
+      !(camera.near>0&&camera.far>camera.near&&Number.isFinite(camera.far))||
+      !(p[0]>0&&p[5]>0&&p[10]<0&&p[14]<0&&p[11]===-1)||
+      p[1]||p[2]||p[3]||p[4]||p[6]||p[7]||p[8]||p[9]||p[12]||p[13]||p[15]||
+      v[3]||v[7]||v[11]||Math.abs(v[15]-1)>1e-10||m[3]||m[7]||m[11]||m[15]!==1)return false;
+   frustum.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse),camera.coordinateSystem,false);
+   for(let i=0;i<4;i++){
+     const plane=frustum.planes[i],n=plane.normal;
+     const a=n.x*m[0]+n.y*m[1]+n.z*m[2],b=n.x*m[4]+n.y*m[5]+n.z*m[6];
+     const c=n.x*m[12]+n.y*m[13]+n.z*m[14]+plane.constant;
+     if(!Number.isFinite(a)||!Number.isFinite(b)||!Number.isFinite(c))return false;
+     if(!hull.every(p=>a*p[0]+b*p[1]+c < -margin))continue;
+     // This verifies the actual buffer, not the hull approximation. The margin
+     // also avoids rounding a rasterised edge or horizon sliver out of view.
+     let misses=true;
+     for(let k=0;k<source.length;k+=3){
+       if(source[k+2]!==0||!(a*source[k]+b*source[k+1]+c < -margin)){misses=false;break;}
+     }
+     if(misses)return true;
+   }
+   return false;
+ };
+}
+
 // The same v32 Water, normals, Fresnel, shoreline colour, contact foam and
 // reflection scheduler render a single territorial sea mask with its islands.
 export function createTerritorySea({polygons,bounds,shorelines=[],project,heightAt,mobile=false,reduced=false,nativeEnvironment=null}){
@@ -47,11 +106,25 @@ export function createTerritorySea({polygons,bounds,shorelines=[],project,height
  const u=env.water.material.uniforms;
  Object.assign(u,{inspectPort:{value:false},inspectionOrigin:{value:new THREE.Vector2()},inspectionU:{value:new THREE.Vector2()},inspectionV:{value:new THREE.Vector2()}});
  let last=-1,lastY=Infinity,interval=0,previous=-Infinity,sunVisibility=1,solarStrength=u.sunStrength.value;
- const reflect=env.water.onBeforeRender;
+ const reflect=env.water.onBeforeRender,culled=territoryMirrorCull(env.water.geometry);
+ const rotation=new THREE.Matrix4(),eye=new THREE.Vector3(),normal=new THREE.Vector3(),surface=new THREE.Vector3();
+ let refreshAfterCull=false;
  env.water.onBeforeRender=function(renderer,scene,camera,...rest){
+   if(culled(this,renderer,camera)){
+     refreshAfterCull=true;
+     u.eye.value.setFromMatrixPosition(camera.matrixWorld);
+     return;
+   }
+   // Bypass both gates once, on the first possible front-facing draw after a
+   // proven miss. Keep the pending refresh if approaching from below, or the
+   // mirror throws. The existing Water callback still owns its state restore.
+   const refresh=refreshAfterCull&&surface.setFromMatrixPosition(this.matrixWorld).sub(eye.setFromMatrixPosition(camera.matrixWorld))
+     .dot(normal.set(0,0,1).applyMatrix4(rotation.extractRotation(this.matrixWorld)))<0;
    const now=performance.now();
-   if(now-previous>=interval){
+   if(refresh||now-previous>=interval){
+     if(refresh)env.invalidate();
      previous=reflect.call(this,renderer,scene,camera,...rest)===false?-Infinity:now;
+     if(refresh&&previous!==-Infinity)refreshAfterCull=false;
    }else u.eye.value.setFromMatrixPosition(camera.matrixWorld);
  };
  return {group:env.group,water:env.water,stats:env.stats,mask,

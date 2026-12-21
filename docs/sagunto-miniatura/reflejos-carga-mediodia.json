@@ -1,0 +1,119 @@
+{
+  "orden": [
+    "base-1",
+    "candidate-1",
+    "candidate-2",
+    "base-2"
+  ],
+  "engine": "WebKit WPE emulado, 375×664, DPR3, adaptativo",
+  "cambioUnico": "js/territory-sea.js",
+  "control": "a4aa955a5003390827d625d72b30eaafd331ae09",
+  "candidatoSeaSHA256": "7d4d2ebb1c1ee0bd771c6d475603d9cda9e046d1c52fae2330c26445ade88f9a",
+  "mediciones": [
+    {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "webgl2",
+          "triangles": 1550588,
+          "routeElapsedMs": 38091
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {},
+      "overview": {
+        "startSampleMs": 15423,
+        "drawSampleMs": 15652,
+        "firstPending": 0,
+        "secondPending": 0,
+        "triangles": 842855,
+        "elapsedMs": 15823
+      },
+      "phase": "santa-maria-portada-sur"
+    },
+    {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "webgl2",
+          "triangles": 776362,
+          "routeElapsedMs": 28150
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {},
+      "overview": {
+        "startSampleMs": 12678,
+        "drawSampleMs": 12991,
+        "firstPending": 0,
+        "secondPending": 0,
+        "triangles": 842855,
+        "elapsedMs": 13212
+      },
+      "phase": "santa-maria-portada-sur"
+    },
+    {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "webgl2",
+          "triangles": 1275971,
+          "routeElapsedMs": 29853
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {},
+      "overview": {
+        "startSampleMs": 13600,
+        "drawSampleMs": 13786,
+        "firstPending": 0,
+        "secondPending": 0,
+        "triangles": 842855,
+        "elapsedMs": 13894
+      },
+      "phase": "santa-maria-portada-sur"
+    },
+    {
+      "ok": true,
+      "error": null,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "webgl2",
+          "triangles": 2025480,
+          "routeElapsedMs": 37777
+        }
+      ],
+      "blockedHosts": [],
+      "errors": [],
+      "missing": [],
+      "observed": {},
+      "overview": {
+        "startSampleMs": 13097,
+        "drawSampleMs": 13336,
+        "firstPending": 0,
+        "secondPending": 0,
+        "triangles": 842855,
+        "elapsedMs": 13513
+      },
+      "phase": "santa-maria-portada-sur"
+    }
+  ],
+  "limitaciones": "Dos muestras por variante. Consultas de momento de visita montada, no a igualdad de cantidad de geometría territorial ya transmitida. Sin overlay, no Safari físico."
+}

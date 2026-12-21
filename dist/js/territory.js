@@ -153,12 +153,13 @@ export async function openSimulator({atlasMode=false}={}){
     for(const [i,s] of (p.guide?.stops||[]).entries())Object.assign(s,project(...s.coordinate),{number:i+1});
   }
   let activeStop=null,cameras={},stopCamera,marjalTableView=false;
+  let entornoViewMedia,marjalSceneMedia,entornoViewButton,entornoClean=null,entornoSelectDepth=0;
   const [sag,port,grau]=['plaza-mayor','horno','grau-vell'].map(id=>byId.get(id));
   const zones=[{...sag,name:'Sagunto histórico',short:'Sagunto'},{...port,name:'Puerto de Sagunto',short:'Puerto'},{...grau,name:'Grau Vell',short:'Grau Vell'}].map(p=>({...p,zone:true}));
   const core={x:(sag.x+port.x)/2,z:(sag.z+grau.z)/2,anchors:zones,range:Math.max(6100,Math.hypot(port.x-sag.x,grau.z-sag.z)*.94)};
   let nav,buildings,network,heritage,atmosphere,renderer,canopy,tourPanel,selected=null,historical=false;
   let focus2D={...core},budget=1,hour=15,markerButtons=[];
-  let theatreEra='current',theatreEraToken=0,theatreSectionReturn=null,theatreDetailReturn=null,theatreDetailView=null,theatreDrainReturn=null,theatreEraReturnStop=null;
+  let theatreEra='current',theatreEraToken=0,theatreSectionReturn=null,theatreDetailReturn=null,theatreDetailView=null,theatreDrainReturn=null,theatreEraReturnStop=null,theatreEraReturnReading=false;
   const theatreSectionSource='https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_10';
   // A separate comparison, not the generic Roman reconstruction or the
   // cutaway. Reuse styling, without changing the existing circus controls.
@@ -348,28 +349,41 @@ export async function openSimulator({atlasMode=false}={}){
     theatreDrainReturn=null;
     theatreDetailReturn=null;theatreDetailView=null;
     theatreSectionReturn=null;
-    ++theatreEraToken;theatreEra='current';status.theatreEra='current';theatreEraReturnStop=null;
+    ++theatreEraToken;theatreEra='current';status.theatreEra='current';theatreEraReturnStop=null;theatreEraReturnReading=false;
     network?.setTheatreRoadEra(false);
     if(heritage)void heritage.setTheatreEarlier(false);
     if(view)pinEraView(view);
     if(update)showTheatreControls(note);
   }
+  function returnToCurrentTheatre(note){
+    if(theatreEraReturnStop&&selected?.id==='theatre'){
+      const readingOpen=theatreEraReturnReading;
+      // A pending load has not moved the camera. Only an opened historical
+      // view needs reframing at the previously selected present-day stop.
+      select(selected,theatreEra==='historical',theatreEraReturnStop);writeLink(true);
+      $('stop-reading').open=readingOpen;
+      if(note)showTheatreControls(note);
+    }else clearTheatreEra(true,note,true);
+  }
   async function changeTheatreEra(){
     const place=selected;
-    if(place?.id!=='theatre'||theatreEra==='historical')return;
-    const returnStop=activeStop?.id;
+    // Repeated clicks must not replace the first stop with the waiting overview.
+    if(place?.id!=='theatre'||theatreEra==='historical'||theatreEarlier.hasAttribute('aria-busy')||(!heritage&&!status.ready))return;
+    const returnStop=activeStop?.id,readingOpen=$('stop-reading').open;
     if(returnStop){select(place,false);writeLink(true);}
     theatreEraReturnStop=returnStop||null;
+    theatreEraReturnReading=!!returnStop&&readingOpen;
     const token=++theatreEraToken;
     if(!heritage){
-      if(!status.ready)return;
       theatreEra='historical';showTheatreControls();return;
     }
     if(!flags.heritage){flags.heritage=true;applyFlags();}
     theatreEarlier.setAttribute('aria-busy','true');
+    const failed='No se pudo cargar la maqueta anterior; el Teatro actual sigue disponible.';
     try{
       const pose=await heritage.setTheatreEarlier(true);
-      if(!pose||token!==theatreEraToken||place!==selected)return;
+      if(token!==theatreEraToken||place!==selected)return;
+      if(!pose){returnToCurrentTheatre(failed);return;}
       theatreEra='historical';
       const view=nav.snapshot(),eye=new T.Vector3().fromArray(view.eye),pivot=new T.Vector3().fromArray(view.target);
       const distance=eye.distanceTo(pose.target);
@@ -381,14 +395,13 @@ export async function openSimulator({atlasMode=false}={}){
       }else pinEraView(view);
       showTheatreControls();
     }catch(error){
-      if(token===theatreEraToken&&place===selected){clearTheatreEra(true,'No se pudo cargar la maqueta anterior; el Teatro actual sigue disponible.');console.warn('Teatro anterior a 1990 en el Simulador',error);}
+      if(token===theatreEraToken&&place===selected){returnToCurrentTheatre(failed);console.warn('Teatro anterior a 1990 en el Simulador',error);}
     }finally{if(token===theatreEraToken)theatreEarlier.removeAttribute('aria-busy');}
   }
   theatreCurrent.onclick=()=>{
-    const returnStop=theatreEra==='historical'&&theatreEraReturnStop;
-    if(returnStop&&selected?.id==='theatre'){
-      select(selected,true,returnStop);writeLink(true);theatreCurrent.focus({preventScroll:true});
-    }else clearTheatreEra(true,undefined,true);
+    const returning=theatreEraReturnStop&&selected?.id==='theatre';
+    returnToCurrentTheatre();
+    if(returning)theatreCurrent.focus({preventScroll:true});
   };
   theatreEarlier.onclick=()=>void changeTheatreEra();
   theatreCrossSection.onclick=()=>{
@@ -498,6 +511,61 @@ export async function openSimulator({atlasMode=false}={}){
     beforeOpen(){panel(null,false);map.close();nav?.input.release();nav?.pauseTour('panel');$('instructions').hidden=true;},
     repeat:()=>openLinkedPlace()
   });
+  function hideSceneInterface(context=null){
+    panel(null,false);
+    document.documentElement.classList.add('sim-clean');
+    const show=$('show-ui');show.hidden=false;
+    if(context){
+      entornoClean=context;
+      show.dataset[context==='horno'?'hornoScene':'marjalPasarelaScene']='';
+      show.focus({preventScroll:true});
+    }
+  }
+  function showSceneInterface(){
+    const context=entornoClean;entornoClean=null;
+    document.documentElement.classList.remove('sim-clean');
+    const show=$('show-ui');show.hidden=true;
+    if(context)delete show.dataset[context==='horno'?'hornoScene':'marjalPasarelaScene'];
+    return context;
+  }
+  function entornoViewKind(){
+    if(nav?.mode!=='orbit'||!renderer||lost||!flags.heritage)return null;
+    if(entornoViewMedia?.matches&&selected?.id==='horno'&&activeStop?.id==='horno-entorno')return 'horno';
+    if(marjalSceneMedia?.matches&&selected?.id==='marjal-moros'&&activeStop?.id==='pasarela')return 'pasarela';
+    return null;
+  }
+  function focusEntornoTarget(){
+    const target=entornoViewKind()&&entornoViewButton?.isConnected?entornoViewButton:
+      !$('location').hidden&&!$('guide').hidden?$('stop'):$('search-open');
+    target.focus({preventScroll:true});
+  }
+  function syncEntornoView(){
+    if(!entornoViewMedia||entornoSelectDepth)return;
+    const kind=entornoViewKind(),restore=!!entornoClean&&entornoClean!==kind;
+    if(restore)showSceneInterface();
+    if(!kind){
+      const wasFocused=!!entornoViewButton&&document.activeElement===entornoViewButton;
+      entornoViewButton?.remove();
+      if(restore||wasFocused)focusEntornoTarget();
+      return;
+    }
+    if(!entornoViewButton){
+      const button=document.createElement('button');
+      button.type='button';button.textContent='Ver escena sin paneles';
+      button.onclick=()=>{const context=entornoViewKind();if(context)hideSceneInterface(context);};
+      entornoViewButton=button;
+    }
+    if(kind==='pasarela'){
+      // A third action inside the visit card would cover more of the deck.
+      const tools=$('search-open').parentElement;
+      entornoViewButton.id='sim-marjal-pasarela-scene-view';
+      if(entornoViewButton.parentElement!==tools)tools.append(entornoViewButton);
+    }else{
+      entornoViewButton.id='sim-horno-scene-view';
+      if(entornoViewButton.parentElement!==$('frame').parentElement)$('frame').before(entornoViewButton);
+    }
+    if(restore)focusEntornoTarget();
+  }
   $('search-open').onclick=()=>panel('places',$('places').hidden);
   $('settings-open').onclick=()=>panel('settings',$('settings').hidden);
   document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>panel(null,false));
@@ -539,6 +607,7 @@ export async function openSimulator({atlasMode=false}={}){
     status.stop=null;status.stopIndex=0;status.stopCount=0;status.presentationMode=null;
     if(refresh){heritage?.setVisitStop(null,null);map.setVisit(null);nav?.leaveVisit();}
     $('location').hidden=true;status.selected=null;updateSantaSectionControls();showTheatreControls();if(refresh&&presentationReady)applyPresentation();
+    if(refresh)syncEntornoView();
   }
   function placePose(p,sample){
     if(!sample){
@@ -617,6 +686,14 @@ export async function openSimulator({atlasMode=false}={}){
     if(activeStop)refreshRelatedLinks(); // Use the stop currently on screen, not the initial URL.
   });
   function select(p,move=true,stopId=null){
+    if(!entornoViewMedia)return selectPlace(p,move,stopId);
+    // framePlace can synchronously run onMode while clear(false) still hides
+    // the new card. Restore the interface/focus only after selection settles.
+    entornoSelectDepth++;
+    try{return selectPlace(p,move,stopId);}
+    finally{entornoSelectDepth--;syncEntornoView();}
+  }
+  function selectPlace(p,move,stopId){
     network?.prepareStreetMaterial();
     if(move)tourPanel?.close('selection',false);
     const previous=selected,previousStop=activeStop?.id;clear(false);panel(null,false);map.close();
@@ -761,7 +838,7 @@ export async function openSimulator({atlasMode=false}={}){
   }
   let lost=false,native=null,closeRenderer;
   function failRender(reason){
-    if(lost)return;lost=true;
+    if(lost)return;lost=true;syncEntornoView();
     if(atlasMode)noteAtlasFailure('render progresivo',reason);
     if(presentationReady)save();
     if(native)recoverWebGL(reason);else goToPlan();
@@ -913,8 +990,9 @@ export async function openSimulator({atlasMode=false}={}){
       nav.input.release();panel(null,false);$('map-box').hidden=false;$('show-map').checked=true;$('expand').click();
     }
     if(action==='escape'){
-      document.documentElement.classList.remove('sim-clean');$('show-ui').hidden=true;
+      const entorno=showSceneInterface();
       $('instructions').hidden=true;panel(null,false);map.close();tourPanel?.close('escape',false);
+      if(entorno)focusEntornoTarget();
     }
   }
   function onMode(mode){
@@ -945,6 +1023,7 @@ export async function openSimulator({atlasMode=false}={}){
         $('instructions').hidden=false;clearTimeout(helpTimer);helpTimer=setTimeout(()=>$('instructions').hidden=true,9500);
       }
     }else $('instructions').hidden=true;
+    syncEntornoView();
   }
   const walkingHeight=(x,z)=>heritage.walkSurface(x,z)??Math.max(
     ground.grade(x,z)+network.walkingHeight(x,z)-heightAt(x,z),
@@ -983,8 +1062,12 @@ export async function openSimulator({atlasMode=false}={}){
   $('dismiss-help').onclick=()=>$('instructions').hidden=true;
   $('show-map').onchange=e=>{map.close();$('map-box').hidden=!e.target.checked;};
   $('north').onclick=()=>nav.north();
-  $('hide-ui').onclick=()=>{panel(null,false);document.documentElement.classList.add('sim-clean');$('show-ui').hidden=false;};
+  $('hide-ui').onclick=()=>hideSceneInterface();
   $('show-ui').onclick=()=>command('escape');
+  entornoViewMedia=matchMedia('(max-width:760px), (pointer:coarse)');
+  marjalSceneMedia=matchMedia('(max-width:760px)');
+  entornoViewMedia.addEventListener('change',syncEntornoView);
+  marjalSceneMedia.addEventListener('change',syncEntornoView);
   Object.defineProperty(status,'navigation',{get:()=>({...nav.snapshot(),speed:nav.speed,landing:nav.landing,locked:document.pointerLockElement===renderer.domElement})});
   function applyFlags(){
     nocturne.layers(flags.streets,flags.land,flags.heritage);
@@ -995,7 +1078,7 @@ export async function openSimulator({atlasMode=false}={}){
     else if(sectorUI.active?.visit)heritage.setVisitStop(...sectorUI.active.visit,focus2D);
     else if(selected&&activeStop)heritage.setVisitStop(selected.id,activeStop.id,activeStop,cameras[selected.id]?.[activeStop.id]?.presentation);
     document.querySelectorAll('[data-flag]').forEach(b=>b.checked=flags[b.dataset.flag]);
-    syncMarjalTableFrame(selected);updateSantaSectionControls();
+    syncMarjalTableFrame(selected);updateSantaSectionControls();syncEntornoView();
   }
   let autoResizePending=false;
   function resize(){

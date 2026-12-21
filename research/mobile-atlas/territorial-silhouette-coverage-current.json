@@ -1,20 +1,23 @@
 {
   "visits": 37,
   "models": 34,
-  "lowModels": 24,
+  "lowModels": 25,
   "visitStatus": {
     "dedicated": 20,
-    "alias": 2,
+    "alias": 1,
+    "sharedPiece": 1,
     "reserve": 4,
     "piece": 1,
-    "noMass": 10,
+    "shelter": 1,
+    "noMass": 9,
     "pending": 0
   },
   "modelStatus": {
     "dedicated": 20,
-    "noMass": 10,
+    "noMass": 9,
     "reserve": 3,
-    "piece": 1
+    "piece": 1,
+    "shelter": 1
   },
   "requests": [],
   "rows": [
@@ -237,9 +240,9 @@
       "name": "Muro del llamado Templo de Diana",
       "area": "sagunto",
       "model": "berenguer",
-      "state": "alias",
-      "note": "Comparte Berenguer; el muro poligonal merece capa lineal propia, no otra casa",
-      "evidence": null,
+      "state": "sharedPiece",
+      "note": "Dos paños actuales visibles a 145 m desde la plaza; comparte la malla de Berenguer",
+      "evidence": "visita13-diana-silueta.md",
       "overview": {
         "meshes": 1,
         "triangles": 125,
@@ -278,7 +281,7 @@
       "evidence": "siluetas-territoriales-piloto.jpg",
       "overview": {
         "meshes": 1,
-        "triangles": 1014,
+        "triangles": 1178,
         "visualIds": [
           "203140142",
           "cat-3556901YJ3935N_part1-0",
@@ -365,11 +368,11 @@
       "area": "sagunto",
       "model": "ermita-sant-cristofol",
       "state": "dedicated",
-      "note": "Tejado y remate lateral",
-      "evidence": "siluetas-museu-cristofol-qa.json",
+      "note": "Nave, espadaña abierta, cubierta inclinada de la casa, patio y explanada",
+      "evidence": "../sagunto-norte/README.md",
       "overview": {
         "meshes": 1,
-        "triangles": 111,
+        "triangles": 170,
         "visualIds": [
           "cat-46222A04900125_part1-0"
         ]
@@ -386,7 +389,7 @@
       "evidence": "siluetas-trinquet-aigua-fresca.md",
       "overview": {
         "meshes": 1,
-        "triangles": 221,
+        "triangles": 267,
         "visualIds": [
           "osm-733424509"
         ]
@@ -399,11 +402,11 @@
       "area": "puerto",
       "model": "horno",
       "state": "reserve",
-      "note": "Reserva del vaso y estructura principal; no equivale al detalle cercano",
-      "evidence": "siluetas-reserva-horno-qa-webkit.json",
+      "note": "Vaso, pasarelas, pabellón y tubo anular; no equivale al detalle cercano",
+      "evidence": "visita22-silueta-tubo-anular.md",
       "overview": {
-        "meshes": 4,
-        "triangles": 1796,
+        "meshes": 7,
+        "triangles": 2896,
         "visualIds": null
       }
     },
@@ -564,7 +567,7 @@
       "evidence": "siluetas-reserva-pantalan.md",
       "overview": {
         "meshes": 3,
-        "triangles": 3596,
+        "triangles": 3724,
         "visualIds": null
       }
     },
@@ -579,7 +582,7 @@
       "evidence": "siluetas-reserva-pantalan.md",
       "overview": {
         "meshes": 3,
-        "triangles": 3596,
+        "triangles": 3724,
         "visualIds": null
       }
     },
@@ -624,13 +627,15 @@
       "name": "Marjal dels Moros",
       "area": "resto",
       "model": "marjal-moros",
-      "state": "noMass",
-      "note": "Humedal, láminas de agua y pasarelas. Alqueria, observatorios y paisaje se tratan como piezas, no masa de la marjal",
-      "evidence": null,
+      "state": "shelter",
+      "note": "Caseta de les Fotges, no una masa para el humedal; legible a unos 100 m",
+      "evidence": "paisajes-marjal-fotges-reserva.md",
       "overview": {
-        "meshes": 0,
-        "triangles": 0,
-        "visualIds": null
+        "meshes": 1,
+        "triangles": 60,
+        "visualIds": [
+          "osm-1134646154"
+        ]
       }
     },
     {

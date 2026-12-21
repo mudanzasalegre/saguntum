@@ -1,0 +1,635 @@
+{
+  "base": "94f2e2de27638ad9137a952cfa8b55bf4a22fc87",
+  "distBase": "179a34a4ff8f2cb29ac8c0f84f14614447f07cfc",
+  "candidateSHA256": "7e632899bc93bade40cc366df9ad06b93166b46c4b24e3d898f0ee80c2d1f5a2",
+  "appQA": "WebKit emulado",
+  "cpu": {
+    "base": "acdfc7edc28bf04f650e3879174c146f32ea40da",
+    "dist": "179a34a4ff8f2cb29ac8c0f84f14614447f07cfc",
+    "beforeSha256": "adb717adc5e229c1754368b01a35528ec0bd17f3f237885589b343b068a3cdd5",
+    "candidateSha256": "7e632899bc93bade40cc366df9ad06b93166b46c4b24e3d898f0ee80c2d1f5a2",
+    "terrain": "territorial natural grid",
+    "workerAuthentic": true,
+    "relationships": {
+      "seats": 12,
+      "blackYellow": 8,
+      "whiteUnchanged": 4,
+      "geometryExact": true,
+      "texturesExact": true,
+      "claimsEqual": true,
+      "reliefEqual": true,
+      "publicDeckAndPavementEqual": true,
+      "planAndCycleEqual": true,
+      "backgroundAndNativeTargetMaterialParity": true,
+      "modesUnchanged": true,
+      "historyAndMaritimeEqual": true
+    },
+    "nativeMeshes": 160,
+    "workerObjects": 160,
+    "workerMaterials": 159,
+    "changed": [
+      {
+        "name": "Paseo construido · 2024 · asientos-mirador · dark",
+        "baseRoughness": 0.93,
+        "candidateRoughness": 0.43,
+        "baseColor": [
+          0.0343398068028541,
+          0.05612849004241121,
+          0.04817182422013895
+        ],
+        "candidateColor": [
+          0.019382360952473074,
+          0.018500220124016652,
+          0.018500220124016652
+        ]
+      },
+      {
+        "name": "Paseo construido · 2024 · asientos-mirador · yellow",
+        "baseRoughness": 0.93,
+        "candidateRoughness": 0.43,
+        "baseColor": [
+          0.6866853124288864,
+          0.46207699964472876,
+          0.033104766565152086
+        ],
+        "candidateColor": [
+          0.6866853124288864,
+          0.46207699964472876,
+          0.033104766565152086
+        ]
+      }
+    ],
+    "walkBarriersPerVariant": {
+      "native": 12937,
+      "worker": 12937,
+      "crossBaselineExact": false,
+      "sha256": {
+        "native": "5cac967d130fe772356b4ce29dfdae693a906ecaf8fbbdf87f0f97b8dd2971ae",
+        "worker": "dfe530e451bff56a90dc5e2e228204f0b0ed1443cfc149413377092a88543144"
+      }
+    },
+    "extraTriangles": 0,
+    "extraDraws": 0,
+    "extraTextures": 0,
+    "extraResources": 0,
+    "comparisonPose": {
+      "eye": [
+        9680.22513897275,
+        9.975119999999999,
+        2093.194573754843
+      ],
+      "target": [
+        9679.257496481268,
+        8.51512,
+        2084.731899947938
+      ],
+      "fov": 54,
+      "projectedThreeSeatsPx": [
+        [
+          "dark",
+          78.68,
+          417.75
+        ],
+        [
+          "yellow",
+          300.77,
+          413.82
+        ],
+        [
+          "white",
+          210,
+          447.99
+        ]
+      ]
+    },
+    "browserVerified": false
+  },
+  "comparisons": [
+    {
+      "ok": true,
+      "front": "atlas",
+      "phase": "plan",
+      "base": "acdfc7edc28bf04f650e3879174c146f32ea40da",
+      "patch": "83df9552eeb63836e8a06c72d0a0ce8b621b7f5094ec4ffaa812294d7824b759",
+      "scores": {}
+    },
+    {
+      "ok": true,
+      "front": "atlas",
+      "phase": "webgl",
+      "base": "acdfc7edc28bf04f650e3879174c146f32ea40da",
+      "patch": "83df9552eeb63836e8a06c72d0a0ce8b621b7f5094ec4ffaa812294d7824b759",
+      "scores": {
+        "day": {
+          "core": {
+            "dark": 8434,
+            "yellow": 7114,
+            "white": 12164
+          },
+          "changedRgb8": {
+            "dark": 8256,
+            "yellow": 540
+          },
+          "whiteControlStable": 12164,
+          "yellowControl": {
+            "originalSaturated": 7114,
+            "lostSaturation": 0,
+            "newWhitelist": 0,
+            "chromaMedianRgb8": [
+              116.0,
+              115.0
+            ]
+          },
+          "darkControl": {
+            "originalDark": 8434,
+            "newWhitelist": 0,
+            "lumaMedianRgb8": [
+              27.333333333333332,
+              16.666666666666668
+            ]
+          },
+          "exteriorChanged": 0,
+          "exteriorPixels": 5708
+        },
+        "oblique": {
+          "core": {
+            "dark": 7173,
+            "yellow": 1660,
+            "white": 4829
+          },
+          "changedRgb8": {
+            "dark": 7089,
+            "yellow": 240
+          },
+          "whiteControlStable": 4829,
+          "yellowControl": {
+            "originalSaturated": 1660,
+            "lostSaturation": 0,
+            "newWhitelist": 0,
+            "chromaMedianRgb8": [
+              129.0,
+              126.0
+            ]
+          },
+          "darkControl": {
+            "originalDark": 7173,
+            "newWhitelist": 11,
+            "lumaMedianRgb8": [
+              27.666666666666668,
+              17.0
+            ]
+          },
+          "exteriorChanged": 0,
+          "exteriorPixels": 4730
+        }
+      }
+    },
+    {
+      "ok": true,
+      "front": "sim",
+      "phase": "plan",
+      "base": "acdfc7edc28bf04f650e3879174c146f32ea40da",
+      "patch": "83df9552eeb63836e8a06c72d0a0ce8b621b7f5094ec4ffaa812294d7824b759",
+      "scores": {}
+    },
+    {
+      "ok": true,
+      "front": "sim",
+      "phase": "webgl",
+      "base": "acdfc7edc28bf04f650e3879174c146f32ea40da",
+      "patch": "83df9552eeb63836e8a06c72d0a0ce8b621b7f5094ec4ffaa812294d7824b759",
+      "scores": {
+        "day": {
+          "core": {
+            "dark": 8434,
+            "yellow": 7114,
+            "white": 12164
+          },
+          "changedRgb8": {
+            "dark": 8256,
+            "yellow": 540
+          },
+          "whiteControlStable": 12164,
+          "yellowControl": {
+            "originalSaturated": 7114,
+            "lostSaturation": 0,
+            "newWhitelist": 0,
+            "chromaMedianRgb8": [
+              116.0,
+              115.0
+            ]
+          },
+          "darkControl": {
+            "originalDark": 8434,
+            "newWhitelist": 0,
+            "lumaMedianRgb8": [
+              27.333333333333332,
+              16.666666666666668
+            ]
+          },
+          "exteriorChanged": 0,
+          "exteriorPixels": 5708
+        },
+        "oblique": {
+          "core": {
+            "dark": 7173,
+            "yellow": 1660,
+            "white": 4829
+          },
+          "changedRgb8": {
+            "dark": 7089,
+            "yellow": 240
+          },
+          "whiteControlStable": 4829,
+          "yellowControl": {
+            "originalSaturated": 1660,
+            "lostSaturation": 0,
+            "newWhitelist": 0,
+            "chromaMedianRgb8": [
+              129.0,
+              126.0
+            ]
+          },
+          "darkControl": {
+            "originalDark": 7173,
+            "newWhitelist": 11,
+            "lumaMedianRgb8": [
+              27.666666666666668,
+              17.0
+            ]
+          },
+          "exteriorChanged": 0,
+          "exteriorPixels": 4730
+        }
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "tag": "atlas-base-plan",
+      "steps": [
+        {
+          "stop": "pantalan-paseo-mirador",
+          "pos": 7,
+          "total": 10,
+          "hash": "#pantalan-paseo/pantalan-paseo-mirador",
+          "era": null
+        },
+        {
+          "stop": "pantalan-paseo-cinta",
+          "pos": 10,
+          "total": 10,
+          "hash": "#pantalan-paseo/pantalan-paseo-cinta",
+          "era": "Reconstrucción histórica · Hacia 1984–1987"
+        },
+        {
+          "stop": "pantalan-paseo-mirador",
+          "pos": 7,
+          "total": 10,
+          "hash": "#pantalan-paseo/pantalan-paseo-mirador",
+          "era": null
+        }
+      ],
+      "errors": [],
+      "missing": [],
+      "blockedHosts": []
+    },
+    {
+      "tag": "atlas-candidate-plan",
+      "steps": [
+        {
+          "stop": "pantalan-paseo-mirador",
+          "pos": 7,
+          "total": 10,
+          "hash": "#pantalan-paseo/pantalan-paseo-mirador",
+          "era": null
+        },
+        {
+          "stop": "pantalan-paseo-cinta",
+          "pos": 10,
+          "total": 10,
+          "hash": "#pantalan-paseo/pantalan-paseo-cinta",
+          "era": "Reconstrucción histórica · Hacia 1984–1987"
+        },
+        {
+          "stop": "pantalan-paseo-mirador",
+          "pos": 7,
+          "total": 10,
+          "hash": "#pantalan-paseo/pantalan-paseo-mirador",
+          "era": null
+        }
+      ],
+      "errors": [],
+      "missing": [],
+      "blockedHosts": []
+    },
+    {
+      "tag": "atlas-base-webgl",
+      "steps": [],
+      "errors": [],
+      "missing": [],
+      "blockedHosts": []
+    },
+    {
+      "tag": "atlas-candidate-webgl",
+      "steps": [],
+      "errors": [],
+      "missing": [],
+      "blockedHosts": []
+    },
+    {
+      "tag": "sim-base-plan",
+      "steps": [
+        {
+          "stop": "pantalan-paseo-mirador",
+          "pos": 7,
+          "total": 10,
+          "hash": "#simulador/pantalan-paseo/pantalan-paseo-mirador",
+          "era": null
+        },
+        {
+          "stop": "pantalan-paseo-cinta",
+          "pos": 10,
+          "total": 10,
+          "hash": "#simulador/pantalan-paseo/pantalan-paseo-cinta",
+          "era": "Reconstrucción histórica · Hacia 1984–1987"
+        },
+        {
+          "stop": "pantalan-paseo-mirador",
+          "pos": 7,
+          "total": 10,
+          "hash": "#simulador/pantalan-paseo/pantalan-paseo-mirador",
+          "era": null
+        }
+      ],
+      "errors": [],
+      "missing": [],
+      "blockedHosts": []
+    },
+    {
+      "tag": "sim-candidate-plan",
+      "steps": [
+        {
+          "stop": "pantalan-paseo-mirador",
+          "pos": 7,
+          "total": 10,
+          "hash": "#simulador/pantalan-paseo/pantalan-paseo-mirador",
+          "era": null
+        },
+        {
+          "stop": "pantalan-paseo-cinta",
+          "pos": 10,
+          "total": 10,
+          "hash": "#simulador/pantalan-paseo/pantalan-paseo-cinta",
+          "era": "Reconstrucción histórica · Hacia 1984–1987"
+        },
+        {
+          "stop": "pantalan-paseo-mirador",
+          "pos": 7,
+          "total": 10,
+          "hash": "#simulador/pantalan-paseo/pantalan-paseo-mirador",
+          "era": null
+        }
+      ],
+      "errors": [],
+      "missing": [],
+      "blockedHosts": []
+    },
+    {
+      "tag": "sim-base-webgl",
+      "steps": [],
+      "errors": [],
+      "missing": [],
+      "blockedHosts": []
+    },
+    {
+      "tag": "sim-candidate-webgl",
+      "steps": [],
+      "errors": [],
+      "missing": [],
+      "blockedHosts": []
+    }
+  ],
+  "joint": {
+    "atlas-2d-all": [
+      {
+        "place": "santa-maria",
+        "stop": "santa-maria-portada-sur",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "castle",
+        "stop": "san-fernando",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "theatre",
+        "stop": "teatro-orchestra",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "horno",
+        "stop": "horno-puente51",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "pantalan-paseo",
+        "stop": "pantalan-paseo-acceso",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "marjal-moros",
+        "stop": "ceacv",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "marjal-moros",
+        "stop": "estany",
+        "engine": "2d",
+        "triangles": null
+      }
+    ],
+    "atlas-webgl2-first": [
+      {
+        "place": "santa-maria",
+        "stop": "santa-maria-portada-sur",
+        "engine": "webgl2",
+        "triangles": 1268513
+      },
+      {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "engine": "webgl2",
+        "triangles": 1431767
+      },
+      {
+        "place": "castle",
+        "stop": "san-fernando",
+        "engine": "webgl2",
+        "triangles": 1408520
+      },
+      {
+        "place": "theatre",
+        "stop": "teatro-orchestra",
+        "engine": "webgl2",
+        "triangles": 1200288,
+        "eraRestored": true
+      }
+    ],
+    "atlas-webgl2-last": [
+      {
+        "place": "theatre",
+        "stop": "teatro-orchestra",
+        "engine": "webgl2",
+        "triangles": 1115483,
+        "eraRestored": true
+      },
+      {
+        "place": "horno",
+        "stop": "horno-puente51",
+        "engine": "webgl2",
+        "triangles": 1746348
+      },
+      {
+        "place": "pantalan-paseo",
+        "stop": "pantalan-paseo-acceso",
+        "engine": "webgl2",
+        "triangles": 1304442
+      },
+      {
+        "place": "marjal-moros",
+        "stop": "ceacv",
+        "engine": "webgl2",
+        "triangles": 553143
+      },
+      {
+        "place": "marjal-moros",
+        "stop": "estany",
+        "engine": "webgl2",
+        "triangles": 1331869
+      }
+    ],
+    "sim-2d-all": [
+      {
+        "place": "santa-maria",
+        "stop": "santa-maria-portada-sur",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "castle",
+        "stop": "san-fernando",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "theatre",
+        "stop": "teatro-orchestra",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "horno",
+        "stop": "horno-puente51",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "pantalan-paseo",
+        "stop": "pantalan-paseo-acceso",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "marjal-moros",
+        "stop": "ceacv",
+        "engine": "2d",
+        "triangles": null
+      },
+      {
+        "place": "marjal-moros",
+        "stop": "estany",
+        "engine": "2d",
+        "triangles": null
+      }
+    ],
+    "sim-webgl2-first": [
+      {
+        "place": "santa-maria",
+        "stop": "santa-maria-portada-sur",
+        "engine": "webgl2",
+        "triangles": 1279616
+      },
+      {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "engine": "webgl2",
+        "triangles": 1342026
+      },
+      {
+        "place": "castle",
+        "stop": "san-fernando",
+        "engine": "webgl2",
+        "triangles": 2253406
+      },
+      {
+        "place": "theatre",
+        "stop": "teatro-orchestra",
+        "engine": "webgl2",
+        "triangles": 1194192,
+        "eraRestored": true
+      }
+    ],
+    "sim-webgl2-last": [
+      {
+        "place": "theatre",
+        "stop": "teatro-orchestra",
+        "engine": "webgl2",
+        "triangles": 778005,
+        "eraRestored": true
+      },
+      {
+        "place": "horno",
+        "stop": "horno-puente51",
+        "engine": "webgl2",
+        "triangles": 1775104
+      },
+      {
+        "place": "pantalan-paseo",
+        "stop": "pantalan-paseo-acceso",
+        "engine": "webgl2",
+        "triangles": 476124
+      },
+      {
+        "place": "marjal-moros",
+        "stop": "ceacv",
+        "engine": "webgl2",
+        "triangles": 845247
+      },
+      {
+        "place": "marjal-moros",
+        "stop": "estany",
+        "engine": "webgl2",
+        "triangles": 845247
+      }
+    ]
+  }
+}

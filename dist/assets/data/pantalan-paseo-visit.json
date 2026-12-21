@@ -353,6 +353,14 @@
             "p-costas-enlace-2025"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "En la apertura ya se fotografió un atril con un plano táctil en color del paseo actual. La Autoridad Portuaria publica su leyenda y una locución. Es distinto de las placas sobre la historia del puerto que acompañan la escalinata.",
+          "sourceIds": [
+            "p-accesible",
+            "p-foto-atril-apertura-2024"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Los muros laterales, el despiece del pavimento y los paneles de memoria industrial.",
@@ -362,7 +370,8 @@
         "p-foto-rampa",
         "p-accesible",
         "p-costas-enlace-2025",
-        "p-foto-placa-acceso-2026"
+        "p-foto-placa-acceso-2026",
+        "p-foto-atril-apertura-2024"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -439,6 +448,11 @@
             "label": "Tres gradas de hormigón frente a la playa",
             "url": "https://www.fhecor.com/multimedia/proyectos/images/000000011000/VALENCIA_Puerto-de-Sagunto_Paseo-maritimo-15-scaled%20copia_11311.jpg",
             "note": "FHECOR / Montalbán y Rodríguez · obra terminada. Graderío hacia la playa, distinto de la rampa al 4 % y de la escalera de escollera."
+          },
+          {
+            "label": "El atril del plano táctil durante la apertura",
+            "url": "https://estaticos-cdn.prensaiberica.es/clip/617cdd64-5883-430a-aaf1-98da49ee1b97_alta-libre-aspect-ratio_default_0.jpg",
+            "note": "Levante-EMV · galería del 19.07.2024. El atril presenta el plano en color y el punto de orientación; la foto no permite registrar su huella o su orientación exactas."
           }
         ]
       }
@@ -1245,6 +1259,13 @@
             "p-archivo"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "Según el informe de la Fundació, cuatro de los 27 vanos del tramo 1, concebidos sobre el mar, habían quedado en tierra cuando se redactó el estudio. El cambio de tipos de apoyo no fija la orilla de cada época ni el final del paseo actual.",
+          "sourceIds": [
+            "p-archivo"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Los dos pilotes de hormigón bajo cada vano terrestre, el tramo de servicio lateral y la cinta. Consulta el esquema para ver la sección sin el terreno actual delante.",
@@ -1353,7 +1374,7 @@
             "alt": "El eje industrial del Pantalán cruza la playa y sigue sobre el agua; su sombra cae al norte.",
             "dateLabel": "Vuelo nacional 1982–1986",
             "author": "Institut Cartogràfic Valencià",
-            "caption": "Referencia dentro de la serie catalogada como 1985. Se distinguen la continuidad del tablero y la antigua línea de costa, no el estado de cada máquina.",
+            "caption": "Referencia dentro de la serie catalogada como 1985. Se distinguen la continuidad del tablero y la antigua línea de costa, no el estado de cada máquina. El estudio de la Fundació registra cuatro vanos del tramo 1 que el proyecto situaba sobre el mar y que ya quedaban en tierra al redactarse el informe. El vuelo no fecha ese cambio.",
             "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-1985-nacional-de-la-comunitat-valenciana-pancromatica-y-de-50-cm-de-resolucion",
             "license": "Creative Commons Attribution",
             "licenseUrl": "http://www.opendefinition.org/licenses/cc-by",
@@ -1421,6 +1442,17 @@
       "year": null,
       "note": "El fin de actividad de Sierra Menera en 1987 no equivale a la desaparición física del pantalán ni al cese simultáneo de todos sus equipos.",
       "accessed": "2026-11-21"
+    },
+    {
+      "id": "p-uso-posterior",
+      "title": "El Ayuntamiento defiende la restauración de la infraestructura del pantalán de Puerto de Sagunto",
+      "author": "Ayuntamiento de Sagunto",
+      "url": "https://aytosagunto.es/es/actualidad/el-ayuntamiento-defiende-la-restauracion-de-la-infraestructura-del-pantalan-de-puerto-de-sagunto/",
+      "type": "nota municipal sobre acuerdo del pleno",
+      "locator": "28 de septiembre de 2017, párrafos sobre el cese de Sierra Menera y el uso posterior para otros graneles.",
+      "year": 2017,
+      "note": "La nota resume la moción aprobada. No fecha el último uso de la infraestructura ni acredita el estado de cada elemento.",
+      "accessed": "2026-12-21"
     },
     {
       "id": "p-archivo",
@@ -1720,6 +1752,17 @@
       "locator": "Publicación de noviembre de 2025, fotos 1, 4 y 9. Cilindro, zócalo ancho y collar del fuste.",
       "year": 2025,
       "note": "No documenta la altura exacta ni el replanteo de cada farola."
+    },
+    {
+      "id": "p-foto-atril-apertura-2024",
+      "title": "El atril con el plano del nuevo Paseo del Pantalán",
+      "author": "Levante-EMV · galería de apertura",
+      "url": "https://estaticos-cdn.prensaiberica.es/clip/617cdd64-5883-430a-aaf1-98da49ee1b97_alta-libre-aspect-ratio_default_0.jpg",
+      "type": "fotografía de apertura",
+      "locator": "Galería del 19.07.2024, vista de cerca del atril con plano y código QR.",
+      "year": 2024,
+      "note": "Acredita la pieza en el paseo construido en la fecha de apertura, no una cota ni la vigencia de un itinerario.",
+      "accessed": "2026-12-21"
     }
   ],
   "timeline": [
@@ -1758,6 +1801,20 @@
       "period": "industrial",
       "confidence": "documented",
       "stopId": "pantalan-paseo-tolva"
+    },
+    {
+      "id": "p-t-fin-sierra-menera",
+      "date": "1987",
+      "title": "Termina la etapa de Sierra Menera",
+      "text": "Sierra Menera cesa su actividad. Después, el pantalán se utiliza para otros graneles; la Autoridad Portuaria sitúa las tolvas en servicio hasta 1993. La recreación de la Cinta muestra la etapa minera, no esos usos posteriores.",
+      "sourceIds": [
+        "p-historia",
+        "p-uso-posterior",
+        "p-tolva"
+      ],
+      "period": "industrial",
+      "confidence": "documented",
+      "stopId": "pantalan-paseo-cinta"
     },
     {
       "id": "p-t-traslado",

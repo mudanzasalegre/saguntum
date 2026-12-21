@@ -1,0 +1,97 @@
+{
+  "base": "412294d20e6ee8c8cc17737a114787867d70a7d9",
+  "dist": "94d4af9e3025342769fe79482d74fb83331716c3",
+  "decision": "RETENER sin modificación",
+  "lengthM": 10.234673886598495,
+  "verticesETRS89UTM30": [
+    [
+      733106.3160308955,
+      4395367.237922594
+    ],
+    [
+      733107.5992018534,
+      4395364.843520263
+    ],
+    [
+      733110.4807318138,
+      4395362.119791021
+    ],
+    [
+      733111.922841728,
+      4395360.996852495
+    ],
+    [
+      733112.8765156628,
+      4395359.55911495
+    ]
+  ],
+  "sampledAxes": 43,
+  "sampledPositions": 903,
+  "profileSideContrastM": [
+    1.9411814168415162,
+    3.2160061201481653,
+    3.8784233061877273
+  ],
+  "profilesNorthEastHigher": 43,
+  "axisGroundSpanM": [
+    170.9985137388194,
+    171.73045185257655
+  ],
+  "axisGroundPlus07Hits": {
+    "ciudadela-baluarte": 1,
+    "caminos": 4
+  },
+  "axisSupportedByDeckPaving": 2,
+  "wholeCrossSectionsGroundPlus07Hits": {
+    "ciudadela-baluarte": 35,
+    "muralla-exterior": 228,
+    "caminos": 73
+  },
+  "sections": [
+    {
+      "station": 1.32,
+      "axis": [
+        733106.9395351005,
+        4395366.074461161,
+        171.39372286040367
+      ],
+      "southwest": 169.16145704325592,
+      "desnivelM": 2.425483073287637,
+      "northeast": 171.58694011654356
+    },
+    {
+      "station": 4.200000000000002,
+      "axis": [
+        733108.677256614,
+        4395363.824502826,
+        171.73045185257655
+      ],
+      "southwest": 168.16999600879504,
+      "desnivelM": 3.435853337729725,
+      "northeast": 171.60584934652476
+    },
+    {
+      "station": 7.0800000000000045,
+      "axis": [
+        733110.7950366124,
+        4395361.875048949,
+        171.05672746098685
+      ],
+      "southwest": 168.20932217306444,
+      "desnivelM": 3.41851427554883,
+      "northeast": 171.62783644861327
+    },
+    {
+      "station": 9.480000000000006,
+      "axis": [
+        733112.4593580045,
+        4395360.188012527,
+        171.2699590179991
+      ],
+      "southwest": 168.3794205298745,
+      "desnivelM": 3.1036705524019794,
+      "northeast": 171.48309108227647
+    }
+  ],
+  "limits": "Construcción nativa territorial, referencias bajo remuestreo. No topografía, visibilidad en navegador, continuidad física de acceso ni sección original de fábrica."
+}

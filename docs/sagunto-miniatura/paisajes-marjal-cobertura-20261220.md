@@ -1,15 +1,21 @@
 # Marjal dels Moros · comprobación de cobertura vigente
 
-Corte `afc8d43dff7fdcabd22ae71b51f0893769b56f0c`. Esta comprobación conserva los 34 controles de la auditoría anterior y vuelve a medir sincronía y documentación. En los controles geométricos recupera la evidencia puntual de la rama; no equivale a repetir toda la validación visual. **Marjal sigue abierta.**
+Corte `d723efb5850d15cf97b5cde8a108bdaf9c3040e4`. Esta comprobación conserva los 34 controles de la auditoría anterior y vuelve a medir sincronía y documentación. En los controles geométricos recupera la evidencia puntual de la rama; no equivale a repetir toda la validación visual. **Marjal sigue abierta.**
 
 | Bloque | Inventario | Puntuación | Prueba que falta |
 | --- | --- | ---: | --- |
 | Arquitectura y equipamiento (10) | Completos a escala exterior declarada: l’Estany, l’Era, Senillar, les Fotges, la Mar, Montcada, mirador, Alqueria y Gola. Pendiente: Fanegas, entorno reconocible pero no parada independiente. | 31,5/35 | Dos referencias fijas situadas en ortofoto o foto con perfil y ambos extremos para ubicar la caseta. No repetir ajustes microvisuales de la cubierta de les Fotges. |
 | Entorno y conectividad (5) | Completos: base de terreno y vegetación representativa, y contactos secos comprobados. Parciales: agua, pasarela/remate del Saladar y continuidad de la red. | 17,5/25 | Límite del agua a fecha conocida y nivel ligado a datum en l’Estany; toma lateral para remate/apoyos Saladar; jardín y encuentros sin cotas actuales. |
 | Interiores y estratos (4) | Completo a escala documentada: la Mar. Parciales: les Fotges, l’Era y Alqueria. Las torres abiertas no reciben un interior ficticio. | 12,5/20 | Vista con escala/cantos de l’Era y les Fotges; levantamiento fechado del aljibe/cocina de la Alqueria. Los lados aportados por el estudio no son un plano de habitaciones. |
-| Documentación (10) | Ocho álbumes, atribución/reuso y correspondencia fuente-evidencia. 12 recursos locales y 42 enlaces de archivo en 8 paradas; 17 fichas de fuentes generales separadas. | 10/10 | Este resultado sólo certifica cobertura editorial, no una foto inédita para cada detalle. |
+| Documentación (10) | Ocho álbumes, atribución/reuso y correspondencia fuente-evidencia. 12 recursos locales y 44 enlaces de archivo en 8 paradas; 17 fichas de fuentes generales separadas. | 10/10 | Este resultado sólo certifica cobertura editorial, no una foto inédita para cada detalle. |
 | QA (5) | Cuatro controles completos en alcance: posiciones y plano; constructores y worker; capturas WebGL2 puntuales previas; contactos y sustituciones locales. | 8/10 | Recorrido 3D de principio a fin en ambos visores y Safari físico. No se certifica WebGPU. |
 | **Total** | **26 completos, 6 parciales y 2 pendientes. Valor 1/½/0 por ítem y ponderación por bloque. Sólo los completos suman 64,5/100.** | **79,5/100** | No es un porcentaje de fidelidad ni un certificado de acceso real. |
+
+## Qué ha cambiado sin dar por cerrada la visita
+
+La [crujía nordeste de la Alqueria](paisajes-marjal-alqueria-crujia-ne.md) ya se ve sin la copia catastral: se añade esta comprobación al control de sustituciones locales, sin contarla dos veces como arquitectura nueva. Los dos enlaces adicionales corresponden al Senillar y al mirador panorámico; no son imágenes propias ni elevan la puntuación editorial, que ya alcanzaba 10/10. Las comparativas puntuales y el control conjunto de entradas no sustituyen el recorrido 3D de las ocho paradas en ambos visores ni Safari en un dispositivo físico.
+
+**Próxima comprobación útil: el encuentro entre el acceso y la explanada de l’Era.** La [vista frontal de enero de 2022](https://es.wikiloc.com/rutas-senderismo/puzol-humedal-de-la-marjal-dels-moros-92066098) confirma los postes, el panel ya modelado y el firme abierto a la salida de la escalera. La [ruta de enero de 2025](https://ca.wikiloc.com/rutes-senderisme/la-marjal-dels-moros-199338548) muestra el interior y un cruce en tomas distintas; no permite unirlos con un perfil ni fijar la anchura del acceso. Para revisar el segundo brazo del eje `1134646160:0` hacen falta dos vistas fechadas, una longitudinal y otra lateral, en las que coincidan el pie de la escalera y el quiebro de entrada a la explanada. Se compararán con el recorte ICV y tres perfiles de la maqueta de cada visor, sin mover el eje ni deducir apertura. El [ensayo de contacto](paisajes-marjal-era-contacto-acceso.md) explica por qué no se integra un recorte que deje un canto elevado.
 
 ## Límite útil: el Jardín de los Paisajes Mediterráneos
 

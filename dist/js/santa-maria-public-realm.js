@@ -182,6 +182,20 @@ export function createSantaMariaPublicRealm({frame,sourceSurfaces=[],project,hei
    const p=world(x,z),y=ground(p.x,p.z)+.105;box(southBatch,'iron',x,y+.42,z,.085,.84,.085,'#3b4442');box(southBatch,'iron',x,y+.85,z,.11,.045,.11,'#4d5552');
   }
   add(southBatch.finish('Portada del Mediodía · recinto de piedra y cruz','santa-maria-atrio-sur','mixed',resources,textures));
+  // The posts alongside the wall towards the apse are a separate line
+  // from the six around the cross. Only the first three identifiable in
+  // Rutas Jaume I (01) and Recorriendo Europa (246) are represented. The
+  // first sits just beyond the Pilar window axis; the spacing and offset
+  // are approximate, not a measured setting-out or a new walking boundary.
+  const wallPosts=new Batch();
+  for(const z of [6.36,8.36,10.36]){
+   const x=-22.57,p=world(x,z),y=ground(p.x,p.z)-.018;
+   // Seat on the final ground: the named Sagrari paving ribbon does not
+   // extend to the wall in these stakes. Do not float by its +.105 m offset.
+   box(wallPosts,'iron',x,y+.395,z,.070,.82,.070,'#3b4442');
+   box(wallPosts,'iron',x,y+.813,z,.084,.028,.084,'#4d5552');
+  }
+  add(wallPosts.finish('Mediodía · pilonas junto al muro','santa-maria-atrio-sur','contemporary',resources,textures));
   if(!plaza.length)return;
   const b=new Batch(),furniture=new Batch(),weight=z=>smooth((z+43)/9.5),functions=new Map();
   for(const band of bands)functions.set(band.id,(x,z)=>{const p=local(x,z),g=ground(x,z)+.105;return g+(band.y-g)*weight(p.z);});

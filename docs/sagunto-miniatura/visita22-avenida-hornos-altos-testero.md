@@ -1,0 +1,17 @@
+# Alto Horno · La primera nave al suroeste, vista desde la avenida
+
+La [foto pública del Catastro](https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=8432308YJ3983S) distingue la chapa gris clara y una base más oscura en el frente que da a la avenida Hornos Altos. Las ortofotos [PNOA 2021](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&CRS=EPSG:25830&BBOX=738300,4392940,738460,4393060&WIDTH=800&HEIGHT=600&STYLES=&FORMAT=image/jpeg&LAYERS=PNOA2021) y [PNOA 2024](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&CRS=EPSG:25830&BBOX=738300,4392940,738460,4393060&WIDTH=800&HEIGHT=600&STYLES=&FORMAT=image/jpeg&LAYERS=PNOA2024) anclan ese frente por la anteplaza y el retorno del bordillo. La vista a pie de Street View de agosto de 2022 corrobora la lectura; no se han usado sus píxeles, tal como tampoco se ha usado la foto del Catastro como textura.
+
+Se colorean sólo nueve vértices del frente catastral de `8432308YJ3983S` orientado a la calle (23,29 m en la maqueta). El gris inferior es un degradado, no la altura medida de una junta. No se modifican techo, portón, huella, terreno, acera, pasos, colisiones ni edificios vecinos. No se añaden mallas, triángulos, dibujos ni peticiones de red.
+
+Para medir la cubierta hacen falta los recortes [MDT50 V2](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13152247) y [MDS50 V1](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13123933), ambos catalogados con año 2023, a 0,50 m, UTM 30N ETRS89 y alturas ortométricas de referencia Alicante. La segunda cobertura valenciana es anterior a la nave. Aún no se han descargado ni cotejado las dos teselas; la altura de la maqueta no se presenta como una medida.
+
+[Antes y después en ambos visores](visita22-avenida-hornos-altos-testero-visores.webp) · [Pruebas](visita22-avenida-hornos-altos-testero-prueba.json).
+
+Pasaron 16 comprobaciones dirigidas y las seis sesiones de regresión conjunta en WebKit emulado, entre Atlas, Simulador y modo 2D. En cada visor, los 35 puntos transitables y los 15 bloqueados por el muro conservaron el estado anterior. No se probó Safari en un dispositivo físico.
+
+## La cubierta y el pie de la nave no son la misma línea
+
+El [WMS público de Catastro, capa de partes de edificios](https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&CRS=EPSG:25830&BBOX=738315,4392945,738425,4393035&WIDTH=733&HEIGHT=600&FORMAT=image/png&LAYERS=bu.buildingpart&STYLES=elfcadastre&TRANSPARENT=true) muestra dos contornos en la nave vinculada a `8432308YJ3983S`. El interior coincide con la huella digital en los tres cortes ensayados, dentro de la escala del recorte de consulta. El trazo exterior queda unos 3,2 m más al suroeste y 2,8 m al noreste. El mapa no dice qué elemento corresponde a cada trazo ni permite tratarlos como líneas del pie de fachada.
+
+En las ortofotos PNOA 2024 e ICV 2025, el borde visible de chapa queda entre 3,5 y 4,6 m al suroeste incluso de ese trazo exterior. El borde opuesto se ve dentro del contorno interior. Dos referencias del terreno coinciden entre los vuelos, pero los cantos de chapa no fijan los muros ni las alturas. Se conserva la nave sin desplazarla ni ensancharla. Para corregirla hace falta una foto oblicua fechada con el pie, la esquina del testero y el contacto con la explanada, o planimetría de obra ejecutada. No se toca el recorrido ni el acceso.

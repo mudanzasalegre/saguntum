@@ -1,5 +1,5 @@
 {
-  "base": "afc8d43dff7fdcabd22ae71b51f0893769b56f0c",
+  "base": "d723efb5850d15cf97b5cde8a108bdaf9c3040e4",
   "doc": [
     {
       "id": "estany",
@@ -31,8 +31,8 @@
     {
       "id": "senillar",
       "photos": 1,
-      "references": 3,
-      "uniqueReferenceCount": 3,
+      "references": 4,
+      "uniqueReferenceCount": 4,
       "guideSynced": true,
       "mobile": true,
       "cameraWidePortrait": true
@@ -40,8 +40,8 @@
     {
       "id": "panoramica",
       "photos": 1,
-      "references": 2,
-      "uniqueReferenceCount": 2,
+      "references": 3,
+      "uniqueReferenceCount": 3,
       "guideSynced": true,
       "mobile": true,
       "cameraWidePortrait": true
@@ -75,7 +75,7 @@
     }
   ],
   "localVisuals": 12,
-  "directReferences": 42,
+  "directReferences": 44,
   "sourceLabels": 17,
   "observatories": [
     "estany",

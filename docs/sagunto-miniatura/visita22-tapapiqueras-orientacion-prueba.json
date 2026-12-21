@@ -1,0 +1,378 @@
+{
+  "environment": "WebKit emulado; no Safari físico",
+  "viewport": [
+    375,
+    664
+  ],
+  "steps": [
+    2,
+    19,
+    4,
+    19,
+    20,
+    19,
+    2
+  ],
+  "runs": [
+    {
+      "base": "a380bc797eb400093e3f492be60956619ca798e7",
+      "dist": "9fce64a70b645ec542639212ae51257237567cd4",
+      "front": "atlas",
+      "mode": "2d",
+      "guideHashes": {
+        "assets/territory/visit-stops.json": "e7f8f677e54685b32b5e6254b36aec1d641e71bc6eb1c5aa8615654521ab69c4",
+        "assets/data/horno-visit.json": "41a81c42d173c5191f06a60da4d542e22bb0a4b82e395975079ac9377f17a481"
+      },
+      "steps": [
+        {
+          "stop": "horno-cimentacion",
+          "number": 2,
+          "textSha256": "c39bf3ab94a5bd7ab38b69fe7881c385beafa25c21a4bed0615b45cab34b6070",
+          "hash": "#horno/horno-cimentacion",
+          "locator": "Sobre esta parada",
+          "orientation": false
+        },
+        {
+          "stop": "horno-entorno",
+          "number": 19,
+          "textSha256": "1c7e42fbb58bec5240d99e74cc29b252b27856e52ccd4ac64b54c7736300607a",
+          "hash": "#horno/horno-entorno",
+          "locator": "Sobre esta parada",
+          "orientation": true
+        },
+        {
+          "stop": "horno-acceso",
+          "number": 4,
+          "textSha256": "fc0d2c67c766639c236d59c030409dde4eb0827d5d13f0623e873f6976c68bb8",
+          "hash": "#horno/horno-acceso",
+          "locator": "Sobre esta parada",
+          "orientation": false
+        },
+        {
+          "stop": "horno-entorno",
+          "number": 19,
+          "textSha256": "1c7e42fbb58bec5240d99e74cc29b252b27856e52ccd4ac64b54c7736300607a",
+          "hash": "#horno/horno-entorno",
+          "locator": "Sobre esta parada",
+          "orientation": true
+        },
+        {
+          "stop": "horno-memoria",
+          "number": 20,
+          "textSha256": "bb40b407b9116647c273d04dc54e3f68f9f74fbebdca8f63f8bd8e4a3eb2ba44",
+          "hash": "#horno/horno-memoria",
+          "locator": "Sobre esta parada",
+          "orientation": false
+        },
+        {
+          "stop": "horno-entorno",
+          "number": 19,
+          "textSha256": "1c7e42fbb58bec5240d99e74cc29b252b27856e52ccd4ac64b54c7736300607a",
+          "hash": "#horno/horno-entorno",
+          "locator": "Sobre esta parada",
+          "orientation": true
+        },
+        {
+          "stop": "horno-cimentacion",
+          "number": 2,
+          "textSha256": "c39bf3ab94a5bd7ab38b69fe7881c385beafa25c21a4bed0615b45cab34b6070",
+          "hash": "#horno/horno-cimentacion",
+          "locator": "Sobre esta parada",
+          "orientation": false
+        }
+      ],
+      "errors": [],
+      "bad": [],
+      "blockedHosts": []
+    },
+    {
+      "base": "a380bc797eb400093e3f492be60956619ca798e7",
+      "dist": "9fce64a70b645ec542639212ae51257237567cd4",
+      "front": "atlas",
+      "mode": "webgl2",
+      "guideHashes": {
+        "assets/territory/visit-stops.json": "e7f8f677e54685b32b5e6254b36aec1d641e71bc6eb1c5aa8615654521ab69c4",
+        "assets/data/horno-visit.json": "41a81c42d173c5191f06a60da4d542e22bb0a4b82e395975079ac9377f17a481"
+      },
+      "steps": [
+        {
+          "stop": "horno-cimentacion",
+          "number": 2,
+          "textSha256": "c39bf3ab94a5bd7ab38b69fe7881c385beafa25c21a4bed0615b45cab34b6070",
+          "hash": "#horno/horno-cimentacion",
+          "locator": "Sobre esta parada",
+          "orientation": false
+        },
+        {
+          "stop": "horno-entorno",
+          "number": 19,
+          "textSha256": "1c7e42fbb58bec5240d99e74cc29b252b27856e52ccd4ac64b54c7736300607a",
+          "hash": "#horno/horno-entorno",
+          "locator": "Sobre esta parada",
+          "orientation": true
+        },
+        {
+          "stop": "horno-acceso",
+          "number": 4,
+          "textSha256": "fc0d2c67c766639c236d59c030409dde4eb0827d5d13f0623e873f6976c68bb8",
+          "hash": "#horno/horno-acceso",
+          "locator": "Sobre esta parada",
+          "orientation": false
+        },
+        {
+          "stop": "horno-entorno",
+          "number": 19,
+          "textSha256": "1c7e42fbb58bec5240d99e74cc29b252b27856e52ccd4ac64b54c7736300607a",
+          "hash": "#horno/horno-entorno",
+          "locator": "Sobre esta parada",
+          "orientation": true
+        },
+        {
+          "stop": "horno-memoria",
+          "number": 20,
+          "textSha256": "bb40b407b9116647c273d04dc54e3f68f9f74fbebdca8f63f8bd8e4a3eb2ba44",
+          "hash": "#horno/horno-memoria",
+          "locator": "Sobre esta parada",
+          "orientation": false
+        },
+        {
+          "stop": "horno-entorno",
+          "number": 19,
+          "textSha256": "1c7e42fbb58bec5240d99e74cc29b252b27856e52ccd4ac64b54c7736300607a",
+          "hash": "#horno/horno-entorno",
+          "locator": "Sobre esta parada",
+          "orientation": true
+        },
+        {
+          "stop": "horno-cimentacion",
+          "number": 2,
+          "textSha256": "c39bf3ab94a5bd7ab38b69fe7881c385beafa25c21a4bed0615b45cab34b6070",
+          "hash": "#horno/horno-cimentacion",
+          "locator": "Sobre esta parada",
+          "orientation": false
+        }
+      ],
+      "errors": [],
+      "bad": [],
+      "blockedHosts": []
+    },
+    {
+      "base": "a380bc797eb400093e3f492be60956619ca798e7",
+      "dist": "9fce64a70b645ec542639212ae51257237567cd4",
+      "front": "sim",
+      "mode": "2d",
+      "guideHashes": {
+        "assets/territory/visit-stops.json": "e7f8f677e54685b32b5e6254b36aec1d641e71bc6eb1c5aa8615654521ab69c4",
+        "assets/data/horno-visit.json": "41a81c42d173c5191f06a60da4d542e22bb0a4b82e395975079ac9377f17a481"
+      },
+      "steps": [
+        {
+          "stop": "horno-cimentacion",
+          "number": 2,
+          "textSha256": "c39bf3ab94a5bd7ab38b69fe7881c385beafa25c21a4bed0615b45cab34b6070",
+          "hash": "#simulador/horno/horno-cimentacion",
+          "locator": "Sobre esta parada",
+          "orientation": false
+        },
+        {
+          "stop": "horno-entorno",
+          "number": 19,
+          "textSha256": "1c7e42fbb58bec5240d99e74cc29b252b27856e52ccd4ac64b54c7736300607a",
+          "hash": "#simulador/horno/horno-entorno",
+          "locator": "Sobre esta parada",
+          "orientation": true
+        },
+        {
+          "stop": "horno-acceso",
+          "number": 4,
+          "textSha256": "fc0d2c67c766639c236d59c030409dde4eb0827d5d13f0623e873f6976c68bb8",
+          "hash": "#simulador/horno/horno-acceso",
+          "locator": "Sobre esta parada",
+          "orientation": false
+        },
+        {
+          "stop": "horno-entorno",
+          "number": 19,
+          "textSha256": "1c7e42fbb58bec5240d99e74cc29b252b27856e52ccd4ac64b54c7736300607a",
+          "hash": "#simulador/horno/horno-entorno",
+          "locator": "Sobre esta parada",
+          "orientation": true
+        },
+        {
+          "stop": "horno-memoria",
+          "number": 20,
+          "textSha256": "bb40b407b9116647c273d04dc54e3f68f9f74fbebdca8f63f8bd8e4a3eb2ba44",
+          "hash": "#simulador/horno/horno-memoria",
+          "locator": "Sobre esta parada",
+          "orientation": false
+        },
+        {
+          "stop": "horno-entorno",
+          "number": 19,
+          "textSha256": "1c7e42fbb58bec5240d99e74cc29b252b27856e52ccd4ac64b54c7736300607a",
+          "hash": "#simulador/horno/horno-entorno",
+          "locator": "Sobre esta parada",
+          "orientation": true
+        },
+        {
+          "stop": "horno-cimentacion",
+          "number": 2,
+          "textSha256": "c39bf3ab94a5bd7ab38b69fe7881c385beafa25c21a4bed0615b45cab34b6070",
+          "hash": "#simulador/horno/horno-cimentacion",
+          "locator": "Sobre esta parada",
+          "orientation": false
+        }
+      ],
+      "errors": [],
+      "bad": [],
+      "blockedHosts": []
+    },
+    {
+      "base": "a380bc797eb400093e3f492be60956619ca798e7",
+      "dist": "9fce64a70b645ec542639212ae51257237567cd4",
+      "front": "sim",
+      "mode": "webgl2",
+      "guideHashes": {
+        "assets/territory/visit-stops.json": "e7f8f677e54685b32b5e6254b36aec1d641e71bc6eb1c5aa8615654521ab69c4",
+        "assets/data/horno-visit.json": "41a81c42d173c5191f06a60da4d542e22bb0a4b82e395975079ac9377f17a481"
+      },
+      "steps": [
+        {
+          "stop": "horno-cimentacion",
+          "number": 2,
+          "textSha256": "c39bf3ab94a5bd7ab38b69fe7881c385beafa25c21a4bed0615b45cab34b6070",
+          "hash": "#simulador/horno/horno-cimentacion",
+          "locator": "Sobre esta parada",
+          "orientation": false
+        },
+        {
+          "stop": "horno-entorno",
+          "number": 19,
+          "textSha256": "1c7e42fbb58bec5240d99e74cc29b252b27856e52ccd4ac64b54c7736300607a",
+          "hash": "#simulador/horno/horno-entorno",
+          "locator": "Sobre esta parada",
+          "orientation": true
+        },
+        {
+          "stop": "horno-acceso",
+          "number": 4,
+          "textSha256": "fc0d2c67c766639c236d59c030409dde4eb0827d5d13f0623e873f6976c68bb8",
+          "hash": "#simulador/horno/horno-acceso",
+          "locator": "Sobre esta parada",
+          "orientation": false
+        },
+        {
+          "stop": "horno-entorno",
+          "number": 19,
+          "textSha256": "1c7e42fbb58bec5240d99e74cc29b252b27856e52ccd4ac64b54c7736300607a",
+          "hash": "#simulador/horno/horno-entorno",
+          "locator": "Sobre esta parada",
+          "orientation": true
+        },
+        {
+          "stop": "horno-memoria",
+          "number": 20,
+          "textSha256": "bb40b407b9116647c273d04dc54e3f68f9f74fbebdca8f63f8bd8e4a3eb2ba44",
+          "hash": "#simulador/horno/horno-memoria",
+          "locator": "Sobre esta parada",
+          "orientation": false
+        },
+        {
+          "stop": "horno-entorno",
+          "number": 19,
+          "textSha256": "1c7e42fbb58bec5240d99e74cc29b252b27856e52ccd4ac64b54c7736300607a",
+          "hash": "#simulador/horno/horno-entorno",
+          "locator": "Sobre esta parada",
+          "orientation": true
+        },
+        {
+          "stop": "horno-cimentacion",
+          "number": 2,
+          "textSha256": "c39bf3ab94a5bd7ab38b69fe7881c385beafa25c21a4bed0615b45cab34b6070",
+          "hash": "#simulador/horno/horno-cimentacion",
+          "locator": "Sobre esta parada",
+          "orientation": false
+        }
+      ],
+      "errors": [],
+      "bad": [],
+      "blockedHosts": []
+    }
+  ],
+  "endOfTextAfterScroll": {
+    "atlas": true,
+    "sim": true
+  },
+  "classicLocalPlan": {
+    "viewport": [
+      1080,
+      720
+    ],
+    "base": "a380bc797eb400093e3f492be60956619ca798e7",
+    "dist": "9fce64a70b645ec542639212ae51257237567cd4",
+    "guideHashes": {
+      "assets/data/horno-visit.json": "41a81c42d173c5191f06a60da4d542e22bb0a4b82e395975079ac9377f17a481"
+    },
+    "steps": [
+      {
+        "stop": "horno-cimentacion",
+        "number": 2,
+        "textSha256": "c39bf3ab94a5bd7ab38b69fe7881c385beafa25c21a4bed0615b45cab34b6070",
+        "hash": "#horno/horno-cimentacion",
+        "locator": "ficha",
+        "orientation": false
+      },
+      {
+        "stop": "horno-entorno",
+        "number": 19,
+        "textSha256": "1c7e42fbb58bec5240d99e74cc29b252b27856e52ccd4ac64b54c7736300607a",
+        "hash": "#horno/horno-entorno",
+        "locator": "ficha",
+        "orientation": true
+      },
+      {
+        "stop": "horno-acceso",
+        "number": 4,
+        "textSha256": "fc0d2c67c766639c236d59c030409dde4eb0827d5d13f0623e873f6976c68bb8",
+        "hash": "#horno/horno-acceso",
+        "locator": "ficha",
+        "orientation": false
+      },
+      {
+        "stop": "horno-entorno",
+        "number": 19,
+        "textSha256": "1c7e42fbb58bec5240d99e74cc29b252b27856e52ccd4ac64b54c7736300607a",
+        "hash": "#horno/horno-entorno",
+        "locator": "ficha",
+        "orientation": true
+      },
+      {
+        "stop": "horno-memoria",
+        "number": 20,
+        "textSha256": "bb40b407b9116647c273d04dc54e3f68f9f74fbebdca8f63f8bd8e4a3eb2ba44",
+        "hash": "#horno/horno-memoria",
+        "locator": "ficha",
+        "orientation": false
+      },
+      {
+        "stop": "horno-entorno",
+        "number": 19,
+        "textSha256": "1c7e42fbb58bec5240d99e74cc29b252b27856e52ccd4ac64b54c7736300607a",
+        "hash": "#horno/horno-entorno",
+        "locator": "ficha",
+        "orientation": true
+      },
+      {
+        "stop": "horno-cimentacion",
+        "number": 2,
+        "textSha256": "c39bf3ab94a5bd7ab38b69fe7881c385beafa25c21a4bed0615b45cab34b6070",
+        "hash": "#horno/horno-cimentacion",
+        "locator": "ficha",
+        "orientation": false
+      }
+    ],
+    "errors": [],
+    "bad": [],
+    "blockedHosts": []
+  }
+}
