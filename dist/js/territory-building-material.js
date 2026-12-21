@@ -44,10 +44,10 @@ export function skylineMaterial(photography){
 
 let loadedScans,architectureLayerStatus={};
 export function architectureScanStatus(){return structuredClone(architectureLayerStatus);}
-export function architectureScans(){
+export function architectureScans(full=false){
   if(loadedScans)return loadedScans;
   const textures=new T.TextureLoader(),ready={value:0};
-  const compact=matchMedia('(pointer: coarse)').matches||(navigator.deviceMemory||8)<=4;
+  const compact=!full&&(matchMedia('(pointer: coarse)').matches||(navigator.deviceMemory||8)<=4);
   const slots={uArchSurface:{value:null},uArchRelief:{value:null},uArchBay:{value:null},uArchGlass:{value:null}};
   const stems={uArchSurface:'surfaces',uArchRelief:'microrelief',uArchBay:'joinery',uArchGlass:'glazing'};
   // Neutral scan gain (~1 in linear light), neutral normal, transparent

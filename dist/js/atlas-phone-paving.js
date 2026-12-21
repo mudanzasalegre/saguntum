@@ -3,10 +3,10 @@
 import * as T from 'three';
 import {createPavingTessellator} from './conforming-paving.js';
 import {pavingTexture} from './puerto-dormida-ground.js';
-import {decodeAtlasPayload} from './atlas-runtime-json.js';
+import {decodeAtlasPayload,fetchAtlasResource} from './atlas-runtime-json.js';
 
 export async function pavingOutlines(){
- const r=await fetch('./assets/territory/atlas-relief/plazas.bin');
+ const r=await fetchAtlasResource('../territory/atlas-relief/plazas.bin');
  if(!r.ok)throw Error('Pavimentos del casco · HTTP '+r.status);
  return decodeAtlasPayload(r);
 }

@@ -22,7 +22,7 @@ export function streetExcavations(baked){
  return {cuts,exclusions,seal};
 }
 
-export async function phoneStreets({sites,records,area,project,heightAt,glorieta,include}){
+export async function phoneStreets({sites,records,area,project,heightAt,glorieta,include,read=townOverview}){
  const places=sites.filter(({id})=>id!=='castle'&&!include(id)).map(({id,coordinate})=>{
   const [lon,lat]=coordinate;
   return {id,lon,lat,...project(lon,lat)};
@@ -33,7 +33,7 @@ export async function phoneStreets({sites,records,area,project,heightAt,glorieta
   ?import('./atlas-phone-paving.js').then(async m=>({add:m.addPhonePaving,plant:m.addCircusTrees,data:await m.pavingOutlines()}))
     .catch(e=>{console.warn(e.message);return null;}):null;
  const loads=places.filter(p=>townParcels[p.id]);
- const data=await boundedMap(loads,4,p=>townOverview(p.id,records[p.id]?.name||p.id));
+ const data=await boundedMap(loads,4,p=>read(p.id,records[p.id]?.name||p.id));
  for(const [i,p] of loads.entries()){
   const model=data[i];
   if(!model)continue;

@@ -1,5 +1,11 @@
 # Sincronización de Sites a GitHub
 
+## Archivos locales y detalle de proximidad · 21 de diciembre de 2026
+
+La versión 85 integra la rama de recopilación hasta `32d8f8cd`. Conserva la portada y los enlaces del [Atlas](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas). El navegador guarda los archivos públicos que utiliza. En **Capas → Guardar en este dispositivo** se puede completar la descarga, pausarla, continuarla o liberar espacio. Se recomienda wifi para la descarga completa de unos 265 MB. Las fuentes y enlaces externos siguen necesitando conexión.
+
+La [guía de caché, detalle y comprobaciones](atlas-cache.md) explica qué se conserva, cómo se actualiza y qué sigue dependiendo de la memoria gráfica del dispositivo.
+
 ## Visitas 3D en iPhone y iPad · 20 de diciembre de 2026
 
 [Abrir el Atlas](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) · [Santa María](https://saguntum-atlas-3d.monmode.chatgpt.site/#santa-maria) · [Teatro Romano](https://saguntum-atlas-3d.monmode.chatgpt.site/#theatre) · [Capturas y pruebas](edificios/arranque.md#capturas-del-atlas-publicado)

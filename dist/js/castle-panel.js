@@ -185,7 +185,7 @@ export function createMonumentVisit({element, data, monumentId='castle', monumen
   const timelineNote = data.timelineIntroduction || (isCastle ? 'Las épocas explican las transformaciones del cerro. La maqueta interpreta el conjunto conservado.' : 'La cronología relaciona el teatro romano, sus transformaciones y las intervenciones contemporáneas. La maqueta interpreta el conjunto conservado.');
   const tabId = id => scope + '-tab-' + id, contentId = scope + '-tab-content';
   const stops = data.stops || [], regions = data.regions || [], sources = new Map((data.sources || []).map(s => [s.id, s]));
-  let tab = 'visit', active = false, selected = null, ready = false, readingMode = 'materials', near = false, sectionOpen = false, complete = false, presentationMode = 'current';
+  let tab = 'visit', active = false, selected = null, preparing = false, ready = false, readingMode = 'materials', near = false, sectionOpen = false, complete = false, presentationMode = 'current';
   let archiveZone=null, archiveZoneOpen=false;
   const presentationModes = (data.presentationModes || []).filter(mode => ['current','historical'].includes(mode.id));
   const visited = new Set(), validIds = new Set(stops.map(s => s.id));
@@ -277,7 +277,7 @@ export function createMonumentVisit({element, data, monumentId='castle', monumen
       (!periodOnly && !isCastle && tab === 'visit' && (selected || data.sectionOnOverview) && typeof onSection === 'function' ? '<div class="castle-section-control"><button class="secondary-button" data-visit-section aria-pressed="' + sectionOpen + '"' + (!ready ? ' disabled title="El desmontaje requiere WebGL"' : '') + '>' + esc(sectionOpen ? (data.sectionCloseLabel || 'Cerrar sección') : (data.sectionOpenLabel || 'Abrir sección')) + '</button><p class="castle-route-note">' + esc(data.sectionInstructions || 'Retira la cubierta y el tablado actuales para leer el subsuelo escénico.') + '</p>' + (sectionOpen ? '<p class="castle-route-note" role="status">' + esc(data.sectionNote || 'El subsuelo se muestra mediante un esquema basado en los elementos documentados. Su conservación no permite una restitución literal completa.') + '</p>' : '') + '</div>' : '') +
       (!periodOnly && readingMode === 'periods' ? '<div class="castle-legend">' + (data.readingLegend || []).map(item => '<span data-period="' + esc(item.id) + '"' + (!isCastle && /^#[0-9a-f]{6}$/i.test(item.color || '') ? ' style="--period-color:' + item.color + '"' : '') + (item.note ? ' title="' + esc(item.note) + '"' : '') + '>' + esc(item.label) + '</span>').join('') + '<p>' + esc(readingNote) + '</p></div>' : '') +
       '<div id="' + contentId + '" role="tabpanel" aria-labelledby="' + tabId(tab) + '">' + (tab === 'timeline' ? chronology() : tab === 'sources' ? documents() : circusComparison() + (selected ? current() : overview())) + '</div>' +
-      (!ready ? '<p class="castle-route-note castle-map-only">Estás explorando la documentación y el plano. Las vistas de la maqueta requieren WebGL.</p>' : '') +
+      (!ready && !preparing ? '<p class="castle-route-note castle-map-only">Estás explorando la documentación y el plano. Las vistas de la maqueta requieren WebGL.</p>' : '') +
       ((data.relatedVisits || []).length ? '<nav class="related-visits" aria-label="Lugares del conjunto">' + data.relatedVisits.filter(item => /^[a-z][a-z0-9-]*$/.test(item.id)).map(item => '<a href="#' + esc(item.id) + '">' + esc(item.label) + '</a>').join('') + '</nav>' : '');
     if (element.parentElement?.parentElement) element.parentElement.parentElement.scrollTop = oldScroll;
   }
@@ -334,7 +334,7 @@ export function createMonumentVisit({element, data, monumentId='castle', monumen
         archiveZone=next.presentationMode==='historical'?next.archiveStopId:null;
         archiveZoneOpen=false;
       }
-      active = !!next.active; selected = validIds.has(next.stopId) ? next.stopId : null; ready = !!next.ready; readingMode = next.readingMode || 'materials'; near = !!next.near; sectionOpen = !!next.sectionOpen; presentationMode = next.presentationMode === 'historical' ? 'historical' : 'current';
+      preparing = !!next.preparing; active = !!next.active; selected = validIds.has(next.stopId) ? next.stopId : null; ready = !!next.ready; readingMode = next.readingMode || 'materials'; near = !!next.near; sectionOpen = !!next.sectionOpen; presentationMode = next.presentationMode === 'historical' ? 'historical' : 'current';
       if (selected) { visited.add(selected); persist(); }
       if (changed) tab = 'visit';
       render();

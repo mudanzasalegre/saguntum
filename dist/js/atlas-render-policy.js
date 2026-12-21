@@ -7,7 +7,7 @@ export function atlasProfile({width=1,height=1,dpr=1,coarse=false,memory,threads
  // reach native resolution without allocating a tablet-sized framebuffer.
  let maxPixels=8294400,maxRatio=2;
  if(mobile){
-  maxPixels=tablet?(constrained?3200000:4400000):(constrained?2250000:3000000);
+  maxPixels=tablet?(constrained?4000000:5600000):(constrained?2250000:3000000);
   maxRatio=tablet?2:3;
   if((Number.isFinite(memory)&&memory<=2)||maxTextureSize<4096)maxPixels=1450000;
  }else if(constrained){maxPixels=4400000;maxRatio=1.6;}
@@ -16,8 +16,10 @@ export function atlasProfile({width=1,height=1,dpr=1,coarse=false,memory,threads
  const initialRatio=Math.min(ceiling,safe?1:mobile?(tablet?1.35:constrained?1.5:1.75):1.6);
  const minRatio=Math.min(ceiling,mobile?.85:.55);
  const textureSize=Math.max(1,Math.min(maxTextureSize,safe?1024:mobile?(Number.isFinite(memory)&&memory>=6&&!constrained?4096:2048):4096));
+ const detailed=!safe&&maxTextureSize>=4096&&!(Number.isFinite(memory)&&memory<=2)&&
+   (!mobile||tablet||!constrained);
  const shadowSize=Math.min(maxTextureSize,safe?512:mobile?1024:2048);
- return {mobile,constrained,safe,maxPixels,ceiling,initialRatio,minRatio,textureSize,shadowSize,shadows:!safe,concurrency:safe?2:mobile?4:8};
+ return {mobile,constrained,detailed,safe,maxPixels,ceiling,initialRatio,minRatio,textureSize,shadowSize,shadows:!safe,concurrency:safe?2:mobile?4:8};
 }
 export function contextAttempts(mobile,safe){
  const primary={antialias:!mobile&&!safe,powerPreference:safe?'low-power':mobile?'default':'high-performance'};

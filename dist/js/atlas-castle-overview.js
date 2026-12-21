@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {unpackAtlasResource} from './atlas-runtime-json.js';
+import {unpackAtlasResource,fetchAtlasResource} from './atlas-runtime-json.js';
 
 const linearByte=Uint8Array.from({length:256},(_,c)=>
   Math.round(255*new T.Color().setRGB(c/255,0,0,T.SRGBColorSpace).r));
@@ -51,7 +51,7 @@ export function readCastleOverview(buffer,name='Castillo de Sagunto'){
 }
 export async function townOverview(id,name){
   try{
-    const response=await fetch('./assets/territory/atlas-relief/'+id+'-overview.bin');
+    const response=await fetchAtlasResource('../territory/atlas-relief/'+id+'-overview.bin');
     if(!response.ok)throw Error('HTTP '+response.status);
     return readCastleOverview(await (await unpackAtlasResource(response)).arrayBuffer(),name);
   }catch(error){
@@ -60,3 +60,26 @@ export async function townOverview(id,name){
   }
 }
 export const castleOverview=()=>townOverview('castle');
+
+// Keep only the immutable, decoded buffers for the current region. A Mesh
+// would retain its parent and the entire previous city. Each new view owns
+// its material and uploads the buffers through the normal Three lifecycle.
+export function streetReader(){
+  const stored=new Map();
+  return async(id,name='Castillo de Sagunto')=>{
+    const previous=stored.get(id);
+    if(!previous){
+      const model=await townOverview(id,name);
+      if(model){
+        const {geometry,position}=model.mesh;
+        stored.set(id,{geometry,position:position.clone(),anchor:model.anchor.clone(),triangles:model.triangles});
+      }
+      return model;
+    }
+    const mesh=new T.Mesh(previous.geometry,new T.MeshStandardMaterial({roughness:1,vertexColors:true,side:T.DoubleSide}));
+    mesh.name=name+' · vista de conjunto';
+    mesh.castShadow=mesh.receiveShadow=true;
+    mesh.position.copy(previous.position);
+    return {mesh,anchor:previous.anchor.clone(),triangles:previous.triangles};
+  };
+}

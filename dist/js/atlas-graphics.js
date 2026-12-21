@@ -30,16 +30,18 @@ function initialMode(){
 }
 export function atlasResolution(renderer){
  let profile=renderer.atlasProfile,choice=initialMode(),settled=false;
- let motionRatio=profile.initialRatio,stillRatio=profile.ceiling,ratio=0;
- let started=null,frames=0,stable=0,slow=0,lastFps=null,lastFrame=null,lastMotion=null;
+ let motionRatio=profile.initialRatio,ratio=0;
+ let started=null,frames=0,stable=0,lastFps=null,lastFrame=null,lastMotion=null;
  const position=new THREE.Vector3(),orientation=new THREE.Quaternion();
  let fov=0;
- function clearSample(){started=null;frames=stable=slow=0;}
+ function clearSample(){started=null;frames=stable=0;}
  function reset(){
   clearSample();lastMotion=lastFrame=null;settled=false;
  }
  function apply(){
-  let next=settled?stillRatio:motionRatio;
+  // A low frame rate while looking at a still drawing isn't a reason to
+  // blur its lettering. Only adapt the moving camera within the GPU budget.
+  let next=settled?profile.ceiling:motionRatio;
   if(choice==='high')next=profile.ceiling;
   if(choice==='eco')next=Math.min(1,profile.initialRatio,next);
   if(next!==ratio){renderer.setPixelRatio(next);ratio=next;}
@@ -49,13 +51,7 @@ export function atlasResolution(renderer){
   frames++;const elapsed=now-started;if(elapsed<2500)return;
   lastFps=1000*frames/elapsed;
   stable=lastFps>=(profile.mobile?29:53)?stable+1:0;
-  slow=lastFps<12?slow+1:0;
   if(!settled)motionRatio=nextAtlasRatio(profile,motionRatio,lastFps,stable);
-  // Inspect fine details at rest even when CPU-heavy navigation had to use
-  // a smaller buffer. Only sustained severe load backs off the still image.
-  else if(slow>=2){
-   stillRatio=Math.max(Math.min(profile.ceiling,profile.mobile?1.75:1),stillRatio*.85);slow=0;
-  }else if(stable>=3){stillRatio=Math.min(profile.ceiling,stillRatio+.12);}
   if(stable>=3)stable=0;
   started=now;frames=0;
  }
@@ -65,7 +61,7 @@ export function atlasResolution(renderer){
    const next=atlasProfile({...options(),maxTextureSize:renderer.capabilities.maxTextureSize});
    profile={...next,textureSize:profile.textureSize,shadowSize:profile.shadowSize,shadows:profile.shadows};
    renderer.atlasProfile=profile;
-   motionRatio=Math.max(profile.minRatio,Math.min(profile.ceiling,motionRatio));stillRatio=profile.ceiling;
+   motionRatio=Math.max(profile.minRatio,Math.min(profile.ceiling,motionRatio));
    reset();apply();
   },
   tick(now,camera){
@@ -74,7 +70,7 @@ export function atlasResolution(renderer){
    const moved=lastMotion===null||camera.position.distanceToSquared(position)>.000004||
     1-Math.abs(camera.quaternion.dot(orientation))>1e-10||Math.abs(camera.fov-fov)>.002;
    if(moved){lastMotion=now;position.copy(camera.position);orientation.copy(camera.quaternion);fov=camera.fov;}
-   const resting=now-lastMotion>=750;
+   const resting=now-lastMotion>=430;
    if(resting!==settled){settled=resting;clearSample();}
    lastFrame=now;sample(now);apply();
   },

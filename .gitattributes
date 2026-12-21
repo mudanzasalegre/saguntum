@@ -4,3 +4,4 @@ dist/assets/territory/visit-related-v1.json text eol=lf
 dist/js/territory-heritage-worker.js text eol=lf
 # The generated Atlas module must match the browser build byte for byte.
 dist/js/atlas-packed.js text eol=lf
+dist/atlas-sw.js text eol=lf

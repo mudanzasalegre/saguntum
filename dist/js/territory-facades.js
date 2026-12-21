@@ -75,9 +75,9 @@ function detailMaterial(){
 
 // Cast real balcony shadows only near the viewer. The return to the flat joinery
 // uses the same bay, floor and sill dimensions as the shader.
-export function nearFacades(group,project){
+export function nearFacades(group,project,atlas=false){
   const compact=matchMedia('(pointer: coarse)').matches||(navigator.deviceMemory||8)<=4;
-  const max=compact?4500:11520,frame=new T.Object3D();
+  const max=compact?(atlas?6500:4500):11520,frame=new T.Object3D();
   const extra=compact?1130:2180,capacity=max+extra;
   const parts=new T.InstancedMesh(new T.BoxGeometry(),detailMaterial(),capacity);
   // A single unpadded byte is not a WebGPU vertex format. Keep the live buffer

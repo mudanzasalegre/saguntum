@@ -36,3 +36,4 @@ if(process.argv.includes('--check')){
  if(!(await readFile(file)).equals(artifact.contents))throw Error('Regenera el Atlas con node research/site-pack/build-atlas.mjs');
 }else await writeFile(file,artifact.contents);
 console.log('Atlas',Object.keys(result.metafile.inputs).length,'módulos',artifact.contents.byteLength,'bytes');
+await import('./build-cache.mjs');

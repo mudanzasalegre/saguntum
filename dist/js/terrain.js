@@ -1,3 +1,4 @@
+import {fetchAtlasResource} from './atlas-runtime-json.js';
 import {naturalPixels,terrainTint} from './atlas-appearance.js';
 import * as THREE from 'three';
 import {textureDimensions} from './atlas-render-policy.js';
@@ -267,7 +268,7 @@ export async function createTerrain({data,heightAt,surfaceHeight,renderer,patche
   // Resize while decoding where supported so the GPU never receives the full regional JPEG.
   if(!photo&&renderer.atlasPhone&&typeof createImageBitmap==='function'){
    try{
-    const response=await fetch(photoUrl);
+    const response=await fetchAtlasResource(new URL(photoUrl,document.baseURI));
     if(!response.ok)throw Error('Ortofoto no disponible');
     const bitmap=await createImageBitmap(await response.blob(),{resizeWidth:limit,resizeQuality:'high'});
     try{

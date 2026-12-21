@@ -1,11 +1,11 @@
 // One cartographic crop per active region. Atlas polygons have different
 // corner counts from the Simulator, so they use the registered edge masks.
 import * as T from 'three';
-import {decodeAtlasPayload} from './atlas-runtime-json.js';
+import {decodeAtlasPayload,fetchAtlasResource} from './atlas-runtime-json.js';
 import {atlasToUtm} from './sagunto-urban-extension.js';
 import {buildBuildingBatch} from './territory-building-geometry.js';
 import {realismUniforms} from './territory-realism.js';
-import {architecturalMaterial} from './territory-building-material.js';
+import {architecturalMaterial,architectureScans} from './territory-building-material.js';
 import {nearFacades} from './territory-facades.js';
 import {addSurfaceGround,openSurfacePhotography,setTerrainAppearance,setSurfaceBuildings} from './territory-surface-photo.js';
 import {urbanSun} from './territory-urban-sky.js';
@@ -30,7 +30,7 @@ function createDormidaGround(options){
 export async function loadRegionalBuildings(region,options={}){
   try{
     const url=new URL('../assets/data/'+region+'-fachadas.bin',import.meta.url);
-    const [response,crowns]=await Promise.all([fetch(url),options.safe?[]:loadAtlasCrowns()]);
+    const [response,crowns]=await Promise.all([fetchAtlasResource(url),options.safe?[]:loadAtlasCrowns()]);
     if(!response.ok)throw Error('HTTP '+response.status);
     const data=await decodeAtlasPayload(response);
     if(data.schema!==2||data.region!==region||!data.parts||!Array.isArray(data.sectors)||!Array.isArray(data.usage))
@@ -54,6 +54,7 @@ let start,photographs;
 const sunVector=new T.Vector3();
 export function registerRegionalGround(adapter,terrain,renderer){
   if(!adapter||renderer.atlasProfile.safe)return;
+  if(renderer.atlasProfile.detailed)architectureScans(true);
   const {frame}=adapter,material=terrain.mesh.material;
   const compile=material.onBeforeCompile,key=material.customProgramCacheKey();
   material.onBeforeCompile=function(shader,gl){
@@ -125,11 +126,14 @@ function followCamera(group,live,compact){
   if(!live.size)return null;
   const always=()=>true;
   let update;
-  return (eye,target,clearance)=>{
+  return (eye,target,clearance,settled=false)=>{
     if(!group.visible||!update&&clearance>=200)return;
-    update??=nearFacades(group,atlasToUtm);
+    update??=nearFacades(group,atlasToUtm,true);
     const view={x:eye.x,z:eye.z,dx:target.x-eye.x,dz:target.z-eye.z};
-    return update(eye.x,eye.z,clearance,compact?1:2,live,always,0,view);
+    // At an oblique angle the eye can be more than a block away from the
+    // façade being inspected. Centre the detail budget on the street in view.
+    const shift=compact?Math.min(.9,Math.max(0,(clearance-7)/40)):0;
+    return update(eye.x+view.dx*shift,eye.z+view.dz*shift,clearance,compact&&!settled?1:2,live,always,0,view);
   };
 }
 

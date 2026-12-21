@@ -1,11 +1,31 @@
 // Shared by the classic Atlas, progressive model loader, Simulator and module worker.
-// Hosted as .gz, with no Content-Encoding assumption. No service worker, CDN or network decoder.
+// Hosted as .gz, with no Content-Encoding assumption or network decoder.
 import {packedDocumentNames} from './atlas-packed-documents.js';
 const packed=new Set(packedDocumentNames);
 const base=new URL('../assets/data/',import.meta.url);
+// Some embedded browsers permit Cache Storage but not service workers.
+// Only retain known public data routes there, never HTML or external URLs.
+export async function fetchAtlasResource(path){
+  const url=new URL(path,base);
+  let local;
+  try{
+    const release=globalThis.document?.documentElement?.dataset.atlasRelease;
+    if(release&&!navigator.serviceWorker?.controller&&url.protocol==='https:'&&url.origin===location.origin&&
+       !url.search&&/\/assets\/(data|territory\/atlas-relief)\/[a-z0-9-]+\.(?:json(?:\.gz)?|bin|jpg)$/.test(url.pathname)){
+      local=await caches.open('saguntum-readers-'+release);
+      const saved=await local.match(url);
+      if(saved)return saved;
+    }
+  }catch{}
+  const response=await fetch(url);
+  if(local&&response.status===200&&!response.redirected&&!/html/i.test(response.headers.get('content-type')||'')){
+    try{local.put(url,response.clone()).catch(()=>{});}catch{}
+  }
+  return response;
+}
 export async function readAtlasDocument(name) {
   const isPacked=packed.has(name);
-  const response=await fetch(new URL(name+(isPacked?'.json.gz':'.json'),base));
+  const response=await fetchAtlasResource(new URL(name+(isPacked?'.json.gz':'.json'),base));
   if(!response.ok)throw Error('No se pudo abrir '+name+' (HTTP '+response.status+')');
   if(!isPacked)return response.json();
   return decodeAtlasPayload(response);

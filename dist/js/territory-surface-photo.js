@@ -369,7 +369,8 @@ export async function openSurfacePhotography(renderer,signal){
   }catch{return ()=>false;}
   const mobile=matchMedia('(max-width:760px), (pointer:coarse)').matches;
   const limits=terrainTextureLimits(renderer);
-  const slotPx=mobile||limits.size<2048?512:1024;
+  const sharp=renderer.atlasProfile?.detailed&&!renderer.atlasProfile.constrained;
+  const slotPx=(mobile&&!sharp)||limits.size<2048?512:1024;
   const anisotropy=Math.min(8,limits.anisotropy);
   const detail=sheetStream(anisotropy);
   // Only the measured WebGL renderer switches to categorical grain phases.
@@ -446,8 +447,8 @@ export async function openSurfacePhotography(renderer,signal){
     for(const [key,spacing] of wanted){
       if(active>=2)return;
       const prior=sheets.get(key);
-      if(prior&&(prior.photo||prior.pending||performance.now()-prior.failed<60000))continue;
-      const entry={controller:new AbortController(),pending:true,grainToken:{}};
+      if(prior&&(prior.photo||prior.pending||performance.now()<prior.retryAt))continue;
+      const entry={controller:new AbortController(),pending:true,grainToken:{},attempt:(prior?.attempt||0)+1};
       sheets.set(key,entry);active++;
       // Never enlarge a 50 cm file before decoding. A narrow display also
       // subsamples the native 25 cm sheet before it enters the canvas.
@@ -460,6 +461,7 @@ export async function openSurfacePhotography(renderer,signal){
         if(sheets.get(key)!==entry||results.some(r=>r.status==='rejected')){
           for(const r of results)if(r.status==='fulfilled')r.value.close?.();
           entry.failed=performance.now();
+          entry.retryAt=entry.failed+Math.min(60000,1500*2**(entry.attempt-1));
         }else{
           entry.photo=results[0].value;entry.land=results[1].value;paint();
         }
