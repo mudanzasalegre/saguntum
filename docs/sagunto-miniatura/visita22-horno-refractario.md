@@ -27,3 +27,9 @@ Los dos constructores producen el mismo resultado. El rayo central pasa de la co
 El encuadre final pasó 4/4 sesiones WebGL2 con la secuencia Refractario → Etalajes → Refractario → Interior → Refractario → Toberas, en Atlas progresivo y Simulador, a 390 × 844 táctil y 1024 × 768. Se comprobó el corte activo en Etalajes y cerrado en Refractario. También pasaron 2/2 pruebas de plano. [Registros y comparación](visita22-horno-refractario-prueba.json). No son pruebas en Safari físico, WebGPU ni del Atlas clásico.
 
 La [prueba conjunta posterior](verificacion-territorial-refractario-almenara.json) pasó ocho paradas por visor tanto en WebGL2 como en plano emulado, incluida la vuelta del Teatro de la vista histórica a la actual. Complementa, no sustituye, la comprobación específica del Refractario.
+
+## Saltos virtuales de la cámara al interior
+
+La llegada normal desde **Acceso** (parada 04) a **Dentro del vaso** (05), y su vuelta, no cruzaron la estructura en las pruebas del Atlas progresivo y Simulador. En dos saltos directos del selector, de **Crisol** (03) a **Dentro del vaso** y de ahí a **Toberas** (07), el segmento entre posiciones de cámara sucesivas sí cruza superficies del modelo. Se registraron dos y seis intersecciones respectivamente, en ambos visores; no describen pasos físicos.
+
+Con el selector real, los fotogramas comprobados durante los saltos y al llegar no mostraron recortes por proximidad a la carcasa. Se verificaron tres y tres fotogramas en movimiento en el Atlas, y tres y uno en el Simulador para los dos saltos directos, además de los destinos. No prueba cómo se ve en todas las tasas de refresco. La transición normal y las cámaras se conservan; no se ha abierto ningún vano ni modificado el recorrido.
