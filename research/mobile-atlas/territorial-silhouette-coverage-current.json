@@ -281,7 +281,7 @@
       "evidence": "siluetas-territoriales-piloto.jpg",
       "overview": {
         "meshes": 1,
-        "triangles": 1014,
+        "triangles": 1178,
         "visualIds": [
           "203140142",
           "cat-3556901YJ3935N_part1-0",
@@ -406,7 +406,7 @@
       "evidence": "visita22-silueta-tubo-anular.md",
       "overview": {
         "meshes": 7,
-        "triangles": 2816,
+        "triangles": 2848,
         "visualIds": null
       }
     },
@@ -567,7 +567,7 @@
       "evidence": "siluetas-reserva-pantalan.md",
       "overview": {
         "meshes": 3,
-        "triangles": 3596,
+        "triangles": 3724,
         "visualIds": null
       }
     },
@@ -582,7 +582,7 @@
       "evidence": "siluetas-reserva-pantalan.md",
       "overview": {
         "meshes": 3,
-        "triangles": 3596,
+        "triangles": 3724,
         "visualIds": null
       }
     },
