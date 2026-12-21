@@ -33,6 +33,15 @@ async function validBytes(bytes,path){
  return btoa(String.fromCharCode(...hash))===digest;
 }
 
+// A CDN can still serve the preceding bundle just after a deployment. Check
+// executable code before handing it to import(), not just before cache.put().
+async function moduleBytes(response,path){
+ if(response.status!==200||response.redirected||response.headers.has('content-range')||
+    /text\/html/i.test(response.headers.get('content-type')||''))return;
+ const bytes=await response.clone().arrayBuffer();
+ if(await validBytes(bytes,path))return bytes;
+}
+
 // A foreground request may overtake an idle download. Give both readers the
 // same bytes and let the display proceed while the cache write finishes.
 async function acquire(path,background){
@@ -43,12 +52,21 @@ async function acquire(path,background){
   hit=await cache.match(key(path));
  }catch{}
  if(hit){counters.hits++;return {response:hit,written:Promise.resolve(true)};}
- const response=await fetch(root+path,{priority:background?'low':'auto'});
+ const priority=background?'low':'auto';
+ let response=await fetch(root+path,{priority}),verified;
+ if(path.startsWith('js/')&&path.endsWith('.js')){
+  verified=await moduleBytes(response,path);
+  if(!verified){
+   response=await fetch(key(path),{priority,cache:'reload'});
+   verified=await moduleBytes(response,path);
+   if(!verified)throw Error('Módulo del Atlas pendiente de actualización: '+path);
+  }
+ }
  if(!cache||response.status!==200||response.redirected||response.headers.has('content-range')||
     /text\/html/i.test(response.headers.get('content-type')||''))return {response,written:Promise.resolve(false)};
  const written=(async()=>{
-  const data=await response.clone().arrayBuffer();
-  if(!await validBytes(data,path)||revision!==epoch)return false;
+  const data=verified??await response.clone().arrayBuffer();
+  if((!verified&&!await validBytes(data,path))||revision!==epoch)return false;
   const headers=new Headers();
   for(const name of ['content-type','content-language']){
    const value=response.headers.get(name);
@@ -72,7 +90,11 @@ function asset(path,background=false){
 self.addEventListener('fetch',event=>{
  const request=event.request;
  if(request.method!=='GET'||!request.url.startsWith(root)||request.headers.has('range')||request.headers.has('authorization'))return;
- const path=request.url.slice(root.length);
+ let path=request.url.slice(root.length);
+ // Only the two exact boot URLs for this release are aliases. All queries
+ // stay outside the file cache, including older published module URLs.
+ if(path==='js/entry.js?v='+release||path==='js/atlas-packed.js?v='+release)
+  path=path.slice(0,path.indexOf('?'));
  if(request.mode==='navigate'){
   // Some engines preserve the fragment on a navigation FetchEvent, even
   // though it isn't sent over HTTP. A clean /#place/stop has no '?'.

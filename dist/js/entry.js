@@ -8,6 +8,9 @@ if(!mobileBoot)startRenderSession();
 // Keep the individually editable modules on a local HTTP server. The published
 // edition sends the same constructors together, without waterfall requests.
 const modules=new URL(location.href).searchParams.get('modules');
+// A previous worker or the module preload cache may still own the unversioned
+// URL while an existing tab upgrades. The HTML selects both modules together.
+const atlasBundle='./atlas-packed.js?v='+document.documentElement.dataset.atlasRelease;
 const packedAtlas=modules==='packed'||(modules!=='source'&&location.protocol==='https:');
 if(packedAtlas&&!mobileBoot&&atlasEngine(location.href)==='atlas'){
  const preload=(path,data=false)=>{
@@ -16,7 +19,7 @@ if(packedAtlas&&!mobileBoot&&atlasEngine(location.href)==='atlas'){
   if(data){link.as='fetch';link.crossOrigin='anonymous';}
   document.head.append(link);
  };
- preload('./atlas-packed.js');
+ preload(atlasBundle);
  preload('./sagunto-north-visits.js');
  if(!atlasSafeMode()&&!wantsPlan()){
   if(['','#atlas','#sagunto'].includes(location.hash)){
@@ -83,7 +86,7 @@ if (simulator||progressive) {
     fallback.querySelector('h2').textContent='Visita en plano';
     fallback.querySelector('p').textContent='Puedes recorrer las paradas y consultar su historia en el plano.';
   }
-  const start=packedAtlas?import('./atlas-packed.js').catch(error=>{
+  const start=packedAtlas?import(atlasBundle).catch(error=>{
    // A missing file or an unsupported syntax fails *before* app evaluation.
    // An error in the actual WebGL session must go through its recovery guard.
    if(error.name==='SyntaxError'||(error.name==='TypeError'&&/load|fetch|import/i.test(error.message)))return import('./app.js');

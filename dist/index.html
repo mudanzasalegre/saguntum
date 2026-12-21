@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-theme="dark" data-atlas-release="87">
+<html lang="es" data-theme="dark" data-atlas-release="88">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#102c34"><meta name="description" content="Atlas 3D de Sagunto y Puerto de Sagunto: monumentos, arqueología, patrimonio industrial, costa y paisajes. Explora sus lugares y su historia sobre cartografía real.">
@@ -17,8 +17,16 @@ window.atlasInstall=(async()=>{
   }
   sw.addEventListener('controllerchange',check);
  });
- await sw.register(script,{updateViaCache:'none'});
- await claimed;
+ // Keep the existing file index open during the handoff. WebKit can
+ // otherwise give a replacement worker an empty view of the same store.
+ if(window.atlasUpgrade)try{
+  window.atlasPreviousCache=await caches.open('saguntum-static-v1');
+  await window.atlasPreviousCache.keys();
+ }catch{}
+ try{
+  await sw.register(script,{updateViaCache:'none'});
+  await claimed;
+ }finally{window.atlasPreviousCache=null;}
 })().catch(()=>{});
 </script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("saguntum-appearance-v1")==="light"?"light":"dark"}catch{}</script>
@@ -93,6 +101,6 @@ window.atlasInstall=(async()=>{
 <script type="module">
 window.atlasLateInstall=await Promise.race([window.atlasInstall.then(()=>false),
  new Promise(resolve=>setTimeout(()=>resolve(true),window.atlasUpgrade?3000:600))]);
-await import('./js/entry.js');
+await import('./js/entry.js?v='+document.documentElement.dataset.atlasRelease);
 </script>
 </body></html>

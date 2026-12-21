@@ -133,9 +133,11 @@ export function setupAtlasStorage(){
   if(window.atlasLateInstall&&!navigator.connection?.saveData){
    for(const entry of performance.getEntriesByType('resource')){
     const root=new URL('../',import.meta.url).href;
-    if(!entry.workerStart&&entry.name.startsWith(root)&&/\.(js|css|woff2|json|gz|bin|jpg|webp)$/.test(entry.name)){
-     pending.add(entry.name.slice(root.length));
-    }
+    if(entry.workerStart||!entry.name.startsWith(root))continue;
+    const path=entry.name.slice(root.length);
+    if(path==='js/entry.js?v='+release()||path==='js/atlas-packed.js?v='+release())
+     pending.add(path.split('?')[0]);
+    else if(/\.(js|css|woff2|json|gz|bin|jpg|webp)$/.test(path))pending.add(path);
    }
    idle();
   }

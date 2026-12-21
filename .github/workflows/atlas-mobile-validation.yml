@@ -55,6 +55,7 @@ jobs:
           node --test research/test-placa-arse.mjs research/test-sagunto-fachadas.mjs
           node research/mobile-atlas/silhouette-coverage.mjs
           node research/site-pack/validate-runtime.mjs
+          node research/site-pack/test-worker-upgrade.mjs
           python3 research/site-pack/pack.py verify
           node research/test-sant-miquel.mjs
           node research/test-town-overviews.mjs
