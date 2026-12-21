@@ -194,7 +194,27 @@ function theatre(env,place,record){
  g.box(0,-3.3,44,6.4,base-1,base+1.2,C.stage);
  // Two faces of the open rear gallery, not a solid block that seals
  // both the roof margin and the rear terraces of the narrow bodies.
- g.box(0,-22.75,53.6,.85,base-5,base+20.20,C.stage);
+ const north=rect(0,-22.75,53.6,.85),low=base-5,high=base+20.20;
+ // Legible nine-window band of the city facade (theatre.js, north
+ // elevation and Mike1979 2014). In-plane shades only: no thin overlays,
+ // fake glazing, walkable openings or distant render of the interior.
+ const northZ=north[0][1],sill=base+14.15,head=sill+1.80;
+ const northFace=(a,b,y0,y1,shade=C.stage)=>g.quad([a,y0,northZ],[b,y0,northZ],[b,y1,northZ],[a,y1,northZ],shade);
+ northFace(north[0][0],north[1][0],low,sill);
+ northFace(north[0][0],north[1][0],head,high);
+ let end=north[0][0];
+ for(let i=-4;i<=4;i++){
+  const a=i*4.85-.775,b=i*4.85+.775;
+  northFace(end,a,sill,head);
+  northFace(a,b,sill,head,0x817564);
+  end=b;
+ }
+ northFace(end,north[1][0],sill,head);
+ for(let i=1;i<4;i++){
+  const at=([x,z],y)=>[x,y,z],a=north[i],b=north[(i+1)%4];
+  g.quad(at(a,low),at(b,low),at(b,high),at(a,high),C.stage);
+ }
+ g.cap(north,high,C.stage);
  g.box(0,-18.35,52.75,.72,base-5,base+20.20,C.stage);
  g.quad([-22.35,base+16.40,-22.325],[22.45,base+16.40,-22.325],
   [22.45,base+16.40,-18.71],[-22.35,base+16.40,-18.71],C.ashlar);
