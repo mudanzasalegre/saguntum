@@ -1,4 +1,5 @@
 import {escola28Roof} from './sagunto-sector21-escola28-roof.js';
+import {teatroBegonaEdge,emitTeatroBegona,teatroBegonaRed} from './puerto-teatre-begona-frente.js';
 import {romaRoof} from './sagunto-sector21-roma-roof.js';
 import {palos24Roof} from './sagunto-sector21-palos24-roof.js';
 import {santRamonRearRoof} from './sagunto-sector21-sant-ramon-roof.js';
@@ -136,8 +137,9 @@ function build(buildings,overview,profiles,fine=false){
         if(platform)classes='s';
         const tFront=tenencia&&ri===0&&i<3;
         const tWing=tenencia&&ri===0?tenenciaWing(i,a,c):null;
-        const edgeWall=tFront||tWing?new Color(tenenciaPlaster):wall;
-        if(tFront||tWing)classes='s';
+        const teatro=!overview&&ri===0&&fronts?.[i]==='f'&&fabric?.[2]==null&&teatroBegonaEdge(b.id,i,a,c);
+        const edgeWall=tFront||tWing?new Color(tenenciaPlaster):teatro?new Color(teatroBegonaRed):wall;
+        if(tFront||tWing||teatro)classes='s';
         if(!classes){
           const shared=occupied&&[.25,.5,.75].filter(t=>occupied(a[0]+dx*t+nx*.32,a[1]+dz*t+nz*.32,b)).length>=2;
           classes=shared?'s':'f';
@@ -253,16 +255,37 @@ function build(buildings,overview,profiles,fine=false){
             }
           });
         }
+        if(teatro){
+          const q=t=>[a[0]+dx*t,a[1]+dz*t];
+          emitTeatroBegona({
+            at:(t,y,d)=>[a[0]+dx*t+nx*d,y,a[1]+dz*t+nz*d],
+            grade:t=>y0+1.2+(y1-y0)*t,cap:t=>cover.at(q(t)),
+            emit:(points,tint)=>{
+              const start=positions.length/3,colour=new Color(tint);
+              for(const [X,Y,Z] of points){
+                const m=(X-a[0])*dx/len+(Z-a[1])*dz/len;
+                vertex(X,Y,Z,m/len*bays,(Y-floor)/style.storey,m,Y-floor,colour,0,-4,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+              }
+              for(let j=1;j<points.length-1;j++){
+                if(area>0)indices.push(start,start+j+1,start+j);
+                else indices.push(start,start+j,start+j+1);
+              }
+            }
+          });
+        }
         const entrance=fabric?(ri===0&&fabric[2]?.[0]===i?Math.min(bays-1,Math.floor(fabric[2][1]*bays)):-1):seed%bays;
         let modes='';
         for(let j=0;j<bays;j++){
           const kind=classes[Math.min(classes.length-1,Math.floor((j+.5)/bays*classes.length))];
           modes+=len<(style.family===3?3.2:1.85)||height<2.6?'s':kind==='f'&&j===entrance?'p':kind;
         }
-        if(ri===0){outerEdges.push(modes.includes('f')||modes.includes('p'));edgeKinds.push(modes);}
+        // An authored wall remains an exterior detail candidate. Its solid bays
+        // suppress procedural accessories while keeping the existing LOD handoff.
+        if(ri===0){outerEdges.push(teatro||modes.includes('f')||modes.includes('p'));edgeKinds.push(modes);}
         const point=t=>[a[0]+dx*t,a[1]+dz*t];
         const cuts=[0];
-        for(let j=1;j<bays;j++)if(modes[j]!==modes[j-1]||fine&&modes[j]!=='s')cuts.push(j/bays);
+        // Preserve the existing rim segmentation even after disabling all generic facade bays.
+        for(let j=1;j<bays;j++)if(modes[j]!==modes[j-1]||fine&&(teatro||modes[j]!=='s'))cuts.push(j/bays);
         if(cover.cuts)cuts.push(...cover.cuts(a,c));
         if(cover.crest){const da=cover.crest(a),dc=cover.crest(c);if(da*dc<0)cuts.push(da/(da-dc));}
         cuts.push(1);cuts.sort((left,right)=>left-right);
@@ -271,7 +294,7 @@ function build(buildings,overview,profiles,fine=false){
           const p=point(lo),q=point(hi),start=positions.length/3;
           const kind=modes[Math.min(bays-1,Math.floor((lo+hi)*.5*bays))];
           const family=kind==='s'?-1:style.family+(kind==='p'?0:kind==='f'?6:12);
-          const surface=tFront||tWing||kind==='s'&&style.family===2?0:style.surface;
+          const surface=tFront||tWing||teatro||kind==='s'&&style.family===2?0:style.surface;
           const corner=(v,y,t,upper=false)=>vertex(v[0],y,v[1],t*bays,(y-floor)/style.storey,t*len,y-floor,
             edgeWall,surface,upper?-1:family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
           const capAt=cover.wallAt?.(point((lo+hi)*.5))??cover.at;
@@ -307,7 +330,7 @@ function build(buildings,overview,profiles,fine=false){
             if((area>0)===(ri===0))indices.push(cap,cap+2,cap+1,cap,cap+3,cap+2);
             else indices.push(cap,cap+1,cap+2,cap,cap+2,cap+3);
           }
-          if((cover.rim||cover.keepRimAt?.(point((lo+hi)*.5)))&&kind!=='s'){
+          if((cover.rim||cover.keepRimAt?.(point((lo+hi)*.5)))&&(kind!=='s'||teatro)){
             const thickness=.16,innerP=[p[0]-nx*thickness,p[1]-nz*thickness],innerQ=[q[0]-nx*thickness,q[1]-nz*thickness];
             face([p,q,innerQ,innerP],[roof,roof,roof,roof],4,wall,-3);
             face([innerQ,innerP,innerP,innerQ],[roof,roof,cover.deck,cover.deck],0,wall,-3);
