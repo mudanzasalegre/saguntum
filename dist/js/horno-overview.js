@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {HORNO_FRAME,HORNO_SECTION_PROFILE,HORNO_TOWER,HORNO_SKIP,HORNO_BLEEDERS} from './horno-profile.js';
 
 // Drawing-frame LOD only: no textures, interior, controls, lamps, or visit I/O.
@@ -80,7 +81,12 @@ export function hornoOverview({place,heightAt,maskRing,frame}){
  // detailed model's local dimensions, with no small outlets or access geometry.
  const airRing=new THREE.TorusGeometry(6,.43,6,24);
  airRing.rotateX(-Math.PI/2);airRing.translate(0,9.20,0);
- const air=new THREE.Mesh(airRing,material(0xb4bebd));
+ // Exterior air-feed bend from the detailed model, kept open at the mouth.
+ // Match the near alignment and outer radius, without interior lining or access.
+ const inletCurve=new THREE.CatmullRomCurve3([[-8.6,9.2,-2],[-7.3,9.2,-2],[-6,9.2,-1.2]].map(p=>v(...p)),false,'centripetal');
+ const inlet=new THREE.TubeGeometry(inletCurve,4,.43,6,false);
+ const air=new THREE.Mesh(mergeGeometries([airRing,inlet]),material(0xb4bebd));
+ airRing.dispose();inlet.dispose();
  air.name='Tubo anular de aire · silueta';group.add(air);
  // The detail constructor rotates in the older drawing grid before
  // projecting to UTM. Register the extended skip in that exact local
