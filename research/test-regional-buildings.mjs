@@ -17,6 +17,27 @@ const {regionalGeometry}=await import('../dist/js/atlas-regional-buildings.js');
 const assets='dist/assets/', territory=assets+'territory/';
 const json=path=>JSON.parse(file(path));
 const packed=path=>JSON.parse(unpack(file(path)));
+// The progressive Atlas and Simulator now use the same generator, including
+// the detailed Tenencia frontage. A different perimeter must not inherit it.
+{
+  const {buildings}=json(territory+'b/17_2.json');
+  const i=buildings.findIndex(b=>b.id==='cat-8739501YJ3983H_part1-0');
+  assert.ok(i>=0);
+  const lot=buildings[i],profile=packed(territory+'building-fabric/2_0.bin')['17_2'][i];
+  const draw=(shape,opts)=>buildBuildingBatch([shape],[profile],(x,z)=>12+(x-z)*.003,opts);
+  const trim=batch=>batch.archData.filter((v,j)=>j%4===1&&v===-4).length;
+  for(const fine of [false,true]){
+    const batch=draw(lot,{fine});
+    assert.ok(trim(batch)>=260);
+    assert.ok(batch.position.every(Number.isFinite));
+    assert.deepEqual(batch.rows[0].rings,lot.rings);
+    assert.ok(batch.rows[0].edgeKinds.slice(0,3).every(modes=>/^s+$/.test(modes)));
+  }
+  assert.equal(trim(draw(lot,{overview:true})),0);
+  const other=structuredClone(lot);
+  other.rings[0][0][0]+=.2;
+  assert.equal(trim(draw(other,{})),0);
+}
 const report=json('research/regional-buildings/coverage.json');
 const contextReport=json('research/regional-buildings/adjoining.json');
 const unique=new Set(),tiles=new Set();

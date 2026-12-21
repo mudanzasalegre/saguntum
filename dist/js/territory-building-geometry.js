@@ -1,3 +1,4 @@
+import {tenenciaElevation,emitTenenciaElevation,tenenciaPlaster} from './puerto-tenencia-frente.js';
 import {escola28Roof} from './sagunto-sector21-escola28-roof.js';
 import {romaRoof} from './sagunto-sector21-roma-roof.js';
 import {palos24Roof} from './sagunto-sector21-palos24-roof.js';
@@ -126,6 +127,7 @@ export function buildBuildingBatch(buildings,profiles,heightAt,{overview=false,f
     };
     const farmRoof=hip&&hippedFarm(outer,roof,ground.at(-1),face);
     const cover=farmRoof||roofFabric({rings,profile:observedProfile,roof,height,groundHigh:ground.at(-1),rect:pitched,style,lid,x,z,face,terrace,allowRim:localRoof===null&&!style.plain,absolutePlane:plane?.at,section:measuredSection});
+    const tenencia=tenenciaElevation(b.id,outer,cover,roof,!overview&&!!observedProfile);
     if(!overview&&observedProfile){
       const panels=roofLights(b.id,outer,cover,face);
       if(panels)study={panels};
@@ -266,6 +268,27 @@ export function buildBuildingBatch(buildings,profiles,heightAt,{overview=false,f
             for(let j=1;j<points.length-1;j++)indices.push(start,start+j,start+j+1);
           }
         }))classes='s';
+        const tFront=tenencia&&ri===0&&i<3;
+        const edgeWall=tFront?new Color(tenenciaPlaster):wall;
+        if(tFront)classes='s';
+        if(tFront&&i===1){
+          const q=t=>[a[0]+dx*t,a[1]+dz*t];
+          emitTenenciaElevation(tenencia.rise,{
+            at:(t,y,d)=>[a[0]+dx*t+nx*d,y,a[1]+dz*t+nz*d],
+            grade:t=>y0+1.2+(y1-y0)*t,coverAt:t=>cover.at(q(t)),
+            emit:(points,tint,surface)=>{
+              const start=positions.length/3,colour=new Color(tint);
+              for(const [X,Y,Z] of points){
+                const m=(X-a[0])*dx/len+(Z-a[1])*dz/len;
+                vertex(X,Y,Z,m/len*bays,(Y-floor)/style.storey,m,Y-floor,colour,surface,-4,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+              }
+              for(let j=1;j<points.length-1;j++){
+                if(area>0)indices.push(start,start+j+1,start+j);
+                else indices.push(start,start+j,start+j+1);
+              }
+            }
+          });
+        }
         const entrance=fabric?(ri===0&&fabric[2]?.[0]===i?Math.min(bays-1,Math.floor(fabric[2][1]*bays)):-1):seed%bays;
         const modes=facadeBays(style,classes,len,height,entrance);
         if(ri===0){
@@ -285,9 +308,9 @@ export function buildBuildingBatch(buildings,profiles,heightAt,{overview=false,f
           // 0..5 portal, 6..11 standard ground bay, 12..17 court,
           // 18..23 residential window. All three shader paths use the same codes.
           const family=kind==='s'?-1:style.family+(kind==='p'?0:kind==='f'?(style.domestic?18:6):12);
-          const surface=kind==='s'&&style.family===2?0:style.surface;
+          const surface=tFront||kind==='s'&&style.family===2?0:style.surface;
           const corner=(v,y,t,upper=false)=>vertex(v[0],y,v[1],t*bays,(y-floor)/style.storey,t*len,y-floor,
-            wall,surface,upper?-1:family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+            edgeWall,surface,upper?-1:family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
           const capAt=cover.wallAt?.(point((lo+hi)*.5))??cover.at;
           const wallTop=v=>Math.min(lintel,capAt(v));
           const quad=(corners,reveal)=>{
