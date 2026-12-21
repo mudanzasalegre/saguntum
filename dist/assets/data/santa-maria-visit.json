@@ -1357,8 +1357,8 @@
         -0.27893152,
         39.67896571
       ],
-      "intro": "Contempla la cabecera desde fuera y vuelve a observarla con la sección abierta. Relaciona sus caras, los grandes huecos y los apoyos con el eje longitudinal de la iglesia.",
-      "narrative": "Contempla la cabecera desde fuera y vuelve a observarla con la sección abierta. Relaciona sus caras, los grandes huecos y los apoyos con el eje longitudinal de la iglesia.",
+      "intro": "Contempla la cabecera desde fuera y con la sección abierta. Junto al ábside está la sacristía pentagonal del Mediodía. Tiene dos niveles: la bóveda de abajo es ojival y la de arriba, más rebajada. El rectángulo del plano es esquemático. La visita virtual no entra en la sacristía.",
+      "narrative": "Contempla la cabecera desde fuera y con la sección abierta. Junto al ábside está la sacristía pentagonal del Mediodía. Tiene dos niveles: la bóveda de abajo es ojival y la de arriba, más rebajada. El rectángulo del plano es esquemático. La visita virtual no entra en la sacristía.",
       "facts": [
         {
           "text": "La cabecera ochavada contiene tres grandes ventanales.",
@@ -1378,6 +1378,14 @@
           "text": "Cabrera describía en 1987 una cripta cegada bajo el ábside, de difícil reconocimiento.",
           "sourceIds": [
             "sm-cabrera-1987"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "La bóveda inferior tiene cinco nervios que arrancan de ménsulas. Navarro Fajardo distingue la crucería radial de la sacristía.",
+          "sourceIds": [
+            "sm-cabrera-1987",
+            "sm-navarro-2004"
           ],
           "confidence": "documented"
         }
