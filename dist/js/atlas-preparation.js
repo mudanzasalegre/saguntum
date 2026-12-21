@@ -4,9 +4,56 @@ export function nextOutsideGroup(order,from,hasVisit){
  return order.slice(from).find(id=>!hasVisit(id));
 }
 
+// Remember only the most recent completed manual choice from each place.
+// A repeat visit can then prepare that exit without storing a browsing history.
+export function manualChoices(){
+ const next=new Map();
+ function record(from,to){
+  if(from!==to)next.set(from,to);
+ }
+ function choose(from,available){
+  const place=next.get(from);
+  if(place&&available(place))return place;
+ }
+ return {record,choose};
+}
+
+// A visitor may zoom towards a label without ever starting a tour. Only
+// prepare a clear, stable target. Never move the camera or select that site.
+export function mapHint({sites,target,range,hasDetail}){
+ if(range<=140||range>460)return;
+ let first,dist=Infinity,second=Infinity;
+ for(const site of sites){
+  const d=Math.hypot(site.x-target.x,site.z-target.z);
+  if(d<dist){second=dist;first=site;dist=d;}
+  else if(d<second)second=d;
+ }
+ if(first&&dist<=Math.min(first.radius??48,range*.16)&&second-dist>12&&
+    first.id!=='castle'&&!hasDetail(first.id))return first.id;
+}
+
 export function canPrepare({memory,threads,connection,safe,mode}){
  return !safe&&mode!=='eco'&&(!memory||memory>2)&&(!threads||threads>2)&&
   !connection?.saveData&&!/2g/.test(connection?.effectiveType||'');
+}
+
+// A second tap can retire the incomplete drawing before attachment. WebKit
+// can take a full frame to return to a task. Space out further checkpoints
+// in that case, keeping the foreground build ahead of speculative work.
+export function manualDrawing(needed){
+ const discarded=new Error('Superseded visit');
+ let slice=performance.now(),budget=90;
+ async function checkpoint(){
+  if(!needed())throw discarded;
+  const before=performance.now();
+  if(before-slice<budget)return;
+  if(globalThis.scheduler?.yield)await globalThis.scheduler.yield();
+  else await new Promise(resolve=>setTimeout(resolve,0));
+  if(!needed())throw discarded;
+  slice=performance.now();
+  budget=slice-before>8?145:65;
+ }
+ return {foreground:true,checkpoint,discarded};
 }
 
 export function visitPreparation({draw,idle,release,mark=()=>{}}){

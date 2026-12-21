@@ -66,7 +66,7 @@ export const castleOverview=()=>townOverview('castle');
 // its material and uploads the buffers through the normal Three lifecycle.
 export function streetReader(){
   const stored=new Map();
-  return async(id,name='Castillo de Sagunto')=>{
+  const read=async(id,name='Castillo de Sagunto')=>{
     const previous=stored.get(id);
     if(!previous){
       const model=await townOverview(id,name);
@@ -82,4 +82,8 @@ export function streetReader(){
     mesh.position.copy(previous.position);
     return {mesh,anchor:previous.anchor.clone(),triangles:previous.triangles};
   };
+  read.retain=(current,retained)=>{
+    for(const {geometry} of stored.values())if(current.delete(geometry))retained.add(geometry);
+  };
+  return read;
 }

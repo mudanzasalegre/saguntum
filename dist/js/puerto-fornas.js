@@ -1,4 +1,4 @@
-import {streetBuilding,sign} from './street-building.js';
+import {streetBuilding,streetMesh,sign} from './street-building.js';
 import {pavingTexture} from './street-materials.js';
 
 // ICV 2025, parcel 8841210YJ3984B and the August 2022 avenue survey.
@@ -243,12 +243,17 @@ function pitch(b,compact){
   section('torres');
 }
 
-export function createFornas(options){
-  const b=streetBuilding({...options,origin,bearing});
-  cage(b,options.compact);
-  pitch(b,options.compact);
-  const surface=pavingTexture('grass');
-  const mesh=b.mesh('Camp de Morvedre · Estadio Municipal Fornàs',surface);
+export function createFornas(options,previous){
+  const name='Camp de Morvedre · Estadio Municipal Fornàs',surface=pavingTexture('grass');
+  let mesh;
+  if(previous){
+    mesh=streetMesh(previous.geometry,name,surface,previous.parts);
+  }else{
+    const b=streetBuilding({...options,origin,bearing});
+    cage(b,options.compact);
+    pitch(b,options.compact);
+    mesh=b.mesh(name,surface);
+  }
   mesh.userData.origin=origin;
   mesh.userData.buildings=[...stadiumParts];
   return mesh;

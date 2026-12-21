@@ -1,3 +1,4 @@
+import {indexedNormals} from './atlas-indexed-normals.js';
 import {atlasOutlines} from './atlas-overlaps.js';
 import {isSantJordiRimPath,santJordiRimPathMasks,santJordiNearMasks,clipSantJordiRimPath,nearSantJordiRim} from './castle-sant-jordi-brocles.js';
 import {CASTELL_PAVING,castellPavingAxes,isCastellPavingRoad,coversCastellPavingCell,castellPavingUV,castellMountSampler,castellPavingMaterial,setCastellPavingEra} from './theatre-castell-paving.js';
@@ -100,31 +101,51 @@ class SpatialGrid {
   get(x,z) { return this.cells.get(this.key(x,z))||[]; }
 }
 class FloatStream {
-  constructor(chunkSize=65536){this.chunks=[];this.length=0;this.chunkSize=chunkSize;}
-  push(...values){
-    for(const value of values){
-      const slot=this.length%this.chunkSize;
-      if(slot===0)this.chunks.push(new Float32Array(this.chunkSize));
-      this.chunks[this.chunks.length-1][slot]=value;this.length++;
+  constructor(chunkSize=65536){this.chunkSize=chunkSize;this.clear();}
+  reserve(count){
+    if(this.used+count>this.data.length){
+      if(this.used)this.chunks.push(this.data.subarray(0,this.used));
+      this.data=new Float32Array(Math.max(count,this.chunkSize));
+      this.used=0;
     }
+    const offset=this.used;
+    this.used+=count;
+    this.length+=count;
+    return offset;
   }
   array(){
     const out=new Float32Array(this.length);let offset=0;
-    for(const chunk of this.chunks){const size=Math.min(chunk.length,this.length-offset);out.set(chunk.subarray(0,size),offset);offset+=size;}
+    for(const chunk of this.chunks){out.set(chunk,offset);offset+=chunk.length;}
+    out.set(this.data.subarray(0,this.used),offset);
     return out;
   }
-  clear(){this.chunks.length=0;this.length=0;}
+  clear(){this.chunks=[];this.data=new Float32Array(0);this.length=this.used=0;}
 }
 function buffers(size) { return {p:new FloatStream(size),c:new FloatStream(size),uv:new FloatStream(size),faces:[],indexCount:0}; }
-function tri(b,a,c,d,color,uvs) {
+// Reserve an entire face at once. The second half of a split quad uses UV
+// corners 0,2,3. Write those directly without allocating a temporary UV array.
+function face(b,a,c,d,e,color,uvs,second){
+  const count=e?4:3;
+  let p=b.p.reserve(3*count),k=b.c.reserve(3*count),t=b.uv.reserve(2*count);
+  const position=b.p.data,rgb=b.c.data,uv=b.uv.data;
+  for(let i=0;i<count;i++){
+    const v=i===0?a:i===1?c:i===2?d:e;
+    position[p++]=v[0];position[p++]=v[1];position[p++]=v[2];
+    rgb[k++]=color.r;rgb[k++]=color.g;rgb[k++]=color.b;
+    const j=second&&i?2*i+2:2*i;
+    uv[t++]=uvs?uvs[j]:v[0]*.3;
+    uv[t++]=uvs?uvs[j+1]:v[2]*.3;
+  }
+  b.faces.push(count);b.indexCount+=e?6:3;
+}
+function tri(b,a,c,d,color,uvs,second=false) {
   // Geographic coordinates can collapse a tiny roof face at GPU precision.
-  const p=a.map(Math.fround),q=c.map(Math.fround),r=d.map(Math.fround),u=q.map((v,i)=>v-p[i]),v=r.map((n,i)=>n-p[i]);
-  const nx=u[1]*v[2]-u[2]*v[1],ny=u[2]*v[0]-u[0]*v[2],nz=u[0]*v[1]-u[1]*v[0];
+  const x=Math.fround(a[0]),y=Math.fround(a[1]),z=Math.fround(a[2]);
+  const ux=Math.fround(c[0])-x,uy=Math.fround(c[1])-y,uz=Math.fround(c[2])-z;
+  const vx=Math.fround(d[0])-x,vy=Math.fround(d[1])-y,vz=Math.fround(d[2])-z;
+  const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
   if(nx*nx+ny*ny+nz*nz<1e-12)return;
-  b.p.push(...a,...c,...d);
-  b.faces.push(3);b.indexCount+=3;
-  for(let i=0;i<3;i++)b.c.push(color.r,color.g,color.b);
-  b.uv.push(...(uvs||[a[0]*.3,a[2]*.3,c[0]*.3,c[2]*.3,d[0]*.3,d[2]*.3]));
+  face(b,a,c,d,null,color,uvs,second);
 }
 function quad(b,a,c,d,e,col,uvs) {
   const ux=c[0]-a[0],uy=c[1]-a[1],uz=c[2]-a[2];
@@ -137,14 +158,11 @@ function quad(b,a,c,d,e,col,uvs) {
   // Share vertices only within a planar face. Terrain-draped quads keep
   // separate triangle vertices so their original flat normals are preserved.
   if(normalLength<1e-10||secondLength<1e-10||Math.abs(nx*wx+ny*wy+nz*wz)>normalLength*1e-6||nx*sx+ny*sy+nz*sz<normalLength*secondLength*.999999999){
-    tri(b,a,c,d,col,uvs?[...uvs.slice(0,2),...uvs.slice(2,4),...uvs.slice(4,6)]:null);
-    tri(b,a,d,e,col,uvs?[...uvs.slice(0,2),...uvs.slice(4,6),...uvs.slice(6,8)]:null);
+    tri(b,a,c,d,col,uvs);
+    tri(b,a,d,e,col,uvs,true);
     return;
   }
-  b.p.push(...a,...c,...d,...e);
-  b.faces.push(4);b.indexCount+=6;
-  for(let i=0;i<4;i++)b.c.push(col.r,col.g,col.b);
-  b.uv.push(...(uvs||[a[0]*.3,a[2]*.3,c[0]*.3,c[2]*.3,d[0]*.3,d[2]*.3,e[0]*.3,e[2]*.3]));
+  face(b,a,c,d,e,col,uvs,false);
 }
 // The input perimeter is in X/Z. A positive exterior ring has the street
 // on its right. Reorder the texture corners along with the physical face.
@@ -167,7 +185,7 @@ function meshFrom(b,material,name) {
   }
   g.setIndex(new THREE.BufferAttribute(indices,1));
   b.p.clear();b.c.clear();b.uv.clear();b.faces.length=0;
-  g.computeVertexNormals();g.computeBoundingSphere();
+  indexedNormals(g);g.computeBoundingSphere();
   const m=new THREE.Mesh(g,material);m.name=name;m.castShadow=true;m.receiveShadow=true;return m;
 }
 function color(hex) { return new THREE.Color(hex); }
@@ -179,6 +197,24 @@ function contextFacadeTexture(){
   const x=col*128+43,y=row*128+31;ctx.fillStyle='#faf5e5';ctx.fillRect(x-5,y-5,52,67);ctx.fillStyle=['#637574','#536a70','#687a79','#5e6e70'][(row*3+col)%4];ctx.fillRect(x,y,42,54);ctx.fillStyle='#b3c0b8';ctx.fillRect(x+20,y,2,54);ctx.fillRect(x,y+25,42,2);ctx.fillStyle='#d7d5c2';ctx.fillRect(x-7,y+56,56,5);ctx.fillStyle='#d5d2c0';ctx.fillRect(col*128,row*128+119,128,2);
  }
  const texture=new THREE.CanvasTexture(c);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;return texture;
+}
+
+// Wall bottoms, neighbouring lots and road seams repeatedly sample the same
+// corners. Hashing only selects a slot. Always compare both exact coordinates.
+// Drop these slots before a later terrain edit or a live facade update.
+function sampleDuringBuild(sample){
+  const size=8192;
+  let points=new Float64Array(3*size).fill(NaN);
+  function at(x,z){
+    if(!points)return sample(x,z);
+    const i=3*((Math.imul(Math.floor(x*16),73856093)^Math.imul(Math.floor(z*16),19349663))&(size-1));
+    if(points[i]===x&&points[i+1]===z)return points[i+2];
+    const y=sample(x,z);
+    points[i]=x;points[i+1]=z;points[i+2]=y;
+    return y;
+  }
+  at.release=()=>{points=null;};
+  return at;
 }
 
 // The synchronous API and the idle builder consume the same geometry
@@ -196,7 +232,14 @@ export async function prepareCity(options,checkpoint){
   }
 }
 
-function* cityGeometry({data,project,heightAt,urban,saguntoFabric=null,saguntoRelief=null,regionalBuildings=null,terrainHeightAt=null,castlePhoneSlope=false,excludeBuildingIds=new Set(),reserveReplacedBuildings=false,exclusions=[],vegetationExclusions=[],streetMasks,inBounds=(x,z)=>Math.hypot(x,z)<1100,detailBounds={minX:-330,maxX:570,minZ:-160,maxZ:330},treeLimit=580,marjalEraReserve=false},cooperate) {
+function* cityGeometry(options,cooperate){
+  const heightAt=sampleDuringBuild(options.heightAt);
+  const terrainHeightAt=options.terrainHeightAt&&sampleDuringBuild(options.terrainHeightAt);
+  try{return yield* buildCity({...options,heightAt,terrainHeightAt},cooperate);}
+  finally{heightAt.release();terrainHeightAt?.release();}
+}
+
+function* buildCity({data,project,heightAt,urban,saguntoFabric=null,saguntoRelief=null,regionalBuildings=null,terrainHeightAt=null,castlePhoneSlope=false,excludeBuildingIds=new Set(),reserveReplacedBuildings=false,exclusions=[],vegetationExclusions=[],streetMasks,inBounds=(x,z)=>Math.hypot(x,z)<1100,detailBounds={minX:-330,maxX:570,minZ:-160,maxZ:330},treeLimit=580,marjalEraReserve=false},cooperate) {
   const group=new THREE.Group();group.name=data.title||'Sagunto · cartografía urbana';
   const crop=data.bounds||{minX:-950,maxX:1100,minZ:-850,maxZ:1100};
   const detailAreas=Array.isArray(detailBounds)?detailBounds:[detailBounds];
@@ -654,15 +697,19 @@ function* cityGeometry({data,project,heightAt,urban,saguntoFabric=null,saguntoRe
   // Close exposed pavement sides and segment ends without moving a road or its top.
   function supportEdge(a,b,exclude=null){
     const count=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[2]-a[2])));
-    let previous=a,ground0=terrainHeightAt(a[0],a[2]);
+    let x=a[0],y=a[1],z=a[2],ground0=terrainHeightAt(x,z);
+    const dx=b[0]-x,dy=b[1]-y,dz=b[2]-z;
     for(let j=1;j<=count;j++){
-      const t=j/count,next=a.map((v,i)=>v+(b[i]-v)*t),ground1=terrainHeightAt(next[0],next[2]),groundMid=terrainHeightAt((previous[0]+next[0])/2,(previous[2]+next[2])/2);
-      const masked=exclude&&(exclude(previous[0],previous[2])||exclude(next[0],next[2])||exclude((previous[0]+next[0])/2,(previous[2]+next[2])/2));
-      if(!masked&&[ground0,ground1,groundMid].every(Number.isFinite)&&Math.max(previous[1]-ground0,next[1]-ground1,(previous[1]+next[1])/2-groundMid)>.3){
-        const bottom=Math.min(ground0,ground1,groundMid,previous[1],next[1])-.15;
-        quad(supports,previous,next,[next[0],bottom,next[2]],[previous[0],bottom,previous[2]],supportColor);supportCount++;
+      const t=j/count,nx=a[0]+dx*t,ny=a[1]+dy*t,nz=a[2]+dz*t;
+      const mx=(x+nx)/2,mz=(z+nz)/2;
+      const ground1=terrainHeightAt(nx,nz),groundMid=terrainHeightAt(mx,mz);
+      if(Math.max(y-ground0,ny-ground1,(y+ny)/2-groundMid)>.3&&
+         Number.isFinite(ground0)&&Number.isFinite(ground1)&&Number.isFinite(groundMid)&&
+         !(exclude&&(exclude(x,z)||exclude(nx,nz)||exclude(mx,mz)))){
+        const bottom=Math.min(ground0,ground1,groundMid,y,ny)-.15;
+        quad(supports,[x,y,z],[nx,ny,nz],[nx,bottom,nz],[x,bottom,z],supportColor);supportCount++;
       }
-      previous=next;ground0=ground1;
+      x=nx;y=ny;z=nz;ground0=ground1;
     }
   }
   const segments=urban?.segments||[],castellMountTriangles=[],palmeraTriangles=[],santJordiMasks=!data.title?santJordiRimPathMasks(project):[];

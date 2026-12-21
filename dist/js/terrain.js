@@ -1,3 +1,4 @@
+import {indexedNormals} from './atlas-indexed-normals.js';
 import {fetchAtlasResource} from './atlas-runtime-json.js';
 import {naturalPixels,terrainTint} from './atlas-appearance.js';
 import * as THREE from 'three';
@@ -17,10 +18,28 @@ export function inBounds(x,z,margin=0){const s=terrainShape;return ((x-s.cx)/(s.
 // The diagonal matches the fan used below; clipped ellipse cells use the source query.
 function createMeshHeightSampler(xs,zs,vertices,positions,fallback,detail){
  const width=xs.length;
- function cellAt(axis,v){let lo=0,hi=axis.length-1;while(lo+1<hi){const mid=(lo+hi)>>1;if(axis[mid]<=v)lo=mid;else hi=mid;}return lo;}
+ // Millions of pavement samples follow short adjoining edges. A small
+ // lookup table starts each search at the left of its interval. The actual
+ // float32 axis still determines the exact cell, including narrow end cells.
+ function locate(axis){
+  const first=axis[0],last=axis.length-1;
+  const scale=2048/(axis[last]-first),start=new Uint32Array(2049);
+  let i=0;
+  for(let k=0;k<start.length;k++){
+   while(i+1<last&&(axis[i+1]-first)*scale<=k)i++;
+   start[k]=i;
+  }
+  return value=>{
+   let i=start[Math.floor((value-first)*scale)]||0;
+   while(i>0&&axis[i]>value)i--;
+   while(i+1<last&&axis[i+1]<=value)i++;
+   return i;
+  };
+ }
+ const column=locate(xs),rowAt=locate(zs);
  return function(x,z){
   if(x<xs[0]||x>xs[xs.length-1]||z<zs[0]||z>zs[zs.length-1])return fallback(x,z);
-  const col=cellAt(xs,x),row=cellAt(zs,z),i=row*width+col;
+  const col=column(x),row=rowAt(z),i=row*width+col;
   let a=vertices[i],b=vertices[i+width],c=vertices[i+width+1],d=vertices[i+1];
   if(a<0||b<0||c<0||d<0)return fallback(x,z);
   let u=(x-xs[col])/(xs[col+1]-xs[col]),v=(z-zs[row])/(zs[row+1]-zs[row]);
@@ -224,7 +243,7 @@ export function buildTerrainGeometry(data,sample,patches=[],options={}){
  }
  const refined=refineTerrainCells({areas,xs,zs,vertices:gridVertices,positions,indices,eligible,add,sample,queryOnly});
  if(queryOnly)return {rawCorners,meshHeightAt:createMeshHeightSampler(Float32Array.from(xs),Float32Array.from(zs),gridVertices,Float32Array.from(positions),sample,refined.detail)};
- const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));geo.setIndex(refined.indices);geo.computeVertexNormals();geo.computeBoundingSphere();
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));geo.setIndex(refined.indices);indexedNormals(geo);geo.computeBoundingSphere();
  const border=[...new Map(edge.map(p=>[`${p.x.toFixed(4)},${p.z.toFixed(4)}`,p])).values()].map(p=>({...p,y:positions[cache.get(`${p.x.toFixed(4)},${p.z.toFixed(4)}`)*3+1]})).sort((a,b)=>Math.atan2(a.z-s.cz,a.x-s.cx)-Math.atan2(b.z-s.cz,b.x-s.cx));
  let adjustedVertices=0,maximumLowering=0;for(let i=0;i<originalHeights.length;i++){const lowering=originalHeights[i]-positions[i*3+1];if(lowering>1e-8){adjustedVertices++;maximumLowering=Math.max(maximumLowering,lowering);}}
  geo.userData={locallyRefinedCells:refined.detail.size,coreMeshSpacingM:coreStep,outerMeshSpacingM:outerStep,sourceSampleCount:data.width*data.height,foundationAdjustment:{method:'Downward caps on shared vertices of cells intersecting a model foundation polygon; visual accommodation, not altered survey measurements.',patchCount:validPatches.length,intersectingCells:foundationCaps.size,adjustedVertices,maximumLoweringM:maximumLowering,clearanceM:clearance,groundQueryNote:'Analytical ground queries retain foundation levels. Future pedestrian collision must account for this rendered mesh accommodation and floor meshes.'}};

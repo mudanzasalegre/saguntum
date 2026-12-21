@@ -75,9 +75,17 @@ export function createUrbanSurface({data,project,heightAt,patches=[],exclusions=
   for(const p of collisionPolygons)if(p.length>=3)obstacles.insert(bounds(p),p,.5);
   function groundHeight(x,z){
     let y=heightAt(x,z),closest=null,min=Infinity,along=0,distance=0;
-    for(const s of roadIndex.at(x,z)){
-      const d=segmentDistance(x,z,s.a,s.b),ratio=d.distance/(s.width*.5+1.1);
-      if(ratio<1&&ratio<min){min=ratio;closest=s;along=d.t;distance=d.distance;}
+    const nearby=roadIndex.bucket(Math.floor(x/roadIndex.size),Math.floor(z/roadIndex.size));
+    if(nearby)for(let i=0;i<nearby.length;i++){
+      const s=nearby[i],radius=s.width*.5+1.1;
+      const dx=s.b.x-s.a.x,dz=s.b.z-s.a.z,l=dx*dx+dz*dz;
+      const u=x-s.a.x,v=z-s.a.z,t=l?Math.max(0,Math.min(1,(u*dx+v*dz)/l)):0;
+      const rx=u-t*dx,rz=v-t*dz;
+      // Most edges in a cell are outside the blend. Keep hypot and the
+      // original tie order at the boundary and for every possible winner.
+      if(rx*rx+rz*rz>radius*radius+1e-8)continue;
+      const d=Math.hypot(rx,rz),ratio=d/radius;
+      if(ratio<1&&ratio<min){min=ratio;closest=s;along=t;distance=d;}
     }
     if(closest){
       const s=closest,center=s.y0+(s.y1-s.y0)*along;

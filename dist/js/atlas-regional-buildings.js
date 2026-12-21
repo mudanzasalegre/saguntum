@@ -6,6 +6,8 @@ import {atlasToUtm} from './sagunto-urban-extension.js';
 import {buildBuildingBatch} from './territory-building-geometry.js';
 import {realismUniforms} from './territory-realism.js';
 import {architecturalMaterial,architectureScans} from './territory-building-material.js';
+import {districtBlocks} from './atlas-block-reuse.js';
+import {indexedNormals} from './atlas-indexed-normals.js';
 import {nearFacades} from './territory-facades.js';
 import {addSurfaceGround,openSurfacePhotography,setTerrainAppearance,setSurfaceBuildings} from './territory-surface-photo.js';
 import {urbanSun} from './territory-urban-sky.js';
@@ -142,22 +144,27 @@ function followCamera(group,live,compact){
 export function regionalGeometry(batch){
   const g=new T.BufferGeometry();
   g.setAttribute('position',new T.BufferAttribute(batch.position,3));
-  const rgb=Uint8Array.from(batch.color,x=>Math.round(Math.min(1,Math.max(0,x))*255));
+  const rgb=new Uint8Array(batch.color.length);
+  for(let i=0;i<rgb.length;i++)rgb[i]=Math.round(Math.min(1,Math.max(0,batch.color[i]))*255);
   g.setAttribute('color',new T.BufferAttribute(rgb,3,true));
   for(const name of ['uv','archMetric']){
-    const packed=Uint16Array.from(batch[name],T.DataUtils.toHalfFloat);
+    const values=batch[name],packed=new Uint16Array(values.length);
+    for(let i=0;i<packed.length;i++)packed[i]=T.DataUtils.toHalfFloat(values[i]);
     g.setAttribute(name,new T.Float16BufferAttribute(packed,name==='uv'?2:4));
   }
   g.setAttribute('archData',new T.BufferAttribute(batch.archData,4));
   g.setIndex(new T.BufferAttribute(batch.position.length<65536*3?new Uint16Array(batch.index):batch.index,1));
-  g.computeVertexNormals();
-  const normals=Int8Array.from(g.attributes.normal.array,n=>Math.round(n*127));
+  indexedNormals(g);
+  const values=g.attributes.normal.array,normals=new Int8Array(values.length);
+  for(let i=0;i<values.length;i++)normals[i]=Math.round(values[i]*127);
   g.setAttribute('normal',new T.BufferAttribute(normals,3,true));
   g.computeBoundingSphere();
   return g;
 }
 
-export function createRegionalBuildings(data,{compact=false,safe=false,crowns=[]}={}){
+export function createRegionalBuildings(data,{compact=false,safe=false,crowns=[],reuse=false,previous}={}){
+  const reuseBlocks=reuse&&!safe?districtBlocks(previous):null;
+  previous=null;
   const pending=new Map(),live=new Map();
   const frame=new T.Matrix3();
   const stats={region:data.region,parts:0,sectors:0,years:0,measuredRoofs:0,pitchedRoofs:0,
@@ -191,18 +198,25 @@ export function createRegionalBuildings(data,{compact=false,safe=false,crowns=[]
       for(let start=0;start<items.length;start+=440){
         if(cooperate)yield;
         const slice=items.slice(start,start+440);
-        const batch=buildBuildingBatch(slice.map(v=>v.shape),slice.map(v=>v.profile),heightAt,{atlas:true});
-        if(!batch.index.length)continue;
-        if(cooperate)yield;
-        const g=regionalGeometry(batch),mesh=new T.Mesh(g,material);
+        const entry=reuseBlocks?.lookup(key+'/'+start,slice,heightAt);
+        let {geometry:g,rows:batchRows}=entry?.ready||{};
+        if(!g){
+          const batch=buildBuildingBatch(slice.map(v=>v.shape),slice.map(v=>v.profile),entry?.sample||heightAt,{atlas:true});
+          if(!batch.index.length)continue;
+          if(cooperate)yield;
+          g=regionalGeometry(batch);
+          batchRows=batch.rows;
+          entry?.save(g,batchRows);
+        }
+        const mesh=new T.Mesh(g,material);
         mesh.name='Arquitectura · '+data.region+' · '+key;
         mesh.castShadow=mesh.receiveShadow=true;
-        mesh.userData={regionalArchitecture:true,saguntoRoof:true,sector:key,parts:batch.rows.length};
+        mesh.userData={regionalArchitecture:true,saguntoRoof:true,sector:key,parts:batchRows.length};
         group.add(mesh);
         stats.triangles+=g.index.count/3;
         stats.geometryBytes+=g.index.array.byteLength;
         for(const a of Object.values(g.attributes))stats.geometryBytes+=a.array.byteLength;
-        for(const row of batch.rows){
+        for(const row of batchRows){
           stats.parts++;
           if(row.type==='ciudadDormida')for(const key in row.study)stats.ciudadDormida[key]+=row.study[key];
           if(row.study?.panels)stats.roofLights=(stats.roofLights||0)+row.study.panels;
@@ -236,5 +250,5 @@ export function createRegionalBuildings(data,{compact=false,safe=false,crowns=[]
     return safe?null:followCamera(group,live,compact);
   }
   const canopy=(group,canPlant,ground)=>prepareAtlasCanopy(crowns,compact,group,canPlant,ground);
-  return {add,finish,finishBlocks,frame,registerRegionalGround,idleRegionalGround,canopy,createDormidaGround};
+  return {add,finish,finishBlocks,takeBlocks:reuseBlocks?.finish,frame,registerRegionalGround,idleRegionalGround,canopy,createDormidaGround};
 }

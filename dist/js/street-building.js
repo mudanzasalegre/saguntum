@@ -1,4 +1,5 @@
 import * as T from '../assets/vendor/three.core.js';
+import {indexedNormals} from './atlas-indexed-normals.js';
 
 // Architectural drawing in a local right / up / outward frame. Absolute
 // vertices use either the Atlas projection or the Simulator's UTM grid.
@@ -13,12 +14,17 @@ export function streetBuilding({projectUtm,heightAt,origin,bearing,level,transfo
   const palette=new Map(),parts={};
   let pos=[],rgb=[],uv=[],index=[],begin=0;
   function face(color,...points){
-    if(!palette.has(color))palette.set(color,new T.Color(color).toArray());
-    const tint=palette.get(color),i=pos.length/3;
-    for(const [x,y,z] of points){
+    let tint=palette.get(color);
+    if(!tint){
+      tint=new T.Color(color).toArray().map(v=>Math.round(Math.min(1,v)*255));
+      palette.set(color,tint);
+    }
+    const i=pos.length/3;
+    for(let j=0;j<points.length;j++){
+      const point=points[j],x=point[0],y=point[1],z=point[2];
       if(transform){const p=transform(x,z);pos.push(p.x,level+y,p.z);}
       else pos.push(a.x+ux*x+vx*z,level+y,a.z+uz*x+vz*z);
-      rgb.push(...tint);
+      rgb.push(tint[0],tint[1],tint[2]);
       uv.push(x*.423+z*.361,y*.479-z*.271+x*.13);
     }
     for(let j=2;j<points.length;j++)index.push(i,i+j-1,i+j);
@@ -31,12 +37,14 @@ export function streetBuilding({projectUtm,heightAt,origin,bearing,level,transfo
   }
   function box(x,y,z,w,h,depth,tint){
     const l=x-w*.5,r=x+w*.5,b=y-h*.5,u=y+h*.5,f=z+depth*.5,k=z-depth*.5;
-    face(tint,[l,b,f],[r,b,f],[r,u,f],[l,u,f]);
-    face(tint,[r,b,k],[l,b,k],[l,u,k],[r,u,k]);
-    face(tint,[r,u,k],[l,u,k],[l,u,f],[r,u,f]);
-    face(tint,[l,b,k],[r,b,k],[r,b,f],[l,b,f]);
-    face(tint,[l,b,k],[l,b,f],[l,u,f],[l,u,k]);
-    face(tint,[r,b,f],[r,b,k],[r,u,k],[r,u,f]);
+    const A=[l,b,f],B=[r,b,f],C=[r,u,f],D=[l,u,f];
+    const E=[l,b,k],F=[r,b,k],G=[r,u,k],H=[l,u,k];
+    face(tint,A,B,C,D);
+    face(tint,F,E,H,G);
+    face(tint,G,H,D,C);
+    face(tint,E,F,B,A);
+    face(tint,E,A,D,H);
+    face(tint,B,F,G,C);
   }
   function tube(p,q,r,tint,end=r,n=5){
     const dw=new T.Vector3(...q).sub(new T.Vector3(...p)).normalize();
@@ -70,17 +78,24 @@ export function streetBuilding({projectUtm,heightAt,origin,bearing,level,transfo
     const g=new T.BufferGeometry();
     g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
     g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
-    g.setAttribute('color',new T.Uint8BufferAttribute(Uint8Array.from(rgb,v=>Math.round(Math.min(1,v)*255)),3,true));
-    g.setIndex(index);g.computeVertexNormals();g.computeBoundingSphere();
-    const mat=new T.MeshStandardMaterial({roughness:.89,map:map||null,vertexColors:true,side:T.DoubleSide,...options});
-    const m=new T.Mesh(g,mat);
-    m.name=name;m.castShadow=true;m.receiveShadow=true;m.userData.parts={...parts};
-    if(map)m.userData.ownedResources={textures:[map]};
+    g.setAttribute('color',new T.Uint8BufferAttribute(rgb,3,true));
+    g.setIndex(index);indexedNormals(g);g.computeBoundingSphere();
+    const m=streetMesh(g,name,map,parts,options);
     pos=[];uv=[];rgb=[];index=[];begin=0;
     for(const k of Object.keys(parts))delete parts[k];
     return m;
   }
   return {at,ground,level,face,panel,box,tube,arch,section,mesh};
+}
+
+// Each drawing owns fresh lighting and textures, even for an immutable
+// building whose surveyed position and geometry are shared by two visits.
+export function streetMesh(geometry,name,map,parts,options={}){
+  const mat=new T.MeshStandardMaterial({roughness:.89,map:map||null,vertexColors:true,side:T.DoubleSide,...options});
+  const m=new T.Mesh(geometry,mat);
+  m.name=name;m.castShadow=true;m.receiveShadow=true;m.userData.parts={...parts};
+  if(map)m.userData.ownedResources={textures:[map]};
+  return m;
 }
 
 const letters={

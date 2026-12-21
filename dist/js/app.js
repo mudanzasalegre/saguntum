@@ -35,7 +35,7 @@ import {createMonuments,theatreRoadIds,theatreBuildingIds} from './monuments.js'
 import {createSacredHeritage} from './heritage-sacred.js';
 import {createCivicHeritage} from './heritage-civic.js';
 import {createCity,prepareCity} from './city.js';
-import {nextOutsideGroup,visitPreparation,canPrepare} from './atlas-preparation.js';
+import {nextOutsideGroup,visitPreparation,canPrepare,manualChoices,mapHint,manualDrawing} from './atlas-preparation.js';
 import {loadSaguntoFacades} from './sagunto-fachadas.js';
 import {applySaguntoRoofPhotography} from './sagunto-roof-photography.js';
 import {createArchaeology,registerArchaeology} from './archaeology.js';
@@ -335,9 +335,11 @@ function closeCatalog(){$('catalog-panel').hidden=true;document.body.classList.r
 function openCatalog(){stopTour();$('catalog-panel').hidden=false;document.body.classList.add('catalog-mode');$('nav-catalog').setAttribute('aria-expanded','true');renderCatalog();$('catalog-search').focus();}
 function renderCatalog(){
  const query=normalize($('catalog-search').value),matches=catalog.filter(c=>(filter==='all'||c.category===filter)&&normalize(`${c.name} ${c.category} ${c.description}`).includes(query));
- if(allowPrediction&&query&&!$('catalog-panel').hidden){
+ if(allowPrediction&&!$('catalog-panel').hidden){
   clearTimeout(hintTimer);
-  if(matches.length===1)hintTimer=setTimeout(()=>scheduleVisit(matches[0].id),240);
+  const names=query.length>=3?matches.filter(c=>normalize(c.name).includes(query)):[];
+  const choice=matches.length===1?matches[0]:names.length===1?names[0]:null;
+  if(query&&choice)hintTimer=setTimeout(()=>scheduleVisit(choice.id),160);
  }
  const groups=new Map();for(const c of matches){const area=atlasArea(c);if(!groups.has(area.id))groups.set(area.id,{...area,places:[]});groups.get(area.id).places.push(c);}
  $('catalog-results').innerHTML=matches.length?[...groups.values()].map(group=>`<section class="catalog-group" aria-labelledby="catalog-area-${group.id}"><h3 class="catalog-group-heading" id="catalog-area-${group.id}"><span>${group.label}</span><small>${group.places.length} ${group.places.length===1?'visita':'visitas'}</small></h3>${group.places.map(c=>`<button class="catalog-item ${selected===c.id?'selected':''}" data-place="${c.id}" aria-label="Visita ${c.number} · Explorar ${escapeHtml(c.name)}"><span class="catalog-number">${c.number}</span><span><strong>${escapeHtml(c.name)}</strong><small>${escapeHtml(c.category)}</small></span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg></button>`).join('')}</section>`).join(''):'<p class="empty-results">No hay lugares con ese nombre. Prueba «iglesia», «casa» o «castillo».</p>';
@@ -740,15 +742,20 @@ function enablePlanKeys(canvas){
   canvas.style.translate=x+'px '+y+'px';
  }});
 }
-function fly(name,{instant=false,stop=false}={}){
+function fly(name,{instant=false,stop=false,manualMs=null}={}){
  resetAtlasKeys?.();cancelMouseLook?.();centrePlan?.();
  if(!ready||!regionsBuilt.has(activeRegion))return;
  framedSector=sectorView;
  controls.autoRotate=false;$('rotate-button').setAttribute('aria-pressed','false');
  const dest=preset(name,closeView),v=guidedVisit(name),part=v?.model?.getFocus?.(v.stopId||v.overviewId,pantalanIds.has(name)?coastModes[name]||'current':excavation?.state.selected===name?excavation.state.mode:'current')||v?.model?.focuses?.[v.stopId||v.overviewId];
  controls.minDistance=dest.minDistance??(part?.fitBounds===false||part?.closeScale===false?1:4);
- animation={fromPos:camera.position.clone(),fromTarget:controls.target.clone(),fromFov:camera.fov,toFov:dest.fov||38,toPos:dest.position,toTarget:dest.target,start:performance.now(),duration:instant||reduced?0:stop?950:1700};
- if(!animation.duration){viewLook?.reset();camera.position.copy(dest.position);controls.target.copy(dest.target);camera.fov=animation.toFov;camera.updateProjectionMatrix();animation=null;controls.update();setShadowFraming();}
+ // Do not add a full camera flight after a manual visit has already
+ // taken time to assemble. Preserve the tour and individual stop timings.
+ const duration=instant||reduced||manualMs>=900?0:stop?950:manualMs!==null?750:1700;
+ animation={fromPos:camera.position.clone(),fromTarget:controls.target.clone(),fromFov:camera.fov,toFov:dest.fov||38,toPos:dest.position,toTarget:dest.target,start:performance.now(),duration};
+ if(!animation.duration){viewLook?.reset();camera.position.copy(dest.position);controls.target.copy(dest.target);camera.fov=animation.toFov;camera.updateProjectionMatrix();animation=null;controls.update();setShadowFraming();
+  if(manualMs!==null)resolution?.arrive(camera);
+ }
  else if(name==='domus'||name==='portic')queueDestination(renderer,scene,camera,animation);
 }
 
@@ -887,6 +894,7 @@ async function focus(name,{instant=false,keepTour=false,castleFocus=null,theatre
  if(selected==='theatre'&&(name!=='theatre'||theatreFocus&&theatreFocus!=='teatro-conjunto'))releaseTheatreEarlierLayer();
  registeredScenes.select(selected,null);
  const previous=portHeritage?.sites[selected]||coastHeritage?.sites[selected];if(previous?.roof)previous.roof.visible=true;if(civic)civic.roofs.forEach(r=>r.object.visible=true);roofOpen=false;portFocus=null;coastFocus=null;landscapeFocus=null;marineInspection=false;coastEnvironment?.setInspection(false);
+ const from=selected,startedAt=performance.now();
  const c=byId[name],nextRegion=sector?.region??(c?regionOf(c):atlasHome||name==='forum'?'sagunto':activeRegion),changed=nextRegion!==activeRegion;selected=name;
  // The launch screen belongs to the first frame only. Keep the last frame
  // presented during a scene swap, including a change of geographical area.
@@ -943,8 +951,14 @@ async function focus(name,{instant=false,keepTour=false,castleFocus=null,theatre
   }
   observationLink(observation.id);
  }else updateSimulatorEntry();
- excavation?.select(name,archaeologicalVisitIds.has(name)?archaeologicalSelection(guided,visitStates[name].stopId):name==='berenguer'?{mode:visitStates.berenguer.sectionOpen?'cut':'current'}:{});if((name==='domus'&&guided?.stopId==='domus-compluvium')||(name==='necropolis'&&excavation?.state.mode==='historical'))excavation?.setRoofOpen(false);applyRegionVisibility();$('close-view').disabled=!ready;archaeologyPanel();portPanel();coastPanel();landscapePanel();castlePanel();syncRoofButton();resize();fly(name,{instant:instant||changed});refreshMap();$('loading').classList.add('loaded');updateStatus();
- if(renderer)prepareNextStop();
+ excavation?.select(name,archaeologicalVisitIds.has(name)?archaeologicalSelection(guided,visitStates[name].stopId):name==='berenguer'?{mode:visitStates.berenguer.sectionOpen?'cut':'current'}:{});if((name==='domus'&&guided?.stopId==='domus-compluvium')||(name==='necropolis'&&excavation?.state.mode==='historical'))excavation?.setRoofOpen(false);applyRegionVisibility();$('close-view').disabled=!ready;archaeologyPanel();portPanel();coastPanel();landscapePanel();castlePanel();syncRoofButton();resize();
+ const manualMs=phoneDetail&&transition&&!keepTour&&c?performance.now()-startedAt:null;
+ fly(name,{instant:instant||changed,manualMs});refreshMap();$('loading').classList.add('loaded');updateStatus();
+ if(renderer){
+  if(allowPrediction&&!keepTour&&tourStep<0&&transition&&byId[from]&&c&&
+     regionOf(byId[from])===nextRegion&&hasVisit(nextRegion,name))choices.record(from,name);
+  prepareNextStop();
+ }
  }finally{
   if(serial===focusSerial){
    clearTimeout(visitProgressTimer);$('visit-progress').hidden=true;
@@ -1135,6 +1149,38 @@ async function ensureLandscapeData(region){
  const task=(async()=>{const [geo,elevation,water]=await Promise.all(['cartography','elevation','water'].map(name=>readAtlasDocument(region+'-'+name)));const land={geo,elevation,water,height:createHeightSampler(elevation)};landscapes[region]=land;return land;})();landscapeDataLoads.set(region,task);try{return await task;}finally{landscapeDataLoads.delete(region);}
 }
 const roomLights=new Map();
+// Borrow immutable data only inside one region. Port and coast use a
+// single full orthophoto. Sagunto's mosaic depends on the new focus.
+function districtResources(region){
+ const district=regionalCity(region);
+ const shared={blocks:district?.reuse?.blocks,stadium:district?.stadium};
+ if(region==='puerto'||region==='coast'){
+  const surface=regionTerrain(region);
+  if(surface?.photo&&!surface.group.userData.textureWarning)
+   shared.photography={photo:surface.photo,natural:surface.natural};
+ }
+ return shared;
+}
+
+function releaseTransfer(transfer,drawing){
+ if(!transfer)return;
+ // The next visit can replace a street silhouette with its native model.
+ // Retire that specific GPU allocation, even on an interrupted navigation.
+ for(const model of drawing?.streets?.baked.values()??[])transfer.retained.delete(model.mesh.geometry);
+ if(drawing?.skyline)transfer.retained.delete(drawing.skyline.mesh.geometry);
+ const district=drawing?.portCity??drawing?.coastCity;
+ if(district)district.buildings.traverse(o=>transfer.retained.delete(o.geometry));
+ for(const geometry of transfer.retained)geometry.dispose();
+ transfer.retained.clear();
+ if(!drawing&&transfer.photography){
+  for(const tex of new Set(Object.values(transfer.photography))){
+   tex?.dispose();
+   const image=tex?.image;
+   if(image instanceof HTMLCanvasElement){image.width=0;image.height=0;}
+  }
+ }
+}
+
 function disposeRegion(region,successor){
  roomLights.delete(region);
  if(activeAvenues===regionalCity(region)?.avenues)activeAvenues=null;
@@ -1147,6 +1193,16 @@ function disposeRegion(region,successor){
  for(const root of roots){scene.remove(root);root.traverse(o=>{for(const m of o.userData?.ownedResources?.materials||[])materials.add(m);for(const t of o.userData?.ownedResources?.textures||[])textures.add(t);if(o.isInstancedMesh)o.dispose();if(o.userData?.sharedCrown)return;if(o.geometry)geometries.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:o.material?[o.material]:[]){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v);for(const u of Object.values(m.uniforms||{}))if(u.value?.isTexture)textures.add(u.value);}});}
  // Transfer ownership only for immutable buffers used by both drawings.
  // Street materials, interiors and edited ground geometry are visit-specific.
+ if(successor?.retained){
+  readStreet.retain(geometries,successor.retained);
+  for(const {geometry} of successor.blocks?.values()??[])
+   if(geometries.delete(geometry))successor.retained.add(geometry);
+  if(successor.stadium&&geometries.delete(successor.stadium.geometry))
+   successor.retained.add(successor.stadium.geometry);
+ }else{
+  const district=successor?.portCity??successor?.coastCity;
+  if(district)district.buildings.traverse(o=>geometries.delete(o.geometry));
+ }
  for(const model of successor?.streets?.baked.values()??[])geometries.delete(model.mesh.geometry);
  if(successor?.skyline)geometries.delete(successor.skyline.mesh.geometry);
  if(successor?.photography){
@@ -1224,6 +1280,7 @@ const preparation=visitPreparation({
  }
 });
 
+const choices=manualChoices();
 function scheduleVisit(hint){
  if(!allowPrediction||!renderer||isLandscape(activeRegion)||!hasVisit(activeRegion,selected)||document.hidden)return;
  if(renderer.capabilities.maxTextureSize<4096||!canPrepare({memory:navigator.deviceMemory,threads:navigator.hardwareConcurrency,connection:navigator.connection,
@@ -1232,7 +1289,9 @@ function scheduleVisit(hint){
  }
  const order=tourStep>=0?activeTour.map(stop=>stop.id):tourOrder;
  const from=tourStep>=0?tourStep+1:order.indexOf(selected)+1;
- const target=hint??nextOutsideGroup(order,from,id=>regionOf(byId[id])!==activeRegion||hasVisit(activeRegion,id));
+ const learned=tourStep<0?choices.choose(selected,id=>regionOf(byId[id])===activeRegion&&
+    !hasVisit(activeRegion,id)&&id!=='castle'):null;
+ const target=hint??learned??nextOutsideGroup(order,from,id=>regionOf(byId[id])!==activeRegion||hasVisit(activeRegion,id));
  // The full castle is exceptionally large. Keep its file cache warm but
  // never overlap its scene with another model in a mobile browser.
  if(!target||target==='castle'||hasVisit(activeRegion,'castle')){
@@ -1270,7 +1329,7 @@ async function ensureRegion(region,place,freeView=false){
  const key=phoneDetail?region+'/'+place:region;
  if(regionLoads.has(key))return regionLoads.get(key);
  const task=buildQueue.then(async()=>{
-  const needed=()=>region===activeRegion&&(!phoneDetail||(freeView?selected==='overview'&&!sectorView:place===selected));
+  const needed=()=>region===activeRegion&&(!phoneDetail||place===selected||(freeView&&selected==='overview'&&!sectorView));
   if(!needed())return;
   if(hasVisit(region,place))return;
   const ids=drawingIds(region,place);
@@ -1280,17 +1339,23 @@ async function ensureRegion(region,place,freeView=false){
   const context=staged?null:await loadRegionContexts(region,loadAtlasFiles,ids&&phoneContextNames(ids));
   if(!staged&&!needed())return;
   if(phoneDetail)armAtlasVisit(place);
+  let transfer;
   if(regionsBuilt.has(region)){
-   disposeRegion(region,staged);
+   if(phoneDetail&&!staged&&!isLandscape(region))
+    transfer={...districtResources(region),retained:new Set()};
+   disposeRegion(region,staged||transfer);
    if(!staged){
     // Give the browser a frame to retire resources before an on-demand build.
     await pause();
-    if(!needed())return;
+    if(!needed()){releaseTransfer(transfer);return;}
    }
   }
   trimRegionCache(region,1);
   $('loading-status').textContent='Preparando la visita…';
-  await buildRegion(region,ids,place,context,staged);
+  const manual=!staged&&phoneDetail&&!isLandscape(region)&&$('loading').classList.contains('loaded')
+   ?manualDrawing(needed):null;
+  try{await buildRegion(region,ids,place,context,staged,transfer,manual);}
+  catch(error){if(!manual||error!==manual.discarded)throw error;}
  });
  buildQueue=task.catch(()=>{});regionLoads.set(key,task);
  try{await task;}finally{regionLoads.delete(key);}
@@ -1327,22 +1392,18 @@ function prepareSaguntoMap(place,focus){
 
 // Use the very same constructors on demand and in idle slices. Until the
 // handoff, even ground bindings and label targets belong to this drawing.
-async function drawRegion(region,ids,place,context,job){
+async function drawRegion(region,ids,place,context,job,shared=job?districtResources(region):{}){
  const points={},views={},modelBounds={},added=[];
  const addToRegion=group=>{group.visible=false;added.push(group);};
  const step=async text=>{
+  if(!job||job.foreground)$('loading-status').textContent=text;
   if(job)return job.checkpoint(text);
-  $('loading-status').textContent=text;
   await pause();
  };
  const cooperate=job?.checkpoint;
  const yieldWork=cooperate||pause;
- let ground,photography;
- if(job&&(region==='puerto'||region==='coast')){
-  const current=regionTerrain(region);
-  if(current?.photo&&!current.group.userData.textureWarning)
-   photography={photo:current.photo,natural:current.natural};
- }
+ let ground;
+ const {photography}=shared;
  let saguntoInside,saguntoBridges,saguntoStation,terrain,monuments,city,sacred,civic,urban,glorietaSite,archaeology;
  let portHeritage,portTerrain,portCity,portUrban,portSea;
  let coastHeritage,coastTerrain,coastCity,coastUrban,coastEnvironment;
@@ -1362,7 +1423,8 @@ async function drawRegion(region,ids,place,context,job){
  const terrainOptions={atlasFocus:focus,atlasPhone:phoneDetail,capabilities:renderer.capabilities,atlasProfile:renderer.atlasProfile};
  const selectedRecords=records=>ids?Object.fromEntries(Object.entries(records).filter(([id])=>include(id))):records;
  const buildingsReady=region==='sagunto'?null:import('./atlas-regional-buildings.js')
-   .then(({loadRegionalBuildings})=>loadRegionalBuildings(region,{compact:deviceProfile().mobile,safe:atlasSafeMode()}))
+   .then(({loadRegionalBuildings})=>loadRegionalBuildings(region,{compact:deviceProfile().mobile,safe:atlasSafeMode(),
+     reuse:phoneDetail&&!isLandscape(region),previous:shared.blocks}))
    .catch(error=>{console.warn('Arquitectura regional · se mantiene la cartografía',error);return null;});
  const quay=async(heritage,heightAt,meshHeightAt)=>{
    const {harbour,dockParts}=await import('./puerto-darsena.js');
@@ -1384,6 +1446,11 @@ async function drawRegion(region,ids,place,context,job){
     const adapter=options.regionalBuildings;
     if(adapter){
       ground={features:adapter,adapter};
+      const reuse=adapter.takeBlocks?.();
+      if(reuse){
+        result.reuse=reuse;
+        result.buildings.userData.reuse={hits:reuse.hits,blocks:reuse.blocks.size,bytes:reuse.bytes};
+      }
     }
   }
   return result;
@@ -1550,7 +1617,8 @@ async function drawRegion(region,ids,place,context,job){
  for(const b of portGeo.buildings)if(String(b.id).startsWith('cat-')&&excludedParents.has(String(b.id).slice(4).split('_part')[0]))portHeritage.excludedIds.add(String(b.id));
  const {createFornas,stadiumParts}=await import('./puerto-fornas.js');
  if(job)await cooperate();
- const stadium=createFornas({projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt:portHeight,compact:phoneDetail});
+ // The stadium uses the unmodified regional DEM, independent of visit cuts.
+ const stadium=createFornas({projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt:portHeight,compact:phoneDetail},shared.stadium);
  for(const id of stadiumParts)portHeritage.excludedIds.add(id);
  const portExcludedRoads=new Set(['447370841',...(portHeritage.excludedRoadIds||[])].map(String));
  const [{portEdge},{beachSlope},contextData]=await edgeReady;
@@ -1572,6 +1640,7 @@ async function drawRegion(region,ids,place,context,job){
  for(const id of shoreIds)portHeritage.excludedIds.add(id);
  portCity=await regionCity({regionalBuildings:await buildingsReady,data:portUrbanData,project,heightAt:portUrban.groundHeight,urban:portUrban,terrainHeightAt:portTerrain.meshHeightAt,inBounds:(x,z,m=0)=>inPortBounds(x,z,m)&&!waterfront.mask.isWater(x,z),excludeBuildingIds:portHeritage.excludedIds,exclusions:portHeritage.exclusions,vegetationExclusions:portHeritage.vegetationExclusions,detailBounds:portMeshOptions.core,treeLimit:720});addToRegion(portCity.group);
 
+ portCity.stadium={geometry:stadium.geometry,parts:stadium.userData.parts};
  portCity.harbour=docks;portCity.beach=beach;portCity.buildings.add(stadium,docks.group,beach.group);portCity.group.add(portSea.access.group);
  }else if(region==='coast'){
 
@@ -1637,10 +1706,11 @@ async function drawRegion(region,ids,place,context,job){
 
  const district=region==='sagunto'?city:region==='puerto'?portCity:region==='coast'?coastCity:landscapes[region].city;
  if(job){
-  if(surfaceOf().group.userData.textureWarning)throw Error('Ortofoto incompleta');
+  if(!job.foreground&&surfaceOf().group.userData.textureWarning)throw Error('Ortofoto incompleta');
   await cooperate('buffers');
   await prepareVisitBuffers(added,cooperate);
   district.buildings.userData.streetBlocks=partitionStreets(district);
+  if(job.foreground)await cooperate();
  }
  return {focus,focusPlace,include,added,points,views,modelBounds,ground,streets,photography,skyline:await distantCastle,
   saguntoInside,saguntoBridges,saguntoStation,terrain,monuments,city,sacred,civic,urban,glorietaSite,archaeology,
@@ -1650,12 +1720,17 @@ async function drawRegion(region,ids,place,context,job){
  }catch(error){
   if(!isLandscape(region))releaseDrawing({terrain,portTerrain,coastTerrain,portSea,coastEnvironment,photography});
   throw error;
+ }finally{
+  // Some scene callbacks outlive this scope. Never chain old districts.
+  shared.blocks=shared.stadium=undefined;
  }
 }
 
-async function buildRegion(region,ids,place,context,staged){
+async function buildRegion(region,ids,place,context,staged,transfer,manual){
  renderer.atlasPhone=phoneDetail;
- const drawing=staged||await drawRegion(region,ids,place,context);
+ let drawing;
+ try{drawing=staged||await drawRegion(region,ids,place,context,manual,transfer);}
+ finally{releaseTransfer(transfer,drawing);}
  const {focus,focusPlace,include,added,ground,streets,skyline}=drawing;
  const beforeAttach=added.length;
  const addToRegion=group=>{group.visible=false;scene.add(group);added.push(group);};
@@ -1723,11 +1798,11 @@ async function buildRegion(region,ids,place,context,staged){
   points.castle=new THREE.Vector3(x,terrain.meshHeightAt(x,z)+3,z);
  }
  if(phoneDetail){
-  // The staged district is packed and partitioned. Only the newly attached
+  // The cooperative district is packed and partitioned. Only the newly attached
   // registered visits and the exterior layer still need the same treatment.
-  packVisitBuffers(staged?[...added.slice(beforeAttach),streets.group]:added);
+  packVisitBuffers(staged||manual?[...added.slice(beforeAttach),streets.group]:added);
  }
- if(district&&phoneDetail&&!staged)district.buildings.userData.streetBlocks=partitionStreets(district);
+ if(district&&phoneDetail&&!staged&&!manual)district.buildings.userData.streetBlocks=partitionStreets(district);
  builtPlace.set(region,place==='overview'?new Set([focusPlace]):phoneDetailPlaces(place));
  modelBuilds++;
  const surfaceMode=$('terrain-photo').classList.contains('active')?'photo':'art';regionTerrain(region)?.setMode(surfaceMode);
@@ -1760,13 +1835,19 @@ function updateStatus(){
 }
 
 const approaching=proximityVisitor();
-let proximityPending=false,proximityFailed=false;
+let proximityPending=false,proximityFailed=false,nextMapHint=0;
 function approachExterior(district,now){
  if(!district?.closeSites||proximityFailed||proximityPending||regionLoads.size||selected!=='overview'||
   sectorView||tourStep>=0||!controls.enabled||!$('visit-progress').hidden||!atlasPanelsClosed()||
   !document.querySelector('[data-layer=monuments]').checked)return;
  const region=activeRegion;
- const id=approaching({now,sites:district.closeSites,target:controls.target,range:camera.position.distanceTo(controls.target),
+ const range=camera.position.distanceTo(controls.target);
+ if(allowPrediction&&range>140&&now>=nextMapHint&&cameraAtRest()){
+  nextMapHint=now+400;
+  const target=mapHint({sites:district.closeSites,target:controls.target,range,hasDetail:id=>hasVisit(region,id)});
+  if(target)scheduleVisit(target);
+ }
+ const id=approaching({now,sites:district.closeSites,target:controls.target,range,
   settled:!animation&&resolution.status().settled,hasDetail:id=>hasVisit(region,id)});
  if(!id)return;
  // No tour, URL change, selection, zoom or second WebGL scene. A visitor can

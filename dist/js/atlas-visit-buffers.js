@@ -30,16 +30,24 @@ function indexFaces(geometry,attrs,slots){
   }
  }
  if(size>count*.85)return;
- for(const [name,attr] of Object.entries(attrs)){
-  const stride=attr.itemSize,src=attr.array,dst=new Float32Array(size*stride);
-  let next=0;
-  for(let i=0;i<count;i++){
-   if(indices[i]!==next)continue;
-   for(let k=0;k<stride;k++)dst[next*stride+k]=src[i*stride+k];
-   next++;
-  }
-  geometry.setAttribute(name,new BufferAttribute(dst,stride));
+ // Copy every surviving corner in one walk of the index. Keeping Float32
+ // until the range check preserves HDR channels and the original UV seams.
+ const xyz=new Float32Array(size*3),normalOut=new Float32Array(size*3);
+ const rgb=new Float32Array(size*3),tex=new Float32Array(size*2);
+ let next=0;
+ for(let i=0;i<count;i++){
+  if(indices[i]!==next)continue;
+  const a=3*i,b=3*next;
+  xyz[b]=p[a];xyz[b+1]=p[a+1];xyz[b+2]=p[a+2];
+  normalOut[b]=n[a];normalOut[b+1]=n[a+1];normalOut[b+2]=n[a+2];
+  rgb[b]=c[a];rgb[b+1]=c[a+1];rgb[b+2]=c[a+2];
+  tex[2*next]=t[2*i];tex[2*next+1]=t[2*i+1];
+  next++;
  }
+ geometry.setAttribute('position',new BufferAttribute(xyz,3));
+ geometry.setAttribute('normal',new BufferAttribute(normalOut,3));
+ geometry.setAttribute('color',new BufferAttribute(rgb,3));
+ geometry.setAttribute('uv',new BufferAttribute(tex,2));
  geometry.setIndex(new BufferAttribute(indices,1));
 }
 

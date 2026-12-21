@@ -64,6 +64,12 @@ export function atlasResolution(renderer){
    motionRatio=Math.max(profile.minRatio,Math.min(profile.ceiling,motionRatio));
    reset();apply();
   },
+  // A direct placement is already stationary. Use the existing profile
+  // ceiling from the first draw. Any further camera input resumes adaptation.
+  arrive(camera){
+   position.copy(camera.position);orientation.copy(camera.quaternion);fov=camera.fov;
+   lastMotion=-Infinity;settled=true;clearSample();apply();
+  },
   tick(now,camera){
    // Switching tabs and building another visit can interrupt the frame clock.
    if(lastFrame!==null&&now-lastFrame>1200)clearSample();
