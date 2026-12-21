@@ -20,7 +20,7 @@ import {buildingStyle,baysOn,edgeSeed} from './territory-building-style.js';
 import {aerialGeometry} from './territory-building-aerial.js';
 import {buildingFabric,roofFabric} from './territory-building-roof.js';
 import {recessedBay} from './territory-building-openings.js';
-import {tenenciaElevation,emitTenenciaElevation,tenenciaPlaster} from './puerto-tenencia-frente.js';
+import {tenenciaElevation,emitTenenciaElevation,tenenciaPlaster,tenenciaWing,emitTenenciaWing} from './puerto-tenencia-frente.js';
 
 let heightAt;
 const sourceTiles=new Map();let retained=new Set();
@@ -135,8 +135,9 @@ function build(buildings,overview,profiles,fine=false){
         let classes=ri===0?fronts?.[i]:'c';
         if(platform)classes='s';
         const tFront=tenencia&&ri===0&&i<3;
-        const edgeWall=tFront?new Color(tenenciaPlaster):wall;
-        if(tFront)classes='s';
+        const tWing=tenencia&&ri===0?tenenciaWing(i,a,c):null;
+        const edgeWall=tFront||tWing?new Color(tenenciaPlaster):wall;
+        if(tFront||tWing)classes='s';
         if(!classes){
           const shared=occupied&&[.25,.5,.75].filter(t=>occupied(a[0]+dx*t+nx*.32,a[1]+dz*t+nz*.32,b)).length>=2;
           classes=shared?'s':'f';
@@ -234,6 +235,24 @@ function build(buildings,overview,profiles,fine=false){
             }
           });
         }
+        if(tWing){
+          const q=t=>[a[0]+dx*t,a[1]+dz*t];
+          emitTenenciaWing(tWing,{
+            at:(t,y,d)=>[a[0]+dx*t+nx*d,y,a[1]+dz*t+nz*d],
+            coverAt:t=>cover.at(q(t)),grade:t=>y0+1.2+(y1-y0)*t,
+            datumBottom:(heightAt(...outer[1])+heightAt(...outer[2]))*.5,
+            datumTop:(cover.at(outer[1])+cover.at(outer[2]))*.5,
+            emit:(points,tint)=>{
+              const start=positions.length/3,colour=new Color(tint);
+              for(const [X,Y,Z] of points){
+                const m=(X-a[0])*dx/len+(Z-a[1])*dz/len;
+                vertex(X,Y,Z,m/len*bays,(Y-floor)/style.storey,m,Y-floor,colour,0,-4,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+              }
+              if(area>0)indices.push(start,start+2,start+1,start,start+3,start+2);
+              else indices.push(start,start+1,start+2,start,start+2,start+3);
+            }
+          });
+        }
         const entrance=fabric?(ri===0&&fabric[2]?.[0]===i?Math.min(bays-1,Math.floor(fabric[2][1]*bays)):-1):seed%bays;
         let modes='';
         for(let j=0;j<bays;j++){
@@ -252,7 +271,7 @@ function build(buildings,overview,profiles,fine=false){
           const p=point(lo),q=point(hi),start=positions.length/3;
           const kind=modes[Math.min(bays-1,Math.floor((lo+hi)*.5*bays))];
           const family=kind==='s'?-1:style.family+(kind==='p'?0:kind==='f'?6:12);
-          const surface=tFront||kind==='s'&&style.family===2?0:style.surface;
+          const surface=tFront||tWing||kind==='s'&&style.family===2?0:style.surface;
           const corner=(v,y,t,upper=false)=>vertex(v[0],y,v[1],t*bays,(y-floor)/style.storey,t*len,y-floor,
             edgeWall,surface,upper?-1:family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
           const capAt=cover.wallAt?.(point((lo+hi)*.5))??cover.at;
