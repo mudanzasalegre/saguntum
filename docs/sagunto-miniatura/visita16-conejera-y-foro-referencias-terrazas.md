@@ -14,3 +14,7 @@ Para afinar el terreno, conviene casar primero los quiebros en planta y la posic
 
 - La guía conserva las 25 paradas y sus coordenadas y orden. 18 tienen ahora fototeca o enlaces asociados; «Una fortaleza, muchas épocas» es la que gana panel.
 - Prueba de componentes con el módulo de la rama para el panel del Atlas y la galería que usa el Simulador: 12 comprobaciones de parada a 390 y 981 px. Las cuatro imágenes se decodifican con sus medidas declaradas, el crédito y la licencia enlazados, y el documento no desborda horizontalmente. En el panel del Atlas también se probó avanzar de parada. No es una comprobación completa de los dos visores 3D.
+
+### Almenara: la nave oriental y el cuerpo cubierto
+
+El [interior fotografiado en julio de 2014](https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_Almenara_02.jpg) y la [toma de Pol Mayer de 2010](https://commons.wikimedia.org/wiki/File:Sagunt,_castell_PM_51644.jpg) coinciden en el testero con vano rectangular, con cielo visible sobre los muros. La maqueta ya representa la nave oriental descubierta. La [planta general de Almagro de 1977](https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_01) permite distinguir en planta las franjas norte y oriental, pero no asignar el faldón de teja de la vista elevada a la nave oriental. Tampoco fija el pie de las dos terrazas del primer plano. Se mantienen el modelo, la rasante y los recorridos; no se deduce una retirada de cubierta ni una fecha de obra.

@@ -9,3 +9,9 @@ Para medir la cubierta hacen falta los recortes [MDT50 V2](https://centrodedesca
 [Antes y después en ambos visores](visita22-avenida-hornos-altos-testero-visores.webp) · [Pruebas](visita22-avenida-hornos-altos-testero-prueba.json).
 
 Pasaron 16 comprobaciones dirigidas y las seis sesiones de regresión conjunta en WebKit emulado, entre Atlas, Simulador y modo 2D. En cada visor, los 35 puntos transitables y los 15 bloqueados por el muro conservaron el estado anterior. No se probó Safari en un dispositivo físico.
+
+## La cubierta y el pie de la nave no son la misma línea
+
+El [WMS público de Catastro, capa de partes de edificios](https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&CRS=EPSG:25830&BBOX=738315,4392945,738425,4393035&WIDTH=733&HEIGHT=600&FORMAT=image/png&LAYERS=bu.buildingpart&STYLES=elfcadastre&TRANSPARENT=true) muestra dos contornos en la nave vinculada a `8432308YJ3983S`. El interior coincide con la huella digital en los tres cortes ensayados, dentro de la escala del recorte de consulta. El trazo exterior queda unos 3,2 m más al suroeste y 2,8 m al noreste. El mapa no dice qué elemento corresponde a cada trazo ni permite tratarlos como líneas del pie de fachada.
+
+En las ortofotos PNOA 2024 e ICV 2025, el borde visible de chapa queda entre 3,5 y 4,6 m al suroeste incluso de ese trazo exterior. El borde opuesto se ve dentro del contorno interior. Dos referencias del terreno coinciden entre los vuelos, pero los cantos de chapa no fijan los muros ni las alturas. Se conserva la nave sin desplazarla ni ensancharla. Para corregirla hace falta una foto oblicua fechada con el pie, la esquina del testero y el contacto con la explanada, o planimetría de obra ejecutada. No se toca el recorrido ni el acceso.
