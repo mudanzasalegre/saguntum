@@ -2,7 +2,7 @@
 
 La primera visita requiere conexión. Al explorar, el navegador conserva los modelos, texturas, calles, relieves, planos y guías que utiliza. Después de dibujar el mapa prepara los planos y contextos de la zona y adelanta las imágenes de las siguientes paradas. Si se detecta ahorro de datos o una red 2G, se omite la descarga anticipada.
 
-Para recorrer otras zonas sin red, abre **Capas → Guardar en este dispositivo**. El botón indica los MB que faltan. La descarga de todos los archivos de la edición 85 ocupa unos 265 MB antes de la sobrecarga del navegador. Mantén abierta la pestaña hasta que termine. Se puede pausar y continuar otro día desde el mismo navegador. **Liberar espacio** vacía esta copia. Las preferencias de iluminación y el avance de las visitas se conservan.
+Para recorrer otras zonas sin red, abre **Capas → Guardar en este dispositivo**. El botón indica los MB que faltan. La descarga de todos los archivos de la edición 86 ocupa unos 265 MB antes de la sobrecarga del navegador. Mantén abierta la pestaña hasta que termine. Se puede pausar y continuar otro día desde el mismo navegador. **Liberar espacio** vacía esta copia. Las preferencias de iluminación y el avance de las visitas se conservan.
 
 El navegador gestiona el espacio disponible. Puede eliminar la copia por falta de espacio, al borrar datos o al cerrar una sesión privada. Los enlaces a fuentes externas y los documentos HTML independientes requieren red. Si el navegador bloquea los trabajadores de servicio, se intenta conservar la cartografía y los exteriores con Cache Storage y se mantiene disponible la navegación en línea.
 

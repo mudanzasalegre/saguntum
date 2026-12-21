@@ -74,7 +74,9 @@ self.addEventListener('fetch',event=>{
  if(request.method!=='GET'||!request.url.startsWith(root)||request.headers.has('range')||request.headers.has('authorization'))return;
  const path=request.url.slice(root.length);
  if(request.mode==='navigate'){
-  const page=path.split('?')[0];
+  // Some engines preserve the fragment on a navigation FetchEvent, even
+  // though it isn't sent over HTTP. A clean /#place/stop has no '?'.
+  const page=path.split(/[?#]/,1)[0];
   if(page===''||page==='index.html'){
    event.respondWith(fetch(request).catch(()=>new Response(shell,{headers:{'Content-Type':'text/html;charset=utf-8'}})));
   }

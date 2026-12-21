@@ -114,6 +114,8 @@ def check():
     if complete:
         for destination in ['horno','pantalan-paseo','grau-vell','castle']:
             visit(destination)
+        # A query string on localhost used to mask a fragment routing bug.
+        page.evaluate("history.replaceState(null,'',location.pathname+location.hash)")
     # Force a new document even for a hash-only route.
     page.wait_for_timeout(1100)
     page.reload(wait_until='domcontentloaded')

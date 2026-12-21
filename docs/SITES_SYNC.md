@@ -2,7 +2,9 @@
 
 ## Archivos locales y detalle de proximidad · 21 de diciembre de 2026
 
-La versión 85 integra la rama de recopilación hasta `32d8f8cd`. Conserva la portada y los enlaces del [Atlas](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas). El navegador guarda los archivos públicos que utiliza. En **Capas → Guardar en este dispositivo** se puede completar la descarga, pausarla, continuarla o liberar espacio. Se recomienda wifi para la descarga completa de unos 265 MB. Las fuentes y enlaces externos siguen necesitando conexión.
+La versión 86 integra la rama de recopilación hasta `32d8f8cd`. Conserva la portada y los enlaces del [Atlas](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas). El navegador guarda los archivos públicos que utiliza. En **Capas → Guardar en este dispositivo** se puede completar la descarga, pausarla, continuarla o liberar espacio. Se recomienda wifi para la descarga completa de unos 265 MB. Las fuentes y enlaces externos siguen necesitando conexión.
+
+La recarga sin conexión admite también los enlaces directos sin parámetros, por ejemplo [la segunda parada de Santa María](https://saguntum-atlas-3d.monmode.chatgpt.site/#santa-maria/santa-maria-plaza-mayor).
 
 La [guía de caché, detalle y comprobaciones](atlas-cache.md) explica qué se conserva, cómo se actualiza y qué sigue dependiendo de la memoria gráfica del dispositivo.
 

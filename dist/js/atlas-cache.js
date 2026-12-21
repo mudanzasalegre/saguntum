@@ -61,7 +61,20 @@ export function warmVisit(region,guide,stopId,nextPlace){
  const names=[...plans,...context];
  names.filter(name=>nextPlace&&name.startsWith(nextPlace+'-')).forEach(data);
  // With an explicit cellular connection keep prefetching to the next stop.
- if(navigator.connection?.type!=='cellular')names.forEach(data);
+ if(navigator.connection?.type!=='cellular'){
+  // A direct link opens its native model, so its exterior may never have
+  // been requested. Keep the return to the regional map available offline.
+  if(region==='sagunto'){
+   add('assets/territory/surface-photo/8_0.webp');
+   for(const id of ['castle','theatre','ayuntamiento','diana',...context.map(n=>n.slice(0,-8))])
+    add('assets/territory/atlas-relief/'+id+'-overview.bin');
+  }
+  if(region==='puerto')for(const name of context){
+   const id=name==='barrio-context'?'barrio-obrero':name.slice(0,-8);
+   add('assets/territory/atlas-relief/'+id+'-overview.bin');
+  }
+  names.forEach(data);
+ }
  later.forEach(add);
  idle();
 }
