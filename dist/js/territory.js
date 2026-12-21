@@ -139,7 +139,7 @@ export async function openSimulator({atlasMode=false}={}){
     for(const [i,s] of (p.guide?.stops||[]).entries())Object.assign(s,project(...s.coordinate),{number:i+1});
   }
   let activeStop=null,cameras={},stopCamera,marjalTableView=false;
-  let entornoViewMedia,entornoViewButton,entornoClean=false,entornoSelectDepth=0;
+  let entornoViewMedia,marjalSceneMedia,entornoViewButton,entornoClean=null,entornoSelectDepth=0;
   const [sag,port,grau]=['plaza-mayor','horno','grau-vell'].map(id=>byId.get(id));
   const zones=[{...sag,name:'Sagunto histórico',short:'Sagunto'},{...port,name:'Puerto de Sagunto',short:'Puerto'},{...grau,name:'Grau Vell',short:'Grau Vell'}].map(p=>({...p,zone:true}));
   const core={x:(sag.x+port.x)/2,z:(sag.z+grau.z)/2,anchors:zones,range:Math.max(6100,Math.hypot(port.x-sag.x,grau.z-sag.z)*.94)};
@@ -492,44 +492,60 @@ export async function openSimulator({atlasMode=false}={}){
     }
     if(id==='places'&&open)$('query').focus();
   }
-  function hideSceneInterface(entorno=false){
+  function hideSceneInterface(context=null){
     panel(null,false);
     document.documentElement.classList.add('sim-clean');
     const show=$('show-ui');show.hidden=false;
-    if(entorno){entornoClean=true;show.dataset.hornoScene='';show.focus({preventScroll:true});}
+    if(context){
+      entornoClean=context;
+      show.dataset[context==='horno'?'hornoScene':'marjalPasarelaScene']='';
+      show.focus({preventScroll:true});
+    }
   }
   function showSceneInterface(){
-    const entorno=entornoClean;entornoClean=false;
+    const context=entornoClean;entornoClean=null;
     document.documentElement.classList.remove('sim-clean');
     const show=$('show-ui');show.hidden=true;
-    if(entorno)delete show.dataset.hornoScene;
-    return entorno;
+    if(context)delete show.dataset[context==='horno'?'hornoScene':'marjalPasarelaScene'];
+    return context;
   }
-  function hasEntornoView(){
-    return !!(entornoViewMedia?.matches&&nav?.mode==='orbit'&&renderer&&!lost&&flags.heritage&&
-      selected?.id==='horno'&&activeStop?.id==='horno-entorno');
+  function entornoViewKind(){
+    if(nav?.mode!=='orbit'||!renderer||lost||!flags.heritage)return null;
+    if(entornoViewMedia?.matches&&selected?.id==='horno'&&activeStop?.id==='horno-entorno')return 'horno';
+    if(marjalSceneMedia?.matches&&selected?.id==='marjal-moros'&&activeStop?.id==='pasarela')return 'pasarela';
+    return null;
   }
   function focusEntornoTarget(){
-    const target=hasEntornoView()&&entornoViewButton?.isConnected?entornoViewButton:
+    const target=entornoViewKind()&&entornoViewButton?.isConnected?entornoViewButton:
       !$('location').hidden&&!$('guide').hidden?$('stop'):$('search-open');
     target.focus({preventScroll:true});
   }
   function syncEntornoView(){
     if(!entornoViewMedia||entornoSelectDepth)return;
-    if(!hasEntornoView()){
-      const restore=entornoClean||!!entornoViewButton&&document.activeElement===entornoViewButton;
-      if(entornoClean)showSceneInterface();
+    const kind=entornoViewKind(),restore=!!entornoClean&&entornoClean!==kind;
+    if(restore)showSceneInterface();
+    if(!kind){
+      const wasFocused=!!entornoViewButton&&document.activeElement===entornoViewButton;
       entornoViewButton?.remove();
-      if(restore)focusEntornoTarget();
+      if(restore||wasFocused)focusEntornoTarget();
       return;
     }
     if(!entornoViewButton){
       const button=document.createElement('button');
-      button.type='button';button.id='sim-horno-scene-view';button.textContent='Ver escena sin paneles';
-      button.onclick=()=>{if(hasEntornoView())hideSceneInterface(true);};
+      button.type='button';button.textContent='Ver escena sin paneles';
+      button.onclick=()=>{const context=entornoViewKind();if(context)hideSceneInterface(context);};
       entornoViewButton=button;
     }
-    if(!entornoViewButton.isConnected)$('frame').before(entornoViewButton);
+    if(kind==='pasarela'){
+      // A third action inside the visit card would cover more of the deck.
+      const tools=$('search-open').parentElement;
+      entornoViewButton.id='sim-marjal-pasarela-scene-view';
+      if(entornoViewButton.parentElement!==tools)tools.append(entornoViewButton);
+    }else{
+      entornoViewButton.id='sim-horno-scene-view';
+      if(entornoViewButton.parentElement!==$('frame').parentElement)$('frame').before(entornoViewButton);
+    }
+    if(restore)focusEntornoTarget();
   }
   $('search-open').onclick=()=>panel('places',$('places').hidden);
   $('settings-open').onclick=()=>panel('settings',$('settings').hidden);
@@ -959,7 +975,9 @@ export async function openSimulator({atlasMode=false}={}){
   $('hide-ui').onclick=()=>hideSceneInterface();
   $('show-ui').onclick=()=>command('escape');
   entornoViewMedia=matchMedia('(max-width:760px), (pointer:coarse)');
+  marjalSceneMedia=matchMedia('(max-width:760px)');
   entornoViewMedia.addEventListener('change',syncEntornoView);
+  marjalSceneMedia.addEventListener('change',syncEntornoView);
   Object.defineProperty(status,'navigation',{get:()=>({...nav.snapshot(),speed:nav.speed,landing:nav.landing,locked:document.pointerLockElement===renderer.domElement})});
   function applyFlags(){
     ground.showBuildings?.(flags.buildings);

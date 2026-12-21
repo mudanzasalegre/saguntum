@@ -140,7 +140,8 @@
 #sim-walk-actions button:active,#sim-walk-actions button[aria-pressed=true]{background:var(--accent);color:#18342d}
 .sim-clean>body>:not(#sim-world):not(#sim-show-ui){visibility:hidden!important}
 .sim-clean #sim-markers,.sim-clean .sim-foot{visibility:hidden!important}
-#sim-horno-scene-view,#sim-show-ui[data-horno-scene]{min-height:44px;padding-inline:9px}
+#sim-horno-scene-view,#sim-show-ui[data-horno-scene],#sim-show-ui[data-marjal-pasarela-scene]{min-height:44px;padding-inline:9px}
+#sim-marjal-pasarela-scene-view{position:absolute;inset:auto;inset-inline-start:0;top:calc(100% + 6px);min-height:44px;padding-inline:9px;white-space:nowrap}
 .sim-locked #sim-instructions{display:none}
 .map-only #sim-north{visibility:hidden}
 @media(min-width:801px) and (pointer:fine){#sim-walk-actions{display:none}}
