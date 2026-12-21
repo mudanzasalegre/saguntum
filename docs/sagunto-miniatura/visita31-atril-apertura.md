@@ -1,0 +1,9 @@
+# Paseo del Pantalán · el atril de la apertura de 2024
+
+Una [vista a pie de la galería de apertura de Levante-EMV, 19.07.2024](https://estaticos-cdn.prensaiberica.es/clip/617cdd64-5883-430a-aaf1-98da49ee1b97_alta-libre-aspect-ratio_default_0.jpg) muestra un atril físico con el plano de color, punto de orientación y código QR. La [ficha de la APV](https://www.valenciaport.com/maqueta-tiflologica-del-nuevo-paseo-maritimo-del-puerto-de-sagunto/) publica foto cenital, leyenda y locución. Son piezas de orientación sobre el paseo actual, distintas de las placas de historia de los descansillos, el mural terrestre, los paneles del mirador y el cargadero modelado de hacia 1984–1987.
+
+La [partida E16XI070 de mediciones del estudio de UPC, p. 76 del PDF](https://upcommons.upc.edu/server/api/core/bitstreams/a0a42619-745d-4c12-90b8-b7d28ccc9df2/content#page=76) menciona una unidad propuesta en aluminio y base 110×80 cm, con capa de relieve y QR. No es una medición de lo instalado. El cenital de APV sitúa a quien mira el esquema por medio de un símbolo; no permite georreferenciar el pie del atril con precisión. La vista a pie no fija dos referencias medidas que registren su huella y orientación. Las placas de enero de 2026 ya citadas en Accesos no sustituyen esa prueba. No se recrea el soporte hasta tener una vista contextual con dos referencias (junta del pavimento y extremo de paño fijo, por ejemplo) o un replanteo de obra y no se recalifica ningún acceso.
+
+En la parada Accesos se incorpora únicamente una nota de lectura, el enlace a la foto atribuida a Levante-EMV y la ficha de la Autoridad Portuaria. No se copia ni modifica la fotografía.
+
+En WebKit emulado se probó Accesos → Pérgolas → Accesos en el Atlas clásico, el progresivo y el Simulador, en plano y en 3D. La foto sigue siendo un enlace externo: se verificó la dirección y su atribución, no la respuesta del medio. No se modificó el modelo, la fase histórica ni el acceso físico al paseo.

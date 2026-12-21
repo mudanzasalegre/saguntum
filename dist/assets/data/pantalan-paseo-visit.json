@@ -353,6 +353,14 @@
             "p-costas-enlace-2025"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "En la apertura ya se fotografió un atril con un plano táctil en color del paseo actual. La Autoridad Portuaria publica su leyenda y una locución. Es distinto de las placas sobre la historia del puerto que acompañan la escalinata.",
+          "sourceIds": [
+            "p-accesible",
+            "p-foto-atril-apertura-2024"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Los muros laterales, el despiece del pavimento y los paneles de memoria industrial.",
@@ -362,7 +370,8 @@
         "p-foto-rampa",
         "p-accesible",
         "p-costas-enlace-2025",
-        "p-foto-placa-acceso-2026"
+        "p-foto-placa-acceso-2026",
+        "p-foto-atril-apertura-2024"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -439,6 +448,11 @@
             "label": "Tres gradas de hormigón frente a la playa",
             "url": "https://www.fhecor.com/multimedia/proyectos/images/000000011000/VALENCIA_Puerto-de-Sagunto_Paseo-maritimo-15-scaled%20copia_11311.jpg",
             "note": "FHECOR / Montalbán y Rodríguez · obra terminada. Graderío hacia la playa, distinto de la rampa al 4 % y de la escalera de escollera."
+          },
+          {
+            "label": "El atril del plano táctil durante la apertura",
+            "url": "https://estaticos-cdn.prensaiberica.es/clip/617cdd64-5883-430a-aaf1-98da49ee1b97_alta-libre-aspect-ratio_default_0.jpg",
+            "note": "Levante-EMV · galería del 19.07.2024. El atril presenta el plano en color y el punto de orientación; la foto no permite registrar su huella o su orientación exactas."
           }
         ]
       }
@@ -1738,6 +1752,17 @@
       "locator": "Publicación de noviembre de 2025, fotos 1, 4 y 9. Cilindro, zócalo ancho y collar del fuste.",
       "year": 2025,
       "note": "No documenta la altura exacta ni el replanteo de cada farola."
+    },
+    {
+      "id": "p-foto-atril-apertura-2024",
+      "title": "El atril con el plano del nuevo Paseo del Pantalán",
+      "author": "Levante-EMV · galería de apertura",
+      "url": "https://estaticos-cdn.prensaiberica.es/clip/617cdd64-5883-430a-aaf1-98da49ee1b97_alta-libre-aspect-ratio_default_0.jpg",
+      "type": "fotografía de apertura",
+      "locator": "Galería del 19.07.2024, vista de cerca del atril con plano y código QR.",
+      "year": 2024,
+      "note": "Acredita la pieza en el paseo construido en la fecha de apertura, no una cota ni la vigencia de un itinerario.",
+      "accessed": "2026-12-21"
     }
   ],
   "timeline": [
