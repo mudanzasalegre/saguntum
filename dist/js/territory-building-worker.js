@@ -16,6 +16,7 @@ import {cristReiFront,emitCristReiFront} from './sagunto-crist-rei-fronts.js';
 import {santaAnnaTerritoryFront,emitSantaAnnaFront} from './sagunto-santa-anna.js';
 import {majorFront,emitMajorFront} from './sagunto-major-elevations.js';
 import {BufferAttribute,BufferGeometry,Color} from '../assets/vendor/three.core.js';
+import {emitMarjalOasi,isMarjalOasi,MARJAL_OASI_RENDER} from './territory-marjal-oasi.js';
 import {terrainSampler,insideRing} from './territory-coordinates.js';
 import {buildingStyle,baysOn,edgeSeed} from './territory-building-style.js';
 import {aerialGeometry} from './territory-building-aerial.js';
@@ -96,6 +97,7 @@ function build(buildings,overview,profiles,fine=false){
     const platform=saguntoB4Exterior(b.id);
     const wall=new Color(platform?.wall||style.finish),recess=wall.clone().multiplyScalar(.62),lid=new Color(platform?.roof||b.roofColor||roofPalette[style.seed%4]);
     const begin=indices.length;
+    const oasi=!overview&&isMarjalOasi(b,rings,fabric),firstVertex=positions.length/3;
     const pitched=!plane&&localRoof===null&&documentedRoof===undefined&&rings.length===1&&ridge(outer,b,lid);
     const observedProfile=palmera?.profile??(!plane&&localRoof===null&&documentedRoof===undefined?fabric?.[3]:null);
     const eaves=palmera||terrace?stockRoof:!observedProfile&&pitched?roof-pitched.rise:roof,outerEdges=[],edgeKinds=[];
@@ -338,8 +340,17 @@ function build(buildings,overview,profiles,fine=false){
         }
       }
     }
+    if(oasi){
+      // Keep stock envelope/edges for region indexing and collision; replace its
+      // exact contiguous render buffers before emitting the unchanged metadata.
+      indices.length=begin;positions.length=colors.length=firstVertex*3;
+      uv.length=firstVertex*2;metrics.length=surfaces.length=firstVertex*4;
+      emitMarjalOasi(outer,heightAt,(points,surface,tone)=>face(
+        points.map(([x,,z])=>[x,z]),points.map(p=>p[1]),surface,new Color(tone),-3));
+    }
     rows.push({id:b.id,rings,usage:b.usage,year:fabric?.[4],floor,roof,eaves,style:style.family,storey:style.storey,
       spacing:style.spacing,seed:style.seed,outerEdges,edgeKinds,outerHeights:outer.map(cover.at),outerGround:outer.map(p=>heightAt(...p)),
+      ...(oasi?{visualFacadeVariant:MARJAL_OASI_RENDER}:{}),
       bounds:[minX,minZ,maxX,maxZ],x,z,start:begin,end:indices.length,sector:b.sector});
   }
   return {position:new Float32Array(positions),color:new Float32Array(colors),uv:new Float32Array(uv),

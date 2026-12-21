@@ -8,6 +8,11 @@ import {beginAerialLayers} from './territory-aerial-queue.js';
 import {selectSectors} from './territory-stream-policy.js';
 import {facadeChunks,planChunks,detailLimits,detailBytes} from './territory-local-detail.js';
 
+// Mirror the worker's exact Oasi marker. Tested in parity without importing
+// the worker mesh helper into the initial 2D module graph.
+export function hasMarjalOasiRender(row){
+ return row.id==='osm-1134646166'&&row.usage==='roof'&&row.visualFacadeVariant==='marjal-oasi-pavilion';
+}
 export const distanceTo=(x,z,[l,t,r,b])=>Math.hypot(Math.max(l-x,0,x-r),Math.max(t-z,0,z-b));
 export class SectorStream {
   constructor(index,load,drop,limit=3){
@@ -245,7 +250,8 @@ export function createBuildings({scene,world,grids,heritage,photography}) {
       updateDetail(x,z,alt,budget,view,hint);
       for(const v of overview)mask(v,true);
       for(const v of stream.live.values()){mask(v);if(!v.mesh.visible){v.mesh.visible=true;shadowRevision++;}}
-      facades(x,z,alt,budget,stream.live,r=>!heritage.isReplaced(r.id,r.x,r.z,r.rings),maskStamp,view);
+      facades(x,z,alt,budget,stream.live,
+        r=>!hasMarjalOasiRender(r)&&!heritage.isReplaced(r.id,r.x,r.z,r.rings),maskStamp,view);
     },
     safeToWalk(x,z,radius=.32){
       return !nearCell(sectorGrid,x,z,radius,sector=>{
