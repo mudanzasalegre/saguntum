@@ -1,0 +1,2676 @@
+{
+  "baseConjunta": "a32cf81763dd65ea04e6a578f09cebc6d8fd0c9f",
+  "canopyPayloadSHA256": "488c981ef21204db782036cf7f63caf85eb21b41d92fcc3a3951bb426ae2f7ac",
+  "cambioDist": [
+    "assets/territory/canopy/clearance.bin:46671 33→0"
+  ],
+  "alcance": "WebKit emulado; no Safari físico, WebGPU ni medición de rendimiento.",
+  "comparacionesDirigidas": {
+    "atlas-portrait-authored-equivalent": {
+      "native": {
+        "modes": [
+          "crown+trunk",
+          "crown+trunk"
+        ],
+        "base": {
+          "n": 12,
+          "x": 4638.149396766701,
+          "z": 5349.713797222917,
+          "range": 40.95907871303109,
+          "budget": 0,
+          "crownReady": true,
+          "dirty": 3,
+          "action": "rebuild",
+          "prior": 11,
+          "dRange": 192.5277546942348,
+          "dXZ": 38.559856832957074,
+          "rangeGate": 8,
+          "xzGate": 12,
+          "nearRadius": 25,
+          "selectedNear": [
+            true,
+            true
+          ],
+          "distances": [
+            13.229745016777906,
+            23.21820602507894
+          ],
+          "count": 2
+        },
+        "candidate": {
+          "n": 13,
+          "x": 4638.537023900805,
+          "z": 5348.6196738911285,
+          "range": 37.296930049388784,
+          "budget": 0,
+          "crownReady": true,
+          "dirty": 3,
+          "action": "rebuild",
+          "prior": 12,
+          "dRange": 658.1429262999692,
+          "dXZ": 107.90381315994175,
+          "rangeGate": 8,
+          "xzGate": 12,
+          "nearRadius": 25,
+          "selectedNear": [
+            false,
+            true
+          ],
+          "distances": [
+            12.163959626624198,
+            23.712607882738762
+          ],
+          "count": 1
+        }
+      },
+      "matched-150": {
+        "modes": [
+          "far",
+          "far"
+        ],
+        "base": {
+          "n": 19,
+          "x": 4638.149396766701,
+          "z": 5349.713797222917,
+          "range": 150.00000000000014,
+          "budget": 0,
+          "crownReady": true,
+          "dirty": 3,
+          "action": "rebuild",
+          "prior": 12,
+          "dRange": 109.04092128696905,
+          "dXZ": 0,
+          "rangeGate": 18.000000000000018,
+          "xzGate": 95,
+          "nearRadius": 25,
+          "selectedNear": [
+            false,
+            false
+          ],
+          "distances": [
+            13.229745016777906,
+            23.21820602507894
+          ],
+          "count": 0
+        },
+        "candidate": {
+          "n": 20,
+          "x": 4638.149396766701,
+          "z": 5349.713797222917,
+          "range": 150.00000000000014,
+          "budget": 0,
+          "crownReady": true,
+          "dirty": 3,
+          "action": "rebuild",
+          "prior": 13,
+          "dRange": 112.70306995061136,
+          "dXZ": 1.160758657196586,
+          "rangeGate": 18.000000000000018,
+          "xzGate": 95,
+          "nearRadius": 25,
+          "selectedNear": [
+            false,
+            false
+          ],
+          "distances": [
+            13.229745016777906,
+            23.21820602507894
+          ],
+          "count": 0
+        }
+      },
+      "matched-80": {
+        "modes": [
+          "crown+trunk",
+          "crown+trunk"
+        ],
+        "base": {
+          "n": 21,
+          "x": 4638.149396766701,
+          "z": 5349.713797222917,
+          "range": 80.00000000000001,
+          "budget": 0,
+          "crownReady": true,
+          "dirty": 3,
+          "action": "rebuild",
+          "prior": 19,
+          "dRange": 70.00000000000013,
+          "dXZ": 0,
+          "rangeGate": 9.600000000000001,
+          "xzGate": 12,
+          "nearRadius": 25,
+          "selectedNear": [
+            true,
+            true
+          ],
+          "distances": [
+            13.229745016777906,
+            23.21820602507894
+          ],
+          "count": 2
+        },
+        "candidate": {
+          "n": 22,
+          "x": 4638.149396766701,
+          "z": 5349.713797222917,
+          "range": 80.00000000000001,
+          "budget": 0,
+          "crownReady": true,
+          "dirty": 3,
+          "action": "rebuild",
+          "prior": 20,
+          "dRange": 70.00000000000013,
+          "dXZ": 0,
+          "rangeGate": 9.600000000000001,
+          "xzGate": 12,
+          "nearRadius": 25,
+          "selectedNear": [
+            false,
+            true
+          ],
+          "distances": [
+            13.229745016777906,
+            23.21820602507894
+          ],
+          "count": 1
+        }
+      },
+      "matched-authored": {
+        "modes": [
+          "crown+trunk",
+          "crown+trunk"
+        ],
+        "base": {
+          "n": 23,
+          "x": 4638.149396766701,
+          "z": 5349.713797222917,
+          "range": 40.95907871303109,
+          "budget": 0,
+          "crownReady": true,
+          "dirty": 3,
+          "action": "rebuild",
+          "prior": 21,
+          "dRange": 39.040921286968924,
+          "dXZ": 0,
+          "rangeGate": 8,
+          "xzGate": 12,
+          "nearRadius": 25,
+          "selectedNear": [
+            true,
+            true
+          ],
+          "distances": [
+            13.229745016777906,
+            23.21820602507894
+          ],
+          "count": 2
+        },
+        "candidate": {
+          "n": 24,
+          "x": 4638.149396766701,
+          "z": 5349.713797222917,
+          "range": 40.95907871303109,
+          "budget": 0,
+          "crownReady": true,
+          "dirty": 3,
+          "action": "rebuild",
+          "prior": 22,
+          "dRange": 39.040921286968924,
+          "dXZ": 0,
+          "rangeGate": 8,
+          "xzGate": 12,
+          "nearRadius": 25,
+          "selectedNear": [
+            false,
+            true
+          ],
+          "distances": [
+            13.229745016777906,
+            23.21820602507894
+          ],
+          "count": 1
+        }
+      },
+      "raster": {
+        "changedPx": 19434,
+        "stairProbes": [
+          {
+            "step": 1,
+            "lateral": 0.59,
+            "px": [
+              153,
+              433
+            ],
+            "changed5x5": 0
+          },
+          {
+            "step": 1,
+            "lateral": 0.86,
+            "px": [
+              146,
+              434
+            ],
+            "changed5x5": 2
+          },
+          {
+            "step": 1,
+            "lateral": 1.13,
+            "px": [
+              138,
+              435
+            ],
+            "changed5x5": 3
+          },
+          {
+            "step": 2,
+            "lateral": 0.59,
+            "px": [
+              156,
+              441
+            ],
+            "changed5x5": 0
+          },
+          {
+            "step": 2,
+            "lateral": 0.86,
+            "px": [
+              148,
+              442
+            ],
+            "changed5x5": 7
+          },
+          {
+            "step": 2,
+            "lateral": 1.13,
+            "px": [
+              141,
+              443
+            ],
+            "changed5x5": 24
+          },
+          {
+            "step": 3,
+            "lateral": 0.59,
+            "px": [
+              159,
+              449
+            ],
+            "changed5x5": 5
+          },
+          {
+            "step": 3,
+            "lateral": 0.86,
+            "px": [
+              151,
+              450
+            ],
+            "changed5x5": 4
+          },
+          {
+            "step": 3,
+            "lateral": 1.13,
+            "px": [
+              143,
+              451
+            ],
+            "changed5x5": 25
+          },
+          {
+            "step": 4,
+            "lateral": 0.59,
+            "px": [
+              161,
+              457
+            ],
+            "changed5x5": 25
+          },
+          {
+            "step": 4,
+            "lateral": 0.86,
+            "px": [
+              153,
+              458
+            ],
+            "changed5x5": 9
+          },
+          {
+            "step": 4,
+            "lateral": 1.13,
+            "px": [
+              146,
+              459
+            ],
+            "changed5x5": 16
+          },
+          {
+            "step": 5,
+            "lateral": 0.59,
+            "px": [
+              164,
+              465
+            ],
+            "changed5x5": 25
+          },
+          {
+            "step": 5,
+            "lateral": 0.86,
+            "px": [
+              156,
+              466
+            ],
+            "changed5x5": 21
+          },
+          {
+            "step": 5,
+            "lateral": 1.13,
+            "px": [
+              148,
+              467
+            ],
+            "changed5x5": 17
+          },
+          {
+            "step": 6,
+            "lateral": 0.59,
+            "px": [
+              166,
+              473
+            ],
+            "changed5x5": 2
+          },
+          {
+            "step": 6,
+            "lateral": 0.86,
+            "px": [
+              159,
+              474
+            ],
+            "changed5x5": 8
+          },
+          {
+            "step": 6,
+            "lateral": 1.13,
+            "px": [
+              151,
+              475
+            ],
+            "changed5x5": 7
+          },
+          {
+            "step": 7,
+            "lateral": 0.59,
+            "px": [
+              169,
+              481
+            ],
+            "changed5x5": 25
+          },
+          {
+            "step": 7,
+            "lateral": 0.86,
+            "px": [
+              161,
+              482
+            ],
+            "changed5x5": 13
+          },
+          {
+            "step": 7,
+            "lateral": 1.13,
+            "px": [
+              153,
+              483
+            ],
+            "changed5x5": 4
+          }
+        ]
+      }
+    },
+    "atlas-wide-A-B-report": {
+      "native": {
+        "totalDifferentPx": 152881,
+        "samples": {},
+        "stairProbes": {
+          "(1, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(1, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(1, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(5, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(5, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(5, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 0.86)": {
+            "deltaIn5x5": 6,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 1.13)": {
+            "deltaIn5x5": 2,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          }
+        }
+      },
+      "r80": {
+        "totalDifferentPx": 4040,
+        "samples": {},
+        "stairProbes": {
+          "(1, 0.59)": {
+            "deltaIn5x5": 4,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(1, 0.86)": {
+            "deltaIn5x5": 3,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(1, 1.13)": {
+            "deltaIn5x5": 2,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 0.59)": {
+            "deltaIn5x5": 4,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 0.86)": {
+            "deltaIn5x5": 21,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 1.13)": {
+            "deltaIn5x5": 10,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 0.59)": {
+            "deltaIn5x5": 12,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 0.86)": {
+            "deltaIn5x5": 15,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 1.13)": {
+            "deltaIn5x5": 16,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 0.59)": {
+            "deltaIn5x5": 12,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 0.86)": {
+            "deltaIn5x5": 1,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 1.13)": {
+            "deltaIn5x5": 4,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(5, 0.59)": {
+            "deltaIn5x5": 6,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(5, 0.86)": {
+            "deltaIn5x5": 4,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(5, 1.13)": {
+            "deltaIn5x5": 2,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 0.59)": {
+            "deltaIn5x5": 12,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 0.86)": {
+            "deltaIn5x5": 2,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 1.13)": {
+            "deltaIn5x5": 7,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 0.59)": {
+            "deltaIn5x5": 10,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 0.86)": {
+            "deltaIn5x5": 15,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 1.13)": {
+            "deltaIn5x5": 14,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          }
+        }
+      },
+      "r150": {
+        "totalDifferentPx": 799,
+        "samples": {},
+        "stairProbes": {
+          "(1, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(1, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(1, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 0.59)": {
+            "deltaIn5x5": 2,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 0.86)": {
+            "deltaIn5x5": 5,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 1.13)": {
+            "deltaIn5x5": 2,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 0.59)": {
+            "deltaIn5x5": 17,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 0.86)": {
+            "deltaIn5x5": 12,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 1.13)": {
+            "deltaIn5x5": 6,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 0.59)": {
+            "deltaIn5x5": 16,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 0.86)": {
+            "deltaIn5x5": 14,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 1.13)": {
+            "deltaIn5x5": 8,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(5, 0.59)": {
+            "deltaIn5x5": 9,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(5, 0.86)": {
+            "deltaIn5x5": 8,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(5, 1.13)": {
+            "deltaIn5x5": 10,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 0.59)": {
+            "deltaIn5x5": 14,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 0.86)": {
+            "deltaIn5x5": 12,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 1.13)": {
+            "deltaIn5x5": 18,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 0.59)": {
+            "deltaIn5x5": 10,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 0.86)": {
+            "deltaIn5x5": 16,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 1.13)": {
+            "deltaIn5x5": 19,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          }
+        }
+      },
+      "return": {
+        "totalDifferentPx": 152881,
+        "samples": {},
+        "stairProbes": {
+          "(1, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(1, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(1, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(5, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(5, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(5, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 0.86)": {
+            "deltaIn5x5": 6,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 1.13)": {
+            "deltaIn5x5": 2,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          }
+        }
+      },
+      "differentCachePhases": []
+    },
+    "sim-wide-A-B-report": {
+      "native": {
+        "totalDifferentPx": 152881,
+        "samples": {},
+        "stairProbes": {
+          "(1, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(1, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(1, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(5, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(5, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(5, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 0.86)": {
+            "deltaIn5x5": 6,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 1.13)": {
+            "deltaIn5x5": 2,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          }
+        }
+      },
+      "r80": {
+        "totalDifferentPx": 4040,
+        "samples": {},
+        "stairProbes": {
+          "(1, 0.59)": {
+            "deltaIn5x5": 4,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(1, 0.86)": {
+            "deltaIn5x5": 3,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(1, 1.13)": {
+            "deltaIn5x5": 2,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 0.59)": {
+            "deltaIn5x5": 4,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 0.86)": {
+            "deltaIn5x5": 21,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 1.13)": {
+            "deltaIn5x5": 10,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 0.59)": {
+            "deltaIn5x5": 12,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 0.86)": {
+            "deltaIn5x5": 15,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 1.13)": {
+            "deltaIn5x5": 16,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 0.59)": {
+            "deltaIn5x5": 12,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 0.86)": {
+            "deltaIn5x5": 1,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 1.13)": {
+            "deltaIn5x5": 4,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(5, 0.59)": {
+            "deltaIn5x5": 6,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(5, 0.86)": {
+            "deltaIn5x5": 4,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(5, 1.13)": {
+            "deltaIn5x5": 2,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 0.59)": {
+            "deltaIn5x5": 12,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 0.86)": {
+            "deltaIn5x5": 2,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 1.13)": {
+            "deltaIn5x5": 7,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 0.59)": {
+            "deltaIn5x5": 10,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 0.86)": {
+            "deltaIn5x5": 15,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 1.13)": {
+            "deltaIn5x5": 14,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          }
+        }
+      },
+      "r150": {
+        "totalDifferentPx": 799,
+        "samples": {},
+        "stairProbes": {
+          "(1, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(1, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(1, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 0.59)": {
+            "deltaIn5x5": 2,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 0.86)": {
+            "deltaIn5x5": 5,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 1.13)": {
+            "deltaIn5x5": 2,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 0.59)": {
+            "deltaIn5x5": 17,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 0.86)": {
+            "deltaIn5x5": 12,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 1.13)": {
+            "deltaIn5x5": 6,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 0.59)": {
+            "deltaIn5x5": 16,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 0.86)": {
+            "deltaIn5x5": 14,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 1.13)": {
+            "deltaIn5x5": 8,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(5, 0.59)": {
+            "deltaIn5x5": 9,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(5, 0.86)": {
+            "deltaIn5x5": 8,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(5, 1.13)": {
+            "deltaIn5x5": 10,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 0.59)": {
+            "deltaIn5x5": 14,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 0.86)": {
+            "deltaIn5x5": 12,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 1.13)": {
+            "deltaIn5x5": 18,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 0.59)": {
+            "deltaIn5x5": 10,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 0.86)": {
+            "deltaIn5x5": 16,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 1.13)": {
+            "deltaIn5x5": 19,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          }
+        }
+      },
+      "return": {
+        "totalDifferentPx": 152881,
+        "samples": {},
+        "stairProbes": {
+          "(1, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(1, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(1, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(5, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(5, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(5, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 0.86)": {
+            "deltaIn5x5": 6,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 1.13)": {
+            "deltaIn5x5": 2,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          }
+        }
+      },
+      "differentCachePhases": []
+    },
+    "sim-portrait-A-B-report": {
+      "native": {
+        "totalDifferentPx": 19469,
+        "samples": {},
+        "stairProbes": {
+          "(1, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(1, 0.86)": {
+            "deltaIn5x5": 2,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(1, 1.13)": {
+            "deltaIn5x5": 3,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 0.86)": {
+            "deltaIn5x5": 7,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 1.13)": {
+            "deltaIn5x5": 24,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(3, 0.59)": {
+            "deltaIn5x5": 5,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 0.86)": {
+            "deltaIn5x5": 4,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 1.13)": {
+            "deltaIn5x5": 25,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(4, 0.59)": {
+            "deltaIn5x5": 25,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(4, 0.86)": {
+            "deltaIn5x5": 9,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 1.13)": {
+            "deltaIn5x5": 16,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(5, 0.59)": {
+            "deltaIn5x5": 25,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(5, 0.86)": {
+            "deltaIn5x5": 21,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(5, 1.13)": {
+            "deltaIn5x5": 17,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 0.59)": {
+            "deltaIn5x5": 2,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(6, 0.86)": {
+            "deltaIn5x5": 8,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 1.13)": {
+            "deltaIn5x5": 7,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(7, 0.59)": {
+            "deltaIn5x5": 25,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(7, 0.86)": {
+            "deltaIn5x5": 13,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 1.13)": {
+            "deltaIn5x5": 4,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          }
+        }
+      },
+      "r80": {
+        "totalDifferentPx": 3755,
+        "samples": {},
+        "stairProbes": {
+          "(1, 0.59)": {
+            "deltaIn5x5": 5,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(1, 0.86)": {
+            "deltaIn5x5": 8,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(1, 1.13)": {
+            "deltaIn5x5": 3,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 0.59)": {
+            "deltaIn5x5": 7,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 0.86)": {
+            "deltaIn5x5": 25,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 1.13)": {
+            "deltaIn5x5": 14,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(3, 0.59)": {
+            "deltaIn5x5": 15,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 0.86)": {
+            "deltaIn5x5": 18,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 1.13)": {
+            "deltaIn5x5": 20,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(4, 0.59)": {
+            "deltaIn5x5": 17,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(4, 0.86)": {
+            "deltaIn5x5": 5,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 1.13)": {
+            "deltaIn5x5": 10,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(5, 0.59)": {
+            "deltaIn5x5": 9,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(5, 0.86)": {
+            "deltaIn5x5": 8,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(5, 1.13)": {
+            "deltaIn5x5": 10,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 0.59)": {
+            "deltaIn5x5": 14,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(6, 0.86)": {
+            "deltaIn5x5": 8,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 1.13)": {
+            "deltaIn5x5": 13,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(7, 0.59)": {
+            "deltaIn5x5": 16,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(7, 0.86)": {
+            "deltaIn5x5": 22,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 1.13)": {
+            "deltaIn5x5": 24,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          }
+        }
+      },
+      "r150": {
+        "totalDifferentPx": 1159,
+        "samples": {},
+        "stairProbes": {
+          "(1, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(1, 0.86)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(1, 1.13)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 0.59)": {
+            "deltaIn5x5": 8,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 0.86)": {
+            "deltaIn5x5": 7,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 1.13)": {
+            "deltaIn5x5": 6,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(3, 0.59)": {
+            "deltaIn5x5": 18,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 0.86)": {
+            "deltaIn5x5": 15,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 1.13)": {
+            "deltaIn5x5": 9,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(4, 0.59)": {
+            "deltaIn5x5": 18,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(4, 0.86)": {
+            "deltaIn5x5": 14,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 1.13)": {
+            "deltaIn5x5": 11,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(5, 0.59)": {
+            "deltaIn5x5": 15,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(5, 0.86)": {
+            "deltaIn5x5": 14,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(5, 1.13)": {
+            "deltaIn5x5": 16,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 0.59)": {
+            "deltaIn5x5": 19,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(6, 0.86)": {
+            "deltaIn5x5": 15,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 1.13)": {
+            "deltaIn5x5": 17,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(7, 0.59)": {
+            "deltaIn5x5": 20,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(7, 0.86)": {
+            "deltaIn5x5": 19,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 1.13)": {
+            "deltaIn5x5": 19,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          }
+        }
+      },
+      "return": {
+        "totalDifferentPx": 19433,
+        "samples": {},
+        "stairProbes": {
+          "(1, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(1, 0.86)": {
+            "deltaIn5x5": 2,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(1, 1.13)": {
+            "deltaIn5x5": 3,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 0.59)": {
+            "deltaIn5x5": 0,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 0.86)": {
+            "deltaIn5x5": 7,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(2, 1.13)": {
+            "deltaIn5x5": 24,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(3, 0.59)": {
+            "deltaIn5x5": 5,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 0.86)": {
+            "deltaIn5x5": 4,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(3, 1.13)": {
+            "deltaIn5x5": 25,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(4, 0.59)": {
+            "deltaIn5x5": 25,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(4, 0.86)": {
+            "deltaIn5x5": 9,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(4, 1.13)": {
+            "deltaIn5x5": 16,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(5, 0.59)": {
+            "deltaIn5x5": 25,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(5, 0.86)": {
+            "deltaIn5x5": 21,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(5, 1.13)": {
+            "deltaIn5x5": 17,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 0.59)": {
+            "deltaIn5x5": 2,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(6, 0.86)": {
+            "deltaIn5x5": 8,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(6, 1.13)": {
+            "deltaIn5x5": 7,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(7, 0.59)": {
+            "deltaIn5x5": 25,
+            "cpuAlphaPrior": true,
+            "coveredByPanel": false
+          },
+          "(7, 0.86)": {
+            "deltaIn5x5": 13,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          },
+          "(7, 1.13)": {
+            "deltaIn5x5": 4,
+            "cpuAlphaPrior": false,
+            "coveredByPanel": false
+          }
+        }
+      }
+    }
+  },
+  "navegacionReal": {
+    "atlas-portrait-base": {
+      "native": {
+        "hash": "#marjal-moros/era",
+        "range": 40.95907871303109,
+        "physical": 23,
+        "targetDraws": [
+          true,
+          true
+        ],
+        "neighborDraws": [
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      },
+      "r80": {
+        "hash": "#marjal-moros/era",
+        "range": 80.00000000000001,
+        "physical": 23,
+        "targetDraws": [
+          true,
+          true
+        ],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      },
+      "r150": {
+        "hash": "#marjal-moros/era",
+        "range": 150.00000000000014,
+        "physical": 23,
+        "targetDraws": [
+          true
+        ],
+        "neighborDraws": [
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      },
+      "back80": {
+        "hash": "#marjal-moros/era",
+        "range": 80.00000000000001,
+        "physical": 23,
+        "targetDraws": [
+          true,
+          true
+        ],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      },
+      "return": {
+        "hash": "#marjal-moros/era",
+        "range": 40.95907871303178,
+        "physical": 23,
+        "targetDraws": [
+          true,
+          true
+        ],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      }
+    },
+    "atlas-portrait-candidate": {
+      "native": {
+        "hash": "#marjal-moros/era",
+        "range": 40.95907871303109,
+        "physical": 23,
+        "targetDraws": [],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      },
+      "r80": {
+        "hash": "#marjal-moros/era",
+        "range": 80.00000000000001,
+        "physical": 23,
+        "targetDraws": [],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      },
+      "r150": {
+        "hash": "#marjal-moros/era",
+        "range": 150.00000000000014,
+        "physical": 23,
+        "targetDraws": [],
+        "neighborDraws": [
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      },
+      "back80": {
+        "hash": "#marjal-moros/era",
+        "range": 80.00000000000001,
+        "physical": 23,
+        "targetDraws": [],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      },
+      "return": {
+        "hash": "#marjal-moros/era",
+        "range": 40.95907871303178,
+        "physical": 23,
+        "targetDraws": [],
+        "neighborDraws": [
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      }
+    },
+    "atlas-wide-base": {
+      "native": {
+        "hash": "#marjal-moros/era",
+        "range": 18.926591399224762,
+        "physical": 23,
+        "targetDraws": [
+          true,
+          true
+        ],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      },
+      "r80": {
+        "hash": "#marjal-moros/era",
+        "range": 80.00000000000006,
+        "physical": 23,
+        "targetDraws": [
+          true,
+          true
+        ],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      },
+      "r150": {
+        "hash": "#marjal-moros/era",
+        "range": 150.0000000000004,
+        "physical": 23,
+        "targetDraws": [
+          true
+        ],
+        "neighborDraws": [
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      },
+      "back80": {
+        "hash": "#marjal-moros/era",
+        "range": 80.00000000000006,
+        "physical": 23,
+        "targetDraws": [
+          true,
+          true
+        ],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      },
+      "return": {
+        "hash": "#marjal-moros/era",
+        "range": 18.926591399224748,
+        "physical": 23,
+        "targetDraws": [
+          true,
+          true
+        ],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      }
+    },
+    "atlas-wide-candidate": {
+      "native": {
+        "hash": "#marjal-moros/era",
+        "range": 18.926591399224762,
+        "physical": 23,
+        "targetDraws": [],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      },
+      "r80": {
+        "hash": "#marjal-moros/era",
+        "range": 80.00000000000006,
+        "physical": 23,
+        "targetDraws": [],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      },
+      "r150": {
+        "hash": "#marjal-moros/era",
+        "range": 150.0000000000004,
+        "physical": 23,
+        "targetDraws": [],
+        "neighborDraws": [
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      },
+      "back80": {
+        "hash": "#marjal-moros/era",
+        "range": 80.00000000000006,
+        "physical": 23,
+        "targetDraws": [],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      },
+      "return": {
+        "hash": "#marjal-moros/era",
+        "range": 18.926591399224748,
+        "physical": 23,
+        "targetDraws": [],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      }
+    },
+    "sim-wide-base": {
+      "native": {
+        "hash": "#simulador/marjal-moros/era",
+        "range": 18.926591399224762,
+        "physical": 23,
+        "targetDraws": [
+          true,
+          true
+        ],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      },
+      "r80": {
+        "hash": "#simulador/marjal-moros/era",
+        "range": 80.00000000000006,
+        "physical": 23,
+        "targetDraws": [
+          true,
+          true
+        ],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      },
+      "r150": {
+        "hash": "#simulador/marjal-moros/era",
+        "range": 150.0000000000004,
+        "physical": 23,
+        "targetDraws": [
+          true
+        ],
+        "neighborDraws": [
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      },
+      "back80": {
+        "hash": "#simulador/marjal-moros/era",
+        "range": 80.00000000000006,
+        "physical": 23,
+        "targetDraws": [
+          true,
+          true
+        ],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      },
+      "return": {
+        "hash": "#simulador/marjal-moros/era",
+        "range": 18.926591399224748,
+        "physical": 23,
+        "targetDraws": [
+          true,
+          true
+        ],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      }
+    },
+    "sim-wide-candidate": {
+      "native": {
+        "hash": "#simulador/marjal-moros/era",
+        "range": 18.926591399224762,
+        "physical": 23,
+        "targetDraws": [],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      },
+      "r80": {
+        "hash": "#simulador/marjal-moros/era",
+        "range": 80.00000000000006,
+        "physical": 23,
+        "targetDraws": [],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      },
+      "r150": {
+        "hash": "#simulador/marjal-moros/era",
+        "range": 150.0000000000004,
+        "physical": 23,
+        "targetDraws": [],
+        "neighborDraws": [
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      },
+      "back80": {
+        "hash": "#simulador/marjal-moros/era",
+        "range": 80.00000000000006,
+        "physical": 23,
+        "targetDraws": [],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      },
+      "return": {
+        "hash": "#simulador/marjal-moros/era",
+        "range": 18.926591399224748,
+        "physical": 23,
+        "targetDraws": [],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": {
+          "atlas-marjal-1_1.webp": "1d678aff4dd2ffe56632d5f055107040d7e6a76f9dca5b4e391f28370d4cccc3",
+          "atlas-marjal-1_2.webp": "3edfc310df5f38ec760b8b06ef61b401e6307f8e4f52f3c379a89e4fe519aacb",
+          "atlas-marjal-2_1.webp": "336bfaa386af1bd779252f7ad2287918d4a88c51dcb8a18d839a296ccb9356cd",
+          "atlas-marjal-2_2.webp": "3c446e5ede83a78f2c007a38532ee525eab17c11aa7e68473a8fcff436a6277f"
+        }
+      }
+    },
+    "sim-portrait-base": {
+      "native": {
+        "hash": "#simulador/marjal-moros/era",
+        "range": 40.95907871303109,
+        "physical": 23,
+        "targetDraws": [
+          true,
+          true
+        ],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": null
+      },
+      "r80": {
+        "hash": "#simulador/marjal-moros/era",
+        "range": 80.00000000000001,
+        "physical": 23,
+        "targetDraws": [
+          true,
+          true
+        ],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": null
+      },
+      "r150": {
+        "hash": "#simulador/marjal-moros/era",
+        "range": 150.00000000000014,
+        "physical": 23,
+        "targetDraws": [
+          true
+        ],
+        "neighborDraws": [
+          true
+        ],
+        "paintedTileHashes": null
+      },
+      "back80": {
+        "hash": "#simulador/marjal-moros/era",
+        "range": 80.00000000000001,
+        "physical": 23,
+        "targetDraws": [
+          true,
+          true
+        ],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": null
+      },
+      "return": {
+        "hash": "#simulador/marjal-moros/era",
+        "range": 40.95907871303178,
+        "physical": 23,
+        "targetDraws": [
+          true,
+          true
+        ],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": null
+      }
+    },
+    "sim-portrait-candidate": {
+      "native": {
+        "hash": "#simulador/marjal-moros/era",
+        "range": 40.95907871303109,
+        "physical": 23,
+        "targetDraws": [],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": null
+      },
+      "r80": {
+        "hash": "#simulador/marjal-moros/era",
+        "range": 80.00000000000001,
+        "physical": 23,
+        "targetDraws": [],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": null
+      },
+      "r150": {
+        "hash": "#simulador/marjal-moros/era",
+        "range": 150.00000000000014,
+        "physical": 23,
+        "targetDraws": [],
+        "neighborDraws": [
+          true
+        ],
+        "paintedTileHashes": null
+      },
+      "back80": {
+        "hash": "#simulador/marjal-moros/era",
+        "range": 80.00000000000001,
+        "physical": 23,
+        "targetDraws": [],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": null
+      },
+      "return": {
+        "hash": "#simulador/marjal-moros/era",
+        "range": 40.95907871303178,
+        "physical": 23,
+        "targetDraws": [],
+        "neighborDraws": [
+          true,
+          true
+        ],
+        "paintedTileHashes": null
+      }
+    }
+  },
+  "casosConjuntos": {
+    "sim-webgl2-last": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 1060709,
+          "eraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "webgl2",
+          "triangles": 1157154
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "webgl2",
+          "triangles": 474156
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "webgl2",
+          "triangles": 504163
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "webgl2",
+          "triangles": 976995
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "sim-webgl2-first": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "webgl2",
+          "triangles": 1286155
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "webgl2",
+          "triangles": 1533517
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "webgl2",
+          "triangles": 1412936
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 1564325,
+          "eraRestored": true
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "atlas-webgl2-last": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 834439,
+          "eraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "webgl2",
+          "triangles": 434328
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "webgl2",
+          "triangles": 2032495
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "webgl2",
+          "triangles": 260801
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "webgl2",
+          "triangles": 1211059
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "atlas-webgl2-first": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "webgl2",
+          "triangles": 1322437
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "webgl2",
+          "triangles": 1236017
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "webgl2",
+          "triangles": 1408520
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 1209458,
+          "eraRestored": true
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "sim-2d-all": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "2d",
+          "triangles": null
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "atlas-2d-all": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "2d",
+          "triangles": null
+        }
+      ],
+      "errors": [],
+      "missing": []
+    }
+  }
+}
