@@ -12,6 +12,12 @@ Se corrige el paso occidental junto al antiguo Museo Militar: se retira la bóve
 
 Las alturas, relieve de paramentos y juntas del cierre son estimaciones visuales, no mediciones. La observación de 2025 no se extrapola a la apertura física en 2026. Las fotos sin licencia de reutilización verificada están enlazadas; no se copian al paquete. Se conserva la foto histórica con su atribución original.
 
+## El acceso previsto en el proyecto no fija el recorrido actual
+
+La [respuesta al Congreso de 26 de abril de 2022, primer párrafo de la respuesta](https://www.congreso.es/entradap/l14p/e21/e_0211633_n_000.pdf) indica que el proyecto de 2020 aún debía adaptarse. La [respuesta al Senado de 8 de mayo de 2024, 684/004779, p. 1, dos primeros párrafos](https://videoservlet.senado.es/web/expedientdocblobservlet?id=201258&legis=15#page=1) precisa que el Centro de Interpretación ya estaba en uso y que hubo que plantear un acceso a los recintos distinto del previsto. Sitúa la intervención en el lienzo sur del Palacio del Gobernador y el suroeste de Armas, pero no dibuja el nuevo itinerario.
+
+El [Ayuntamiento, 24 de febrero de 2026](https://aytosagunto.es/es/actualidad/2026-02-24-el-ministerio-de-cultura-elaborara-un-plan-director-para-la-actuacion-integral-sobre-el-teatro-romano-y-el-castillo-de-sagunto/) confirma las obras de consolidación y restauración en 2023–2025 y anuncia por separado otro proyecto para mejorar los caminos. Ninguno de estos documentos identifica este portón como el paso finalmente habilitado ni certifica que sea transitable. La forma del umbral sigue apoyada en las fotos y la ortofoto; no se cambia el trazado.
+
 ## Encuentro con el camino
 
 La ortofoto guía la banda pavimentada, no los límites de las sombras. El paso se desarrolla a lo largo de aproximadamente 14 m de firme, con transiciones laterales acotadas. Ocho estaciones dan un perfil relativo a partir del [MDT ICV de 2015, hoja 0668](https://descargas.icv.gva.es/dcd/03_mde/02_mdt/2015_PVAL_0100/01_Malla/01_25830_01_Hoja_CV50_03_TIF/030201_MDT_2015PVAL0100_25830_01_Hoja_CV50_0668.tif), contrastado con el talud en la ortofoto. Los extremos se atan al terreno de cada visor, sin asignar a las obras presentes una cota medida. No se rehace el resto del acceso ni se retocan otros caminos. El cierre, las caras y el firme se modelan por separado y se comprueban con la misma parada en los dos visores. El modelo no garantiza que el portón se pueda cruzar.
