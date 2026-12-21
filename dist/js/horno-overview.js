@@ -104,12 +104,26 @@ export function hornoOverview({place,heightAt,maskRing,frame}){
   const ring=y=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[x+i*.12,y,z+j*.12]);
   if(low<b)box(ring(low),ring(b));
  }
+ // Independent covered corridor, only its existing near-model envelope.
+ // Drawing-frame corners derived from the native corridor (not cat heights).
+ // Keep both ends and the space below its raised deck open.
+ const corridor=[[13.023412,23.5390787,1.2],[9.3066113,26.7209993,1.2],
+  [-6.6669883,8.0622416,5.7],[-2.9501877,4.880321,5.7]];
+ const at=(p,dy)=>[p[0],p[2]+dy,p[1]];
+ const roof=2.415,head=2.4,sill=.22;
+ const roofEnd=[mix(corridor[1],corridor[2],.9973333333),mix(corridor[0],corridor[3],.9973333333)];
+ q(at(corridor[0],roof),at(corridor[1],roof),...roofEnd.map(p=>at(p,roof)));
+ for(const [a,b] of [[corridor[0],corridor[3]],[corridor[1],corridor[2]]])
+  q(at(a,sill),at(b,sill),at(b,head),at(a,head));
+ const inset=(1-2.6/4.8927727935)/2;
+ q(at(mix(corridor[0],corridor[1],inset),.03),at(mix(corridor[1],corridor[0],inset),.03),
+  at(mix(corridor[2],corridor[3],inset),.03),at(mix(corridor[3],corridor[2],inset),.03));
  const building=new THREE.BufferGeometry();building.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
  building.computeVertexNormals();
  const cabin=new THREE.Mesh(building,new THREE.MeshStandardMaterial({color:0xbabbb3,roughness:.88,side:THREE.DoubleSide}));
  cabin.name='Pabellón audiovisual · reserva';group.add(cabin);
  // Replace the exact vertical proxy only for drawing; it still guards walking.
- group.userData.legacyVisualClaimIds=['cat-8532501YJ3983S_part3-0'];
+ group.userData.legacyVisualClaimIds=['cat-8532501YJ3983S_part3-0','cat-8532501YJ3983S_part2-0'];
  // Preserve the deployed legacy mask byte-for-byte, including its current
  // navigation semantics. The visual representation is not a new exclusion.
  group.userData.claims=[maskRing(Array.from({length:16},(_,i)=>({x:place.x+8.8*Math.cos(i*Math.PI/8),z:place.z+8.8*Math.sin(i*Math.PI/8)})))];
