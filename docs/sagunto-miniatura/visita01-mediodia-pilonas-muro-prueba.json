@@ -1,0 +1,663 @@
+{
+  "baseConjunta": "eae8c5209100629a9ca9d394abe91a7fa9e821ff",
+  "distModificado": [
+    "js/santa-maria-public-realm.js"
+  ],
+  "alcance": "WebKit emulado; no Safari físico, WebGPU ni confirmación de accesibilidad física.",
+  "comparacionesDirigidas": {
+    "sim-visual-comparison": {
+      "ok": true,
+      "views": {
+        "desde-placeta": [
+          {
+            "type": "added",
+            "station": "nueva 1",
+            "pixels": 136,
+            "changed": 45,
+            "darker": 45
+          },
+          {
+            "type": "added",
+            "station": "nueva 2",
+            "pixels": 120,
+            "changed": 39,
+            "darker": 39
+          },
+          {
+            "type": "added",
+            "station": "nueva 3",
+            "pixels": 112,
+            "changed": 33,
+            "darker": 33
+          },
+          {
+            "type": "extras",
+            "station": "intercalado A",
+            "pixels": 128,
+            "changed": 0,
+            "darker": 0
+          },
+          {
+            "type": "extras",
+            "station": "intercalado B",
+            "pixels": 120,
+            "changed": 0,
+            "darker": 0
+          },
+          {
+            "type": "extras",
+            "station": "sin cuarta",
+            "pixels": 104,
+            "changed": 0,
+            "darker": 0
+          },
+          {
+            "type": "prior",
+            "station": "banco 1",
+            "pixels": 782,
+            "changed": 0,
+            "darker": 0
+          },
+          {
+            "type": "prior",
+            "station": "banco 2",
+            "pixels": 406,
+            "changed": 0,
+            "darker": 0
+          },
+          {
+            "type": "prior",
+            "station": "banco 3",
+            "pixels": 253,
+            "changed": 0,
+            "darker": 0
+          },
+          {
+            "type": "gaps",
+            "station": "hueco occidental",
+            "pixels": 528,
+            "changed": 0,
+            "darker": 0
+          }
+        ],
+        "desde-cabecera": [
+          {
+            "type": "added",
+            "station": "nueva 1",
+            "pixels": 144,
+            "changed": 52,
+            "darker": 52
+          },
+          {
+            "type": "added",
+            "station": "nueva 2",
+            "pixels": 160,
+            "changed": 64,
+            "darker": 64
+          },
+          {
+            "type": "added",
+            "station": "nueva 3",
+            "pixels": 230,
+            "changed": 77,
+            "darker": 77
+          },
+          {
+            "type": "extras",
+            "station": "intercalado A",
+            "pixels": 152,
+            "changed": 0,
+            "darker": 0
+          },
+          {
+            "type": "extras",
+            "station": "intercalado B",
+            "pixels": 189,
+            "changed": 0,
+            "darker": 0
+          },
+          {
+            "type": "extras",
+            "station": "sin cuarta",
+            "pixels": 325,
+            "changed": 0,
+            "darker": 0
+          },
+          {
+            "type": "prior",
+            "station": "banco 1",
+            "pixels": 190,
+            "changed": 0,
+            "darker": 0
+          },
+          {
+            "type": "prior",
+            "station": "banco 2",
+            "pixels": 171,
+            "changed": 0,
+            "darker": 0
+          },
+          {
+            "type": "prior",
+            "station": "banco 3",
+            "pixels": 119,
+            "changed": 0,
+            "darker": 0
+          },
+          {
+            "type": "gaps",
+            "station": "hueco hacia cabecera",
+            "pixels": 112,
+            "changed": 0,
+            "darker": 0
+          }
+        ]
+      },
+      "note": "Main framebuffer exact per pose; same loaded envelope and collision. Inspect comparisons before integration; emulation only."
+    },
+    "atlas-visual-comparison": {
+      "ok": true,
+      "views": {
+        "desde-placeta": [
+          {
+            "type": "added",
+            "station": "nueva 1",
+            "pixels": 136,
+            "changed": 45,
+            "darker": 45
+          },
+          {
+            "type": "added",
+            "station": "nueva 2",
+            "pixels": 120,
+            "changed": 39,
+            "darker": 39
+          },
+          {
+            "type": "added",
+            "station": "nueva 3",
+            "pixels": 112,
+            "changed": 33,
+            "darker": 33
+          },
+          {
+            "type": "extras",
+            "station": "intercalado A",
+            "pixels": 128,
+            "changed": 0,
+            "darker": 0
+          },
+          {
+            "type": "extras",
+            "station": "intercalado B",
+            "pixels": 120,
+            "changed": 0,
+            "darker": 0
+          },
+          {
+            "type": "extras",
+            "station": "sin cuarta",
+            "pixels": 104,
+            "changed": 0,
+            "darker": 0
+          },
+          {
+            "type": "prior",
+            "station": "banco 1",
+            "pixels": 782,
+            "changed": 0,
+            "darker": 0
+          },
+          {
+            "type": "prior",
+            "station": "banco 2",
+            "pixels": 406,
+            "changed": 0,
+            "darker": 0
+          },
+          {
+            "type": "prior",
+            "station": "banco 3",
+            "pixels": 253,
+            "changed": 0,
+            "darker": 0
+          },
+          {
+            "type": "gaps",
+            "station": "hueco occidental",
+            "pixels": 528,
+            "changed": 0,
+            "darker": 0
+          }
+        ],
+        "desde-cabecera": [
+          {
+            "type": "added",
+            "station": "nueva 1",
+            "pixels": 144,
+            "changed": 52,
+            "darker": 52
+          },
+          {
+            "type": "added",
+            "station": "nueva 2",
+            "pixels": 160,
+            "changed": 64,
+            "darker": 64
+          },
+          {
+            "type": "added",
+            "station": "nueva 3",
+            "pixels": 230,
+            "changed": 77,
+            "darker": 77
+          },
+          {
+            "type": "extras",
+            "station": "intercalado A",
+            "pixels": 152,
+            "changed": 0,
+            "darker": 0
+          },
+          {
+            "type": "extras",
+            "station": "intercalado B",
+            "pixels": 189,
+            "changed": 0,
+            "darker": 0
+          },
+          {
+            "type": "extras",
+            "station": "sin cuarta",
+            "pixels": 325,
+            "changed": 0,
+            "darker": 0
+          },
+          {
+            "type": "prior",
+            "station": "banco 1",
+            "pixels": 190,
+            "changed": 0,
+            "darker": 0
+          },
+          {
+            "type": "prior",
+            "station": "banco 2",
+            "pixels": 171,
+            "changed": 0,
+            "darker": 0
+          },
+          {
+            "type": "prior",
+            "station": "banco 3",
+            "pixels": 119,
+            "changed": 0,
+            "darker": 0
+          },
+          {
+            "type": "gaps",
+            "station": "hueco hacia cabecera",
+            "pixels": 112,
+            "changed": 0,
+            "darker": 0
+          }
+        ]
+      },
+      "note": "Main framebuffer exact per pose; same loaded envelope and collision. Inspect comparisons before integration; emulation only."
+    },
+    "sim-plan-comparison": {
+      "ok": true,
+      "steps": [
+        {
+          "phase": "inicio",
+          "selected": null,
+          "stop": null,
+          "mode": "2d",
+          "presentation": "simulator",
+          "menu": "",
+          "option": null
+        },
+        {
+          "phase": "entrada 06",
+          "selected": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "mode": "2d",
+          "presentation": "simulator",
+          "menu": "santa-maria-portada-sur",
+          "option": "6. Portada del Mediodía: otro frente gótico"
+        },
+        {
+          "phase": "avance 07",
+          "selected": "santa-maria",
+          "stop": "santa-maria-portada-principal",
+          "mode": "2d",
+          "presentation": "simulator",
+          "menu": "santa-maria-portada-principal",
+          "option": "7. La portada principal: concluir el templo en barroco"
+        },
+        {
+          "phase": "salida",
+          "selected": null,
+          "stop": null,
+          "mode": "2d",
+          "presentation": "simulator",
+          "menu": "santa-maria-portada-principal",
+          "option": "7. La portada principal: concluir el templo en barroco"
+        },
+        {
+          "phase": "retorno 06",
+          "selected": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "mode": "2d",
+          "presentation": "simulator",
+          "menu": "santa-maria-portada-sur",
+          "option": "6. Portada del Mediodía: otro frente gótico"
+        }
+      ],
+      "sameRequests": 199
+    },
+    "atlas-plan-comparison": {
+      "ok": true,
+      "steps": [
+        {
+          "phase": "inicio",
+          "selected": null,
+          "stop": null,
+          "mode": "2d",
+          "presentation": "atlas-compatible",
+          "menu": "",
+          "option": null
+        },
+        {
+          "phase": "entrada 06",
+          "selected": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "mode": "2d",
+          "presentation": "atlas-compatible",
+          "menu": "santa-maria-portada-sur",
+          "option": "6. Portada del Mediodía: otro frente gótico"
+        },
+        {
+          "phase": "avance 07",
+          "selected": "santa-maria",
+          "stop": "santa-maria-portada-principal",
+          "mode": "2d",
+          "presentation": "atlas-compatible",
+          "menu": "santa-maria-portada-principal",
+          "option": "7. La portada principal: concluir el templo en barroco"
+        },
+        {
+          "phase": "salida",
+          "selected": null,
+          "stop": null,
+          "mode": "2d",
+          "presentation": "atlas-compatible",
+          "menu": "santa-maria-portada-principal",
+          "option": "7. La portada principal: concluir el templo en barroco"
+        },
+        {
+          "phase": "retorno 06",
+          "selected": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "mode": "2d",
+          "presentation": "atlas-compatible",
+          "menu": "santa-maria-portada-sur",
+          "option": "6. Portada del Mediodía: otro frente gótico"
+        }
+      ],
+      "sameRequests": 199
+    }
+  },
+  "casosConjuntos": {
+    "sim-webgl2-last": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 776313,
+          "eraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "webgl2",
+          "triangles": 438102
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "webgl2",
+          "triangles": 782423
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "webgl2",
+          "triangles": 846369
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "webgl2",
+          "triangles": 872569
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "sim-webgl2-first": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "webgl2",
+          "triangles": 1149749
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "webgl2",
+          "triangles": 1348553
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "webgl2",
+          "triangles": 1784396
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 915530,
+          "eraRestored": true
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "atlas-webgl2-last": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 771897,
+          "eraRestored": true
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "webgl2",
+          "triangles": 1109636
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "webgl2",
+          "triangles": 1284912
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "webgl2",
+          "triangles": 1219976
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "webgl2",
+          "triangles": 1219976
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "atlas-webgl2-first": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "webgl2",
+          "triangles": 2282287
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "webgl2",
+          "triangles": 1578840
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "webgl2",
+          "triangles": 1408520
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "webgl2",
+          "triangles": 1570418,
+          "eraRestored": true
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "sim-2d-all": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "2d",
+          "triangles": null
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "atlas-2d-all": {
+      "ok": true,
+      "steps": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-portada-sur",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "diana",
+          "stop": "diana-conjunto",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "castle",
+          "stop": "san-fernando",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-orchestra",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "horno",
+          "stop": "horno-puente51",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-acceso",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "ceacv",
+          "engine": "2d",
+          "triangles": null
+        },
+        {
+          "place": "marjal-moros",
+          "stop": "estany",
+          "engine": "2d",
+          "triangles": null
+        }
+      ],
+      "errors": [],
+      "missing": []
+    }
+  }
+}
