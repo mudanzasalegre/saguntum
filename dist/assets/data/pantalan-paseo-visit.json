@@ -1430,6 +1430,17 @@
       "accessed": "2026-11-21"
     },
     {
+      "id": "p-uso-posterior",
+      "title": "El Ayuntamiento defiende la restauración de la infraestructura del pantalán de Puerto de Sagunto",
+      "author": "Ayuntamiento de Sagunto",
+      "url": "https://aytosagunto.es/es/actualidad/el-ayuntamiento-defiende-la-restauracion-de-la-infraestructura-del-pantalan-de-puerto-de-sagunto/",
+      "type": "nota municipal sobre acuerdo del pleno",
+      "locator": "28 de septiembre de 2017, párrafos sobre el cese de Sierra Menera y el uso posterior para otros graneles.",
+      "year": 2017,
+      "note": "La nota resume la moción aprobada. No fecha el último uso de la infraestructura ni acredita el estado de cada elemento.",
+      "accessed": "2026-12-21"
+    },
+    {
       "id": "p-archivo",
       "title": "Información previa del pantalán · Archivo de Sierra Menera",
       "author": "Fundació de Patrimoni Industrial de Port de Sagunt / estudio de diagnóstico",
@@ -1765,6 +1776,20 @@
       "period": "industrial",
       "confidence": "documented",
       "stopId": "pantalan-paseo-tolva"
+    },
+    {
+      "id": "p-t-fin-sierra-menera",
+      "date": "1987",
+      "title": "Termina la etapa de Sierra Menera",
+      "text": "Sierra Menera cesa su actividad. Después, el pantalán se utiliza para otros graneles; la Autoridad Portuaria sitúa las tolvas en servicio hasta 1993. La recreación de la Cinta muestra la etapa minera, no esos usos posteriores.",
+      "sourceIds": [
+        "p-historia",
+        "p-uso-posterior",
+        "p-tolva"
+      ],
+      "period": "industrial",
+      "confidence": "documented",
+      "stopId": "pantalan-paseo-cinta"
     },
     {
       "id": "p-t-traslado",
