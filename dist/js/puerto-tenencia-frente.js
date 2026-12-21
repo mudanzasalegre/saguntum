@@ -56,3 +56,26 @@ export function emitTenenciaElevation(rise,{at,grade,coverAt,emit}){
   emit([uv(a[0],a[1],.033),uv(b[0],b[1],.033),uv(b[0],b[2],.033),uv(a[0],a[2],.033)],brick,1);
  }
 }
+
+// Plaza wings only: municipal directory (day) + IMG_9495 (10 Dec 2024).
+// Plaster continues to the outer corners. Two high panes per wing are visible;
+// trees/foreground mask the low storey. The slots express rhythm, not dimensions.
+const wingEdges={
+  11:{start:[8666,1233.9],end:fixed[0],slots:[[.13,.377],[.592,.838]]},
+  3:{start:fixed[3],end:[8680.7,1211.8],slots:[[.128,.374],[.589,.835]]}
+};
+export function tenenciaWing(edge,a,b){
+ const w=Object.hasOwn(wingEdges,edge)?wingEdges[edge]:null;
+ return w&&a[0]===w.start[0]&&a[1]===w.start[1]&&b[0]===w.end[0]&&b[1]===w.end[1]?w:null;
+}
+export function emitTenenciaWing(wing,{at,coverAt,grade,datumBottom,datumTop,emit}){
+ const height=datumTop-datumBottom;
+ const low=datumBottom+.577*height,high=datumBottom+.818*height;
+ if(!Number.isFinite(low+high)||height<6||height>9||Math.min(coverAt(0),coverAt(1))-high<.08||
+    low-Math.max(grade(0),grade(1))<.2)return;
+ const rect=(a,b,h,k,c,offset)=>emit([at(a,h,offset),at(b,h,offset),at(b,k,offset),at(a,k,offset)],c);
+ for(const [a,b] of wing.slots){
+   rect(a,b,low,high,frame,.026);
+   rect(a+.017,b-.017,low+.09,high-.09,back,.041);
+ }
+}

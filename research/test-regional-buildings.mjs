@@ -28,10 +28,14 @@ const packed=path=>JSON.parse(unpack(file(path)));
   const trim=batch=>batch.archData.filter((v,j)=>j%4===1&&v===-4).length;
   for(const fine of [false,true]){
     const batch=draw(lot,{fine});
-    assert.ok(trim(batch)>=260);
+    // Centre plus four high windows with a frame and a pane each.
+    assert.equal(trim(batch),262+4*8);
     assert.ok(batch.position.every(Number.isFinite));
     assert.deepEqual(batch.rows[0].rings,lot.rings);
-    assert.ok(batch.rows[0].edgeKinds.slice(0,3).every(modes=>/^s+$/.test(modes)));
+    assert.ok([11,0,1,2,3].every(edge=>/^s+$/.test(batch.rows[0].edgeKinds[edge])));
+    const single=structuredClone(lot);
+    single.rings[0][11][0]+=.2;
+    assert.equal(trim(draw(single,{fine})),262+2*8);
   }
   assert.equal(trim(draw(lot,{overview:true})),0);
   const other=structuredClone(lot);
