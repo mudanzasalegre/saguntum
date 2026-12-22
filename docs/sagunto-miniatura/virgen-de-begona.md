@@ -1,0 +1,19 @@
+# Virgen de Begoña — embarcación de la rotonda (Puerto de Sagunto)
+
+Sector prioritario PUE-E738000-N4393500, zona A. Base de trabajo `5918e22e9809d3a3892515f430225c8329f1b2a5`; contraste con v91 `135e0abf64cab3ed1169c412b163d8a2b34328e3`. Elemento de entorno del Puerto, no un nuevo punto del recorrido ni tramo de calle.
+
+## Documentación
+
+- [Ayuntamiento de Sagunto: instalación de la embarcación Virgen de Begoña en la rotonda de Adolfo Suárez (2024)](https://aytosagunto.es/es/actualidad/el-ayuntamiento-de-sagunto-instala-la-embarcacion-virgen-de-begona-en-la-rotonda-de-la-calle-adolfo-suarez/). Dimensiones publicadas: eslora 9,60 m, manga 2,96 m, puntal 1,28 m (no altura total).
+- [Fotografía municipal de costado](https://aytosagunto.es/media/ytonlolh/img_4087_c.jpg), [segunda vista municipal](https://aytosagunto.es/media/bqnleltv/img_9911_c.jpg) y [vista de contexto](https://aytosagunto.es/media/255fw5pj/img_4154_c.jpg). Casco rojo anaranjado, cinta oscura, cabina clara con ventanas oscuras, popa abierta y proa elevada. La forma simplificada y la altura de cabina son interpretativas. No se copian imágenes como texturas.
+- Ortofoto ICV 2025: elemento ubicado en E738025,30/N4393527,50 (EPSG:25830), eje 155°/335° observado; el sentido de proa sureste 155° se infiere del frente fotografiado con viviendas al NE, no es levantamiento topográfico. El terreno local del modelo es 6,059 m en el centro. La textura anterior `surface-photo/15_2.webp` muestra la isleta sin embarcación; no hay otro volumen localizado en el contexto.
+
+## Modelo y límites
+
+Una sola instancia de una malla sencilla con color por vértice, casco ahusado, cubierta, cabina, cristales y ojos de buey. La geometría da 9,60 × 2,96 m en planta y ~3,39 m sobre el terreno, esta última una estimación interpretativa no una medida. No se recrean los soportes de altura desconocida ni se inventa una peana; no se modifica la grava, la calzada, las marcas, ni la vegetación. La incorporación pertenece a la tesela de red `8_1`, con un identificador fijo y protección contra duplicados; la geometría se construye perezosamente. Es un objeto decorativo: no cambia las colisiones ni el recorrido vial.
+
+Prueba CPU con Three.js exacto: 288 triángulos, 864 vértices no indexados, ninguna cara degenerada ni normal inválida. Distancia mínima estimada a borde del carril modelado ~10,84 m. JS pasa sintaxis; datos base de red no cambian. Pruebas WebKit/WPE WebGL2 desde dos lados en Atlas progresivo y Simulador: ocho capturas A/B listas con pending=0, sin errores, recurso props/network y tesela 8_1 servidos correctamente. En cada pareja se distingue una sola embarcación donde antes no había volumen. Este: 12.235 píxeles cambian (12.020 >10, rectángulo 264,256–500,346), Oeste: 11.080 (10.973 >10, rectángulo 287,262–517,345); diferencias confinadas al objeto y su sombra. En ambas parejas Oeste y Atlas Este se añaden 864 triángulos de escena (288 de malla por tres pasadas), tres llamadas de dibujo y una geometría, sin nueva textura. La base del Simulador Este registró otra fase de los pases de render y no se usa como comparación de rendimiento, aunque los píxeles y la escena visible se corresponden. Los planos 2D A/B de ambos visores son idénticos por píxel.
+
+La prueba CPU de la misma línea de incorporación sobre los datos exactos 8_1 conserva los 68 objetos originales, añade uno solo (69), y al repetir/recrear la tesela obtiene el mismo ID único; en otra tesela quedan los 68. El array fuente permanece idéntico y el objeto es displayOnly. No se ha certificado un viaje completo con streaming en marcha, ni el Atlas clásico, ni Safari en un iPhone físico. En el modelo se omiten los soportes no medidos y la grava del entorno permanece sin refinar.
+
+[Comparativa Atlas y Simulador](virgen-de-begona-visores.webp).

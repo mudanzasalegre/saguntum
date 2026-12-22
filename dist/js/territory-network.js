@@ -103,9 +103,10 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       projectUtm:(x,z)=>({x,z}),physicalGrade:(x,z)=>heightAt(x,z)+.218}):null;
     if(romaCrossings)rg.add(romaCrossings);
     const replacesRoma=romaCrossings?romaSections.filter(r=>romaCrossings.userData.replaces.includes(r.id)):[];
-    const objects=(palosCrossing||benifairoCrossing||romaCrossings)?(data.objects||[]).filter(o=>
+    let objects=(palosCrossing||benifairoCrossing||romaCrossings)?(data.objects||[]).filter(o=>
       !(palosCrossing&&isReplacedPalosCrossing(o))&&!(benifairoCrossing&&isReplacedBenifairoCrossing(o))&&
       !replacesRoma.some(r=>romaCrossingObject(o,r))):data.objects||[];
+    if(sector.id==='8_1'&&!objects.some(o=>o.id==='puerto-virgen-de-begona-2024'))objects=[...objects,{id:'puerto-virgen-de-begona-2024',kind:'virgenBegonaPilotLaunch',x:8025.3,z:1472.5,heading:-65*Math.PI/180,displayOnly:true}];
     for(const road of data.roads){
       if(!road.deck&&!road.foot)continue;
       for(let i=1;i<road.points.length;i++){

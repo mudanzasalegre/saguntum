@@ -114,6 +114,39 @@ function ceacvDatePalm(){
   return m.finish();
 }
 
+// In territory-props.js, next to model prototypes (uses T and model()).
+function virgenBegonaPilotLaunch(){
+  const m=model();
+  const stations=[[-4.8,.72,.95,.30],[-4.35,1.14,1.05,.14],[-2.8,1.43,1.15,.06],[-.8,1.48,1.24,.04],[1.6,1.37,1.30,.06],[3.25,.84,1.46,.17],[4.32,.37,1.57,.35],[4.8,.03,1.68,.56]];
+  const red=[],deck=[],rail=[];
+  const quad=(s,a,b,c,d)=>s.push(a,b,c,a,c,d);
+  const ring=([x,w,y,k])=>[[x,y,w],[x,k+.42*(y-k),w*.74],[x,k,0],[x,k+.42*(y-k),-w*.74],[x,y,-w]];
+  for(let i=1;i<stations.length;i++){
+    const s=stations[i-1],t=stations[i],a=ring(s),b=ring(t);
+    for(let j=0;j<4;j++)quad(red,a[j],a[j+1],b[j+1],b[j]);
+    quad(deck,a[4],a[0],b[0],b[4]);
+    const edge=([x,w,y],f,dy)=>[x,y+dy,w*f];
+    quad(rail,edge(s,.995,-.08),edge(s,.955,-.19),edge(t,.955,-.19),edge(t,.995,-.08));
+    quad(rail,edge(s,-.995,-.08),edge(t,-.995,-.08),edge(t,-.955,-.19),edge(s,-.955,-.19));
+  }
+  for(const [idx,reverse] of [[0,true],[stations.length-1,false]]){
+    const a=ring(stations[idx]);for(let j=1;j<4;j++)red.push(a[0],a[reverse?j+1:j],a[reverse?j:j+1]);
+  }
+  m.faces(red,'#b74726');m.faces(deck,'#b8b2a1');m.faces(rail,'#2a2a27');
+  m.box(-.07,1.74,0,5.25,.92,1.91,'#dedbd0');
+  m.box(-1.65,2.67,0,1.96,1.28,1.76,'#e3dfd1');
+  m.box(-1.63,3.33,0,2.08,.12,1.87,'#e3dfd1');
+  for(const sign of [-1,1]){
+    for(const x of [-2.05,-1.47,-.91])m.box(x,2.76,sign*.887,.41,.58,.023,'#535756');
+    for(const x of [-.47,.37,1.30,2.04]){
+      m.add(new T.CircleGeometry(.119,8).rotateY(sign>0?0:Math.PI),'#465358',x,1.76,sign*.959);
+    }
+  }
+  m.box(-.657,2.73,0,.024,.60,1.44,'#535756');
+  return m.finish();
+}
+
+
 function carGeometry(){
   const m=model(),rim='#aeb2b0', rubber='#232627',glass='#486069';
   const stations=[[-1.93,.69,.43,.76],[-1.70,.845,.32,.91],[-.73,.89,.29,.93],[.66,.89,.29,.90],[1.56,.835,.32,.78],[1.92,.69,.39,.70]];
@@ -330,6 +363,7 @@ export async function streetFurniture(){
     };
     for(const o of objects){
       const y=heightAt(o.x,o.z);
+      if(o.kind==='virgenBegonaPilotLaunch')prototypes.virgenBegonaPilotLaunch??=virgenBegonaPilotLaunch();
       if(o.kind==='tree'){
         const noise=Math.abs(Math.sin(o.x*.13+o.z*1.71)),scale=1.14+noise*.48;
         onSolid?.(o,y,0,scale);
@@ -353,7 +387,7 @@ export async function streetFurniture(){
           add('theatreRearLamp',o.x,y,o.z,-.5027,1,1,1,'current');
           add(o.kind,o.x,y,o.z,yaw,1,1,1,'historical');
         }else add(o.kind,o.x,y,o.z,yaw);
-        if(!projected.has(o.kind))onSolid?.(o,y,yaw,1);
+        if(!projected.has(o.kind)&&!o.displayOnly)onSolid?.(o,y,yaw,1);
       }
     }
     const batches=[];
@@ -362,6 +396,7 @@ export async function streetFurniture(){
       const mesh=new T.InstancedMesh(prototypes[kind],material,items.length);
       const isCeacvPalm=kind==='ceacvDatePalm';
       if(isCeacvPalm)mesh.name='CEACV · palmera datilera IPA 5117';
+      if(kind==='virgenBegonaPilotLaunch')mesh.name='Virgen de Begoña · lancha (2024)';
         if(kind==='crown')mesh.customDepthMaterial=tree.crownDepth;
       mesh.castShadow=!projected.has(kind)&&kind!=='treeView';mesh.receiveShadow=true;group.add(mesh);
       let previous='';
