@@ -150,6 +150,65 @@ function meshFrom(b,material,name) {
   g.computeVertexNormals();g.computeBoundingSphere();
   const m=new THREE.Mesh(g,material);m.name=name;m.castShadow=true;m.receiveShadow=true;return m;
 }
+// Only the documented carriageway in Glorieta's existing context, not its plaza.
+function capitaPallaresPlan(data,project){
+  if(data.title!=='Entorno de la Glorieta')return null;
+  const coordinates=[[-.27949503,39.68040627],[-.2793763,39.6803911],[-.27902326,39.68034952]];
+  const road=data.roads?.find(r=>r.id==='78286156'&&r.kind==='residential'&&r.surface==null&&
+    r.coordinates?.length===3&&r.coordinates.every((p,i)=>p[0]===coordinates[i][0]&&p[1]===coordinates[i][1]));
+  if(!road)return null;
+  const a=project(...coordinates[1]),b=project(...coordinates[2]);
+  const dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz);
+  if(!Number.isFinite(length)||Math.ceil(length/2.5)!==13)return null;
+  const sample=t=>[a.x+dx*t,a.z+dz*t];
+  return {road,start:sample(2/13),end:sample(12/13),runs:[],
+    accepts(segment){
+      if(segment.road!==road||segment.width!==4.5)return false;
+      const t=p=>((p.x-a.x)*dx+(p.z-a.z)*dz)/(length*length);
+      return t(segment.a)>=2/13-1e-8&&t(segment.b)<=12/13+1e-8;
+    }};
+}
+
+function finishCapitaPallares(mesh,plan){
+  if(plan?.runs.length!==10||plan.runs.some(([base,count],i,list)=>count!==6||(i&&base!==list[i-1][0]+6)))return;
+  const g=mesh.geometry,old=mesh.material;
+  const first=plan.runs[0][0],count=60,last=first+count,n=g.index.count,p=g.attributes.position;
+  if(first<=0||last>=n||old.map)return;
+  let minX=Infinity,minZ=Infinity,maxX=-Infinity,maxZ=-Infinity;
+  for(let i=first;i<last;i++){
+    const j=g.index.getX(i),x=p.getX(j),z=p.getZ(j);
+    minX=Math.min(minX,x);maxX=Math.max(maxX,x);minZ=Math.min(minZ,z);maxZ=Math.max(maxZ,z);
+  }
+  const spanX=maxX-minX,spanZ=maxZ-minZ,[ax,az]=plan.start,[bx,bz]=plan.end;
+  const length=Math.hypot(bx-ax,bz-az),ex=(bx-ax)/length,ez=(bz-az)/length;
+  if(spanX<20||spanX>26||spanZ<4||spanZ>10||length<22||length>25)return;
+  // Fine, zero-mean aggregates within each four-texel cell. No repeated
+  // broad streaks. Keep the existing light at the terminal seams and use a
+  // slightly warm albedo so the scene's shade stays near neutral gray.
+  const W=256,H=64,pixels=new Uint8Array(W*H*4),base=[236,205,206];
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){
+    const x=minX+spanX*(i+.5)/W,z=minZ+spanZ*(j+.5)/H;
+    const along=(x-ax)*ex+(z-az)*ez;
+    const w=THREE.MathUtils.smoothstep(Math.min(along,length-along),.65,3.8);
+    let cell=Math.imul((i>>1)+1,0x1f123bb5)^Math.imul((j>>1)+1,0x5f356495);
+    cell=Math.imul(cell^(cell>>>15),0x6d2b79f5);
+    cell=(cell^(cell>>>16))>>>0;
+    const shift=2*((j^(cell>>>20))&1);
+    const amplitude=((cell>>>shift)&3)*2;
+    const noise=((i^(cell>>>7)^(j*(cell>>>19)))&1)?amplitude:-amplitude;
+    const v=4*(i+W*j);
+    for(let b=0;b<3;b++)pixels[v+b]=Math.round(255+(base[b]+noise-255)*w);
+    pixels[v+3]=255;
+  }
+  const map=new THREE.DataTexture(pixels,W,H,THREE.RGBAFormat);
+  map.name='Capità Pallarés · grano de calzada';map.colorSpace=THREE.SRGBColorSpace;
+  map.generateMipmaps=true;map.minFilter=THREE.LinearMipmapLinearFilter;map.magFilter=THREE.LinearFilter;map.anisotropy=4;
+  map.repeat.set(1/(.3*spanX),1/(.3*spanZ));map.offset.set(-minX/spanX,-minZ/spanZ);map.needsUpdate=true;
+  const asphalt=old.clone();asphalt.map=map;asphalt.addEventListener('dispose',()=>map.dispose());
+  mesh.material=[old,asphalt];
+  g.addGroup(0,first,0);g.addGroup(first,count,1);g.addGroup(last,n-last,0);
+}
+
 function tileTexture() {
   const c=document.createElement('canvas');c.width=c.height=256;const ctx=c.getContext('2d');
   ctx.fillStyle='#e6d1bb';ctx.fillRect(0,0,256,256);const rand=random(8409);
@@ -552,6 +611,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     }
   }
   const segments=urban?.segments||[],castellMountTriangles=[],palmeraTriangles=[],santJordiMasks=!data.title?santJordiRimPathMasks(project):[];
+  const capita=capitaPallaresPlan(data,project);
   for(const seg of segments){
     const {a,b,road,width:w}=seg,len=Math.hypot(b.x-a.x,b.z-a.z),mx=(a.x+b.x)/2,mz=(a.z+b.z)/2;
     if(!inBounds(a.x,a.z)||!inBounds(b.x,b.z)||monument(mx,mz,2)||heritage(mx,mz,0))continue;
@@ -638,7 +698,12 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
           const uv=pavement.flatMap((p,i)=>castellPavingUV(p,(i===0||i===3)?w/2:-w/2,w,castell));
           quad(castellModern,...pavement,col,uv);
           quad(castellLegacy,...pavement,col);
-        }else quad(theatreRoad?theatreAsphalt:sants?santsAsphalt:creu?creuAsphalt:natural?paths:paved,...pavement,col);
+        }else{
+          const target=theatreRoad?theatreAsphalt:sants?santsAsphalt:creu?creuAsphalt:natural?paths:paved;
+          const before=target.indexCount;
+          quad(target,...pavement,col);
+          if(target===paved&&capita?.accepts(seg))capita.runs.push([before,paved.indexCount-before]);
+        }
         if(theatreRoad){
           theatreRoadLength+=len;theatreRoadSegments++;
           const [p,q,r,t]=pavement;
@@ -661,7 +726,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   const stoneTexture=new THREE.CanvasTexture(stoneCanvas);stoneTexture.colorSpace=THREE.SRGBColorSpace;stoneTexture.wrapS=stoneTexture.wrapT=THREE.RepeatWrapping;stoneTexture.anisotropy=4;
   const roadMat=new THREE.MeshStandardMaterial({vertexColors:true,map:data.title?null:stoneTexture,roughness:1,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
   const simpleMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide});
-  for(const [buffer,mat,name] of [[paved,roadMat,'Pavimentos sobre trazado OSM'],[creuAsphalt,simpleMat,'Creu de Santa Anna · calzada'],[santsAsphalt,simpleMat,'Sants de la Pedra · accesos existentes'],[palanciaRamp,simpleMat,'Palancia · rampa este sobre el relieve'],[giletContact,roadMat,'Gilet · contacto con el relieve'],[cristReiContact,roadMat,'Crist Rei y Mestre · contacto con el relieve'],[paths,simpleMat,'Sendas sobre el relieve'],[easternPaths,simpleMat,'Sendas orientales ajustadas al terreno'],[stepsBuffer,roadMat,'Escalinatas con huellas y contrahuellas'],[curbs,simpleMat,'Bordes de piedra'],[supports,simpleMat,'Faldones bajo los pavimentos']])if(buffer.p.length){const mesh=meshFrom(buffer,mat,name);mesh.castShadow=false;if(buffer===easternPaths)mesh.userData={component:'east-context-paths',sourceIds:[...easternPathIds]};roads.add(mesh);}
+  for(const [buffer,mat,name] of [[paved,roadMat,'Pavimentos sobre trazado OSM'],[creuAsphalt,simpleMat,'Creu de Santa Anna · calzada'],[santsAsphalt,simpleMat,'Sants de la Pedra · accesos existentes'],[palanciaRamp,simpleMat,'Palancia · rampa este sobre el relieve'],[giletContact,roadMat,'Gilet · contacto con el relieve'],[cristReiContact,roadMat,'Crist Rei y Mestre · contacto con el relieve'],[paths,simpleMat,'Sendas sobre el relieve'],[easternPaths,simpleMat,'Sendas orientales ajustadas al terreno'],[stepsBuffer,roadMat,'Escalinatas con huellas y contrahuellas'],[curbs,simpleMat,'Bordes de piedra'],[supports,simpleMat,'Faldones bajo los pavimentos']])if(buffer.p.length){const mesh=meshFrom(buffer,mat,name);mesh.castShadow=false;if(buffer===easternPaths)mesh.userData={component:'east-context-paths',sourceIds:[...easternPathIds]};if(buffer===paved)finishCapitaPallares(mesh,capita);roads.add(mesh);}
   if(theatreAsphalt.p.length){
     const map=asphaltTexture(THREE);
     const material=new THREE.MeshStandardMaterial({vertexColors:true,map,roughness:.98,side:THREE.DoubleSide,
