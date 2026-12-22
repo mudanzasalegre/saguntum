@@ -19,7 +19,7 @@ import {majorFront,emitMajorFront} from './sagunto-major-elevations.js';
 import {BufferAttribute,BufferGeometry,Color} from '../assets/vendor/three.core.js';
 import {emitMarjalOasi,isMarjalOasi,MARJAL_OASI_RENDER} from './territory-marjal-oasi.js';
 import {terrainSampler,insideRing} from './territory-coordinates.js';
-import {buildingStyle,baysOn,edgeSeed} from './territory-building-style.js';
+import {buildingStyle,baysOn,edgeSeed,openingBounds} from './territory-building-style.js';
 import {aerialGeometry} from './territory-building-aerial.js';
 import {obreroVisualTop,withObreroOverview} from './puerto-jesus-obrero-tower.js';
 import {buildingFabric,roofFabric} from './territory-building-roof.js';
@@ -126,6 +126,14 @@ function build(buildings,overview,profiles,fine=false){
       rings.length===1&&outer.length===12&&outer[6][0]===8436.9&&outer[6][1]===1026.4&&
       outer[7][0]===8430.2&&outer[7][1]===1022.3&&storeys===2&&fronts?.[6]==='f'&&
       fabric?.[2]?.[0]===6&&fabric[2][1]===.625&&!observedProfile&&!pitched?6:null;
+    // Arenal: two nearly square upper windows are documented. Their centreline
+    // and reveal reuse stock parameters; this is not a surveyed elevation.
+    const arenalPair=!overview&&b.id==='cat-8440228YJ3984S_part1-0'&&height===6&&b.levels===1&&
+      style.family===0&&storeys===2&&rings.length===1&&outer.length===8&&
+      outer[2][0]===8320.6&&outer[2][1]===1154.5&&outer[3][0]===8317.2&&outer[3][1]===1152.5&&
+      fabric?.[1]==='c/s/f/s/c/c/s/s'&&fabric[2]?.[0]===2&&fabric[2][1]===.75&&
+      fabric[4]===1932&&!observedProfile&&!pitched?2:null;
+    let authoredUpper=false;
     let axis=[1,0],longest=0;
     for(let i=0;i<outer.length;i++){
       const a=outer[i],q=outer[(i+1)%outer.length],dx=q[0]-a[0],dz=q[1]-a[1],len=Math.hypot(dx,dz);
@@ -392,16 +400,20 @@ function build(buildings,overview,profiles,fine=false){
             if((area>0)===(ri===0))indices.push(off,off+2,off+1,off,off+3,off+2);
             else indices.push(off,off+1,off+2,off,off+2,off+3);
           };
+          const split=floor+edgeStorey;
+          const pair=ri===0&&i===arenalPair&&kind==='p'&&bays===1&&lo===0&&hi===1&&
+            Math.min(wallTop(p),wallTop(q))>=split+edgeStorey*.92&&
+            split-Math.max(y0,y1)-1.2>=1.6;
           const recessed=fine&&(kind==='f'||kind==='p')&&Math.abs((hi-lo)*bays-1)<.00001&&recessedBay({
             bay:Math.round(lo*bays),family:style.family,portal:kind==='p',seed,left:lo,right:hi,
             groundLeft:y0+1.2+(y1-y0)*lo,groundRight:y0+1.2+(y1-y0)*hi,
-            floor,storey:edgeStorey,topLeft:visibleTop(p),topRight:visibleTop(q),quad});
+            floor,storey:edgeStorey,topLeft:pair?split:visibleTop(p),topRight:pair?split:visibleTop(q),quad});
           if(recessed)openings+=recessed;
           else if(inmaculada)quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,wallTop(q)],[lo,wallTop(p)]],false);
           else if(!libertad||!libertad68Bands(
             [[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,wallTop(q)],[lo,wallTop(p)]],
             floor+style.storey,(points,tint)=>quad(points,false,new Color(tint)))){
-            corner(p,y0+(y1-y0)*lo,lo);corner(q,y0+(y1-y0)*hi,hi);corner(q,visibleTop(q),hi);corner(p,visibleTop(p),lo);
+            corner(p,y0+(y1-y0)*lo,lo);corner(q,y0+(y1-y0)*hi,hi);corner(q,pair?split:visibleTop(q),hi);corner(p,pair?split:visibleTop(p),lo);
             if((area>0)===(ri===0))indices.push(start,start+2,start+1,start,start+3,start+2);
             else indices.push(start,start+1,start+2,start,start+2,start+3);
           }
@@ -427,6 +439,53 @@ function build(buildings,overview,profiles,fine=false){
             if((area>0)===(ri===0))indices.push(cap,cap+2,cap+1,cap,cap+3,cap+2);
             else indices.push(cap,cap+1,cap+2,cap,cap+2,cap+3);
           }
+          if(pair){
+            // Preserve the total stock aperture width over two equal bays,
+            // suppress the original central shader window only above the seam.
+            const [u,v,sill,head]=openingBounds(style.family,1),mid=split+(sill+head)*edgeStorey*.5;
+            const size=Math.min((head-sill)*edgeStorey,(v-u)*len*.56),y=mid-size*.5,h=mid+size*.5,depth=.17;
+            // The documented windows have closed roller shutters. Map just
+            // the stock opaque joinery insert to each physical recess back.
+            // Class 7 + local seed 9 selects the unglazed family-1 shutter
+            // (variant 7). Neutral grade keeps the insert's UV bay unchanged.
+            const shutterUV=openingBounds(1,3),shutterFinish=new Color('#4a5550');
+            const shutterCode=9+1024*obstruction;
+            const emit=(points,kind='wall')=>{
+              const off=positions.length/3,jamb=kind==='jamb';
+              for(const [t,Y,d=0] of points){
+                const mx=jamb?t*len+d:t*len,my=kind==='lip'?d:Y-floor;
+                vertex(a[0]+dx*t-nx*d,Y,a[1]+dz*t-nz*d,t,(Y-floor)/edgeStorey,mx,my,
+                  kind==='wall'?wall:recess,surface,-4,facadeCode,y0+1.2-floor,y1-y0);
+              }
+              if((area>0)===(ri===0))indices.push(off,off+2,off+1,off,off+3,off+2);
+              else indices.push(off,off+1,off+2,off,off+2,off+3);
+            };
+            const shutter=(l,r)=>{
+              const off=positions.length/3,[u0,u1,v0,v1]=shutterUV;
+              for(const [t,Y,U,V] of [[l,y,u0,v0],[r,y,u1,v0],[r,h,u1,v1],[l,h,u0,v1]]){
+                vertex(a[0]+dx*t-nx*depth,Y,a[1]+dz*t-nz*depth,U,V,t*len,Y-floor,
+                  shutterFinish,2,7,shutterCode);
+              }
+              if((area>0)===(ri===0))indices.push(off,off+2,off+1,off,off+3,off+2);
+              else indices.push(off,off+1,off+2,off,off+2,off+3);
+            };
+            const strip=(l,r,b0,b1,t0,t1)=>emit([[l,b0],[r,b1],[r,t1],[l,t0]]);
+            strip(0,1,split,split,y,y);
+            let stop=0;
+            for(const start of [0,.5]){
+              const l=start+u*.5,r=start+v*.5;
+              strip(stop,l,y,y,h,h);
+              shutter(l,r);
+              emit([[l,y],[l,y,depth],[l,h,depth],[l,h]],'jamb');
+              emit([[r,y,depth],[r,y],[r,h],[r,h,depth]],'jamb');
+              emit([[l,h],[l,h,depth],[r,h,depth],[r,h]],'lip');
+              emit([[l,y],[r,y],[r,y,depth],[l,y,depth]],'lip');
+              stop=r;
+            }
+            strip(stop,1,y,y,h,h);
+            strip(0,1,h,h,wallTop(p),wallTop(q));
+            openings+=2;authoredUpper=true;
+          }
           if(obreroTop===null&&(cover.rim||cover.keepRimAt?.(point((lo+hi)*.5)))&&(kind!=='s'||teatro)){
             const thickness=.16,innerP=[p[0]-nx*thickness,p[1]-nz*thickness],innerQ=[q[0]-nx*thickness,q[1]-nz*thickness];
             face([p,q,innerQ,innerP],[roof,roof,roof,roof],4,wall,-3);
@@ -447,6 +506,7 @@ function build(buildings,overview,profiles,fine=false){
       spacing:style.spacing,seed:style.seed,outerEdges,edgeKinds,outerHeights:outer.map(cover.at),outerGround:outer.map(p=>heightAt(...p)),
       ...(oasi?{visualFacadeVariant:MARJAL_OASI_RENDER}:{}),
       ...(lowFront===null?{}:{facadeFloors:{[lowFront]:1}}),
+      ...(authoredUpper?{facadeFloors:{[arenalPair]:1}}:{}),
       bounds:[minX,minZ,maxX,maxZ],x,z,start:begin,end:indices.length,sector:b.sector});
   }
   return {position:new Float32Array(positions),color:new Float32Array(colors),uv:new Float32Array(uv),
