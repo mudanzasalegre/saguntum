@@ -1,3 +1,4 @@
+import {LIBERTAD68_PART,libertad68Bands} from './puerto-libertad-68.js';
 import {escola28Roof} from './sagunto-sector21-escola28-roof.js';
 import {teatroBegonaEdge,emitTeatroBegona,teatroBegonaRed} from './puerto-teatre-begona-frente.js';
 import {romaRoof} from './sagunto-sector21-roma-roof.js';
@@ -173,6 +174,9 @@ function build(buildings,overview,profiles,fine=false){
         const inmaculadaBrick=inmaculada?new Color('#ac7060'):null;
         const inmaculadaRender=inmaculada?new Color('#cdb998'):null;
         const materialBreak=floor+2*edgeStorey;
+        const libertad=!overview&&ri===0&&i===5&&b.id===LIBERTAD68_PART&&rings.length===1&&outer.length===7&&
+          a[0]===8220.8&&a[1]===1258.5&&c[0]===8225.9&&c[1]===1261.8&&height===8&&b.levels===2&&
+          storeys===2&&fronts?.[5]==='f'&&fabric?.[2]?.[0]===5&&fabric[2][1]===.625&&!observedProfile&&!pitched;
         const edgeWall=tFront||tWing?new Color(tenenciaPlaster):teatro?new Color(teatroBegonaRed):gomezFinish?new Color('#d2a285'):wall;
         if(tFront||tWing||teatro)classes='s';
         if(!classes){
@@ -334,7 +338,9 @@ function build(buildings,overview,profiles,fine=false){
             edgeWall,surface,upper?-1:family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
           const capAt=cover.wallAt?.(point((lo+hi)*.5))??cover.at;
           const wallTop=v=>palmera||terrace?Math.min(stockRoof,capAt(v)):capAt(v);
-          const quad=(corners,reveal)=>{
+          const quad=(corners,reveal,finish=null)=>{
+            if(libertad&&!finish&&!reveal&&corners.every(v=>v.length===2)&&
+              libertad68Bands(corners,floor+style.storey,(points,tint)=>quad(points,false,new Color(tint))))return;
             const jamb=reveal&&corners.every(([t])=>t===corners[0][0]);
             if(inmaculada){
               // Shared world-plane seam; split masonry/reveals, never drape a
@@ -376,7 +382,7 @@ function build(buildings,overview,profiles,fine=false){
               // and soffits instead span bay width and depth, both in metres.
               const mx=jamb?t*len+inset:t*len,my=reveal&&!jamb?inset:y-floor;
               vertex(a[0]+dx*t-nx*inset,y,a[1]+dz*t-nz*inset,t*bays,(y-floor)/style.storey,mx,my,
-                inset>0?recess:gomezFinish?edgeWall:wall,surface,reveal?-4:family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+                finish??(inset>0?recess:gomezFinish?edgeWall:wall),surface,reveal?-4:family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
             }
             if((area>0)===(ri===0))indices.push(off,off+2,off+1,off,off+3,off+2);
             else indices.push(off,off+1,off+2,off,off+2,off+3);
@@ -387,7 +393,9 @@ function build(buildings,overview,profiles,fine=false){
             floor,storey:edgeStorey,topLeft:wallTop(p),topRight:wallTop(q),quad});
           if(recessed)openings+=recessed;
           else if(inmaculada)quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,wallTop(q)],[lo,wallTop(p)]],false);
-          else {
+          else if(!libertad||!libertad68Bands(
+            [[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,wallTop(q)],[lo,wallTop(p)]],
+            floor+style.storey,(points,tint)=>quad(points,false,new Color(tint)))){
             corner(p,y0+(y1-y0)*lo,lo);corner(q,y0+(y1-y0)*hi,hi);corner(q,wallTop(q),hi);corner(p,wallTop(p),lo);
             if((area>0)===(ri===0))indices.push(start,start+2,start+1,start,start+3,start+2);
             else indices.push(start,start+1,start+2,start,start+2,start+3);

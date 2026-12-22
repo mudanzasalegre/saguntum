@@ -1,3 +1,4 @@
+import {LIBERTAD68_PART,libertad68Bands} from './puerto-libertad-68.js';
 import {isSantJordiRimPath,santJordiRimPathMasks,santJordiNearMasks,clipSantJordiRimPath,nearSantJordiRim} from './castle-sant-jordi-brocles.js';
 import {CASTELL_PAVING,castellPavingAxes,isCastellPavingRoad,coversCastellPavingCell,castellPavingUV,castellMountSampler,castellPavingMaterial,setCastellPavingEra} from './theatre-castell-paving.js';
 import {ESCOLA28_UPPER_PART,escola28Roof} from './sagunto-sector21-escola28-roof.js';
@@ -454,7 +455,17 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
         continue;
       }
       const [topA,topC]=plane?[plane.at([a.x,a.z]),plane.at([c.x,c.z])]:[roofY,roofY];
-      faceQuad(marjalLot?marjalLot.walls:textureFacade?contextWallBuffer:wallBuffer,[a.x,bottomA,a.z],[c.x,bottomC,c.z],[c.x,topC,c.z],[a.x,topA,a.z],wallColor,textureFacade?[0,(bottomA-base)/12,l/12,(bottomC-base)/12,l/12,(topC-base)/12,0,(topA-base)/12]:[0,0,l/3,0,l/3,h/3,0,h/3]);
+      let libertad=false;
+      if(b.id===LIBERTAD68_PART&&ring===p&&i===0&&rings.length===1&&p.length===6&&
+         detailed(cx,cz)&&!marjalLot&&!textureFacade&&!plane&&!gabled&&h===8&&b.levels===2){
+        const u=project(-.2230692,39.6602742),v=project(-.2231278,39.6603052);
+        if(a.x===u.x&&a.z===u.z&&c.x===v.x&&c.z===v.z){
+          libertad=libertad68Bands([[a.x,bottomA,a.z,0,0],[c.x,bottomC,c.z,l/3,0],
+            [c.x,topC,c.z,l/3,h/3],[a.x,topA,a.z,0,h/3]],base+h/2,(points,tint)=>
+            faceQuad(wallBuffer,...points.map(p=>p.slice(0,3)),color(tint),points.flatMap(p=>p.slice(3))));
+        }
+      }
+      if(!libertad)faceQuad(marjalLot?marjalLot.walls:textureFacade?contextWallBuffer:wallBuffer,[a.x,bottomA,a.z],[c.x,bottomC,c.z],[c.x,topC,c.z],[a.x,topA,a.z],wallColor,textureFacade?[0,(bottomA-base)/12,l/12,(bottomC-base)/12,l/12,(topC-base)/12,0,(topA-base)/12]:[0,0,l/3,0,l/3,h/3,0,h/3]);
       if(drawnCrist||drawnGilet||drawnCasa)continue;
       // Small, deep window openings add scale without separate meshes.
       if(detailed(cx,cz)&&surface<3000&&l>4&&l<90&&h>=5) {
