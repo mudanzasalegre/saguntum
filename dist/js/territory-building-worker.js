@@ -122,6 +122,10 @@ function build(buildings,overview,profiles,fine=false){
     }
     const wallHeight=eaves-floor,storeys=Math.max(1,Math.round(wallHeight/style.storey));
     style.storey=wallHeight/storeys;
+    const lowFront=!overview&&b.id==='cat-8541311YJ3984B_part1-0'&&height===6&&b.levels===1&&
+      rings.length===1&&outer.length===12&&outer[6][0]===8436.9&&outer[6][1]===1026.4&&
+      outer[7][0]===8430.2&&outer[7][1]===1022.3&&storeys===2&&fronts?.[6]==='f'&&
+      fabric?.[2]?.[0]===6&&fabric[2][1]===.625&&!observedProfile&&!pitched?6:null;
     let axis=[1,0],longest=0;
     for(let i=0;i<outer.length;i++){
       const a=outer[i],q=outer[(i+1)%outer.length],dx=q[0]-a[0],dz=q[1]-a[1],len=Math.hypot(dx,dz);
@@ -338,6 +342,7 @@ function build(buildings,overview,profiles,fine=false){
             edgeWall,surface,upper?-1:family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
           const capAt=cover.wallAt?.(point((lo+hi)*.5))??cover.at;
           const wallTop=v=>palmera||terrace?Math.min(stockRoof,capAt(v)):capAt(v);
+          const oneLevel=ri===0&&i===lowFront,visibleTop=oneLevel?v=>Math.min(wallTop(v),floor+style.storey):wallTop;
           const quad=(corners,reveal,finish=null)=>{
             if(libertad&&!finish&&!reveal&&corners.every(v=>v.length===2)&&
               libertad68Bands(corners,floor+style.storey,(points,tint)=>quad(points,false,new Color(tint))))return;
@@ -390,15 +395,22 @@ function build(buildings,overview,profiles,fine=false){
           const recessed=fine&&(kind==='f'||kind==='p')&&Math.abs((hi-lo)*bays-1)<.00001&&recessedBay({
             bay:Math.round(lo*bays),family:style.family,portal:kind==='p',seed,left:lo,right:hi,
             groundLeft:y0+1.2+(y1-y0)*lo,groundRight:y0+1.2+(y1-y0)*hi,
-            floor,storey:edgeStorey,topLeft:wallTop(p),topRight:wallTop(q),quad});
+            floor,storey:edgeStorey,topLeft:visibleTop(p),topRight:visibleTop(q),quad});
           if(recessed)openings+=recessed;
           else if(inmaculada)quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,wallTop(q)],[lo,wallTop(p)]],false);
           else if(!libertad||!libertad68Bands(
             [[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,wallTop(q)],[lo,wallTop(p)]],
             floor+style.storey,(points,tint)=>quad(points,false,new Color(tint)))){
-            corner(p,y0+(y1-y0)*lo,lo);corner(q,y0+(y1-y0)*hi,hi);corner(q,wallTop(q),hi);corner(p,wallTop(p),lo);
+            corner(p,y0+(y1-y0)*lo,lo);corner(q,y0+(y1-y0)*hi,hi);corner(q,visibleTop(q),hi);corner(p,visibleTop(p),lo);
             if((area>0)===(ri===0))indices.push(start,start+2,start+1,start,start+3,start+2);
             else indices.push(start,start+1,start+2,start,start+2,start+3);
+          }
+          if(oneLevel&&Math.min(wallTop(p)-visibleTop(p),wallTop(q)-visibleTop(q))>.001){
+            const cap=positions.length/3;
+            corner(p,visibleTop(p),lo,true);corner(q,visibleTop(q),hi,true);
+            corner(q,wallTop(q),hi,true);corner(p,wallTop(p),lo,true);
+            if((area>0)===(ri===0))indices.push(cap,cap+2,cap+1,cap,cap+3,cap+2);
+            else indices.push(cap,cap+1,cap+2,cap,cap+2,cap+3);
           }
           if((palmera||terrace)&&Math.max(capAt(p)-wallTop(p),capAt(q)-wallTop(q))>.001){
             // Neutral upper wall above the existing procedural bays: do not infer new floors or openings.
@@ -434,6 +446,7 @@ function build(buildings,overview,profiles,fine=false){
     rows.push({id:b.id,rings,usage:b.usage,year:fabric?.[4],floor,roof,eaves,style:style.family,storey:style.storey,
       spacing:style.spacing,seed:style.seed,outerEdges,edgeKinds,outerHeights:outer.map(cover.at),outerGround:outer.map(p=>heightAt(...p)),
       ...(oasi?{visualFacadeVariant:MARJAL_OASI_RENDER}:{}),
+      ...(lowFront===null?{}:{facadeFloors:{[lowFront]:1}}),
       bounds:[minX,minZ,maxX,maxZ],x,z,start:begin,end:indices.length,sector:b.sector});
   }
   return {position:new Float32Array(positions),color:new Float32Array(colors),uv:new Float32Array(uv),

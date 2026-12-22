@@ -177,7 +177,7 @@ export function nearFacades(group){
             }
             continue;
           }
-          for(let level=1;level<floors&&count<limit;level++){
+          for(let level=1;level<(r.facadeFloors?.[i]??floors)&&count<limit;level++){
             if(r.floor+(level+.87)*r.storey>topAtBay-.05)continue;
             const balcony=balconyBay(j,level,seed);
             const y=r.floor+(level+(balcony?.112:.286))*r.storey;
