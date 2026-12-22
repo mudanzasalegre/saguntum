@@ -101,7 +101,24 @@ function build(buildings,overview,profiles,fine=false){
     const oasi=!overview&&isMarjalOasi(b,rings,fabric),firstVertex=positions.length/3;
     const pitched=!plane&&localRoof===null&&documentedRoof===undefined&&rings.length===1&&ridge(outer,b,lid);
     const observedProfile=palmera?.profile??(!plane&&localRoof===null&&documentedRoof===undefined?fabric?.[3]:null);
-    const eaves=palmera||terrace?stockRoof:!observedProfile&&pitched?roof-pitched.rise:roof,outerEdges=[],edgeKinds=[];
+    let eaves=palmera||terrace?stockRoof:!observedProfile&&pitched?roof-pitched.rise:roof;
+    const outerEdges=[],edgeKinds=[];
+    // These contiguous cadastral two-storey bodies have a fitted pitched roof.
+    // The street eave, not the crest, bounds their two facade levels. Keep the
+    // exact published roof profile, footprint, height and ground contacts.
+    const llorenteEaves=(!overview&&b.levels===2&&height===8&&observedProfile)?({
+      "cat-8340705YJ3984A_part2-0":{edge:2,profile:[-0.5547,0.83205,0.042,0.3518]},
+      "cat-8340706YJ3984A_part4-0":{edge:3,profile:[-0.54499,0.83844,-0.0,0.304]},
+      "cat-8340707YJ3984A_part3-0":{edge:1,profile:[-0.54237,0.84014,-0.636,0.2892]},
+      "cat-8340708YJ3984A_part2-0":{edge:2,profile:[-0.5547,0.83205,-0.083,0.3221]},
+    })[b.id]:null;
+    if(llorenteEaves&&observedProfile.every((value,i)=>value===llorenteEaves.profile[i])){
+      const [nx,nz,crest,gradient]=observedProfile;
+      const slope=p=>-Math.abs((p[0]-x)*nx+(p[1]-z)*nz-crest)*gradient;
+      const low=Math.min(...outer.map(slope)),amplitude=Math.min(1,Math.max(0,roof-ground.at(-1)-.5)/Math.max(.001,-low));
+      const i=llorenteEaves.edge,a=roof+slope(outer[i])*amplitude,c=roof+slope(outer[(i+1)%outer.length])*amplitude;
+      if(Math.abs(a-c)<.22&&Math.min(a,c)-floor>=5&&Math.min(a,c)-floor<=8)eaves=Math.min(a,c);
+    }
     const wallHeight=eaves-floor,storeys=Math.max(1,Math.round(wallHeight/style.storey));
     style.storey=wallHeight/storeys;
     let axis=[1,0],longest=0;
