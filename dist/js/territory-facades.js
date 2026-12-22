@@ -131,6 +131,11 @@ export function nearFacades(group){
         const along=Math.min(length,Math.max(0,(x-a[0])*tx+(z-a[1])*tz));
         if(Math.hypot(a[0]+tx*along-x,a[1]+tz*along-z)>reach)continue;
         const bays=baysOn(length,r.spacing),bayWidth=length/bays;
+        // Segorbe 86, public side only. The middle bay above the entrance is
+        // the sole projecting balcony; window relief and stock cadastre stay.
+        const segorbe86Balcony=!r.classic&&i===5&&bays===3&&
+          r.id==='cat-8441822YJ3984A_part1-0'&&loop.length===7&&r.edgeKinds?.[i]==='fpf'&&
+          a[0]===8334.6&&a[1]===1114.8&&b[0]===8341.5&&b[1]===1119.0;
         const at=(cx,cy,cz,u,v,w,h,d,color,tilt)=>piece(cx+tx*u+nx*v,cy,cz+tz*u+nz*v,yaw,w,h,d,color,tilt);
         for(let j=0;j<bays&&count<limit;j++){
           const px=a[0]+dx*(j+.5)/bays,pz=a[1]+dz*(j+.5)/bays;
@@ -211,6 +216,7 @@ export function nearFacades(group){
             if(y-.065-localGround<2.35)continue;
             // Verify both outer corners as well as the bay centre on angled blocks.
             if([-.5,0,.5].some(t=>occupied(px+tx*t*w+nx*depth,pz+tz*t*w+nz*depth)))continue;
+            if(segorbe86Balcony&&(j!==1||level!==1))continue;
             at(px,y,pz,0,depth*.50,w,.13,depth,stone);
             const rim=depth-.045;
             if(!historic&&r.seed%3===1){
