@@ -290,6 +290,21 @@ export function architecturalMaterial(night,photography){
             litWindow=glassAmt*step(.64,tone)*mix(.3,1.,tone);
             reliefWeight*=1.-trim.a;
           }
+          // Capità Pallarés 8: rusticated plaster on the long observed
+          // outer edge only. Keep the existing apertures and mesh.
+          vec2 capitaQ=vArchXZ-vec2(3312.,-828.9);
+          vec2 capitaAxis=vec2(.99115044,.13274336);
+          float capitaU=dot(capitaQ,capitaAxis);
+          float capitaV=abs(dot(capitaQ,vec2(-capitaAxis.y,capitaAxis.x)));
+          if(capitaV<.025&&capitaU>.16&&capitaU<11.14&&localHeight>.48&&vArchBay.y<.94&&vArchRange<35.){
+            float groundPanel=smoothstep(.48,.62,localHeight)*(1.-smoothstep(.82,.94,vArchBay.y));
+            float sidePanel=smoothstep(.16,.27,capitaU)*(1.-smoothstep(11.03,11.14,capitaU));
+            float stripe=abs(fract(localHeight*2.35)-.5);
+            float aa=.045; // illustrative blur; no derivatives in a divergent mask
+            float rustication=1.-smoothstep(.025,.025+aa,stripe);
+            float mixCapita=groundPanel*sidePanel*(1.-smoothstep(20.,35.,vArchRange))*(1.-joineryCover)*archDetail;
+            diffuseColor.rgb*=1.-.20*rustication*mixCapita;
+          }
           // A rain-wetted porous wall stays rough; it must never become a
           // mirror or darken the glazing and doors composited above. The base
           // follows the measured street grade and eaves shelter the wall.
