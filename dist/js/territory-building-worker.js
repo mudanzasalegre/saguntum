@@ -20,6 +20,7 @@ import {emitMarjalOasi,isMarjalOasi,MARJAL_OASI_RENDER} from './territory-marjal
 import {terrainSampler,insideRing} from './territory-coordinates.js';
 import {buildingStyle,baysOn,edgeSeed} from './territory-building-style.js';
 import {aerialGeometry} from './territory-building-aerial.js';
+import {obreroVisualTop,withObreroOverview} from './puerto-jesus-obrero-tower.js';
 import {buildingFabric,roofFabric} from './territory-building-roof.js';
 import {recessedBay} from './territory-building-openings.js';
 import {tenenciaElevation,emitTenenciaElevation,tenenciaPlaster,tenenciaWing,emitTenenciaWing} from './puerto-tenencia-frente.js';
@@ -119,7 +120,12 @@ function build(buildings,overview,profiles,fine=false){
       points.forEach((p,i)=>roofPoint(p,heights[i],surface,color,family));
       for(let j=1;j<points.length-1;j++)indices.push(start,start+j+1,start+j);
     };
-    const cover=roofFabric({rings,profile:observedProfile,roof,height,groundHigh:ground.at(-1),rect:pitched,style,lid,x,z,face,terrace,allowRim:localRoof===null,absolutePlane:plane?.at,section:measuredSection});
+    const obreroTop=!observedProfile&&!pitched?obreroVisualTop(b,rings,floor):null;
+    // Keep the stock lower walls, detail metadata, and ground contact. Only
+    // relocate the cap; no intermediate roof or new openings in the tower.
+    const capFace=obreroTop===null?face:(points,ys,surface,c,family)=>
+      face(points,ys.map(()=>obreroTop),surface,c,family);
+    const cover=roofFabric({rings,profile:observedProfile,roof,height,groundHigh:ground.at(-1),rect:pitched,style,lid,x,z,face:capFace,terrace,allowRim:localRoof===null,absolutePlane:plane?.at,section:measuredSection});
     const tenencia=tenenciaElevation(b.id,outer,cover,roof,!overview&&!!observedProfile);
     if(!overview&&b.id===ESCOLA_SOLAR_PART&&!observedProfile&&!pitched){
       emitEscolaSolar({id:b.id,deckAt:()=>cover.deck,
@@ -332,7 +338,14 @@ function build(buildings,overview,profiles,fine=false){
             if((area>0)===(ri===0))indices.push(cap,cap+2,cap+1,cap,cap+3,cap+2);
             else indices.push(cap,cap+1,cap+2,cap,cap+2,cap+3);
           }
-          if((cover.rim||cover.keepRimAt?.(point((lo+hi)*.5)))&&(kind!=='s'||teatro)){
+          if(obreroTop!==null){
+            const cap=positions.length/3;
+            corner(p,wallTop(p),lo,true);corner(q,wallTop(q),hi,true);
+            corner(q,obreroTop,hi,true);corner(p,obreroTop,lo,true);
+            if((area>0)===(ri===0))indices.push(cap,cap+2,cap+1,cap,cap+3,cap+2);
+            else indices.push(cap,cap+1,cap+2,cap,cap+2,cap+3);
+          }
+          if(obreroTop===null&&(cover.rim||cover.keepRimAt?.(point((lo+hi)*.5)))&&(kind!=='s'||teatro)){
             const thickness=.16,innerP=[p[0]-nx*thickness,p[1]-nz*thickness],innerQ=[q[0]-nx*thickness,q[1]-nz*thickness];
             face([p,q,innerQ,innerP],[roof,roof,roof,roof],4,wall,-3);
             face([innerQ,innerP,innerP,innerQ],[roof,roof,cover.deck,cover.deck],0,wall,-3);
@@ -385,7 +398,7 @@ self.onmessage=async ({data:m})=>{
     const res=await fetch(m.url);
     if(!res.ok)throw Error(String(res.status));
     if(m.key.startsWith('aerial-')){
-      const result=await aerialGeometry(res,heightAt);
+      const result=await aerialGeometry(res,heightAt,m.key);
       self.postMessage({key:m.key,result},result.flatMap(g=>[g.position.buffer,g.normal.buffer,g.color.buffer,g.index.buffer]));
       return;
     }
@@ -394,7 +407,7 @@ self.onmessage=async ({data:m})=>{
       sourceTiles.set(m.key,new Map(tile.buildings.map((b,i)=>[b.id,{b,profile:profiles?.[i]}])));
       trimSources();
     }
-    const result=build(tile.buildings,m.key==='overview',profiles);
+    const result=build(m.key==='overview'?withObreroOverview(tile.buildings):tile.buildings,m.key==='overview',profiles);
     postGeometry(m.key,result);
   }catch(e){self.postMessage({key:m.key,error:String(e)});}
 };

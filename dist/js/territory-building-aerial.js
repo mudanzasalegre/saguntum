@@ -4,6 +4,7 @@ import {petresRoofHeight} from './sagunto-petres-roof-recess.js';
 import {Color,ShapeUtils,Vector2} from '../assets/vendor/three.core.js';
 import {roofFabric} from './territory-building-roof.js';
 import {buildingStyle} from './territory-building-style.js';
+import {withObreroSkyline,obreroAerialTop} from './puerto-jesus-obrero-tower.js';
 
 const uses=['residential','industrial','agriculture','detached','retail','office','publicServices'];
 // Representatives of the intervals tested by buildingStyle. They select a
@@ -13,9 +14,10 @@ const epochs=[null,1930,1945,1970,1995,2005];
 // Exact half-metre XY, encoded per 500 m sector. Long-distance triangles
 // keep byte normals and colours. Geometry and illumination-facing normals
 // are generated in the same worker as the local, detailed buildings.
-export async function aerialGeometry(response,heightAt){
+export async function aerialGeometry(response,heightAt,key){
   const inflated=response.body.pipeThrough(new DecompressionStream('gzip'));
   const parcels=await new Response(inflated).json(),groups=new Map();
+  const obrero=withObreroSkyline(parcels,key);
   const wall=new Color(),roof=new Color();
   for(const [sector,records] of Object.entries(parcels)){
     const [sx,sz]=sector.split('_').map(Number);
@@ -26,7 +28,8 @@ export async function aerialGeometry(response,heightAt){
       g.position.push(x,y,z);g.normal.push(Math.round(nx*127),Math.round(ny*127),Math.round(nz*127));
       g.color.push(Math.round(c.r*255),Math.round(c.g*255),Math.round(c.b*255));
     }
-    for(const [raw,h,tint,usage,loops,facade,profile] of records){
+    for(const row of records){
+      const [raw,h,tint,usage,loops,facade,profile]=row;
       const id=raw[0]===':'?raw.slice(1):'cat-'+raw;
       const documentedRoof=petresRoofHeight(id),height=documentedRoof??h*.1;
       const rings=loops.map(flat=>{
@@ -41,7 +44,7 @@ export async function aerialGeometry(response,heightAt){
       const minZ=Math.min(...outer.map(p=>p.y)),maxZ=Math.max(...outer.map(p=>p.y));
       const x=(minX+maxX)/2,z=(minZ+maxZ)/2;
       const palmera=palmeraRoof(id,x,z,ground.at(-1)),terrace=palmeraTerrace(id,x,z,ground.at(-1));
-      const top=palmera?.peak??terrace?.peak??stockTop;
+      const top=row===obrero?obreroAerialTop(heightAt):palmera?.peak??terrace?.peak??stockTop;
       const shape=palmera?.profile??profile;
       const style=facade===undefined?null:buildingStyle({id,usage:uses[facade%8]},x,z,height,epochs[facade>>3]);
       wall.set(style?.finish||brick);roof.setHex(tint>=0?tint:usage===1?0xa6a9a2:[0xbda48f,0xbca998,0xb0a292,0xc0b4a0][shade]);
