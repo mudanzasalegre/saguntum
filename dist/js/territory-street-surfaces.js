@@ -43,6 +43,15 @@ export function usesAbrilSett(f){
     f.points?.length===abrilSettPoints.length&&
     f.points.every(([x,z],i)=>x===abrilSettPoints[i][0]&&z===abrilSettPoints[i][1]);
 }
+// Keep the short return into Hospital unchanged: August 2022
+// street-level evidence resolves only the two straighter Abril links.
+const abrilHospitalPoints=[[3295.2,-794.7],[3287.6,-796.2],[3263.3,-800],[3259.8,-794.9]];
+function usesAbrilHospitalSett(f){
+  return f?.id==='163568660:2'&&f.osm===163568660&&f.kind==='living_street'&&f.width===4&&
+    f.surface==null&&!f.offset&&!f.deck&&!f.bridge&&!f.tunnel&&
+    f.points?.length===abrilHospitalPoints.length&&
+    f.points.every(([x,z],i)=>x===abrilHospitalPoints[i][0]&&z===abrilHospitalPoints[i][1]);
+}
 function profile(f){
   if(f.kind==='rail')return [5,2];
   if(f.kind==='riverbed')return [7,0];
@@ -290,6 +299,8 @@ export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigola
     const points=f.points;if(!points||points.length<2)return;
     const sanFernandoReserve=westGravel&&isSanFernandoLowerReserve(f);
     const line=[],westRows=westGravel&&(f.osm===180732348||sanFernandoReserve)?new Set():null,width=f.width||4,[slot,style]=profile(f),sidewalk=Boolean(f.offset);
+    const abrilHospital=usesAbrilHospitalSett(f);
+    let abrilLastSettRow=-1;
     for(let i=0;i+1<points.length;i++){
       const [x,z]=points[i],dx=points[i+1][0]-x,dz=points[i+1][1]-z;
       if(Math.abs(dx)+Math.abs(dz)<.01)continue;
@@ -312,6 +323,7 @@ export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigola
         if(westDuplicate)westRows.add(line.length);
         line.push([x+dx*j/n,z+dz*j/n,f.deck?T.MathUtils.lerp(f.deck[i],f.deck[i+1],j/n):null]);
       }
+      if(abrilHospital&&i===1)abrilLastSettRow=line.length;
     }
     line.push([...points.at(-1),f.deck?.at(-1)]);if(line.length<2)return;
     let length=0;
@@ -335,7 +347,10 @@ export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigola
         const offset=(f.offset||0)+sign*lateral,vx=x+nx/safe*offset,vz=z+nz/safe*offset;
         const rise=profilePoint?profilePoint[1]:sidewalk?.32:.20;
         pos.push(vx,(deck??heightAt(vx,vz))+rise,vz);
-        uv.push(lateral,length);profiles.push(slot,metres[slot],width/2,style);
+        // Both existing triangles of an Abril quad use the later row as
+        // their flat provoking vertex; retain the existing finish on the bend.
+        const finish=i<=abrilLastSettRow?4:slot;
+        uv.push(lateral,length);profiles.push(finish,metres[finish],width/2,style);
       }
       if(rigola&&i&&columns===2&&!sidewalk&&f.id==='163560117:3'){
         const s=first+(i-1)*columns,t=s+columns,at=k=>pos.slice(k*3,k*3+3);
