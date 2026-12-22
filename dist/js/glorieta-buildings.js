@@ -165,8 +165,20 @@ export function buildGlorietaBuildings(data,heightAt,includeTownHall=true){
   const roofColor=new T.Color(building.roofColor||'#b9b0a0');
   for(const loop of [ring,...holes]){
    for(let i=0;i<loop.length-1;i++){
-    const [x,z]=loop[i],[xx,zz]=loop[i+1];
-    wall.quad([x,heightAt(x,z)-.57,z],[xx,heightAt(xx,zz)-.57,zz],[xx,gy+h,zz],[x,gy+h,z],tint);
+    const [x,z]=loop[i],[xx,zz]=loop[i+1],y=heightAt(x,z),yy=heightAt(xx,zz);
+    const capita=loop===ring&&id==='cat-3460808YJ3936A_part1-0'&&ring.length===15&&i===6&&
+      Math.hypot(x+102.579,z+147.9)<.001&&Math.hypot(xx+93.892,zz+146.163)<.001;
+    const top=gy+h,head=gy+.08+Math.min(2.62,h-.44);
+    if(capita&&head>Math.max(y,yy)+.25&&top>head+.25){
+     // The 2022 street view and Rosario Torrejón, fig. 10, agree on
+     // blue-green render on the ground-floor panels and a pale stone base.
+     // Paint only the existing backing plane; band divisions are approximate
+     // colour cues within the current storefront, not surveyed elevations.
+     const foot=y+(head-y)*.20,ff=yy+(head-yy)*.20;
+     wall.quad([x,y-.57,z],[xx,yy-.57,zz],[xx,ff,zz],[x,foot,z],new T.Color('#b6a48e'));
+     wall.quad([x,foot,z],[xx,ff,zz],[xx,head,zz],[x,head,z],new T.Color('#59969d'));
+     wall.quad([x,head,z],[xx,head,zz],[xx,top,zz],[x,top,z],tint);
+    }else wall.quad([x,y-.57,z],[xx,yy-.57,zz],[xx,top,zz],[x,top,z],tint);
    }
   }
   for(const tri of triangulate(ring,holes)){
