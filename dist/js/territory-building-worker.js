@@ -146,7 +146,8 @@ function build(buildings,overview,profiles,fine=false){
         const tFront=tenencia&&ri===0&&i<3;
         const tWing=tenencia&&ri===0?tenenciaWing(i,a,c):null;
         const teatro=!overview&&ri===0&&fronts?.[i]==='f'&&fabric?.[2]==null&&teatroBegonaEdge(b.id,i,a,c);
-        const edgeWall=tFront||tWing?new Color(tenenciaPlaster):teatro?new Color(teatroBegonaRed):wall;
+        const gomezFinish=!overview&&ri===0&&i===4&&outer.length===6&&height===4.4&&b.id==='cat-8441910YJ3984A_part1-0'&&a[0]===8346.8&&a[1]===1081.6&&c[0]===8351.8&&c[1]===1084.6;
+        const edgeWall=tFront||tWing?new Color(tenenciaPlaster):teatro?new Color(teatroBegonaRed):gomezFinish?new Color('#d2a285'):wall;
         if(tFront||tWing||teatro)classes='s';
         if(!classes){
           const shared=occupied&&[.25,.5,.75].filter(t=>occupied(a[0]+dx*t+nx*.32,a[1]+dz*t+nz*.32,b)).length>=2;
@@ -302,7 +303,7 @@ function build(buildings,overview,profiles,fine=false){
           const p=point(lo),q=point(hi),start=positions.length/3;
           const kind=modes[Math.min(bays-1,Math.floor((lo+hi)*.5*bays))];
           const family=kind==='s'?-1:style.family+(kind==='p'?0:kind==='f'?6:12);
-          const surface=tFront||tWing||teatro||kind==='s'&&style.family===2?0:style.surface;
+          const surface=gomezFinish||tFront||tWing||teatro||kind==='s'&&style.family===2?0:style.surface;
           const corner=(v,y,t,upper=false)=>vertex(v[0],y,v[1],t*bays,(y-floor)/style.storey,t*len,y-floor,
             edgeWall,surface,upper?-1:family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
           const capAt=cover.wallAt?.(point((lo+hi)*.5))??cover.at;
@@ -315,7 +316,7 @@ function build(buildings,overview,profiles,fine=false){
               // and soffits instead span bay width and depth, both in metres.
               const mx=jamb?t*len+inset:t*len,my=reveal&&!jamb?inset:y-floor;
               vertex(a[0]+dx*t-nx*inset,y,a[1]+dz*t-nz*inset,t*bays,(y-floor)/style.storey,mx,my,
-                inset>0?recess:wall,surface,reveal?-4:family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+                inset>0?recess:gomezFinish?edgeWall:wall,surface,reveal?-4:family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
             }
             if((area>0)===(ri===0))indices.push(off,off+2,off+1,off,off+3,off+2);
             else indices.push(off,off+1,off+2,off,off+2,off+3);
