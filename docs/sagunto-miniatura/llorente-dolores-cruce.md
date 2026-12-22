@@ -4,7 +4,7 @@ Revisión B21, sector `PUE-E738000-N4393500`. Base de trabajo `f65060ffbfa3b2a20
 
 ## Qué se corrige
 
-Las ortofotos PNOA incorporadas al modelo y la ortofoto ICV definitiva de 2025 (B07/B08) muestran continuidad de la calzada en este cruce. Las aceras sintéticas de Llorente se prolongaban sobre la calzada de Dolores. Se recorta únicamente el solape de sus cuatro tiras derivadas en este punto, usando como máscara el asfalto que ya modela la geometría existente. No se asignan anchos, cotas o materiales físicos adicionales ni se representa un paso de peatones nuevo; la altura real de los bordillos y el detalle fino del pavimento siguen pendientes de comprobación a pie.
+Las ortofotos PNOA incorporadas al modelo y la ortofoto rápida ICV de 2025 (ORa, recortes solapados B07/B08 de la misma campaña) muestran continuidad de la calzada en este cruce. Las aceras sintéticas de Llorente se prolongaban sobre la calzada de Dolores. Se recorta únicamente el solape de sus cuatro tiras derivadas en este punto, usando como máscara el asfalto que ya modela la geometría existente. No se asignan anchos, cotas o materiales físicos adicionales ni se representa un paso de peatones nuevo; la altura real de los bordillos y el detalle fino del pavimento siguen pendientes de comprobación a pie.
 
 - Identificadores de las aproximaciones de Llorente: `157373153:10`, `157373153:11`. La máscara utiliza los segmentos de Dolores `157375211:3` y `157375211:4`.
 - Centro de la corrección: X/Z local `[8251.1,1151.6]`. Se limita a la intersección exacta de las dos cintas y se desactiva si cambian los ejes, anchos o atributos previstos.
