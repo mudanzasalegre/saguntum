@@ -164,6 +164,15 @@ function build(buildings,overview,profiles,fine=false){
         const tWing=tenencia&&ri===0?tenenciaWing(i,a,c):null;
         const teatro=!overview&&ri===0&&fronts?.[i]==='f'&&fabric?.[2]==null&&teatroBegonaEdge(b.id,i,a,c);
         const gomezFinish=!overview&&ri===0&&i===4&&outer.length===6&&height===4.4&&b.id==='cat-8441910YJ3984A_part1-0'&&a[0]===8346.8&&a[1]===1081.6&&c[0]===8351.8&&c[1]===1084.6;
+        // Vives public side only. Three cadastral storeys and two material
+        // fields are corroborated; no other edge or measured window claim.
+        const inmaculada=!overview&&ri===0&&i===31&&b.id==='cat-8441912YJ3984A_part1-0'&&
+          b.levels===3&&height===13&&outer.length===35&&fabric?.[2]?.[0]!==i&&
+          a[0]===8344.5&&a[1]===1050.4&&c[0]===8326.9&&c[1]===1039.9;
+        const edgeStorey=inmaculada?wallHeight/3:style.storey;
+        const inmaculadaBrick=inmaculada?new Color('#ac7060'):null;
+        const inmaculadaRender=inmaculada?new Color('#cdb998'):null;
+        const materialBreak=floor+2*edgeStorey;
         const edgeWall=tFront||tWing?new Color(tenenciaPlaster):teatro?new Color(teatroBegonaRed):gomezFinish?new Color('#d2a285'):wall;
         if(tFront||tWing||teatro)classes='s';
         if(!classes){
@@ -307,7 +316,7 @@ function build(buildings,overview,profiles,fine=false){
         }
         // An authored wall remains an exterior detail candidate. Its solid bays
         // suppress procedural accessories while keeping the existing LOD handoff.
-        if(ri===0){outerEdges.push(teatro||modes.includes('f')||modes.includes('p'));edgeKinds.push(modes);}
+        if(ri===0){outerEdges.push(teatro||modes.includes('f')||modes.includes('p'));edgeKinds.push(inmaculada?'s'.repeat(bays):modes);}
         const point=t=>[a[0]+dx*t,a[1]+dz*t];
         const cuts=[0];
         // Preserve the existing rim segmentation even after disabling all generic facade bays.
@@ -326,8 +335,42 @@ function build(buildings,overview,profiles,fine=false){
           const capAt=cover.wallAt?.(point((lo+hi)*.5))??cover.at;
           const wallTop=v=>palmera||terrace?Math.min(stockRoof,capAt(v)):capAt(v);
           const quad=(corners,reveal)=>{
-            const off=positions.length/3;
             const jamb=reveal&&corners.every(([t])=>t===corners[0][0]);
+            if(inmaculada){
+              // Shared world-plane seam; split masonry/reveals, never drape a
+              // panel over a window or change that bay's physical boundary.
+              const cut=(above)=>{
+                const keep=v=>above?v[1]>=materialBreak:v[1]<=materialBreak;
+                const piece=[];
+                for(let j=0;j<corners.length;j++){
+                  const A=corners[j],B=corners[(j+1)%corners.length],inA=keep(A),inB=keep(B);
+                  if(inA)piece.push(A);
+                  if(inA!==inB&&A[1]!==materialBreak&&B[1]!==materialBreak){
+                    const f=(materialBreak-A[1])/(B[1]-A[1]);
+                    piece.push([A[0]+(B[0]-A[0])*f,materialBreak,(A[2]||0)+((B[2]||0)-(A[2]||0))*f]);
+                  }
+                }
+                return piece;
+              };
+              const draw=(pts,upper)=>{
+                if(pts.length<3)return;
+                const off=positions.length/3,colour=(upper?inmaculadaRender:inmaculadaBrick);
+                for(const [t,y,inset=0] of pts){
+                  const mx=jamb?t*len+inset:t*len,my=reveal&&!jamb?inset:y-floor;
+                  vertex(a[0]+dx*t-nx*inset,y,a[1]+dz*t-nz*inset,t*bays,(y-floor)/edgeStorey,mx,my,
+                    inset>0?colour.clone().multiplyScalar(.62):colour,upper?0:1,reveal?-4:family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+                }
+                for(let k=1;k+1<pts.length;k++){
+                  if((area>0)===(ri===0))indices.push(off,off+k+1,off+k);
+                  else indices.push(off,off+k,off+k+1);
+                }
+              };
+              if(corners.every(v=>v[1]<=materialBreak))draw(corners,false);
+              else if(corners.every(v=>v[1]>=materialBreak))draw(corners,true);
+              else {draw(cut(false),false);draw(cut(true),true);}
+              return;
+            }
+            const off=positions.length/3;
             for(const [t,y,inset=0] of corners){
               // A return turns the material's metric axis into the wall. Sills
               // and soffits instead span bay width and depth, both in metres.
@@ -341,8 +384,9 @@ function build(buildings,overview,profiles,fine=false){
           const recessed=fine&&(kind==='f'||kind==='p')&&Math.abs((hi-lo)*bays-1)<.00001&&recessedBay({
             bay:Math.round(lo*bays),family:style.family,portal:kind==='p',seed,left:lo,right:hi,
             groundLeft:y0+1.2+(y1-y0)*lo,groundRight:y0+1.2+(y1-y0)*hi,
-            floor,storey:style.storey,topLeft:wallTop(p),topRight:wallTop(q),quad});
+            floor,storey:edgeStorey,topLeft:wallTop(p),topRight:wallTop(q),quad});
           if(recessed)openings+=recessed;
+          else if(inmaculada)quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,wallTop(q)],[lo,wallTop(p)]],false);
           else {
             corner(p,y0+(y1-y0)*lo,lo);corner(q,y0+(y1-y0)*hi,hi);corner(q,wallTop(q),hi);corner(p,wallTop(p),lo);
             if((area>0)===(ri===0))indices.push(start,start+2,start+1,start,start+3,start+2);
