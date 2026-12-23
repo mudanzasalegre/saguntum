@@ -251,6 +251,16 @@ function build(buildings,overview,profiles,fine=false){
           a[0]===3231.7&&a[1]===-870.5&&c[0]===3241.7&&c[1]===-869.6&&
           fronts?.[7]==='f'&&fabric?.[2]?.[0]===7&&fabric[2][1]===.583&&fabric[4]===1960&&
           !observedProfile&&!pitched&&!cover.cuts;
+        // Banys 3: return of the supported Abril 14 finish, not a second
+        // surveyed elevation. Match the authored south plinth height at e11.
+        const banys3Return=!overview&&ri===0&&(i===9||i===10)&&
+          b.id==='cat-3460801YJ3936A_part2-0'&&height===13&&b.levels===3&&
+          rings.length===1&&outer.length===13&&
+          fabric?.[1]==='s/s/s/s/s/s/s/s/s/f/f/f/s'&&
+          fabric?.[2]?.[0]===11&&fabric[2][1]===.562&&fabric[4]===2001&&
+          !observedProfile&&!pitched&&!cover.cuts&&
+          (i===9?a[0]===3300.3&&a[1]===-803.8&&c[0]===3299.9&&c[1]===-801.4:
+                 a[0]===3299.9&&a[1]===-801.4&&c[0]===3299.2&&c[1]===-797.1);
         const edgeWall=tFront||tWing?new Color(tenenciaPlaster):teatro?new Color(teatroBegonaRed):gomezFinish?new Color('#d2a285'):wall;
         if(tFront||tWing||teatro)classes='s';
         if(!classes){
@@ -526,6 +536,43 @@ function build(buildings,overview,profiles,fine=false){
           const wallTop=v=>palmera||terrace?Math.min(stockRoof,capAt(v)):capAt(v);
           const oneLevel=ri===0&&i===lowFront,visibleTop=oneLevel?v=>Math.min(wallTop(v),floor+style.storey):wallTop;
           const quad=(corners,reveal,finish=null,wallOnly=false)=>{
+            if(banys3Return&&!finish&&!reveal&&corners.every(v=>v.length===2)){
+              const grade=t=>y0+1.2+(y1-y0)*t;
+              const split=([t,Y])=>Y-grade(t)-3.54;
+              if(corners.some(p=>split(p)<0)){
+                // Keep the entire footprint plane, apertures and UV mapping.
+                // The heights inherit the neighbouring authored face by design.
+                const divide=(rows,dist,positive)=>rows.flatMap((A,k)=>{
+                  const B=rows[(k+1)%rows.length],da=dist(A),db=dist(B),out=[];
+                  if(positive?da>=0:da<=0)out.push(A);
+                  if((da<0&&db>0)||(da>0&&db<0)){
+                    const f=da/(da-db);
+                    out.push([A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f]);
+                  }
+                  return out;
+                });
+                const paint=(part,tint,material)=>{
+                  if(part.length<3)return;
+                  const signed=part.reduce((sum,A,k)=>{
+                    const B=part[(k+1)%part.length];return sum+A[0]*B[1]-B[0]*A[1];
+                  },0);
+                  if(Math.abs(signed)<1e-8)return;
+                  const off=positions.length/3,colour=tint?new Color(tint):wall;
+                  for(const [t,Y] of part)
+                    vertex(a[0]+dx*t,Y,a[1]+dz*t,t*bays,(Y-floor)/style.storey,t*len,Y-floor,
+                      colour,material,family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+                  for(let j=1;j+1<part.length;j++){
+                    if((area>0)===(ri===0))indices.push(off,off+j+1,off+j);
+                    else indices.push(off,off+j,off+j+1);
+                  }
+                };
+                const lower=divide(corners,split,false),plinth=([t,Y])=>Y-grade(t)-.84;
+                paint(divide(lower,plinth,false),'#92948f',3);
+                paint(divide(lower,plinth,true),'#c7b198',1);
+                paint(divide(corners,split,true),null,surface);
+                return;
+              }
+            }
             if(fursLower&&!finish&&!reveal&&corners.every(v=>v.length===2)){
               const split=floor+style.storey;
               if(corners.some(([,Y])=>Y<split)){
@@ -900,6 +947,8 @@ function build(buildings,overview,profiles,fine=false){
             floor,storey:edgeStorey,topLeft:pair||inmaculadaDolores?split:visibleTop(p),topRight:pair||inmaculadaDolores?split:visibleTop(q),quad:vives64Quad,
             groundInsert:closedArch?args=>{const accepted=closedArch(args);if(accepted)oldHead157=args.head;return accepted;}:escolaGround??vives64Ground??casalGround??undefined});
           if(recessed)openings+=recessed+Number(window57);
+          else if(!closed53&&banys3Return)quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],
+            [hi,visibleTop(q)],[lo,visibleTop(p)]],false);
           else if(!closed53&&(inmaculada||perugaFinish||inmaculadaDolores||fursLower))quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,inmaculadaDolores?split:wallTop(q)],[lo,inmaculadaDolores?split:wallTop(p)]],false);
           else if(!escolaStreet&&!casalStreet&&!closed53&&(!libertad||!libertad68Bands(
             [[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,wallTop(q)],[lo,wallTop(p)]],
