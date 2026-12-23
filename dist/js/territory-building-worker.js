@@ -417,6 +417,16 @@ function build(buildings,overview,profiles,fine=false){
           Math.abs(y1-y0)<1.4&&floor+style.storey-Math.max(y0,y1)-1.2>2.6;
         if(casal3)noPortalFrame={ [i]:entrance };
 
+        // Sant Ramon 14: documented lower revoco, west leaf and east grille.
+        // This is a visual approximation of closed fittings, not an elevation survey.
+        const ramon14=!overview&&ri===0&&i===7&&b.id==='cat-3358312YJ3935G_part1-0'&&
+          height===7&&b.levels===2&&style.family===0&&storeys===2&&Math.abs(style.storey-3.5)<1e-8&&
+          rings.length===1&&outer.length===9&&a[0]===3192.8&&a[1]===-645.1&&c[0]===3196.8&&c[1]===-644.2&&
+          fabric?.[1]==='s/c/s/c/s/s/s/f/s'&&fabric?.[2]?.[0]===7&&fabric[2][1]===.5&&fabric[4]===1889&&
+          !observedProfile&&!pitched&&!cover.cuts&&modes==='fp'&&bays===2&&entrance===1&&
+          Math.abs(y1-y0)<.32&&floor+style.storey-Math.max(y0,y1)-1.2>2.45;
+        if(ramon14)noPortalFrame={ [i]:entrance };
+
         // Nou d'Octubre 60: one opaque storefront and two separate closures.
         // Match only the exact cadastral frontage in the Fine mesh.
         const octubre60=fine&&!overview&&ri===0&&i===3&&
@@ -694,6 +704,71 @@ function build(buildings,overview,profiles,fine=false){
             else indices.push(off,off+1,off+2,off,off+2,off+3);
           };
           const split=floor+edgeStorey;
+          const r14Light=ramon14?new Color('#e0dbd0'):null;
+          const r14Ground=ramon14?({baseL,baseR,head:oldHead,depth})=>{
+            const west=lo===0,[L,R]=west?[.112,.329]:[.619,.896];
+            const base=t=>baseL+(baseR-baseL)*(t-lo)/(hi-lo);
+            const grade=t=>y0+1.2+(y1-y0)*t,mid=(L+R)*.5;
+            const sill=grade(mid)+(west?.065:.76),head=Math.min(oldHead,grade(mid)+(west?2.16:2.24));
+            const leaf=new Color(west?'#514239':'#42413c'),iron=west?null:new Color('#262625');
+            const shade=r14Light.clone().multiplyScalar(.76);
+            const emit=(pts,col=r14Light,turn=0)=>{
+              const off=positions.length/3;
+              for(const [t,Y,d=0] of pts){
+                const [px,pz]=point(t);
+                vertex(px-nx*d,Y,pz-nz*d,t*bays,(Y-floor)/edgeStorey,t*len+(turn===1?d:0),
+                  turn===2?d:Y-floor,col,surface,-4,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+              }
+              if(area>0)indices.push(off,off+2,off+1,off,off+3,off+2);
+              else indices.push(off,off+1,off+2,off,off+2,off+3);
+            };
+            const rect=(l,r,s,h,d=0,col=r14Light)=>emit([[l,s,d],[r,s,d],[r,h,d],[l,h,d]],col);
+            const pier=(l,r)=>emit([[l,base(l)],[r,base(r)],[r,oldHead],[l,oldHead]]);
+            pier(lo,L);pier(R,hi);
+            emit([[L,base(L)],[R,base(R)],[R,sill],[L,sill]]);
+            if(head<oldHead)rect(L,R,head,oldHead);
+            if(depth){
+              emit([[L,sill],[L,sill,depth],[L,head,depth],[L,head]],shade,1);
+              emit([[R,sill,depth],[R,sill],[R,head],[R,head,depth]],shade,1);
+              emit([[L,head],[L,head,depth],[R,head,depth],[R,head]],shade,2);
+              emit([[L,sill],[R,sill],[R,sill,depth],[L,sill,depth]],shade,2);
+            }
+            // Single opaque leaflet/partition. Vertical grille marks share the
+            // back plane, so no transparent opening or coplanar overlap.
+            if(west)rect(L,R,sill,head,depth,leaf);
+            else{
+              const mid=(sill+head)*.5,half=.0075/len;
+              const gap=(l,r)=>{
+                rect(l,r,sill,mid-.009,depth,leaf);
+                rect(l,r,mid-.009,mid+.009,depth,iron);
+                rect(l,r,mid+.009,head,depth,leaf);
+              };
+              let last=L;
+              for(const part of [.2,.4,.6,.8]){
+                const t=L+(R-L)*part;
+                gap(last,t-half);rect(t-half,t+half,sill,head,depth,iron);last=t+half;
+              }
+              gap(last,R);
+            }
+            return true;
+          }:null;
+          const r14Quad=ramon14?(pts,reveal)=>{
+            if(reveal||pts.some(p=>p.length>2)||pts.every(p=>p[1]>=split))return quad(pts,reveal);
+            // Partition the original plane at the model's existing storey.
+            // Keep the upper attributes and positions, and suppress old
+            // procedural lower lintels only on the replacement white strip.
+            const [A,B,C,D]=pts;
+            const low=pts.every(p=>p[1]<=split)?pts:[A,B,[C[0],split],[D[0],split]];
+            const off=positions.length/3;
+            for(const [t,Y] of low){
+              const [px,pz]=point(t);
+              vertex(px,Y,pz,t*bays,(Y-floor)/edgeStorey,t*len,Y-floor,
+                r14Light,surface,-4,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+            }
+            if(area>0)indices.push(off,off+2,off+1,off,off+3,off+2);
+            else indices.push(off,off+1,off+2,off,off+2,off+3);
+            if(low!==pts)quad([[A[0],split],[B[0],split],C,D],false);
+          }:quad;
           const pair=ri===0&&i===arenalPair&&kind==='p'&&bays===1&&lo===0&&hi===1&&
             Math.min(wallTop(p),wallTop(q))>=split+edgeStorey*.92&&
             split-Math.max(y0,y1)-1.2>=1.6;
@@ -1001,16 +1076,22 @@ function build(buildings,overview,profiles,fine=false){
             casalGate(casalGrade(lo)-1.2,casalGrade(hi)-1.2,sill,head,0);
             quad([[lo,head],[hi,head],[hi,visibleTop(q)],[lo,visibleTop(p)]],false);
           }
+          const r14Street=ramon14&&!fine;
+          if(r14Street){
+            const baseL=y0+(y1-y0)*lo,baseR=y0+(y1-y0)*hi;
+            r14Ground({baseL,baseR,head:split,depth:0});
+            quad([[lo,split],[hi,split],[hi,visibleTop(q)],[lo,visibleTop(p)]],false);
+          }
           const recessed=!closed53&&fine&&(kind==='f'||kind==='p')&&Math.abs((hi-lo)*bays-1)<.00001&&recessedBay({
             bay:Math.round(lo*bays),family:style.family,portal:localVives64?kind==='f':kind==='p',seed,left:lo,right:hi,
             groundLeft:y0+1.2+(y1-y0)*lo,groundRight:y0+1.2+(y1-y0)*hi,
-            floor,storey:edgeStorey,topLeft:pair||inmaculadaDolores?split:visibleTop(p),topRight:pair||inmaculadaDolores?split:visibleTop(q),quad:octubreQuad,
-            groundInsert:closedArch?args=>{const accepted=closedArch(args);if(accepted)oldHead157=args.head;return accepted;}:escolaGround??vives64Ground??casalGround??octubreGround??undefined});
+            floor,storey:edgeStorey,topLeft:pair||inmaculadaDolores?split:visibleTop(p),topRight:pair||inmaculadaDolores?split:visibleTop(q),quad:ramon14?r14Quad:octubreQuad,
+            groundInsert:closedArch?args=>{const accepted=closedArch(args);if(accepted)oldHead157=args.head;return accepted;}:escolaGround??vives64Ground??casalGround??octubreGround??r14Ground??undefined});
           if(recessed)openings+=recessed+Number(window57);
           else if(!closed53&&banys3Return)quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],
             [hi,visibleTop(q)],[lo,visibleTop(p)]],false);
           else if(!closed53&&(inmaculada||perugaFinish||inmaculadaDolores||fursLower))quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,inmaculadaDolores?split:wallTop(q)],[lo,inmaculadaDolores?split:wallTop(p)]],false);
-          else if(!escolaStreet&&!casalStreet&&!closed53&&(!libertad||!libertad68Bands(
+          else if(!escolaStreet&&!casalStreet&&!r14Street&&!closed53&&(!libertad||!libertad68Bands(
             [[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,wallTop(q)],[lo,wallTop(p)]],
             floor+style.storey,(points,tint)=>quad(points,false,new Color(tint))))){
             corner(p,y0+(y1-y0)*lo,lo);corner(q,y0+(y1-y0)*hi,hi);corner(q,pair?split:visibleTop(q),hi);corner(p,pair?split:visibleTop(p),lo);
