@@ -75,7 +75,7 @@ export function architectureScans(){
 export function architecturalMaterial(night,photography){
   const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.88,side:T.DoubleSide});
   mat.defines={USE_UV:''};
-  mat.customProgramCacheKey=()=>'territorial-architecture-realism-45';
+  mat.customProgramCacheKey=()=>'territorial-architecture-realism-46';
   mat.onBeforeCompile=s=>{
     Object.assign(s.uniforms,architectureScans(),{uNight:night,uFacadeWetness:realismUniforms.wetness});
     const varyings=`
@@ -168,7 +168,9 @@ export function architecturalMaterial(night,photography){
       bool solidFitting=abs(vArchData.x-8.)<.1&&abs(vArchData.y+6.)<.1;
       float surfaceDetail=(1.-smoothstep(220.,780.,vArchRange))*uArchReady;
       float archDetail=solidFitting?0.:surfaceDetail;
-      float archSides=step(-1.5,vArchData.y);
+      // Class -5 is opaque authored masonry with the existing stock plinth.
+      float authoredPlinth=1.-step(.25,abs(vArchData.y+5.));
+      float archSides=max(step(-1.5,vArchData.y),authoredPlinth);
       float glassAmt=0.,litWindow=0.,archRough=.88,archMetal=0.,reliefWeight=0.,joineryCover=0.;
       vec2 microNormal=vec2(0.);
       float reveal=0.;
@@ -208,7 +210,7 @@ export function architecturalMaterial(night,photography){
           diffuseColor.rgb*=1.-archDetail*(.20*base+.12*(1.-smoothstep(.0,.13,abs(eave-.24))));
           diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*.86+vec3(.125),coping*archDetail*.88);
           float fabricClass=floor(vArchData.y+.5),family=mod(fabricClass,6.);
-          if(fabricClass>=0.&&fabricClass<12.&&family<2.5&&localHeight<.8){
+          if((authoredPlinth>.5||(fabricClass>=0.&&fabricClass<12.&&family<2.5))&&localHeight<.8){
             vec2 sx,sy;
             vec2 plinthUV=surfaceUV(vArchMetric*1.45,3.,sx,sy);
             vec3 stone=textureGrad(uArchSurface,plinthUV,sx,sy).rgb*vec3(.79,.73,.63);

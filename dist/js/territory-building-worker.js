@@ -427,6 +427,16 @@ function build(buildings,overview,profiles,fine=false){
           Math.abs(y1-y0)<.32&&floor+style.storey-Math.max(y0,y1)-1.2>2.45;
         if(ramon14)noPortalFrame={ [i]:entrance };
 
+        // Escola 20: replace only the documented three closed ground-floor openings.
+        // Match the exact ordinary frontage; no inference about access or the upper floor.
+        const escola20=!overview&&ri===0&&i===2&&b.id==='cat-3457308YJ3935G_part2-0'&&
+          height===5&&b.levels===2&&style.family===1&&storeys===2&&Math.abs(style.storey-2.5)<1e-8&&
+          rings.length===1&&outer.length===10&&a[0]===3327.4&&a[1]===-543.8&&c[0]===3328.7&&c[1]===-551.9&&
+          fabric?.[1]==='s/s/f/s/c/cf/c/c/c/s'&&fabric?.[2]?.[0]===2&&fabric[2][1]===.5&&fabric[4]===1940&&
+          !observedProfile&&!pitched&&!cover.cuts&&modes==='fp'&&bays===2&&entrance===1&&
+          y0-y1>1.16&&y0-y1<1.38&&floor+style.storey-y0-1.2>2.36;
+        if(escola20)noPortalFrame={ [i]:entrance };
+
         // Nou d'Octubre 60: one opaque storefront and two separate closures.
         // Match only the exact cadastral frontage in the Fine mesh.
         const octubre60=fine&&!overview&&ri===0&&i===3&&
@@ -778,6 +788,79 @@ function build(buildings,overview,profiles,fine=false){
             else indices.push(off,off+1,off+2,off,off+2,off+3);
             if(low!==pts)quad([[A[0],split],[B[0],split],C,D],false);
           }:quad;
+          // The central leaf crosses two procedural bays. Emit it once, as a
+          // sealed backing, and retain the original upper bays in each cut.
+          if(escola20&&lo===0){
+            const grade=t=>y0+1.2+(y1-y0)*t;
+            const plinthWall=-5,closed=-4;
+            const timber=new Color('#6d5540'),back=new Color('#555650'),bars=new Color('#8e8879');
+            const threshold=new Color('#aaa293'),side=wall.clone().multiplyScalar(.78);
+            const draw=(pts,col=wall,cls=plinthWall,turn=0)=>{
+              const off=positions.length/3;
+              for(const [t,Y,d=0] of pts){
+                const [px,pz]=point(t);
+                vertex(px-nx*d,Y,pz-nz*d,t*bays,(Y-floor)/edgeStorey,t*len+(turn===1?d:0),
+                  turn===2?d:Y-floor,col,surface,cls,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+              }
+              if(area>0)indices.push(off,off+2,off+1,off,off+3,off+2);
+              else indices.push(off,off+1,off+2,off,off+2,off+3);
+            };
+            const solid=(l,r,s,h,col=wall,cls=plinthWall)=>draw([[l,s],[r,s],[r,h],[l,h]],col,cls);
+            const bed=(l,r,h,col=wall,cls=plinthWall)=>draw([[l,grade(l)-1.2],[r,grade(r)-1.2],[r,h],[l,h]],col,cls);
+            const inset=(l,r,s,h,d,col)=>draw([[l,s,d],[r,s,d],[r,h,d],[l,h,d]],col,closed);
+            // Fractions encode order and approximate proportions, not surveyed dimensions.
+            const openings=[[.154,.329,false],[.436,.567,true],[.671,.842,false]];
+            let stop=0;
+            for(const [L,R,door] of openings){
+              const centre=(L+R)*.5,g=grade(centre),s=door?Math.max(grade(L),grade(R))+.035:g+.82,
+                h=Math.min(split-.035,g+(door?2.16:1.93)),d=fine?(door?.23:.17):0;
+              bed(stop,L,split);
+              if(door){
+                // Only the real threshold interrupts the stone expression; no step projects into the street.
+                draw([[L,grade(L)-1.2],[R,grade(R)-1.2],[R,grade(R)],[L,grade(L)]]);
+                draw([[L,grade(L)],[R,grade(R)],[R,s],[L,s]],threshold,closed);
+              }else bed(L,R,s);
+              solid(L,R,h,split);
+              if(d){
+                draw([[L,s],[L,s,d],[L,h,d],[L,h]],side,closed,1);
+                draw([[R,s,d],[R,s],[R,h],[R,h,d]],side,closed,1);
+                draw([[L,h],[L,h,d],[R,h,d],[R,h]],side,closed,2);
+                draw([[L,s],[R,s],[R,s,d],[L,s,d]],door?threshold:side,closed,2);
+              }
+              if(door)inset(L,R,s,h,d,timber);
+              else{
+                // Opaque partition, including the grille marks; no panes or coplanar overlays.
+                const mid=s+.59*(h-s),half=.010/len;
+                const cell=(l,r)=>{
+                  inset(l,r,s,mid-.010,d,back);
+                  inset(l,r,mid-.010,mid+.010,d,bars);
+                  inset(l,r,mid+.010,h,d,back);
+                };
+                let last=L;
+                for(let k=1;k<=5;k++){
+                  const t=L+(R-L)*k/6;
+                  cell(last,t-half);inset(t-half,t+half,s,h,d,bars);last=t+half;
+                }
+                cell(last,R);
+              }
+              stop=R;
+            }
+            bed(stop,1,split);
+          }
+          const e20Quad=escola20?(corners,reveal)=>{
+            if(reveal||corners.some(v=>v.length>2)||corners.every(v=>v[1]>=split))return quad(corners,reveal);
+            // recessedBay keeps its exact existing upper-insert calls. Only
+            // the contiguous strip bridging from old ground lintel is clipped.
+            const [A,B,C,D]=corners;
+            if(C[1]>split&&D[1]>split)quad([[A[0],split],[B[0],split],C,D],false);
+          }:null;
+          const e20Street=escola20&&!fine;
+          if(e20Street){
+            corner(p,split,lo);corner(q,split,hi);corner(q,visibleTop(q),hi);corner(p,visibleTop(p),lo);
+            const off=positions.length/3-4;
+            if(area>0)indices.push(off,off+2,off+1,off,off+3,off+2);
+            else indices.push(off,off+1,off+2,off,off+2,off+3);
+          }
           const pair=ri===0&&i===arenalPair&&kind==='p'&&bays===1&&lo===0&&hi===1&&
             Math.min(wallTop(p),wallTop(q))>=split+edgeStorey*.92&&
             split-Math.max(y0,y1)-1.2>=1.6;
@@ -1170,13 +1253,13 @@ function build(buildings,overview,profiles,fine=false){
           const recessed=!closed53&&fine&&(kind==='f'||kind==='p')&&Math.abs((hi-lo)*bays-1)<.00001&&recessedBay({
             bay:Math.round(lo*bays),family:style.family,portal:localVives64?kind==='f':kind==='p',seed,left:lo,right:hi,
             groundLeft:y0+1.2+(y1-y0)*lo,groundRight:y0+1.2+(y1-y0)*hi,
-            floor,storey:edgeStorey,topLeft:pair||inmaculadaDolores?split:visibleTop(p),topRight:pair||inmaculadaDolores?split:visibleTop(q),quad:ramon14?r14Quad:octubreQuad,
-            groundInsert:closedArch?args=>{const accepted=closedArch(args);if(accepted)oldHead157=args.head;return accepted;}:escolaGround??vives64Ground??casalGround??octubreGround??r14Ground??catorce59Ground??undefined});
+            floor,storey:edgeStorey,topLeft:pair||inmaculadaDolores?split:visibleTop(p),topRight:pair||inmaculadaDolores?split:visibleTop(q),quad:e20Quad??(ramon14?r14Quad:octubreQuad),
+            groundInsert:escola20?()=>true:closedArch?args=>{const accepted=closedArch(args);if(accepted)oldHead157=args.head;return accepted;}:escolaGround??vives64Ground??casalGround??octubreGround??r14Ground??catorce59Ground??undefined});
           if(recessed)openings+=recessed+Number(window57)+Number(catorce59&&lo===.5&&octubreHead!==null);
           else if(!closed53&&banys3Return)quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],
             [hi,visibleTop(q)],[lo,visibleTop(p)]],false);
           else if(!closed53&&(inmaculada||perugaFinish||inmaculadaDolores||fursLower))quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,inmaculadaDolores?split:wallTop(q)],[lo,inmaculadaDolores?split:wallTop(p)]],false);
-          else if(!escolaStreet&&!casalStreet&&!r14Street&&!closed53&&(!libertad||!libertad68Bands(
+          else if(!escolaStreet&&!casalStreet&&!r14Street&&!e20Street&&!closed53&&(!libertad||!libertad68Bands(
             [[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,wallTop(q)],[lo,wallTop(p)]],
             floor+style.storey,(points,tint)=>quad(points,false,new Color(tint))))){
             corner(p,y0+(y1-y0)*lo,lo);corner(q,y0+(y1-y0)*hi,hi);corner(q,pair?split:visibleTop(q),hi);corner(p,pair?split:visibleTop(p),lo);

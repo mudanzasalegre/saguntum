@@ -44,7 +44,9 @@ const facade=wgslFn(`fn cadastralFacade(metric:vec4f,data:vec4f,bayIn:vec2f,base
    rough=mix(.88,nr.b,archDetail*.74);
    if(index==2u||index==6u){metal=archDetail*clamp(.72*(1.-nr.b)+.1,.1,.58);}
    perturb=nr.rg*2.-1.; reliefWeight=select((1.-smoothstep(34.,170.,range))*select(.81,.43,index==0u),0.,solidFitting);
-   if(data.y>=-1.5){
+   // Class -5 is opaque authored masonry with the existing stock plinth.
+   let authoredPlinth=abs(data.y+5.)<.25;
+   if(data.y>=-1.5||authoredPlinth){
      let above=metric.y; let eave=data.w*.1-above; let localHeight=above-metric.z-bayIn.x*metric.w;
      if(index<2u){
        let tide=.30+.08*sin(metric.x*2.1)+.035*sin(metric.x*7.3);
@@ -56,7 +58,7 @@ const facade=wgslFn(`fn cadastralFacade(metric:vec4f,data:vec4f,bayIn:vec2f,base
      color*=1.-archDetail*(.20*(1.-smoothstep(.35,.47,localHeight))+.12*(1.-smoothstep(0.,.13,abs(eave-.24))));
      color=mix(color,color*.86+.125,(1.-smoothstep(.09,.17,eave))*archDetail*.88);
      let fabric=i32(floor(data.y+.5)); let fam=u32(max(0,fabric)%6);
-     if(fabric>=0&&fabric<12&&fam<3u&&localHeight<.8){
+     if((authoredPlinth||(fabric>=0&&fabric<12&&fam<3u))&&localHeight<.8){
        let gravel=(vec2f(3.,0.)+4./512.)*vec2f(.25,.5)+fract(metric.xy*(1.45/3.))*span;
        let stone=textureSampleGrad(surfaces,surfSampler,gravel,dxy*(1.45/3.)*span,dyy*(1.45/3.)*span).rgb;
        color=mix(color,stone*vec3f(.79,.73,.63),(1.-smoothstep(.55,.59,localHeight))*archDetail*.78);
