@@ -1,3 +1,7 @@
+import {withLlorente156Aerial} from './puerto-llorente156-roof.js';
+import {withLlorente151Aerial} from './puerto-llorente151-roof.js';
+import {withCatorce51Aerial} from './puerto-catorce51-roof.js';
+import {withCatorce55Aerial} from './puerto-catorce55-roof.js';
 import {withLlombart45Aerial} from './puerto-llombart45-roof.js';
 import {withCendoya154Aerial} from './puerto-cendoya154-roof.js';
 import {withPabloInteriorAerial} from './puerto-pablo-interior-roof.js';
@@ -40,6 +44,10 @@ export async function aerialGeometry(response,heightAt,key){
   const pabloInterior=withPabloInteriorAerial(parcels,key,heightAt);
   const cendoya154=withCendoya154Aerial(parcels,key,heightAt);
   const llombart=withLlombart45Aerial(parcels,key,heightAt);
+  const catorce55=withCatorce55Aerial(parcels,key,heightAt);
+  const catorce51=withCatorce51Aerial(parcels,key,heightAt);
+  const llorente151=withLlorente151Aerial(parcels,key,heightAt);
+  const llorente156=withLlorente156Aerial(parcels,key,heightAt);
   const wall=new Color(),roof=new Color();
   for(const [sector,records] of Object.entries(parcels)){
     const [sx,sz]=sector.split('_').map(Number);
@@ -67,13 +75,13 @@ export async function aerialGeometry(response,heightAt,key){
       const x=(minX+maxX)/2,z=(minZ+maxZ)/2;
       const palmera=palmeraRoof(id,x,z,ground.at(-1)),terrace=palmeraTerrace(id,x,z,ground.at(-1));
       const octubrePlane=octubreRearAerialPlane(row,packageKey,sector,ground,outer);
-      const estellesTop=estelles?.get(row),measured=segorbe75?.get(row)??pablo47?.get(row),catorceRoof=catorce?.get(row),llombartRoof=llombart?.get(row);
+      const estellesTop=estelles?.get(row),measured=segorbe75?.get(row)??pablo47?.get(row)??catorce51?.get(row),catorceRoof=catorce?.get(row),llombartRoof=llombart?.get(row),catorce55Roof=catorce55?.get(row),llorente156Roof=llorente156?.get(row);
       const dianaRoof=isDianaPatioPart(id)&&facade===24&&usage===0?dianaPatioTop(id,'aerial',rings.map(r=>r.map(p=>[p.x,p.y])),height,undefined,ground.at(-1),stockTop,null,profile):null;
       const ramsTop=documentedRoof===undefined&&!palmera&&!terrace&&!octubrePlane&&estellesTop===undefined&&!measured&&!catorceRoof&&!llombartRoof&&row!==pabloInterior&&row!==cendoya154&&!profile?ramsRoofAerial(row,packageKey,sector,ground,stockTop):null;
       const sector21Roof=ramsTop===null&&row!==obrero&&row!==pabloInterior&&row!==cendoya154&&estellesTop===undefined&&!measured&&!catorceRoof&&!llombartRoof&&!palmera&&!terrace&&!octubrePlane&&!dianaRoof&&documentedRoof===undefined?
         sector21ARoof({id,mode:'aerial',height,rings:rings.map(r=>r.map(p=>[p.x,p.y])),usage,profile,x,z,
           floor:ground[ground.length>>1],groundHigh:ground.at(-1),stockTop,coarseFacade:facade,coarseTint:tint}):null;
-      const top=dianaRoof??ramsTop??octubrePlane?.peak??arenal110AerialTop(row,arenal110)??libertadRearAerialTop(row,packageKey,sector,ground)??estellesTop??measured?.top??catorceRoof?.peak??llombartRoof?.peak??(row===pabloInterior?23.74:row===cendoya154?12:row===obrero?obreroAerialTop(heightAt):palmera?.peak??terrace?.peak??sector21Roof?.peak??stockTop);
+      const top=dianaRoof??ramsTop??octubrePlane?.peak??arenal110AerialTop(row,arenal110)??libertadRearAerialTop(row,packageKey,sector,ground)??estellesTop??measured?.top??catorceRoof?.peak??llombartRoof?.peak??catorce55Roof?.peak??llorente156Roof?.peak??(row===pabloInterior?23.74:row===cendoya154?12:row===llorente151?19.74:row===obrero?obreroAerialTop(heightAt):palmera?.peak??terrace?.peak??sector21Roof?.peak??stockTop);
       const shape=sector21Roof?.profile??palmera?.profile??profile;
       const style=facade===undefined?null:buildingStyle({id,usage:uses[facade%8]},x,z,height,epochs[facade>>3]);
       wall.set(style?.finish||brick);roof.setHex(tint>=0?tint:usage===1?0xa6a9a2:[0xbda48f,0xbca998,0xb0a292,0xc0b4a0][shade]);
@@ -115,11 +123,11 @@ export async function aerialGeometry(response,heightAt,key){
         }
       }
       let cover;
-      if((shape||terrace||octubrePlane||estellesTop!==undefined||measured||catorceRoof||llombartRoof||row===pabloInterior)&&documentedRoof===undefined){
+      if((shape||terrace||octubrePlane||estellesTop!==undefined||measured||catorceRoof||llombartRoof||catorce55Roof||llorente156Roof||row===pabloInterior||row===llorente151)&&documentedRoof===undefined){
         // Use the same LiDAR fit, clipping and courtyard tessellation as the
         // close LOD. Store one normal per plane, including opposite slopes.
         const polygon=rings.map(r=>r.map(p=>[p.x,p.y]));
-        cover=roofFabric({rings:polygon,profile:shape,roof:top,height,groundHigh:ground.at(-1),style:style??{family:0},lid:roof,x,z,terrace,section:measured?.section,absolutePlane:octubrePlane?.at??catorceRoof?.at??llombartRoof?.at,
+        cover=roofFabric({rings:polygon,profile:shape,roof:top,height,groundHigh:ground.at(-1),style:style??{family:0},lid:roof,x,z,terrace,section:measured?.section,absolutePlane:octubrePlane?.at??catorceRoof?.at??llombartRoof?.at??catorce55Roof?.at??llorente156Roof?.at,
           face(points,heights,surface){
             const first=g.position.length/3,ax=points[0][0],az=points[0][1],ay=heights[0];
             const bx=points[1][0]-ax,bz=points[1][1]-az,by=heights[1]-ay;
