@@ -78,11 +78,42 @@ export function createBarrioContext({contextData={},visitData={},project=project
   const insideBuilding=(x,z)=>footprintRows.some(r=>pointInPolygon(x,z,r.outer)&&!r.holes.some(h=>pointInPolygon(x,z,h)));
   const segmentDistance=(x,z,a,b)=>{const dx=b.x-a.x,dz=b.z-a.z,l2=dx*dx+dz*dz,t=l2?Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/l2)):0;return Math.hypot(x-a.x-t*dx,z-a.z-t*dz);};
   const buildingClearance=(x,z)=>insideBuilding(x,z)?0:footprintRows.reduce((best,row)=>[row.outer,...row.holes].reduce((distance,ring)=>ring.reduce((d,a,i)=>Math.min(d,segmentDistance(x,z,a,ring[(i+1)%ring.length])),distance),best),Infinity);
+  // Ciudad Dormida, Tipo XII (catálogo municipal G-V 2.12). Seven
+  // open bays on the documented plaza face only; dimensions are interpretive.
+  function independenciaArcade(row,ring,outer,a,b,l,normal,roofY,facade){
+   if(row.id!=='cat-8141401YJ3984A_part1-0'||ring!==outer||row.coordinates?.length!==9||row.holes?.length||row.displayHeightM!==5.8||Math.abs(l-24.904826)>.20)return false;
+   const near=(p,ref)=>{const q=project(...ref);return Math.hypot(p.x-q.x,p.z-q.z)<.08;};
+   const endN=[-.2251691,39.6624821],endS=[-.2253325,39.6622968];
+   if(!((near(a,endN)&&near(b,endS))||(near(b,endN)&&near(a,endS))))return false;
+   const pitch=l/7,half=pitch*.38,spring=2.03,rise=2*half*.46,depth=.22,steps=12;
+   const foot=(u)=>ground(lerp(a.x,b.x,u/l),lerp(a.z,b.z,u/l));
+   if(roofY-Math.max(foot(0),foot(l/2),foot(l))<spring+rise+.4)return false;
+   const at=(u,y,v=0)=>[lerp(a.x,b.x,u/l)-normal.x*v,y,lerp(a.z,b.z,u/l)-normal.z*v];
+   const paint=(kind,verts,color)=>face(kind,verts,color);
+   const wall=(u,v,lu,lv)=>paint('residential-wall',[at(u,lu),at(v,lv),at(v,roofY),at(u,roofY)],facade);
+   const pier=(u,v)=>wall(u,v,foot(u)-.03,foot(v)-.03);
+   let last=0;
+   for(let j=0;j<7;j++){
+    const c=pitch*(j+.5),left=c-half,right=c+half;
+    pier(last,left);
+    const top=(u)=>foot(u)+spring+rise*Math.sqrt(Math.max(0,1-((u-c)/half)**2));
+    const jamb=(u)=>{const lo=foot(u)-.03,hi=top(u);paint('residential-wall',[at(u,lo),at(u,hi),at(u,hi,depth),at(u,lo,depth)],facade);};
+    jamb(left);jamb(right);
+    for(let k=0;k<steps;k++){
+     const u=lerp(left,right,k/steps),v=lerp(left,right,(k+1)/steps),yu=top(u),yv=top(v);
+     wall(u,v,yu,yv);
+     paint('residential-wall',[at(u,yu),at(v,yv),at(v,yv,depth),at(u,yu,depth)],facade);
+    }
+    last=right;
+   }
+   pier(last,l);
+   return true;
+  }
   for(const row of contextData.buildings||[]){
    const outer=planRing(row.coordinates,project),holes=(row.holes||[]).map(h=>planRing(h,project)),n=outer.length,centroid=outer.reduce((p,v)=>({x:p.x+v.x/n,z:p.z+v.z/n}),{x:0,z:0}),floor=ground(centroid.x,centroid.z),h=row.displayHeightM||9,roofY=Math.max(floor+h,...outer.map(p=>ground(p.x,p.z)+.8)),facade=row.facadeColor||'#d0ba9c';
    flat('residential-roof',outer,holes,roofY,row.roofColor||'#ac9c88');
    let windows=0,exposed=0;
-   for(const ring of [outer,...holes]){const sign=(signedArea(ring)>0?1:-1)*(ring===outer?1:-1);for(let i=0;i<ring.length;i++){const a=ring[i],b=ring[(i+1)%ring.length],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);if(l<.01)continue;const normal={x:dz/l*sign,z:-dx/l*sign},bottom=Math.min(ground(a.x,a.z),ground(b.x,b.z),floor)-.2;face('residential-wall',[[a.x,bottom,a.z],[b.x,bottom,b.z],[b.x,roofY,b.z],[a.x,roofY,a.z]],facade);
+   for(const ring of [outer,...holes]){const sign=(signedArea(ring)>0?1:-1)*(ring===outer?1:-1);for(let i=0;i<ring.length;i++){const a=ring[i],b=ring[(i+1)%ring.length],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);if(l<.01)continue;const normal={x:dz/l*sign,z:-dx/l*sign},bottom=Math.min(ground(a.x,a.z),ground(b.x,b.z),floor)-.2;if(independenciaArcade(row,ring,outer,a,b,l,normal,roofY,facade)){exposed++;beam('residential-trim',[a.x,roofY+.08,a.z],[b.x,roofY+.08,b.z],.18,.18,'#dfd2bc');continue;}face('residential-wall',[[a.x,bottom,a.z],[b.x,bottom,b.z],[b.x,roofY,b.z],[a.x,roofY,a.z]],facade);
     const mid={x:(a.x+b.x)/2+normal.x*.55,z:(a.z+b.z)/2+normal.z*.55},isExposed=!insideBuilding(mid.x,mid.z);
     if(!isExposed)continue;exposed++;beam('residential-trim',[a.x,roofY+.08,a.z],[b.x,roofY+.08,b.z],.18,.18,'#dfd2bc');
     if(ring!==outer||l<4.2||h<5)continue;
