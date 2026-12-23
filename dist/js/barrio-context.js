@@ -109,11 +109,68 @@ export function createBarrioContext({contextData={},visitData={},project=project
    pier(last,l);
    return true;
   }
+  // Ciudad Dormida G-V 2.14, Cendoya: only the NE street face of P3.
+  // Catalogue proportions and historic photographs guide this rendering; no access change.
+  function cendoya137Arcade(row,ring,outer,a,b,l,normal,roofY){
+   if(row.id!=='cat-8041607YJ3984A_part3-0'||ring!==outer||row.coordinates?.length!==5||row.holes?.length||row.displayHeightM!==8||Math.abs(l-24.693536)>.20)return false;
+   const near=(p,ref)=>{const q=project(...ref);return Math.hypot(p.x-q.x,p.z-q.z)<.08;};
+   const endNW=[-.2254489,39.6622418],endSE=[-.2252117,39.662116];
+   if(near(a,endNW)&&near(b,endSE)){const first=a;a=b;b=first;}
+   else if(!(near(a,endSE)&&near(b,endNW)))return false;
+   const centers=[.087,.229,.365,.646,.780,.919],portal=.501;
+   const half=.0535*l,doorHalf=.0275*l,spring=1.85,rise=2*half*.47,depth=.22,steps=12;
+   const foot=(u)=>ground(lerp(a.x,b.x,u/l),lerp(a.z,b.z,u/l));
+   if(roofY-Math.max(foot(0),foot(l/2),foot(l))<6.9)return false;
+   const at=(u,y,v=0)=>[lerp(a.x,b.x,u/l)-normal.x*v,y,lerp(a.z,b.z,u/l)-normal.z*v];
+   const p=(u,y,v=0)=>at(u,foot(u)+y,v);
+   const plaster='#d9cdb5',lining='#cabc9f',trim='#e7e0d1',base='#afa087';
+   const wall=(u,v,lu,lv)=>face('residential-wall',[at(u,lu),at(v,lv),at(v,roofY),at(u,roofY)],plaster);
+   const ribbon=(m,u,v,lo,hi,d,color)=>face(m,[p(u,lo,d),p(v,lo,d),p(v,hi,d),p(u,hi,d)],color);
+   const pier=(u,v)=>{wall(u,v,foot(u)-.03,foot(v)-.03);ribbon('residential-wall',u,v,0,.57,-.008,base);};
+   const trimReveal=(u,y,dep)=>face('residential-wall',[p(u,0),p(u,y),p(u,y,dep),p(u,0,dep)],lining);
+   const arch={kind:'arch',w:half},door={kind:'door',w:doorHalf,c:portal};
+   const openings=[...centers.map(c=>({...arch,c})),door].sort((a,b)=>a.c-b.c);
+   const lintel=3.0;let last=0;
+   for(const o of openings){
+    const c=o.c*l,L=c-o.w,R=c+o.w;
+    pier(last,L);
+    if(o.kind==='door'){
+     const d=.12;wall(L,R,foot(L)+lintel,foot(R)+lintel);
+     trimReveal(L,lintel,d);trimReveal(R,lintel,d);
+     face('residential-wall',[p(L,lintel),p(R,lintel),p(R,lintel,d),p(L,lintel,d)],lining);
+     ribbon('residential-wall',L,R,0,lintel,d,'#59483d');
+     const f=.10;
+     ribbon('residential-wall',L-f,L,0,lintel+.10,-.016,trim);
+     ribbon('residential-wall',R,R+f,0,lintel+.10,-.016,trim);
+     ribbon('residential-wall',L,R,lintel,lintel+.10,-.016,trim);
+    }else{
+     const top=(u)=>spring+rise*Math.sqrt(Math.max(0,1-((u-c)/o.w)**2));
+     trimReveal(L,spring,depth);trimReveal(R,spring,depth);
+     for(let k=0;k<steps;k++){
+      const u=lerp(L,R,k/steps),v=lerp(L,R,(k+1)/steps),yu=top(u),yv=top(v);
+      wall(u,v,foot(u)+yu,foot(v)+yv);
+      face('residential-wall',[p(u,yu),p(v,yv),p(v,yv,depth),p(u,yu,depth)],lining);
+     }
+    }
+    last=R;
+   }
+   pier(last,l);
+   ribbon('residential-wall',0,l,3.83,3.96,-.042,trim);
+   for(const c of centers){
+    const x=c*l;
+    ribbon('residential-wall',x-.75,x+.75,4.76,6.52,-.019,trim);
+    ribbon('residential-window',x-.61,x+.61,4.88,6.38,-.027,'#a8a398');
+   }
+   const x=portal*l;
+   ribbon('residential-wall',x-.46,x+.46,4.98,5.90,-.02,trim);
+   ribbon('residential-window',x-.34,x+.34,5.11,5.77,-.027,'#938c80');
+   return true;
+  }
   for(const row of contextData.buildings||[]){
    const outer=planRing(row.coordinates,project),holes=(row.holes||[]).map(h=>planRing(h,project)),n=outer.length,centroid=outer.reduce((p,v)=>({x:p.x+v.x/n,z:p.z+v.z/n}),{x:0,z:0}),floor=ground(centroid.x,centroid.z),h=row.displayHeightM||9,roofY=Math.max(floor+h,...outer.map(p=>ground(p.x,p.z)+.8)),facade=row.facadeColor||'#d0ba9c';
    flat('residential-roof',outer,holes,roofY,row.roofColor||'#ac9c88');
    let windows=0,exposed=0;
-   for(const ring of [outer,...holes]){const sign=(signedArea(ring)>0?1:-1)*(ring===outer?1:-1);for(let i=0;i<ring.length;i++){const a=ring[i],b=ring[(i+1)%ring.length],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);if(l<.01)continue;const normal={x:dz/l*sign,z:-dx/l*sign},bottom=Math.min(ground(a.x,a.z),ground(b.x,b.z),floor)-.2;if(independenciaArcade(row,ring,outer,a,b,l,normal,roofY,facade)){exposed++;beam('residential-trim',[a.x,roofY+.08,a.z],[b.x,roofY+.08,b.z],.18,.18,'#dfd2bc');continue;}face('residential-wall',[[a.x,bottom,a.z],[b.x,bottom,b.z],[b.x,roofY,b.z],[a.x,roofY,a.z]],facade);
+   for(const ring of [outer,...holes]){const sign=(signedArea(ring)>0?1:-1)*(ring===outer?1:-1);for(let i=0;i<ring.length;i++){const a=ring[i],b=ring[(i+1)%ring.length],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);if(l<.01)continue;const normal={x:dz/l*sign,z:-dx/l*sign},bottom=Math.min(ground(a.x,a.z),ground(b.x,b.z),floor)-.2;if(cendoya137Arcade(row,ring,outer,a,b,l,normal,roofY)){exposed++;windows+=7;beam('residential-trim',[a.x,roofY+.08,a.z],[b.x,roofY+.08,b.z],.18,.18,'#dfd2bc');continue;}if(independenciaArcade(row,ring,outer,a,b,l,normal,roofY,facade)){exposed++;beam('residential-trim',[a.x,roofY+.08,a.z],[b.x,roofY+.08,b.z],.18,.18,'#dfd2bc');continue;}face('residential-wall',[[a.x,bottom,a.z],[b.x,bottom,b.z],[b.x,roofY,b.z],[a.x,roofY,a.z]],facade);
     const mid={x:(a.x+b.x)/2+normal.x*.55,z:(a.z+b.z)/2+normal.z*.55},isExposed=!insideBuilding(mid.x,mid.z);
     if(!isExposed)continue;exposed++;beam('residential-trim',[a.x,roofY+.08,a.z],[b.x,roofY+.08,b.z],.18,.18,'#dfd2bc');
     if(ring!==outer||l<4.2||h<5)continue;
