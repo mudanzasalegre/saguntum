@@ -37,6 +37,7 @@ import {arenal110Mass} from './puerto-arenal-110-mass.js';
 import {libertadRearMass} from './puerto-libertad-rear-mass.js';
 import {octubreRearPlane} from './puerto-octubre-rear-plane.js';
 import {buildingFabric,roofFabric} from './territory-building-roof.js';
+import {sector21ARoof} from './sagunto-sector21-a-roofs.js';
 import {recessedBay} from './territory-building-openings.js';
 import {tenenciaElevation,emitTenenciaElevation,tenenciaPlaster,tenenciaWing,emitTenenciaWing} from './puerto-tenencia-frente.js';
 
@@ -115,13 +116,17 @@ function build(buildings,overview,profiles,fine=false){
     const measuredSection=segorbe75?.section??pablo47?.section??(palosSection||(!overview?romaRoof(b.id,rings,ground.at(-1),stockRoof):null));
     const dianaRoof=isDianaPatioPart(b.id)?dianaPatioTop(b.id,'tile',rings,height,b.levels,ground.at(-1),stockRoof,
       fabric?{id:fabric[0],mask:fabric[1],portal:fabric[2],profile:fabric[3],year:fabric[4]}:null,fabric?.[3]):null;
-    const localRoof=dianaRoof??(!overview?sangNovaRoof(b.id,x,z,ground.at(-1)):null),roof=segorbe75?.top??pablo47?.top??plane?.peak??localRoof??palmera?.peak??terrace?.peak??stockRoof;
+    const localRoof=dianaRoof??(!overview?sangNovaRoof(b.id,x,z,ground.at(-1)):null);
+    const sector21Roof=!overview&&!localFacade&&!plane&&!terrace&&!palmera&&localRoof===null&&documentedRoof===undefined&&!measuredSection?
+      sector21ARoof({id:b.id,mode:'street',height,rings,usage:b.usage,levels:b.levels,fabric,profile:fabric?.[3],x,z,
+        floor,groundHigh:ground.at(-1),stockTop:stockRoof,roofColor:b.roofColor,styleFamily:style.family}):null;
+    const roof=segorbe75?.top??pablo47?.top??plane?.peak??localRoof??palmera?.peak??terrace?.peak??sector21Roof?.peak??stockRoof;
     const platform=saguntoB4Exterior(b.id);
     const wall=new Color(platform?.wall||style.finish),recess=wall.clone().multiplyScalar(.62),lid=new Color(platform?.roof||b.roofColor||roofPalette[style.seed%4]);
     const begin=indices.length;
     const oasi=!overview&&isMarjalOasi(b,rings,fabric),firstVertex=positions.length/3;
     const pitched=!plane&&localRoof===null&&documentedRoof===undefined&&rings.length===1&&ridge(outer,b,lid);
-    const observedProfile=palmera?.profile??(!plane&&localRoof===null&&documentedRoof===undefined?fabric?.[3]:null);
+    const observedProfile=sector21Roof?.profile??palmera?.profile??(!plane&&localRoof===null&&documentedRoof===undefined?fabric?.[3]:null);
     let eaves=palmera||terrace?stockRoof:!observedProfile&&pitched?roof-pitched.rise:roof;
     const outerEdges=[],edgeKinds=[];let noPortalFrame=null,naMarcena13LowerApplied=false;
     // These contiguous cadastral two-storey bodies have a fitted pitched roof.
@@ -144,7 +149,8 @@ function build(buildings,overview,profiles,fine=false){
     // Pablo47 uses its measured front eave, without new openings.
     if(segorbe75)eaves=floor+(stockRoof-floor)/Math.max(1,Math.round((stockRoof-floor)/style.storey));
     if(pablo47)eaves=pablo47.eaves;
-    const wallHeight=eaves-floor,storeys=Math.max(1,Math.round(wallHeight/style.storey));
+    if(sector21Roof)eaves=sector21Roof.eave??sector21Roof.eaves;
+    const wallHeight=eaves-floor,storeys=sector21Roof?.storeys??Math.max(1,Math.round(wallHeight/style.storey));
     style.storey=wallHeight/storeys;
     // Montesa meets Hospital at this blind upper return; preserve the lower
     // openings and use the existing one-level facade/LOD path, not a new mask.

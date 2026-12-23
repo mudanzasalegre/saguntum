@@ -13,6 +13,7 @@ import {saguntoB4Exterior} from './sagunto-b4-exterior.js';
 import {petresRoofHeight} from './sagunto-petres-roof-recess.js';
 import {Color,ShapeUtils,Vector2} from '../assets/vendor/three.core.js';
 import {roofFabric} from './territory-building-roof.js';
+import {sector21ARoof} from './sagunto-sector21-a-roofs.js';
 import {buildingStyle} from './territory-building-style.js';
 import {withObreroSkyline,obreroAerialTop} from './puerto-jesus-obrero-tower.js';
 import {withArenal110Aerial,arenal110AerialTop} from './puerto-arenal-110-mass.js';
@@ -68,8 +69,11 @@ export async function aerialGeometry(response,heightAt,key){
       const estellesTop=estelles?.get(row),measured=segorbe75?.get(row)??pablo47?.get(row),catorceRoof=catorce?.get(row),llombartRoof=llombart?.get(row);
       const dianaRoof=isDianaPatioPart(id)&&facade===24&&usage===0?dianaPatioTop(id,'aerial',rings.map(r=>r.map(p=>[p.x,p.y])),height,undefined,ground.at(-1),stockTop,null,profile):null;
       const ramsTop=documentedRoof===undefined&&!palmera&&!terrace&&!octubrePlane&&estellesTop===undefined&&!measured&&!catorceRoof&&!llombartRoof&&row!==pabloInterior&&row!==cendoya154&&!profile?ramsRoofAerial(row,packageKey,sector,ground,stockTop):null;
-      const top=dianaRoof??ramsTop??octubrePlane?.peak??arenal110AerialTop(row,arenal110)??libertadRearAerialTop(row,packageKey,sector,ground)??estellesTop??measured?.top??catorceRoof?.peak??llombartRoof?.peak??(row===pabloInterior?23.74:row===cendoya154?12:row===obrero?obreroAerialTop(heightAt):palmera?.peak??terrace?.peak??stockTop);
-      const shape=palmera?.profile??profile;
+      const sector21Roof=ramsTop===null&&row!==obrero&&row!==pabloInterior&&row!==cendoya154&&estellesTop===undefined&&!measured&&!catorceRoof&&!llombartRoof&&!palmera&&!terrace&&!octubrePlane&&!dianaRoof&&documentedRoof===undefined?
+        sector21ARoof({id,mode:'aerial',height,rings:rings.map(r=>r.map(p=>[p.x,p.y])),usage,profile,x,z,
+          floor:ground[ground.length>>1],groundHigh:ground.at(-1),stockTop,coarseFacade:facade,coarseTint:tint}):null;
+      const top=dianaRoof??ramsTop??octubrePlane?.peak??arenal110AerialTop(row,arenal110)??libertadRearAerialTop(row,packageKey,sector,ground)??estellesTop??measured?.top??catorceRoof?.peak??llombartRoof?.peak??(row===pabloInterior?23.74:row===cendoya154?12:row===obrero?obreroAerialTop(heightAt):palmera?.peak??terrace?.peak??sector21Roof?.peak??stockTop);
+      const shape=sector21Roof?.profile??palmera?.profile??profile;
       const style=facade===undefined?null:buildingStyle({id,usage:uses[facade%8]},x,z,height,epochs[facade>>3]);
       wall.set(style?.finish||brick);roof.setHex(tint>=0?tint:usage===1?0xa6a9a2:[0xbda48f,0xbca998,0xb0a292,0xc0b4a0][shade]);
       const platform=saguntoB4Exterior(id);
