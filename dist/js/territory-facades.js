@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {insideRing} from './territory-coordinates.js';
+import {conqueridor3161206UpperHead} from './sagunto-sector21-conqueridor-3161206-roof.js';
 import {localScore,viewBucket} from './territory-local-detail.js';
 import {baysOn,balconyBay,edgeSeed,joineryTone,openingBounds} from './territory-building-style.js';
 import {architectureScans} from './territory-building-material.js';
@@ -214,7 +215,8 @@ export function nearFacades(group){
           }
           for(let level=1;level<(r.facadeFloors?.[i]??floors)&&count<limit&&r.blindUpperBay?.[i]!==j;level++){
             if(level===1&&naMarcena13LowerDetail(r,i,bays,a,b))continue;
-            if(r.floor+(level+.87)*r.storey>topAtBay-.05)continue;
+            const levelHead=conqueridor3161206UpperHead(r,i,level)??r.floor+(level+.87)*r.storey;
+            if(levelHead>topAtBay-.05)continue;
             const balcony=balconyBay(j,level,seed);
             const y=r.floor+(level+(balcony?.112:.286))*r.storey;
             const shadeTone=joineryTone(j,level,seed);

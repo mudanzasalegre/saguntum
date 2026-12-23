@@ -516,6 +516,18 @@ function build(buildings,overview,profiles,fine=false){
           a[0]===3136&&a[1]===-650.5&&c[0]===3135.5&&c[1]===-649&&classes==='f'&&
           fabric?.[1]==='s/s/f/f/s/s'&&fabric?.[2]?.[0]===2&&fabric[2][1]===.75&&fabric[4]===1888&&
           !observedProfile&&!pitched&&!cover.cuts&&bays===1&&entrance===-1&&Math.abs(y1-y0)<.31;
+        // José Lerma 1: the cadastral photograph and dated 2022 panorama
+        // corroborate this exact face, not the adjacent street return.
+        const joseLerma1=!overview&&ri===0&&i===4&&
+          b.id==='cat-3259015YJ3935G_part2-0'&&height===6.4&&b.levels===2&&style.family===1&&storeys===2&&
+          b.usage==='residential'&&b.roofColor==='#b7ac9c'&&b.heightSource==='lidar'&&
+          rings.length===1&&outer.length===11&&
+          [[3137.6,-694.2],[3138.2,-694],[3139.7,-693.8],[3142.5,-693.3],[3146.2,-709.6],[3136.8,-711.2],[3135.8,-711.4],[3133.8,-698.6],[3133.6,-697.5],[3134.5,-697.3],[3138,-696.7]].every((p,j)=>p[0]===outer[j][0]&&p[1]===outer[j][1])&&
+          [57.45,57.52,57.84,59.095,59.17,59.25,59.33,59.38,59.395,59.42,59.47].every((y,j)=>Math.abs(y-ground[j])<1e-6)&&
+          a[0]===3146.2&&a[1]===-709.6&&c[0]===3136.8&&c[1]===-711.2&&
+          fabric?.[1]==='c/c/c/f/f/f/s/s/s/s/s'&&fabric?.[2]?.[0]===3&&fabric[2][1]===.5&&fabric[4]===2008&&fabric[5]==='caadmlddcee'&&
+          !observedProfile&&!pitched&&!cover.cuts&&classes==='f'&&bays===2&&entrance===-1&&
+          y0-y1>.30&&y0-y1<.34&&Math.abs(floor-59.25)<1e-6&&Math.abs(cover.at(a)-65.65)<1e-6;
         let modes='';
         for(let j=0;j<bays;j++){
           const kind=classes[Math.min(classes.length-1,Math.floor((j+.5)/bays*classes.length))];
@@ -523,8 +535,142 @@ function build(buildings,overview,profiles,fine=false){
         }
         // An authored wall remains an exterior detail candidate. Its solid bays
         // suppress procedural accessories while keeping the existing LOD handoff.
-        if(ri===0){outerEdges.push(!murSantaAnna9&&(murSantaAnna7Garage||teatro||modes.includes('f')||modes.includes('p')));edgeKinds.push(inmaculada||murSantaAnna7Garage?'s'.repeat(bays):modes);}
+        if(ri===0){outerEdges.push(!murSantaAnna9&&(murSantaAnna7Garage||teatro||modes.includes('f')||modes.includes('p')));edgeKinds.push(inmaculada||murSantaAnna7Garage||joseLerma1?'s'.repeat(bays):modes);}
         const point=t=>[a[0]+dx*t,a[1]+dz*t];
+        if(joseLerma1){
+          // Documented organization, not a measured elevation: lower
+          // grille / broad wood leaf / grille / narrow wood leaf;
+          // two short guards flank the one projecting upper balcony.
+          // All closures are opaque; preserve the stock rim and footprint.
+          const grade=t=>y0+1.2+(y1-y0)*t,mid=grade(.5),split=mid+2.96,top=t=>cover.at(point(t));
+          const plaster=new Color('#d0a17b'),stone=new Color('#ac9985'),plinth=new Color('#c0b29e'),
+            dark=new Color('#554137'),wood=new Color('#965830'),seam=new Color('#694027'),
+            shutter=new Color('#916c51'),shutterLine=new Color('#76563f'),iron=new Color('#34302e'),
+            slab=new Color('#9e917f');
+          const front=[nx,0,nz],back=[-nx,0,-nz],left=[-dx/len,0,-dz/len],right=[dx/len,0,dz/len],up=[0,1,0],down=[0,-1,0];
+          const at=([t,Y,d=0])=>[a[0]+dx*t-nx*d,Y,a[1]+dz*t-nz*d];
+          const emit=(points,tint,surf=0,kind=-4,wanted=front)=>{
+            if(points.length<3)return;
+            const xyz=points.map(at),origin=xyz[0],off=positions.length/3,valid=[];
+            for(let k=1;k+1<xyz.length;k++){
+              const U=xyz[k].map((v,j)=>v-origin[j]),V=xyz[k+1].map((v,j)=>v-origin[j]);
+              const cross=[U[1]*V[2]-U[2]*V[1],U[2]*V[0]-U[0]*V[2],U[0]*V[1]-U[1]*V[0]];
+              const dot=cross.reduce((r,v,j)=>r+v*wanted[j],0);
+              if(Math.abs(dot)>1e-8)valid.push(dot>0?[off,off+k,off+k+1]:[off,off+k+1,off+k]);
+            }
+            if(!valid.length)return;
+            points.forEach(([t,Y,d=0],j)=>vertex(...xyz[j],t*bays,(Y-floor)/style.storey,t*len,Y-floor,tint,
+              surf,kind,facadeCode,y0+1.2-floor,(y1-y0)/bays));
+            for(const tri of valid)indices.push(...tri);
+          };
+          const slabLine=mid+3.03;
+          const flat=(l,r,b0,b1,t0,t1,d=0)=>[[l,b0,d],[r,b1,d],[r,t1,d],[l,t0,d]];
+          const fitting=(l,r,b0,b1,t0,t1,tint,d=0,wanted=front)=>emit(flat(l,r,b0,b1,t0,t1,d),tint,8,-6,wanted);
+          const paint=(l,r,b0,b1,t0,t1)=>{
+            if(r-l<.000001||t0<b0-.000001||t1<b1-.000001)return;
+            const poly=flat(l,r,b0,b1,t0,t1),distance=([t,Y])=>Y-grade(t)-.74;
+            const clip=keep=>poly.flatMap((P,k)=>{
+              const Q=poly[(k+1)%poly.length],p=distance(P),q=distance(Q),out=[];
+              if(keep*p>=0)out.push(P);
+              if(p*q<0){const f=p/(p-q);out.push(P.map((v,j)=>v+(Q[j]-v)*f));}
+              return out;
+            });
+            emit(clip(-1),plinth,1);emit(clip(1),plaster);
+          };
+          const box=(l,r,b,h,d0,d1,tint)=>{
+            if(r<=l||h<=b||d1<=d0)return;
+            emit(flat(l,r,b,b,h,h,d0),tint,8,-6,front);
+            emit(flat(l,r,b,b,h,h,d1),tint,8,-6,back);
+            emit([[l,b,d0],[l,b,d1],[l,h,d1],[l,h,d0]],tint,8,-6,left);
+            emit([[r,b,d0],[r,b,d1],[r,h,d1],[r,h,d0]],tint,8,-6,right);
+            emit([[l,h,d0],[r,h,d0],[r,h,d1],[l,h,d1]],tint,8,-6,up);
+            emit([[l,b,d0],[r,b,d0],[r,b,d1],[l,b,d1]],tint,8,-6,down);
+          };
+          const depth=fine?.105:0;
+          const recess=(l,r,b0,b1,h)=>{
+            if(!depth)return;
+            emit([[l,b0],[l,b0,depth],[l,h,depth],[l,h]],stone,1,-4,right);
+            emit([[r,b1],[r,b1,depth],[r,h,depth],[r,h]],stone,1,-4,left);
+            emit([[l,h],[r,h],[r,h,depth],[l,h,depth]],stone,1,-4,down);
+            emit([[l,b0],[r,b1],[r,b1,depth],[l,b0,depth]],stone,1,-4,up);
+          };
+          const bars=(l,r,b,h,count,d0,d1,topRail=true)=>{
+            const w=.018/len;
+            for(let k=0;k<count;k++){
+              const t=l+(r-l)*(k+.5)/count,A=t-w,B=t+w;
+              // At Street distance a single opaque strip is enough; Fine
+              // adds its side returns, not invisible back/bottom faces.
+              fitting(A,B,b,b,h,h,iron,d0);
+              if(fine){
+                emit([[A,b,d0],[A,b,d1],[A,h,d1],[A,h,d0]],iron,8,-6,left);
+                emit([[B,b,d0],[B,b,d1],[B,h,d1],[B,h,d0]],iron,8,-6,right);
+              }
+            }
+            if(topRail){
+              fitting(l,r,h-.035,h-.035,h,h,iron,d0-.009);
+              if(fine)emit([[l,h,d0-.009],[r,h,d0-.009],[r,h,d1+.009],[l,h,d1+.009]],iron,8,-6,up);
+            }
+          };
+          const open=(o)=>{
+            const {l,r,b0,b1,h,type}=o;
+            recess(l,r,b0,b1,h);
+            if(type==='grille'){
+              fitting(l,r,b0,b1,h,h,dark,depth);
+              bars(l+.008,r-.008,Math.max(b0,b1)+.055,h-.055,fine?6:5,-.025,.004);
+            }else if(type==='garage'||type==='door'){
+              const foot=t=>b0+(b1-b0)*(t-l)/(r-l),head=type==='door'?h-.29:h,
+                count=type==='garage'?(fine?12:8):4;
+              for(let k=0;k<count;k++){
+                const A=l+(r-l)*k/count,B=l+(r-l)*(k+1)/count,C=A+(B-A)*.085;
+                fitting(A,C,foot(A),foot(C),head,head,seam,depth);
+                fitting(C,B,foot(C),foot(B),head,head,wood,depth);
+              }
+              if(type==='door')fitting(l,r,head,head,h,h,dark,depth);
+            }else{
+              const count=fine?9:5;
+              for(let k=0;k<count;k++){
+                const A=b0+(h-b0)*k/count,B=b0+(h-b0)*(k+1)/count,C=A+(B-A)*.08;
+                fitting(l,r,A,A,C,C,shutterLine,depth);
+                fitting(l,r,C,C,B,B,shutter,depth);
+              }
+              if(type==='guard')bars(l,r,b0,b0+.52,5,-.035,-.004);
+            }
+            if(fine)openings++;
+          };
+          const lower=[
+            {l:.065,r:.185,b:mid+.47,h:mid+2.13,type:'grille'},
+            {l:.265,r:.565,b:null,h:mid+2.53,type:'garage'},
+            {l:.64,r:.77,b:mid+.43,h:mid+2.13,type:'grille'},
+            {l:.815,r:.935,b:null,h:mid+2.53,type:'door'}
+          ].map(o=>({...o,b0:o.b??grade(o.l)+.025,b1:o.b??grade(o.r)+.025}));
+          const upper=[
+            {l:.067,r:.193,b0:mid+3.50,b1:mid+3.50,h:mid+5.06,type:'guard'},
+            {l:.312,r:.518,b0:slabLine,b1:slabLine,h:mid+5.08,type:'balcony'},
+            {l:.65,r:.78,b0:mid+3.50,b1:mid+3.50,h:mid+5.06,type:'guard'}
+          ];
+          const band=(entries,bottom,cap)=>{
+            let t=0;
+            for(const o of entries){
+              paint(t,o.l,bottom(t),bottom(o.l),cap(t),cap(o.l));
+              paint(o.l,o.r,bottom(o.l),bottom(o.r),o.b0,o.b1);
+              paint(o.l,o.r,o.h,o.h,cap(o.l),cap(o.r));
+              open(o);t=o.r;
+            }
+            paint(t,1,bottom(t),bottom(1),cap(t),cap(1));
+          };
+          band(lower,t=>grade(t)-1.2,()=>split);band(upper,()=>split,top);
+          // One visible projecting slab with a simple iron rail, not the
+          // ornamental pattern or a surveyed projection dimension.
+          const L=.235,R=.59,D=-.39,B=slabLine,H=B+.86;
+          box(L,R,B-.15,B,D,0,slab);
+          bars(L+.008,R-.008,B,H,11,D-.024,D+.012);
+          // Open short side rails, just one upright at each midpoint.
+          // Never turn the returns into filled solid panels.
+          box(L,L+.004,B,H,D*.5-.018,D*.5+.018,iron);
+          box(R-.004,R,B,H,D*.5-.018,D*.5+.018,iron);
+          box(L,L+.005,H-.035,H,D-.025,.005,iron);
+          box(R-.005,R,H-.035,H,D-.025,.005,iron);
+        }
         if(murSantaAnna7Garage){
           // Visual proportions only: solid opaque closure, no access, no
           // change to the roof, collision or surrounding cadastral walls.
@@ -1553,7 +1699,7 @@ function build(buildings,overview,profiles,fine=false){
             r14Ground({baseL,baseR,head:split,depth:0});
             quad([[lo,split],[hi,split],[hi,visibleTop(q)],[lo,visibleTop(p)]],false);
           }
-          const recessed=!closed53&&!murSantaAnna7Garage&&fine&&(kind==='f'||kind==='p')&&Math.abs((hi-lo)*bays-1)<.00001&&recessedBay({
+          const recessed=!closed53&&!murSantaAnna7Garage&&!joseLerma1&&fine&&(kind==='f'||kind==='p')&&Math.abs((hi-lo)*bays-1)<.00001&&recessedBay({
             bay:Math.round(lo*bays),family:style.family,portal:localVives64?kind==='f':kind==='p',seed,left:lo,right:hi,
             groundLeft:y0+1.2+(y1-y0)*lo,groundRight:y0+1.2+(y1-y0)*hi,
             floor,storey:edgeStorey,topLeft:pair||inmaculadaDolores?split:visibleTop(p),topRight:pair||inmaculadaDolores?split:visibleTop(q),quad:e20Quad??(ramon14?r14Quad:octubreQuad),
@@ -1562,7 +1708,7 @@ function build(buildings,overview,profiles,fine=false){
           else if(!closed53&&banys3Return)quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],
             [hi,visibleTop(q)],[lo,visibleTop(p)]],false);
           else if(!closed53&&(inmaculada||perugaFinish||inmaculadaDolores||fursLower))quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,inmaculadaDolores?split:wallTop(q)],[lo,inmaculadaDolores?split:wallTop(p)]],false);
-          else if(!murSantaAnna7Garage&&!escolaStreet&&!casalStreet&&!r14Street&&!e20Street&&!closed53&&(!libertad||!libertad68Bands(
+          else if(!murSantaAnna7Garage&&!joseLerma1&&!escolaStreet&&!casalStreet&&!r14Street&&!e20Street&&!closed53&&(!libertad||!libertad68Bands(
             [[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,wallTop(q)],[lo,wallTop(p)]],
             floor+style.storey,(points,tint)=>quad(points,false,new Color(tint))))){
             corner(p,y0+(y1-y0)*lo,lo);corner(q,y0+(y1-y0)*hi,hi);corner(q,pair?split:visibleTop(q),hi);corner(p,pair?split:visibleTop(p),lo);
