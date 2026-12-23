@@ -417,6 +417,15 @@ function build(buildings,overview,profiles,fine=false){
           Math.abs(y1-y0)<1.4&&floor+style.storey-Math.max(y0,y1)-1.2>2.6;
         if(casal3)noPortalFrame={ [i]:entrance };
 
+        // Nou d'Octubre 60: one opaque storefront and two separate closures.
+        // Match only the exact cadastral frontage in the Fine mesh.
+        const octubre60=fine&&!overview&&ri===0&&i===3&&
+          b.id==='cat-8339814YJ3983G_part1-0'&&height===10&&b.levels===2&&style.family===0&&storeys===3&&
+          rings.length===1&&outer.length===5&&a[0]===8203.9&&a[1]===1284.8&&c[0]===8211.4&&c[1]===1289.7&&
+          fabric?.[1]==='s/s/s/f/s'&&fabric?.[2]?.[0]===3&&fabric[2][1]===.5&&fabric[4]===1927&&
+          !observedProfile&&!pitched&&!cover.cuts&&modes==='fpf'&&bays===3&&entrance===1&&
+          Math.abs(y1-y0)<.24&&floor+style.storey-Math.max(y0,y1)-1.2>2.8;
+
         // Catorce de Abril 53: a closed roller and the narrow closed side door.
         // Documented order, conservative visual proportions; no passage or survey.
         const closed53=!overview&&ri===0&&i===7&&b.id==='cat-8541309YJ3984B_part1-0'&&
@@ -891,6 +900,57 @@ function build(buildings,overview,profiles,fine=false){
             drawVives64([A,B,[hi,split],[lo,split]]);
             return quad157([[lo,split],[hi,split],C,D],false);
           }:quad157;
+          let octubreHead=null,octubreWall=null;
+          const octubreGround=octubre60?({baseL,baseR,head,depth})=>{
+            // These are interpretive proportions, not photo-derived measurements.
+            // Reuse the stock reveal depths and leave the upper stock byte for byte.
+            const j=Math.round(lo*bays),shop=j===1;
+            const [l,r]=j===0?[.112,.232]:shop?[.358,.642]:[.784,.912];
+            const base=t=>baseL+(baseR-baseL)*(t-lo)/(hi-lo);
+            const sill=base((l+r)*.5)+1.2+(shop?.57:.084),h=head-(shop?.14:.03);
+            const side=wall.clone().multiplyScalar(.77);
+            const leaf=new Color(j===0?'#687571':shop?'#6d7f85':'#d8dbd4');
+            const border=new Color(j===0?'#a2aaa0':shop?'#9b9f94':'#acb0a7');
+            const plinth=shop?new Color('#d0c8b7'):wall;
+            const emit=(pts,col=wall,turn=0,paint=-4)=>{
+              const off=positions.length/3;
+              for(const [t,Y,d=0] of pts){
+                const [px,pz]=point(t);
+                vertex(px-nx*d,Y,pz-nz*d,t*bays,(Y-floor)/edgeStorey,t*len+(turn===1?d:0),
+                  turn===2?d:Y-floor,col,surface,paint,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+              }
+              if(area>0)indices.push(off,off+2,off+1,off,off+3,off+2);
+              else indices.push(off,off+1,off+2,off,off+2,off+3);
+            };
+            const rect=(L,R,s,t,d=0,col=wall)=>emit([[L,s,d],[R,s,d],[R,t,d],[L,t,d]],col);
+            const pier=(L,R)=>emit([[L,base(L)],[R,base(R)],[R,head],[L,head]]);
+            pier(lo,l);pier(r,hi);
+            emit([[l,base(l)],[r,base(r)],[r,sill],[l,sill]],plinth);
+            rect(l,r,h,head);
+            emit([[l,sill],[l,sill,depth],[l,h,depth],[l,h]],side,1);
+            emit([[r,sill,depth],[r,sill],[r,h],[r,h,depth]],side,1);
+            emit([[l,h],[l,h,depth],[r,h,depth],[r,h]],side,2);
+            emit([[l,sill],[r,sill],[r,sill,depth],[l,sill,depth]],side,2);
+            // Partition the back plane: opaque joinery, no interior, no decal.
+            const trim=(shop?.052:.041)/len,u=l+trim,v=r-trim;
+            rect(l,u,sill,h,depth,border);rect(v,r,sill,h,depth,border);
+            rect(u,v,sill,sill+.046,depth,border);rect(u,v,h-.042,h,depth,border);
+            rect(u,v,sill+.046,h-.042,depth,leaf);
+            octubreHead=head;octubreWall=pts=>emit(pts,wall,0,-1);
+            if(shop)noPortalFrame={ [i]:entrance };
+            return true;
+          }:null;
+          const octubreQuad=octubre60?(corners,reveal)=>{
+            const [A,B,C,D]=corners;
+            if(!octubreWall||reveal||corners.some(v=>v.length!==2)||
+              A[0]!==lo||B[0]!==hi||C[0]!==hi||D[0]!==lo||
+              A[1]!==octubreHead||B[1]!==octubreHead||octubreHead>=split||Math.min(C[1],D[1])<=split)
+              return vives64Quad(corners,reveal);
+            // The first stock strip still contains the old ground lintel graphic.
+            // Keep the same wall surface and UV, but no ground joinery on this strip.
+            octubreWall([A,B,[hi,split],[lo,split]]);
+            return vives64Quad([[lo,split],[hi,split],C,D],false);
+          }:vives64Quad;
           const casalBay=casal3&&lo===.4&&hi===.6&&kind==='p';
           const casalGrade=t=>y0+1.2+(y1-y0)*t;
           const casalGate=(baseL,baseR,sill,head,depth)=>{
@@ -944,8 +1004,8 @@ function build(buildings,overview,profiles,fine=false){
           const recessed=!closed53&&fine&&(kind==='f'||kind==='p')&&Math.abs((hi-lo)*bays-1)<.00001&&recessedBay({
             bay:Math.round(lo*bays),family:style.family,portal:localVives64?kind==='f':kind==='p',seed,left:lo,right:hi,
             groundLeft:y0+1.2+(y1-y0)*lo,groundRight:y0+1.2+(y1-y0)*hi,
-            floor,storey:edgeStorey,topLeft:pair||inmaculadaDolores?split:visibleTop(p),topRight:pair||inmaculadaDolores?split:visibleTop(q),quad:vives64Quad,
-            groundInsert:closedArch?args=>{const accepted=closedArch(args);if(accepted)oldHead157=args.head;return accepted;}:escolaGround??vives64Ground??casalGround??undefined});
+            floor,storey:edgeStorey,topLeft:pair||inmaculadaDolores?split:visibleTop(p),topRight:pair||inmaculadaDolores?split:visibleTop(q),quad:octubreQuad,
+            groundInsert:closedArch?args=>{const accepted=closedArch(args);if(accepted)oldHead157=args.head;return accepted;}:escolaGround??vives64Ground??casalGround??octubreGround??undefined});
           if(recessed)openings+=recessed+Number(window57);
           else if(!closed53&&banys3Return)quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],
             [hi,visibleTop(q)],[lo,visibleTop(p)]],false);
