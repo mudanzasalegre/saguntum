@@ -1,0 +1,5 @@
+# Barrio Obrero y Alameda: referencias históricas verificadas
+
+Sólo documentación de dos paradas, sin cambios de malla ni de recorrido. Barrio Obrero, parada 17: el concurso de pintura sobre asfalto (2019) es distinto del mural de María la Jabalina en Casas de la Compañía (2022); el acta de junio de 2024 recoge una intervención sobre la interrupción del concurso, no una resolución de reanudación. Begoña, parada 17: una fotografía de ruta publicada en septiembre de 2020 documenta la cubierta abierta y el rótulo de la Alameda. No acredita dimensiones ni estado actual. No se copian imágenes.
+
+Fuentes enlazadas en cada parada. Validación local: Atlas completo en plano muestra las dos fichas nuevas; Atlas compatible y Simulador en plano cargan las paradas correctas (4/4, sin errores JS); sus fichas breves no muestran el bloque de hechos de la guía completa. Comparación estructural: solamente facts/sourceIds de la parada 17 y fuentes anexadas; todas las coordenadas, pasos y demás fichas intactos. Sin cambio en main ni en el Site público.
