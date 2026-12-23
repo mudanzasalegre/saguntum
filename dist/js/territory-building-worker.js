@@ -393,6 +393,61 @@ function build(buildings,overview,profiles,fine=false){
           }
           paint53(last,1,low(last),low(1),top(last),top(1));
         }
+        // Teodoro Llorente 157: two closed arches, narrow east and broad west.
+        // Reuse the stock ground seam and reveal depth; no surveyed elevation.
+        const arches157=!overview&&ri===0&&i===3&&b.id==='cat-8340706YJ3984A_part4-0'&&
+          height===8&&b.levels===2&&style.family===1&&storeys===2&&rings.length===1&&outer.length===8&&
+          a[0]===8290.5&&a[1]===1180.1&&c[0]===8282.8&&c[1]===1175.4&&llorenteEaves?.edge===3&&
+          observedProfile?.length===4&&observedProfile.every((v,k)=>v===llorenteEaves.profile[k])&&
+          fabric?.[1]==='s/s/s/f/s/s/s/c'&&fabric?.[2]?.[0]===3&&fabric[2][1]===.5&&fabric[4]===2006&&
+          !cover.cuts&&modes==='fp'&&bays===2&&entrance===1;
+        // nearFacades is fed by Street rows even when the Fine mesh is visible.
+        if(arches157)noPortalFrame={ [i]:entrance };
+        const closedArch=arches157&&fine?({left,right,baseL,baseR,sill,head,depth})=>{
+          const west=left===.5;
+          if(right-left!==.5||head-sill<2||head-sill>3||sill<=Math.max(baseL,baseR)+1||
+            depth!==(west?.27:.17))return false;
+          const l=west?.598:.163,r=west?.902:.308,f=west?.019:.014;
+          const L=l-f,R=r+f,peak=head-.15,spring=sill+(peak-sill)*(west?.71:.64);
+          const curve=(t,a,b,h)=>spring+h*Math.sqrt(Math.max(0,1-((2*t-a-b)/(b-a))**2));
+          const inner=t=>curve(t,l,r,peak-spring),arch=t=>curve(t,L,R,peak-spring+.097);
+          // Choose design proportions rather than tracing photo pixels. Shared
+          // strip nodes avoid cracks between the stone frame and brick.
+          const cuts=Array.from({length:13},(_,j)=>l+(r-l)*(.5-.5*Math.cos(Math.PI*j/12)));
+          cuts[0]=l;cuts[12]=r;
+          const masonry=wall,stone=new Color('#c3b38f'),shadow=stone.clone().multiplyScalar(.69);
+          const closed=new Color(west?'#dad5c7':'#72685a');
+          const emit=(points,tint,surf=style.surface,roller=false)=>{
+            const off=positions.length/3;
+            for(const [t,Y,d=0] of points){
+              const [px,pz]=point(t);
+              vertex(px-nx*d,Y,pz-nz*d,t*bays,(Y-floor)/style.storey,roller?(Y-sill)*.62:t*len,roller?t*len:Y-floor,
+                tint,surf,-4,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+            }
+            if(area>0)indices.push(off,off+2,off+1,off,off+3,off+2);
+            else indices.push(off,off+1,off+2,off,off+2,off+3);
+          };
+          const strip=(a,b,Y,Z,V,W,tint,surf,d=0,roller=false)=>emit([[a,Y,d],[b,Z,d],[b,W,d],[a,V,d]],tint,surf,roller);
+          const foot=t=>baseL+(baseR-baseL)*(t-left)/(right-left);
+          strip(left,L,baseL,foot(L),head,head,masonry,style.surface);
+          strip(R,right,foot(R),baseR,head,head,masonry,style.surface);
+          const ordered=[L,...cuts,R];
+          for(let j=1;j<ordered.length;j++){
+            const A=ordered[j-1],B=ordered[j],aY=arch(A),bY=arch(B);
+            strip(A,B,foot(A),foot(B),sill,sill,masonry,style.surface);
+            strip(A,B,aY,bY,head,head,masonry,style.surface);
+            if(A<l||B>r){strip(A,B,sill,sill,aY,bY,stone,0);continue;}
+            const iY=inner(A),jY=inner(B);
+            strip(A,B,iY,jY,aY,bY,stone,0);
+            // Horizontal ribs from the existing CC0 metal swatch on the opaque garage only.
+            strip(A,B,sill,sill,iY,jY,closed,west?2:0,depth,west);
+            emit([[A,iY],[A,iY,depth],[B,jY,depth],[B,jY]],shadow,0);
+            emit([[A,sill],[B,sill],[B,sill,depth],[A,sill,depth]],shadow,0);
+          }
+          emit([[l,sill],[l,sill,depth],[l,spring,depth],[l,spring]],shadow,0);
+          emit([[r,sill,depth],[r,sill],[r,spring],[r,spring,depth]],shadow,0);
+          return true;
+        }:undefined;
         const cuts=[0];
         // Preserve the existing rim segmentation even after disabling all generic facade bays.
         for(let j=1;j<bays;j++)if(modes[j]!==modes[j-1]||fine&&(teatro||modes[j]!=='s'))cuts.push(j/bays);
@@ -533,10 +588,29 @@ function build(buildings,overview,profiles,fine=false){
               inset(u-half,u+half,.045,true);
             }
           }:quad;
+          let oldHead157=null;
+          const quad157=closedArch?(corners,reveal)=>{
+            const [A,B,C,D]=corners;
+            // Keep the identical coplanar strip, but stop the stock lower-bay
+            // shader from repainting the old rectangular lintel above the arch.
+            if(oldHead157===null||reveal||corners.some(v=>v.length!==2)||
+              A[0]!==lo||B[0]!==hi||C[0]!==hi||D[0]!==lo||
+              A[1]!==oldHead157||B[1]!==oldHead157||oldHead157>=split||Math.min(C[1],D[1])<=split)
+              return quad57(corners,reveal);
+            const off=positions.length/3;
+            for(const [t,Y] of [A,B,[hi,split],[lo,split]]){
+              const [px,pz]=point(t);
+              vertex(px,Y,pz,t*bays,(Y-floor)/style.storey,t*len,Y-floor,wall,surface,-4,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+            }
+            if(area>0)indices.push(off,off+2,off+1,off,off+3,off+2);
+            else indices.push(off,off+1,off+2,off,off+2,off+3);
+            return quad57([[lo,split],[hi,split],C,D],false);
+          }:quad57;
           const recessed=!closed53&&fine&&(kind==='f'||kind==='p')&&Math.abs((hi-lo)*bays-1)<.00001&&recessedBay({
             bay:Math.round(lo*bays),family:style.family,portal:kind==='p',seed,left:lo,right:hi,
             groundLeft:y0+1.2+(y1-y0)*lo,groundRight:y0+1.2+(y1-y0)*hi,
-            floor,storey:edgeStorey,topLeft:pair||inmaculadaDolores?split:visibleTop(p),topRight:pair||inmaculadaDolores?split:visibleTop(q),quad:quad57});
+            floor,storey:edgeStorey,topLeft:pair||inmaculadaDolores?split:visibleTop(p),topRight:pair||inmaculadaDolores?split:visibleTop(q),quad:quad157,
+            groundInsert:closedArch?args=>{const accepted=closedArch(args);if(accepted)oldHead157=args.head;return accepted;}:undefined});
           if(recessed)openings+=recessed+Number(window57);
           else if(!closed53&&(inmaculada||perugaFinish||inmaculadaDolores))quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,inmaculadaDolores?split:wallTop(q)],[lo,inmaculadaDolores?split:wallTop(p)]],false);
           else if(!closed53&&(!libertad||!libertad68Bands(

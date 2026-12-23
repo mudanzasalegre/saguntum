@@ -2,7 +2,7 @@ import {openingBounds,balconyBay} from './territory-building-style.js';
 
 // Construct the masonry between openings, all four reveals and the joinery at
 // the back of the recess. The plane of the cadastral frontage stays in place.
-export function recessedBay({bay,family,portal,seed,left,right,groundLeft,groundRight,floor,storey,topLeft,topRight,quad}){
+export function recessedBay({bay,family,portal,seed,left,right,groundLeft,groundRight,floor,storey,topLeft,topRight,quad,groundInsert}){
   const grade=(groundLeft+groundRight)*.5;
   const sillBase=floor+storey, usable=sillBase-grade;
   const minTop=Math.min(topLeft,topRight);
@@ -19,14 +19,16 @@ export function recessedBay({bay,family,portal,seed,left,right,groundLeft,ground
     const x0=left+(right-left)*u,x1=left+(right-left)*v,y0=base+span*sill,y1=base+span*head;
     if(y1>minTop-.08||y0<Math.max(lastL,lastR)+.012)continue;
     const depth=family===3?.19:portal&&level===0?.27:.17;
-    strip(lastL,lastR,y0,y0);
-    quad([[left,y0],[x0,y0],[x0,y1],[left,y1]],false);
-    quad([[x1,y0],[right,y0],[right,y1],[x1,y1]],false);
-    quad([[x0,y0,depth],[x1,y0,depth],[x1,y1,depth],[x0,y1,depth]],false);
-    quad([[x0,y0],[x0,y0,depth],[x0,y1,depth],[x0,y1]],true);
-    quad([[x1,y0,depth],[x1,y0],[x1,y1],[x1,y1,depth]],true);
-    quad([[x0,y1],[x0,y1,depth],[x1,y1,depth],[x1,y1]],true);
-    quad([[x0,y0],[x1,y0],[x1,y0,depth],[x0,y0,depth]],true);
+    if(!(level===0&&groundInsert?.({left,right,baseL:lastL,baseR:lastR,sill:y0,head:y1,depth}))){
+      strip(lastL,lastR,y0,y0);
+      quad([[left,y0],[x0,y0],[x0,y1],[left,y1]],false);
+      quad([[x1,y0],[right,y0],[right,y1],[x1,y1]],false);
+      quad([[x0,y0,depth],[x1,y0,depth],[x1,y1,depth],[x0,y1,depth]],false);
+      quad([[x0,y0],[x0,y0,depth],[x0,y1,depth],[x0,y1]],true);
+      quad([[x1,y0,depth],[x1,y0],[x1,y1],[x1,y1,depth]],true);
+      quad([[x0,y1],[x0,y1,depth],[x1,y1,depth],[x1,y1]],true);
+      quad([[x0,y0],[x1,y0],[x1,y0,depth],[x0,y0,depth]],true);
+    }
     lastL=y1;lastR=y1;count++;
   }
   if(count===0)return false;
