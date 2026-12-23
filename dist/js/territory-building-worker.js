@@ -2,6 +2,7 @@ import {LIBERTAD68_PART,libertad68Bands} from './puerto-libertad-68.js';
 import {escola28Roof} from './sagunto-sector21-escola28-roof.js';
 import {teatroBegonaEdge,emitTeatroBegona,teatroBegonaRed} from './puerto-teatre-begona-frente.js';
 import {romaRoof} from './sagunto-sector21-roma-roof.js';
+import {BON_SUCCES_ERMITA_PART,bonSuccesErmitaPlan} from './sagunto-sector21-ermita-bon-succes.js';
 import {palos24Roof} from './sagunto-sector21-palos24-roof.js';
 import {santRamonRearRoof} from './sagunto-sector21-sant-ramon-roof.js';
 import {sangNovaRoof} from './sagunto-sector21-sang-nova-roof.js';
@@ -161,6 +162,37 @@ function build(buildings,overview,profiles,fine=false){
     // relocate the cap; no intermediate roof or new openings in the tower.
     const capFace=obreroTop===null?face:(points,ys,surface,c,family)=>
       face(points,ys.map(()=>obreroTop),surface,c,family);
+    if(!overview&&b.id===BON_SUCCES_ERMITA_PART){
+      const ermita=bonSuccesErmitaPlan({id:b.id,rings,levels:b.levels,height,stockTop:stockRoof,heightAt});
+      if(ermita){
+        for(const piece of ermita.faces){
+          const ps=piece.points.slice().reverse(),[a,b,d]=ps,colour=new Color(piece.tint);
+          const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=d[0]-a[0],vy=d[1]-a[1],vz=d[2]-a[2];
+          const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+          const vertical=Math.abs(ny)<.7*Math.hypot(nx,ny,nz);
+          const alongX=Math.abs(nz)>=Math.abs(nx);
+          const ceramic=piece.part==='tile'||piece.part==='dome';
+          const matte=piece.part==='door'||piece.part==='iron';
+          // Revoco slot 0, ceramic slot 5. Keep a small affine UV basis
+          // for the closed painted leaf/iron inside one neutral revoco patch:
+          // nonzero derivatives, no repeats, no imitated wood grain.
+          const axis=alongX?0:2, first=positions.length/3;
+          const matteU=matte?ps.reduce((s,p)=>s+p[axis],0)/ps.length:0;
+          const matteV=matte?ps.reduce((s,p)=>s+p[1],0)/ps.length:0;
+          for(const [X,Y,Z] of ps){
+            const u=matte ? .5078125+.014*((alongX?X:Z)-matteU) : vertical ? (alongX ? X-x : Z-z) : X-x;
+            const v=matte ? .62109375+.014*(Y-matteV) : vertical ? Y-floor : Z-z;
+            vertex(X,Y,Z,0,0,u,v,colour,ceramic?5:0,-3,style.seed);
+          }
+          for(let j=1;j<ps.length-1;j++)indices.push(first,first+j+1,first+j);
+        }
+        rows.push({id:b.id,rings,usage:b.usage,year:fabric?.[4],floor,roof:ermita.apex,eaves:ermita.eave,
+          style:style.family,storey:style.storey,spacing:style.spacing,seed:style.seed,
+          outerEdges:outer.map(()=>false),edgeKinds:[],outerHeights:outer.map(()=>ermita.eave),outerGround:outer.map(p=>heightAt(...p)),
+          bounds:[minX,minZ,maxX,maxZ],x,z,start:begin,end:indices.length,sector:b.sector});
+        continue;
+      }
+    }
     const cover=roofFabric({rings,profile:observedProfile,roof,height,groundHigh:ground.at(-1),rect:pitched,style,lid,x,z,face:capFace,terrace,allowRim:localRoof===null,absolutePlane:plane?.at,section:measuredSection});
     const tenencia=tenenciaElevation(b.id,outer,cover,roof,!overview&&!!observedProfile);
     if(!overview&&b.id===ESCOLA_SOLAR_PART&&!observedProfile&&!pitched){

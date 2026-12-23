@@ -1,3 +1,4 @@
+import {BON_SUCCES_ERMITA_PART,bonSuccesErmitaPlan} from './sagunto-sector21-ermita-bon-succes.js';
 import {palmeraRoof,palmeraTerrace} from './sagunto-sector21-palmera-roof.js';
 import {saguntoB4Exterior} from './sagunto-b4-exterior.js';
 import {petresRoofHeight} from './sagunto-petres-roof-recess.js';
@@ -51,6 +52,23 @@ export async function aerialGeometry(response,heightAt,key){
       const platform=saguntoB4Exterior(id);
       if(platform){wall.set(platform.wall);roof.set(platform.roof);}
       const base=g.position.length/3,begin=g.index.length;
+      if(id===BON_SUCCES_ERMITA_PART){
+        const ermita=bonSuccesErmitaPlan({id,mode:'aerial',rings:rings.map(r=>r.map(v=>[v.x,v.y])),
+          height,stockTop,heightAt});
+        if(ermita){
+          for(const piece of ermita.faces){
+            const ps=piece.points,c=new Color(piece.tint),[a,b,d]=ps;
+            const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=d[0]-a[0],vy=d[1]-a[1],vz=d[2]-a[2];
+            const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+            const len=Math.hypot(nx,ny,nz),start=g.position.length/3;
+            if(len<1e-8)continue;
+            for(const [x,y,z] of ps)vertex(x,y,z,nx/len,ny/len,nz/len,c);
+            for(let j=1;j<ps.length-1;j++)g.index.push(start,start+j,start+j+1);
+          }
+          g.rows.push({id,sector,x,z,start:begin,end:g.index.length});
+          continue;
+        }
+      }
       let cover;
       if((shape||terrace)&&documentedRoof===undefined){
         // Use the same LiDAR fit, clipping and courtyard tessellation as the

@@ -1,3 +1,4 @@
+import {BON_SUCCES_ERMITA_PART,bonSuccesErmitaPlan} from './sagunto-sector21-ermita-bon-succes.js';
 import {LIBERTAD68_PART,libertad68Bands} from './puerto-libertad-68.js';
 import {isSantJordiRimPath,santJordiRimPathMasks,santJordiNearMasks,clipSantJordiRimPath,nearSantJordiRim} from './castle-sant-jordi-brocles.js';
 import {CASTELL_PAVING,castellPavingAxes,isCastellPavingRoad,coversCastellPavingCell,castellPavingUV,castellMountSampler,castellPavingMaterial,setCastellPavingEra} from './theatre-castell-paving.js';
@@ -296,6 +297,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   const plantedLandscape=(x,z)=>plantedIndex.get(x,z).some(p=>inPoly(x,z,p));
   const buildingGrid=new SpatialGrid(),roadGrid=new SpatialGrid();
   const wallBuffer=buffers(),contextWallBuffer=buffers(),roofBuffer=buffers(),flatRoofBuffer=buffers(),windowBuffer=buffers(),trimBuffer=buffers();
+  const ermitaBonSucces=buffers(1024);
   const reserve=()=>({walls:buffers(128),roof:buffers(128),trim:buffers(128)});
   const era=marjalEraReserve&&data.title==='Marjal dels Moros'?reserve():null,senillar=era?reserve():null;
   const brickWalls=buffers(),joinery=buffers(),surveyedFronts=buffers(),santaAnnaFronts=buffers(),cristReiFronts=buffers(),giletFronts=buffers(),sector21Fronts=buffers(),escolaSolar=buffers();
@@ -370,6 +372,22 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     const palosSection=!data.title&&part&&b.id===PALOS24_PART?palos24Roof(b.id,rings.map(r=>r.map(v=>[v.x,v.z])),groundHigh,stockRoofY,atlasToUtm,stockRoofY+.08):null;
     const measuredSection=palosSection||(!data.title&&part&&hasRomaRoofPart(b.id)?romaRoof(b.id,rings.map(r=>r.map(v=>[v.x,v.z])),groundHigh,stockRoofY,atlasToUtm):null);
     if(stockRoofY>estimatedRoofY+.001){terrainRoofCorrections++;maximumRoofCorrectionM=Math.max(maximumRoofCorrectionM,stockRoofY-estimatedRoofY);}
+    if(!data.title&&b.id===BON_SUCCES_ERMITA_PART){
+      const ermita=bonSuccesErmitaPlan({id:b.id,rings:rings.map(r=>r.map(v=>[v.x,v.z])),
+        mode:'classic',levels:b.levels,height:h,stockTop:stockRoofY,
+        toWorld:(x,z)=>{const a=atlasToUtm(x,z);return [a.x,a.z];},
+        heightAt:(x,z)=>{const a=ringProject(x,z);return (terrainHeightAt||heightAt)(a.x,a.z);}
+      });
+      if(ermita){
+        for(const face of ermita.faces){
+          const p=face.points.map(([x,y,z])=>{const a=ringProject(x,z);return [a.x,y,a.z];});
+          const c=color(face.tint);
+          for(let j=1;j<p.length-1;j++)tri(ermitaBonSucces,p[0],p[j],p[j+1],c);
+        }
+        buildingGrid.add(box,{p},7);buildingCount++;
+        continue;
+      }
+    }
     let shapedRoof=(plane||measuredSection)&&drawSaguntoRoof({part,p,holes,area:surface,roofY,groundHigh,h,tile:roofRed,roof,tri,
       buffer:roofRed||measuredSection?.finish==='tile'?roofBuffer:flatRoofBuffer,absolutePlane:plane?.at,section:measuredSection});
     if(shapedRoof&&measuredSection?.finish==='tile')drawnRomaRoofs.add(b.id);
@@ -578,6 +596,10 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   if(sector21Fronts.p.length){
     const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.89,side:THREE.DoubleSide});
     buildings.add(meshFrom(sector21Fronts,material,'Sector 21 · fachadas documentadas'));
+  }
+  if(ermitaBonSucces.p.length){
+    const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.89,side:THREE.DoubleSide});
+    buildings.add(meshFrom(ermitaBonSucces,material,'Sector 21 · ermita urbana del Bon Succés'));
   }
   if(surveyedFronts.p.length){
     const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.84,side:THREE.DoubleSide});
