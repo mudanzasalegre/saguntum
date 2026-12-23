@@ -436,6 +436,13 @@ function build(buildings,overview,profiles,fine=false){
           }
           paint53(last,1,low(last),low(1),top(last),top(1));
         }
+        // Lluís Vives 64: the west leaf and east barred window stay closed.
+        const vives64=!overview&&ri===0&&i===7&&b.id==='cat-8441614YJ3984A_part1-0'&&
+          height===5&&b.levels===1&&style.family===0&&storeys===2&&rings.length===1&&outer.length===9&&
+          a[0]===8361.2&&a[1]===1050.5&&c[0]===8366.2&&c[1]===1053.6&&
+          fabric?.[1]==='s/c/s/s/s/s/s/f/s'&&fabric?.[2]?.[0]===7&&fabric[2][1]===.5&&fabric[4]===1930&&
+          !observedProfile&&!pitched&&!cover.cuts&&modes==='fp'&&bays===2&&entrance===1;
+        if(vives64)noPortalFrame={ [i]:entrance };
         // Teodoro Llorente 157: two closed arches, narrow east and broad west.
         // Reuse the stock ground seam and reveal depth; no surveyed elevation.
         const arches157=!overview&&ri===0&&i===3&&b.id==='cat-8340706YJ3984A_part4-0'&&
@@ -749,11 +756,89 @@ function build(buildings,overview,profiles,fine=false){
           const escolaHead=escola13?escolaGrade+(split-escolaGrade)*openingBounds(1,3)[3]:0;
           const escolaStreet=!fine&&escolaGround?.({baseL:y0,baseR:y1,head:escolaHead,depth:.17});
           if(escolaStreet)quad([[lo,escolaHead],[hi,escolaHead],[hi,wallTop(q)],[lo,wallTop(p)]],false);
+          let vives64Head=null;
+          const localVives64=vives64&&fine&&(lo===0&&hi===.5&&kind==='f'||lo===.5&&hi===1&&kind==='p');
+          const drawVives64=localVives64?(corners,tint=wall,turn=0,material=surface)=>{
+            if(corners.length<3)return;
+            const signed=corners.reduce((sum,A,k)=>{
+              const B=corners[(k+1)%corners.length];return sum+A[0]*B[1]-B[0]*A[1];
+            },0);
+            if(Math.abs(signed)<1e-8&&turn===0)return;
+            const off=positions.length/3,stone=material===3?1.45:1;
+            for(const [t,Y,d=0] of corners){
+              const [x,z]=point(t);
+              vertex(x-nx*d,Y,z-nz*d,t*bays,(Y-floor)/style.storey,stone*(t*len+(turn===1?d:0)),stone*(turn===2?d:Y-floor),
+                tint,material,-4,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+            }
+            for(let k=1;k+1<corners.length;k++){
+              if(area>0)indices.push(off,off+k+1,off+k);
+              else indices.push(off,off+k,off+k+1);
+            }
+          }:null;
+          const vives64Ground=drawVives64?({left,right,baseL,baseR,sill,head,depth})=>{
+            // Reuse the stock door/window dimensions in the observed order.
+            const door=left===0,[L,R]=openingBounds(style.family,door?2:3);
+            const l=left+(right-left)*L,r=left+(right-left)*R;
+            const rect=(l,r,s,h,d=0,tint=wall,material=surface)=>drawVives64([[l,s,d],[r,s,d],[r,h,d],[l,h,d]],tint,0,material);
+            const side=wall.clone().multiplyScalar(.77);
+            const ground=t=>y0+1.2+(y1-y0)*t;
+            const grade=t=>ground(t)+.57;
+            const stoneTint=new Color('#b7b1a6');
+            function splitPlinth(corners){
+              const clip=lower=>corners.flatMap((A,k)=>{
+                const B=corners[(k+1)%corners.length],da=A[1]-grade(A[0]),db=B[1]-grade(B[0]);
+                const pts=(lower?da<=0:da>=0)?[A]:[];
+                if((da<0&&db>0)||(da>0&&db<0)){const f=da/(da-db);pts.push([A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f]);}
+                return pts;
+              });
+              drawVives64(clip(true),stoneTint,0,3);
+              drawVives64(clip(false));
+            }
+            const base=t=>baseL+(baseR-baseL)*(t-left)/(right-left);
+            const bottom=(a,b)=>[[a,base(a)],[b,base(b)],[b,sill],[a,sill]];
+            const strip=(a,b)=>[[a,sill],[b,sill],[b,head],[a,head]];
+            // Keep the existing stone cue, interrupted only at the door.
+            // Neither the stock grade nor the actual opening plane is moved.
+            if(door){
+              splitPlinth(bottom(left,l));drawVives64(bottom(l,r));splitPlinth(bottom(r,right));
+            }else splitPlinth(bottom(left,right));
+            splitPlinth(strip(left,l));splitPlinth(strip(r,right));
+            if(door){
+              // Recessed, light and opaque. The thin seam denotes the closure,
+              // not a new decorative surround or a documented hardware detail.
+              const u=l+.032/len,v=r-.032/len,h=head-.037;
+              const border=new Color('#918d81'),leaf=new Color('#f5f1e7');
+              rect(l,u,sill,head,depth,border);rect(v,r,sill,head,depth,border);
+              rect(u,v,h,head,depth,border);rect(u,v,sill,h,depth,leaf);
+            }else rect(l,r,sill,head,depth,new Color('#71716b'));
+            drawVives64([[l,sill],[l,sill,depth],[l,head,depth],[l,head]],side,1);
+            drawVives64([[r,sill,depth],[r,sill],[r,head],[r,head,depth]],side,1);
+            drawVives64([[l,head],[l,head,depth],[r,head,depth],[r,head]],side,2);
+            drawVives64([[l,sill],[r,sill],[r,sill,depth],[l,sill,depth]],side,2);
+            if(!door){
+              const grille=new Color('#6d675d'),u=l+.06/len,v=r-.06/len,h=.012/len;
+              for(let j=0;j<4;j++){
+                const x=u+(v-u)*(j+.5)/4;
+                rect(x-h,x+h,sill+.04,head-.04,.05,grille);
+              }
+            }
+            vives64Head=head;return true;
+          }:null;
+          const vives64Quad=drawVives64?(corners,reveal)=>{
+            const [A,B,C,D]=corners;
+            if(vives64Head===null||reveal||corners.some(v=>v.length!==2)||
+              A[0]!==lo||B[0]!==hi||C[0]!==hi||D[0]!==lo||
+              A[1]!==vives64Head||B[1]!==vives64Head||vives64Head>=split||Math.min(C[1],D[1])<=split)
+              return quad157(corners,reveal);
+            // Do not repaint the previous opening with the stock shader.
+            drawVives64([A,B,[hi,split],[lo,split]]);
+            return quad157([[lo,split],[hi,split],C,D],false);
+          }:quad157;
           const recessed=!closed53&&fine&&(kind==='f'||kind==='p')&&Math.abs((hi-lo)*bays-1)<.00001&&recessedBay({
-            bay:Math.round(lo*bays),family:style.family,portal:kind==='p',seed,left:lo,right:hi,
+            bay:Math.round(lo*bays),family:style.family,portal:localVives64?kind==='f':kind==='p',seed,left:lo,right:hi,
             groundLeft:y0+1.2+(y1-y0)*lo,groundRight:y0+1.2+(y1-y0)*hi,
-            floor,storey:edgeStorey,topLeft:pair||inmaculadaDolores?split:visibleTop(p),topRight:pair||inmaculadaDolores?split:visibleTop(q),quad:quad157,
-            groundInsert:closedArch?args=>{const accepted=closedArch(args);if(accepted)oldHead157=args.head;return accepted;}:escolaGround??undefined});
+            floor,storey:edgeStorey,topLeft:pair||inmaculadaDolores?split:visibleTop(p),topRight:pair||inmaculadaDolores?split:visibleTop(q),quad:vives64Quad,
+            groundInsert:closedArch?args=>{const accepted=closedArch(args);if(accepted)oldHead157=args.head;return accepted;}:escolaGround??vives64Ground??undefined});
           if(recessed)openings+=recessed+Number(window57);
           else if(!closed53&&(inmaculada||perugaFinish||inmaculadaDolores||fursLower))quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,inmaculadaDolores?split:wallTop(q)],[lo,inmaculadaDolores?split:wallTop(p)]],false);
           else if(!escolaStreet&&!closed53&&(!libertad||!libertad68Bands(
