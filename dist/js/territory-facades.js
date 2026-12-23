@@ -217,6 +217,10 @@ export function nearFacades(group){
             // Verify both outer corners as well as the bay centre on angled blocks.
             if([-.5,0,.5].some(t=>occupied(px+tx*t*w+nx*depth,pz+tz*t*w+nz*depth)))continue;
             if(segorbe86Balcony&&(j!==1||level!==1))continue;
+            // Arenal 85, narrow street-side stair tower: flat tall openings
+            // are documented, not projecting balconies. The main facade stays.
+            if(!r.classic&&i===0&&j===0&&bays===1&&loop.length===4&&floors===4&&kind==='f'&&
+              r.id==='cat-8440207YJ3984A_part3-0'&&a[0]===8313.8&&a[1]===1150.4&&b[0]===8312.1&&b[1]===1149.4)continue;
             at(px,y,pz,0,depth*.50,w,.13,depth,stone);
             const rim=depth-.045;
             if(!historic&&r.seed%3===1){
