@@ -396,6 +396,16 @@ function build(buildings,overview,profiles,fine=false){
         // suppress procedural accessories while keeping the existing LOD handoff.
         if(ri===0){outerEdges.push(teatro||modes.includes('f')||modes.includes('p'));edgeKinds.push(inmaculada?'s'.repeat(bays):modes);}
         const point=t=>[a[0]+dx*t,a[1]+dz*t];
+        // Na Marcena 3, Casal Santa Anna. The cadastral address locates the
+        // centre bay; photos establish a closed tall grille, not dimensions.
+        const casal3=!overview&&ri===0&&i===4&&
+          b.id==='cat-3359403YJ3935G_part1-0'&&height===8&&b.levels===2&&style.family===0&&
+          style.storey===4&&rings.length===1&&outer.length===7&&
+          a[0]===3198.8&&a[1]===-761.3&&c[0]===3193.3&&c[1]===-749.8&&
+          fabric?.[1]==='s/s/c/s/f/s/s'&&fabric?.[2]?.[0]===4&&fabric[2][1]===.5&&fabric[4]===1900&&
+          !observedProfile&&!pitched&&!cover.cuts&&modes==='ffpff'&&bays===5&&entrance===2&&
+          Math.abs(y1-y0)<1.4&&floor+style.storey-Math.max(y0,y1)-1.2>2.6;
+        if(casal3)noPortalFrame={ [i]:entrance };
 
         // Catorce de Abril 53: a closed roller and the narrow closed side door.
         // Documented order, conservative visual proportions; no passage or survey.
@@ -834,14 +844,64 @@ function build(buildings,overview,profiles,fine=false){
             drawVives64([A,B,[hi,split],[lo,split]]);
             return quad157([[lo,split],[hi,split],C,D],false);
           }:quad157;
+          const casalBay=casal3&&lo===.4&&hi===.6&&kind==='p';
+          const casalGrade=t=>y0+1.2+(y1-y0)*t;
+          const casalGate=(baseL,baseR,sill,head,depth)=>{
+            // Keep the stock boundary and reveal depth. The dark opaque back
+            // and its iron strips partition a plane, so no duplicate surface.
+            const L=.411,R=.545,back=new Color('#4d4942'),iron=new Color('#252b2b'),
+              jambTone=wall.clone().multiplyScalar(.77);
+            const emit=(pts,col=wall,turn=0)=>{
+              const off=positions.length/3;
+              for(const [t,Y,d=0] of pts){
+                const [px,pz]=point(t);
+                vertex(px-nx*d,Y,pz-nz*d,t*bays,(Y-floor)/edgeStorey,t*len+(turn===1?d:0),turn===2?d:Y-floor,
+                  col,surface,-4,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+              }
+              if(area>0)indices.push(off,off+2,off+1,off,off+3,off+2);
+              else indices.push(off,off+1,off+2,off,off+2,off+3);
+            };
+            const rect=(l,r,s,h,d=0,col=wall)=>emit([[l,s,d],[r,s,d],[r,h,d],[l,h,d]],col);
+            emit([[lo,baseL],[hi,baseR],[hi,sill],[lo,sill]]);
+            rect(lo,L,sill,head);rect(R,hi,sill,head);
+            if(depth){
+              emit([[L,sill],[L,sill,depth],[L,head,depth],[L,head]],jambTone,1);
+              emit([[R,sill,depth],[R,sill],[R,head],[R,head,depth]],jambTone,1);
+              emit([[L,head],[L,head,depth],[R,head,depth],[R,head]],jambTone,2);
+              emit([[L,sill],[R,sill],[R,sill,depth],[L,sill,depth]],jambTone,2);
+            }
+            const n=7,bar=.013/len,cross=sill+.38*(head-sill);
+            let edge=L;
+            const gap=(l,r)=>{
+              rect(l,r,sill,cross-.018,depth,back);
+              rect(l,r,cross-.018,cross+.018,depth,iron);
+              rect(l,r,cross+.018,head,depth,back);
+            };
+            for(let k=0;k<n;k++){
+              const t=L+(R-L)*(k+.5)/n;
+              gap(edge,t-bar);rect(t-bar,t+bar,sill,head,depth,iron);edge=t+bar;
+            }
+            gap(edge,R);
+          };
+          const casalGround=casalBay?({left,right,baseL,baseR,sill,head,depth})=>{
+            if(left!==lo||right!==hi||depth!==.27||head-sill<2.2)return false;
+            casalGate(baseL,baseR,sill,head,depth);return true;
+          }:null;
+          const casalStreet=casalBay&&!fine;
+          if(casalStreet){
+            const grade=(casalGrade(lo)+casalGrade(hi))*.5,usable=split-grade,
+              [, ,s,h]=openingBounds(style.family,2),sill=grade+usable*s,head=grade+usable*h;
+            casalGate(casalGrade(lo)-1.2,casalGrade(hi)-1.2,sill,head,0);
+            quad([[lo,head],[hi,head],[hi,visibleTop(q)],[lo,visibleTop(p)]],false);
+          }
           const recessed=!closed53&&fine&&(kind==='f'||kind==='p')&&Math.abs((hi-lo)*bays-1)<.00001&&recessedBay({
             bay:Math.round(lo*bays),family:style.family,portal:localVives64?kind==='f':kind==='p',seed,left:lo,right:hi,
             groundLeft:y0+1.2+(y1-y0)*lo,groundRight:y0+1.2+(y1-y0)*hi,
             floor,storey:edgeStorey,topLeft:pair||inmaculadaDolores?split:visibleTop(p),topRight:pair||inmaculadaDolores?split:visibleTop(q),quad:vives64Quad,
-            groundInsert:closedArch?args=>{const accepted=closedArch(args);if(accepted)oldHead157=args.head;return accepted;}:escolaGround??vives64Ground??undefined});
+            groundInsert:closedArch?args=>{const accepted=closedArch(args);if(accepted)oldHead157=args.head;return accepted;}:escolaGround??vives64Ground??casalGround??undefined});
           if(recessed)openings+=recessed+Number(window57);
           else if(!closed53&&(inmaculada||perugaFinish||inmaculadaDolores||fursLower))quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,inmaculadaDolores?split:wallTop(q)],[lo,inmaculadaDolores?split:wallTop(p)]],false);
-          else if(!escolaStreet&&!closed53&&(!libertad||!libertad68Bands(
+          else if(!escolaStreet&&!casalStreet&&!closed53&&(!libertad||!libertad68Bands(
             [[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,wallTop(q)],[lo,wallTop(p)]],
             floor+style.storey,(points,tint)=>quad(points,false,new Color(tint))))){
             corner(p,y0+(y1-y0)*lo,lo);corner(q,y0+(y1-y0)*hi,hi);corner(q,pair?split:visibleTop(q),hi);corner(p,pair?split:visibleTop(p),lo);

@@ -85,9 +85,9 @@ export function nearFacades(group){
     zinc=new T.Color('#707b79'),awning=new T.Color('#b9b394'),edge=new T.Color('#d8d1bd'),
     shutter=new T.Color('#526456'),louvre=new T.Color('#738170'),
     bamboo=new T.Color('#b18c5e'),blindIvory=new T.Color('#d4cdb8'),blindSlate=new T.Color('#8b9996'),
-    blindHem=new T.Color('#72746a'),apron=new T.Color('#bc896e');
+    blindHem=new T.Color('#72746a'),apron=new T.Color('#bc896e'),casalBlue=new T.Color('#526b99');
   let lastKey='',count=0,limit=max;
-  const finishCode=new Map([[lime,0],[edge,0],[concrete,1],[apron,1],[iron,2],[shutter,2],[louvre,2],
+  const finishCode=new Map([[lime,0],[edge,0],[concrete,1],[apron,1],[casalBlue,0],[iron,2],[shutter,2],[louvre,2],
     [zinc,3],[blindHem,3],[awning,4],[bamboo,4],[blindIvory,4],[blindSlate,4]]);
   function piece(x,y,z,yaw,w,h,d,color,tilt=0){
     if(count>=limit)return;
@@ -136,6 +136,10 @@ export function nearFacades(group){
         const segorbe86Balcony=!r.classic&&i===5&&bays===3&&
           r.id==='cat-8441822YJ3984A_part1-0'&&loop.length===7&&r.edgeKinds?.[i]==='fpf'&&
           a[0]===8334.6&&a[1]===1114.8&&b[0]===8341.5&&b[1]===1119.0;
+        // Only the colour of the existing first-floor slab on na Marcena 3.
+        const casal3Slab=!r.classic&&i===4&&bays===5&&r.style===0&&r.storey===4&&r.year===1900&&
+          r.id==='cat-3359403YJ3935G_part1-0'&&loop.length===7&&r.edgeKinds?.[i]==='ffpff'&&r.noPortalFrame?.[i]===2&&
+          a[0]===3198.8&&a[1]===-761.3&&b[0]===3193.3&&b[1]===-749.8;
         const at=(cx,cy,cz,u,v,w,h,d,color,tilt)=>piece(cx+tx*u+nx*v,cy,cz+tz*u+nz*v,yaw,w,h,d,color,tilt);
         for(let j=0;j<bays&&count<limit;j++){
           const px=a[0]+dx*(j+.5)/bays,pz=a[1]+dz*(j+.5)/bays;
@@ -221,7 +225,7 @@ export function nearFacades(group){
             // are documented, not projecting balconies. The main facade stays.
             if(!r.classic&&i===0&&j===0&&bays===1&&loop.length===4&&floors===4&&kind==='f'&&
               r.id==='cat-8440207YJ3984A_part3-0'&&a[0]===8313.8&&a[1]===1150.4&&b[0]===8312.1&&b[1]===1149.4)continue;
-            at(px,y,pz,0,depth*.50,w,.13,depth,stone);
+            at(px,y,pz,0,depth*.50,w,.13,depth,casal3Slab&&j===2&&level===1?casalBlue:stone);
             const rim=depth-.045;
             if(!historic&&r.seed%3===1){
               const panel=r.style===2&&r.year>=1940&&r.year<1990?apron:concrete;
