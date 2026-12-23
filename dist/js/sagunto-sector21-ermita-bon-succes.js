@@ -82,6 +82,35 @@ export function bonSuccesErmitaPlan({id,rings,mode='local',levels,height,stockTo
  prism([[.32,.98],[.68,.98],[.61,1.08],[.39,1.08]],'espadaña',C.trim);
  prism([[.39,1.08],[.61,1.08],[.52,1.20],[.48,1.20]],'espadaña',C.trim);
  if(mode!=='aerial'&&mode!=='overview'){
+  // Campaners 3556: bronze 30 cm across and 25 cm high. The position and
+  // yoke outline are only proportions from the 2018 frontal/oblique photographs.
+  const [bx,bz]=X(.0345,.5), bellN=8;
+  const BP=(r,y,i)=>[bx+r*Math.cos(i*2*Math.PI/bellN),apex+y,bz+r*Math.sin(i*2*Math.PI/bellN)];
+  const profile=[[.15,.31],[.147,.328],[.109,.39],[.079,.482],[.055,.54],[.045,.56]];
+  for(let i=0;i<bellN;i++){
+   const theta=(i+.5)*2*Math.PI/bellN,rad=[Math.cos(theta),0,Math.sin(theta)];
+   for(let j=1;j<profile.length;j++){
+    const [r,y]=profile[j-1],[R,Y]=profile[j];
+    f('bell',C.bell,rad,BP(r,y,i),BP(r,y,i+1),BP(R,Y,i+1),BP(R,Y,i));
+   }
+   f('bell',C.bell,down,BP(.15,.31,i),BP(.15,.31,i+1),BP(.132,.31,i+1),BP(.132,.31,i));
+   f('bell',C.bell,rad.map(a=>-a),BP(.132,.31,i),BP(.132,.31,i+1),BP(.102,.387,i+1),BP(.102,.387,i));
+   f('bell',C.bell,up,BP(.045,.56,i),BP(.045,.56,i+1),[bx,apex+.56,bz]);
+  }
+  const yokeTint='#775735', yp=(u,y,r,i)=>pos(u,.5+i*r,y);
+  // A thin visible horizontal axle reaches the rebates without filling the arch.
+  front(.438,.562,apex+.578,apex+.578,apex+.602,apex+.602,'bell',C.iron,.0345);
+  const YP=[[.558,.049],[.600,.049],[.623,.021],[.724,.012],[.769,.025],[.791,.025]];
+  const u0=.026,u1=.043;
+  for(let j=1;j<YP.length;j++){
+   const [y,r]=YP[j-1],[Y,R]=YP[j];
+   for(const [u,normal] of [[u0,w],[u1,e]])
+    f('bellYoke',yokeTint,normal,yp(u,y,r,-1),yp(u,y,r,1),yp(u,Y,R,1),yp(u,Y,R,-1));
+   for(const [i,normal] of [[-1,n],[1,s]])
+    f('bellYoke',yokeTint,normal,yp(u0,y,r,i),yp(u1,y,r,i),yp(u1,Y,R,i),yp(u0,Y,R,i));
+  }
+  for(const [y,r,normal] of [[...YP[0],down],[...YP[YP.length-1],up]])
+   f('bellYoke',yokeTint,normal,yp(u0,y,r,-1),yp(u1,y,r,-1),yp(u1,y,r,1),yp(u0,y,r,1));
   // Photograph-backed small metal cross on the dome, not added to the bell's arch.
   for(const [y,axis] of [[apex+.67,0],[apex+.80,1]]) {
    if(axis===0)f('iron',C.iron,w,[cx,y,cz-.017],[cx,y,cz+.017],[cx,y+.20,cz+.017],[cx,y+.20,cz-.017]);

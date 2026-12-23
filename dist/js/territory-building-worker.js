@@ -172,16 +172,20 @@ function build(buildings,overview,profiles,fine=false){
           const vertical=Math.abs(ny)<.7*Math.hypot(nx,ny,nz);
           const alongX=Math.abs(nz)>=Math.abs(nx);
           const ceramic=piece.part==='tile'||piece.part==='dome';
-          const matte=piece.part==='door'||piece.part==='iron';
+          const bellMatte=piece.part==='bell'||piece.part==='bellYoke';
+          const matte=piece.part==='door'||piece.part==='iron'||bellMatte;
           // Revoco slot 0, ceramic slot 5. Keep a small affine UV basis
           // for the closed painted leaf/iron inside one neutral revoco patch:
           // nonzero derivatives, no repeats, no imitated wood grain.
           const axis=alongX?0:2, first=positions.length/3;
           const matteU=matte?ps.reduce((s,p)=>s+p[axis],0)/ps.length:0;
-          const matteV=matte?ps.reduce((s,p)=>s+p[1],0)/ps.length:0;
+          // Horizontal bell caps need the X/Z basis instead of collapsed height UV.
+          const matteHorizontal=bellMatte&&!vertical;
+          const matteX=matteHorizontal?ps.reduce((s,p)=>s+p[0],0)/ps.length:0;
+          const matteV=matte?ps.reduce((s,p)=>s+p[matteHorizontal?2:1],0)/ps.length:0;
           for(const [X,Y,Z] of ps){
-            const u=matte ? .5078125+.014*((alongX?X:Z)-matteU) : vertical ? (alongX ? X-x : Z-z) : X-x;
-            const v=matte ? .62109375+.014*(Y-matteV) : vertical ? Y-floor : Z-z;
+            const u=matte ? .5078125+.014*(matteHorizontal?X-matteX:(alongX?X:Z)-matteU) : vertical ? (alongX ? X-x : Z-z) : X-x;
+            const v=matte ? .62109375+.014*((matteHorizontal?Z:Y)-matteV) : vertical ? Y-floor : Z-z;
             vertex(X,Y,Z,0,0,u,v,colour,ceramic?5:0,-3,style.seed);
           }
           for(let j=1;j<ps.length-1;j++)indices.push(first,first+j+1,first+j);
