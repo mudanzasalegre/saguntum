@@ -240,6 +240,13 @@ function build(buildings,overview,profiles,fine=false){
           rings.length===1&&outer.length===11&&b.levels===2&&height===7&&style.storey===3.5&&
           a[0]===3201.6&&a[1]===-736.1&&c[0]===3210&&c[1]===-737.1&&fronts?.[i]==='f'&&
           fabric?.[2]?.[0]===i&&fabric[2][1]===.5&&!observedProfile&&!pitched;
+        // Plaça dels Furs: only the documented material fields of the north-facing facade.
+        // Leave the rear part and courtyard, joinery, height and ground exactly as stock.
+        const fursLower=!overview&&ri===0&&i===7&&b.id==='cat-3360410YJ3936A_part2-0'&&
+          rings.length===2&&outer.length===9&&b.levels===2&&height===8.2&&storeys===2&&
+          a[0]===3231.7&&a[1]===-870.5&&c[0]===3241.7&&c[1]===-869.6&&
+          fronts?.[7]==='f'&&fabric?.[2]?.[0]===7&&fabric[2][1]===.583&&fabric[4]===1960&&
+          !observedProfile&&!pitched&&!cover.cuts;
         const edgeWall=tFront||tWing?new Color(tenenciaPlaster):teatro?new Color(teatroBegonaRed):gomezFinish?new Color('#d2a285'):wall;
         if(tFront||tWing||teatro)classes='s';
         if(!classes){
@@ -498,6 +505,44 @@ function build(buildings,overview,profiles,fine=false){
           const wallTop=v=>palmera||terrace?Math.min(stockRoof,capAt(v)):capAt(v);
           const oneLevel=ri===0&&i===lowFront,visibleTop=oneLevel?v=>Math.min(wallTop(v),floor+style.storey):wallTop;
           const quad=(corners,reveal,finish=null,wallOnly=false)=>{
+            if(fursLower&&!finish&&!reveal&&corners.every(v=>v.length===2)){
+              const split=floor+style.storey;
+              if(corners.some(([,Y])=>Y<split)){
+                // Clip existing solid strips to their material fields, never cover a
+                // recess or change its dimensions. Approximate low plinth follows grade.
+                const grade=t=>y0+1.2+(y1-y0)*t;
+                const divide=(rows,dist,positive)=>rows.flatMap((A,k)=>{
+                  const B=rows[(k+1)%rows.length],da=dist(A),db=dist(B),out=[];
+                  if(positive?da>=0:da<=0)out.push(A);
+                  if((da<0&&db>0)||(da>0&&db<0)){
+                    const f=da/(da-db);
+                    out.push([A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f]);
+                  }
+                  return out;
+                });
+                const firstFloor=(p)=>p[1]-split,plinth=([t,Y])=>Y-grade(t)-.44;
+                const lower=divide(corners,firstFloor,false),higher=divide(corners,firstFloor,true);
+                const paint=(part,tint,material)=>{
+                  if(part.length<3)return;
+                  const signed=part.reduce((sum,A,k)=>{
+                    const B=part[(k+1)%part.length];return sum+A[0]*B[1]-B[0]*A[1];
+                  },0);
+                  if(Math.abs(signed)<1e-8)return;
+                  const off=positions.length/3,colour=tint?new Color(tint):wall;
+                  for(const [t,Y] of part)
+                    vertex(a[0]+dx*t,Y,a[1]+dz*t,t*bays,(Y-floor)/style.storey,t*len,Y-floor,
+                      colour,material,family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+                  for(let j=1;j+1<part.length;j++){
+                    if((area>0)===(ri===0))indices.push(off,off+j+1,off+j);
+                    else indices.push(off,off+j,off+j+1);
+                  }
+                };
+                paint(divide(lower,plinth,false),'#9d7163',0);
+                paint(divide(lower,plinth,true),'#e1dbd0',7);
+                paint(higher,null,surface);
+                return;
+              }
+            }
             if(perugaFinish&&!finish&&!reveal&&corners.every(v=>v.length===2)){
               const split=floor+style.storey;
               const paint=(part,tint,material)=>{
@@ -644,7 +689,7 @@ function build(buildings,overview,profiles,fine=false){
             floor,storey:edgeStorey,topLeft:pair||inmaculadaDolores?split:visibleTop(p),topRight:pair||inmaculadaDolores?split:visibleTop(q),quad:quad157,
             groundInsert:closedArch?args=>{const accepted=closedArch(args);if(accepted)oldHead157=args.head;return accepted;}:undefined});
           if(recessed)openings+=recessed+Number(window57);
-          else if(!closed53&&(inmaculada||perugaFinish||inmaculadaDolores))quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,inmaculadaDolores?split:wallTop(q)],[lo,inmaculadaDolores?split:wallTop(p)]],false);
+          else if(!closed53&&(inmaculada||perugaFinish||inmaculadaDolores||fursLower))quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,inmaculadaDolores?split:wallTop(q)],[lo,inmaculadaDolores?split:wallTop(p)]],false);
           else if(!closed53&&(!libertad||!libertad68Bands(
             [[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,wallTop(q)],[lo,wallTop(p)]],
             floor+style.storey,(points,tint)=>quad(points,false,new Color(tint))))){
