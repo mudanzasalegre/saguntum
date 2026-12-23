@@ -1,3 +1,6 @@
+import {llombart45Local} from './puerto-llombart45-roof.js';
+import {cendoya154LocalTop} from './puerto-cendoya154-roof.js';
+import {pabloInteriorTop} from './puerto-pablo-interior-roof.js';
 import {dianaPatioTop,isDianaPatioPart} from './sagunto-sector21-diana-patios.js';
 import {estellesLocalRoof} from './puerto-estelles-roofs.js';
 import {segorbe75LocalRoof} from './puerto-segorbe75-roofs.js';
@@ -182,11 +185,17 @@ function build(buildings,overview,profiles,fine=false){
     const estellesTop=estelles&&!arenalMass&&!octubrePlane&&obreroTop===null&&!observedProfile&&!pitched&&roof===stockRoof?estelles.top:null;
     const catorceRoof=documentedRoof===undefined&&obreroTop===null&&!arenalMass&&!octubrePlane&&!observedProfile&&!pitched&&!plane&&!terrace&&!measuredSection&&!palmera&&roof===stockRoof?
       catorce45Local(b,rings,fabric,floor,ground.at(-1),overview):null;
-    const extensionTop=obreroTop??estellesTop;
+    const interiorTop=documentedRoof===undefined&&obreroTop===null&&!arenalMass&&!octubrePlane&&!catorceRoof&&!observedProfile&&!pitched&&!plane&&!terrace&&!measuredSection&&!palmera&&roof===stockRoof&&style.family!==3?
+      pabloInteriorTop(b,rings,fabric,floor,ground.at(-1),overview):null;
+    const cendoya154Top=documentedRoof===undefined&&obreroTop===null&&!arenalMass&&!octubrePlane&&!catorceRoof&&!observedProfile&&!pitched&&!plane&&!terrace&&!measuredSection&&!palmera&&roof===stockRoof&&height===3?
+      cendoya154LocalTop(b,rings,fabric,floor,ground.at(-1),overview):null;
+    const llombartRoof=documentedRoof===undefined&&obreroTop===null&&!arenalMass&&!octubrePlane&&!catorceRoof&&!observedProfile&&!pitched&&!plane&&!terrace&&!measuredSection&&!palmera&&roof===stockRoof?
+      llombart45Local(b,rings,fabric,floor,ground.at(-1),overview):null;
+    const upperPlane=catorceRoof??llombartRoof,flatTop=estellesTop??interiorTop??cendoya154Top,extensionTop=obreroTop??flatTop;
     // Preserve all previously authored roofs, plus the stock lower walls
     // and bay-height datum of the measured B flat/plane envelopes.
-    const capFace=catorceRoof?()=>{}:estellesTop!==null?
-      (points,ys,surface,c,family)=>face(points,ys.map(y=>y+estellesTop-roof),surface,c,family):
+    const capFace=upperPlane?()=>{}:flatTop!==null?
+      (points,ys,surface,c,family)=>face(points,ys.map(y=>y+flatTop-roof),surface,c,family):
       obreroTop===null&&!arenalMass&&!octubrePlane?face:(points,ys,surface,c,family)=>
       face(points,octubrePlane?points.map(octubrePlane.at):ys.map(()=>arenalMass?.deck??obreroTop),surface,c,family);
     if(!overview&&b.id===BON_SUCCES_ERMITA_PART){
@@ -226,6 +235,8 @@ function build(buildings,overview,profiles,fine=false){
     }
     const cover=roofFabric({rings,profile:observedProfile,roof,height,groundHigh:ground.at(-1),rect:pitched,style,lid,x,z,face:capFace,terrace,allowRim:localRoof===null&&!octubrePlane,absolutePlane:plane?.at,section:measuredSection});
     if(catorceRoof)roofFabric({rings,profile:null,roof:catorceRoof.peak,height,groundHigh:ground.at(-1),style,lid,x,z,face,absolutePlane:catorceRoof.at});
+    // Preserve the neutral stock roof surface instead of inferring tiles from hue.
+    if(llombartRoof)roofFabric({rings,profile:null,roof:llombartRoof.peak,height,groundHigh:ground.at(-1),style,lid,x,z,face:(p,y,_surface,c,family)=>face(p,y,4,c,family),absolutePlane:llombartRoof.at});
     const tenencia=tenenciaElevation(b.id,outer,cover,roof,!overview&&!!observedProfile);
     if(!overview&&b.id===ESCOLA_SOLAR_PART&&!observedProfile&&!pitched){
       emitEscolaSolar({id:b.id,deckAt:()=>cover.deck,
@@ -1512,10 +1523,10 @@ function build(buildings,overview,profiles,fine=false){
             if((area>0)===(ri===0))indices.push(cap,cap+2,cap+1,cap,cap+3,cap+2);
             else indices.push(cap,cap+1,cap+2,cap,cap+2,cap+3);
           }
-          if(extensionTop!==null||catorceRoof){
+          if(extensionTop!==null||upperPlane){
             const cap=positions.length/3;
             corner(p,wallTop(p),lo,true);corner(q,wallTop(q),hi,true);
-            corner(q,catorceRoof?catorceRoof.at(q):extensionTop,hi,true);corner(p,catorceRoof?catorceRoof.at(p):extensionTop,lo,true);
+            corner(q,upperPlane?upperPlane.at(q):extensionTop,hi,true);corner(p,upperPlane?upperPlane.at(p):extensionTop,lo,true);
             if((area>0)===(ri===0))indices.push(cap,cap+2,cap+1,cap,cap+3,cap+2);
             else indices.push(cap,cap+1,cap+2,cap,cap+2,cap+3);
           }
@@ -1582,9 +1593,9 @@ function build(buildings,overview,profiles,fine=false){
             strip(0,1,h,h,wallTop(p),wallTop(q));
             openings+=2;authoredUpper=true;
           }
-          if(obreroTop===null&&!catorceRoof&&(cover.rim||cover.keepRimAt?.(point((lo+hi)*.5)))&&(kind!=='s'||teatro)&&!murSantaAnna9){
+          if(obreroTop===null&&!upperPlane&&(cover.rim||cover.keepRimAt?.(point((lo+hi)*.5)))&&(kind!=='s'||teatro)&&!murSantaAnna9){
             const thickness=.16,innerP=[p[0]-nx*thickness,p[1]-nz*thickness],innerQ=[q[0]-nx*thickness,q[1]-nz*thickness];
-            const rimTop=arenalMass?.top??estellesTop??roof,rimDeck=arenalMass?.deck??(cover.deck+(rimTop-roof));
+            const rimTop=arenalMass?.top??flatTop??roof,rimDeck=arenalMass?.deck??(cover.deck+(rimTop-roof));
             face([p,q,innerQ,innerP],[rimTop,rimTop,rimTop,rimTop],4,wall,-3);
             face([innerQ,innerP,innerP,innerQ],[rimTop,rimTop,rimDeck,rimDeck],0,wall,-3);
           }
@@ -1599,7 +1610,7 @@ function build(buildings,overview,profiles,fine=false){
       emitMarjalOasi(outer,heightAt,(points,surface,tone)=>face(
         points.map(([x,,z])=>[x,z]),points.map(p=>p[1]),surface,new Color(tone),-3));
     }
-    rows.push({id:b.id,rings,usage:b.usage,year:fabric?.[4],floor,roof:octubrePlane?.peak??arenalMass?.top??catorceRoof?.peak??estellesTop??roof,eaves,style:style.family,storey:style.storey,
+    rows.push({id:b.id,rings,usage:b.usage,year:fabric?.[4],floor,roof:octubrePlane?.peak??arenalMass?.top??upperPlane?.peak??flatTop??roof,eaves,style:style.family,storey:style.storey,
       spacing:style.spacing,seed:style.seed,outerEdges,edgeKinds,outerHeights:arenalMass?outer.map(()=>arenalMass.top):outer.map(octubrePlane?.at??cover.at),outerGround:outer.map(p=>heightAt(...p)),
       ...(arenalMass||octubrePlane?{facadeVisualCeiling:roof}:{}),
       ...(oasi?{visualFacadeVariant:MARJAL_OASI_RENDER}:{}),
