@@ -164,14 +164,17 @@ export function architecturalMaterial(night,photography){
     `;
     s.fragmentShader=varyings+s.fragmentShader.replace('void main() {',fragment+'\nvoid main() {');
     s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-      float archDetail=(1.-smoothstep(220.,780.,vArchRange))*uArchReady;
+      // Exact authored fitting flag: vertex tint only, under normal scene light.
+      bool solidFitting=abs(vArchData.x-8.)<.1&&abs(vArchData.y+6.)<.1;
+      float surfaceDetail=(1.-smoothstep(220.,780.,vArchRange))*uArchReady;
+      float archDetail=solidFitting?0.:surfaceDetail;
       float archSides=step(-1.5,vArchData.y);
       float glassAmt=0.,litWindow=0.,archRough=.88,archMetal=0.,reliefWeight=0.,joineryCover=0.;
       vec2 microNormal=vec2(0.);
       float reveal=0.;
       vec3 revealNormal=vec3(0.);
-      if(archDetail>.001){
-        float index=floor(vArchData.x+.5);
+      if(surfaceDetail>.001){
+        float index=solidFitting?0.:floor(vArchData.x+.5);
         vec2 dx,dy;
         vec2 coord=surfaceUV(vArchMetric,index,dx,dy);
         vec3 scan=textureGrad(uArchSurface,coord,dx,dy).rgb;
@@ -187,7 +190,7 @@ export function architecturalMaterial(night,photography){
         archRough=mix(.88,nr.b,archDetail*.74);
         if(index==2.||index==6.)archMetal=archDetail*clamp(.72*(1.-nr.b)+.10,.1,.58);
         microNormal=nr.rg*2.-1.;
-        reliefWeight=(1.-smoothstep(34.,170.,vArchRange))*(index==0.?.43:.81);
+        reliefWeight=solidFitting?0.:(1.-smoothstep(34.,170.,vArchRange))*(index==0.?.43:.81);
         if(archSides>.5){
           float above=vArchMetric.y,eave=vArchData.w*.1-above;
           float localHeight=above-vArchGrade.x-vArchBay.x*vArchGrade.y;

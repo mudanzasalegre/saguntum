@@ -436,6 +436,15 @@ function build(buildings,overview,profiles,fine=false){
           !observedProfile&&!pitched&&!cover.cuts&&modes==='fpf'&&bays===3&&entrance===1&&
           Math.abs(y1-y0)<.24&&floor+style.storey-Math.max(y0,y1)-1.2>2.8;
 
+        // Catorce de Abril 59: ground closures only. Keep both stock upper
+        // bays, and keep Street until the exact Fine row is live.
+        const catorce59=fine&&!overview&&ri===0&&i===3&&
+          b.id==='cat-8541306YJ3984B_part2-0'&&height===8.6&&b.levels===1&&style.family===2&&storeys===3&&
+          rings.length===1&&outer.length===8&&a[0]===8403.4&&a[1]===1006.2&&c[0]===8396.2&&c[1]===1001.8&&
+          fabric?.[1]==='s/s/s/f/s/s/s/s'&&fabric?.[2]?.[0]===3&&fabric[2][1]===.5&&fabric[4]===1993&&
+          !observedProfile&&!pitched&&!cover.cuts&&modes==='fp'&&bays===2&&entrance===1&&
+          Math.abs(y1-y0)<.24&&floor+style.storey-Math.max(y0,y1)-1.2>2.65;
+
         // Catorce de Abril 53: a closed roller and the narrow closed side door.
         // Documented order, conservative visual proportions; no passage or survey.
         const closed53=!overview&&ri===0&&i===7&&b.id==='cat-8541309YJ3984B_part1-0'&&
@@ -1015,7 +1024,83 @@ function build(buildings,overview,profiles,fine=false){
             if(shop)noPortalFrame={ [i]:entrance };
             return true;
           }:null;
-          const octubreQuad=octubre60?(corners,reveal)=>{
+          const catorce59Ground=catorce59?({baseL,baseR,head,depth})=>{
+            // Interpret the three documented roles without surveying widths.
+            // Partition the real frontage and three opaque recess backs.
+            const first=lo===0,grade=t=>y0+1.2+(y1-y0)*t;
+            const closures=first?[[.092,.442,'roller']]:[[.512,.655,'door'],[.76,.91,'window']];
+            const plinth=new Color('#80786d'),reveal=wall.clone().multiplyScalar(.77);
+            const emit=(pts,col=wall,turn=0,paint=-1,mat=surface,shutter=false)=>{
+              if(pts.length<3)return;
+              const signed=pts.reduce((sum,A,k)=>{
+                const B=pts[(k+1)%pts.length];return sum+A[0]*B[1]-B[0]*A[1];
+              },0);
+              if(Math.abs(signed)<1e-8&&!turn)return;
+              const off=positions.length/3,scale=mat===3?1.45:1;
+              const tex=shutter?openingBounds(1,3):null;
+              for(const [k,[t,Y,d=0]] of pts.entries()){
+                const [px,pz]=point(t);
+                const U=tex?tex[k===1||k===2?1:0]:t*bays,V=tex?tex[k>=2?3:2]:(Y-floor)/edgeStorey;
+                vertex(px-nx*d,Y,pz-nz*d,U,V,scale*(t*len+(turn===1?d:0)),
+                  scale*(turn===2?d:Y-floor),col,mat,paint,shutter?9+1024*obstruction:facadeCode,
+                  y0+1.2-floor,(y1-y0)/bays);
+              }
+              for(let k=1;k+1<pts.length;k++){
+                if(area>0)indices.push(off,off+k+1,off+k);
+                else indices.push(off,off+k,off+k+1);
+              }
+            };
+            const rect=(l,r,s,h,d,col,turn=0,paint=-4,mat=surface,shutter=false)=>
+              emit([[l,s,d],[r,s,d],[r,h,d],[l,h,d]],col,turn,paint,mat,shutter);
+            const stone=([t,Y])=>Y-grade(t)-.48;
+            const masonry=(p,keepPlinth)=>{
+              if(!keepPlinth){emit(p);return;}
+              const clip=lower=>p.flatMap((A,k)=>{
+                const B=p[(k+1)%p.length],da=stone(A),db=stone(B),out=(lower?da<=0:da>=0)?[A]:[];
+                if((da<0&&db>0)||(da>0&&db<0)){const f=da/(da-db);out.push([A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f]);}
+                return out;
+              });
+              emit(clip(true),plinth,0,-4,3);
+              emit(clip(false));
+            };
+            const base=t=>baseL+(baseR-baseL)*(t-lo)/(hi-lo);
+            const pier=(l,r)=>masonry([[l,base(l)],[r,base(r)],[r,head],[l,head]],true);
+            let stop=lo;
+            for(const [l,r,role] of closures){
+              const glass=role==='window',roller=role==='roller',g=grade((l+r)*.5);
+              const sill=g+(glass?.73:.085),h=Math.min(head-.035,g+(roller?2.12:glass?1.92:2.08));
+              const back=(glass||roller) ? .17 : depth,trim=.037/len,L=l+trim,R=r-trim;
+              const border=new Color(glass?'#827c71':roller?'#8a8477':'#795e4b');
+              const leaf=new Color(glass?'#77766d':roller?'#8d8276':'#9a7359');
+              pier(stop,l);
+              masonry([[l,base(l)],[r,base(r)],[r,sill],[l,sill]],glass);
+              emit([[l,h],[r,h],[r,head],[l,head]]);
+              emit([[l,sill],[l,sill,back],[l,h,back],[l,h]],reveal,1,-4);
+              emit([[r,sill,back],[r,sill],[r,h],[r,h,back]],reveal,1,-4);
+              emit([[l,h],[l,h,back],[r,h,back],[r,h]],reveal,2,-4);
+              emit([[l,sill],[r,sill],[r,sill,back],[l,sill,back]],reveal,2,-4);
+              rect(l,L,sill,h,back,border);rect(R,r,sill,h,back,border);
+              rect(L,R,sill,sill+.04,back,border);rect(L,R,h-.04,h,back,border);
+              if(roller)rect(L,R,sill+.04,h-.04,back,leaf,0,7,2,true);
+              // Solid fitted closure: no scanned brick/plaster, no optical pane.
+              else rect(L,R,sill+.04,h-.04,back,leaf,0,-6,8);
+              if(glass){
+                // Abstract the observed bars, not their measured count.
+                const bar=new Color('#423d35'),half=.014/len;
+                for(const f of [.22,.5,.78]){
+                  const t=L+(R-L)*f;
+                  rect(t-half,t+half,sill+.055,h-.055,.047,bar,0,-6,8);
+                }
+              }
+              stop=r;
+            }
+            pier(stop,hi);
+            // Share the established seam: do not leave a painted legacy lintel.
+            octubreHead=head;octubreWall=pts=>emit(pts);
+            if(!first)noPortalFrame={ [i]:entrance };
+            return true;
+          }:null;
+          const octubreQuad=(octubre60||catorce59)?(corners,reveal)=>{
             const [A,B,C,D]=corners;
             if(!octubreWall||reveal||corners.some(v=>v.length!==2)||
               A[0]!==lo||B[0]!==hi||C[0]!==hi||D[0]!==lo||
@@ -1086,8 +1171,8 @@ function build(buildings,overview,profiles,fine=false){
             bay:Math.round(lo*bays),family:style.family,portal:localVives64?kind==='f':kind==='p',seed,left:lo,right:hi,
             groundLeft:y0+1.2+(y1-y0)*lo,groundRight:y0+1.2+(y1-y0)*hi,
             floor,storey:edgeStorey,topLeft:pair||inmaculadaDolores?split:visibleTop(p),topRight:pair||inmaculadaDolores?split:visibleTop(q),quad:ramon14?r14Quad:octubreQuad,
-            groundInsert:closedArch?args=>{const accepted=closedArch(args);if(accepted)oldHead157=args.head;return accepted;}:escolaGround??vives64Ground??casalGround??octubreGround??r14Ground??undefined});
-          if(recessed)openings+=recessed+Number(window57);
+            groundInsert:closedArch?args=>{const accepted=closedArch(args);if(accepted)oldHead157=args.head;return accepted;}:escolaGround??vives64Ground??casalGround??octubreGround??r14Ground??catorce59Ground??undefined});
+          if(recessed)openings+=recessed+Number(window57)+Number(catorce59&&lo===.5&&octubreHead!==null);
           else if(!closed53&&banys3Return)quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],
             [hi,visibleTop(q)],[lo,visibleTop(p)]],false);
           else if(!closed53&&(inmaculada||perugaFinish||inmaculadaDolores||fursLower))quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,inmaculadaDolores?split:wallTop(q)],[lo,inmaculadaDolores?split:wallTop(p)]],false);

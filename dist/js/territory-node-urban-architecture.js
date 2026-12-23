@@ -20,16 +20,19 @@ const facade=wgslFn(`fn cadastralFacade(metric:vec4f,data:vec4f,bayIn:vec2f,base
  heights:texture_2d<f32>,fieldSampler:sampler)->mat4x4f{
  let sizes=array<f32,8>(1.,1.9,2.7,3.,2.,2.6,1.12,2.5);
  let openings=array<vec4f,24>(${apertures});
- let index=u32(clamp(floor(data.x+.5),0.,7.)); let scale=sizes[index];
+ // Pair with architecturalMaterial exactly, including the reserved range.
+ let solidFitting=abs(data.x-8.)<.1&&abs(data.y+6.)<.1;
+ let index=select(u32(clamp(floor(data.x+.5),0.,7.)),0u,solidFitting); let scale=sizes[index];
  // Match r180 TSL dFdy: the WebGPU framebuffer Y axis points down. Negate
  // raw dpdy so scanned relief keeps the same tangent basis as WebGL.
  let dxy=dpdx(metric.xy); let dyy=-dpdy(metric.xy); let dbx=dpdx(bayIn); let dby=-dpdy(bayIn);
  let dp=dpdx(viewPoint); let dq=-dpdy(viewPoint);
  let N=normalize(viewNormal); let V=normalize(-viewPoint); let range=-viewPoint.z;
- let archDetail=(1.-smoothstep(220.,780.,range))*ready;
+ let surfaceDetail=(1.-smoothstep(220.,780.,range))*ready;
+ let archDetail=select(surfaceDetail,0.,solidFitting);
  var color=base; var rough=.88; var metal=0.; var gl=0.; var lit=0.; var perturb=vec2f(0.); var reliefWeight=0.;
  var skyWeight=vec3f(0.);var reveal=0.;var revealNormal=vec3f(0.);var joineryCover=0.;
- if(archDetail>.001){
+ if(surfaceDetail>.001){
    let tile=metric.xy/scale; let span=vec2f(.25,.5)*(504./512.);
    let coords=(vec2f(f32(index%4u),f32(index/4u))+4./512.)*vec2f(.25,.5)+fract(tile)*span;
    let grain=textureSampleGrad(surfaces,surfSampler,coords,dxy/scale*span,dyy/scale*span).rgb;
@@ -40,7 +43,7 @@ const facade=wgslFn(`fn cadastralFacade(metric:vec4f,data:vec4f,bayIn:vec2f,base
    color*=1.+weather*broad*select(.035,.065,index==0u);
    rough=mix(.88,nr.b,archDetail*.74);
    if(index==2u||index==6u){metal=archDetail*clamp(.72*(1.-nr.b)+.1,.1,.58);}
-   perturb=nr.rg*2.-1.; reliefWeight=(1.-smoothstep(34.,170.,range))*select(.81,.43,index==0u);
+   perturb=nr.rg*2.-1.; reliefWeight=select((1.-smoothstep(34.,170.,range))*select(.81,.43,index==0u),0.,solidFitting);
    if(data.y>=-1.5){
      let above=metric.y; let eave=data.w*.1-above; let localHeight=above-metric.z-bayIn.x*metric.w;
      if(index<2u){
