@@ -1,0 +1,226 @@
+{
+  "base": "7be6061a5a8cff34d094a8cc2ea6332720a559ef",
+  "poses": [
+    {
+      "viewer": "atlas",
+      "pose": "mur5-A",
+      "beforeAfter": {
+        "pixels": 59119,
+        "bbox": [
+          0,
+          62,
+          799,
+          569
+        ]
+      },
+      "returnDiff": {
+        "pixels": 5685,
+        "bbox": [
+          0,
+          226,
+          162,
+          569
+        ]
+      }
+    },
+    {
+      "viewer": "atlas",
+      "pose": "mur5-B",
+      "beforeAfter": {
+        "pixels": 123095,
+        "bbox": [
+          413,
+          62,
+          799,
+          569
+        ]
+      },
+      "returnDiff": {
+        "pixels": 0,
+        "bbox": null
+      }
+    },
+    {
+      "viewer": "atlas",
+      "pose": "mur7-A",
+      "beforeAfter": {
+        "pixels": 211858,
+        "bbox": [
+          47,
+          62,
+          670,
+          518
+        ]
+      },
+      "returnDiff": {
+        "pixels": 0,
+        "bbox": null
+      }
+    },
+    {
+      "viewer": "atlas",
+      "pose": "mur7-B",
+      "beforeAfter": {
+        "pixels": 87806,
+        "bbox": [
+          269,
+          62,
+          565,
+          477
+        ]
+      },
+      "returnDiff": {
+        "pixels": 0,
+        "bbox": null
+      }
+    },
+    {
+      "viewer": "atlas",
+      "pose": "mur9-A",
+      "beforeAfter": {
+        "pixels": 26892,
+        "bbox": [
+          332,
+          62,
+          487,
+          569
+        ]
+      },
+      "returnDiff": {
+        "pixels": 0,
+        "bbox": null
+      }
+    },
+    {
+      "viewer": "atlas",
+      "pose": "mur9-B",
+      "beforeAfter": {
+        "pixels": 18239,
+        "bbox": [
+          336,
+          137,
+          799,
+          591
+        ]
+      },
+      "returnDiff": {
+        "pixels": 0,
+        "bbox": null
+      }
+    },
+    {
+      "viewer": "sim",
+      "pose": "mur5-A",
+      "beforeAfter": {
+        "pixels": 59119,
+        "bbox": [
+          0,
+          62,
+          799,
+          569
+        ]
+      },
+      "returnDiff": {
+        "pixels": 5685,
+        "bbox": [
+          0,
+          226,
+          162,
+          569
+        ]
+      }
+    },
+    {
+      "viewer": "sim",
+      "pose": "mur5-B",
+      "beforeAfter": {
+        "pixels": 123095,
+        "bbox": [
+          413,
+          62,
+          799,
+          569
+        ]
+      },
+      "returnDiff": {
+        "pixels": 37,
+        "bbox": [
+          219,
+          348,
+          229,
+          426
+        ]
+      }
+    },
+    {
+      "viewer": "sim",
+      "pose": "mur7-A",
+      "beforeAfter": {
+        "pixels": 211858,
+        "bbox": [
+          47,
+          62,
+          670,
+          518
+        ]
+      },
+      "returnDiff": {
+        "pixels": 0,
+        "bbox": null
+      }
+    },
+    {
+      "viewer": "sim",
+      "pose": "mur7-B",
+      "beforeAfter": {
+        "pixels": 87806,
+        "bbox": [
+          269,
+          62,
+          565,
+          477
+        ]
+      },
+      "returnDiff": {
+        "pixels": 0,
+        "bbox": null
+      }
+    },
+    {
+      "viewer": "sim",
+      "pose": "mur9-A",
+      "beforeAfter": {
+        "pixels": 26892,
+        "bbox": [
+          332,
+          62,
+          487,
+          569
+        ]
+      },
+      "returnDiff": {
+        "pixels": 0,
+        "bbox": null
+      }
+    },
+    {
+      "viewer": "sim",
+      "pose": "mur9-B",
+      "beforeAfter": {
+        "pixels": 18239,
+        "bbox": [
+          336,
+          137,
+          799,
+          591
+        ]
+      },
+      "returnDiff": {
+        "pixels": 0,
+        "bbox": null
+      }
+    }
+  ],
+  "planByteExact": true,
+  "renderer": "WebGL2 software"
+}

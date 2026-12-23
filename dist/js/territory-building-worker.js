@@ -140,7 +140,7 @@ function build(buildings,overview,profiles,fine=false){
       outer[2][0]===8320.6&&outer[2][1]===1154.5&&outer[3][0]===8317.2&&outer[3][1]===1152.5&&
       fabric?.[1]==='c/s/f/s/c/c/s/s'&&fabric[2]?.[0]===2&&fabric[2][1]===.75&&
       fabric[4]===1932&&!observedProfile&&!pitched?2:null;
-    let authoredUpper=false,doloresUpper=false;
+    let authoredUpper=false,doloresUpper=false,blindUpperBay=null;
     let axis=[1,0],longest=0;
     for(let i=0;i<outer.length;i++){
       const a=outer[i],q=outer[(i+1)%outer.length],dx=q[0]-a[0],dz=q[1]-a[1],len=Math.hypot(dx,dz);
@@ -406,15 +406,65 @@ function build(buildings,overview,profiles,fine=false){
           });
         }
         const entrance=fabric?(ri===0&&fabric[2]?.[0]===i?Math.min(bays-1,Math.floor(fabric[2][1]*bays)):-1):seed%bays;
+        // Mur de Santa Anna 7, northern low body: the DGC and 2017 views
+        // corroborate one closed tall gold leaf and a blind white upper wall.
+        // Leave the adjacent four lower apertures in P1 for separate study.
+        const murSantaAnna7Garage=!overview&&ri===0&&i===7&&b.id==='cat-3258909YJ3935G_part2-0'&&
+          height===5&&b.levels===1&&style.family===0&&storeys===2&&rings.length===1&&outer.length===10&&
+          a[0]===3139.6&&a[1]===-667.2&&c[0]===3138.3&&c[1]===-662.5&&classes==='f'&&
+          fabric?.[1]==='c/s/s/s/s/s/s/f/s/c'&&fabric?.[2]===null&&fabric[4]===1888&&
+          !observedProfile&&!pitched&&!cover.cuts&&bays===2&&entrance===-1&&
+          Math.abs(y1-y0)>.80&&Math.abs(y1-y0)<.94&&Math.min(cover.at(a)-y0-1.2,cover.at(c)-y1-1.2)>4.4;
+        // Mur de Santa Anna 9: the 1.58 m street-facing return has two
+        // windows documented in the municipal fiche and facade photograph.
+        // Keep the blind-edge roof trim and do not infer accessory meshes.
+        const murSantaAnna9=!overview&&ri===0&&i===3&&b.id==='cat-3258908YJ3935G_part2-0'&&
+          height===5.2&&b.levels===2&&style.family===0&&storeys===2&&rings.length===1&&outer.length===6&&
+          a[0]===3136&&a[1]===-650.5&&c[0]===3135.5&&c[1]===-649&&classes==='f'&&
+          fabric?.[1]==='s/s/f/f/s/s'&&fabric?.[2]?.[0]===2&&fabric[2][1]===.75&&fabric[4]===1888&&
+          !observedProfile&&!pitched&&!cover.cuts&&bays===1&&entrance===-1&&Math.abs(y1-y0)<.31;
         let modes='';
         for(let j=0;j<bays;j++){
           const kind=classes[Math.min(classes.length-1,Math.floor((j+.5)/bays*classes.length))];
-          modes+=len<(style.family===3?3.2:1.85)||height<2.6?'s':kind==='f'&&j===entrance?'p':kind;
+          modes+=!murSantaAnna9&&len<(style.family===3?3.2:1.85)||height<2.6?'s':kind==='f'&&j===entrance?'p':kind;
         }
         // An authored wall remains an exterior detail candidate. Its solid bays
         // suppress procedural accessories while keeping the existing LOD handoff.
-        if(ri===0){outerEdges.push(teatro||modes.includes('f')||modes.includes('p'));edgeKinds.push(inmaculada?'s'.repeat(bays):modes);}
+        if(ri===0){outerEdges.push(!murSantaAnna9&&(murSantaAnna7Garage||teatro||modes.includes('f')||modes.includes('p')));edgeKinds.push(inmaculada||murSantaAnna7Garage?'s'.repeat(bays):modes);}
         const point=t=>[a[0]+dx*t,a[1]+dz*t];
+        if(murSantaAnna7Garage){
+          // Visual proportions only: solid opaque closure, no access, no
+          // change to the roof, collision or surrounding cadastral walls.
+          const grade=t=>y0+1.2+(y1-y0)*t,top=t=>cover.at(point(t));
+          const L=.39,R=.94,head=grade((L+R)/2)+2.5,skirt=.78;
+          const plaster=new Color('#e5dfd0'),tile=new Color('#bda17b'),
+            metal=new Color('#a58a4e'),groove=new Color('#76623c'),vent=new Color('#4d4432');
+          const quad7=(l,r,b0,b1,t0,t1,tint,surf=0,d=0)=>{
+            if(r-l<.000001||t0<b0-.000001||t1<b1-.000001) return;
+            const off=positions.length/3;
+            for(const [t,Y] of [[l,b0],[r,b1],[r,t1],[l,t0]]){
+              const p=point(t);
+              vertex(p[0]-nx*d,Y,p[1]-nz*d,t*bays,(Y-floor)/style.storey,t*len,Y-floor,
+                tint,surf,-4,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+            }
+            if(area>0)indices.push(off,off+2,off+1,off,off+3,off+2);
+            else indices.push(off,off+1,off+2,off,off+2,off+3);
+          };
+          const plinth=(l,r)=>quad7(l,r,grade(l)-1.2,grade(r)-1.2,grade(l)+skirt,grade(r)+skirt,tile,1);
+          const flanks=(l,r)=>{
+            plinth(l,r);
+            quad7(l,r,grade(l)+skirt,grade(r)+skirt,top(l),top(r),plaster);
+          };
+          flanks(0,L);flanks(R,1);
+          quad7(L,R,grade(L)-1.2,grade(R)-1.2,grade(L)+.02,grade(R)+.02,tile,1);
+          quad7(L,R,head,head,top(L),top(R),plaster);
+          const door=(l,r,color)=>quad7(l,r,grade(l)+.02,grade(r)+.02,head-.29,head-.29,color,2);
+          const strip=(l,r,color)=>quad7(l,r,head-.29,head-.29,head,head,color,2);
+          for(let k=0;k<16;k++){
+            const l=L+(R-L)*k/16,r=L+(R-L)*(k+1)/16,j=l+(r-l)*.11;
+            door(l,j,groove);door(j,r,metal);strip(l,j,metal);strip(j,r,vent);
+          }
+        }
         // Na Marcena 3, Casal Santa Anna. The cadastral address locates the
         // centre bay; photos establish a closed tall grille, not dimensions.
         const casal3=!overview&&ri===0&&i===4&&
@@ -609,6 +659,16 @@ function build(buildings,overview,profiles,fine=false){
           emit([[r,sill,depth],[r,sill],[r,spring],[r,spring,depth]],shadow,0);
           return true;
         }:undefined;
+        // Mur de Santa Anna 5: only the southern third above its barred
+        // lower opening is blind in the archived and dated 2017 views.
+        // Leave the two observed upper lights and all three lower bays.
+        const murSantaAnna5=!overview&&ri===0&&i===7&&b.id==='cat-3258910YJ3935G_part1-0'&&
+          height===7&&b.levels===2&&style.family===0&&storeys===2&&rings.length===1&&outer.length===10&&
+          a[0]===3141.5&&a[1]===-674.3&&c[0]===3139.6&&c[1]===-667.2&&
+          fabric?.[1]==='s/s/s/s/s/s/s/f/s/s'&&fabric?.[2]?.[0]===7&&fabric[2][1]===.625&&fabric[4]===1889&&
+          !observedProfile&&!pitched&&!cover.cuts&&modes==='fpf'&&bays===3&&entrance===1&&
+          Math.abs(y1-y0)>.90&&Math.abs(y1-y0)<.99;
+        if(murSantaAnna5)blindUpperBay={[i]:2};
         const cuts=[0];
         // Preserve the existing rim segmentation even after disabling all generic facade bays.
         for(let j=1;j<bays;j++)if(modes[j]!==modes[j-1]||fine&&(teatro||modes[j]!=='s'))cuts.push(j/bays);
@@ -625,7 +685,7 @@ function build(buildings,overview,profiles,fine=false){
             edgeWall,algepsar5&&surface===0&&!upper ? -9 : surface,upper?-1:family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
           const capAt=cover.wallAt?.(point((lo+hi)*.5))??cover.at;
           const wallTop=v=>palmera||terrace?Math.min(stockRoof,capAt(v)):capAt(v);
-          const oneLevel=ri===0&&i===lowFront,visibleTop=oneLevel?v=>Math.min(wallTop(v),floor+style.storey):wallTop;
+          const oneLevel=ri===0&&i===lowFront||murSantaAnna5&&lo>=2/3-.000001,visibleTop=oneLevel?v=>Math.min(wallTop(v),floor+style.storey):wallTop;
           const quad=(corners,reveal,finish=null,wallOnly=false)=>{
             if(banys3Return&&!finish&&!reveal&&corners.every(v=>v.length===2)){
               const grade=t=>y0+1.2+(y1-y0)*t;
@@ -1363,7 +1423,7 @@ function build(buildings,overview,profiles,fine=false){
             r14Ground({baseL,baseR,head:split,depth:0});
             quad([[lo,split],[hi,split],[hi,visibleTop(q)],[lo,visibleTop(p)]],false);
           }
-          const recessed=!closed53&&fine&&(kind==='f'||kind==='p')&&Math.abs((hi-lo)*bays-1)<.00001&&recessedBay({
+          const recessed=!closed53&&!murSantaAnna7Garage&&fine&&(kind==='f'||kind==='p')&&Math.abs((hi-lo)*bays-1)<.00001&&recessedBay({
             bay:Math.round(lo*bays),family:style.family,portal:localVives64?kind==='f':kind==='p',seed,left:lo,right:hi,
             groundLeft:y0+1.2+(y1-y0)*lo,groundRight:y0+1.2+(y1-y0)*hi,
             floor,storey:edgeStorey,topLeft:pair||inmaculadaDolores?split:visibleTop(p),topRight:pair||inmaculadaDolores?split:visibleTop(q),quad:e20Quad??(ramon14?r14Quad:octubreQuad),
@@ -1372,7 +1432,7 @@ function build(buildings,overview,profiles,fine=false){
           else if(!closed53&&banys3Return)quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],
             [hi,visibleTop(q)],[lo,visibleTop(p)]],false);
           else if(!closed53&&(inmaculada||perugaFinish||inmaculadaDolores||fursLower))quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,inmaculadaDolores?split:wallTop(q)],[lo,inmaculadaDolores?split:wallTop(p)]],false);
-          else if(!escolaStreet&&!casalStreet&&!r14Street&&!e20Street&&!closed53&&(!libertad||!libertad68Bands(
+          else if(!murSantaAnna7Garage&&!escolaStreet&&!casalStreet&&!r14Street&&!e20Street&&!closed53&&(!libertad||!libertad68Bands(
             [[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,wallTop(q)],[lo,wallTop(p)]],
             floor+style.storey,(points,tint)=>quad(points,false,new Color(tint))))){
             corner(p,y0+(y1-y0)*lo,lo);corner(q,y0+(y1-y0)*hi,hi);corner(q,pair?split:visibleTop(q),hi);corner(p,pair?split:visibleTop(p),lo);
@@ -1477,7 +1537,7 @@ function build(buildings,overview,profiles,fine=false){
             strip(0,1,h,h,wallTop(p),wallTop(q));
             openings+=2;authoredUpper=true;
           }
-          if(obreroTop===null&&(cover.rim||cover.keepRimAt?.(point((lo+hi)*.5)))&&(kind!=='s'||teatro)){
+          if(obreroTop===null&&(cover.rim||cover.keepRimAt?.(point((lo+hi)*.5)))&&(kind!=='s'||teatro)&&!murSantaAnna9){
             const thickness=.16,innerP=[p[0]-nx*thickness,p[1]-nz*thickness],innerQ=[q[0]-nx*thickness,q[1]-nz*thickness];
             face([p,q,innerQ,innerP],[roof,roof,roof,roof],4,wall,-3);
             face([innerQ,innerP,innerP,innerQ],[roof,roof,cover.deck,cover.deck],0,wall,-3);
@@ -1500,6 +1560,7 @@ function build(buildings,overview,profiles,fine=false){
       ...(authoredUpper?{facadeFloors:{[arenalPair]:1}}:{}),
       ...(doloresUpper?{facadeFloors:{32:1}}:{}),
       ...(noPortalFrame?{noPortalFrame}:{}),
+      ...(blindUpperBay?{blindUpperBay}:{}),
       bounds:[minX,minZ,maxX,maxZ],x,z,start:begin,end:indices.length,sector:b.sector});
   }
   return {position:new Float32Array(positions),color:new Float32Array(colors),uv:new Float32Array(uv),
