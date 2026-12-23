@@ -139,7 +139,7 @@ function build(buildings,overview,profiles,fine=false){
       outer[2][0]===8320.6&&outer[2][1]===1154.5&&outer[3][0]===8317.2&&outer[3][1]===1152.5&&
       fabric?.[1]==='c/s/f/s/c/c/s/s'&&fabric[2]?.[0]===2&&fabric[2][1]===.75&&
       fabric[4]===1932&&!observedProfile&&!pitched?2:null;
-    let authoredUpper=false;
+    let authoredUpper=false,doloresUpper=false;
     let axis=[1,0],longest=0;
     for(let i=0;i<outer.length;i++){
       const a=outer[i],q=outer[(i+1)%outer.length],dx=q[0]-a[0],dz=q[1]-a[1],len=Math.hypot(dx,dz);
@@ -188,10 +188,17 @@ function build(buildings,overview,profiles,fine=false){
         const inmaculada=!overview&&ri===0&&i===31&&b.id==='cat-8441912YJ3984A_part1-0'&&
           b.levels===3&&height===13&&outer.length===35&&fabric?.[2]?.[0]!==i&&
           a[0]===8344.5&&a[1]===1050.4&&c[0]===8326.9&&c[1]===1039.9;
+        // Dolores front: only the two observed treatments; keep the stock entrance and all recesses.
+        const inmaculadaDolores=!overview&&ri===0&&i===32&&b.id==='cat-8441912YJ3984A_part1-0'&&
+          b.levels===3&&height===13&&outer.length===35&&rings.length===2&&
+          a[0]===8326.9&&a[1]===1039.9&&c[0]===8313.1&&c[1]===1061.2&&
+          fronts?.[32]==='f'&&fabric?.[2]?.[0]===32&&fabric[2][1]===.5&&fabric[4]===1957&&
+          style.family===5&&storeys===4&&bays===7&&cover.at(a)===cover.at(c)&&
+          !observedProfile&&!pitched&&!cover.cuts;
         const edgeStorey=inmaculada?wallHeight/3:style.storey;
-        const inmaculadaBrick=inmaculada?new Color('#ac7060'):null;
-        const inmaculadaRender=inmaculada?new Color('#cdb998'):null;
-        const materialBreak=floor+2*edgeStorey;
+        const inmaculadaBrick=(inmaculada||inmaculadaDolores)?new Color('#ac7060'):null;
+        const inmaculadaRender=(inmaculada||inmaculadaDolores)?new Color('#cdb998'):null;
+        const materialBreak=floor+2*(inmaculadaDolores?wallHeight/3:edgeStorey);
         const libertad=!overview&&ri===0&&i===5&&b.id===LIBERTAD68_PART&&rings.length===1&&outer.length===7&&
           a[0]===8220.8&&a[1]===1258.5&&c[0]===8225.9&&c[1]===1261.8&&height===8&&b.levels===2&&
           storeys===2&&fronts?.[5]==='f'&&fabric?.[2]?.[0]===5&&fabric[2][1]===.625&&!observedProfile&&!pitched;
@@ -403,7 +410,7 @@ function build(buildings,overview,profiles,fine=false){
           const capAt=cover.wallAt?.(point((lo+hi)*.5))??cover.at;
           const wallTop=v=>palmera||terrace?Math.min(stockRoof,capAt(v)):capAt(v);
           const oneLevel=ri===0&&i===lowFront,visibleTop=oneLevel?v=>Math.min(wallTop(v),floor+style.storey):wallTop;
-          const quad=(corners,reveal,finish=null)=>{
+          const quad=(corners,reveal,finish=null,wallOnly=false)=>{
             if(perugaFinish&&!finish&&!reveal&&corners.every(v=>v.length===2)){
               const split=floor+style.storey;
               const paint=(part,tint,material)=>{
@@ -432,7 +439,7 @@ function build(buildings,overview,profiles,fine=false){
             if(libertad&&!finish&&!reveal&&corners.every(v=>v.length===2)&&
               libertad68Bands(corners,floor+style.storey,(points,tint)=>quad(points,false,new Color(tint))))return;
             const jamb=reveal&&corners.every(([t])=>t===corners[0][0]);
-            if(inmaculada){
+            if(inmaculada||inmaculadaDolores&&(!reveal&&corners.every(v=>v.length===2)||wallOnly)){
               // Shared world-plane seam; split masonry/reveals, never drape a
               // panel over a window or change that bay's physical boundary.
               const cut=(above)=>{
@@ -454,7 +461,7 @@ function build(buildings,overview,profiles,fine=false){
                 for(const [t,y,inset=0] of pts){
                   const mx=jamb?t*len+inset:t*len,my=reveal&&!jamb?inset:y-floor;
                   vertex(a[0]+dx*t-nx*inset,y,a[1]+dz*t-nz*inset,t*bays,(y-floor)/edgeStorey,mx,my,
-                    inset>0?colour.clone().multiplyScalar(.62):colour,upper?0:1,reveal?-4:family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+                    inset>0?colour.clone().multiplyScalar(.62):colour,upper?0:1,reveal||wallOnly?-4:family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
                 }
                 for(let k=1;k+1<pts.length;k++){
                   if((area>0)===(ri===0))indices.push(off,off+k+1,off+k);
@@ -484,15 +491,44 @@ function build(buildings,overview,profiles,fine=false){
           const recessed=!closed53&&fine&&(kind==='f'||kind==='p')&&Math.abs((hi-lo)*bays-1)<.00001&&recessedBay({
             bay:Math.round(lo*bays),family:style.family,portal:kind==='p',seed,left:lo,right:hi,
             groundLeft:y0+1.2+(y1-y0)*lo,groundRight:y0+1.2+(y1-y0)*hi,
-            floor,storey:edgeStorey,topLeft:pair?split:visibleTop(p),topRight:pair?split:visibleTop(q),quad});
+            floor,storey:edgeStorey,topLeft:pair||inmaculadaDolores?split:visibleTop(p),topRight:pair||inmaculadaDolores?split:visibleTop(q),quad});
           if(recessed)openings+=recessed;
-          else if(!closed53&&(inmaculada||perugaFinish))quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,wallTop(q)],[lo,wallTop(p)]],false);
+          else if(!closed53&&(inmaculada||perugaFinish||inmaculadaDolores))quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,inmaculadaDolores?split:wallTop(q)],[lo,inmaculadaDolores?split:wallTop(p)]],false);
           else if(!closed53&&(!libertad||!libertad68Bands(
             [[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,wallTop(q)],[lo,wallTop(p)]],
             floor+style.storey,(points,tint)=>quad(points,false,new Color(tint))))){
             corner(p,y0+(y1-y0)*lo,lo);corner(q,y0+(y1-y0)*hi,hi);corner(q,pair?split:visibleTop(q),hi);corner(p,pair?split:visibleTop(p),lo);
             if((area>0)===(ri===0))indices.push(start,start+2,start+1,start,start+3,start+2);
             else indices.push(start,start+1,start+2,start,start+2,start+3);
+          }
+          if(inmaculadaDolores){
+            // The public front has two upper rows without balconies. Keep the
+            // original ground bay and entry; upper spacing remains illustrative.
+            const uEar=wallTop(p),[U,V,S,H]=openingBounds(style.family,1),col=(7-seed%4)%4;
+            const cutFrom=Math.round(lo*bays),cutTo=Math.round(hi*bays);
+            for(const [Y0,Y1] of [[split,materialBreak],[materialBreak,uEar]]){
+              for(let j=cutFrom;j<cutTo;j++){
+                const l=j/bays,r=(j+1)/bays,L=(j+U)/bays,R=(j+V)/bays,
+                  s=Y0+(Y1-Y0)*S,h=Y0+(Y1-Y0)*H,d=fine?.17:0;
+                const wall=(pts,reveal=false)=>quad(pts,reveal,null,true);
+                const rect=(l,s,r,h)=>wall([[l,s],[r,s],[r,h],[l,h]]);
+                rect(l,Y0,r,s);rect(l,s,L,h);rect(R,s,r,h);rect(l,h,r,Y1);
+                if(fine){
+                  wall([[L,s],[L,s,d],[L,h,d],[L,h]],true);
+                  wall([[R,s,d],[R,s],[R,h],[R,h,d]],true);
+                  wall([[L,h],[L,h,d],[R,h,d],[R,h]],true);
+                  wall([[L,s],[R,s],[R,s,d],[L,s,d]],true);
+                }
+                // Reuse ordinary upper flat joinery, never a balcony texture.
+                const off=positions.length/3,back=new Color('#798079');
+                for(const [t,y,u,v] of [[L,s,U,S],[R,s,V,S],[R,h,V,H],[L,h,U,H]])
+                  vertex(a[0]+dx*t-nx*d,y,a[1]+dz*t-nz*d,col+u,1+v,t*len,y-floor,back,0,style.family+6,facadeCode);
+                if((area>0)===(ri===0))indices.push(off,off+2,off+1,off,off+3,off+2);
+                else indices.push(off,off+1,off+2,off,off+2,off+3);
+                if(fine)openings++;
+              }
+            }
+            doloresUpper=true;
           }
           if(oneLevel&&Math.min(wallTop(p)-visibleTop(p),wallTop(q)-visibleTop(q))>.001){
             const cap=positions.length/3;
@@ -584,6 +620,7 @@ function build(buildings,overview,profiles,fine=false){
       ...(oasi?{visualFacadeVariant:MARJAL_OASI_RENDER}:{}),
       ...(lowFront===null?{}:{facadeFloors:{[lowFront]:1}}),
       ...(authoredUpper?{facadeFloors:{[arenalPair]:1}}:{}),
+      ...(doloresUpper?{facadeFloors:{32:1}}:{}),
       ...(noPortalFrame?{noPortalFrame}:{}),
       bounds:[minX,minZ,maxX,maxZ],x,z,start:begin,end:indices.length,sector:b.sector});
   }
