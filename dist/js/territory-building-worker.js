@@ -3,10 +3,12 @@ import {cendoya154LocalTop} from './puerto-cendoya154-roof.js';
 import {pabloInteriorTop} from './puerto-pablo-interior-roof.js';
 import {dianaPatioTop,isDianaPatioPart} from './sagunto-sector21-diana-patios.js';
 import {estellesLocalRoof} from './puerto-estelles-roofs.js';
+import {ramsRoofTile} from './sagunto-sector21-rams-deck.js';
 import {segorbe75LocalRoof} from './puerto-segorbe75-roofs.js';
 import {catorce45Local} from './puerto-catorce45-roof.js';
 import {pablo47LocalRoof} from './puerto-pablo47-roof.js';
 import {LIBERTAD68_PART,libertad68Bands} from './puerto-libertad-68.js';
+import {naMarcena13LowerTile,naMarcena13LowerPlan,naMarcena13UpperClip} from './sagunto-sector21-na-marcena13-lower.js';
 import {escola28Roof} from './sagunto-sector21-escola28-roof.js';
 import {teatroBegonaEdge,emitTeatroBegona,teatroBegonaRed} from './puerto-teatre-begona-frente.js';
 import {romaRoof} from './sagunto-sector21-roma-roof.js';
@@ -121,7 +123,7 @@ function build(buildings,overview,profiles,fine=false){
     const pitched=!plane&&localRoof===null&&documentedRoof===undefined&&rings.length===1&&ridge(outer,b,lid);
     const observedProfile=palmera?.profile??(!plane&&localRoof===null&&documentedRoof===undefined?fabric?.[3]:null);
     let eaves=palmera||terrace?stockRoof:!observedProfile&&pitched?roof-pitched.rise:roof;
-    const outerEdges=[],edgeKinds=[];let noPortalFrame=null;
+    const outerEdges=[],edgeKinds=[];let noPortalFrame=null,naMarcena13LowerApplied=false;
     // These contiguous cadastral two-storey bodies have a fitted pitched roof.
     // The street eave, not the crest, bounds their two facade levels. Keep the
     // exact published roof profile, footprint, height and ground contacts.
@@ -191,7 +193,8 @@ function build(buildings,overview,profiles,fine=false){
       cendoya154LocalTop(b,rings,fabric,floor,ground.at(-1),overview):null;
     const llombartRoof=documentedRoof===undefined&&obreroTop===null&&!arenalMass&&!octubrePlane&&!catorceRoof&&!observedProfile&&!pitched&&!plane&&!terrace&&!measuredSection&&!palmera&&roof===stockRoof?
       llombart45Local(b,rings,fabric,floor,ground.at(-1),overview):null;
-    const upperPlane=catorceRoof??llombartRoof,flatTop=estellesTop??interiorTop??cendoya154Top,extensionTop=obreroTop??flatTop;
+    const ramsTop=!overview&&documentedRoof===undefined&&obreroTop===null&&!arenalMass&&!octubrePlane&&!catorceRoof&&!llombartRoof&&estellesTop===null&&interiorTop===null&&cendoya154Top===null&&!observedProfile&&!pitched&&!plane&&!terrace&&!measuredSection&&!palmera&&localRoof===null&&roof===stockRoof&&style.family===1&&storeys===2?ramsRoofTile(b,rings,fabric,floor,ground.at(-1)):null;
+    const upperPlane=catorceRoof??llombartRoof,flatTop=estellesTop??interiorTop??cendoya154Top??ramsTop,extensionTop=obreroTop??flatTop;
     // Preserve all previously authored roofs, plus the stock lower walls
     // and bay-height datum of the measured B flat/plane envelopes.
     const capFace=upperPlane?()=>{}:flatTop!==null?
@@ -367,6 +370,7 @@ function build(buildings,overview,profiles,fine=false){
         const casa=ri===0&&!overview&&sector21Front(b.id,i,'territory');
         const drawFront=escola?emitEscolaFront:church?emitChurchFront:emitSector21Front;
         const surveyed=escola||church||casa;
+        const surveyedStockClasses=classes;let documentedRimClasses=null;
         if(surveyed&&drawFront({
           front:surveyed,a:{x:a[0],z:a[1]},b:{x:c[0],z:c[1]},sign,
           roofAt:(x,z)=>cover.at([x,z]),groundAt:heightAt,
@@ -377,7 +381,10 @@ function build(buildings,overview,profiles,fine=false){
             }
             for(let j=1;j<points.length-1;j++)indices.push(start,start+j,start+j+1);
           }
-        }))classes='s';
+        })){
+          if(casa?.key==='naMarcena13Main')documentedRimClasses=surveyedStockClasses;
+          classes='s';
+        }
         const gilet=ri===0&&!overview&&giletFront(b.id,i,'territory');
         if(gilet&&emitGiletFront({
           front:gilet,a:{x:a[0],z:a[1]},b:{x:c[0],z:c[1]},sign,
@@ -711,7 +718,11 @@ function build(buildings,overview,profiles,fine=false){
         if(murSantaAnna5)blindUpperBay={[i]:2};
         const cuts=[0];
         // Preserve the existing rim segmentation even after disabling all generic facade bays.
-        for(let j=1;j<bays;j++)if(modes[j]!==modes[j-1]||fine&&(teatro||modes[j]!=='s'))cuts.push(j/bays);
+        const rimModes=documentedRimClasses?Array.from({length:bays},(_,j)=>{
+          const kind=documentedRimClasses[Math.min(documentedRimClasses.length-1,Math.floor((j+.5)/bays*documentedRimClasses.length))];
+          return len<(style.family===3?3.2:1.85)||height<2.6?'s':kind==='f'&&j===entrance?'p':kind;
+        }).join(''):modes;
+        for(let j=1;j<bays;j++)if(rimModes[j]!==rimModes[j-1]||fine&&(teatro||rimModes[j]!=='s'))cuts.push(j/bays);
         if(cover.cuts)cuts.push(...cover.cuts(a,c));
         if(cover.crest){const da=cover.crest(a),dc=cover.crest(c);if(da*dc<0)cuts.push(da/(da-dc));}
         cuts.push(1);cuts.sort((left,right)=>left-right);
@@ -876,6 +887,39 @@ function build(buildings,overview,profiles,fine=false){
             if((area>0)===(ri===0))indices.push(off,off+2,off+1,off,off+3,off+2);
             else indices.push(off,off+1,off+2,off,off+2,off+3);
           };
+          // P4 lower facade only: do not compress the unresolved upper terrace
+          // into the existing divergent roof heights. Keep the old upper
+          // geometry and exact roof rim; replace only two documented openings.
+          const lower13=!overview&&ri===0&&kind==='f'&&lo===0&&hi===1&&cover.rim&&!cover.cuts&&!cover.crest&&
+            naMarcena13LowerTile(b,rings,fabric,i,roof,floor,bays,classes)?naMarcena13LowerPlan({viewer:'territory',a:{x:a[0],z:a[1]},b:{x:c[0],z:c[1]},sign,groundAt:heightAt,roofAt:(x,z)=>wallTop([x,z]),bottomOffset:1.2}):null;
+          if(lower13){
+            naMarcena13LowerApplied=true;
+            for(const f of lower13.faces){
+              const off=positions.length/3,colour=new Color(f.col);
+              for(const [x,y,z] of f.points)vertex(x,y,z,0,0,(x-a[0])*dx/len+(z-a[1])*dz/len,y-floor,colour,0,-4,style.seed);
+              for(let k=1;k+1<f.points.length;k++)indices.push(off,off+k+1,off+k);
+            }
+            const fullUpper=(cs,reveal)=>{
+              if(cs.every(v=>v[1]>=lower13.cut)){quad(cs,reveal);return;}
+              const clipped=naMarcena13UpperClip(cs,lower13.cut);if(clipped.length<3)return;
+              const off=positions.length/3,jamb=reveal&&cs.every(v=>v[0]===cs[0][0]);
+              for(const [t,Y,inset=0] of clipped){
+                vertex(a[0]+dx*t-nx*inset,Y,a[1]+dz*t-nz*inset,t*bays,(Y-floor)/style.storey,
+                  jamb?t*len+inset:t*len,reveal&&!jamb?inset:Y-floor,inset>0?recess:wall,surface,reveal?-4:family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+              }
+              for(let k=1;k+1<clipped.length;k++)if((area>0)===(ri===0))indices.push(off,off+k+1,off+k);else indices.push(off,off+k,off+k+1);
+            };
+            const recessed=fine&&recessedBay({bay:0,family:style.family,portal:false,seed,left:0,right:1,groundLeft:y0+1.2,groundRight:y1+1.2,floor,storey:edgeStorey,topLeft:wallTop(p),topRight:wallTop(q),quad:fullUpper});
+            if(recessed)openings+=recessed;
+            else{
+              const off=positions.length/3;corner(p,lower13.cut,0);corner(q,lower13.cut,1);corner(q,wallTop(q),1);corner(p,wallTop(p),0);
+              if((area>0)===(ri===0))indices.push(off,off+2,off+1,off,off+3,off+2);else indices.push(off,off+1,off+2,off,off+2,off+3);
+            }
+            const thickness=.16,innerP=[p[0]-nx*thickness,p[1]-nz*thickness],innerQ=[q[0]-nx*thickness,q[1]-nz*thickness];
+            face([p,q,innerQ,innerP],[roof,roof,roof,roof],4,wall,-3);
+            face([innerQ,innerP,innerP,innerQ],[roof,roof,cover.deck,cover.deck],0,wall,-3);
+            continue;
+          }
           const split=floor+edgeStorey;
           const r14Light=ramon14?new Color('#e0dbd0'):null;
           const r14Ground=ramon14?({baseL,baseR,head:oldHead,depth})=>{
@@ -1593,7 +1637,7 @@ function build(buildings,overview,profiles,fine=false){
             strip(0,1,h,h,wallTop(p),wallTop(q));
             openings+=2;authoredUpper=true;
           }
-          if(obreroTop===null&&!upperPlane&&(cover.rim||cover.keepRimAt?.(point((lo+hi)*.5)))&&(kind!=='s'||teatro)&&!murSantaAnna9){
+          if(obreroTop===null&&!upperPlane&&(cover.rim||cover.keepRimAt?.(point((lo+hi)*.5)))&&((documentedRimClasses?rimModes[Math.min(bays-1,Math.floor((lo+hi)*.5*bays))]:kind)!=='s'||teatro)&&!murSantaAnna9){
             const thickness=.16,innerP=[p[0]-nx*thickness,p[1]-nz*thickness],innerQ=[q[0]-nx*thickness,q[1]-nz*thickness];
             const rimTop=arenalMass?.top??flatTop??roof,rimDeck=arenalMass?.deck??(cover.deck+(rimTop-roof));
             face([p,q,innerQ,innerP],[rimTop,rimTop,rimTop,rimTop],4,wall,-3);
@@ -1618,6 +1662,7 @@ function build(buildings,overview,profiles,fine=false){
       ...(authoredUpper?{facadeFloors:{[arenalPair]:1}}:{}),
       ...(doloresUpper?{facadeFloors:{32:1}}:{}),
       ...(noPortalFrame?{noPortalFrame}:{}),
+      ...(naMarcena13LowerApplied?{naMarcena13Lower:true}:{}),
       ...(blindUpperBay?{blindUpperBay}:{}),
       bounds:[minX,minZ,maxX,maxZ],x,z,start:begin,end:indices.length,sector:b.sector});
   }

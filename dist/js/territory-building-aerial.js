@@ -3,6 +3,7 @@ import {withCendoya154Aerial} from './puerto-cendoya154-roof.js';
 import {withPabloInteriorAerial} from './puerto-pablo-interior-roof.js';
 import {dianaPatioTop,isDianaPatioPart} from './sagunto-sector21-diana-patios.js';
 import {withEstellesAerial} from './puerto-estelles-roofs.js';
+import {ramsRoofAerial} from './sagunto-sector21-rams-deck.js';
 import {withSegorbe75Aerial} from './puerto-segorbe75-roofs.js';
 import {withCatorce45Aerial} from './puerto-catorce45-roof.js';
 import {pablo47Aerial} from './puerto-pablo47-roof.js';
@@ -66,7 +67,8 @@ export async function aerialGeometry(response,heightAt,key){
       const octubrePlane=octubreRearAerialPlane(row,packageKey,sector,ground,outer);
       const estellesTop=estelles?.get(row),measured=segorbe75?.get(row)??pablo47?.get(row),catorceRoof=catorce?.get(row),llombartRoof=llombart?.get(row);
       const dianaRoof=isDianaPatioPart(id)&&facade===24&&usage===0?dianaPatioTop(id,'aerial',rings.map(r=>r.map(p=>[p.x,p.y])),height,undefined,ground.at(-1),stockTop,null,profile):null;
-      const top=dianaRoof??octubrePlane?.peak??arenal110AerialTop(row,arenal110)??libertadRearAerialTop(row,packageKey,sector,ground)??estellesTop??measured?.top??catorceRoof?.peak??llombartRoof?.peak??(row===pabloInterior?23.74:row===cendoya154?12:row===obrero?obreroAerialTop(heightAt):palmera?.peak??terrace?.peak??stockTop);
+      const ramsTop=documentedRoof===undefined&&!palmera&&!terrace&&!octubrePlane&&estellesTop===undefined&&!measured&&!catorceRoof&&!llombartRoof&&row!==pabloInterior&&row!==cendoya154&&!profile?ramsRoofAerial(row,packageKey,sector,ground,stockTop):null;
+      const top=dianaRoof??ramsTop??octubrePlane?.peak??arenal110AerialTop(row,arenal110)??libertadRearAerialTop(row,packageKey,sector,ground)??estellesTop??measured?.top??catorceRoof?.peak??llombartRoof?.peak??(row===pabloInterior?23.74:row===cendoya154?12:row===obrero?obreroAerialTop(heightAt):palmera?.peak??terrace?.peak??stockTop);
       const shape=palmera?.profile??profile;
       const style=facade===undefined?null:buildingStyle({id,usage:uses[facade%8]},x,z,height,epochs[facade>>3]);
       wall.set(style?.finish||brick);roof.setHex(tint>=0?tint:usage===1?0xa6a9a2:[0xbda48f,0xbca998,0xb0a292,0xc0b4a0][shade]);

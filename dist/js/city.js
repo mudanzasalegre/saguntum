@@ -1,5 +1,7 @@
 import {BON_SUCCES_ERMITA_PART,bonSuccesErmitaPlan} from './sagunto-sector21-ermita-bon-succes.js';
 import {LIBERTAD68_PART,libertad68Bands} from './puerto-libertad-68.js';
+import {ramsRoofClassic} from './sagunto-sector21-rams-deck.js';
+import {naMarcena13LowerClassic,naMarcena13LowerPlan} from './sagunto-sector21-na-marcena13-lower.js';
 import {isSantJordiRimPath,santJordiRimPathMasks,santJordiNearMasks,clipSantJordiRimPath,nearSantJordiRim} from './castle-sant-jordi-brocles.js';
 import {CASTELL_PAVING,castellPavingAxes,isCastellPavingRoad,coversCastellPavingCell,castellPavingUV,castellMountSampler,castellPavingMaterial,setCastellPavingEra} from './theatre-castell-paving.js';
 import {ESCOLA28_UPPER_PART,escola28Roof} from './sagunto-sector21-escola28-roof.js';
@@ -403,6 +405,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       if(!plane&&!measuredSection)shapedRoof=localRoof===null&&documentedRoof===undefined&&drawSaguntoRoof({part:palmera?{...part,profile:palmera.profile}:part,p,holes,area:surface,roofY,groundHigh,h,tile:roofRed,roof,tri,buffer:roofRed?roofBuffer:flatRoofBuffer});
       if(shapedRoof){if(plane||part.profile)fabricStats.lidarRoofProfiles++;else fabricStats.interpretedPitches++;}
     }
+    const ramsWall=!data.title&&part&&!roofRed&&!gabled&&!shapedRoof&&!plane&&!measuredSection&&!palmera&&localRoof===null&&documentedRoof===undefined?ramsRoofClassic(b,part,h,roofY,groundHigh):null;
     buildingGrid.add(box,{p},7);buildingCount++;
     // Isolate the exact mapped roof proxies only after indexing their physical outlines.
     const proxy=era&&b.kind==='roof'&&rings.length===1&&surface<22&&textureFacade&&!part&&!gabled&&!shapedRoof&&
@@ -416,6 +419,14 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       const a=ring[i],c=ring[(i+1)%ring.length],l=Math.hypot(c.x-a.x,c.z-a.z);if(l<.05)continue;
       const bottomA=heightAt(a.x,a.z)-1.3,bottomC=heightAt(c.x,c.z)-1.3;
       const wallColor=facade.clone().multiplyScalar(.94+rand()*.10);
+      // Main lower slit and caged middle only; the true upper terrace does
+      // not fit the existing Classic cap, so do not enlarge or compress it.
+      const lower13=!data.title&&ring===p&&!shapedRoof&&naMarcena13LowerClassic(b,part,i,roofY,h)?naMarcena13LowerPlan({viewer:'classic',a,b:c,sign:ringSign,groundAt:terrainHeightAt||heightAt,roofAt:()=>roofY,bottomOffset:1.3}):null;
+      if(lower13){
+        for(const f of lower13.faces){const col=color(f.col); for(let j=1;j+1<f.points.length;j++)tri(sector21Fronts,f.points[0],f.points[j+1],f.points[j],col);}
+        faceQuad(wall,[a.x,lower13.cut,a.z],[c.x,lower13.cut,c.z],[c.x,roofY,c.z],[a.x,roofY,a.z],wallColor);
+        continue;
+      }
       const documented=ring===p&&!data.title?santaAnnaFront(b.id,i):null;
       if(documented){
         const emitted=emitSantaAnnaFront({kind:documented,a,b:c,sign,roofY,groundAt:terrainHeightAt||heightAt,emit:(points,tint)=>{
@@ -459,6 +470,8 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
           const left=[a.x+(c.x-a.x)*lo,bottomA+(bottomC-bottomA)*lo,a.z+(c.z-a.z)*lo];
           const right=[a.x+(c.x-a.x)*hi,bottomA+(bottomC-bottomA)*hi,a.z+(c.z-a.z)*hi];
           faceQuad(wall,left,right,[right[0],wallTop(hi),right[2]],[left[0],wallTop(lo),left[2]],wallColor);
+          // Retain every existing lower-wall bay and all old joinery heights.
+          if(ramsWall!==null)faceQuad(wall,[left[0],wallTop(lo),left[2]],[right[0],wallTop(hi),right[2]],[right[0],ramsWall,right[2]],[left[0],ramsWall,left[2]],wallColor);
           if(palosSection&&!palosSection.inside([(left[0]+right[0])*.5,(left[2]+right[2])*.5]))
             quad(trimBuffer,[left[0],roofY,left[2]],[right[0],roofY,right[2]],
               [right[0],roofY+.4,right[2]],[left[0],roofY+.4,left[2]],facade.clone().multiplyScalar(1.03));
@@ -542,7 +555,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       const rc=b.roofColor?roof:isTile?roof:facade.clone().multiplyScalar(.84+rand()*.10);
       const emitCover=([outline,...voids])=>{
         const triangles=THREE.ShapeUtils.triangulateShape(outline.map(v=>new THREE.Vector2(v.x,-v.z)),voids.map(r=>r.map(v=>new THREE.Vector2(v.x,-v.z)))),allPoints=[outline,...voids].flat();
-        for(const t of triangles)tri(buffer,...t.map(i=>[allPoints[i].x,roofY+.08,allPoints[i].z]),rc);
+        for(const t of triangles)tri(buffer,...t.map(i=>[allPoints[i].x,(ramsWall??roofY)+.08,allPoints[i].z]),rc);
       };
       if(!data.title&&isRomaAtlasParentRoof(b))emitRomaParent=()=>{
         const clipped=remainingRomaAtlasRoof(b,drawnRomaRoofs);
@@ -552,7 +565,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       else emitCover(rings);
       // A low stone parapet turns flat footprints into Mediterranean roof terraces.
       if(localRoof===null&&documentedRoof===undefined&&!isTile&&surface<1800)for(const ring of rings)for(let i=0;i<ring.length;i++){
-        const a=ring[i],b=ring[(i+1)%ring.length];quad(marjalLot?marjalLot.trim:trimBuffer,[a.x,roofY,a.z],[b.x,roofY,b.z],[b.x,roofY+.4,b.z],[a.x,roofY+.4,a.z],facade.clone().multiplyScalar(1.03));
+        const a=ring[i],b=ring[(i+1)%ring.length],rim=ramsWall??roofY;quad(marjalLot?marjalLot.trim:trimBuffer,[a.x,rim,a.z],[b.x,rim,b.z],[b.x,rim+.4,b.z],[a.x,rim+.4,a.z],facade.clone().multiplyScalar(1.03));
       }
     }
   }
