@@ -488,11 +488,56 @@ function build(buildings,overview,profiles,fine=false){
           const pair=ri===0&&i===arenalPair&&kind==='p'&&bays===1&&lo===0&&hi===1&&
             Math.min(wallTop(p),wallTop(q))>=split+edgeStorey*.92&&
             split-Math.max(y0,y1)-1.2>=1.6;
+          // Catorce de Abril 57: the narrow barred ground-floor window beside the
+          // pedestrian door. The opening is interpretative; reuse the stock plane.
+          const side57=!overview&&fine&&ri===0&&i===1&&b.id==='cat-8541307YJ3984B_part2-0'&&
+            height===9.4&&b.levels===3&&style.family===1&&storeys===3&&rings.length===1&&outer.length===5&&
+            a[0]===8410.2&&a[1]===1010.3&&c[0]===8403.4&&c[1]===1006.2&&
+            fronts?.[1]==='f'&&fabric?.[2]?.[0]===1&&fabric[2][1]===.625&&fabric[4]===1991&&
+            !observedProfile&&!pitched&&!cover.cuts&&modes==='fp'&&kind==='p'&&lo===.5&&hi===1;
+          let window57=false;
+          const quad57=side57?(corners,reveal)=>{
+            const [A,B,C,D]=corners;
+            const doorRight=lo+(hi-lo)*openingBounds(1,2)[1];
+            const grade=(y0+y1)*.5+1.2+(y1-y0)*.25;
+            const doorSill=grade+(split-grade)*openingBounds(1,2)[2];
+            if(window57||reveal||[A,B,C,D].some(v=>v.length!==2)||
+              A[0]!==doorRight||D[0]!==doorRight||B[0]!==1||C[0]!==1||
+              A[1]!==B[1]||C[1]!==D[1]||Math.abs(A[1]-doorSill)>1e-8||C[1]-A[1]<2)
+              return quad(corners,reveal);
+            window57=true;
+            const l=.906,r=.978,sill=A[1]+(C[1]-A[1])*.29,head=A[1]+(C[1]-A[1])*.93,depth=.17;
+            quad([[doorRight,A[1]],[1,A[1]],[1,sill],[doorRight,sill]],false);
+            quad([[doorRight,head],[1,head],[1,C[1]],[doorRight,C[1]]],false);
+            quad([[doorRight,sill],[l,sill],[l,head],[doorRight,head]],false);
+            quad([[r,sill],[1,sill],[1,head],[r,head]],false);
+            quad([[l,sill],[l,sill,depth],[l,head,depth],[l,head]],true);
+            quad([[r,sill,depth],[r,sill],[r,head],[r,head,depth]],true);
+            quad([[l,head],[l,head,depth],[r,head,depth],[r,head]],true);
+            quad([[l,sill],[r,sill],[r,sill,depth],[l,sill,depth]],true);
+            const aperture=openingBounds(1,1);
+            const inset=(s,t,d,bar)=>{
+              const off=positions.length/3,colour=bar?new Color('#403c37'):recess;
+              for(const [u,Y,xv,yv] of [[s,sill,0,2],[t,sill,1,2],[t,head,1,3],[s,head,0,3]]){
+                const [px,pz]=point(u);
+                vertex(px-nx*d,Y,pz-nz*d,aperture[xv],1+aperture[yv],u*len,Y-floor,
+                  colour,surface,bar?-4:1,bar?facadeCode:2+1024*obstruction);
+              }
+              if((area>0)===(ri===0))indices.push(off,off+2,off+1,off,off+3,off+2);
+              else indices.push(off,off+1,off+2,off,off+2,off+3);
+            };
+            inset(l,r,depth,false);
+            // Abstract the observed vertical grille, without tracing its count.
+            for(const fraction of [.25,.5,.75]){
+              const u=l+(r-l)*fraction,half=.0075/len;
+              inset(u-half,u+half,.045,true);
+            }
+          }:quad;
           const recessed=!closed53&&fine&&(kind==='f'||kind==='p')&&Math.abs((hi-lo)*bays-1)<.00001&&recessedBay({
             bay:Math.round(lo*bays),family:style.family,portal:kind==='p',seed,left:lo,right:hi,
             groundLeft:y0+1.2+(y1-y0)*lo,groundRight:y0+1.2+(y1-y0)*hi,
-            floor,storey:edgeStorey,topLeft:pair||inmaculadaDolores?split:visibleTop(p),topRight:pair||inmaculadaDolores?split:visibleTop(q),quad});
-          if(recessed)openings+=recessed;
+            floor,storey:edgeStorey,topLeft:pair||inmaculadaDolores?split:visibleTop(p),topRight:pair||inmaculadaDolores?split:visibleTop(q),quad:quad57});
+          if(recessed)openings+=recessed+Number(window57);
           else if(!closed53&&(inmaculada||perugaFinish||inmaculadaDolores))quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,inmaculadaDolores?split:wallTop(q)],[lo,inmaculadaDolores?split:wallTop(p)]],false);
           else if(!closed53&&(!libertad||!libertad68Bands(
             [[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,wallTop(q)],[lo,wallTop(p)]],
