@@ -149,7 +149,7 @@ export function nearFacades(group){
           const topAtBay=r.outerHeights?Math.min(r.outerHeights[i],r.outerHeights[(i+1)%loop.length]):r.eaves;
           const localGround=r.outerGround?T.MathUtils.lerp(r.outerGround[i],r.outerGround[(i+1)%loop.length],(j+.5)/bays):r.floor;
           const flatEave=!r.outerHeights||Math.abs(r.outerHeights[i]-r.outerHeights[(i+1)%loop.length])<.18;
-          if(kind==='p'&&distance<30&&r.style!==3){
+          if(kind==='p'&&distance<30&&r.style!==3&&r.noPortalFrame?.[i]!==j){
             const [l,u,s,b]=openingBounds(r.style,2),span=r.floor+r.storey-localGround,groundSill=localGround+s*span;
             const width=(u-l)*bayWidth,top=localGround+b*span;
             if(span>1.55&&top<topAtBay-.1){

@@ -103,7 +103,7 @@ function build(buildings,overview,profiles,fine=false){
     const pitched=!plane&&localRoof===null&&documentedRoof===undefined&&rings.length===1&&ridge(outer,b,lid);
     const observedProfile=palmera?.profile??(!plane&&localRoof===null&&documentedRoof===undefined?fabric?.[3]:null);
     let eaves=palmera||terrace?stockRoof:!observedProfile&&pitched?roof-pitched.rise:roof;
-    const outerEdges=[],edgeKinds=[];
+    const outerEdges=[],edgeKinds=[];let noPortalFrame=null;
     // These contiguous cadastral two-storey bodies have a fitted pitched roof.
     // The street eave, not the crest, bounds their two facade levels. Keep the
     // exact published roof profile, footprint, height and ground contacts.
@@ -346,6 +346,46 @@ function build(buildings,overview,profiles,fine=false){
         // suppress procedural accessories while keeping the existing LOD handoff.
         if(ri===0){outerEdges.push(teatro||modes.includes('f')||modes.includes('p'));edgeKinds.push(inmaculada?'s'.repeat(bays):modes);}
         const point=t=>[a[0]+dx*t,a[1]+dz*t];
+
+        // Catorce de Abril 53: a closed roller and the narrow closed side door.
+        // Documented order, conservative visual proportions; no passage or survey.
+        const closed53=!overview&&ri===0&&i===7&&b.id==='cat-8541309YJ3984B_part1-0'&&
+          height===4&&b.levels===1&&style.family===0&&storeys===1&&rings.length===1&&
+          outer.length===14&&a[0]===8423.3&&a[1]===1018.1&&c[0]===8416.7&&c[1]===1014.2&&
+          fronts?.[7]==='f'&&fabric?.[2]?.[0]===7&&fabric[2][1]===.625&&fabric[4]===1929&&
+          !observedProfile&&!pitched&&!cover.cuts&&modes==='fpf'&&
+          Math.min(cover.at(a)-y0-1.2,cover.at(c)-y1-1.2)>2.8;
+        if(closed53){
+          noPortalFrame={ [i]:entrance };
+          const ground=t=>y0+1.2+(y1-y0)*t,top=t=>cover.at(point(t));
+          const panels=[
+            {l:.18,r:.69,h:.77,tone:new Color('#75746a'),roller:true},
+            {l:.77,r:.87,h:.57,tone:new Color('#55544f'),roller:false},
+          ];
+          const uv53=openingBounds(1,3);
+          const paint53=(l,r,b0,b1,t0,t1,panel=null)=>{
+            const off=positions.length/3,roller=panel?.roller;
+            for(const [t,Y,j,k] of [[l,b0,0,0],[r,b1,1,0],[r,t1,1,1],[l,t0,0,1]]){
+              const p=point(t),U=roller?uv53[j]:t*bays,V=roller?uv53[2+k]:(Y-floor)/style.storey;
+              vertex(p[0],Y,p[1],U,V,t*len,Y-floor,panel?.tone||wall,roller?2:0,
+                roller?7:-4,roller?9+1024*obstruction:facadeCode);
+            }
+            if(area>0)indices.push(off,off+2,off+1,off,off+3,off+2);
+            else indices.push(off,off+1,off+2,off,off+2,off+3);
+          };
+          const low=t=>ground(t)-1.2;
+          let last=0;
+          for(const panel of panels){
+            const {l,r,h}=panel, threshold=t=>ground(t)+.045;
+            const head=t=>ground(t)+h*(top(t)-ground(t));
+            paint53(last,l,low(last),low(l),top(last),top(l));
+            paint53(l,r,low(l),low(r),threshold(l),threshold(r));
+            paint53(l,r,threshold(l),threshold(r),head(l),head(r),panel);
+            paint53(l,r,head(l),head(r),top(l),top(r));
+            last=r;
+          }
+          paint53(last,1,low(last),low(1),top(last),top(1));
+        }
         const cuts=[0];
         // Preserve the existing rim segmentation even after disabling all generic facade bays.
         for(let j=1;j<bays;j++)if(modes[j]!==modes[j-1]||fine&&(teatro||modes[j]!=='s'))cuts.push(j/bays);
@@ -441,15 +481,15 @@ function build(buildings,overview,profiles,fine=false){
           const pair=ri===0&&i===arenalPair&&kind==='p'&&bays===1&&lo===0&&hi===1&&
             Math.min(wallTop(p),wallTop(q))>=split+edgeStorey*.92&&
             split-Math.max(y0,y1)-1.2>=1.6;
-          const recessed=fine&&(kind==='f'||kind==='p')&&Math.abs((hi-lo)*bays-1)<.00001&&recessedBay({
+          const recessed=!closed53&&fine&&(kind==='f'||kind==='p')&&Math.abs((hi-lo)*bays-1)<.00001&&recessedBay({
             bay:Math.round(lo*bays),family:style.family,portal:kind==='p',seed,left:lo,right:hi,
             groundLeft:y0+1.2+(y1-y0)*lo,groundRight:y0+1.2+(y1-y0)*hi,
             floor,storey:edgeStorey,topLeft:pair?split:visibleTop(p),topRight:pair?split:visibleTop(q),quad});
           if(recessed)openings+=recessed;
-          else if(inmaculada||perugaFinish)quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,wallTop(q)],[lo,wallTop(p)]],false);
-          else if(!libertad||!libertad68Bands(
+          else if(!closed53&&(inmaculada||perugaFinish))quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,wallTop(q)],[lo,wallTop(p)]],false);
+          else if(!closed53&&(!libertad||!libertad68Bands(
             [[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,wallTop(q)],[lo,wallTop(p)]],
-            floor+style.storey,(points,tint)=>quad(points,false,new Color(tint)))){
+            floor+style.storey,(points,tint)=>quad(points,false,new Color(tint))))){
             corner(p,y0+(y1-y0)*lo,lo);corner(q,y0+(y1-y0)*hi,hi);corner(q,pair?split:visibleTop(q),hi);corner(p,pair?split:visibleTop(p),lo);
             if((area>0)===(ri===0))indices.push(start,start+2,start+1,start,start+3,start+2);
             else indices.push(start,start+1,start+2,start,start+2,start+3);
@@ -544,6 +584,7 @@ function build(buildings,overview,profiles,fine=false){
       ...(oasi?{visualFacadeVariant:MARJAL_OASI_RENDER}:{}),
       ...(lowFront===null?{}:{facadeFloors:{[lowFront]:1}}),
       ...(authoredUpper?{facadeFloors:{[arenalPair]:1}}:{}),
+      ...(noPortalFrame?{noPortalFrame}:{}),
       bounds:[minX,minZ,maxX,maxZ],x,z,start:begin,end:indices.length,sector:b.sector});
   }
   return {position:new Float32Array(positions),color:new Float32Array(colors),uv:new Float32Array(uv),
