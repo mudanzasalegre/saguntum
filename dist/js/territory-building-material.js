@@ -75,7 +75,7 @@ export function architectureScans(){
 export function architecturalMaterial(night,photography){
   const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.88,side:T.DoubleSide});
   mat.defines={USE_UV:''};
-  mat.customProgramCacheKey=()=>'territorial-architecture-realism-46';
+  mat.customProgramCacheKey=()=>'territorial-architecture-realism-48';
   mat.onBeforeCompile=s=>{
     Object.assign(s.uniforms,architectureScans(),{uNight:night,uFacadeWetness:realismUniforms.wetness});
     const varyings=`
@@ -166,6 +166,7 @@ export function architecturalMaterial(night,photography){
     s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       // Exact authored fitting flag: vertex tint only, under normal scene light.
       bool solidFitting=abs(vArchData.x-8.)<.1&&abs(vArchData.y+6.)<.1;
+      bool algepsar5=abs(vArchData.x+9.)<.1;
       float surfaceDetail=(1.-smoothstep(220.,780.,vArchRange))*uArchReady;
       float archDetail=solidFitting?0.:surfaceDetail;
       // Class -5 is opaque authored masonry with the existing stock plinth.
@@ -176,7 +177,7 @@ export function architecturalMaterial(night,photography){
       float reveal=0.;
       vec3 revealNormal=vec3(0.);
       if(surfaceDetail>.001){
-        float index=solidFitting?0.:floor(vArchData.x+.5);
+        float index=(solidFitting||algepsar5)?0.:floor(vArchData.x+.5);
         vec2 dx,dy;
         vec2 coord=surfaceUV(vArchMetric,index,dx,dy);
         vec3 scan=textureGrad(uArchSurface,coord,dx,dy).rgb;
@@ -217,6 +218,7 @@ export function architecturalMaterial(night,photography){
             float plinth=(1.-smoothstep(.55,.59,localHeight))*archDetail;
             diffuseColor.rgb=mix(diffuseColor.rgb,stone,plinth*.78);
           }
+          bool keepAlgepsarJoinery=false;
           vec2 bay=vArchBay;
           if(bay.y<1.){
             // Each portal meets the ground at the centre of its own bay; upper
@@ -274,9 +276,14 @@ export function architecturalMaterial(night,photography){
             }
             vec2 bayUV=(vec2(style.x,variant)+.006+.988*sampleAt)/grid;
             float inBay=step(0.,min(f.x,f.y))*step(max(f.x,f.y),1.);
+            // Family 1's eight joinery/glazing tiles have transparent side
+            // margins in both atlases. Reject mip bleed at this marked wall's
+            // bay joints without clipping the actual opening/reveal support.
+            if(algepsar5&&(sampleAt.x<.035||sampleAt.x>.965))inBay=0.;
             vec4 trim=textureGrad(uArchBay,bayUV,bx,by)*inBay;
             joineryCover=clamp(trim.a*archDetail*(1.-reveal),0.,1.);
             glassAmt=textureGrad(uArchGlass,bayUV,bx,by).r*archDetail*inBay*(1.-reveal);
+            if(algepsar5)keepAlgepsarJoinery=trim.a>0.||glassAmt>0.||reveal>0.;
             if(glassAmt>.025&&vArchRange<145.){
               vec3 refl=inverseTransformDirection(reflect(-V,N),viewMatrix);
               vec3 interior=behindGlass(innerPane,tone,ray,refl);
@@ -309,6 +316,11 @@ export function architecturalMaterial(night,photography){
             float rustication=1.-smoothstep(.025,.025+aa,stripe);
             float mixCapita=groundPanel*sidePanel*(1.-smoothstep(20.,35.,vArchRange))*(1.-joineryCover)*archDetail;
             diffuseColor.rgb*=1.-.20*rustication*mixCapita;
+          }
+          if(algepsar5&&!keepAlgepsarJoinery){
+            // The stock plinth/coping extents are guards, not surveyed dimensions.
+            float plaster=smoothstep(.59,.72,localHeight)*smoothstep(.325,.50,eave);
+            diffuseColor.rgb*=mix(vec3(1.),vec3(.145,.28,.84),plaster);
           }
           // A rain-wetted porous wall stays rough; it must never become a
           // mirror or darken the glazing and doors composited above. The base

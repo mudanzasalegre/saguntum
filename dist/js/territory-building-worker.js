@@ -261,6 +261,15 @@ function build(buildings,overview,profiles,fine=false){
           !observedProfile&&!pitched&&!cover.cuts&&
           (i===9?a[0]===3300.3&&a[1]===-803.8&&c[0]===3299.9&&c[1]===-801.4:
                  a[0]===3299.9&&a[1]===-801.4&&c[0]===3299.2&&c[1]===-797.1);
+        // Plaça de l'Algepsar 5: only the documented exterior plaster plane.
+        // Reserved material -9 samples plaster slot 0; shaders retain the existing
+        // plinth, coping and sampled joinery in their own finishes.
+        const algepsar5=!overview&&ri===0&&i===3&&
+          b.id==='cat-3259511YJ3935G_part2-0'&&height===8&&b.levels===2&&style.family===1&&style.surface===0&&
+          rings.length===1&&outer.length===6&&
+          a[0]===3202.4&&a[1]===-780.8&&c[0]===3201.4&&c[1]===-791.1&&
+          fabric?.[1]==='s/s/s/f/s/c'&&fabric?.[2]?.[0]===3&&fabric[2][1]===.583&&fabric[4]===1945&&
+          !observedProfile&&!pitched&&!cover.cuts;
         const edgeWall=tFront||tWing?new Color(tenenciaPlaster):teatro?new Color(teatroBegonaRed):gomezFinish?new Color('#d2a285'):wall;
         if(tFront||tWing||teatro)classes='s';
         if(!classes){
@@ -595,7 +604,7 @@ function build(buildings,overview,profiles,fine=false){
           const family=kind==='s'?-1:style.family+(kind==='p'?0:kind==='f'?6:12);
           const surface=gomezFinish||tFront||tWing||teatro||kind==='s'&&style.family===2?0:style.surface;
           const corner=(v,y,t,upper=false)=>vertex(v[0],y,v[1],t*bays,(y-floor)/style.storey,t*len,y-floor,
-            edgeWall,surface,upper?-1:family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+            edgeWall,algepsar5&&surface===0&&!upper ? -9 : surface,upper?-1:family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
           const capAt=cover.wallAt?.(point((lo+hi)*.5))??cover.at;
           const wallTop=v=>palmera||terrace?Math.min(stockRoof,capAt(v)):capAt(v);
           const oneLevel=ri===0&&i===lowFront,visibleTop=oneLevel?v=>Math.min(wallTop(v),floor+style.storey):wallTop;
@@ -738,12 +747,13 @@ function build(buildings,overview,profiles,fine=false){
               return;
             }
             const off=positions.length/3;
+            const plasterSlot=algepsar5&&surface===0&&!reveal&&!finish&&!wallOnly&&corners.every(v=>v.length===2) ? -9 : surface;
             for(const [t,y,inset=0] of corners){
               // A return turns the material's metric axis into the wall. Sills
               // and soffits instead span bay width and depth, both in metres.
               const mx=jamb?t*len+inset:t*len,my=reveal&&!jamb?inset:y-floor;
               vertex(a[0]+dx*t-nx*inset,y,a[1]+dz*t-nz*inset,t*bays,(y-floor)/style.storey,mx,my,
-                finish??(inset>0?recess:gomezFinish?edgeWall:wall),surface,reveal?-4:family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+                finish??(inset>0?recess:gomezFinish?edgeWall:wall),plasterSlot,reveal?-4:family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
             }
             if((area>0)===(ri===0))indices.push(off,off+2,off+1,off,off+3,off+2);
             else indices.push(off,off+1,off+2,off,off+2,off+3);
