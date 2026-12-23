@@ -683,14 +683,76 @@ function build(buildings,overview,profiles,fine=false){
             else indices.push(off,off+1,off+2,off,off+2,off+3);
             return quad57([[lo,split],[hi,split],C,D],false);
           }:quad57;
+          // Escola 13, this Rams-facing edge only: closed pedestrian door and
+          // a separate barred window. The proportions are visual, not surveyed.
+          const escola13=!overview&&ri===0&&i===5&&b.id==='cat-3457905YJ3935G_part1-0'&&
+            height===6&&b.levels===2&&style.family===1&&storeys===2&&rings.length===1&&outer.length===7&&
+            a[0]===3333.8&&a[1]===-570.4&&c[0]===3334.1&&c[1]===-566.3&&
+            fabric?.[1]==='c/s/s/c/f/f/c'&&fabric?.[2]?.[0]===4&&fabric[2][1]===.625&&fabric[4]===1961&&
+            !observedProfile&&!pitched&&!cover.cuts&&modes==='f'&&bays===1&&lo===0&&hi===1;
+          const escolaGround=escola13?({baseL,baseR,head,depth})=>{
+            // Retain the stock exterior plane, plinth/terrain and upper bay.
+            // No photographed texels or grille pattern is used.
+            const slope=baseR-baseL,grade=t=>baseL+1.2+slope*t,step=t=>baseL+slope*t;
+            if(Math.abs(slope)>.65||depth!==.17||head<Math.max(grade(0),grade(1))+2.28)return false;
+            const doorTop=grade(.23)+2.17,windowTop=grade(.60)+2.15;
+            const parts=[
+              {l:.116,r:.343,s:grade(.343)+.035,h:doorTop,tint:new Color('#544f46')},
+              {l:.493,r:.744,s:grade(.619)+.76,h:windowTop,tint:new Color('#39403d'),bars:true},
+            ];
+            const iron=new Color('#6d6a5d'),jambTone=wall.clone().multiplyScalar(.77);
+            const emit=(pts,col=wall,turn=0)=>{
+              const off=positions.length/3;
+              for(const [t,Y,d=0] of pts){
+                const [px,pz]=point(t);
+                vertex(px-nx*d,Y,pz-nz*d,t,(Y-floor)/edgeStorey,t*len+(turn===1?d:0),turn===2?d:Y-floor,
+                  col,surface,-4,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+              }
+              if(area>0)indices.push(off,off+2,off+1,off,off+3,off+2);
+              else indices.push(off,off+1,off+2,off,off+2,off+3);
+            };
+            const rect=(l,r,s,h,d=0,col=wall)=>emit([[l,s,d],[r,s,d],[r,h,d],[l,h,d]],col);
+            const solid=(l,r,t)=>emit([[l,step(l)],[r,step(r)],[r,t],[l,t]]);
+            let stop=0;
+            for(const {l,r,s,h,tint,bars} of parts){
+              solid(stop,l,head);solid(l,r,s);rect(l,r,h,head);
+              rect(l,r,s,h,depth,tint);
+              emit([[l,s],[l,s,depth],[l,h,depth],[l,h]],jambTone,1);
+              emit([[r,s,depth],[r,s],[r,h],[r,h,depth]],jambTone,1);
+              emit([[l,h],[l,h,depth],[r,h,depth],[r,h]],jambTone,2);
+              emit([[l,s],[r,s],[r,s,depth],[l,s,depth]],jambTone,2);
+              if(bars){
+                // Abstract the observed iron grille, not its exact count/scrollwork.
+                const left=l+.045/len,right=r-.045/len,half=.012/len,d=.055;
+                let x0=left;
+                const band=(a,b)=>{for(const t of [.29,.74]){
+                  const y=s+t*(h-s);
+                  rect(a,b,y-.012,y+.012,d,iron);
+                }};
+                for(let k=0;k<5;k++){
+                  const x=left+(right-left)*(k+.5)/5;
+                  band(x0,x-half);rect(x-half,x+half,s+.04,h-.04,d,iron);
+                  x0=x+half;
+                }
+                band(x0,right);
+              }
+              stop=r;
+            }
+            solid(stop,1,head);
+            return true;
+          }:null;
+          const escolaGrade=(y0+y1)*.5+1.2;
+          const escolaHead=escola13?escolaGrade+(split-escolaGrade)*openingBounds(1,3)[3]:0;
+          const escolaStreet=!fine&&escolaGround?.({baseL:y0,baseR:y1,head:escolaHead,depth:.17});
+          if(escolaStreet)quad([[lo,escolaHead],[hi,escolaHead],[hi,wallTop(q)],[lo,wallTop(p)]],false);
           const recessed=!closed53&&fine&&(kind==='f'||kind==='p')&&Math.abs((hi-lo)*bays-1)<.00001&&recessedBay({
             bay:Math.round(lo*bays),family:style.family,portal:kind==='p',seed,left:lo,right:hi,
             groundLeft:y0+1.2+(y1-y0)*lo,groundRight:y0+1.2+(y1-y0)*hi,
             floor,storey:edgeStorey,topLeft:pair||inmaculadaDolores?split:visibleTop(p),topRight:pair||inmaculadaDolores?split:visibleTop(q),quad:quad157,
-            groundInsert:closedArch?args=>{const accepted=closedArch(args);if(accepted)oldHead157=args.head;return accepted;}:undefined});
+            groundInsert:closedArch?args=>{const accepted=closedArch(args);if(accepted)oldHead157=args.head;return accepted;}:escolaGround??undefined});
           if(recessed)openings+=recessed+Number(window57);
           else if(!closed53&&(inmaculada||perugaFinish||inmaculadaDolores||fursLower))quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,inmaculadaDolores?split:wallTop(q)],[lo,inmaculadaDolores?split:wallTop(p)]],false);
-          else if(!closed53&&(!libertad||!libertad68Bands(
+          else if(!escolaStreet&&!closed53&&(!libertad||!libertad68Bands(
             [[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,wallTop(q)],[lo,wallTop(p)]],
             floor+style.storey,(points,tint)=>quad(points,false,new Color(tint))))){
             corner(p,y0+(y1-y0)*lo,lo);corner(q,y0+(y1-y0)*hi,hi);corner(q,pair?split:visibleTop(q),hi);corner(p,pair?split:visibleTop(p),lo);
