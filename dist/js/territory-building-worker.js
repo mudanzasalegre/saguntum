@@ -1,3 +1,4 @@
+import {dianaPatioTop,isDianaPatioPart} from './sagunto-sector21-diana-patios.js';
 import {LIBERTAD68_PART,libertad68Bands} from './puerto-libertad-68.js';
 import {escola28Roof} from './sagunto-sector21-escola28-roof.js';
 import {teatroBegonaEdge,emitTeatroBegona,teatroBegonaRed} from './puerto-teatre-begona-frente.js';
@@ -99,7 +100,9 @@ function build(buildings,overview,profiles,fine=false){
     const plane=!overview?santRamonRearRoof(b.id,rings,ground.at(-1))??escola28Roof(b.id,rings,ground.at(-1)):null;
     const palosSection=!overview?palos24Roof(b.id,rings,ground.at(-1),stockRoof,undefined,stockRoof-(style.family!==3?.34:0)):null;
     const measuredSection=palosSection||(!overview?romaRoof(b.id,rings,ground.at(-1),stockRoof):null);
-    const localRoof=!overview?sangNovaRoof(b.id,x,z,ground.at(-1)):null,roof=plane?.peak??localRoof??palmera?.peak??terrace?.peak??stockRoof;
+    const dianaRoof=isDianaPatioPart(b.id)?dianaPatioTop(b.id,'tile',rings,height,b.levels,ground.at(-1),stockRoof,
+      fabric?{id:fabric[0],mask:fabric[1],portal:fabric[2],profile:fabric[3],year:fabric[4]}:null,fabric?.[3]):null;
+    const localRoof=dianaRoof??(!overview?sangNovaRoof(b.id,x,z,ground.at(-1)):null),roof=plane?.peak??localRoof??palmera?.peak??terrace?.peak??stockRoof;
     const platform=saguntoB4Exterior(b.id);
     const wall=new Color(platform?.wall||style.finish),recess=wall.clone().multiplyScalar(.62),lid=new Color(platform?.roof||b.roofColor||roofPalette[style.seed%4]);
     const begin=indices.length;
@@ -220,7 +223,7 @@ function build(buildings,overview,profiles,fine=false){
         const facadeCode=seed+1024*obstruction;
         const sign=Math.sign(area)*(ri===0?1:-1),nx=dz*sign/(len||1),nz=-dx*sign/(len||1);
         let classes=ri===0?fronts?.[i]:'c';
-        if(platform)classes='s';
+        if(platform||dianaRoof!==null)classes='s';
         const tFront=tenencia&&ri===0&&i<3;
         const tWing=tenencia&&ri===0?tenenciaWing(i,a,c):null;
         const teatro=!overview&&ri===0&&fronts?.[i]==='f'&&fabric?.[2]==null&&teatroBegonaEdge(b.id,i,a,c);

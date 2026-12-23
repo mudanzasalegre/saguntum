@@ -1,3 +1,4 @@
+import {dianaPatioTop,isDianaPatioPart} from './sagunto-sector21-diana-patios.js';
 import {applyContextFinish} from './heritage-context-finish.js';
 import * as T from 'three';
 import {createAyuntamientoExterior} from './ayuntamiento-exterior.js';
@@ -158,7 +159,12 @@ export function buildGlorietaBuildings(data,heightAt,includeTownHall=true){
  for(const building of data.buildings){
   const {id,role}=building,seed=hash(building.parentId||id),ring=building.coordinates.map(project),holes=(building.holes||[]).map(r=>r.map(project));
   const gy=median(ring.map(([x,z])=>heightAt(x,z)));
-  const h=Math.max(2.5,building.height||building.surfaceHeightEstimate||(building.levels?building.levels*3.03:8.5));
+  const stockHeight=Math.max(2.5,building.height||building.surfaceHeightEstimate||(building.levels?building.levels*3.03:8.5));
+  const diana=isDianaPatioPart(id)&&role==='caserio'&&building.parentId==='3562208YJ3936B'&&
+    !Object.values(data.frontages).some(faces=>faces.some(face=>face.part===id))?
+    dianaPatioTop(id,'geo',[building.coordinates,...(building.holes||[])],stockHeight,building.levels,
+      Math.max(...ring.map(([x,z])=>heightAt(x,z))),gy+stockHeight):null;
+  const h=diana===null?stockHeight:diana-gy;
   register.set(id,{gy,h,role,levels:building.levels,seed});
   if(role==='ayuntamiento')continue;
   const wall=surface(role,'plaster'),roof=surface(role,'roof'),tint=new T.Color(colours[role]||homes[seed%homes.length]);

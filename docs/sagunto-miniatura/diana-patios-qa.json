@@ -1,0 +1,986 @@
+{
+  "base": "fd399eac77a824577923fca8b01a6c6b54101b48",
+  "actual": {
+    "atlas-base": {
+      "ready": true,
+      "graphics": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 24
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 308,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 0
+          },
+          "patrimonio": "disponible"
+        }
+      },
+      "poses": [
+        {
+          "label": "diana-A",
+          "ids": [
+            "cat-3562208YJ3936B_part1-0",
+            "cat-3562208YJ3936B_part2-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              3411.2,
+              115,
+              -988.7
+            ],
+            "target": [
+              3411,
+              59,
+              -989
+            ],
+            "yaw": 0.5880026035472178,
+            "pitch": -1.5643579313393678,
+            "fov": 46,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "y": 64.06050109863281,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 64.06050109863281,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 65.19999694824219,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 65.19999694824219,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            }
+          ],
+          "far": [
+            {
+              "id": "cat-3562208YJ3936B_part2-0",
+              "mode": "Aerial",
+              "roof": null,
+              "eaves": null,
+              "top": 65.375,
+              "start": 38622,
+              "end": 38652,
+              "draw": 240873
+            },
+            {
+              "id": "cat-3562208YJ3936B_part1-0",
+              "mode": "Aerial",
+              "roof": null,
+              "eaves": null,
+              "top": 64.07499694824219,
+              "start": 38730,
+              "end": 38778,
+              "draw": 240873
+            }
+          ],
+          "returned": [
+            {
+              "y": 64.06050109863281,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 64.06050109863281,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 65.19999694824219,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 65.19999694824219,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "diana-B",
+          "ids": [
+            "cat-3562208YJ3936B_part1-0",
+            "cat-3562208YJ3936B_part2-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              3384,
+              107,
+              -960
+            ],
+            "target": [
+              3411,
+              59,
+              -989
+            ],
+            "yaw": -0.7496990507181244,
+            "pitch": -0.8807084427607567,
+            "fov": 42,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "y": 64.06050109863281,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 64.06050109863281,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 65.19999694824219,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 65.19999694824219,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            }
+          ],
+          "errors": []
+        }
+      ],
+      "2dSha256": "d28491f3579e5e15ae3022c4db57a03b663023443516358fc42ae09842e2b2ba",
+      "returnPixelDiff": 534
+    },
+    "atlas-candidate": {
+      "ready": true,
+      "graphics": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 24
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 112,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 0
+          },
+          "patrimonio": "disponible"
+        }
+      },
+      "poses": [
+        {
+          "label": "diana-A",
+          "ids": [
+            "cat-3562208YJ3936B_part1-0",
+            "cat-3562208YJ3936B_part2-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              3411.2,
+              115,
+              -988.7
+            ],
+            "target": [
+              3411,
+              59,
+              -989
+            ],
+            "yaw": 0.5880026035472178,
+            "pitch": -1.5643579313393678,
+            "fov": 46,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "y": 51.849998474121094,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 51.849998474121094,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 53.8300018310547,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 53.8300018310547,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            }
+          ],
+          "far": [
+            {
+              "id": "cat-3562208YJ3936B_part2-0",
+              "mode": "Aerial",
+              "roof": null,
+              "eaves": null,
+              "top": 53.83000183105469,
+              "start": 38622,
+              "end": 38652,
+              "draw": 240873
+            },
+            {
+              "id": "cat-3562208YJ3936B_part1-0",
+              "mode": "Aerial",
+              "roof": null,
+              "eaves": null,
+              "top": 51.849998474121094,
+              "start": 38730,
+              "end": 38778,
+              "draw": 240873
+            }
+          ],
+          "returned": [
+            {
+              "y": 51.849998474121094,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 51.849998474121094,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 53.8300018310547,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 53.8300018310547,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "diana-B",
+          "ids": [
+            "cat-3562208YJ3936B_part1-0",
+            "cat-3562208YJ3936B_part2-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              3384,
+              107,
+              -960
+            ],
+            "target": [
+              3411,
+              59,
+              -989
+            ],
+            "yaw": -0.7496990507181244,
+            "pitch": -0.8807084427607567,
+            "fov": 42,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "y": 51.849998474121094,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 51.849998474121094,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 53.8300018310547,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 53.8300018310547,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            }
+          ],
+          "errors": []
+        }
+      ],
+      "2dSha256": "d28491f3579e5e15ae3022c4db57a03b663023443516358fc42ae09842e2b2ba",
+      "returnPixelDiff": 534
+    },
+    "sim-base": {
+      "ready": true,
+      "graphics": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 24
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 217,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 1
+          },
+          "patrimonio": "sin iniciar"
+        }
+      },
+      "poses": [
+        {
+          "label": "diana-A",
+          "ids": [
+            "cat-3562208YJ3936B_part1-0",
+            "cat-3562208YJ3936B_part2-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              3411.2,
+              115,
+              -988.7
+            ],
+            "target": [
+              3411,
+              59,
+              -989
+            ],
+            "yaw": 0.5880026035472178,
+            "pitch": -1.5643579313393678,
+            "fov": 46,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "y": 64.06050109863281,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 64.06050109863281,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 65.19999694824219,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 65.19999694824219,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            }
+          ],
+          "far": [
+            {
+              "id": "cat-3562208YJ3936B_part2-0",
+              "mode": "Aerial",
+              "roof": null,
+              "eaves": null,
+              "top": 65.375,
+              "start": 38622,
+              "end": 38652,
+              "draw": 240873
+            },
+            {
+              "id": "cat-3562208YJ3936B_part1-0",
+              "mode": "Aerial",
+              "roof": null,
+              "eaves": null,
+              "top": 64.07499694824219,
+              "start": 38730,
+              "end": 38778,
+              "draw": 240873
+            }
+          ],
+          "returned": [
+            {
+              "y": 64.06050109863281,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 64.06050109863281,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 65.19999694824219,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 65.19999694824219,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "diana-B",
+          "ids": [
+            "cat-3562208YJ3936B_part1-0",
+            "cat-3562208YJ3936B_part2-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              3384,
+              107,
+              -960
+            ],
+            "target": [
+              3411,
+              59,
+              -989
+            ],
+            "yaw": -0.7496990507181244,
+            "pitch": -0.8807084427607567,
+            "fov": 42,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "y": 64.06050109863281,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 64.06050109863281,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 65.19999694824219,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 65.19999694824219,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            }
+          ],
+          "errors": []
+        }
+      ],
+      "2dSha256": "8aa11ba0ffb10f83204522690962ae3385890f68faa62c669b368a17539456c1",
+      "returnPixelDiff": 534
+    },
+    "sim-candidate": {
+      "ready": true,
+      "graphics": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 24
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 138,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 1
+          },
+          "patrimonio": "sin iniciar"
+        }
+      },
+      "poses": [
+        {
+          "label": "diana-A",
+          "ids": [
+            "cat-3562208YJ3936B_part1-0",
+            "cat-3562208YJ3936B_part2-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              3411.2,
+              115,
+              -988.7
+            ],
+            "target": [
+              3411,
+              59,
+              -989
+            ],
+            "yaw": 0.5880026035472178,
+            "pitch": -1.5643579313393678,
+            "fov": 46,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "y": 51.849998474121094,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 51.849998474121094,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 53.8300018310547,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 53.8300018310547,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            }
+          ],
+          "far": [
+            {
+              "id": "cat-3562208YJ3936B_part2-0",
+              "mode": "Aerial",
+              "roof": null,
+              "eaves": null,
+              "top": 53.83000183105469,
+              "start": 38622,
+              "end": 38652,
+              "draw": 245349
+            },
+            {
+              "id": "cat-3562208YJ3936B_part1-0",
+              "mode": "Aerial",
+              "roof": null,
+              "eaves": null,
+              "top": 51.849998474121094,
+              "start": 38730,
+              "end": 38778,
+              "draw": 245349
+            }
+          ],
+          "returned": [
+            {
+              "y": 51.849998474121094,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 51.849998474121094,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 53.8300018310547,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 53.8300018310547,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "diana-B",
+          "ids": [
+            "cat-3562208YJ3936B_part1-0",
+            "cat-3562208YJ3936B_part2-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              3384,
+              107,
+              -960
+            ],
+            "target": [
+              3411,
+              59,
+              -989
+            ],
+            "yaw": -0.7496990507181244,
+            "pitch": -0.8807084427607567,
+            "fov": 42,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "y": 51.849998474121094,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 51.849998474121094,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 53.8300018310547,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            },
+            {
+              "y": 53.8300018310547,
+              "name": "Glorieta \u00b7 caserio \u00b7 roof"
+            }
+          ],
+          "errors": []
+        }
+      ],
+      "2dSha256": "8aa11ba0ffb10f83204522690962ae3385890f68faa62c669b368a17539456c1",
+      "returnPixelDiff": 534
+    }
+  },
+  "limits": "WebGL2 de software, sin validaci\u00f3n WebGPU/iPhone f\u00edsico. No se afirma igualdad p\u00edxel a p\u00edxel al regresar, s\u00f3lo exactitud de las cotas y continuidad de las dos representaciones."
+}

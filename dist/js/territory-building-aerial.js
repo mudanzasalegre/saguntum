@@ -1,3 +1,4 @@
+import {dianaPatioTop,isDianaPatioPart} from './sagunto-sector21-diana-patios.js';
 import {BON_SUCCES_ERMITA_PART,bonSuccesErmitaPlan} from './sagunto-sector21-ermita-bon-succes.js';
 import {palmeraRoof,palmeraTerrace} from './sagunto-sector21-palmera-roof.js';
 import {saguntoB4Exterior} from './sagunto-b4-exterior.js';
@@ -49,7 +50,8 @@ export async function aerialGeometry(response,heightAt,key){
       const x=(minX+maxX)/2,z=(minZ+maxZ)/2;
       const palmera=palmeraRoof(id,x,z,ground.at(-1)),terrace=palmeraTerrace(id,x,z,ground.at(-1));
       const octubrePlane=octubreRearAerialPlane(row,packageKey,sector,ground,outer);
-      const top=octubrePlane?.peak??arenal110AerialTop(row,arenal110)??libertadRearAerialTop(row,packageKey,sector,ground)??(row===obrero?obreroAerialTop(heightAt):palmera?.peak??terrace?.peak??stockTop);
+      const dianaRoof=isDianaPatioPart(id)&&facade===24&&usage===0?dianaPatioTop(id,'aerial',rings.map(r=>r.map(p=>[p.x,p.y])),height,undefined,ground.at(-1),stockTop,null,profile):null;
+      const top=dianaRoof??octubrePlane?.peak??arenal110AerialTop(row,arenal110)??libertadRearAerialTop(row,packageKey,sector,ground)??(row===obrero?obreroAerialTop(heightAt):palmera?.peak??terrace?.peak??stockTop);
       const shape=palmera?.profile??profile;
       const style=facade===undefined?null:buildingStyle({id,usage:uses[facade%8]},x,z,height,epochs[facade>>3]);
       wall.set(style?.finish||brick);roof.setHex(tint>=0?tint:usage===1?0xa6a9a2:[0xbda48f,0xbca998,0xb0a292,0xc0b4a0][shade]);

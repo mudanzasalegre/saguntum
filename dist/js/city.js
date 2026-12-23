@@ -25,6 +25,7 @@ import {SANTS_RING,createSantsRing,replacesSantsRing,santsApproachAsphalt} from 
 import {atlasToUtm,utmToAtlas} from './sagunto-urban-extension.js';
 import {SANT_RAMON_REAR_PART,santRamonRearRoof} from './sagunto-sector21-sant-ramon-roof.js';
 import {sector20VisualBuilding,createGiletFrontage} from './sagunto-sector20-continuidad.js';
+import {dianaPatioTop,isDianaPatioPart} from './sagunto-sector21-diana-patios.js';
 import {petresRoofHeight} from './sagunto-petres-roof-recess.js';
 import {createCristReiLinks,createPedresBlavesLower} from './sagunto-pedres-blaves.js';
 import {piVisualFootprint,creuPavement} from './sagunto-casas-del-pi.js';
@@ -359,12 +360,17 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     const facade=color(part?.style.finish||facadeColors[Math.floor(rand()*facadeColors.length)]),roof=color(b.roofColor||roofColors[Math.floor(rand()*roofColors.length)]);if(b.roofColor)sampledRoofs++;
     const roofRed=b.roofColor&&parseInt(b.roofColor.slice(1,3),16)>parseInt(b.roofColor.slice(3,5),16)*1.16;
     const gabled=documentedRoof===undefined&&!part&&!holes.length&&p.length===4&&surface<650&&surface>22&&b.roofShape!=='flat'&&(b.roofShape==='gabled'||(b.roofColor?roofRed:rand()>.24));
-    const textureFacade=!part&&!detailed(cx,cz)&&surface<3000&&h>=5&&!['industrial','warehouse','shed','garage','garages','ruins'].includes(b.kind);if(textureFacade)contextFacades++;
+    let textureFacade=!part&&!detailed(cx,cz)&&surface<3000&&h>=5&&!['industrial','warehouse','shed','garage','garages','ruins'].includes(b.kind);if(textureFacade)contextFacades++;
     const roofRise=gabled?Math.min(2.8,Math.min(Math.hypot(p[1].x-p[0].x,p[1].z-p[0].z),Math.hypot(p[2].x-p[1].x,p[2].z-p[1].z))*.2):0;
     const estimatedRoofY=base+Math.max(2.5,h-(hasRoofHeight?roofRise:0)),visibleGround=terrainHeightAt?p.map(v=>terrainHeightAt(v.x,v.z)):ground;
     const groundHigh=Math.max(...visibleGround),stockRoofY=Math.max(estimatedRoofY,groundHigh+.45);
     const palmera=part&&!data.title?palmeraRoof(b.id,(box.minX+box.maxX)*.5,(box.minZ+box.maxZ)*.5,groundHigh,ringProject):null;
-    const localRoof=!data.title?sangNovaRoof(b.id,(box.minX+box.maxX)*.5,(box.minZ+box.maxZ)*.5,groundHigh,ringProject):null;
+    const dianaRoof=!data.title&&isDianaPatioPart(b.id)&&!gabled&&b.parentId==='3562208YJ3936B'?
+      dianaPatioTop(b.id,'geo',[b.coordinates,...(b.holes||[])],h,b.levels,groundHigh,stockRoofY,
+        part?{id:b.id,mask:part.edges.join('/'),portal:part.portal,profile:part.profile,year:part.year}:null,part?.profile):null;
+    if(dianaRoof!==null&&textureFacade){textureFacade=false;contextFacades--;}
+    // The existing flat-cap emitter adds .08m; the measured value is the deck.
+    const localRoof=dianaRoof===null?(!data.title?sangNovaRoof(b.id,(box.minX+box.maxX)*.5,(box.minZ+box.maxZ)*.5,groundHigh,ringProject):null):dianaRoof-.08;
     const plane=data.title?null:b.id===SANT_RAMON_REAR_PART
       ?santRamonRearRoof(b.id,rings.map(r=>r.map(v=>[v.x,v.z])),groundHigh,atlasToUtm)
       :b.id===ESCOLA28_UPPER_PART?escola28Roof(b.id,rings.map(r=>r.map(v=>[v.x,v.z])),groundHigh,project):null;
@@ -486,7 +492,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       if(!libertad)faceQuad(marjalLot?marjalLot.walls:textureFacade?contextWallBuffer:wallBuffer,[a.x,bottomA,a.z],[c.x,bottomC,c.z],[c.x,topC,c.z],[a.x,topA,a.z],wallColor,textureFacade?[0,(bottomA-base)/12,l/12,(bottomC-base)/12,l/12,(topC-base)/12,0,(topA-base)/12]:[0,0,l/3,0,l/3,h/3,0,h/3]);
       if(drawnCrist||drawnGilet||drawnCasa)continue;
       // Small, deep window openings add scale without separate meshes.
-      if(detailed(cx,cz)&&surface<3000&&l>4&&l<90&&h>=5) {
+      if(dianaRoof===null&&detailed(cx,cz)&&surface<3000&&l>4&&l<90&&h>=5) {
         const count=Math.min(12,Math.floor(l/3.9)),floors=Math.min(5,Math.max(1,Math.floor(h/3)));
         const ringSign=(area(ring)>0?1:-1)*(ring===p?1:-1),dx=(c.x-a.x)/l,dz=(c.z-a.z)/l,nx=dz*ringSign,nz=-dx*ringSign;
         for(let n=0;n<count;n++)for(let f=0;f<floors;f++) {
