@@ -101,6 +101,7 @@ export function nearFacades(group){
     const key=[Math.floor(x/9),Math.floor(z/9),budget,range<70,viewBucket(view),[...live.keys()].join('/'),version,octubre60Fine,catorce59Fine,segorbe90Fine,arenal74Fine].join('|');
     if(key===lastKey)return;lastKey=key;count=0;limit=Math.min(max,[2500,6500,11520][budget]);
     const reach=[38,72,116][budget],rows=[];
+    let cavallers20Extra=null;
     for(const v of live.values())for(const r of v.rows){
       const [l,t,k,b]=r.bounds;
       if(k>=x-reach-8&&l<=x+reach+8&&b>=z-reach-8&&t<=z+reach+8)rows.push(r);
@@ -136,6 +137,11 @@ export function nearFacades(group){
         const segorbe86Balcony=!r.classic&&i===5&&bays===3&&
           r.id==='cat-8441822YJ3984A_part1-0'&&loop.length===7&&r.edgeKinds?.[i]==='fpf'&&
           a[0]===8334.6&&a[1]===1114.8&&b[0]===8341.5&&b[1]===1119.0;
+        // Cavallers 20: one first-floor span over the two documented lower bays.
+        // Keep the old ledge/projection template, and all joinery and upper bays.
+        const cavallers20Balcony=!r.classic&&i===14&&bays===2&&r.style===0&&
+          r.id==='cat-3359808YJ3935G_part4-0'&&loop.length===15&&r.edgeKinds?.[i]==='ff'&&
+          a[0]===3260.1&&a[1]===-705.9&&b[0]===3266&&b[1]===-706.1;
         // Only the colour of the existing first-floor slab on na Marcena 3.
         const casal3Slab=!r.classic&&i===4&&bays===5&&r.style===0&&r.storey===4&&r.year===1900&&
           r.id==='cat-3359403YJ3935G_part1-0'&&loop.length===7&&r.edgeKinds?.[i]==='ffpff'&&r.noPortalFrame?.[i]===2&&
@@ -230,33 +236,50 @@ export function nearFacades(group){
               }
               continue;
             }
-            const w=Math.min(bayWidth*.83,width+.30),depth=historic?.58:.83,h=historic?.83:.96;
+            const stockWidth=Math.min(bayWidth*.83,width+.30),depth=historic?.58:.83,h=historic?.83:.96;
             if(y-.065-localGround<2.35)continue;
             // Verify both outer corners as well as the bay centre on angled blocks.
-            if([-.5,0,.5].some(t=>occupied(px+tx*t*w+nx*depth,pz+tz*t*w+nz*depth)))continue;
+            if([-.5,0,.5].some(t=>occupied(px+tx*t*stockWidth+nx*depth,pz+tz*t*stockWidth+nz*depth)))continue;
             if(segorbe86Balcony&&(j!==1||level!==1))continue;
             // Arenal 85, narrow street-side stair tower: flat tall openings
             // are documented, not projecting balconies. The main facade stays.
             if(!r.classic&&i===0&&j===0&&bays===1&&loop.length===4&&floors===4&&kind==='f'&&
               r.id==='cat-8440207YJ3984A_part3-0'&&a[0]===8313.8&&a[1]===1150.4&&b[0]===8312.1&&b[1]===1149.4)continue;
-            at(px,y,pz,0,depth*.50,w,.13,depth,casal3Slab&&j===2&&level===1?casalBlue:stone);
+            // Only replace the east stock projection on the first floor. If
+            // the larger span is occupied or won't fit the detail budget, keep
+            // the stock balcony instead of showing an unfinished special.
+            const centerX=(a[0]+b[0])*.5,centerZ=(a[1]+b[1])*.5,span=length*.84;
+            const railBars=distance<34?(historic?9:7):4;
+            const joined=cavallers20Balcony&&j===1&&level===1&&count+5+railBars<=limit&&
+              [-.5,-.25,0,.25,.5].every(u=>[.12,depth*.5,depth].every(v=>
+                !occupied(centerX+tx*u*span+nx*v,centerZ+tz*u*span+nz*v)));
+            const cx=joined?centerX:px,cz=joined?centerZ:pz,w=joined?span:stockWidth;
+            at(cx,y,cz,0,depth*.50,w,.13,depth,casal3Slab&&j===2&&level===1?casalBlue:stone);
             const rim=depth-.045;
             if(!historic&&r.seed%3===1){
               const panel=r.style===2&&r.year>=1940&&r.year<1990?apron:concrete;
-              at(px,y+.33,pz,0,rim,w-.04,.57,.11,panel);
-              if(distance<25)at(px,y+.62,pz,0,rim,w+.01,.045,.15,stone);
+              at(cx,y+.33,cz,0,rim,w-.04,.57,.11,panel);
+              if(distance<25)at(cx,y+.62,cz,0,rim,w+.01,.045,.15,stone);
             }
-            at(px,y+.12,pz,0,rim,w-.09,.04,.045,rail);
-            at(px,y+h,pz,0,rim,w-.05,.055,.052,rail);
+            at(cx,y+.12,cz,0,rim,w-.09,.04,.045,rail);
+            at(cx,y+h,cz,0,rim,w-.05,.055,.052,rail);
             for(const side of [-1,1]){
-              at(px,y+h,pz,side*(w*.5-.06),depth*.49,.04,.052,depth-.06,rail);
+              at(cx,y+h,cz,side*(w*.5-.06),depth*.49,.04,.052,depth-.06,rail);
             }
-            const n=distance<34?(historic?9:7):4;
+            const n=railBars;
             for(let bar=0;bar<n;bar++){
               const offset=(w-.14)*(bar/(n-1)-.5);
               const baseRail=!historic&&r.seed%3===1?.6:.0;
-              at(px,y+(h+baseRail)*.51,pz,offset,rim,.027,h-baseRail-.05,.036,rail);
+              at(cx,y+(h+baseRail)*.51,cz,offset,rim,.027,h-baseRail-.05,.036,rail);
             }
+            // Keep the original instance count before other facades are processed.
+            // Interleave finer bars only after every ordinary part has had its slot.
+            if(joined)cavallers20Extra={count:n-1,emit:()=>{
+              for(let k=0;k<n-1;k++){
+                const u=(w-.14)*((k+.5)/(n-1)-.5);
+                at(cx,y+h*.51,cz,u,rim,.027,h-.05,.036,rail);
+              }
+            }};
             if(!historic&&distance<36&&(seed+j*7+level)%11===0){
               const top=r.floor+(level+.83)*r.storey,projection=.86;
               // The canopy pitches away from the wall, with a shallow hanging valance.
@@ -267,6 +290,7 @@ export function nearFacades(group){
         }
       }
     }
+    if(cavallers20Extra&&count+cavallers20Extra.count<=limit)cavallers20Extra.emit();
     parts.count=count;
     for(const attribute of [parts.instanceMatrix,parts.instanceColor,finishes]){
       if(!attribute||!count)continue;
