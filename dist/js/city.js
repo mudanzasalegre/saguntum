@@ -1,3 +1,4 @@
+import {FURS_PART,fursPlan} from './sagunto-sector21-furs-front-roof.js';
 import {BON_SUCCES_ERMITA_PART,bonSuccesErmitaPlan} from './sagunto-sector21-ermita-bon-succes.js';
 import {LIBERTAD68_PART,libertad68Bands} from './puerto-libertad-68.js';
 import {ramsRoofClassic} from './sagunto-sector21-rams-deck.js';
@@ -380,6 +381,20 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     const palosSection=!data.title&&part&&b.id===PALOS24_PART?palos24Roof(b.id,rings.map(r=>r.map(v=>[v.x,v.z])),groundHigh,stockRoofY,atlasToUtm,stockRoofY+.08):null;
     const measuredSection=palosSection||(!data.title&&part&&hasRomaRoofPart(b.id)?romaRoof(b.id,rings.map(r=>r.map(v=>[v.x,v.z])),groundHigh,stockRoofY,atlasToUtm):null);
     if(stockRoofY>estimatedRoofY+.001){terrainRoofCorrections++;maximumRoofCorrectionM=Math.max(maximumRoofCorrectionM,stockRoofY-estimatedRoofY);}
+    if(!data.title&&b.id===FURS_PART){
+      const worldRings=rings.map(r=>r.map(v=>{const q=atlasToUtm(v.x,v.z);return [q.x,q.z];}));
+      const furs=fursPlan({id:b.id,mode:'classic',raw:b,rings:worldRings,fabric:part,stockTop:stockRoofY,
+        groundAt:(x,z)=>{const a=ringProject(x,z);return (terrainHeightAt||heightAt)(a.x,a.z);},
+        sideTint:'#'+facade.getHexString(),roofTint:'#'+roof.getHexString()});
+      if(furs){
+        for(const piece of furs.faces){
+          const ps=piece.points.map(([x,y,z])=>{const q=ringProject(x,z);return [q.x,y,q.z];});
+          tri(piece.kind==='roof'?roofBuffer:sector21Fronts,ps[0],ps[1],ps[2],color(piece.tint));
+        }
+        buildingGrid.add(box,{p},7);buildingCount++;
+        continue;
+      }
+    }
     if(!data.title&&b.id===BON_SUCCES_ERMITA_PART){
       const ermita=bonSuccesErmitaPlan({id:b.id,rings:rings.map(r=>r.map(v=>[v.x,v.z])),
         mode:'classic',levels:b.levels,height:h,stockTop:stockRoofY,

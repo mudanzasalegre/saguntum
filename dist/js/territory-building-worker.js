@@ -1,6 +1,7 @@
 import {llombart45Local} from './puerto-llombart45-roof.js';
 import {cendoya154LocalTop} from './puerto-cendoya154-roof.js';
 import {pabloInteriorTop} from './puerto-pablo-interior-roof.js';
+import {FURS_PART,fursPlan,fursHeight} from './sagunto-sector21-furs-front-roof.js';
 import {dianaPatioTop,isDianaPatioPart} from './sagunto-sector21-diana-patios.js';
 import {estellesLocalRoof} from './puerto-estelles-roofs.js';
 import {ramsRoofTile} from './sagunto-sector21-rams-deck.js';
@@ -207,6 +208,30 @@ function build(buildings,overview,profiles,fine=false){
       (points,ys,surface,c,family)=>face(points,ys.map(y=>y+flatTop-roof),surface,c,family):
       obreroTop===null&&!arenalMass&&!octubrePlane?face:(points,ys,surface,c,family)=>
       face(points,octubrePlane?points.map(octubrePlane.at):ys.map(()=>arenalMass?.deck??obreroTop),surface,c,family);
+    // Plaça dels Furs: coherent measured gable and observed three-level front.
+    // The exact guard excludes every other family and keeps all source rings.
+    if(!overview&&b.id===FURS_PART){
+      const furs=fursPlan({id:b.id,mode:'tile',raw:b,rings,fabric,stockTop:stockRoof,groundAt:heightAt,
+        sideTint:'#'+wall.getHexString(),roofTint:'#'+lid.getHexString()});
+      if(furs){
+        for(const piece of furs.faces){
+          const ps=piece.points,[A,B,C]=ps,c=new Color(piece.tint),first=positions.length/3,roofPiece=piece.kind==='roof';
+          const a=B.map((v,i)=>v-A[i]),d=C.map((v,i)=>v-A[i]),nx=a[1]*d[2]-a[2]*d[1],ny=a[2]*d[0]-a[0]*d[2],nz=a[0]*d[1]-a[1]*d[0];
+          const horizontal=Math.abs(ny)>.6*Math.hypot(nx,ny,nz),alongX=Math.abs(nz)>=Math.abs(nx);
+          for(const [X,Y,Z] of ps){
+            const u=horizontal?X-x:alongX?X-x:Z-z,v=horizontal?Z-z:Y-floor;
+            vertex(X,Y,Z,0,0,u,v,c,roofPiece?5:0,roofPiece?-2:-4,style.seed);
+          }
+          indices.push(first,first+1,first+2);
+        }
+        openings+=4;
+        rows.push({id:b.id,rings,usage:b.usage,year:fabric?.[4],floor,roof:furs.apex,eaves:furs.eave,
+          style:1,storey:furs.story,spacing:style.spacing,seed:style.seed,
+          outerEdges:outer.map(()=>false),edgeKinds:outer.map(()=> 's'),outerHeights:outer.map(fursHeight),outerGround:outer.map(p=>heightAt(...p)),
+          bounds:[minX,minZ,maxX,maxZ],x,z,start:begin,end:indices.length,sector:b.sector});
+        continue;
+      }
+    }
     if(!overview&&b.id===BON_SUCCES_ERMITA_PART){
       const ermita=bonSuccesErmitaPlan({id:b.id,rings,levels:b.levels,height,stockTop:stockRoof,heightAt});
       if(ermita){

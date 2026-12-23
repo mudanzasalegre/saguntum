@@ -1,6 +1,7 @@
 import {withLlombart45Aerial} from './puerto-llombart45-roof.js';
 import {withCendoya154Aerial} from './puerto-cendoya154-roof.js';
 import {withPabloInteriorAerial} from './puerto-pablo-interior-roof.js';
+import {FURS_PART,fursPlan} from './sagunto-sector21-furs-front-roof.js';
 import {dianaPatioTop,isDianaPatioPart} from './sagunto-sector21-diana-patios.js';
 import {withEstellesAerial} from './puerto-estelles-roofs.js';
 import {ramsRoofAerial} from './sagunto-sector21-rams-deck.js';
@@ -79,6 +80,23 @@ export async function aerialGeometry(response,heightAt,key){
       const platform=saguntoB4Exterior(id);
       if(platform){wall.set(platform.wall);roof.set(platform.roof);}
       const base=g.position.length/3,begin=g.index.length;
+      if(id===FURS_PART&&packageKey==='aerial-sagunto'&&sector==='6_-2'){
+        const furs=fursPlan({id,mode:'aerial',raw:row,rings:rings.map(r=>r.map(v=>[v.x,v.y])),stockTop,heightAt,
+          groundAt:heightAt,sideTint:'#'+wall.getHexString(),roofTint:'#'+roof.getHexString()});
+        if(furs){
+          for(const piece of furs.faces){
+            const ps=piece.points,c=new Color(piece.tint),[a,b,d]=ps;
+            const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=d[0]-a[0],vy=d[1]-a[1],vz=d[2]-a[2];
+            const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+            const len=Math.hypot(nx,ny,nz),start=g.position.length/3;
+            if(len<1e-8)continue;
+            for(const [x,y,z] of ps)vertex(x,y,z,nx/len,ny/len,nz/len,c);
+            g.index.push(start,start+1,start+2);
+          }
+          g.rows.push({id,sector,x,z,start:begin,end:g.index.length});
+          continue;
+        }
+      }
       if(id===BON_SUCCES_ERMITA_PART){
         const ermita=bonSuccesErmitaPlan({id,mode:'aerial',rings:rings.map(r=>r.map(v=>[v.x,v.y])),
           height,stockTop,heightAt});
