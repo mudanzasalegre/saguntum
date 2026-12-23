@@ -95,10 +95,10 @@ export function nearFacades(group){
     frame.scale.set(w,h,d);frame.updateMatrix();
     finishes.setX(count,finishCode.get(color));parts.setMatrixAt(count,frame.matrix);parts.setColorAt(count++,color);
   }
-  return function update(x,z,range,budget,live,visible,version,view=null,octubre60Fine=false,catorce59Fine=false,segorbe90Fine=false,arenal74Fine=false,segorbe96Fine=false){
+  return function update(x,z,range,budget,live,visible,version,view=null,octubre60Fine=false,catorce59Fine=false,segorbe90Fine=false,arenal74Fine=false,segorbe96Fine=false,cendoya160Fine=false){
     parts.visible=range<200;
     if(!parts.visible)return;
-    const key=[Math.floor(x/9),Math.floor(z/9),budget,range<70,viewBucket(view),[...live.keys()].join('/'),version,octubre60Fine,catorce59Fine,segorbe90Fine,arenal74Fine,segorbe96Fine].join('|');
+    const key=[Math.floor(x/9),Math.floor(z/9),budget,range<70,viewBucket(view),[...live.keys()].join('/'),version,octubre60Fine,catorce59Fine,segorbe90Fine,arenal74Fine,segorbe96Fine,cendoya160Fine].join('|');
     if(key===lastKey)return;lastKey=key;count=0;limit=Math.min(max,[2500,6500,11520][budget]);
     const reach=[38,72,116][budget],rows=[];
     let cavallers20Extra=null;
@@ -176,7 +176,10 @@ export function nearFacades(group){
           const segorbe96Door=segorbe96Fine&&!r.classic&&i===2&&j===1&&bays===2&&
             r.id==='cat-8441827YJ3984A_part1-0'&&loop.length===4&&r.edgeKinds?.[i]==='fp'&&
             a[0]===8307.3&&a[1]===1098.3&&b[0]===8312.1&&b[1]===1101.2;
-          if(kind==='p'&&distance<30&&r.style!==3&&r.noPortalFrame?.[i]!==j&&!octoberShop&&!catorce59Door&&!segorbe90Door&&!arenal74Door&&!segorbe96Door){
+          const cendoya160Door=cendoya160Fine&&!r.classic&&i===4&&j===1&&bays===2&&
+            r.id==='cat-8340726YJ3984A_part1-0'&&loop.length===6&&r.edgeKinds?.[i]==='fp'&&
+            a[0]===8245.4&&a[1]===1188.9&&b[0]===8252.3&&b[1]===1193.5;
+          if(kind==='p'&&distance<30&&r.style!==3&&r.noPortalFrame?.[i]!==j&&!octoberShop&&!catorce59Door&&!segorbe90Door&&!arenal74Door&&!segorbe96Door&&!cendoya160Door){
             const [l,u,s,b]=openingBounds(r.style,2),span=r.floor+r.storey-localGround,groundSill=localGround+s*span;
             const width=(u-l)*bayWidth,top=localGround+b*span;
             if(span>1.55&&top<topAtBay-.1){
