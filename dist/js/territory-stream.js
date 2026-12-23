@@ -88,7 +88,7 @@ export function createBuildings({scene,world,grids,heritage,photography}) {
     group.remove(v.mesh);v.mesh.geometry.dispose();shadowRevision++;
   },2);
   let maskStamp=0,detailRevision=0,detailIds=new Set(),active=new Set(),desired=new Map(),busy=false,incoming=null;
-  let octubre60Fine=false,catorce59Fine=false;
+  let octubre60Fine=false,catorce59Fine=false,segorbe90Fine=false;
   let cacheBytes=0,byteLimit=9*1048576,sourceKey='',hits=0,builds=0,evictions=0,refused=0,peakBytes=0;
   let preparedAhead=null,aheadBuilds=0,aheadHits=0;
   const cache=new Map(),retryDetail=new Map();
@@ -117,7 +117,7 @@ export function createBuildings({scene,world,grids,heritage,photography}) {
   }
   function publishDetails(){
     const ids=new Set(),next=new Set();
-    octubre60Fine=false;catorce59Fine=false;
+    octubre60Fine=false;catorce59Fine=false;segorbe90Fine=false;
     for(const [key,g] of desired){
       const item=cache.get(key);
       if(!item||!stream.live.has(g.sector))continue;
@@ -129,6 +129,8 @@ export function createBuildings({scene,world,grids,heritage,photography}) {
            !heritage.isReplaced(r.id,r.x,r.z,r.rings))octubre60Fine=true;
         if(r.id==='cat-8541306YJ3984B_part2-0'&&r.noPortalFrame?.[3]===1&&
            !heritage.isReplaced(r.id,r.x,r.z,r.rings))catorce59Fine=true;
+        if(r.id==='cat-8441824YJ3984A_part1-0'&&r.noPortalFrame?.[1]===1&&
+           !heritage.isReplaced(r.id,r.x,r.z,r.rings))segorbe90Fine=true;
       }
     }
     for(const [key,item] of cache){
@@ -259,7 +261,7 @@ export function createBuildings({scene,world,grids,heritage,photography}) {
       for(const v of overview)mask(v,true);
       for(const v of stream.live.values()){mask(v);if(!v.mesh.visible){v.mesh.visible=true;shadowRevision++;}}
       facades(x,z,alt,budget,stream.live,
-        r=>!hasMarjalOasiRender(r)&&!heritage.isReplaced(r.id,r.x,r.z,r.rings),maskStamp,view,octubre60Fine,catorce59Fine);
+        r=>!hasMarjalOasiRender(r)&&!heritage.isReplaced(r.id,r.x,r.z,r.rings),maskStamp,view,octubre60Fine,catorce59Fine,segorbe90Fine);
     },
     safeToWalk(x,z,radius=.32){
       return !nearCell(sectorGrid,x,z,radius,sector=>{
