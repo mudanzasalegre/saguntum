@@ -95,10 +95,10 @@ export function nearFacades(group){
     frame.scale.set(w,h,d);frame.updateMatrix();
     finishes.setX(count,finishCode.get(color));parts.setMatrixAt(count,frame.matrix);parts.setColorAt(count++,color);
   }
-  return function update(x,z,range,budget,live,visible,version,view=null,octubre60Fine=false,catorce59Fine=false,segorbe90Fine=false){
+  return function update(x,z,range,budget,live,visible,version,view=null,octubre60Fine=false,catorce59Fine=false,segorbe90Fine=false,arenal74Fine=false){
     parts.visible=range<200;
     if(!parts.visible)return;
-    const key=[Math.floor(x/9),Math.floor(z/9),budget,range<70,viewBucket(view),[...live.keys()].join('/'),version,octubre60Fine,catorce59Fine,segorbe90Fine].join('|');
+    const key=[Math.floor(x/9),Math.floor(z/9),budget,range<70,viewBucket(view),[...live.keys()].join('/'),version,octubre60Fine,catorce59Fine,segorbe90Fine,arenal74Fine].join('|');
     if(key===lastKey)return;lastKey=key;count=0;limit=Math.min(max,[2500,6500,11520][budget]);
     const reach=[38,72,116][budget],rows=[];
     for(const v of live.values())for(const r of v.rows){
@@ -164,7 +164,10 @@ export function nearFacades(group){
           const segorbe90Door=segorbe90Fine&&!r.classic&&i===1&&j===1&&bays===2&&
             r.id==='cat-8441824YJ3984A_part1-0'&&loop.length===4&&r.edgeKinds?.[i]==='fp'&&
             a[0]===8321.7&&a[1]===1107.5&&b[0]===8327.4&&b[1]===1110.9;
-          if(kind==='p'&&distance<30&&r.style!==3&&r.noPortalFrame?.[i]!==j&&!octoberShop&&!catorce59Door&&!segorbe90Door){
+          const arenal74Door=arenal74Fine&&!r.classic&&i===4&&j===1&&bays===2&&
+            r.id==='cat-8440427YJ3984A_part2-0'&&loop.length===6&&r.edgeKinds?.[i]==='fp'&&
+            a[0]===8288.6&&a[1]===1126.9&&b[0]===8293.8&&b[1]===1130;
+          if(kind==='p'&&distance<30&&r.style!==3&&r.noPortalFrame?.[i]!==j&&!octoberShop&&!catorce59Door&&!segorbe90Door&&!arenal74Door){
             const [l,u,s,b]=openingBounds(r.style,2),span=r.floor+r.storey-localGround,groundSill=localGround+s*span;
             const width=(u-l)*bayWidth,top=localGround+b*span;
             if(span>1.55&&top<topAtBay-.1){

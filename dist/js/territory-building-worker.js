@@ -464,6 +464,15 @@ function build(buildings,overview,profiles,fine=false){
           !observedProfile&&!pitched&&!cover.cuts&&modes==='fp'&&bays===2&&entrance===1&&
           Math.abs(y1-y0)<.24&&floor+style.storey-Math.max(y0,y1)-1.2>2.65;
 
+        // Concepción Arenal 74: narrow closed leaf NW, broad opaque closure SE.
+        // Match only the exact P2 facade in Fine; stock upper and exterior remain.
+        const arenal74=fine&&!overview&&ri===0&&i===4&&
+          b.id==='cat-8440427YJ3984A_part2-0'&&height===8.4&&b.levels===1&&style.family===1&&storeys===3&&
+          rings.length===1&&outer.length===6&&a[0]===8288.6&&a[1]===1126.9&&c[0]===8293.8&&c[1]===1130.0&&
+          fabric?.[1]==='s/s/s/s/f/s'&&fabric?.[2]?.[0]===4&&fabric[2][1]===.625&&fabric[4]===1940&&
+          !observedProfile&&!pitched&&!cover.cuts&&modes==='fp'&&bays===2&&entrance===1&&
+          y0-y1>.26&&y0-y1<.38&&floor+style.storey-Math.max(y0,y1)-1.2>2.65;
+
         // Catorce de Abril 53: a closed roller and the narrow closed side door.
         // Documented order, conservative visual proportions; no passage or survey.
         const closed53=!overview&&ri===0&&i===7&&b.id==='cat-8541309YJ3984B_part1-0'&&
@@ -1116,14 +1125,16 @@ function build(buildings,overview,profiles,fine=false){
             if(shop)noPortalFrame={ [i]:entrance };
             return true;
           }:null;
-          const fittedGround=(catorce59||segorbe90)?({baseL,baseR,head,depth})=>{
+          const fittedGround=(catorce59||segorbe90||arenal74)?({baseL,baseR,head,depth})=>{
             // Interpret the three documented roles without surveying widths.
             // Partition the real frontage and three opaque recess backs.
             const first=lo===0,grade=t=>y0+1.2+(y1-y0)*t;
             // Sogorb NO→SE: door, barred window, door, barred window.
-            const closures=segorbe90?(first?[[.074,.211,'door'],[.323,.451,'window']]:
-              [[.565,.702,'door'],[.814,.942,'window']]):
-              first?[[.092,.442,'roller']]:[[.512,.655,'door'],[.76,.91,'window']];
+            // Arenal keeps two sealed fittings; do not infer a separate upper light.
+            const closures=arenal74?(first?[[.104,.255,'door']]:[[.51,.949,'panel']]):
+              segorbe90?(first?[[.074,.211,'door'],[.323,.451,'window']]:
+                [[.565,.702,'door'],[.814,.942,'window']]):
+                first?[[.092,.442,'roller']]:[[.512,.655,'door'],[.76,.91,'window']];
             const plinth=new Color(segorbe90?'#a29a8c':'#80786d'),reveal=wall.clone().multiplyScalar(.77);
             const emit=(pts,col=wall,turn=0,paint=-1,mat=surface,shutter=false)=>{
               if(pts.length<3)return;
@@ -1150,6 +1161,8 @@ function build(buildings,overview,profiles,fine=false){
             const stone=([t,Y])=>Y-grade(t)-(segorbe90?.55:.48);
             const masonry=(p,keepPlinth)=>{
               if(!keepPlinth){emit(p);return;}
+              // Existing opaque masonry class preserves the stock plinth wash.
+              if(arenal74){emit(p,wall,0,-5);return;}
               const clip=lower=>p.flatMap((A,k)=>{
                 const B=p[(k+1)%p.length],da=stone(A),db=stone(B),out=(lower?da<=0:da>=0)?[A]:[];
                 if((da<0&&db>0)||(da>0&&db<0)){const f=da/(da-db);out.push([A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f]);}
@@ -1165,8 +1178,9 @@ function build(buildings,overview,profiles,fine=false){
               const glass=role==='window',roller=role==='roller',g=grade((l+r)*.5);
               const sill=g+(glass?.73:.085),h=Math.min(head-.035,g+(roller?2.12:glass?1.92:2.08));
               const back=(glass||roller) ? .17 : depth,trim=.037/len,L=l+trim,R=r-trim;
-              const border=new Color(segorbe90?(glass?'#6c685b':'#665b4c'):glass?'#827c71':roller?'#8a8477':'#795e4b');
-              const leaf=new Color(segorbe90?(glass?'#858178':'#7c6d59'):glass?'#77766d':roller?'#8d8276':'#9a7359');
+              const panel=role==='panel';
+              const border=new Color(arenal74?(panel?'#596873':'#a2a19a'):segorbe90?(glass?'#6c685b':'#665b4c'):glass?'#827c71':roller?'#8a8477':'#795e4b');
+              const leaf=new Color(arenal74?(panel?'#86939b':'#c3c4bb'):segorbe90?(glass?'#858178':'#7c6d59'):glass?'#77766d':roller?'#8d8276':'#9a7359');
               pier(stop,l);
               masonry([[l,base(l)],[r,base(r)],[r,sill],[l,sill]],glass);
               emit([[l,h],[r,h],[r,head],[l,head]]);
@@ -1174,12 +1188,17 @@ function build(buildings,overview,profiles,fine=false){
               emit([[r,sill,back],[r,sill],[r,h],[r,h,back]],reveal,1,-4);
               emit([[l,h],[l,h,back],[r,h,back],[r,h]],reveal,2,-4);
               emit([[l,sill],[r,sill],[r,sill,back],[l,sill,back]],reveal,2,-4);
-              const frame=(u,v,s,t)=>rect(u,v,s,t,back,border,0,segorbe90?-6:-4,segorbe90?8:surface);
+              const frame=(u,v,s,t)=>rect(u,v,s,t,back,border,0,(segorbe90||arenal74)?-6:-4,(segorbe90||arenal74)?8:surface);
               frame(l,L,sill,h);frame(R,r,sill,h);
               frame(L,R,sill,sill+.04);frame(L,R,h-.04,h);
               if(roller)rect(L,R,sill+.04,h-.04,back,leaf,0,7,2,true);
               // Solid fitted closure: no scanned brick/plaster, no optical pane.
-              else rect(L,R,sill+.04,h-.04,back,leaf,0,-6,8);
+              else if(panel){
+                const mid=(L+R)*.5,half=.008/len;
+                rect(L,mid-half,sill+.04,h-.04,back,leaf,0,-6,8);
+                rect(mid-half,mid+half,sill+.04,h-.04,back,border,0,-6,8);
+                rect(mid+half,R,sill+.04,h-.04,back,leaf,0,-6,8);
+              }else rect(L,R,sill+.04,h-.04,back,leaf,0,-6,8);
               if(glass){
                 // Abstract the observed bars, not their measured count.
                 const bar=new Color('#423d35'),half=.014/len;
@@ -1200,7 +1219,7 @@ function build(buildings,overview,profiles,fine=false){
             if(!first)noPortalFrame={ [i]:entrance };
             return true;
           }:null;
-          const octubreQuad=(octubre60||catorce59||segorbe90)?(corners,reveal)=>{
+          const octubreQuad=(octubre60||catorce59||segorbe90||arenal74)?(corners,reveal)=>{
             const [A,B,C,D]=corners;
             if(!octubreWall||reveal||corners.some(v=>v.length!==2)||
               A[0]!==lo||B[0]!==hi||C[0]!==hi||D[0]!==lo||
