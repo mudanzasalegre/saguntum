@@ -1,4 +1,8 @@
 import {dianaPatioTop,isDianaPatioPart} from './sagunto-sector21-diana-patios.js';
+import {withEstellesAerial} from './puerto-estelles-roofs.js';
+import {withSegorbe75Aerial} from './puerto-segorbe75-roofs.js';
+import {withCatorce45Aerial} from './puerto-catorce45-roof.js';
+import {pablo47Aerial} from './puerto-pablo47-roof.js';
 import {BON_SUCCES_ERMITA_PART,bonSuccesErmitaPlan} from './sagunto-sector21-ermita-bon-succes.js';
 import {palmeraRoof,palmeraTerrace} from './sagunto-sector21-palmera-roof.js';
 import {saguntoB4Exterior} from './sagunto-b4-exterior.js';
@@ -23,6 +27,10 @@ export async function aerialGeometry(response,heightAt,key){
   const inflated=response.body.pipeThrough(new DecompressionStream('gzip'));
   const parcels=await new Response(inflated).json(),groups=new Map();
   const obrero=withObreroSkyline(parcels,key),arenal110=withArenal110Aerial(parcels,key),packageKey=key;
+  const estelles=withEstellesAerial(parcels,key,heightAt);
+  const segorbe75=withSegorbe75Aerial(parcels,key,heightAt);
+  const catorce=withCatorce45Aerial(parcels,key,heightAt);
+  const pablo47=pablo47Aerial(parcels,key,heightAt);
   const wall=new Color(),roof=new Color();
   for(const [sector,records] of Object.entries(parcels)){
     const [sx,sz]=sector.split('_').map(Number);
@@ -50,8 +58,9 @@ export async function aerialGeometry(response,heightAt,key){
       const x=(minX+maxX)/2,z=(minZ+maxZ)/2;
       const palmera=palmeraRoof(id,x,z,ground.at(-1)),terrace=palmeraTerrace(id,x,z,ground.at(-1));
       const octubrePlane=octubreRearAerialPlane(row,packageKey,sector,ground,outer);
+      const estellesTop=estelles?.get(row),measured=segorbe75?.get(row)??pablo47?.get(row),catorceRoof=catorce?.get(row);
       const dianaRoof=isDianaPatioPart(id)&&facade===24&&usage===0?dianaPatioTop(id,'aerial',rings.map(r=>r.map(p=>[p.x,p.y])),height,undefined,ground.at(-1),stockTop,null,profile):null;
-      const top=dianaRoof??octubrePlane?.peak??arenal110AerialTop(row,arenal110)??libertadRearAerialTop(row,packageKey,sector,ground)??(row===obrero?obreroAerialTop(heightAt):palmera?.peak??terrace?.peak??stockTop);
+      const top=dianaRoof??octubrePlane?.peak??arenal110AerialTop(row,arenal110)??libertadRearAerialTop(row,packageKey,sector,ground)??estellesTop??measured?.top??catorceRoof?.peak??(row===obrero?obreroAerialTop(heightAt):palmera?.peak??terrace?.peak??stockTop);
       const shape=palmera?.profile??profile;
       const style=facade===undefined?null:buildingStyle({id,usage:uses[facade%8]},x,z,height,epochs[facade>>3]);
       wall.set(style?.finish||brick);roof.setHex(tint>=0?tint:usage===1?0xa6a9a2:[0xbda48f,0xbca998,0xb0a292,0xc0b4a0][shade]);
@@ -76,11 +85,11 @@ export async function aerialGeometry(response,heightAt,key){
         }
       }
       let cover;
-      if((shape||terrace||octubrePlane)&&documentedRoof===undefined){
+      if((shape||terrace||octubrePlane||estellesTop!==undefined||measured||catorceRoof)&&documentedRoof===undefined){
         // Use the same LiDAR fit, clipping and courtyard tessellation as the
         // close LOD. Store one normal per plane, including opposite slopes.
         const polygon=rings.map(r=>r.map(p=>[p.x,p.y]));
-        cover=roofFabric({rings:polygon,profile:shape,roof:top,height,groundHigh:ground.at(-1),style:style??{family:0},lid:roof,x,z,terrace,absolutePlane:octubrePlane?.at,
+        cover=roofFabric({rings:polygon,profile:shape,roof:top,height,groundHigh:ground.at(-1),style:style??{family:0},lid:roof,x,z,terrace,section:measured?.section,absolutePlane:octubrePlane?.at??catorceRoof?.at,
           face(points,heights,surface){
             const first=g.position.length/3,ax=points[0][0],az=points[0][1],ay=heights[0];
             const bx=points[1][0]-ax,bz=points[1][1]-az,by=heights[1]-ay;
@@ -110,6 +119,14 @@ export async function aerialGeometry(response,heightAt,key){
             if(sign>0)g.index.push(k,k+2,k+1,k,k+3,k+2);else g.index.push(k,k+1,k+2,k,k+2,k+3);
           };
           const ya=heightAt(a.x,a.y)-1.2,yb=heightAt(b.x,b.y)-1.2;
+          if(measured?.section&&cover?.cuts){
+            const points=[0,...cover.cuts([a.x,a.y],[b.x,b.y]),1];
+            for(let j=1;j<points.length;j++){
+              const lo=points[j-1],hi=points[j];
+              wallSegment(a.clone().lerp(b,lo),a.clone().lerp(b,hi),ya+(yb-ya)*lo,ya+(yb-ya)*hi);
+            }
+            continue;
+          }
           if(cover?.crest){
             const da=cover.crest([a.x,a.y]),db=cover.crest([b.x,b.y]);
             if(da*db<0){
