@@ -122,7 +122,13 @@ function build(buildings,overview,profiles,fine=false){
     }
     const wallHeight=eaves-floor,storeys=Math.max(1,Math.round(wallHeight/style.storey));
     style.storey=wallHeight/storeys;
-    const lowFront=!overview&&b.id==='cat-8541311YJ3984B_part1-0'&&height===6&&b.levels===1&&
+    // Montesa meets Hospital at this blind upper return; preserve the lower
+    // openings and use the existing one-level facade/LOD path, not a new mask.
+    const montesaBlank=!overview&&b.id==='cat-3359408YJ3935G_part3-0'&&height===7&&b.levels===2&&
+      rings.length===1&&outer.length===13&&outer[4][0]===3241.8&&outer[4][1]===-768.8&&
+      outer[5][0]===3243.9&&outer[5][1]===-767.9&&outer[6][0]===3247&&outer[6][1]===-775.3&&
+      storeys===2&&fronts?.[5]==='f'&&fabric?.[2]?.[0]===5&&fabric[2][1]===.5&&!observedProfile&&!pitched;
+    const lowFront=montesaBlank?5:!overview&&b.id==='cat-8541311YJ3984B_part1-0'&&height===6&&b.levels===1&&
       rings.length===1&&outer.length===12&&outer[6][0]===8436.9&&outer[6][1]===1026.4&&
       outer[7][0]===8430.2&&outer[7][1]===1022.3&&storeys===2&&fronts?.[6]==='f'&&
       fabric?.[2]?.[0]===6&&fabric[2][1]===.625&&!observedProfile&&!pitched?6:null;
