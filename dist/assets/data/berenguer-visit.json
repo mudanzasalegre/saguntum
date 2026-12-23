@@ -21,7 +21,7 @@
     "El antiguo aljibe se explica como posible micvé. El volumen de la sección es una aproximación didáctica y no una reconstrucción certificada del baño o de su instalación hidráulica.",
     "La portada, los patios y la plaza se contrastan con fotografías institucionales y planos de SKRQ. No se ha localizado un levantamiento público completo, acotado y actualizado de los interiores.",
     "OSM, Catastro, MDT05, MDSnE y PNOA registran la posición general, las huellas y el relieve; cornisas, huecos, vegetación y peldaños incorporan interpretación.",
-    "El anexo se referencia a la primera fase publicada en agosto de 2025. El expediente municipal de junio de 2026 no acredita que la segunda fase esté terminada.",
+    "El anexo se referencia a la primera fase publicada en agosto de 2025. La fotografía municipal muestra el frente norte conservado, con huecos en tres niveles; su altura y dimensiones se aproximan con cautela a partir de la documentación histórica, sin levantar de nuevo la cubierta. El expediente municipal de junio de 2026 no acredita que la segunda fase esté terminada.",
     "Las paradas son puntos de lectura virtual. No constituyen una guía de accesibilidad física ni confirman horarios o apertura de espacios.",
     "Las fotografías y pinturas se utilizan como referencias de investigación. No se incorporan galerías históricas ni imágenes ajenas como texturas.",
     "La visita específica conserva la identidad general del atlas y sus enlaces a Sagunto y Puerto de Sagunto."
@@ -1344,7 +1344,7 @@
         }
       ],
       "lookFor": "Distingue este volumen de la casa visitable y busca la relación entre parcelas contiguas.",
-      "modelNote": "El estado material se limita a evidencias publicadas: no se dibuja como acabado un proyecto aún no acreditado.",
+      "modelNote": "La fotografía municipal de 4 de agosto de 2025 muestra el frente norte conservado con huecos en tres niveles. La altura del muro y las proporciones de los huecos son interpretativas, no una sección medida tras las obras. La puerta se mantiene cerrada en la maqueta, sin afirmar acceso público, y no se reconstruye la cubierta ni la segunda fase.",
       "sourceIds": [
         "bg-anexo2025",
         "bg-jgl2026",
@@ -1370,6 +1370,11 @@
             "label": "Ver el reportaje municipal de la primera fase del anexo",
             "url": "https://aytosagunto.es/es/actualidad/2025-08-04-concluye-la-primera-fase-de-las-obras-en-el-inmueble-anexo-a-la-casa-dels-berenguer/",
             "note": "Ayuntamiento de Sagunto, 4 de agosto de 2025. Fotos de la intervención en la plaza dels Berenguer 5; no certifican la segunda fase ni un acceso público."
+          },
+          {
+            "label": "Ver la fachada norte conservada en la primera fase",
+            "url": "https://aytosagunto.es/media/f03p2iwt/img_7475_c.jpg",
+            "note": "Ayuntamiento de Sagunto, publicada el 4 de agosto de 2025. Muestra el paño exterior retenido y sus tres niveles de huecos; no ofrece cotas de replanteo ni acredita acceso público."
           },
           {
             "label": "Ver un arco del anexo durante la primera fase",
