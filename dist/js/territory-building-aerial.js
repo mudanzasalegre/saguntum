@@ -6,6 +6,9 @@ import {Color,ShapeUtils,Vector2} from '../assets/vendor/three.core.js';
 import {roofFabric} from './territory-building-roof.js';
 import {buildingStyle} from './territory-building-style.js';
 import {withObreroSkyline,obreroAerialTop} from './puerto-jesus-obrero-tower.js';
+import {withArenal110Aerial,arenal110AerialTop} from './puerto-arenal-110-mass.js';
+import {libertadRearAerialTop} from './puerto-libertad-rear-mass.js';
+import {octubreRearAerialPlane} from './puerto-octubre-rear-plane.js';
 
 const uses=['residential','industrial','agriculture','detached','retail','office','publicServices'];
 // Representatives of the intervals tested by buildingStyle. They select a
@@ -18,7 +21,7 @@ const epochs=[null,1930,1945,1970,1995,2005];
 export async function aerialGeometry(response,heightAt,key){
   const inflated=response.body.pipeThrough(new DecompressionStream('gzip'));
   const parcels=await new Response(inflated).json(),groups=new Map();
-  const obrero=withObreroSkyline(parcels,key);
+  const obrero=withObreroSkyline(parcels,key),arenal110=withArenal110Aerial(parcels,key),packageKey=key;
   const wall=new Color(),roof=new Color();
   for(const [sector,records] of Object.entries(parcels)){
     const [sx,sz]=sector.split('_').map(Number);
@@ -45,7 +48,8 @@ export async function aerialGeometry(response,heightAt,key){
       const minZ=Math.min(...outer.map(p=>p.y)),maxZ=Math.max(...outer.map(p=>p.y));
       const x=(minX+maxX)/2,z=(minZ+maxZ)/2;
       const palmera=palmeraRoof(id,x,z,ground.at(-1)),terrace=palmeraTerrace(id,x,z,ground.at(-1));
-      const top=row===obrero?obreroAerialTop(heightAt):palmera?.peak??terrace?.peak??stockTop;
+      const octubrePlane=octubreRearAerialPlane(row,packageKey,sector,ground,outer);
+      const top=octubrePlane?.peak??arenal110AerialTop(row,arenal110)??libertadRearAerialTop(row,packageKey,sector,ground)??(row===obrero?obreroAerialTop(heightAt):palmera?.peak??terrace?.peak??stockTop);
       const shape=palmera?.profile??profile;
       const style=facade===undefined?null:buildingStyle({id,usage:uses[facade%8]},x,z,height,epochs[facade>>3]);
       wall.set(style?.finish||brick);roof.setHex(tint>=0?tint:usage===1?0xa6a9a2:[0xbda48f,0xbca998,0xb0a292,0xc0b4a0][shade]);
@@ -70,11 +74,11 @@ export async function aerialGeometry(response,heightAt,key){
         }
       }
       let cover;
-      if((shape||terrace)&&documentedRoof===undefined){
+      if((shape||terrace||octubrePlane)&&documentedRoof===undefined){
         // Use the same LiDAR fit, clipping and courtyard tessellation as the
         // close LOD. Store one normal per plane, including opposite slopes.
         const polygon=rings.map(r=>r.map(p=>[p.x,p.y]));
-        cover=roofFabric({rings:polygon,profile:shape,roof:top,height,groundHigh:ground.at(-1),style:style??{family:0},lid:roof,x,z,terrace,
+        cover=roofFabric({rings:polygon,profile:shape,roof:top,height,groundHigh:ground.at(-1),style:style??{family:0},lid:roof,x,z,terrace,absolutePlane:octubrePlane?.at,
           face(points,heights,surface){
             const first=g.position.length/3,ax=points[0][0],az=points[0][1],ay=heights[0];
             const bx=points[1][0]-ax,bz=points[1][1]-az,by=heights[1]-ay;

@@ -156,7 +156,8 @@ export function nearFacades(group){
           // Modular eaves can stop exactly at shared cadastral parts and courtyard walls.
           // The roof skin supplies the physical rim; a band at a nominal eave
           // would cut across sloping roofs and party-wall steps.
-          const topAtBay=r.outerHeights?Math.min(r.outerHeights[i],r.outerHeights[(i+1)%loop.length]):r.eaves;
+          const topAtBay=Math.min(r.outerHeights?Math.min(r.outerHeights[i],r.outerHeights[(i+1)%loop.length]):r.eaves,
+            r.facadeVisualCeiling??Infinity);
           const localGround=r.outerGround?T.MathUtils.lerp(r.outerGround[i],r.outerGround[(i+1)%loop.length],(j+.5)/bays):r.floor;
           const flatEave=!r.outerHeights||Math.abs(r.outerHeights[i]-r.outerHeights[(i+1)%loop.length])<.18;
           // Street rows feed Near. Keep the old frame until the replacement Fine

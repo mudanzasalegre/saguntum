@@ -23,6 +23,9 @@ import {terrainSampler,insideRing} from './territory-coordinates.js';
 import {buildingStyle,baysOn,edgeSeed,openingBounds} from './territory-building-style.js';
 import {aerialGeometry} from './territory-building-aerial.js';
 import {obreroVisualTop,withObreroOverview} from './puerto-jesus-obrero-tower.js';
+import {arenal110Mass} from './puerto-arenal-110-mass.js';
+import {libertadRearMass} from './puerto-libertad-rear-mass.js';
+import {octubreRearPlane} from './puerto-octubre-rear-plane.js';
 import {buildingFabric,roofFabric} from './territory-building-roof.js';
 import {recessedBay} from './territory-building-openings.js';
 import {tenenciaElevation,emitTenenciaElevation,tenenciaPlaster,tenenciaWing,emitTenenciaWing} from './puerto-tenencia-frente.js';
@@ -158,10 +161,13 @@ function build(buildings,overview,profiles,fine=false){
       for(let j=1;j<points.length-1;j++)indices.push(start,start+j+1,start+j);
     };
     const obreroTop=!observedProfile&&!pitched?obreroVisualTop(b,rings,floor):null;
+    const arenalMass=(!overview&&!observedProfile&&!pitched?arenal110Mass(b,rings,floor,fabric):null)??
+      (!overview&&!observedProfile&&!pitched&&!plane&&!terrace&&!palmera&&localRoof===null&&!measuredSection?libertadRearMass(b,rings,floor,fabric):null);
+    const octubrePlane=!overview&&!observedProfile&&!pitched&&!plane&&!terrace&&!palmera&&localRoof===null&&!measuredSection?octubreRearPlane(b,rings,floor,fabric):null;
     // Keep the stock lower walls, detail metadata, and ground contact. Only
     // relocate the cap; no intermediate roof or new openings in the tower.
-    const capFace=obreroTop===null?face:(points,ys,surface,c,family)=>
-      face(points,ys.map(()=>obreroTop),surface,c,family);
+    const capFace=obreroTop===null&&!arenalMass&&!octubrePlane?face:(points,ys,surface,c,family)=>
+      face(points,octubrePlane?points.map(octubrePlane.at):ys.map(()=>arenalMass?.deck??obreroTop),surface,c,family);
     if(!overview&&b.id===BON_SUCCES_ERMITA_PART){
       const ermita=bonSuccesErmitaPlan({id:b.id,rings,levels:b.levels,height,stockTop:stockRoof,heightAt});
       if(ermita){
@@ -197,7 +203,7 @@ function build(buildings,overview,profiles,fine=false){
         continue;
       }
     }
-    const cover=roofFabric({rings,profile:observedProfile,roof,height,groundHigh:ground.at(-1),rect:pitched,style,lid,x,z,face:capFace,terrace,allowRim:localRoof===null,absolutePlane:plane?.at,section:measuredSection});
+    const cover=roofFabric({rings,profile:observedProfile,roof,height,groundHigh:ground.at(-1),rect:pitched,style,lid,x,z,face:capFace,terrace,allowRim:localRoof===null&&!octubrePlane,absolutePlane:plane?.at,section:measuredSection});
     const tenencia=tenenciaElevation(b.id,outer,cover,roof,!overview&&!!observedProfile);
     if(!overview&&b.id===ESCOLA_SOLAR_PART&&!observedProfile&&!pitched){
       emitEscolaSolar({id:b.id,deckAt:()=>cover.deck,
@@ -1490,6 +1496,22 @@ function build(buildings,overview,profiles,fine=false){
             if((area>0)===(ri===0))indices.push(cap,cap+2,cap+1,cap,cap+3,cap+2);
             else indices.push(cap,cap+1,cap+2,cap,cap+2,cap+3);
           }
+          if(arenalMass){
+            // Retain every existing lower-wall bay and add only a neutral shell.
+            const cap=positions.length/3;
+            corner(p,wallTop(p),lo,true);corner(q,wallTop(q),hi,true);
+            corner(q,arenalMass.top,hi,true);corner(p,arenalMass.top,lo,true);
+            if((area>0)===(ri===0))indices.push(cap,cap+2,cap+1,cap,cap+3,cap+2);
+            else indices.push(cap,cap+1,cap+2,cap,cap+2,cap+3);
+          }
+          if(octubrePlane){
+            // Only a neutral upper shell reaches the measured shallow plane.
+            const cap=positions.length/3;
+            corner(p,wallTop(p),lo,true);corner(q,wallTop(q),hi,true);
+            corner(q,octubrePlane.at(q),hi,true);corner(p,octubrePlane.at(p),lo,true);
+            if((area>0)===(ri===0))indices.push(cap,cap+2,cap+1,cap,cap+3,cap+2);
+            else indices.push(cap,cap+1,cap+2,cap,cap+2,cap+3);
+          }
           if(pair){
             // Preserve the total stock aperture width over two equal bays,
             // suppress the original central shader window only above the seam.
@@ -1539,8 +1561,9 @@ function build(buildings,overview,profiles,fine=false){
           }
           if(obreroTop===null&&(cover.rim||cover.keepRimAt?.(point((lo+hi)*.5)))&&(kind!=='s'||teatro)&&!murSantaAnna9){
             const thickness=.16,innerP=[p[0]-nx*thickness,p[1]-nz*thickness],innerQ=[q[0]-nx*thickness,q[1]-nz*thickness];
-            face([p,q,innerQ,innerP],[roof,roof,roof,roof],4,wall,-3);
-            face([innerQ,innerP,innerP,innerQ],[roof,roof,cover.deck,cover.deck],0,wall,-3);
+            const rimTop=arenalMass?.top??roof,rimDeck=arenalMass?.deck??cover.deck;
+            face([p,q,innerQ,innerP],[rimTop,rimTop,rimTop,rimTop],4,wall,-3);
+            face([innerQ,innerP,innerP,innerQ],[rimTop,rimTop,rimDeck,rimDeck],0,wall,-3);
           }
         }
       }
@@ -1553,8 +1576,9 @@ function build(buildings,overview,profiles,fine=false){
       emitMarjalOasi(outer,heightAt,(points,surface,tone)=>face(
         points.map(([x,,z])=>[x,z]),points.map(p=>p[1]),surface,new Color(tone),-3));
     }
-    rows.push({id:b.id,rings,usage:b.usage,year:fabric?.[4],floor,roof,eaves,style:style.family,storey:style.storey,
-      spacing:style.spacing,seed:style.seed,outerEdges,edgeKinds,outerHeights:outer.map(cover.at),outerGround:outer.map(p=>heightAt(...p)),
+    rows.push({id:b.id,rings,usage:b.usage,year:fabric?.[4],floor,roof:octubrePlane?.peak??arenalMass?.top??roof,eaves,style:style.family,storey:style.storey,
+      spacing:style.spacing,seed:style.seed,outerEdges,edgeKinds,outerHeights:arenalMass?outer.map(()=>arenalMass.top):outer.map(octubrePlane?.at??cover.at),outerGround:outer.map(p=>heightAt(...p)),
+      ...(arenalMass||octubrePlane?{facadeVisualCeiling:roof}:{}),
       ...(oasi?{visualFacadeVariant:MARJAL_OASI_RENDER}:{}),
       ...(lowFront===null?{}:{facadeFloors:{[lowFront]:1}}),
       ...(authoredUpper?{facadeFloors:{[arenalPair]:1}}:{}),
