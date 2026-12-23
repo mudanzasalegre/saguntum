@@ -499,6 +499,15 @@ function build(buildings,overview,profiles,fine=false){
           !observedProfile&&!pitched&&!cover.cuts&&modes==='fp'&&bays===2&&entrance===1&&
           Math.abs(y1-y0)<.24&&floor+style.storey-Math.max(y0,y1)-1.2>3.1;
 
+        // Gomez Ferrer 73: the documented newer ground frontage is blind SE,
+        // with two distinct sealed fittings NW. Do not infer upper dimensions.
+        const gomez73=fine&&!overview&&ri===0&&i===8&&
+          b.id==='cat-8441810YJ3984A_part1-0'&&height===5&&b.levels===1&&style.family===0&&storeys===2&&
+          rings.length===1&&outer.length===14&&a[0]===8363&&a[1]===1100.3&&c[0]===8358.4&&c[1]===1097.5&&
+          fabric?.[1]==='s/s/f/c/c/c/s/s/f/s/s/s/s/s'&&fabric?.[2]?.[0]===8&&fabric[2][1]===.5&&fabric[4]===1930&&
+          !observedProfile&&!pitched&&!cover.cuts&&modes==='fp'&&bays===2&&entrance===1&&
+          Math.abs(y1-y0)<.24&&floor+style.storey-Math.max(y0,y1)-1.2>2.3;
+
         // Catorce de Abril 53: a closed roller and the narrow closed side door.
         // Documented order, conservative visual proportions; no passage or survey.
         const closed53=!overview&&ri===0&&i===7&&b.id==='cat-8541309YJ3984B_part1-0'&&
@@ -1152,13 +1161,14 @@ function build(buildings,overview,profiles,fine=false){
             if(shop)noPortalFrame={ [i]:entrance };
             return true;
           }:null;
-          const fittedGround=(catorce59||segorbe90||arenal74||segorbe96||cendoya160)?({baseL,baseR,head,depth})=>{
+          const fittedGround=(catorce59||segorbe90||arenal74||segorbe96||cendoya160||gomez73)?({baseL,baseR,head,depth})=>{
             // Interpret the three documented roles without surveying widths.
             // Partition the real frontage and three opaque recess backs.
             const first=lo===0,grade=t=>y0+1.2+(y1-y0)*t;
             // Sogorb NO→SE: door, barred window, door, barred window.
             // Arenal keeps two sealed fittings; do not infer a separate upper light.
-            const closures=cendoya160?(first?[[.078,.447,'wood']]:[[.53,.738,'window'],[.81,.936,'wood']]):
+            const closures=gomez73?(first?[]:[[.537,.715,'door'],[.782,.935,'window']]):
+              cendoya160?(first?[[.078,.447,'wood']]:[[.53,.738,'window'],[.81,.936,'wood']]):
               segorbe96?(first?[[.117,.365,'gate']]:[[.652,.875,'window']]):
               arenal74?(first?[[.104,.255,'door']]:[[.51,.949,'panel']]):
               segorbe90?(first?[[.074,.211,'door'],[.323,.451,'window']]:
@@ -1191,7 +1201,7 @@ function build(buildings,overview,profiles,fine=false){
             const masonry=(p,keepPlinth)=>{
               if(!keepPlinth){emit(p);return;}
               // Existing opaque masonry class preserves the stock plinth wash.
-              if(arenal74||segorbe96||cendoya160){emit(p,wall,0,-5);return;}
+              if(arenal74||segorbe96||cendoya160||gomez73){emit(p,wall,0,-5);return;}
               const clip=lower=>p.flatMap((A,k)=>{
                 const B=p[(k+1)%p.length],da=stone(A),db=stone(B),out=(lower?da<=0:da>=0)?[A]:[];
                 if((da<0&&db>0)||(da>0&&db<0)){const f=da/(da-db);out.push([A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f]);}
@@ -1205,12 +1215,12 @@ function build(buildings,overview,profiles,fine=false){
             let stop=lo;
             for(const [l,r,role] of closures){
               const glass=role==='window',roller=role==='roller',g=grade((l+r)*.5);
-              const sill=g+(glass?(cendoya160?1.19:segorbe96?.84:.73):.085),
-                h=Math.min(head-.035,g+(cendoya160?(glass?1.82:first?2.42:2.08):roller?2.12:glass?(segorbe96?2.04:1.92):2.08));
+              const sill=g+(glass?(gomez73?.67:cendoya160?1.19:segorbe96?.84:.73):.085),
+                h=Math.min(head-.035,g+(gomez73?(glass?1.69:2.03):cendoya160?(glass?1.82:first?2.42:2.08):roller?2.12:glass?(segorbe96?2.04:1.92):2.08));
               const back=(glass||roller) ? .17 : depth,trim=.037/len,L=l+trim,R=r-trim;
               const panel=role==='panel';
-              const border=new Color(cendoya160?(glass?'#66594b':'#584332'):segorbe96?(glass?'#c5c3b9':'#dedbd0'):arenal74?(panel?'#596873':'#a2a19a'):segorbe90?(glass?'#6c685b':'#665b4c'):glass?'#827c71':roller?'#8a8477':'#795e4b');
-              const leaf=new Color(cendoya160?(glass?'#7e7567':'#8c6b4c'):segorbe96?(glass?'#a19f96':'#bcb9ae'):arenal74?(panel?'#86939b':'#c3c4bb'):segorbe90?(glass?'#858178':'#7c6d59'):glass?'#77766d':roller?'#8d8276':'#9a7359');
+              const border=new Color(gomez73?(glass?'#c9c4b8':'#dbd6ca'):cendoya160?(glass?'#66594b':'#584332'):segorbe96?(glass?'#c5c3b9':'#dedbd0'):arenal74?(panel?'#596873':'#a2a19a'):segorbe90?(glass?'#6c685b':'#665b4c'):glass?'#827c71':roller?'#8a8477':'#795e4b');
+              const leaf=new Color(gomez73?(glass?'#d3d0cb':'#c6c2b6'):cendoya160?(glass?'#7e7567':'#8c6b4c'):segorbe96?(glass?'#a19f96':'#bcb9ae'):arenal74?(panel?'#86939b':'#c3c4bb'):segorbe90?(glass?'#858178':'#7c6d59'):glass?'#77766d':roller?'#8d8276':'#9a7359');
               pier(stop,l);
               masonry([[l,base(l)],[r,base(r)],[r,sill],[l,sill]],glass);
               emit([[l,h],[r,h],[r,head],[l,head]]);
@@ -1218,7 +1228,7 @@ function build(buildings,overview,profiles,fine=false){
               emit([[r,sill,back],[r,sill],[r,h],[r,h,back]],reveal,1,-4);
               emit([[l,h],[l,h,back],[r,h,back],[r,h]],reveal,2,-4);
               emit([[l,sill],[r,sill],[r,sill,back],[l,sill,back]],reveal,2,-4);
-              const frame=(u,v,s,t)=>rect(u,v,s,t,back,border,0,(segorbe90||arenal74||segorbe96||cendoya160)?-6:-4,(segorbe90||arenal74||segorbe96||cendoya160)?8:surface);
+              const frame=(u,v,s,t)=>rect(u,v,s,t,back,border,0,(segorbe90||arenal74||segorbe96||cendoya160||gomez73)?-6:-4,(segorbe90||arenal74||segorbe96||cendoya160||gomez73)?8:surface);
               frame(l,L,sill,h);frame(R,r,sill,h);
               frame(L,R,sill,sill+.04);frame(L,R,h-.04,h);
               if(roller)rect(L,R,sill+.04,h-.04,back,leaf,0,7,2,true);
@@ -1253,7 +1263,9 @@ function build(buildings,overview,profiles,fine=false){
                 }
                 rect(x,R,sill+.04,h-.04,back,leaf,0,-6,8);
               }else rect(L,R,sill+.04,h-.04,back,leaf,0,-6,8);
-              if(glass){
+              // Gomez Ferrer 73 has an opaque pale closure in the August 2022 view.
+              // Do not carry the earlier grille into the newer frontage.
+              if(glass&&!gomez73){
                 // Abstract the observed bars, not their measured count.
                 const bar=new Color(segorbe96?'#d4d2c8':'#423d35'),half=.014/len;
                 if(cendoya160){
@@ -1281,7 +1293,7 @@ function build(buildings,overview,profiles,fine=false){
             if(!first)noPortalFrame={ [i]:entrance };
             return true;
           }:null;
-          const octubreQuad=(octubre60||catorce59||segorbe90||arenal74||segorbe96||cendoya160)?(corners,reveal)=>{
+          const octubreQuad=(octubre60||catorce59||segorbe90||arenal74||segorbe96||cendoya160||gomez73)?(corners,reveal)=>{
             const [A,B,C,D]=corners;
             if(!octubreWall||reveal||corners.some(v=>v.length!==2)||
               A[0]!==lo||B[0]!==hi||C[0]!==hi||D[0]!==lo||
