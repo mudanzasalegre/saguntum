@@ -1,3 +1,5 @@
+import {bodegaLlorenteNative,emitBodegaLlorente} from './puerto-llorente-bodega.js';
+import {llorenteP3Native} from './puerto-llorente-block-p3.js';
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {pointInPolygon} from './urban-surface.js';
@@ -168,17 +170,18 @@ export function createBarrioContext({contextData={},visitData={},project=project
   }
   for(const row of contextData.buildings||[]){
    const outer=planRing(row.coordinates,project),holes=(row.holes||[]).map(h=>planRing(h,project)),n=outer.length,centroid=outer.reduce((p,v)=>({x:p.x+v.x/n,z:p.z+v.z/n}),{x:0,z:0}),floor=ground(centroid.x,centroid.z),h=row.displayHeightM||9,roofY=Math.max(floor+h,...outer.map(p=>ground(p.x,p.z)+.8)),facade=row.facadeColor||'#d0ba9c';
-   flat('residential-roof',outer,holes,roofY,row.roofColor||'#ac9c88');
+   const llorenteTop=llorenteP3Native(row,contextData.buildings,outer,floor,roofY),visualTop=llorenteTop??roofY;
+   flat('residential-roof',outer,holes,visualTop,row.roofColor||'#ac9c88');
    let windows=0,exposed=0;
-   for(const ring of [outer,...holes]){const sign=(signedArea(ring)>0?1:-1)*(ring===outer?1:-1);for(let i=0;i<ring.length;i++){const a=ring[i],b=ring[(i+1)%ring.length],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);if(l<.01)continue;const normal={x:dz/l*sign,z:-dx/l*sign},bottom=Math.min(ground(a.x,a.z),ground(b.x,b.z),floor)-.2;if(cendoya137Arcade(row,ring,outer,a,b,l,normal,roofY)){exposed++;windows+=7;beam('residential-trim',[a.x,roofY+.08,a.z],[b.x,roofY+.08,b.z],.18,.18,'#dfd2bc');continue;}if(independenciaArcade(row,ring,outer,a,b,l,normal,roofY,facade)){exposed++;beam('residential-trim',[a.x,roofY+.08,a.z],[b.x,roofY+.08,b.z],.18,.18,'#dfd2bc');continue;}face('residential-wall',[[a.x,bottom,a.z],[b.x,bottom,b.z],[b.x,roofY,b.z],[a.x,roofY,a.z]],facade);
+   for(const ring of [outer,...holes]){const sign=(signedArea(ring)>0?1:-1)*(ring===outer?1:-1);for(let i=0;i<ring.length;i++){const a=ring[i],b=ring[(i+1)%ring.length],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);if(l<.01)continue;const normal={x:dz/l*sign,z:-dx/l*sign},bottom=Math.min(ground(a.x,a.z),ground(b.x,b.z),floor)-.2;if(ring===outer&&bodegaLlorenteNative(row,outer,i,floor,roofY)&&emitBodegaLlorente({a:[b.x,b.z],b:[a.x,a.z],nx:normal.x,nz:normal.z,gradeA:ground(b.x,b.z),gradeB:ground(a.x,a.z),bottomA:bottom,bottomB:bottom,roof:roofY,emit:(P,c,k)=>face(k,P,c)})){exposed++;windows+=4;continue;}if(cendoya137Arcade(row,ring,outer,a,b,l,normal,roofY)){exposed++;windows+=7;beam('residential-trim',[a.x,roofY+.08,a.z],[b.x,roofY+.08,b.z],.18,.18,'#dfd2bc');continue;}if(independenciaArcade(row,ring,outer,a,b,l,normal,roofY,facade)){exposed++;beam('residential-trim',[a.x,roofY+.08,a.z],[b.x,roofY+.08,b.z],.18,.18,'#dfd2bc');continue;}face('residential-wall',[[a.x,bottom,a.z],[b.x,bottom,b.z],[b.x,visualTop,b.z],[a.x,visualTop,a.z]],facade);
     const mid={x:(a.x+b.x)/2+normal.x*.55,z:(a.z+b.z)/2+normal.z*.55},isExposed=!insideBuilding(mid.x,mid.z);
-    if(!isExposed)continue;exposed++;beam('residential-trim',[a.x,roofY+.08,a.z],[b.x,roofY+.08,b.z],.18,.18,'#dfd2bc');
+    if(!isExposed)continue;exposed++;beam('residential-trim',[a.x,visualTop+.08,a.z],[b.x,visualTop+.08,b.z],.18,.18,'#dfd2bc');
     if(ring!==outer||l<4.2||h<5)continue;
     const angle=-Math.atan2(dz,dx),bays=Math.min(18,Math.max(1,Math.floor(l/3.7))),heightFloors=Math.max(1,Math.round(h/3.1)),sourceFloors=Number(row.levels)||heightFloors,floors=Math.min(12,Math.max(1,Math.abs(sourceFloors-heightFloors)<=1?sourceFloors:heightFloors)),spacing=(h-.7)/floors;
     for(let f=0;f<floors;f++)for(let j=0;j<bays;j++){const t=(j+.5)/bays,p={x:lerp(a.x,b.x,t)+normal.x*.035,z:lerp(a.z,b.z,t)+normal.z*.035},y=floor+.9+f*spacing,ww=Math.min(1.35,l/bays*.47),wh=Math.min(1.65,spacing*.58);if(y+wh>roofY-.35)continue;box('residential-window',p.x,y+wh/2,p.z,ww,wh,.055,angle,'#66746d');box('residential-trim',p.x+normal.x*.025,y-.045,p.z+normal.z*.025,ww+.18,.1,.16,angle,'#d8cdb8');beam('residential-frame',[p.x,y,p.z],[p.x,y+wh,p.z],.045,.08,'#c6c2ac');windows++;}
     beam('residential-plinth',[a.x,floor+.18,a.z],[b.x,floor+.18,b.z],.22,.14,'#b4a48b');
    }}
-   qa.buildingParts.push({id:row.id,parentId:row.parentId,heightM:h,sourceFootprintPreserved:true,courtyardHoles:holes.length,interpretedFacade:true,exposedEdges:exposed,windows});
+   qa.buildingParts.push({id:row.id,parentId:row.parentId,heightM:llorenteTop===null?h:llorenteTop-floor,sourceFootprintPreserved:true,courtyardHoles:holes.length,interpretedFacade:true,exposedEdges:exposed,windows});
   }
 
   let adjustedCrowns=0,suppressedTrees=0;

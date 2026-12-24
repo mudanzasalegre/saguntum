@@ -1,0 +1,2572 @@
+{
+  "base": "27513908ec81bd006819ee324783225444472dd5",
+  "candidate": {
+    "puerto-llorente-block-p3.js": "0687321082634bf6b303697f39e136cf0c600e8a",
+    "barrio-context.js": "1d45341a56e39e19ac4d8f503f61e194e29f6567",
+    "puerto-llorente196-canopy.js": "05daa0251f1351a009d1e6c5db4d57f0acc45bd0",
+    "territory-building-worker.js": "f9c39c74ccd99aa02da42c76552b2cca53dd0f14",
+    "puerto-llorente-bodega.js": "077b3e99b064dc982857700caad5151b7ee5fdb9",
+    "territory-building-aerial.js": "35c699e4184fd09ca7fb9b7b76c97ae3531255c7",
+    "territory-heritage-overview.js": "9d3fd14fd0f2f520587c3f43e40d94efe541e5f1",
+    "territory-heritage-worker.js": "3852508b359b8a2d579ac4b2bbfe943fa4d4bb02"
+  },
+  "actual": {
+    "atlas-base": {
+      "ready": true,
+      "graphics": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 11
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 205,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 0
+          },
+          "patrimonio": "sin iniciar"
+        }
+      },
+      "poses": [
+        {
+          "label": "bodega-A",
+          "ids": [],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8225.704,
+              8.7,
+              1132.537
+            ],
+            "target": [
+              8219.75,
+              10,
+              1135.85
+            ],
+            "yaw": 2.0785648144086823,
+            "pitch": 0.20264895704268826,
+            "fov": 80,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 18.376014709472656,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563021
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        },
+        {
+          "label": "p3-A",
+          "ids": [],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8261,
+              57,
+              1130
+            ],
+            "target": [
+              8225.924,
+              16,
+              1155.272
+            ],
+            "yaw": 2.1951437537635132,
+            "pitch": -0.7589069298018789,
+            "fov": 53,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 18.376014709472656,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563021
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        },
+        {
+          "label": "p3-B",
+          "ids": [],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8197,
+              50,
+              1185
+            ],
+            "target": [
+              8225.924,
+              16,
+              1155.272
+            ],
+            "yaw": -0.7716910494678999,
+            "pitch": -0.686655573642873,
+            "fov": 53,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 18.376014709472656,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563021
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        },
+        {
+          "label": "196-A",
+          "ids": [
+            "cat-8341127YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8206.086,
+              8.7,
+              1120.811
+            ],
+            "target": [
+              8208.1,
+              10.5,
+              1116.9
+            ],
+            "yaw": -0.47554212732605033,
+            "pitch": 0.40770562286358386,
+            "fov": 82,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8341127YJ3984A_part1-0",
+              "mode": "Fine",
+              "roof": 10.072000000000006,
+              "eaves": 10.072000000000006,
+              "top": 10.071999549865723,
+              "start": 1068,
+              "end": 1209,
+              "draw": 1209
+            }
+          ],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 18.376014709472656,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563021
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        },
+        {
+          "label": "196-B",
+          "ids": [
+            "cat-8341127YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8214,
+              34,
+              1138
+            ],
+            "target": [
+              8208.1,
+              11,
+              1116.9
+            ],
+            "yaw": 0.2726570856609614,
+            "pitch": -0.8096787802417941,
+            "fov": 58,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8341127YJ3984A_part1-0",
+              "mode": "Fine",
+              "roof": 10.072000000000006,
+              "eaves": 10.072000000000006,
+              "top": 10.071999549865723,
+              "start": 1068,
+              "end": 1209,
+              "draw": 1209
+            }
+          ],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 18.376014709472656,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563021
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        },
+        {
+          "label": "224-A",
+          "ids": [
+            "cat-8241213YJ3984A_part2-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8111.0315,
+              9.7,
+              1061.0731
+            ],
+            "target": [
+              8114.3,
+              12,
+              1057.9
+            ],
+            "yaw": -0.8002070658508713,
+            "pitch": 0.48489415268936875,
+            "fov": 86,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241213YJ3984A_part2-0",
+              "mode": "Street",
+              "roof": 16.4,
+              "eaves": 16.4,
+              "top": 16.399999618530273,
+              "start": 100959,
+              "end": 101070,
+              "draw": 184992
+            }
+          ],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 18.376014709472656,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563021
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        },
+        {
+          "label": "224-B",
+          "ids": [
+            "cat-8241213YJ3984A_part2-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8130,
+              12,
+              1066
+            ],
+            "target": [
+              8114.3,
+              12,
+              1057.9
+            ],
+            "yaw": 1.0944911659600385,
+            "pitch": 0,
+            "fov": 70,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241213YJ3984A_part2-0",
+              "mode": "Fine",
+              "roof": 16.4,
+              "eaves": 16.4,
+              "top": 16.399999618530273,
+              "start": 0,
+              "end": 303,
+              "draw": 303
+            }
+          ],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 18.376014709472656,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563021
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        }
+      ],
+      "sector": {
+        "far": [
+          {
+            "id": "cat-8241213YJ3984A_part2-0",
+            "mode": "Aerial",
+            "roof": null,
+            "eaves": null,
+            "top": 16.399999618530273,
+            "start": 37590,
+            "end": 37638,
+            "draw": 195054
+          }
+        ],
+        "farNative": {
+          "native": null,
+          "low": null,
+          "p3Visual": false,
+          "p3Physical": false,
+          "bodegaPhysical": false,
+          "c196Physical": false
+        },
+        "returned": {
+          "native": {
+            "meshes": 216,
+            "p3": [
+              {
+                "y": 18.376014709472656,
+                "name": "Barrio · entorno · residential-roof"
+              }
+            ],
+            "bodega": [
+              {
+                "y": 13,
+                "name": "Barrio · entorno · residential-roof"
+              }
+            ],
+            "c196": [],
+            "triangles": 563021
+          },
+          "low": null,
+          "p3Visual": false,
+          "p3Physical": true,
+          "bodegaPhysical": true,
+          "c196Physical": false
+        },
+        "nativeRows": [],
+        "errors": [],
+        "camera": {
+          "mode": "fly",
+          "eye": [
+            8225.924,
+            27,
+            1163
+          ],
+          "target": [
+            8225.924,
+            13,
+            1155.272
+          ],
+          "yaw": 0,
+          "pitch": -1.0664189041220216,
+          "fov": 65,
+          "targetLift": 0,
+          "visitPose": false,
+          "untouched": false
+        }
+      },
+      "planSHA256": "d28491f3579e5e15ae3022c4db57a03b663023443516358fc42ae09842e2b2ba"
+    },
+    "atlas-candidate": {
+      "ready": true,
+      "graphics": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 11
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 201,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 0
+          },
+          "patrimonio": "sin iniciar"
+        }
+      },
+      "poses": [
+        {
+          "label": "bodega-A",
+          "ids": [],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8225.704,
+              8.7,
+              1132.537
+            ],
+            "target": [
+              8219.75,
+              10,
+              1135.85
+            ],
+            "yaw": 2.0785648144086823,
+            "pitch": 0.1885271562022298,
+            "fov": 80,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 24.735000610351562,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563171
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        },
+        {
+          "label": "p3-A",
+          "ids": [],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8261,
+              57,
+              1130
+            ],
+            "target": [
+              8225.924,
+              16,
+              1155.272
+            ],
+            "yaw": 2.1951437537635132,
+            "pitch": -0.7589069298018789,
+            "fov": 53,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 24.735000610351562,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563171
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        },
+        {
+          "label": "p3-B",
+          "ids": [],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8197,
+              50,
+              1185
+            ],
+            "target": [
+              8225.924,
+              16,
+              1155.272
+            ],
+            "yaw": -0.7716910494678999,
+            "pitch": -0.686655573642873,
+            "fov": 53,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 24.735000610351562,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563171
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        },
+        {
+          "label": "196-A",
+          "ids": [
+            "cat-8341127YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8206.086,
+              8.7,
+              1120.811
+            ],
+            "target": [
+              8208.1,
+              10.5,
+              1116.9
+            ],
+            "yaw": -0.47554212732605033,
+            "pitch": 0.40770562286358386,
+            "fov": 82,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8341127YJ3984A_part1-0",
+              "mode": "Fine",
+              "roof": 10.072000000000006,
+              "eaves": 10.072000000000006,
+              "top": 13.382708549499512,
+              "start": 1068,
+              "end": 1365,
+              "draw": 1365
+            }
+          ],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 24.735000610351562,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563171
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        },
+        {
+          "label": "196-B",
+          "ids": [
+            "cat-8341127YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8214,
+              34,
+              1138
+            ],
+            "target": [
+              8208.1,
+              11,
+              1116.9
+            ],
+            "yaw": 0.2726570856609614,
+            "pitch": -0.8096787802417941,
+            "fov": 58,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8341127YJ3984A_part1-0",
+              "mode": "Fine",
+              "roof": 10.072000000000006,
+              "eaves": 10.072000000000006,
+              "top": 13.382708549499512,
+              "start": 1068,
+              "end": 1365,
+              "draw": 1365
+            }
+          ],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 24.735000610351562,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563171
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        },
+        {
+          "label": "224-A",
+          "ids": [
+            "cat-8241213YJ3984A_part2-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8111.0315,
+              9.7,
+              1061.0731
+            ],
+            "target": [
+              8114.3,
+              12,
+              1057.9
+            ],
+            "yaw": -0.8002070658508713,
+            "pitch": 0.48489415268936875,
+            "fov": 86,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241213YJ3984A_part2-0",
+              "mode": "Street",
+              "roof": 16.4,
+              "eaves": 16.4,
+              "top": 16.399999618530273,
+              "start": 100983,
+              "end": 101106,
+              "draw": 185160
+            }
+          ],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 24.735000610351562,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563171
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        },
+        {
+          "label": "224-B",
+          "ids": [
+            "cat-8241213YJ3984A_part2-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8130,
+              12,
+              1066
+            ],
+            "target": [
+              8114.3,
+              12,
+              1057.9
+            ],
+            "yaw": 1.0944911659600385,
+            "pitch": 0,
+            "fov": 70,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241213YJ3984A_part2-0",
+              "mode": "Fine",
+              "roof": 16.4,
+              "eaves": 16.4,
+              "top": 16.399999618530273,
+              "start": 0,
+              "end": 315,
+              "draw": 315
+            }
+          ],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 24.735000610351562,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563171
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        }
+      ],
+      "sector": {
+        "far": [
+          {
+            "id": "cat-8241213YJ3984A_part2-0",
+            "mode": "Aerial",
+            "roof": null,
+            "eaves": null,
+            "top": 16.399999618530273,
+            "start": 37590,
+            "end": 37638,
+            "draw": 195249
+          },
+          {
+            "id": "cat-8341127YJ3984A_part1-0",
+            "mode": "Aerial",
+            "roof": null,
+            "eaves": null,
+            "top": 13.382708549499512,
+            "start": 57690,
+            "end": 57885,
+            "draw": 195249
+          }
+        ],
+        "farNative": {
+          "native": null,
+          "low": {
+            "meshes": 1,
+            "p3": [
+              {
+                "y": 24.735000610351562,
+                "name": "Teodoro Llorente · volumen posterior P3"
+              }
+            ],
+            "bodega": [],
+            "c196": [],
+            "triangles": 16
+          },
+          "p3Visual": true,
+          "p3Physical": false,
+          "bodegaPhysical": false,
+          "c196Physical": false
+        },
+        "returned": {
+          "native": {
+            "meshes": 216,
+            "p3": [
+              {
+                "y": 24.735000610351562,
+                "name": "Barrio · entorno · residential-roof"
+              }
+            ],
+            "bodega": [
+              {
+                "y": 13,
+                "name": "Barrio · entorno · residential-roof"
+              }
+            ],
+            "c196": [],
+            "triangles": 563171
+          },
+          "low": null,
+          "p3Visual": false,
+          "p3Physical": true,
+          "bodegaPhysical": true,
+          "c196Physical": false
+        },
+        "nativeRows": [],
+        "errors": [],
+        "camera": {
+          "mode": "fly",
+          "eye": [
+            8225.924,
+            27,
+            1163
+          ],
+          "target": [
+            8225.924,
+            13,
+            1155.272
+          ],
+          "yaw": 0,
+          "pitch": -1.0664189041220216,
+          "fov": 65,
+          "targetLift": 0,
+          "visitPose": false,
+          "untouched": false
+        }
+      },
+      "planSHA256": "d28491f3579e5e15ae3022c4db57a03b663023443516358fc42ae09842e2b2ba"
+    },
+    "sim-base": {
+      "ready": true,
+      "graphics": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 11
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 189,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 0
+          },
+          "patrimonio": "sin iniciar"
+        }
+      },
+      "poses": [
+        {
+          "label": "bodega-A",
+          "ids": [],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8225.704,
+              8.7,
+              1132.537
+            ],
+            "target": [
+              8219.75,
+              10,
+              1135.85
+            ],
+            "yaw": 2.0785648144086823,
+            "pitch": 0.1885271562022298,
+            "fov": 80,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 18.376014709472656,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563021
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        },
+        {
+          "label": "p3-A",
+          "ids": [],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8261,
+              57,
+              1130
+            ],
+            "target": [
+              8225.924,
+              16,
+              1155.272
+            ],
+            "yaw": 2.1951437537635132,
+            "pitch": -0.7589069298018789,
+            "fov": 53,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 18.376014709472656,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563021
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        },
+        {
+          "label": "p3-B",
+          "ids": [],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8197,
+              50,
+              1185
+            ],
+            "target": [
+              8225.924,
+              16,
+              1155.272
+            ],
+            "yaw": -0.7716910494678999,
+            "pitch": -0.686655573642873,
+            "fov": 53,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 18.376014709472656,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563021
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        },
+        {
+          "label": "196-A",
+          "ids": [
+            "cat-8341127YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8206.086,
+              8.7,
+              1120.811
+            ],
+            "target": [
+              8208.1,
+              10.5,
+              1116.9
+            ],
+            "yaw": -0.47554212732605033,
+            "pitch": 0.40770562286358386,
+            "fov": 82,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8341127YJ3984A_part1-0",
+              "mode": "Fine",
+              "roof": 10.072000000000006,
+              "eaves": 10.072000000000006,
+              "top": 10.071999549865723,
+              "start": 1068,
+              "end": 1209,
+              "draw": 1209
+            }
+          ],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 18.376014709472656,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563021
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        },
+        {
+          "label": "196-B",
+          "ids": [
+            "cat-8341127YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8214,
+              34,
+              1138
+            ],
+            "target": [
+              8208.1,
+              11,
+              1116.9
+            ],
+            "yaw": 0.2726570856609614,
+            "pitch": -0.8096787802417941,
+            "fov": 58,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8341127YJ3984A_part1-0",
+              "mode": "Fine",
+              "roof": 10.072000000000006,
+              "eaves": 10.072000000000006,
+              "top": 10.071999549865723,
+              "start": 1068,
+              "end": 1209,
+              "draw": 1209
+            }
+          ],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 18.376014709472656,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563021
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        },
+        {
+          "label": "224-A",
+          "ids": [
+            "cat-8241213YJ3984A_part2-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8111.0315,
+              9.7,
+              1061.0731
+            ],
+            "target": [
+              8114.3,
+              12,
+              1057.9
+            ],
+            "yaw": -0.8002070658508713,
+            "pitch": 0.48489415268936875,
+            "fov": 86,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241213YJ3984A_part2-0",
+              "mode": "Street",
+              "roof": 16.4,
+              "eaves": 16.4,
+              "top": 16.399999618530273,
+              "start": 100959,
+              "end": 101070,
+              "draw": 184458
+            }
+          ],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 18.376014709472656,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563021
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        },
+        {
+          "label": "224-B",
+          "ids": [
+            "cat-8241213YJ3984A_part2-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8130,
+              12,
+              1066
+            ],
+            "target": [
+              8114.3,
+              12,
+              1057.9
+            ],
+            "yaw": 1.0944911659600385,
+            "pitch": 0,
+            "fov": 70,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241213YJ3984A_part2-0",
+              "mode": "Fine",
+              "roof": 16.4,
+              "eaves": 16.4,
+              "top": 16.399999618530273,
+              "start": 0,
+              "end": 303,
+              "draw": 303
+            }
+          ],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 18.376014709472656,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563021
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        }
+      ],
+      "sector": {
+        "far": [
+          {
+            "id": "cat-8241213YJ3984A_part2-0",
+            "mode": "Aerial",
+            "roof": null,
+            "eaves": null,
+            "top": 16.399999618530273,
+            "start": 37590,
+            "end": 37638,
+            "draw": 195054
+          }
+        ],
+        "farNative": {
+          "native": null,
+          "low": null,
+          "p3Visual": false,
+          "p3Physical": false,
+          "bodegaPhysical": false,
+          "c196Physical": false
+        },
+        "returned": {
+          "native": {
+            "meshes": 216,
+            "p3": [
+              {
+                "y": 18.376014709472656,
+                "name": "Barrio · entorno · residential-roof"
+              }
+            ],
+            "bodega": [
+              {
+                "y": 13,
+                "name": "Barrio · entorno · residential-roof"
+              }
+            ],
+            "c196": [],
+            "triangles": 563021
+          },
+          "low": null,
+          "p3Visual": false,
+          "p3Physical": true,
+          "bodegaPhysical": true,
+          "c196Physical": false
+        },
+        "nativeRows": [],
+        "errors": [],
+        "camera": {
+          "mode": "fly",
+          "eye": [
+            8225.924,
+            27,
+            1163
+          ],
+          "target": [
+            8225.924,
+            13,
+            1155.272
+          ],
+          "yaw": 0,
+          "pitch": -1.0664189041220216,
+          "fov": 65,
+          "targetLift": 0,
+          "visitPose": false,
+          "untouched": false
+        }
+      },
+      "planSHA256": "8aa11ba0ffb10f83204522690962ae3385890f68faa62c669b368a17539456c1"
+    },
+    "sim-candidate": {
+      "ready": true,
+      "graphics": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 11
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 92,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 0
+          },
+          "patrimonio": "disponible"
+        }
+      },
+      "poses": [
+        {
+          "label": "bodega-A",
+          "ids": [],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8225.704,
+              8.7,
+              1132.537
+            ],
+            "target": [
+              8219.75,
+              10,
+              1135.85
+            ],
+            "yaw": 2.0785648144086823,
+            "pitch": 0.1885271562022298,
+            "fov": 80,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 24.735000610351562,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563171
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        },
+        {
+          "label": "p3-A",
+          "ids": [],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8261,
+              57,
+              1130
+            ],
+            "target": [
+              8225.924,
+              16,
+              1155.272
+            ],
+            "yaw": 2.1951437537635132,
+            "pitch": -0.7589069298018789,
+            "fov": 53,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 24.735000610351562,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563171
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        },
+        {
+          "label": "p3-B",
+          "ids": [],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8197,
+              50,
+              1185
+            ],
+            "target": [
+              8225.924,
+              16,
+              1155.272
+            ],
+            "yaw": -0.7716910494678999,
+            "pitch": -0.686655573642873,
+            "fov": 53,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 24.735000610351562,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563171
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        },
+        {
+          "label": "196-A",
+          "ids": [
+            "cat-8341127YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8206.086,
+              8.7,
+              1120.811
+            ],
+            "target": [
+              8208.1,
+              10.5,
+              1116.9
+            ],
+            "yaw": -0.47554212732605033,
+            "pitch": 0.40770562286358386,
+            "fov": 82,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8341127YJ3984A_part1-0",
+              "mode": "Fine",
+              "roof": 10.072000000000006,
+              "eaves": 10.072000000000006,
+              "top": 13.382708549499512,
+              "start": 1068,
+              "end": 1365,
+              "draw": 1365
+            }
+          ],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 24.735000610351562,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563171
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        },
+        {
+          "label": "196-B",
+          "ids": [
+            "cat-8341127YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8214,
+              34,
+              1138
+            ],
+            "target": [
+              8208.1,
+              11,
+              1116.9
+            ],
+            "yaw": 0.2726570856609614,
+            "pitch": -0.8096787802417941,
+            "fov": 58,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8341127YJ3984A_part1-0",
+              "mode": "Fine",
+              "roof": 10.072000000000006,
+              "eaves": 10.072000000000006,
+              "top": 13.382708549499512,
+              "start": 1068,
+              "end": 1365,
+              "draw": 1365
+            }
+          ],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 24.735000610351562,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563171
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        },
+        {
+          "label": "224-A",
+          "ids": [
+            "cat-8241213YJ3984A_part2-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8111.0315,
+              9.7,
+              1061.0731
+            ],
+            "target": [
+              8114.3,
+              12,
+              1057.9
+            ],
+            "yaw": -0.8002070658508713,
+            "pitch": 0.48489415268936875,
+            "fov": 86,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241213YJ3984A_part2-0",
+              "mode": "Fine",
+              "roof": 16.4,
+              "eaves": 16.4,
+              "top": 16.399999618530273,
+              "start": 0,
+              "end": 315,
+              "draw": 315
+            }
+          ],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 24.735000610351562,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563171
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        },
+        {
+          "label": "224-B",
+          "ids": [
+            "cat-8241213YJ3984A_part2-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8130,
+              12,
+              1066
+            ],
+            "target": [
+              8114.3,
+              12,
+              1057.9
+            ],
+            "yaw": 1.0944911659600385,
+            "pitch": 0,
+            "fov": 70,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241213YJ3984A_part2-0",
+              "mode": "Fine",
+              "roof": 16.4,
+              "eaves": 16.4,
+              "top": 16.399999618530273,
+              "start": 0,
+              "end": 315,
+              "draw": 315
+            }
+          ],
+          "heritage": {
+            "native": {
+              "meshes": 216,
+              "p3": [
+                {
+                  "y": 24.735000610351562,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "bodega": [
+                {
+                  "y": 13,
+                  "name": "Barrio · entorno · residential-roof"
+                }
+              ],
+              "c196": [],
+              "triangles": 563171
+            },
+            "low": null,
+            "p3Visual": false,
+            "p3Physical": true,
+            "bodegaPhysical": true,
+            "c196Physical": false
+          },
+          "nativeRows": [],
+          "errors": []
+        }
+      ],
+      "sector": {
+        "far": [
+          {
+            "id": "cat-8241213YJ3984A_part2-0",
+            "mode": "Aerial",
+            "roof": null,
+            "eaves": null,
+            "top": 16.399999618530273,
+            "start": 37590,
+            "end": 37638,
+            "draw": 195249
+          },
+          {
+            "id": "cat-8341127YJ3984A_part1-0",
+            "mode": "Aerial",
+            "roof": null,
+            "eaves": null,
+            "top": 13.382708549499512,
+            "start": 57690,
+            "end": 57885,
+            "draw": 195249
+          }
+        ],
+        "farNative": {
+          "native": null,
+          "low": {
+            "meshes": 1,
+            "p3": [
+              {
+                "y": 24.735000610351562,
+                "name": "Teodoro Llorente · volumen posterior P3"
+              }
+            ],
+            "bodega": [],
+            "c196": [],
+            "triangles": 16
+          },
+          "p3Visual": true,
+          "p3Physical": false,
+          "bodegaPhysical": false,
+          "c196Physical": false
+        },
+        "returned": {
+          "native": {
+            "meshes": 216,
+            "p3": [
+              {
+                "y": 24.735000610351562,
+                "name": "Barrio · entorno · residential-roof"
+              }
+            ],
+            "bodega": [
+              {
+                "y": 13,
+                "name": "Barrio · entorno · residential-roof"
+              }
+            ],
+            "c196": [],
+            "triangles": 563171
+          },
+          "low": null,
+          "p3Visual": false,
+          "p3Physical": true,
+          "bodegaPhysical": true,
+          "c196Physical": false
+        },
+        "nativeRows": [],
+        "errors": [],
+        "camera": {
+          "mode": "fly",
+          "eye": [
+            8225.924,
+            27,
+            1163
+          ],
+          "target": [
+            8225.924,
+            13,
+            1155.272
+          ],
+          "yaw": 0,
+          "pitch": -1.0664189041220216,
+          "fov": 65,
+          "targetLift": 0,
+          "visitPose": false,
+          "untouched": false
+        }
+      },
+      "planSHA256": "8aa11ba0ffb10f83204522690962ae3385890f68faa62c669b368a17539456c1"
+    }
+  },
+  "limits": "Modo Atlas progresivo y Simulador WebGL2 real por software. No validación de WebGPU/iPhone físico ni Atlas editorial clásico. Cuatro recorridos de transición, no prueba de circulación física ni de toda una calle.",
+  "coldStartAndRetest": {
+    "atlas-candidate": {
+      "cold": {
+        "label": "bodega-A",
+        "ids": [],
+        "exception": "Page.wait_for_function: Timeout 180000ms exceeded.",
+        "errors": []
+      },
+      "warmApproach": {
+        "label": "p3-warm",
+        "ids": [],
+        "camera": {
+          "mode": "fly",
+          "eye": [
+            8261,
+            57,
+            1130
+          ],
+          "target": [
+            8225.924,
+            16,
+            1155.272
+          ],
+          "yaw": 2.1951437537635132,
+          "pitch": -0.7589069298018789,
+          "fov": 53,
+          "targetLift": 0,
+          "visitPose": false,
+          "untouched": false
+        },
+        "active": [],
+        "heritage": {
+          "native": {
+            "meshes": 216,
+            "p3": [
+              {
+                "y": 24.735000610351562,
+                "name": "Barrio · entorno · residential-roof"
+              }
+            ],
+            "bodega": [
+              {
+                "y": 13,
+                "name": "Barrio · entorno · residential-roof"
+              }
+            ],
+            "c196": [],
+            "triangles": 563171
+          },
+          "low": null,
+          "p3Visual": false,
+          "p3Physical": true,
+          "bodegaPhysical": true,
+          "c196Physical": false
+        },
+        "nativeRows": [],
+        "errors": []
+      },
+      "readyAfterRetest": true,
+      "errors": []
+    },
+    "sim-base": {
+      "cold": {
+        "label": "bodega-A",
+        "ids": [],
+        "exception": "Page.wait_for_function: Timeout 180000ms exceeded.",
+        "errors": []
+      },
+      "warmApproach": {
+        "label": "p3-warm",
+        "ids": [],
+        "camera": {
+          "mode": "fly",
+          "eye": [
+            8261,
+            57,
+            1130
+          ],
+          "target": [
+            8225.924,
+            16,
+            1155.272
+          ],
+          "yaw": 2.1951437537635132,
+          "pitch": -0.7589069298018789,
+          "fov": 53,
+          "targetLift": 0,
+          "visitPose": false,
+          "untouched": false
+        },
+        "active": [],
+        "heritage": {
+          "native": {
+            "meshes": 216,
+            "p3": [
+              {
+                "y": 18.376014709472656,
+                "name": "Barrio · entorno · residential-roof"
+              }
+            ],
+            "bodega": [
+              {
+                "y": 13,
+                "name": "Barrio · entorno · residential-roof"
+              }
+            ],
+            "c196": [],
+            "triangles": 563021
+          },
+          "low": null,
+          "p3Visual": false,
+          "p3Physical": true,
+          "bodegaPhysical": true,
+          "c196Physical": false
+        },
+        "nativeRows": [],
+        "errors": []
+      },
+      "readyAfterRetest": true,
+      "errors": []
+    },
+    "sim-candidate": {
+      "cold": {
+        "label": "bodega-A",
+        "ids": [],
+        "exception": "Page.wait_for_function: Timeout 180000ms exceeded.",
+        "errors": []
+      },
+      "warmApproach": {
+        "label": "p3-warm",
+        "ids": [],
+        "camera": {
+          "mode": "fly",
+          "eye": [
+            8261,
+            57,
+            1130
+          ],
+          "target": [
+            8225.924,
+            16,
+            1155.272
+          ],
+          "yaw": 2.1951437537635132,
+          "pitch": -0.7589069298018789,
+          "fov": 53,
+          "targetLift": 0,
+          "visitPose": false,
+          "untouched": false
+        },
+        "active": [],
+        "heritage": {
+          "native": {
+            "meshes": 216,
+            "p3": [
+              {
+                "y": 24.735000610351562,
+                "name": "Barrio · entorno · residential-roof"
+              }
+            ],
+            "bodega": [
+              {
+                "y": 13,
+                "name": "Barrio · entorno · residential-roof"
+              }
+            ],
+            "c196": [],
+            "triangles": 563171
+          },
+          "low": null,
+          "p3Visual": false,
+          "p3Physical": true,
+          "bodegaPhysical": true,
+          "c196Physical": false
+        },
+        "nativeRows": [],
+        "errors": []
+      },
+      "readyAfterRetest": true,
+      "errors": []
+    }
+  }
+}

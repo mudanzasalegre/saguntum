@@ -1,3 +1,4 @@
+import {emitLlorente196,withLlorente196Aerial} from './puerto-llorente196-canopy.js';
 import {withLlorente156Aerial} from './puerto-llorente156-roof.js';
 import {withLlorente151Aerial} from './puerto-llorente151-roof.js';
 import {withCatorce51Aerial} from './puerto-catorce51-roof.js';
@@ -44,6 +45,7 @@ export async function aerialGeometry(response,heightAt,key){
   const pabloInterior=withPabloInteriorAerial(parcels,key,heightAt);
   const cendoya154=withCendoya154Aerial(parcels,key,heightAt);
   const llombart=withLlombart45Aerial(parcels,key,heightAt);
+  const llorente196=withLlorente196Aerial(parcels,key,heightAt);
   const catorce55=withCatorce55Aerial(parcels,key,heightAt);
   const catorce51=withCatorce51Aerial(parcels,key,heightAt);
   const llorente151=withLlorente151Aerial(parcels,key,heightAt);
@@ -176,6 +178,16 @@ export async function aerialGeometry(response,heightAt,key){
           wallSegment(a,b,ya,yb);
         }
       }
+      // This low-height P1 is missing from the packed skyline. The added
+      // exact nonoverlapping row is masked by its ordinary resident sector.
+      if(row===llorente196)emitLlorente196(stockTop,(P,surface,tone)=>{
+        const start=g.position.length/3,colour=new Color(tone),[a,b,c]=P;
+        const ux=c[0]-a[0],uy=c[1]-a[1],uz=c[2]-a[2],vx=b[0]-a[0],vy=b[1]-a[1],vz=b[2]-a[2];
+        const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,norm=Math.hypot(nx,ny,nz);
+        if(norm<1e-8)return;
+        for(const [X,Y,Z]of P)vertex(X,Y,Z,nx/norm,ny/norm,nz/norm,colour);
+        for(let j=1;j<P.length-1;j++)g.index.push(start,start+j+1,start+j);
+      });
       g.rows.push({id,sector,x,z,start:begin,end:g.index.length});
     }
   }
