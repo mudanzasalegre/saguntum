@@ -6,6 +6,7 @@ import {streetTrees} from './territory-street-trees.js';
 import {insideRing} from './territory-coordinates.js';
 import {palancaCrossingContact} from './sagunto-palanca-crossing-contact.js';
 import {veraCrossingY,applyVeraCrossingY} from './sagunto-vera-crossing-contact.js';
+import {albalatCrossingY} from './sagunto-albalat-crossing-contact.js';
 import {terolCrossingY} from './sagunto-terol-crossing-contact.js';
 import {piCrownVertical} from './sagunto-pi-crown-vertical.js';
 import {emiliCrossingStripe} from './sagunto-emili-crossing-stripes.js';
@@ -385,7 +386,7 @@ export async function streetFurniture(){
       }else if(o.kind==='crossing'&&Number.isFinite(o.heading)){
         const w=Math.min(14,o.width||5),n=Math.max(2,Math.floor((w-.3)/.90));
         const contactOffsets=palancaCrossingContact(o,roads,n,heightAt);
-        const contactPlanes=veraCrossingY(o,roads,n,heightAt)??terolCrossingY(o,roads,n,heightAt);
+        const contactPlanes=veraCrossingY(o,roads,n,heightAt)??terolCrossingY(o,roads,n,heightAt)??albalatCrossingY(o,roads,n,heightAt,areas);
         for(let i=0;i<n;i++){
           const s=(i-(n-1)/2)*.90,measured=emiliCrossingStripe(o,roads,n,i);
           let x=o.x+s*Math.cos(o.heading),z=o.z-s*Math.sin(o.heading);

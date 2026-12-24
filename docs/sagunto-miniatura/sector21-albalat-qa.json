@@ -1,0 +1,1416 @@
+{
+  "signature": "339a210159ffca93fa1a5e2ed659925f27770f34b7d2f900114bfb7d91fddae5",
+  "head": "6eec919580e339094a2de9b26dd2e74a6a45503d",
+  "actual": 12,
+  "plan": 4,
+  "plans": {
+    "atlas": {
+      "sha256": "d28491f3579e5e15ae3022c4db57a03b663023443516358fc42ae09842e2b2ba",
+      "exact": true
+    },
+    "sim": {
+      "sha256": "8aa11ba0ffb10f83204522690962ae3385890f68faa62c669b368a17539456c1",
+      "exact": true
+    }
+  },
+  "pairs": [
+    {
+      "mode": "atlas",
+      "label": "albalat-n",
+      "pixelsAbove10": 24340,
+      "differenceBBox": [
+        0,
+        62,
+        546,
+        364
+      ],
+      "baseSHA": "43bab52f52f7e621bb7b90aa4f068d89c45dfeb2e709beb9b361319d7351b36e",
+      "candidateSHA": "9e82c3f61ab8f2adcfdbd6b0debba5568f6025913a804dd860f3a0db94aa5e7f",
+      "baseMin": -0.05464184397664695,
+      "candidateMin": 0.011411094212050443,
+      "candidateMax": 0.047032630904325856,
+      "graphicsBase": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 0
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 216,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 4
+          },
+          "patrimonio": "sin iniciar"
+        }
+      },
+      "graphicsCandidate": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 0
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 69,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 4
+          },
+          "patrimonio": "sin iniciar"
+        }
+      }
+    },
+    {
+      "mode": "atlas",
+      "label": "albalat-s",
+      "pixelsAbove10": 5355,
+      "differenceBBox": [
+        237,
+        62,
+        544,
+        327
+      ],
+      "baseSHA": "1030eacf6369afc52791d41e824e23f152666cfafbb7a6dd88e23fc6c20d5ea6",
+      "candidateSHA": "bd4203236613c0e887083f621dc2428565baa13e2d984d1a9ef11ccec5a8cc6e",
+      "baseMin": -0.05464184397664695,
+      "candidateMin": 0.011411094212050443,
+      "candidateMax": 0.047032630904325856,
+      "graphicsBase": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 0
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 216,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 4
+          },
+          "patrimonio": "sin iniciar"
+        }
+      },
+      "graphicsCandidate": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 0
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 69,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 4
+          },
+          "patrimonio": "sin iniciar"
+        }
+      }
+    },
+    {
+      "mode": "atlas",
+      "label": "albalat-plan",
+      "pixelsAbove10": 5619,
+      "differenceBBox": [
+        265,
+        219,
+        533,
+        382
+      ],
+      "baseSHA": "ba990ddd6a5319c26dcb376efa16eb548ad8a303bde50daa784ae0bfbf790a59",
+      "candidateSHA": "d4adcf05c894c396073f2856d68bd95f2513c58322a6069829f6a369ac49f5df",
+      "baseMin": -0.05464184397664695,
+      "candidateMin": 0.011411094212050443,
+      "candidateMax": 0.047032630904325856,
+      "graphicsBase": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 0
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 216,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 3
+          },
+          "patrimonio": "sin iniciar"
+        }
+      },
+      "graphicsCandidate": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 0
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 69,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 1
+          },
+          "patrimonio": "sin iniciar"
+        }
+      }
+    },
+    {
+      "mode": "sim",
+      "label": "albalat-n",
+      "pixelsAbove10": 2938,
+      "differenceBBox": [
+        247,
+        280,
+        546,
+        320
+      ],
+      "baseSHA": "4f6b74307c3dbbd6374ecc644eaaec00f8c10c7ed55b8b3f38ca809ab67a5deb",
+      "candidateSHA": "cfdf1695c31e0113a11cde5bc2d630bb9c3f8c902c7e7cd1a415b68160cf3158",
+      "baseMin": -0.05464184397664695,
+      "candidateMin": 0.011411094212050443,
+      "candidateMax": 0.047032630904325856,
+      "graphicsBase": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 0
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 157,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 4
+          },
+          "patrimonio": "sin iniciar"
+        }
+      },
+      "graphicsCandidate": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 0
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 486,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 4
+          },
+          "patrimonio": "sin iniciar"
+        }
+      }
+    },
+    {
+      "mode": "sim",
+      "label": "albalat-s",
+      "pixelsAbove10": 5357,
+      "differenceBBox": [
+        237,
+        62,
+        544,
+        327
+      ],
+      "baseSHA": "6f59c68b49d147125dea4ed521a1a9122d79f5b87434e73bb55b7317e8a5da1f",
+      "candidateSHA": "57c66b07d912896d4667832d259f2ead39899b093b66e45c02d625f763c3eb57",
+      "baseMin": -0.05464184397664695,
+      "candidateMin": 0.011411094212050443,
+      "candidateMax": 0.047032630904325856,
+      "graphicsBase": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 0
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 157,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 3
+          },
+          "patrimonio": "sin iniciar"
+        }
+      },
+      "graphicsCandidate": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 0
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 486,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 4
+          },
+          "patrimonio": "sin iniciar"
+        }
+      }
+    },
+    {
+      "mode": "sim",
+      "label": "albalat-plan",
+      "pixelsAbove10": 5619,
+      "differenceBBox": [
+        265,
+        219,
+        533,
+        382
+      ],
+      "baseSHA": "d797dafd49ab7f83a08ad6b86ab8bc638a6fc8132f17ddb1512ded0afd3da689",
+      "candidateSHA": "2e3a1d6b168ac059c6df58adfdff86bfe208108237736eacfc16ec90844a0243",
+      "baseMin": -0.05464184397664695,
+      "candidateMin": 0.011411094212050443,
+      "candidateMax": 0.047032630904325856,
+      "graphicsBase": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 0
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 157,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 1
+          },
+          "patrimonio": "sin iniciar"
+        }
+      },
+      "graphicsCandidate": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 0
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 486,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 3
+          },
+          "patrimonio": "sin iniciar"
+        }
+      }
+    }
+  ],
+  "note": "Technical gates verified; manual image review remains required. Pixel difference alone is not model fidelity.",
+  "manualVisualReview": {
+    "pass": true,
+    "scope": "Inspección de seis comparativas reales, ambas direcciones y vista superior. Cinco bandas visibles, sin flotación perceptible ni modificación de su disposición. El entorno conserva su forma; no se certifica el estado físico de la señalización."
+  },
+  "limits": "Pruebas WebGL 2 en WPE cloud, no WebGPU ni Safari físico ni Atlas editorial clásico visual. No nueva longitud certificada."
+}
