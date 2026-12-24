@@ -1,4 +1,5 @@
 import {createGeneralPrimCrossing,isReplacedGeneralPrimCrossing} from './puerto-general-prim-crossing.js';
+import {createBegonyaCrossing,isReplacedBegonyaCrossing} from './puerto-begonya-crossing.js';
 import {CASTELL_PAVING,castellPavingMaterial,setCastellPavingEra} from './theatre-castell-paving.js';
 import * as T from 'three';
 import {SectorStream} from './territory-stream.js';
@@ -64,6 +65,8 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     const streetMesh=draw(streetGeometry(main,heightAt,fronts,palmeraTriangles,rigolaTriangles,pavers,null,westGravel,estany),rg);
     const generalPrim=sector.id==='8_1'&&streetMesh?createGeneralPrimCrossing({T,data,sectorId:sector.id,fronts,geometry:streetMesh.geometry,heritage}):null;
     if(generalPrim)vg.add(generalPrim.group);
+    const begonya=sector.id==='8_1'&&streetMesh?createBegonyaCrossing({T,data,sectorId:sector.id,fronts,geometry:streetMesh.geometry,heritage}):null;
+    if(begonya)vg.add(begonya.group);
     const estanyReserve=estany?.geometry&&draw(estany.geometry,rg);
     if(estanyReserve){
       estanyReserve.name=ESTANY_RESERVE;
@@ -106,8 +109,9 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       projectUtm:(x,z)=>({x,z}),physicalGrade:(x,z)=>heightAt(x,z)+.218}):null;
     if(romaCrossings)rg.add(romaCrossings);
     const replacesRoma=romaCrossings?romaSections.filter(r=>romaCrossings.userData.replaces.includes(r.id)):[];
-    let objects=(palosCrossing||benifairoCrossing||romaCrossings||generalPrim)?(data.objects||[]).filter(o=>
+    let objects=(palosCrossing||benifairoCrossing||romaCrossings||generalPrim||begonya)?(data.objects||[]).filter(o=>
       !(generalPrim&&isReplacedGeneralPrimCrossing(o))&&
+      !(begonya&&isReplacedBegonyaCrossing(o))&&
       !(palosCrossing&&isReplacedPalosCrossing(o))&&!(benifairoCrossing&&isReplacedBenifairoCrossing(o))&&
       !replacesRoma.some(r=>romaCrossingObject(o,r))):data.objects||[];
     if(sector.id==='8_1'&&!objects.some(o=>o.id==='puerto-virgen-de-begona-2024'))objects=[...objects,{id:'puerto-virgen-de-begona-2024',kind:'virgenBegonaPilotLaunch',x:8025.3,z:1472.5,heading:-65*Math.PI/180,displayOnly:true}];
@@ -130,8 +134,8 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       const halfX=size[0]*scale,halfZ=size[1]*scale,reach=Math.hypot(halfX,halfZ);
       indexBounds(solids,{...o,y,halfX,halfZ,height:size[2]*scale,c:Math.cos(yaw),s:Math.sin(yaw)},[o.x-reach,o.z-reach,o.x+reach,o.z+reach]);
     });
-    const refresh=generalPrim?(x,z,budget,key)=>{refreshStock?.(x,z,budget,key);generalPrim.refresh(key);}:refreshStock;
-    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,setShelf,westDuplicates,estanyReserve,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola,castell,generalPrim};
+    const refresh=generalPrim||begonya?(x,z,budget,key)=>{refreshStock?.(x,z,budget,key);generalPrim?.refresh(key);begonya?.refresh(key);}:refreshStock;
+    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,setShelf,westDuplicates,estanyReserve,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola,castell,generalPrim,begonya};
   },tile=>{
     if(tile.castell){castellSurfaces.delete(tile.castell);tile.castell.modern.material.dispose();}
     rigolaEra.detach(tile.rearRigola);tile.rearRigola?.material.dispose();
@@ -140,6 +144,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     tile.benifairoCrossing?.traverse(m=>m.material?.dispose());
     tile.romaCrossings?.traverse(m=>m.material?.dispose());
     tile.generalPrim?.disposeMaterial();
+    tile.begonya?.disposeMaterial();
     tile.palmeraFinish?.material.forEach(m=>m.dispose());
     for(const g of [tile.rg,tile.vg]){g.removeFromParent();g.traverse(m=>{if(m.isInstancedMesh)m.dispose();else if(m.geometry)m.geometry.dispose();});}
   },2);
