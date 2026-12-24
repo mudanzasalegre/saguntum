@@ -4,6 +4,10 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 import {streetTrees} from './territory-street-trees.js';
 import {insideRing} from './territory-coordinates.js';
+import {palancaCrossingContact} from './sagunto-palanca-crossing-contact.js';
+import {veraCrossingY,applyVeraCrossingY} from './sagunto-vera-crossing-contact.js';
+import {terolCrossingY} from './sagunto-terol-crossing-contact.js';
+import {albalatCrossingY} from './sagunto-albalat-crossing-contact.js';
 
 const V=(x,y,z)=>new T.Vector3(x,y,z);
 const up=V(0,1,0), white=new T.Color();
@@ -445,11 +449,11 @@ export async function streetFurniture(){
   const projected=new Set(['crossing','treeContact','treePit']);
   function build(group,objects,roads,areas,heightAt,heritage,onSolid,avenues){
     const pooled=new Map();
-    const add=(kind,x,y,z,yaw,sx=1,sy=sx,sz=sx,era)=>{
+    const add=(kind,x,y,z,yaw,sx=1,sy=sx,sz=sx,era,contactY)=>{
       if(!pooled.has(kind))pooled.set(kind,[]);
       const slopeX=projected.has(kind)?(heightAt(x+.5,z)-heightAt(x-.5,z)):0;
       const slopeZ=projected.has(kind)?(heightAt(x,z+.5)-heightAt(x,z-.5)):0;
-      pooled.get(kind).push({x,y,z,yaw,sx,sy,sz,era,pitch:-Math.atan(slopeX*Math.sin(yaw)+slopeZ*Math.cos(yaw)),
+      pooled.get(kind).push({x,y,z,yaw,sx,sy,sz,era,contactY,pitch:-Math.atan(slopeX*Math.sin(yaw)+slopeZ*Math.cos(yaw)),
         roll:Math.atan(slopeX*Math.cos(yaw)-slopeZ*Math.sin(yaw))});
     };
     const direction=(o)=>{
@@ -477,9 +481,11 @@ export async function streetFurniture(){
         if(square)add('treePit',o.x,y+.146,o.z,0,.99,1,.99);
       }else if(o.kind==='crossing'&&Number.isFinite(o.heading)){
         const w=Math.min(14,o.width||5),n=Math.max(2,Math.floor((w-.3)/.90));
+        const contactOffsets=palancaCrossingContact(o,roads,n,heightAt);
+        const contactPlanes=veraCrossingY(o,roads,n,heightAt)??terolCrossingY(o,roads,n,heightAt)??albalatCrossingY(o,roads,n,heightAt,areas);
         for(let i=0;i<n;i++){
           const s=(i-(n-1)/2)*.90,x=o.x+s*Math.cos(o.heading),z=o.z-s*Math.sin(o.heading);
-          add('crossing',x,heightAt(x,z)+.234,z,o.heading,.45,1,2.45);
+          add('crossing',x,heightAt(x,z)+.234+(contactOffsets?.[i]??0),z,o.heading,.45,1,2.45,undefined,contactPlanes?.[i]);
           pooled.get('crossing').at(-1).centre=o;
         }
       }else if(prototypes[o.kind]){
@@ -520,7 +526,7 @@ export async function streetFurniture(){
           }
           if(heritage?.isReplaced('',row.x,row.z)||(isTree?heritage?.ownsVegetation(row.x,row.z):heritage?.ownsFurniture(row.x,row.z)))continue;
           dummy.position.set(row.x,row.y,row.z);dummy.rotation.set(row.pitch,row.yaw,row.roll,'YXZ');dummy.scale.set(row.sx,row.sy,row.sz);
-          dummy.updateMatrix();mesh.setMatrixAt(i++,dummy.matrix);
+          dummy.updateMatrix();if(row.contactY)applyVeraCrossingY(dummy.matrix,row.contactY);mesh.setMatrixAt(i++,dummy.matrix);
         }
         mesh.count=i;mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();
       };
