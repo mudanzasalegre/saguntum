@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {appendGiletSidewalk} from './sagunto-gilet-sidewalk.js';
+import {isSantFrancescNorthMargin,finishSantFrancescNorthMargin} from './sagunto-sant-francesc-north-margin.js';
 
 const directory=new URL('../assets/territory/street-fronts/',import.meta.url);
 let catalogue;
@@ -41,6 +42,7 @@ export function appendStreetFronts(front,heightAt,pos,uv,profiles,indices){
   for(const [polygons,sidewalk] of [[footways,true],[margins,false]]){
     const level=sidewalk?.32:.19,slot=sidewalk?1:0;
     for(const polygon of polygons){
+      const firstIndex=indices.length,localMargin=isSantFrancescNorthMargin(front.origin,polygon,sidewalk);
       const rings=polygon.map(unpack),faces=T.ShapeUtils.triangulateShape(rings[0],rings.slice(1)),points=rings.flat();
       // Keep the joints parallel to the longest straight plot edge.
       let ux=1,uz=0,longest=0;
@@ -64,6 +66,7 @@ export function appendStreetFronts(front,heightAt,pos,uv,profiles,indices){
         triangle(a,mid,c,ia,im,ic,depth+1);triangle(mid,b,c,im,ib,ic,depth+1);
       }
       for(const [a,b,c] of faces)triangle(points[a],points[b],points[c],pointIndices[a],pointIndices[b],pointIndices[c],0);
+      if(localMargin)finishSantFrancescNorthMargin(firstIndex,pos,uv,profiles,indices);
     }
   }
   for(const ring of kerbs){

@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {streetTrees} from './territory-street-trees.js';
 import {resource,territoryBase} from './territory-ground.js';
+import {travessaCrownGroups} from './sagunto-travessa-crown-groups.js';
 
 // Measured canopy maxima, organized in metric tiles. A record denotes the
 // crown of a vegetation group and may include several adjacent orchard trees.
@@ -43,6 +44,11 @@ export function createCanopy(scene,heightAt,heritage){
         t.low=Math.min(t.low,y);t.high=Math.max(t.high,y+height);t.max=Math.max(t.max,height);
       }
     }
+    const local=travessaCrownGroups(index,input,radii,heightAt),sector=groups.get('3,-1');
+    if(sector)for(const r of local){
+      sector.rows.push(r);sector.low=Math.min(sector.low,r.y);sector.high=Math.max(sector.high,r.y+r.height);sector.max=Math.max(sector.max,r.height);
+    }
+    stats.localInterpretive=sector?local.length:0;
     for(const t of groups.values()){
       if(!t.rows.length)continue;
       t.sphere=new T.Sphere(new T.Vector3(t.x,(t.low+t.high)*.5,t.z),Math.hypot(726,(t.high-t.low)*.5));
