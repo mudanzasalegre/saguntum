@@ -1,6 +1,10 @@
 # Registro de integración de la rama de recopilación
 
-Corte del 24/12/2026, sobre `main` v92 (`1a5d29e1f4000a1696d6dd56dbcfbbe693f5b6ca`) y `sagunto-miniatura-recopilacion` (`6a9b72dab745d2f8b09d31c558fdaf6363d2f964`). 75 commits exclusivos de recopilación al comienzo de la consolidación. El estado se refiere al cambio funcional, no a si Git conserva el SHA anterior como antecesor. No fusionar la rama completa sin preservar las mejoras más recientes de `main`.
+Corte del 24/12/2026, sobre `main` v93 (`5631dd35d2aca1979ea45ad499e3fb2542599bc4`) y `sagunto-miniatura-recopilacion` (`6a9b72dab745d2f8b09d31c558fdaf6363d2f964`). 75 commits exclusivos de recopilación al comienzo de la consolidación. El estado se refiere al cambio funcional, no a si Git conserva el SHA anterior como antecesor. No fusionar la rama completa sin preservar las mejoras más recientes de `main`.
+
+## Integraciones independientes
+
+- v94: cuatro acabados bajos en Palància 11 y Llorente 126, portados al worker progresivo con pruebas reales; [detalle](v94-palancia-llorente-integracion.md). No implica incorporar íntegramente los commits de otros cuatro frentes de Puerto.
 
 ## Estado por commit
 

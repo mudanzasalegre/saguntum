@@ -1,3 +1,5 @@
+import {applyPalancia11Finish} from './puerto-palancia11-worker-finish.js';
+import {applyLlorente126Finish} from './puerto-llorente126-worker-finish.js';
 import {BufferAttribute,BufferGeometry} from '../assets/vendor/three.core.js';
 import {terrainSampler} from './territory-coordinates.js';
 import {aerialGeometry,aerialBatches} from './territory-building-aerial.js';
@@ -13,7 +15,7 @@ function trimSources(){
   if(!retained.has(key))sourceTiles.delete(key);
  }
 }
-function postGeometry(key,result){
+function postGeometry(key,result,finish=null){
   const geometry=new BufferGeometry();
   geometry.setAttribute('position',new BufferAttribute(result.position,3));
   geometry.setIndex(new BufferAttribute(result.index,1));
@@ -21,6 +23,7 @@ function postGeometry(key,result){
   geometry.computeBoundingSphere();
   result.vertexNormals=geometry.attributes.normal.array;
   result.sphere=[...geometry.boundingSphere.center.toArray(),geometry.boundingSphere.radius];
+  if(finish)result=finish(result);
   self.postMessage({key,result},[result.position.buffer,result.vertexNormals.buffer,result.color.buffer,result.uv.buffer,result.archMetric.buffer,result.archData.buffer,result.index.buffer]);
 }
 self.onmessage=async ({data:m})=>{
@@ -37,7 +40,8 @@ self.onmessage=async ({data:m})=>{
           const source=available.get(id);if(source?.profile){buildings.push(source.b);profiles.push(source.profile);}
         }
       }
-      postGeometry(m.key,buildBuildingBatch(buildings,profiles,heightAt,{fine:true}));return;
+      const options={fine:true},result=buildBuildingBatch(buildings,profiles,heightAt,options);
+      postGeometry(m.key,result,r=>applyLlorente126Finish(applyPalancia11Finish(r,buildings,profiles,options),buildings,profiles,options));return;
     }
     const res=m.url.endsWith('/adjoining.bin')?null:await fetch(m.url);
     if(res&&!res.ok)throw Error(String(res.status));
@@ -57,7 +61,7 @@ self.onmessage=async ({data:m})=>{
       sourceTiles.set(m.key,new Map(tile.buildings.map((b,i)=>[b.id,{b,profile:profiles?.[i]}])));
       trimSources();
     }
-    const result=buildBuildingBatch(tile.buildings,profiles,heightAt,{overview:m.key==='overview'});
-    postGeometry(m.key,result);
+    const options={overview:m.key==='overview'},result=buildBuildingBatch(tile.buildings,profiles,heightAt,options);
+    postGeometry(m.key,result,r=>applyLlorente126Finish(applyPalancia11Finish(r,tile.buildings,profiles,options),tile.buildings,profiles,options));
   }catch(e){self.postMessage({key:m.key,error:String(e)});}
 };
