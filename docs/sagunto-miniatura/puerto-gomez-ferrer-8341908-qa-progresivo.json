@@ -1,0 +1,573 @@
+{
+  "base_head": "383a038e25eaa7b38bc3365fc4f591beae854a64",
+  "scope": "Atlas progresivo y Simulador WebGL2; no producci\u00f3n",
+  "passed_3d_pairs": 14,
+  "actual_captures": 28,
+  "2d_pair_pixel_files_exact": true,
+  "poses": [
+    {
+      "suite": "pa-gomez1908-gable-383a",
+      "viewer": "atlas",
+      "case": "base",
+      "captures": [
+        {
+          "pose": "street",
+          "roof_rms": 1.0692927221909672,
+          "mode": "Street",
+          "indices": 81,
+          "eye": [
+            8075,
+            160,
+            965
+          ],
+          "target": [
+            8241.55,
+            14.7,
+            1032.75
+          ],
+          "fov": 55
+        },
+        {
+          "pose": "roof-near",
+          "roof_rms": 1.0692927221909672,
+          "mode": "Street",
+          "indices": 81,
+          "eye": [
+            8248.151,
+            26,
+            1022.042
+          ],
+          "target": [
+            8241.55,
+            14.7,
+            1032.75
+          ],
+          "fov": 65
+        },
+        {
+          "pose": "facade",
+          "roof_rms": 1.0692927221909672,
+          "mode": "Street",
+          "indices": 81,
+          "eye": [
+            8248.151,
+            9.388420000000025,
+            1022.042
+          ],
+          "target": [
+            8243.95,
+            12.1,
+            1028.85
+          ],
+          "fov": 65
+        },
+        {
+          "pose": "far-cold",
+          "roof_rms": 0.7445540976995184,
+          "mode": "Aerial",
+          "indices": 30,
+          "eye": [
+            6435,
+            450,
+            777
+          ],
+          "target": [
+            8241.55,
+            15,
+            1032.75
+          ],
+          "fov": 42
+        },
+        {
+          "pose": "return",
+          "roof_rms": 1.0692927221909672,
+          "mode": "Street",
+          "indices": 81,
+          "eye": [
+            8248.151,
+            26,
+            1022.042
+          ],
+          "target": [
+            8241.55,
+            14.7,
+            1032.75
+          ],
+          "fov": 65
+        }
+      ]
+    },
+    {
+      "suite": "pa-gomez1908-gable-383a",
+      "viewer": "atlas",
+      "case": "candidate",
+      "captures": [
+        {
+          "pose": "street",
+          "roof_rms": 0.015198473623596451,
+          "mode": "Street",
+          "indices": 69,
+          "eye": [
+            8075,
+            160,
+            965
+          ],
+          "target": [
+            8241.55,
+            14.7,
+            1032.75
+          ],
+          "fov": 55
+        },
+        {
+          "pose": "roof-near",
+          "roof_rms": 0.015198473623596451,
+          "mode": "Street",
+          "indices": 69,
+          "eye": [
+            8248.151,
+            26,
+            1022.042
+          ],
+          "target": [
+            8241.55,
+            14.7,
+            1032.75
+          ],
+          "fov": 65
+        },
+        {
+          "pose": "facade",
+          "roof_rms": 0.015198473623596451,
+          "mode": "Street",
+          "indices": 69,
+          "eye": [
+            8248.151,
+            9.388420000000025,
+            1022.042
+          ],
+          "target": [
+            8243.95,
+            12.1,
+            1028.85
+          ],
+          "fov": 65
+        },
+        {
+          "pose": "far-cold",
+          "roof_rms": 0.015425898479041337,
+          "mode": "Aerial",
+          "indices": 54,
+          "eye": [
+            6435,
+            450,
+            777
+          ],
+          "target": [
+            8241.55,
+            15,
+            1032.75
+          ],
+          "fov": 42
+        },
+        {
+          "pose": "return",
+          "roof_rms": 0.015198473623596451,
+          "mode": "Street",
+          "indices": 69,
+          "eye": [
+            8248.151,
+            26,
+            1022.042
+          ],
+          "target": [
+            8241.55,
+            14.7,
+            1032.75
+          ],
+          "fov": 65
+        }
+      ]
+    },
+    {
+      "suite": "pa-gomez1908-gable-383a",
+      "viewer": "sim",
+      "case": "base",
+      "captures": [
+        {
+          "pose": "street",
+          "roof_rms": 1.0692927221909672,
+          "mode": "Street",
+          "indices": 81,
+          "eye": [
+            8075,
+            160,
+            965
+          ],
+          "target": [
+            8241.55,
+            14.7,
+            1032.75
+          ],
+          "fov": 55
+        },
+        {
+          "pose": "roof-near",
+          "roof_rms": 1.0692927221909672,
+          "mode": "Street",
+          "indices": 81,
+          "eye": [
+            8248.151,
+            26,
+            1022.042
+          ],
+          "target": [
+            8241.55,
+            14.7,
+            1032.75
+          ],
+          "fov": 65
+        },
+        {
+          "pose": "facade",
+          "roof_rms": 1.0692927221909672,
+          "mode": "Street",
+          "indices": 81,
+          "eye": [
+            8248.151,
+            9.388420000000025,
+            1022.042
+          ],
+          "target": [
+            8243.95,
+            12.1,
+            1028.85
+          ],
+          "fov": 65
+        },
+        {
+          "pose": "far-cold",
+          "roof_rms": 0.7445540976995184,
+          "mode": "Aerial",
+          "indices": 30,
+          "eye": [
+            6435,
+            450,
+            777
+          ],
+          "target": [
+            8241.55,
+            15,
+            1032.75
+          ],
+          "fov": 42
+        },
+        {
+          "pose": "return",
+          "roof_rms": 1.0692927221909672,
+          "mode": "Street",
+          "indices": 81,
+          "eye": [
+            8248.151,
+            26,
+            1022.042
+          ],
+          "target": [
+            8241.55,
+            14.7,
+            1032.75
+          ],
+          "fov": 65
+        }
+      ]
+    },
+    {
+      "suite": "pa-gomez1908-gable-383a",
+      "viewer": "sim",
+      "case": "candidate",
+      "captures": [
+        {
+          "pose": "street",
+          "roof_rms": 0.015198473623596451,
+          "mode": "Street",
+          "indices": 69,
+          "eye": [
+            8075,
+            160,
+            965
+          ],
+          "target": [
+            8241.55,
+            14.7,
+            1032.75
+          ],
+          "fov": 55
+        },
+        {
+          "pose": "roof-near",
+          "roof_rms": 0.015198473623596451,
+          "mode": "Street",
+          "indices": 69,
+          "eye": [
+            8248.151,
+            26,
+            1022.042
+          ],
+          "target": [
+            8241.55,
+            14.7,
+            1032.75
+          ],
+          "fov": 65
+        },
+        {
+          "pose": "facade",
+          "roof_rms": 0.015198473623596451,
+          "mode": "Street",
+          "indices": 69,
+          "eye": [
+            8248.151,
+            9.388420000000025,
+            1022.042
+          ],
+          "target": [
+            8243.95,
+            12.1,
+            1028.85
+          ],
+          "fov": 65
+        },
+        {
+          "pose": "far-cold",
+          "roof_rms": 0.015425898479041337,
+          "mode": "Aerial",
+          "indices": 54,
+          "eye": [
+            6435,
+            450,
+            777
+          ],
+          "target": [
+            8241.55,
+            15,
+            1032.75
+          ],
+          "fov": 42
+        },
+        {
+          "pose": "return",
+          "roof_rms": 0.015198473623596451,
+          "mode": "Street",
+          "indices": 69,
+          "eye": [
+            8248.151,
+            26,
+            1022.042
+          ],
+          "target": [
+            8241.55,
+            14.7,
+            1032.75
+          ],
+          "fov": 65
+        }
+      ]
+    },
+    {
+      "suite": "pa-gomez1908-gable-383a-fine",
+      "viewer": "atlas",
+      "case": "base",
+      "captures": [
+        {
+          "pose": "fine-roof",
+          "roof_rms": 1.0692927221909672,
+          "mode": "Fine",
+          "indices": 291,
+          "eye": [
+            8248.151,
+            26,
+            1022.042
+          ],
+          "target": [
+            8241.55,
+            14.7,
+            1032.75
+          ],
+          "fov": 65
+        },
+        {
+          "pose": "fine-facade",
+          "roof_rms": 1.0692927221909672,
+          "mode": "Fine",
+          "indices": 291,
+          "eye": [
+            8248.151,
+            9.388420000000025,
+            1022.042
+          ],
+          "target": [
+            8243.95,
+            12.1,
+            1028.85
+          ],
+          "fov": 65
+        }
+      ]
+    },
+    {
+      "suite": "pa-gomez1908-gable-383a-fine",
+      "viewer": "atlas",
+      "case": "candidate",
+      "captures": [
+        {
+          "pose": "fine-roof",
+          "roof_rms": 0.015198473623596451,
+          "mode": "Fine",
+          "indices": 267,
+          "eye": [
+            8248.151,
+            26,
+            1022.042
+          ],
+          "target": [
+            8241.55,
+            14.7,
+            1032.75
+          ],
+          "fov": 65
+        },
+        {
+          "pose": "fine-facade",
+          "roof_rms": 0.015198473623596451,
+          "mode": "Fine",
+          "indices": 267,
+          "eye": [
+            8248.151,
+            9.388420000000025,
+            1022.042
+          ],
+          "target": [
+            8243.95,
+            12.1,
+            1028.85
+          ],
+          "fov": 65
+        }
+      ]
+    },
+    {
+      "suite": "pa-gomez1908-gable-383a-fine",
+      "viewer": "sim",
+      "case": "base",
+      "captures": [
+        {
+          "pose": "fine-roof",
+          "roof_rms": 1.0692927221909672,
+          "mode": "Fine",
+          "indices": 291,
+          "eye": [
+            8248.151,
+            26,
+            1022.042
+          ],
+          "target": [
+            8241.55,
+            14.7,
+            1032.75
+          ],
+          "fov": 65
+        },
+        {
+          "pose": "fine-facade",
+          "roof_rms": 1.0692927221909672,
+          "mode": "Fine",
+          "indices": 291,
+          "eye": [
+            8248.151,
+            9.388420000000025,
+            1022.042
+          ],
+          "target": [
+            8243.95,
+            12.1,
+            1028.85
+          ],
+          "fov": 65
+        }
+      ]
+    },
+    {
+      "suite": "pa-gomez1908-gable-383a-fine",
+      "viewer": "sim",
+      "case": "candidate",
+      "captures": [
+        {
+          "pose": "fine-roof",
+          "roof_rms": 0.015198473623596451,
+          "mode": "Fine",
+          "indices": 267,
+          "eye": [
+            8248.151,
+            26,
+            1022.042
+          ],
+          "target": [
+            8241.55,
+            14.7,
+            1032.75
+          ],
+          "fov": 65
+        },
+        {
+          "pose": "fine-facade",
+          "roof_rms": 0.015198473623596451,
+          "mode": "Fine",
+          "indices": 267,
+          "eye": [
+            8248.151,
+            9.388420000000025,
+            1022.042
+          ],
+          "target": [
+            8243.95,
+            12.1,
+            1028.85
+          ],
+          "fov": 65
+        }
+      ]
+    }
+  ],
+  "actual_classic_safe": {
+    "passed": true,
+    "real_3d": true,
+    "pairs": 2,
+    "front_max_contact_delta_m": 0,
+    "poses": {
+      "roof": {
+        "mode": "seguro",
+        "base_rms": 0.40526565882075266,
+        "candidate_rms": 0.015190598980775872,
+        "rays": 124,
+        "front_same_wall_rays": 35,
+        "screenshot_sha256": [
+          "b4152b4e2d792e5dd8b3b79b21713ca9febedef37281051492cc422ea1ef9dd9",
+          "6a821ede7ec1d44dfd50acc94d90b5d48fb3578f2ea9da2bfbba664132538b87"
+        ]
+      },
+      "facade": {
+        "mode": "seguro",
+        "base_rms": 0.40526565882075266,
+        "candidate_rms": 0.015190598980775872,
+        "rays": 124,
+        "front_same_wall_rays": 35,
+        "screenshot_sha256": [
+          "a1fd6430e2271649607a0fa6974c8c4df1a21cde08e85b10369af64cc184c380",
+          "3ea14c497c1f9eb48ad04d45035f3c13c6e267042cff1c9ffd4addffd1acda82"
+        ]
+      }
+    }
+  },
+  "actual_captures_total": 32,
+  "pairs_total": 16
+}

@@ -1,3 +1,4 @@
+import {gomez1908Near} from './puerto-gomez1908-gable.js';
 import {libertad22Near,libertad22Upper} from './puerto-libertad22-hip.js';
 import {gomez36P5Top} from './puerto-gomez36-p5-roof.js';
 import {useArenal126,emitArenal126} from './puerto-arenal126-facade.js';
@@ -239,7 +240,7 @@ function build(buildings,overview,profiles,fine=false){
     // Preserve all previously authored roofs, plus the stock lower walls
     // and bay-height datum of the measured B flat/plane envelopes.
     const libertad28=documentedRoof===undefined&&roof===stockRoof&&!overview&&!localFacade&&!sector21Roof&&!catorce51Roof&&!upperPlane&&flatTop===null&&!observedProfile&&pitched&&!plane&&!terrace&&!palmera&&localRoof===null&&!measuredSection&&!arenalMass&&!octubrePlane&&obreroTop===null&&estellesTop===null?libertad28Gable(b,rings,floor,fabric):null;
-    const libertad22=!overview&&documentedRoof===undefined&&roof===stockRoof&&!localFacade&&!sector21Roof&&!upperPlane&&!catorce51Roof&&flatTop===null&&libertadP6===null&&!libertad28&&!observedProfile&&!pitched&&!plane&&!terrace&&!palmera&&localRoof===null&&!measuredSection&&!arenalMass&&!octubrePlane&&obreroTop===null?libertad22Near(b,rings,fabric,floor,roof):null;
+    const libertad22=!overview&&documentedRoof===undefined&&roof===stockRoof&&!localFacade&&!sector21Roof&&!upperPlane&&!catorce51Roof&&flatTop===null&&libertadP6===null&&!libertad28&&!observedProfile&&!pitched&&!plane&&!terrace&&!palmera&&localRoof===null&&!measuredSection&&!arenalMass&&!octubrePlane&&obreroTop===null?(libertad22Near(b,rings,fabric,floor,roof)??gomez1908Near(b,rings,fabric,floor,roof)):null;
     const capFace=libertad22||libertad28?()=>{}:libertadP6!==null?(points,ys,surface,c,family)=>face(points,ys.map(()=>libertadP6),surface,c,family):
       upperPlane||catorce51Roof?()=>{}:flatTop!==null?
       (points,ys,surface,c,family)=>face(points,ys.map(y=>y+flatTop-roof),surface,c,family):

@@ -1,3 +1,4 @@
+import {gomez1908Aerial} from './puerto-gomez1908-gable.js';
 import {libertad22Aerial} from './puerto-libertad22-hip.js';
 import {withGomez36P5Far} from './puerto-gomez36-p5-roof.js';
 import {ARENAL124,arenal124Plan,withArenal124Aerial} from './puerto-arenal124-form.js';
@@ -99,7 +100,7 @@ export async function aerialGeometry(response,heightAt,key){
           floor:ground[ground.length>>1],groundHigh:ground.at(-1),stockTop,coarseFacade:facade,coarseTint:tint}):null;
       const libertadGable=documentedRoof===undefined&&ramsTop===null&&!sector21Roof&&!measured&&!catorce55Roof&&!llorente156Roof&&row!==llorente151&&row===libertad28?.row?libertad28.section:null;
       const c49plane=documentedRoof===undefined&&!sector21Roof&&!profile&&!measured&&!catorce55Roof&&!llorente156Roof&&row===cendoya49?.row?cendoya49.plane:null;
-      const libertad22=documentedRoof===undefined&&ramsTop===null&&!sector21Roof&&!measured&&!c49plane&&!libertadGable&&row!==libertad6&&!llorente111?.has(row)&&!gomez36P5?.has(row)&&!cendoya49?.neighbours.has(row)&&!catorceRoof&&!llombartRoof&&!catorce55Roof&&!llorente156Roof&&!palmera&&!terrace&&!octubrePlane&&estellesTop===undefined?libertad22Aerial(row,packageKey,sector,ground,stockTop):null;
+      const libertad22=documentedRoof===undefined&&ramsTop===null&&!sector21Roof&&!measured&&!c49plane&&!libertadGable&&row!==libertad6&&!llorente111?.has(row)&&!gomez36P5?.has(row)&&!cendoya49?.neighbours.has(row)&&!catorceRoof&&!llombartRoof&&!catorce55Roof&&!llorente156Roof&&!palmera&&!terrace&&!octubrePlane&&estellesTop===undefined?(libertad22Aerial(row,packageKey,sector,ground,stockTop)??gomez1908Aerial(row,packageKey,sector,ground,stockTop)):null;
       const top=libertad22?.peak??dianaRoof??ramsTop??octubrePlane?.peak??arenal110AerialTop(row,arenal110)??libertadRearAerialTop(row,packageKey,sector,ground)??estellesTop??measured?.top??catorceRoof?.peak??llombartRoof?.peak??catorce55Roof?.peak??llorente156Roof?.peak??(documentedRoof===undefined&&ramsTop===null&&!sector21Roof&&!measured&&row!==llorente151&&row===libertad6?20.295:null)??libertadGable?.peak??(documentedRoof===undefined&&!sector21Roof&&!profile?llorente111?.get(row):null)??(documentedRoof===undefined&&!sector21Roof&&!profile?cendoya49?.neighbours.get(row):null)??c49plane?.peak??(documentedRoof===undefined&&!sector21Roof&&!profile?gomez36P5?.get(row):null)??(row===pabloInterior?23.74:row===cendoya154?12:row===llorente151?19.74:row===obrero?obreroAerialTop(heightAt):palmera?.peak??terrace?.peak??sector21Roof?.peak??stockTop);
       const shape=sector21Roof?.profile??palmera?.profile??profile;
       const style=facade===undefined?null:buildingStyle({id,usage:uses[facade%8]},x,z,height,epochs[facade>>3]);
