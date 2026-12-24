@@ -1,0 +1,9 @@
+# Saguntum v93: paso de peatones de General Prim (Puerto)
+
+Integración incremental de la corrección documentada de General Prim desde recopilación (`7a4053111b10836f374cee5bb0bc087d7fd35016`), adaptada al `main` v92 (`1a5d29e1f4000a1696d6dd56dbcfbbe693f5b6ca`). Los cinco trazos genéricos anteriores se sustituyen por las cuatro bandas observadas, con proyección exacta sobre el asfalto efectivo y a una altura de contacto de aproximadamente 6 mm. Se respeta el propietario del pavimento y se inhibe automáticamente la corrección si una capa regional adquiere la superficie. No cambia el viario, la vegetación, la colisión, la geometría del suelo ni las cuatro correcciones de Sagunto ya publicadas en v92.
+
+- **Atlas progresivo / compatible** y **Simulador**: 16 capturas reales en la nube (aérea, a pie, panorámica lejana y regreso × antes/después × los dos visores). 324 puntos interiores más 34 centroides verificados sobre el firme; 324 pruebas de navegación exactas; cuatro bandas positivas en cada toma cercana y controles ajenos intactos. Ambos planos 2D exactos.
+- [Antes/después · Atlas](v93-general-prim-atlas.webp) · [Antes/después · Simulador](v93-general-prim-simulador.webp).
+- El Atlas clásico queda sin cambios gráficos; su paquete oficial compilado se comprueba idéntico byte a byte a v92. No se afirma una mejora gráfica ni verificación física de Safari en Classic. Verificado en WebKit de nube el navegador con service worker v92 que se actualiza a v93, con WebGL2 en ambas fases y huella SHA-256 nueva del módulo territorial. También 20 pruebas de repositorio y cuatro arranques locales de v93 (Atlas, Simulador y sus planos) aprobados.
+
+La fuente y las limitaciones de la interpretación del paso se conservan en [la documentación de la corrección original](puerto-general-prim-paso.md).

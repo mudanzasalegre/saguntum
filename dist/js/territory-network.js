@@ -1,3 +1,4 @@
+import {createGeneralPrimCrossing,isReplacedGeneralPrimCrossing} from './puerto-general-prim-crossing.js';
 import {CASTELL_PAVING,castellPavingMaterial,setCastellPavingEra} from './theatre-castell-paving.js';
 import * as T from 'three';
 import {SectorStream} from './territory-stream.js';
@@ -96,7 +97,9 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     const estanyRoads=sector.id===ESTANY_TILE?main.roads.filter(isEstanyReserveRoad):[];
     const estany=estanyRoads.length===1?{road:estanyRoads[0]}:null;
     const base=streetGeometry(main,heightAt,fronts,palmeraTriangles,rigolaTriangles,pavers,null,westGravel,estany);
-    draw(clipSectorPaving(base,sector.bounds,heightAt),rg);
+    const generalPrimRoad=draw(clipSectorPaving(base,sector.bounds,heightAt),rg);
+    const generalPrim=sector.id==='8_1'&&generalPrimRoad?createGeneralPrimCrossing({T,data,sectorId:sector.id,fronts,geometry:generalPrimRoad.geometry,heritage,avenues}):null;
+    if(generalPrim)vg.add(generalPrim.group);
     const estanyReserve=estany?.geometry&&draw(estany.geometry,rg);
     if(estanyReserve){
       estanyReserve.name=ESTANY_RESERVE;
@@ -139,7 +142,8 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       projectUtm:(x,z)=>({x,z}),physicalGrade:(x,z)=>heightAt(x,z)+.218}):null;
     if(romaCrossings)rg.add(romaCrossings);
     const replacesRoma=romaCrossings?romaSections.filter(r=>romaCrossings.userData.replaces.includes(r.id)):[];
-    const objects=(palosCrossing||benifairoCrossing||romaCrossings)?(data.objects||[]).filter(o=>
+    const objects=(palosCrossing||benifairoCrossing||romaCrossings||generalPrim)?(data.objects||[]).filter(o=>
+      !(generalPrim&&isReplacedGeneralPrimCrossing(o))&&
       !(palosCrossing&&isReplacedPalosCrossing(o))&&!(benifairoCrossing&&isReplacedBenifairoCrossing(o))&&
       !replacesRoma.some(r=>romaCrossingObject(o,r))):data.objects||[];
     for(const road of data.roads){
@@ -167,8 +171,9 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       vg.add(dormida.group);dormida.setNight(night);lamps.push(...dormida.lamps);
       for(const row of dormida.trees)onSolid({x:row.x,z:row.z,kind:'tree'},row.y,0,row.isPalm?1:.61);
     }
-    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,setShelf,westDuplicates,estanyReserve,summitRoad,dunePaths,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola,castell,dormida};
+    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,generalPrim,roads:data.roads,refresh,setShelf,westDuplicates,estanyReserve,summitRoad,dunePaths,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola,castell,dormida};
   },tile=>{
+    tile.generalPrim?.disposeMaterial();
     if(tile.castell){castellSurfaces.delete(tile.castell);tile.castell.modern.material.dispose();}
     rigolaEra.detach(tile.rearRigola);tile.rearRigola?.material.dispose();
     shadowRevision++;
@@ -315,7 +320,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       const contact=getPathContact?.()??null;
       const coveredWest=hasDetailedCastleWalks();
       for(const tile of stream.live.values()){
-        tile.setShelf?.(contact);tile.refresh?.(x,z,budget,key);
+        tile.setShelf?.(contact);tile.refresh?.(x,z,budget,key);tile.generalPrim?.refresh(key);
         if(tile.westDuplicates)tile.westDuplicates.visible=!coveredWest;
         if(tile.summitRoad)tile.summitRoad.visible=!hasSummitWalk();
         if(tile.dunePaths)tile.dunePaths.visible=!hasDuneWalks();
