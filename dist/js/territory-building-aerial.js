@@ -1,3 +1,4 @@
+import {ARENAL124,arenal124Plan,withArenal124Aerial} from './puerto-arenal124-form.js';
 import {emitLlorente196,withLlorente196Aerial} from './puerto-llorente196-canopy.js';
 import {withLlorente156Aerial} from './puerto-llorente156-roof.js';
 import {withLlorente151Aerial} from './puerto-llorente151-roof.js';
@@ -50,6 +51,7 @@ export async function aerialGeometry(response,heightAt,key){
   const catorce51=withCatorce51Aerial(parcels,key,heightAt);
   const llorente151=withLlorente151Aerial(parcels,key,heightAt);
   const llorente156=withLlorente156Aerial(parcels,key,heightAt);
+  const arenal124=withArenal124Aerial(parcels,key,heightAt);
   const wall=new Color(),roof=new Color();
   for(const [sector,records] of Object.entries(parcels)){
     const [sx,sz]=sector.split('_').map(Number);
@@ -90,6 +92,12 @@ export async function aerialGeometry(response,heightAt,key){
       const platform=saguntoB4Exterior(id);
       if(platform){wall.set(platform.wall);roof.set(platform.roof);}
       const base=g.position.length/3,begin=g.index.length;
+      if(id===ARENAL124&&packageKey==='aerial-puerto'&&sector==='16_2'){
+        const p=arenal124Plan({mode:'aerial',id,raw:row,rings:rings.map(r=>r.map(v=>[v.x,v.y])),stockTop,groundAt:heightAt,sideTint:'#'+wall.getHexString(),farPart:arenal124});
+        if(p){for(const piece of p.faces){const [a,b,c]=piece.points,hue=new Color(piece.tint),u=b.map((v,i)=>v-a[i]),v=c.map((v,i)=>v-a[i]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],L=Math.hypot(...n),first=g.position.length/3;if(L<.000001)continue;for(const [X,Y,Z] of piece.points)vertex(X,Y,Z,n[0]/L,n[1]/L,n[2]/L,hue);g.index.push(first,first+1,first+2);}
+        g.rows.push({id,sector,x,z,start:begin,end:g.index.length});continue;}
+        if(row===arenal124)continue;
+      }
       if(id===FURS_PART&&packageKey==='aerial-sagunto'&&sector==='6_-2'){
         const furs=fursPlan({id,mode:'aerial',raw:row,rings:rings.map(r=>r.map(v=>[v.x,v.y])),stockTop,heightAt,
           groundAt:heightAt,sideTint:'#'+wall.getHexString(),roofTint:'#'+roof.getHexString()});

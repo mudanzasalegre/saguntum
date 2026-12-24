@@ -1,0 +1,2383 @@
+{
+  "base": "9400a992cb35bc9ade1abe6228a339f96a8aa162",
+  "candidate": {
+    "puerto-arenal124-form.js": "9c2255831d4ab92a1c53c6613e7f856507bfad34",
+    "territory-building-worker.js": "202349553c60cf8b19b506fbafb56809bfbe1f76",
+    "puerto-llorente226-facade.js": "501c5481e35de3648b7cb6bbbc00a0c6594fab52",
+    "territory-building-aerial.js": "68b66bdee21ac50ede610c263f39229340c93d02",
+    "puerto-albeniz-corner.js": "d4cdc7178e8163cffdec8e3824b22c7c46b58c65",
+    "puerto-arenal126-facade.js": "ec1a30ae035068e702c22a58c1f3412793bb8567"
+  },
+  "cpu": {
+    "base": {
+      "street": {
+        "cat-8241401YJ3984A_part2-0": {
+          "top": 18.399999618530273,
+          "roof": 18.4,
+          "eaves": 18.4
+        },
+        "cat-8241414YJ3984A_part1-0": {
+          "top": 17,
+          "roof": 17,
+          "eaves": 17
+        },
+        "cat-8241413YJ3984A_part1-0": {
+          "top": 16.799999237060547,
+          "roof": 16.8,
+          "eaves": 16.8
+        },
+        "cat-8241213YJ3984A_part2-0": {
+          "top": 16.399999618530273,
+          "roof": 16.4,
+          "eaves": 16.4
+        },
+        "cat-8241214YJ3984A_part1-0": {
+          "top": 16.010000228881836,
+          "roof": 16.010000000000005,
+          "eaves": 16.010000000000005
+        },
+        "cat-8341127YJ3984A_part1-0": {
+          "top": 13.382708549499512,
+          "roof": 10.072000000000006,
+          "eaves": 10.072000000000006
+        }
+      },
+      "aerial": {
+        "cat-8241401YJ3984A_part2-0": {
+          "top": 18.399999618530273
+        },
+        "cat-8241213YJ3984A_part2-0": {
+          "top": 16.399999618530273
+        },
+        "cat-8241214YJ3984A_part1-0": {
+          "top": 16.010000228881836
+        },
+        "cat-8341127YJ3984A_part1-0": {
+          "top": 13.382708549499512
+        }
+      }
+    },
+    "batch": {
+      "street": {
+        "cat-8241401YJ3984A_part2-0": {
+          "top": 18.399999618530273,
+          "roof": 18.4,
+          "eaves": 18.4
+        },
+        "cat-8241414YJ3984A_part1-0": {
+          "top": 17,
+          "roof": 17,
+          "eaves": 17
+        },
+        "cat-8241413YJ3984A_part1-0": {
+          "top": 16.68609046936035,
+          "roof": 16.68609,
+          "eaves": 14.287770044868658
+        },
+        "cat-8241213YJ3984A_part2-0": {
+          "top": 16.399999618530273,
+          "roof": 16.4,
+          "eaves": 16.4
+        },
+        "cat-8241214YJ3984A_part1-0": {
+          "top": 16.010000228881836,
+          "roof": 16.010000000000005,
+          "eaves": 16.010000000000005
+        },
+        "cat-8341127YJ3984A_part1-0": {
+          "top": 13.382708549499512,
+          "roof": 10.072000000000006,
+          "eaves": 10.072000000000006
+        }
+      },
+      "aerial": {
+        "cat-8241401YJ3984A_part2-0": {
+          "top": 18.399999618530273
+        },
+        "cat-8241213YJ3984A_part2-0": {
+          "top": 16.399999618530273
+        },
+        "cat-8241214YJ3984A_part1-0": {
+          "top": 16.010000228881836
+        },
+        "cat-8341127YJ3984A_part1-0": {
+          "top": 13.382708549499512
+        },
+        "cat-8241413YJ3984A_part1-0": {
+          "top": 16.68609046936035
+        }
+      }
+    }
+  },
+  "actual": {
+    "atlas-base": {
+      "ready": true,
+      "graphics": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 0
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 192,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 3
+          },
+          "patrimonio": "sin iniciar"
+        }
+      },
+      "poses": [
+        {
+          "label": "a124-A",
+          "ids": [
+            "cat-8241413YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8139.45151,
+              9.7,
+              1038.9485
+            ],
+            "target": [
+              8136.3,
+              11,
+              1034.7
+            ],
+            "yaw": 0.6382282748195195,
+            "pitch": 0.25872924108446677,
+            "fov": 78,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241413YJ3984A_part1-0",
+              "mode": "Street",
+              "roof": 16.8,
+              "eaves": 16.8,
+              "top": 16.799999237060547,
+              "start": 96102,
+              "end": 96171,
+              "draw": 223362
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "a124-B",
+          "ids": [
+            "cat-8241413YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8141.20843,
+              9.7,
+              1042.71647
+            ],
+            "target": [
+              8136.3,
+              11,
+              1034.7
+            ],
+            "yaw": 0.5494096105028135,
+            "pitch": 0.1478522705843248,
+            "fov": 78,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241413YJ3984A_part1-0",
+              "mode": "Street",
+              "roof": 16.8,
+              "eaves": 16.8,
+              "top": 16.799999237060547,
+              "start": 96102,
+              "end": 96171,
+              "draw": 223362
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "a124-C",
+          "ids": [
+            "cat-8241413YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8143,
+              27,
+              1042
+            ],
+            "target": [
+              8137.4,
+              14.4,
+              1032.8
+            ],
+            "yaw": 0.546788840889274,
+            "pitch": -0.8635291037738418,
+            "fov": 65,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241413YJ3984A_part1-0",
+              "mode": "Street",
+              "roof": 16.8,
+              "eaves": 16.8,
+              "top": 16.799999237060547,
+              "start": 96102,
+              "end": 96171,
+              "draw": 222753
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "a126-A",
+          "ids": [
+            "cat-8241414YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8131.4788,
+              9.7,
+              1036.9063
+            ],
+            "target": [
+              8130.85,
+              11.8,
+              1031.45
+            ],
+            "yaw": 0.1147367795253028,
+            "pitch": 0.3809826255912444,
+            "fov": 90,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241414YJ3984A_part1-0",
+              "mode": "Street",
+              "roof": 17,
+              "eaves": 17,
+              "top": 17,
+              "start": 87057,
+              "end": 87144,
+              "draw": 222195
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "a126-B",
+          "ids": [
+            "cat-8241414YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8127.2,
+              9.7,
+              1038.2
+            ],
+            "target": [
+              8130.85,
+              11.8,
+              1031.45
+            ],
+            "yaw": -0.4957065921523512,
+            "pitch": 0.27920625762956747,
+            "fov": 80,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241414YJ3984A_part1-0",
+              "mode": "Street",
+              "roof": 17,
+              "eaves": 17,
+              "top": 17,
+              "start": 87057,
+              "end": 87144,
+              "draw": 222126
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "l226-A",
+          "ids": [
+            "cat-8241214YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8102.518,
+              9.7,
+              1055.714
+            ],
+            "target": [
+              8104.3,
+              12.4,
+              1051.65
+            ],
+            "yaw": -0.4132362691729937,
+            "pitch": 0.5628897688377945,
+            "fov": 90,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241214YJ3984A_part1-0",
+              "mode": "Street",
+              "roof": 16.010000000000005,
+              "eaves": 16.010000000000005,
+              "top": 16.010000228881836,
+              "start": 107622,
+              "end": 107829,
+              "draw": 221742
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "l226-B",
+          "ids": [
+            "cat-8241214YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8100.704,
+              9.714079999999996,
+              1054.27
+            ],
+            "target": [
+              8104.3,
+              12.4,
+              1051.65
+            ],
+            "yaw": -0.9411407637055765,
+            "pitch": 0.5617018649004871,
+            "fov": 90,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241214YJ3984A_part1-0",
+              "mode": "Fine",
+              "roof": 16.010000000000005,
+              "eaves": 16.010000000000005,
+              "top": 16.010000228881836,
+              "start": 0,
+              "end": 759,
+              "draw": 1722
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "albeniz-A",
+          "ids": [
+            "cat-8241401YJ3984A_part2-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8100.91646,
+              9.7,
+              1017.27366
+            ],
+            "target": [
+              8104.45,
+              12.3,
+              1015.35
+            ],
+            "yaw": -1.072262524363787,
+            "pitch": 0.5910674293519662,
+            "fov": 90,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241401YJ3984A_part2-0",
+              "mode": "Street",
+              "roof": 18.4,
+              "eaves": 18.4,
+              "top": 18.399999618530273,
+              "start": 61365,
+              "end": 61536,
+              "draw": 221334
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "albeniz-B",
+          "ids": [
+            "cat-8241401YJ3984A_part2-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8102.0102,
+              9.7,
+              1017.3732
+            ],
+            "target": [
+              8104.45,
+              12.3,
+              1015.35
+            ],
+            "yaw": -0.8784737390173548,
+            "pitch": 0.7055726341725681,
+            "fov": 90,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241401YJ3984A_part2-0",
+              "mode": "Street",
+              "roof": 18.4,
+              "eaves": 18.4,
+              "top": 18.399999618530273,
+              "start": 61365,
+              "end": 61536,
+              "draw": 221058
+            }
+          ],
+          "errors": []
+        }
+      ],
+      "sector": {
+        "far": [
+          {
+            "id": "cat-8241401YJ3984A_part2-0",
+            "mode": "Aerial",
+            "roof": null,
+            "eaves": null,
+            "top": 18.399999618530273,
+            "start": 19041,
+            "end": 19125,
+            "draw": 195249
+          },
+          {
+            "id": "cat-8241213YJ3984A_part2-0",
+            "mode": "Aerial",
+            "roof": null,
+            "eaves": null,
+            "top": 16.399999618530273,
+            "start": 37590,
+            "end": 37638,
+            "draw": 195249
+          },
+          {
+            "id": "cat-8241214YJ3984A_part1-0",
+            "mode": "Aerial",
+            "roof": null,
+            "eaves": null,
+            "top": 16.010000228881836,
+            "start": 39753,
+            "end": 39819,
+            "draw": 195249
+          },
+          {
+            "id": "cat-8341127YJ3984A_part1-0",
+            "mode": "Aerial",
+            "roof": null,
+            "eaves": null,
+            "top": 13.382708549499512,
+            "start": 57690,
+            "end": 57885,
+            "draw": 195249
+          }
+        ],
+        "returned": [
+          {
+            "id": "cat-8241401YJ3984A_part2-0",
+            "mode": "Street",
+            "roof": 18.4,
+            "eaves": 18.4,
+            "top": 18.399999618530273,
+            "start": 61365,
+            "end": 61536,
+            "draw": 223362
+          },
+          {
+            "id": "cat-8241414YJ3984A_part1-0",
+            "mode": "Street",
+            "roof": 17,
+            "eaves": 17,
+            "top": 17,
+            "start": 87057,
+            "end": 87144,
+            "draw": 223362
+          },
+          {
+            "id": "cat-8241413YJ3984A_part1-0",
+            "mode": "Street",
+            "roof": 16.8,
+            "eaves": 16.8,
+            "top": 16.799999237060547,
+            "start": 96102,
+            "end": 96171,
+            "draw": 223362
+          },
+          {
+            "id": "cat-8241214YJ3984A_part1-0",
+            "mode": "Street",
+            "roof": 16.010000000000005,
+            "eaves": 16.010000000000005,
+            "top": 16.010000228881836,
+            "start": 107622,
+            "end": 107829,
+            "draw": 223362
+          }
+        ],
+        "errors": [],
+        "camera": {
+          "mode": "fly",
+          "eye": [
+            8120,
+            105,
+            1038
+          ],
+          "target": [
+            8120,
+            10,
+            1038.4
+          ],
+          "yaw": 3.141592653589793,
+          "pitch": -1.5665858253609914,
+          "fov": 60,
+          "targetLift": 0,
+          "visitPose": false,
+          "untouched": false
+        }
+      },
+      "planSHA256": "d28491f3579e5e15ae3022c4db57a03b663023443516358fc42ae09842e2b2ba"
+    },
+    "atlas-candidate": {
+      "ready": true,
+      "graphics": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 0
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 123,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 3
+          },
+          "patrimonio": "sin iniciar"
+        }
+      },
+      "poses": [
+        {
+          "label": "a124-A",
+          "ids": [
+            "cat-8241413YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8139.45151,
+              9.7,
+              1038.9485
+            ],
+            "target": [
+              8136.3,
+              11,
+              1034.7
+            ],
+            "yaw": 0.6382282748195195,
+            "pitch": 0.25872924108446677,
+            "fov": 78,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241413YJ3984A_part1-0",
+              "mode": "Street",
+              "roof": 16.68609,
+              "eaves": 14.287770044868658,
+              "top": 16.68609046936035,
+              "start": 96912,
+              "end": 97209,
+              "draw": 226008
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "a124-B",
+          "ids": [
+            "cat-8241413YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8141.20843,
+              9.7,
+              1042.71647
+            ],
+            "target": [
+              8136.3,
+              11,
+              1034.7
+            ],
+            "yaw": 0.5494096105028135,
+            "pitch": 0.1478522705843248,
+            "fov": 78,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241413YJ3984A_part1-0",
+              "mode": "Street",
+              "roof": 16.68609,
+              "eaves": 14.287770044868658,
+              "top": 16.68609046936035,
+              "start": 96912,
+              "end": 97209,
+              "draw": 226008
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "a124-C",
+          "ids": [
+            "cat-8241413YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8143,
+              27,
+              1042
+            ],
+            "target": [
+              8137.4,
+              14.4,
+              1032.8
+            ],
+            "yaw": 0.546788840889274,
+            "pitch": -0.8635291037738418,
+            "fov": 65,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241413YJ3984A_part1-0",
+              "mode": "Street",
+              "roof": 16.68609,
+              "eaves": 14.287770044868658,
+              "top": 16.68609046936035,
+              "start": 96912,
+              "end": 97209,
+              "draw": 224841
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "a126-A",
+          "ids": [
+            "cat-8241414YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8131.4788,
+              9.7,
+              1036.9063
+            ],
+            "target": [
+              8130.85,
+              11.8,
+              1031.45
+            ],
+            "yaw": 0.1147367795253028,
+            "pitch": 0.3809826255912444,
+            "fov": 90,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241414YJ3984A_part1-0",
+              "mode": "Street",
+              "roof": 17,
+              "eaves": 17,
+              "top": 17,
+              "start": 87291,
+              "end": 87954,
+              "draw": 224544
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "a126-B",
+          "ids": [
+            "cat-8241414YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8127.2,
+              9.7,
+              1038.2
+            ],
+            "target": [
+              8130.85,
+              11.8,
+              1031.45
+            ],
+            "yaw": -0.4957065921523512,
+            "pitch": 0.27920625762956747,
+            "fov": 80,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241414YJ3984A_part1-0",
+              "mode": "Fine",
+              "roof": 17,
+              "eaves": 17,
+              "top": 17,
+              "start": 0,
+              "end": 909,
+              "draw": 1836
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "l226-A",
+          "ids": [
+            "cat-8241214YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8102.518,
+              9.7,
+              1055.714
+            ],
+            "target": [
+              8104.3,
+              12.4,
+              1051.65
+            ],
+            "yaw": -0.4132362691729937,
+            "pitch": 0.5628897688377945,
+            "fov": 90,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241214YJ3984A_part1-0",
+              "mode": "Fine",
+              "roof": 16.010000000000005,
+              "eaves": 16.010000000000005,
+              "top": 16.010000228881836,
+              "start": 0,
+              "end": 2391,
+              "draw": 3354
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "l226-B",
+          "ids": [
+            "cat-8241214YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8100.704,
+              9.714079999999996,
+              1054.27
+            ],
+            "target": [
+              8104.3,
+              12.4,
+              1051.65
+            ],
+            "yaw": -0.9411407637055765,
+            "pitch": 0.5617018649004871,
+            "fov": 90,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241214YJ3984A_part1-0",
+              "mode": "Fine",
+              "roof": 16.010000000000005,
+              "eaves": 16.010000000000005,
+              "top": 16.010000228881836,
+              "start": 0,
+              "end": 2391,
+              "draw": 3354
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "albeniz-A",
+          "ids": [
+            "cat-8241401YJ3984A_part2-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8100.91646,
+              9.7,
+              1017.27366
+            ],
+            "target": [
+              8104.45,
+              12.3,
+              1015.35
+            ],
+            "yaw": -1.072262524363787,
+            "pitch": 0.5910674293519662,
+            "fov": 90,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241401YJ3984A_part2-0",
+              "mode": "Fine",
+              "roof": 18.4,
+              "eaves": 18.4,
+              "top": 18.399999618530273,
+              "start": 1236,
+              "end": 2229,
+              "draw": 2229
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "albeniz-B",
+          "ids": [
+            "cat-8241401YJ3984A_part2-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8102.0102,
+              9.7,
+              1017.3732
+            ],
+            "target": [
+              8104.45,
+              12.3,
+              1015.35
+            ],
+            "yaw": -0.8784737390173548,
+            "pitch": 0.7055726341725681,
+            "fov": 90,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241401YJ3984A_part2-0",
+              "mode": "Fine",
+              "roof": 18.4,
+              "eaves": 18.4,
+              "top": 18.399999618530273,
+              "start": 1236,
+              "end": 2229,
+              "draw": 2229
+            }
+          ],
+          "errors": []
+        }
+      ],
+      "sector": {
+        "far": [
+          {
+            "id": "cat-8241401YJ3984A_part2-0",
+            "mode": "Aerial",
+            "roof": null,
+            "eaves": null,
+            "top": 18.399999618530273,
+            "start": 19041,
+            "end": 19125,
+            "draw": 195492
+          },
+          {
+            "id": "cat-8241213YJ3984A_part2-0",
+            "mode": "Aerial",
+            "roof": null,
+            "eaves": null,
+            "top": 16.399999618530273,
+            "start": 37590,
+            "end": 37638,
+            "draw": 195492
+          },
+          {
+            "id": "cat-8241214YJ3984A_part1-0",
+            "mode": "Aerial",
+            "roof": null,
+            "eaves": null,
+            "top": 16.010000228881836,
+            "start": 39753,
+            "end": 39819,
+            "draw": 195492
+          },
+          {
+            "id": "cat-8341127YJ3984A_part1-0",
+            "mode": "Aerial",
+            "roof": null,
+            "eaves": null,
+            "top": 13.382708549499512,
+            "start": 57690,
+            "end": 57885,
+            "draw": 195492
+          },
+          {
+            "id": "cat-8241413YJ3984A_part1-0",
+            "mode": "Aerial",
+            "roof": null,
+            "eaves": null,
+            "top": 16.68609046936035,
+            "start": 57885,
+            "end": 58128,
+            "draw": 195492
+          }
+        ],
+        "returned": [
+          {
+            "id": "cat-8241401YJ3984A_part2-0",
+            "mode": "Street",
+            "roof": 18.4,
+            "eaves": 18.4,
+            "top": 18.399999618530273,
+            "start": 61365,
+            "end": 61770,
+            "draw": 226008
+          },
+          {
+            "id": "cat-8241414YJ3984A_part1-0",
+            "mode": "Street",
+            "roof": 17,
+            "eaves": 17,
+            "top": 17,
+            "start": 87291,
+            "end": 87954,
+            "draw": 226008
+          },
+          {
+            "id": "cat-8241413YJ3984A_part1-0",
+            "mode": "Street",
+            "roof": 16.68609,
+            "eaves": 14.287770044868658,
+            "top": 16.68609046936035,
+            "start": 96912,
+            "end": 97209,
+            "draw": 226008
+          },
+          {
+            "id": "cat-8241214YJ3984A_part1-0",
+            "mode": "Street",
+            "roof": 16.010000000000005,
+            "eaves": 16.010000000000005,
+            "top": 16.010000228881836,
+            "start": 108660,
+            "end": 110475,
+            "draw": 226008
+          }
+        ],
+        "errors": [],
+        "camera": {
+          "mode": "fly",
+          "eye": [
+            8120,
+            105,
+            1038
+          ],
+          "target": [
+            8120,
+            10,
+            1038.4
+          ],
+          "yaw": 3.141592653589793,
+          "pitch": -1.5665858253609914,
+          "fov": 60,
+          "targetLift": 0,
+          "visitPose": false,
+          "untouched": false
+        }
+      },
+      "planSHA256": "d28491f3579e5e15ae3022c4db57a03b663023443516358fc42ae09842e2b2ba"
+    },
+    "sim-base": {
+      "ready": true,
+      "graphics": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 0
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 98,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 3
+          },
+          "patrimonio": "sin iniciar"
+        }
+      },
+      "poses": [
+        {
+          "label": "a124-A",
+          "ids": [
+            "cat-8241413YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8139.45151,
+              9.7,
+              1038.9485
+            ],
+            "target": [
+              8136.3,
+              11,
+              1034.7
+            ],
+            "yaw": 0.6382282748195195,
+            "pitch": 0.25872924108446677,
+            "fov": 78,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241413YJ3984A_part1-0",
+              "mode": "Street",
+              "roof": 16.8,
+              "eaves": 16.8,
+              "top": 16.799999237060547,
+              "start": 96102,
+              "end": 96171,
+              "draw": 223362
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "a124-B",
+          "ids": [
+            "cat-8241413YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8141.20843,
+              9.7,
+              1042.71647
+            ],
+            "target": [
+              8136.3,
+              11,
+              1034.7
+            ],
+            "yaw": 0.5494096105028135,
+            "pitch": 0.1478522705843248,
+            "fov": 78,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241413YJ3984A_part1-0",
+              "mode": "Street",
+              "roof": 16.8,
+              "eaves": 16.8,
+              "top": 16.799999237060547,
+              "start": 96102,
+              "end": 96171,
+              "draw": 222753
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "a124-C",
+          "ids": [
+            "cat-8241413YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8143,
+              27,
+              1042
+            ],
+            "target": [
+              8137.4,
+              14.4,
+              1032.8
+            ],
+            "yaw": 0.546788840889274,
+            "pitch": -0.8635291037738418,
+            "fov": 65,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241413YJ3984A_part1-0",
+              "mode": "Street",
+              "roof": 16.8,
+              "eaves": 16.8,
+              "top": 16.799999237060547,
+              "start": 96102,
+              "end": 96171,
+              "draw": 222753
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "a126-A",
+          "ids": [
+            "cat-8241414YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8131.4788,
+              9.7,
+              1036.9063
+            ],
+            "target": [
+              8130.85,
+              11.8,
+              1031.45
+            ],
+            "yaw": 0.1147367795253028,
+            "pitch": 0.3809826255912444,
+            "fov": 90,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241414YJ3984A_part1-0",
+              "mode": "Fine",
+              "roof": 17,
+              "eaves": 17,
+              "top": 17,
+              "start": 0,
+              "end": 375,
+              "draw": 1302
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "a126-B",
+          "ids": [
+            "cat-8241414YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8127.2,
+              9.7,
+              1038.2
+            ],
+            "target": [
+              8130.85,
+              11.8,
+              1031.45
+            ],
+            "yaw": -0.4957065921523512,
+            "pitch": 0.27920625762956747,
+            "fov": 80,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241414YJ3984A_part1-0",
+              "mode": "Fine",
+              "roof": 17,
+              "eaves": 17,
+              "top": 17,
+              "start": 0,
+              "end": 375,
+              "draw": 1302
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "l226-A",
+          "ids": [
+            "cat-8241214YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8102.518,
+              9.7,
+              1055.714
+            ],
+            "target": [
+              8104.3,
+              12.4,
+              1051.65
+            ],
+            "yaw": -0.4132362691729937,
+            "pitch": 0.5628897688377945,
+            "fov": 90,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241214YJ3984A_part1-0",
+              "mode": "Fine",
+              "roof": 16.010000000000005,
+              "eaves": 16.010000000000005,
+              "top": 16.010000228881836,
+              "start": 0,
+              "end": 759,
+              "draw": 1722
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "l226-B",
+          "ids": [
+            "cat-8241214YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8100.704,
+              9.714079999999996,
+              1054.27
+            ],
+            "target": [
+              8104.3,
+              12.4,
+              1051.65
+            ],
+            "yaw": -0.9411407637055765,
+            "pitch": 0.5617018649004871,
+            "fov": 90,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241214YJ3984A_part1-0",
+              "mode": "Fine",
+              "roof": 16.010000000000005,
+              "eaves": 16.010000000000005,
+              "top": 16.010000228881836,
+              "start": 0,
+              "end": 759,
+              "draw": 1722
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "albeniz-A",
+          "ids": [
+            "cat-8241401YJ3984A_part2-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8100.91646,
+              9.7,
+              1017.27366
+            ],
+            "target": [
+              8104.45,
+              12.3,
+              1015.35
+            ],
+            "yaw": -1.072262524363787,
+            "pitch": 0.5910674293519662,
+            "fov": 90,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241401YJ3984A_part2-0",
+              "mode": "Fine",
+              "roof": 18.4,
+              "eaves": 18.4,
+              "top": 18.399999618530273,
+              "start": 1236,
+              "end": 1983,
+              "draw": 1983
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "albeniz-B",
+          "ids": [
+            "cat-8241401YJ3984A_part2-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8102.0102,
+              9.7,
+              1017.3732
+            ],
+            "target": [
+              8104.45,
+              12.3,
+              1015.35
+            ],
+            "yaw": -0.8784737390173548,
+            "pitch": 0.7055726341725681,
+            "fov": 90,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241401YJ3984A_part2-0",
+              "mode": "Fine",
+              "roof": 18.4,
+              "eaves": 18.4,
+              "top": 18.399999618530273,
+              "start": 1236,
+              "end": 1983,
+              "draw": 1983
+            }
+          ],
+          "errors": []
+        }
+      ],
+      "sector": {
+        "far": [
+          {
+            "id": "cat-8241401YJ3984A_part2-0",
+            "mode": "Aerial",
+            "roof": null,
+            "eaves": null,
+            "top": 18.399999618530273,
+            "start": 19041,
+            "end": 19125,
+            "draw": 195249
+          },
+          {
+            "id": "cat-8241213YJ3984A_part2-0",
+            "mode": "Aerial",
+            "roof": null,
+            "eaves": null,
+            "top": 16.399999618530273,
+            "start": 37590,
+            "end": 37638,
+            "draw": 195249
+          },
+          {
+            "id": "cat-8241214YJ3984A_part1-0",
+            "mode": "Aerial",
+            "roof": null,
+            "eaves": null,
+            "top": 16.010000228881836,
+            "start": 39753,
+            "end": 39819,
+            "draw": 195249
+          },
+          {
+            "id": "cat-8341127YJ3984A_part1-0",
+            "mode": "Aerial",
+            "roof": null,
+            "eaves": null,
+            "top": 13.382708549499512,
+            "start": 57690,
+            "end": 57885,
+            "draw": 195249
+          }
+        ],
+        "returned": [
+          {
+            "id": "cat-8241401YJ3984A_part2-0",
+            "mode": "Street",
+            "roof": 18.4,
+            "eaves": 18.4,
+            "top": 18.399999618530273,
+            "start": 61365,
+            "end": 61536,
+            "draw": 223362
+          },
+          {
+            "id": "cat-8241414YJ3984A_part1-0",
+            "mode": "Street",
+            "roof": 17,
+            "eaves": 17,
+            "top": 17,
+            "start": 87057,
+            "end": 87144,
+            "draw": 223362
+          },
+          {
+            "id": "cat-8241413YJ3984A_part1-0",
+            "mode": "Street",
+            "roof": 16.8,
+            "eaves": 16.8,
+            "top": 16.799999237060547,
+            "start": 96102,
+            "end": 96171,
+            "draw": 223362
+          },
+          {
+            "id": "cat-8241214YJ3984A_part1-0",
+            "mode": "Street",
+            "roof": 16.010000000000005,
+            "eaves": 16.010000000000005,
+            "top": 16.010000228881836,
+            "start": 107622,
+            "end": 107829,
+            "draw": 223362
+          }
+        ],
+        "errors": [],
+        "camera": {
+          "mode": "fly",
+          "eye": [
+            8120,
+            105,
+            1038
+          ],
+          "target": [
+            8120,
+            10,
+            1038.4
+          ],
+          "yaw": 3.141592653589793,
+          "pitch": -1.5665858253609914,
+          "fov": 60,
+          "targetLift": 0,
+          "visitPose": false,
+          "untouched": false
+        }
+      },
+      "planSHA256": "8aa11ba0ffb10f83204522690962ae3385890f68faa62c669b368a17539456c1"
+    },
+    "sim-candidate": {
+      "ready": true,
+      "graphics": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 0
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 107,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 3
+          },
+          "patrimonio": "sin iniciar"
+        }
+      },
+      "poses": [
+        {
+          "label": "a124-A",
+          "ids": [
+            "cat-8241413YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8139.45151,
+              9.7,
+              1038.9485
+            ],
+            "target": [
+              8136.3,
+              11,
+              1034.7
+            ],
+            "yaw": 0.6382282748195195,
+            "pitch": 0.25872924108446677,
+            "fov": 78,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241413YJ3984A_part1-0",
+              "mode": "Street",
+              "roof": 16.68609,
+              "eaves": 14.287770044868658,
+              "top": 16.68609046936035,
+              "start": 96912,
+              "end": 97209,
+              "draw": 226008
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "a124-B",
+          "ids": [
+            "cat-8241413YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8141.20843,
+              9.7,
+              1042.71647
+            ],
+            "target": [
+              8136.3,
+              11,
+              1034.7
+            ],
+            "yaw": 0.5494096105028135,
+            "pitch": 0.1478522705843248,
+            "fov": 78,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241413YJ3984A_part1-0",
+              "mode": "Street",
+              "roof": 16.68609,
+              "eaves": 14.287770044868658,
+              "top": 16.68609046936035,
+              "start": 96912,
+              "end": 97209,
+              "draw": 226008
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "a124-C",
+          "ids": [
+            "cat-8241413YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8143,
+              27,
+              1042
+            ],
+            "target": [
+              8137.4,
+              14.4,
+              1032.8
+            ],
+            "yaw": 0.546788840889274,
+            "pitch": -0.8635291037738418,
+            "fov": 65,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241413YJ3984A_part1-0",
+              "mode": "Street",
+              "roof": 16.68609,
+              "eaves": 14.287770044868658,
+              "top": 16.68609046936035,
+              "start": 96912,
+              "end": 97209,
+              "draw": 224841
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "a126-A",
+          "ids": [
+            "cat-8241414YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8131.4788,
+              9.7,
+              1036.9063
+            ],
+            "target": [
+              8130.85,
+              11.8,
+              1031.45
+            ],
+            "yaw": 0.1147367795253028,
+            "pitch": 0.3809826255912444,
+            "fov": 90,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241414YJ3984A_part1-0",
+              "mode": "Street",
+              "roof": 17,
+              "eaves": 17,
+              "top": 17,
+              "start": 87291,
+              "end": 87954,
+              "draw": 224544
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "a126-B",
+          "ids": [
+            "cat-8241414YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8127.2,
+              9.7,
+              1038.2
+            ],
+            "target": [
+              8130.85,
+              11.8,
+              1031.45
+            ],
+            "yaw": -0.4957065921523512,
+            "pitch": 0.27920625762956747,
+            "fov": 80,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241414YJ3984A_part1-0",
+              "mode": "Fine",
+              "roof": 17,
+              "eaves": 17,
+              "top": 17,
+              "start": 0,
+              "end": 909,
+              "draw": 1836
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "l226-A",
+          "ids": [
+            "cat-8241214YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8102.518,
+              9.7,
+              1055.714
+            ],
+            "target": [
+              8104.3,
+              12.4,
+              1051.65
+            ],
+            "yaw": -0.4132362691729937,
+            "pitch": 0.5628897688377945,
+            "fov": 90,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241214YJ3984A_part1-0",
+              "mode": "Fine",
+              "roof": 16.010000000000005,
+              "eaves": 16.010000000000005,
+              "top": 16.010000228881836,
+              "start": 0,
+              "end": 2391,
+              "draw": 3354
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "l226-B",
+          "ids": [
+            "cat-8241214YJ3984A_part1-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8100.704,
+              9.714079999999996,
+              1054.27
+            ],
+            "target": [
+              8104.3,
+              12.4,
+              1051.65
+            ],
+            "yaw": -0.9411407637055765,
+            "pitch": 0.5617018649004871,
+            "fov": 90,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241214YJ3984A_part1-0",
+              "mode": "Fine",
+              "roof": 16.010000000000005,
+              "eaves": 16.010000000000005,
+              "top": 16.010000228881836,
+              "start": 0,
+              "end": 2391,
+              "draw": 3354
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "albeniz-A",
+          "ids": [
+            "cat-8241401YJ3984A_part2-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8100.91646,
+              9.7,
+              1017.27366
+            ],
+            "target": [
+              8104.45,
+              12.3,
+              1015.35
+            ],
+            "yaw": -1.072262524363787,
+            "pitch": 0.5910674293519662,
+            "fov": 90,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241401YJ3984A_part2-0",
+              "mode": "Fine",
+              "roof": 18.4,
+              "eaves": 18.4,
+              "top": 18.399999618530273,
+              "start": 1236,
+              "end": 2229,
+              "draw": 2229
+            }
+          ],
+          "errors": []
+        },
+        {
+          "label": "albeniz-B",
+          "ids": [
+            "cat-8241401YJ3984A_part2-0"
+          ],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              8102.0102,
+              9.7,
+              1017.3732
+            ],
+            "target": [
+              8104.45,
+              12.3,
+              1015.35
+            ],
+            "yaw": -0.8784737390173548,
+            "pitch": 0.7055726341725681,
+            "fov": 90,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": [
+            {
+              "id": "cat-8241401YJ3984A_part2-0",
+              "mode": "Fine",
+              "roof": 18.4,
+              "eaves": 18.4,
+              "top": 18.399999618530273,
+              "start": 1236,
+              "end": 2229,
+              "draw": 2229
+            }
+          ],
+          "errors": []
+        }
+      ],
+      "sector": {
+        "far": [
+          {
+            "id": "cat-8241401YJ3984A_part2-0",
+            "mode": "Aerial",
+            "roof": null,
+            "eaves": null,
+            "top": 18.399999618530273,
+            "start": 19041,
+            "end": 19125,
+            "draw": 195492
+          },
+          {
+            "id": "cat-8241213YJ3984A_part2-0",
+            "mode": "Aerial",
+            "roof": null,
+            "eaves": null,
+            "top": 16.399999618530273,
+            "start": 37590,
+            "end": 37638,
+            "draw": 195492
+          },
+          {
+            "id": "cat-8241214YJ3984A_part1-0",
+            "mode": "Aerial",
+            "roof": null,
+            "eaves": null,
+            "top": 16.010000228881836,
+            "start": 39753,
+            "end": 39819,
+            "draw": 195492
+          },
+          {
+            "id": "cat-8341127YJ3984A_part1-0",
+            "mode": "Aerial",
+            "roof": null,
+            "eaves": null,
+            "top": 13.382708549499512,
+            "start": 57690,
+            "end": 57885,
+            "draw": 195492
+          },
+          {
+            "id": "cat-8241413YJ3984A_part1-0",
+            "mode": "Aerial",
+            "roof": null,
+            "eaves": null,
+            "top": 16.68609046936035,
+            "start": 57885,
+            "end": 58128,
+            "draw": 195492
+          }
+        ],
+        "returned": [
+          {
+            "id": "cat-8241401YJ3984A_part2-0",
+            "mode": "Street",
+            "roof": 18.4,
+            "eaves": 18.4,
+            "top": 18.399999618530273,
+            "start": 61365,
+            "end": 61770,
+            "draw": 226008
+          },
+          {
+            "id": "cat-8241414YJ3984A_part1-0",
+            "mode": "Street",
+            "roof": 17,
+            "eaves": 17,
+            "top": 17,
+            "start": 87291,
+            "end": 87954,
+            "draw": 226008
+          },
+          {
+            "id": "cat-8241413YJ3984A_part1-0",
+            "mode": "Street",
+            "roof": 16.68609,
+            "eaves": 14.287770044868658,
+            "top": 16.68609046936035,
+            "start": 96912,
+            "end": 97209,
+            "draw": 226008
+          },
+          {
+            "id": "cat-8241214YJ3984A_part1-0",
+            "mode": "Street",
+            "roof": 16.010000000000005,
+            "eaves": 16.010000000000005,
+            "top": 16.010000228881836,
+            "start": 108660,
+            "end": 110475,
+            "draw": 226008
+          }
+        ],
+        "errors": [],
+        "camera": {
+          "mode": "fly",
+          "eye": [
+            8120,
+            105,
+            1038
+          ],
+          "target": [
+            8120,
+            10,
+            1038.4
+          ],
+          "yaw": 3.141592653589793,
+          "pitch": -1.5665858253609914,
+          "fov": 60,
+          "targetLift": 0,
+          "visitPose": false,
+          "untouched": false
+        }
+      },
+      "planSHA256": "8aa11ba0ffb10f83204522690962ae3385890f68faa62c669b368a17539456c1"
+    }
+  },
+  "limits": "Modo Atlas progresivo y Simulador WebGL2 real software, no dispositivo físico, WebGPU ni Atlas editorial clásico. Arenal126 P1 permanece ausente en LOD empaquetado."
+}

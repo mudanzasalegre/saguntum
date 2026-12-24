@@ -1,3 +1,7 @@
+import {useArenal126,emitArenal126} from './puerto-arenal126-facade.js';
+import {useLlorente226,emitLlorente226} from './puerto-llorente226-facade.js';
+import {useAlbenizCorner,emitAlbenizCorner} from './puerto-albeniz-corner.js';
+import {ARENAL124,arenal124Plan} from './puerto-arenal124-form.js';
 import {useLlorente196,emitLlorente196} from './puerto-llorente196-canopy.js';
 import {bodegaLlorenteNear,emitBodegaLlorente} from './puerto-llorente-bodega.js';
 import {llorenteP3Near} from './puerto-llorente-block-p3.js';
@@ -226,6 +230,15 @@ function build(buildings,overview,profiles,fine=false){
       face(points,octubrePlane?points.map(octubrePlane.at):ys.map(()=>arenalMass?.deck??obreroTop),surface,c,family);
     // Plaça dels Furs: coherent measured gable and observed three-level front.
     // The exact guard excludes every other family and keeps all source rings.
+    if(!overview&&b.id===ARENAL124){
+      const p=arenal124Plan({mode:'tile',id:b.id,raw:b,rings,fabric,stockTop:stockRoof,groundAt:heightAt,sideTint:'#'+wall.getHexString(),fine});
+      if(p){
+        const a=outer[3],q=outer[4],dx=q[0]-a[0],dz=q[1]-a[1],L=Math.hypot(dx,dz);
+        for(const piece of p.faces){const hue=new Color(piece.tint),first=positions.length/3,roofPiece=piece.kind==='roof',fit=piece.kind==='closure'||piece.kind==='trim',slot=roofPiece?4:piece.kind==='plinth'?3:fit?8:0;for(const [X,Y,Z] of piece.points){const u=((X-a[0])*dx+(Z-a[1])*dz)/L;vertex(X,Y,Z,0,0,u,roofPiece?Z-z:Y-floor,hue,slot,roofPiece?-2:fit?-6:-4,style.seed);}indices.push(first,first+1,first+2);}
+        if(fine)openings+=p.openings;
+        rows.push({id:b.id,rings,usage:b.usage,year:fabric?.[4],floor,roof:p.roof,eaves:p.eave,style:style.family,storey:style.storey,spacing:style.spacing,seed:style.seed,outerEdges:[false,false,false,true,false],edgeKinds:['s','s','ss','ss','ss'],outerHeights:p.outerHeights,outerGround:outer.map(q=>heightAt(...q)),bounds:[minX,minZ,maxX,maxZ],x,z,start:begin,end:indices.length,sector:b.sector});continue;
+      }
+    }
     if(!overview&&b.id===FURS_PART){
       const furs=fursPlan({id:b.id,mode:'tile',raw:b,rings,fabric,stockTop:stockRoof,groundAt:heightAt,
         sideTint:'#'+wall.getHexString(),roofTint:'#'+lid.getHexString()});
@@ -558,6 +571,9 @@ function build(buildings,overview,profiles,fine=false){
           fabric?.[1]==='c/c/c/f/f/f/s/s/s/s/s'&&fabric?.[2]?.[0]===3&&fabric[2][1]===.5&&fabric[4]===2008&&fabric[5]==='caadmlddcee'&&
           !observedProfile&&!pitched&&!cover.cuts&&classes==='f'&&bays===2&&entrance===-1&&
           y0-y1>.30&&y0-y1<.34&&Math.abs(floor-59.25)<1e-6&&Math.abs(cover.at(a)-65.65)<1e-6;
+        const arenal126=!overview&&ri===0&&i===5&&classes==='f'&&bays===2&&entrance===1&&useArenal126({b,rings,f:fabric,floor,roof,storeys,style:style.family,cover,gradeA:y0+1.2,gradeB:y1+1.2});
+        const llorente226=!overview&&ri===0&&i===11&&classes==='f'&&bays===5&&entrance===2&&useLlorente226({b,rings,f:fabric,floor,roof,storeys,style:style.family,cover,gradeA:y0+1.2,gradeB:y1+1.2});
+        const albenizCorner=!overview&&ri===0&&i===9&&classes==='ccff'&&bays===2&&entrance===-1&&useAlbenizCorner({b,rings,f:fabric,floor,roof,storeys,style:style.family,cover,gradeA:y0+1.2,gradeB:y1+1.2});
         let modes='';
         for(let j=0;j<bays;j++){
           const kind=classes[Math.min(classes.length-1,Math.floor((j+.5)/bays*classes.length))];
@@ -576,8 +592,11 @@ function build(buildings,overview,profiles,fine=false){
           Math.abs(y1-y0)<.1&&Math.min(roof-y0-1.2,roof-y1-1.2)>2.95)modes='pf';
         // An authored wall remains an exterior detail candidate. Its solid bays
         // suppress procedural accessories while keeping the existing LOD handoff.
-        if(ri===0){outerEdges.push(!murSantaAnna9&&(murSantaAnna7Garage||teatro||modes.includes('f')||modes.includes('p')));edgeKinds.push(inmaculada||murSantaAnna7Garage||joseLerma1?'s'.repeat(bays):modes);}
+        if(ri===0){outerEdges.push(!murSantaAnna9&&(murSantaAnna7Garage||teatro||modes.includes('f')||modes.includes('p')));edgeKinds.push(inmaculada||murSantaAnna7Garage||joseLerma1||arenal126||llorente226||albenizCorner?'s'.repeat(bays):modes);}
         const point=t=>[a[0]+dx*t,a[1]+dz*t];
+        if(arenal126){const q=emitArenal126({a,c,nx,nz,gradeA:y0+1.2,gradeB:y1+1.2,floor,roof,fine,emit:(P,tone,surf)=>{const first=positions.length/3,hue=new Color(tone);for(const [X,Y,Z] of P){const u=((X-a[0])*dx+(Z-a[1])*dz)/len;vertex(X,Y,Z,u/len*bays,(Y-floor)/style.storey,u,Y-floor,hue,surf,surf===8?-6:-4,facadeCode,0,0);}for(let j=1;j<P.length-1;j++)indices.push(first,first+j,first+j+1);}});if(fine)openings+=q;}
+        if(llorente226){const q=emitLlorente226({a,c,nx,nz,gradeA:y0+1.2,gradeB:y1+1.2,floor,roof,fine,emit:(P,tone,surf)=>{const pp=P.slice().reverse();face(pp.map(v=>[v[0],v[2]]),pp.map(v=>v[1]),surf,new Color(tone),surf===8?-6:-4);}});if(fine)openings+=q;}
+        if(albenizCorner){const q=emitAlbenizCorner({a,c,nx,nz,gradeA:y0+1.2,gradeB:y1+1.2,floor,roof,fine,emit:(P,tone,surf)=>{const first=positions.length/3,hue=new Color(tone);for(const [X,Y,Z] of P){const u=((X-a[0])*dx+(Z-a[1])*dz)/len;vertex(X,Y,Z,u/len*bays,(Y-floor)/style.storey,u,Y-floor,hue,surf,surf===8?-6:-4,facadeCode,0,0);}for(let j=1;j<P.length-1;j++)indices.push(first,first+j,first+j+1);}});if(fine)openings+=q;}
         if(joseLerma1){
           // Documented organization, not a measured elevation: lower
           // grille / broad wood leaf / grille / narrow wood leaf;
@@ -1741,7 +1760,7 @@ function build(buildings,overview,profiles,fine=false){
             r14Ground({baseL,baseR,head:split,depth:0});
             quad([[lo,split],[hi,split],[hi,visibleTop(q)],[lo,visibleTop(p)]],false);
           }
-          const recessed=!closed53&&!murSantaAnna7Garage&&!joseLerma1&&fine&&(kind==='f'||kind==='p')&&Math.abs((hi-lo)*bays-1)<.00001&&recessedBay({
+          const recessed=!closed53&&!murSantaAnna7Garage&&!joseLerma1&&!arenal126&&!llorente226&&!albenizCorner&&fine&&(kind==='f'||kind==='p')&&Math.abs((hi-lo)*bays-1)<.00001&&recessedBay({
             bay:Math.round(lo*bays),family:style.family,portal:localVives64?kind==='f':kind==='p',seed,left:lo,right:hi,
             groundLeft:y0+1.2+(y1-y0)*lo,groundRight:y0+1.2+(y1-y0)*hi,
             floor,storey:edgeStorey,topLeft:pair||inmaculadaDolores?split:visibleTop(p),topRight:pair||inmaculadaDolores?split:visibleTop(q),quad:e20Quad??(ramon14?r14Quad:octubreQuad),
@@ -1750,7 +1769,7 @@ function build(buildings,overview,profiles,fine=false){
           else if(!closed53&&banys3Return)quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],
             [hi,visibleTop(q)],[lo,visibleTop(p)]],false);
           else if(!closed53&&(inmaculada||perugaFinish||inmaculadaDolores||fursLower||llorente224Bands))quad([[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,inmaculadaDolores?split:wallTop(q)],[lo,inmaculadaDolores?split:wallTop(p)]],false);
-          else if(!murSantaAnna7Garage&&!joseLerma1&&!escolaStreet&&!casalStreet&&!r14Street&&!e20Street&&!closed53&&(!libertad||!libertad68Bands(
+          else if(!murSantaAnna7Garage&&!joseLerma1&&!arenal126&&!llorente226&&!albenizCorner&&!escolaStreet&&!casalStreet&&!r14Street&&!e20Street&&!closed53&&(!libertad||!libertad68Bands(
             [[lo,y0+(y1-y0)*lo],[hi,y0+(y1-y0)*hi],[hi,wallTop(q)],[lo,wallTop(p)]],
             floor+style.storey,(points,tint)=>quad(points,false,new Color(tint))))){
             corner(p,y0+(y1-y0)*lo,lo);corner(q,y0+(y1-y0)*hi,hi);corner(q,pair?split:visibleTop(q),hi);corner(p,pair?split:visibleTop(p),lo);
