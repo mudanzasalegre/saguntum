@@ -2,6 +2,7 @@ import * as T from 'three';
 import {streetTrees} from './territory-street-trees.js';
 import {resource,territoryBase} from './territory-ground.js';
 import {travessaCrownGroups} from './sagunto-travessa-crown-groups.js';
+import {estivellaCrownGroups} from './sagunto-estivella-crown-groups.js';
 
 // Measured canopy maxima, organized in metric tiles. A record denotes the
 // crown of a vegetation group and may include several adjacent orchard trees.
@@ -34,7 +35,15 @@ export function createCanopy(scene,heightAt,heritage){
       for(let i=0;i<count;i++,offset+=7){
         const x=tx*500+input.getUint16(offset,true)*.25,z=tz*500+input.getUint16(offset+2,true)*.25;
         const height=input.getUint8(offset+4),width=radii[offset/7],radius=width*.1;
-        if(!width){stats.excluded++;continue;}
+        // The aligned 2023 0.5 m MDS/MDT contradict this 23 m crown at
+        // Mestre Giner. The exact stock orthophoto shows paving at its centre.
+        // Suppress only the reviewed historical record, not other street
+        // trees or any possible low object; leave the source files untouched.
+        const falseMestreGiner=tx===16&&tz===2&&count===91&&i===15&&offset===54252*7&&
+          index.count===58628&&index.source==='https://wcs-mds.idee.es/mds'&&index.coverage==='mdsn_v025'&&
+          x===8295.75&&z===1300.75&&height===23&&width===14&&
+          input.getUint8(offset+5)===14&&input.getUint8(offset+6)===168;
+        if(!width||falseMestreGiner){stats.excluded++;continue;}
         if(width<input.getUint8(offset+5))stats.narrowed++;
         const green=input.getUint8(offset+6),y=heightAt(x,z);
         const colourIndex=offset/7*2;
@@ -44,7 +53,7 @@ export function createCanopy(scene,heightAt,heritage){
         t.low=Math.min(t.low,y);t.high=Math.max(t.high,y+height);t.max=Math.max(t.max,height);
       }
     }
-    const local=travessaCrownGroups(index,input,radii,heightAt),sector=groups.get('3,-1');
+    const local=[...travessaCrownGroups(index,input,radii,heightAt),...estivellaCrownGroups(index,input,radii,heightAt)],sector=groups.get('3,-1');
     if(sector)for(const r of local){
       sector.rows.push(r);sector.low=Math.min(sector.low,r.y);sector.high=Math.max(sector.high,r.y+r.height);sector.max=Math.max(sector.max,r.height);
     }

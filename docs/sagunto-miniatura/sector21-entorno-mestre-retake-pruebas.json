@@ -1,0 +1,1191 @@
+{
+  "baseHead": "4694b8fc6c6c8fe22f3c4de532747f8ceadd7093",
+  "overlay": {
+    "sagunto-emili-crossing-stripes.js": "c5c7fb2cdda77709edeb77ba78d21ffbc2aa20b3",
+    "sagunto-estivella-crown-groups.js": "700a570941ba3e4dddb4394520b6410bd77b1839",
+    "sagunto-pi-crown-vertical.js": "3baea16e3b1ce915d10fe165d7f32fa100e60a2e",
+    "territory-canopy.js": "2f7e96daeb1ae36b79ee235e6244ae9bc08599bd",
+    "territory-props.js": "5cbafe12865a3851db9d136ba9978e7606798791"
+  },
+  "originalFolder": "s-a-r1819-full-mestre",
+  "retakeFolder": "s-a-r1819-retake-ab-stable",
+  "planFolder": "s-a-r1819-plan-mestre",
+  "originalSignature": "99cac287f80756c2e7cd8f8ccb7ea6dd111470e126d5bf8e03452fdfdc855480",
+  "retakeSignature": "8f7e5744dd035e99ce65e48ebf51ff63527a68ccbfc51f72351dc6d491a9fa14",
+  "oldSummarySha": "fdb6f9a9cbcfe34a386779922178b05bb363ba3d9cbc2d4a2eb25f2925a33e1e",
+  "retakeChecks": [
+    {
+      "mode": "atlas",
+      "label": "mestre-giner-a",
+      "status": "pass",
+      "camera": {
+        "mode": "fly",
+        "eye": [
+          8298.2,
+          7.15,
+          1304.6
+        ],
+        "target": [
+          8295.75,
+          12,
+          1300.75
+        ],
+        "yaw": 0.5667292175236516,
+        "pitch": 0.8158301625899682,
+        "fov": 78,
+        "targetLift": 0,
+        "visitPose": false,
+        "untouched": false
+      },
+      "context": {
+        "tile": true,
+        "localPending": false,
+        "rows": [
+          {
+            "id": "cat-8439102YJ3983G_part1-0",
+            "street": false,
+            "n": 54,
+            "fine": [
+              {
+                "key": "16_2/345,53/0",
+                "n": 408,
+                "draw": 2403
+              }
+            ],
+            "masked": false
+          },
+          {
+            "id": "cat-8439102YJ3983G_part2-0",
+            "street": false,
+            "n": 165,
+            "fine": [
+              {
+                "key": "16_2/346,53/0",
+                "n": 855,
+                "draw": 3675
+              }
+            ],
+            "masked": false
+          },
+          {
+            "id": "cat-8439107YJ3983G_part1-0",
+            "street": false,
+            "n": 96,
+            "fine": [
+              {
+                "key": "16_2/345,53/0",
+                "n": 354,
+                "draw": 2403
+              }
+            ],
+            "masked": false
+          }
+        ],
+        "streetDraw": 204954,
+        "streetArch": true,
+        "active": [
+          "16_2/344,52/0",
+          "16_2/344,53/0",
+          "16_2/344,54/0",
+          "16_2/345,53/0",
+          "16_2/345,55/0",
+          "16_2/346,52/0",
+          "16_2/346,53/0",
+          "16_2/346,54/0",
+          "16_2/346,55/0",
+          "16_2/346,56/0",
+          "16_2/347,53/0",
+          "16_2/347,54/1"
+        ],
+        "loading": false,
+        "detailIds": [
+          "cat-8439102YJ3983G_part1-0",
+          "cat-8439102YJ3983G_part2-0",
+          "cat-8439107YJ3983G_part1-0"
+        ],
+        "aerialReady": true
+      },
+      "metrics": {
+        "baseRows": 2,
+        "candidateRows": 0,
+        "controlMatricesUnchanged": true,
+        "baseKinds": [
+          [
+            0,
+            "crown"
+          ],
+          [
+            0,
+            "trunk"
+          ]
+        ],
+        "candidateKinds": []
+      },
+      "newPixelDiff": 5374,
+      "records": [
+        {
+          "case": "base",
+          "original": "atlas-base-mestre-giner-a.json",
+          "originalJsonSha": "5250e68138f78178c3176c9ff0ae742e4fb8bc5792db2f5b8ea7dd826509f021",
+          "originalImageSha": "5e30672dd8b09fd6e9bba4d597642d151ca31837bb004b2ea4d58cc7f95a8b29",
+          "retakeJsonSha": "7284b0b7fab6c51bc635e911b630aa83d618ab9c5a911f7dfba7401161f6baa0",
+          "retakeImageSha": "2979c472e3edf2e5adf740e7ba1dcbc0675497b475650e274ae46ce34732b568"
+        },
+        {
+          "case": "candidate",
+          "original": "atlas-candidate-mestre-giner-a.json",
+          "originalJsonSha": "7c6c8f0a4067cc088b1790828d50cd2cc96d25af9c85ded4c3d0394089572248",
+          "originalImageSha": "88faeb6eada244ce2ce225e5a0ee30ba260d093925a8437722d1d06df3670c7c",
+          "retakeJsonSha": "17b5d13d742d0b686e7f76b20e6c72e3fd6f3e0e2ec1afeccbd0f4c5acdb5067",
+          "retakeImageSha": "34f496bc7eb69196e3709298b0a902cd67d29543e56312d42f3ff1c40deac8e0"
+        }
+      ]
+    },
+    {
+      "mode": "sim",
+      "label": "mestre-giner-a",
+      "status": "pass",
+      "camera": {
+        "mode": "fly",
+        "eye": [
+          8298.2,
+          7.15,
+          1304.6
+        ],
+        "target": [
+          8295.75,
+          12,
+          1300.75
+        ],
+        "yaw": 0.5667292175236516,
+        "pitch": 0.8158301625899682,
+        "fov": 78,
+        "targetLift": 0,
+        "visitPose": false,
+        "untouched": false
+      },
+      "context": {
+        "tile": true,
+        "localPending": false,
+        "rows": [
+          {
+            "id": "cat-8439102YJ3983G_part1-0",
+            "street": false,
+            "n": 54,
+            "fine": [
+              {
+                "key": "16_2/345,53/0",
+                "n": 408,
+                "draw": 2403
+              }
+            ],
+            "masked": false
+          },
+          {
+            "id": "cat-8439102YJ3983G_part2-0",
+            "street": false,
+            "n": 165,
+            "fine": [
+              {
+                "key": "16_2/346,53/0",
+                "n": 855,
+                "draw": 3675
+              }
+            ],
+            "masked": false
+          },
+          {
+            "id": "cat-8439107YJ3983G_part1-0",
+            "street": false,
+            "n": 96,
+            "fine": [
+              {
+                "key": "16_2/345,53/0",
+                "n": 354,
+                "draw": 2403
+              }
+            ],
+            "masked": false
+          }
+        ],
+        "streetDraw": 204954,
+        "streetArch": true,
+        "active": [
+          "16_2/344,52/0",
+          "16_2/344,53/0",
+          "16_2/344,54/0",
+          "16_2/345,53/0",
+          "16_2/345,55/0",
+          "16_2/346,52/0",
+          "16_2/346,53/0",
+          "16_2/346,54/0",
+          "16_2/346,55/0",
+          "16_2/346,56/0",
+          "16_2/347,53/0",
+          "16_2/347,54/1"
+        ],
+        "loading": false,
+        "detailIds": [
+          "cat-8439102YJ3983G_part1-0",
+          "cat-8439102YJ3983G_part2-0",
+          "cat-8439107YJ3983G_part1-0"
+        ],
+        "aerialReady": true
+      },
+      "metrics": {
+        "baseRows": 2,
+        "candidateRows": 0,
+        "controlMatricesUnchanged": true,
+        "baseKinds": [
+          [
+            0,
+            "crown"
+          ],
+          [
+            0,
+            "trunk"
+          ]
+        ],
+        "candidateKinds": []
+      },
+      "newPixelDiff": 4830,
+      "records": [
+        {
+          "case": "base",
+          "original": "sim-base-mestre-giner-a.json",
+          "originalJsonSha": "4e3ae70b131dc76314e4aab39eec67352f17a7eef97e908d9789315dc711614c",
+          "originalImageSha": "f79a080716ee3bd86d68a7f6f2afeb10bb8f506e19810b3d6dc8e3318e5657c3",
+          "retakeJsonSha": "b636af44a3751e065ee4585fb3aa57edb41c149b54d15db8c7e72ec1aa257404",
+          "retakeImageSha": "ebd49886db133d78430c6a7a22ebb1ad00becd2e02d488573325ad02b9f0bbf6"
+        },
+        {
+          "case": "candidate",
+          "original": "sim-candidate-mestre-giner-a.json",
+          "originalJsonSha": "5066550e1638ba8e8659b8b4cd8210ca78f1eb2333856592b14cab76dce4938b",
+          "originalImageSha": "b8db853133a0ec11301dfc40f1dfcc9b212bebdaaec9c9537ddaea97e1dbcfba",
+          "retakeJsonSha": "7dd1d6c42754b99af3bb4544359f885ab45ed0e42fb0c75adb1e49fa0e85510f",
+          "retakeImageSha": "09d8176ebcd0296cd926c4668cb204549b62e6171f762d4c83c93b4432b36158"
+        }
+      ]
+    },
+    {
+      "mode": "atlas",
+      "label": "mestre-giner-b",
+      "status": "pass",
+      "camera": {
+        "mode": "fly",
+        "eye": [
+          8293.5,
+          7.15,
+          1311.5
+        ],
+        "target": [
+          8295.75,
+          12,
+          1300.75
+        ],
+        "yaw": -0.2063238940297175,
+        "pitch": 0.4158414699873473,
+        "fov": 78,
+        "targetLift": 0,
+        "visitPose": false,
+        "untouched": false
+      },
+      "context": {
+        "tile": true,
+        "localPending": false,
+        "rows": [
+          {
+            "id": "cat-8439102YJ3983G_part1-0",
+            "street": false,
+            "n": 54,
+            "fine": [
+              {
+                "key": "16_2/345,53/0",
+                "n": 408,
+                "draw": 2403
+              }
+            ],
+            "masked": false
+          },
+          {
+            "id": "cat-8439102YJ3983G_part2-0",
+            "street": false,
+            "n": 165,
+            "fine": [
+              {
+                "key": "16_2/346,53/0",
+                "n": 855,
+                "draw": 3675
+              }
+            ],
+            "masked": false
+          },
+          {
+            "id": "cat-8439107YJ3983G_part1-0",
+            "street": false,
+            "n": 96,
+            "fine": [
+              {
+                "key": "16_2/345,53/0",
+                "n": 354,
+                "draw": 2403
+              }
+            ],
+            "masked": false
+          }
+        ],
+        "streetDraw": 205578,
+        "streetArch": true,
+        "active": [
+          "16_2/344,53/0",
+          "16_2/344,54/0",
+          "16_2/344,55/0",
+          "16_2/345,53/0",
+          "16_2/345,55/0",
+          "16_2/346,52/0",
+          "16_2/346,53/0",
+          "16_2/346,54/0",
+          "16_2/346,55/0",
+          "16_2/346,56/0",
+          "16_2/347,53/0",
+          "16_2/347,54/1"
+        ],
+        "loading": false,
+        "detailIds": [
+          "cat-8439102YJ3983G_part1-0",
+          "cat-8439102YJ3983G_part2-0",
+          "cat-8439107YJ3983G_part1-0"
+        ],
+        "aerialReady": true
+      },
+      "metrics": {
+        "baseRows": 2,
+        "candidateRows": 0,
+        "controlMatricesUnchanged": true,
+        "baseKinds": [
+          [
+            0,
+            "crown"
+          ],
+          [
+            0,
+            "trunk"
+          ]
+        ],
+        "candidateKinds": []
+      },
+      "newPixelDiff": 6136,
+      "records": [
+        {
+          "case": "base",
+          "original": "atlas-base-mestre-giner-b.json",
+          "originalJsonSha": "451df1dbcdb4d95d49dc13b1dca013f12792457d03d6cb88425f71025122f862",
+          "originalImageSha": "7833cc1a9570d97c1538db38f747085cd790091269b6d87eedb5c4ddd61c2d18",
+          "retakeJsonSha": "1afa80122bd8cc84ac68746a503aeaec36a044ca5df9aef2b8a92a381351b6c4",
+          "retakeImageSha": "1e929fc105480a3596a49cbe94992b8ded53221103cda7c2678519aa061328cd"
+        },
+        {
+          "case": "candidate",
+          "original": "atlas-candidate-mestre-giner-b.json",
+          "originalJsonSha": "8ba7434ae3aa568a74f1177687fed241ff73e46ac4faa27a36c072d35523c058",
+          "originalImageSha": "17d29301c0079c0a4346c2c1447eb7bbc59b27d9551c5cf86da7e4d95af9877d",
+          "retakeJsonSha": "b62e2441b95044529b1a55479507275e37a690c886157f553efff07718264583",
+          "retakeImageSha": "65615e40f16b52904336a7bc9a2eee424d32f4feb3161203f406e46840c3376f"
+        }
+      ]
+    },
+    {
+      "mode": "sim",
+      "label": "mestre-giner-b",
+      "status": "pass",
+      "camera": {
+        "mode": "fly",
+        "eye": [
+          8293.5,
+          7.15,
+          1311.5
+        ],
+        "target": [
+          8295.75,
+          12,
+          1300.75
+        ],
+        "yaw": -0.2063238940297175,
+        "pitch": 0.4158414699873473,
+        "fov": 78,
+        "targetLift": 0,
+        "visitPose": false,
+        "untouched": false
+      },
+      "context": {
+        "tile": true,
+        "localPending": false,
+        "rows": [
+          {
+            "id": "cat-8439102YJ3983G_part1-0",
+            "street": false,
+            "n": 54,
+            "fine": [
+              {
+                "key": "16_2/345,53/0",
+                "n": 408,
+                "draw": 2403
+              }
+            ],
+            "masked": false
+          },
+          {
+            "id": "cat-8439102YJ3983G_part2-0",
+            "street": false,
+            "n": 165,
+            "fine": [
+              {
+                "key": "16_2/346,53/0",
+                "n": 855,
+                "draw": 3675
+              }
+            ],
+            "masked": false
+          },
+          {
+            "id": "cat-8439107YJ3983G_part1-0",
+            "street": false,
+            "n": 96,
+            "fine": [
+              {
+                "key": "16_2/345,53/0",
+                "n": 354,
+                "draw": 2403
+              }
+            ],
+            "masked": false
+          }
+        ],
+        "streetDraw": 205578,
+        "streetArch": true,
+        "active": [
+          "16_2/344,53/0",
+          "16_2/344,54/0",
+          "16_2/344,55/0",
+          "16_2/345,53/0",
+          "16_2/345,55/0",
+          "16_2/346,52/0",
+          "16_2/346,53/0",
+          "16_2/346,54/0",
+          "16_2/346,55/0",
+          "16_2/346,56/0",
+          "16_2/347,53/0",
+          "16_2/347,54/1"
+        ],
+        "loading": false,
+        "detailIds": [
+          "cat-8439102YJ3983G_part1-0",
+          "cat-8439102YJ3983G_part2-0",
+          "cat-8439107YJ3983G_part1-0"
+        ],
+        "aerialReady": true
+      },
+      "metrics": {
+        "baseRows": 2,
+        "candidateRows": 0,
+        "controlMatricesUnchanged": true,
+        "baseKinds": [
+          [
+            0,
+            "crown"
+          ],
+          [
+            0,
+            "trunk"
+          ]
+        ],
+        "candidateKinds": []
+      },
+      "newPixelDiff": 6136,
+      "records": [
+        {
+          "case": "base",
+          "original": "sim-base-mestre-giner-b.json",
+          "originalJsonSha": "cbb91e6a43909915773abfef9f426fa686ec19e197f090970f6f73253dc0d942",
+          "originalImageSha": "6f8f2a4daf4d7d59e0431b7ea81597293d810bea704e1941da07c68ef216c645",
+          "retakeJsonSha": "adeee966cb8a525015704762d3226cdcb94f8c148240f209b59d55a53dc84a6d",
+          "retakeImageSha": "c13fde05d3755e8708453852cbe9d072aae46cdef176874346887817a616d2a8"
+        },
+        {
+          "case": "candidate",
+          "original": "sim-candidate-mestre-giner-b.json",
+          "originalJsonSha": "b99fbb90d19dd5b961da5e1ce86e4f635abfed46bfa9dd4da22af9063a58d1eb",
+          "originalImageSha": "fc8b8b7cdaed677c71d29cf44e580cfd9046bc461995a3b551be71eac87f3a48",
+          "retakeJsonSha": "9509c16e9ea806cdd400b14816f5b2b14ba7f84bdbcd432f02839a7d280e6d72",
+          "retakeImageSha": "86a52d874d55180d3d0d66519c855b7748a262e45c6569801a35da8570a6dd60"
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "file": "atlas-base-a71-aerial.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "a4b33acfc5a68798e90eac83ec89fa1fc226426740f8b5d249e2fe267a0fa3f3"
+    },
+    {
+      "file": "atlas-base-a71-aerial.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "f3d6fe548a9ce19b7480d65c11adaa5c6bf865f983c8e5e09a4174bbb7b1488a"
+    },
+    {
+      "file": "atlas-base-a71-near.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "9be9e6de445ae8cff24278e10b216477744d91aab925d25f025be7ddbda40499"
+    },
+    {
+      "file": "atlas-base-a71-near.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "69ef85230e34e56e7c6911aab7f5918ae14e99c0d1e4a4dc096d4cf43df7d461"
+    },
+    {
+      "file": "atlas-base-a71-opposite.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "a1c7b7af43d3a760be26db894aae77a2cc5bbbfcfadaadc910113622b0edf768"
+    },
+    {
+      "file": "atlas-base-a71-opposite.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "d135254f20879625d29360ee207266f3771a86bc8b2679fcf7dd69af62239197"
+    },
+    {
+      "file": "atlas-base-emili-e.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "4b079e54e2d6e86f0ef25c6f97fdf6355b4410dbe22812075149b514b5b23b76"
+    },
+    {
+      "file": "atlas-base-emili-e.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "9bcb9d0f273d9f5c3387b61a18c8fd8261593a0ce1cf57a2f16f3eead730ee59"
+    },
+    {
+      "file": "atlas-base-emili-plan.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "6915503a5eb37668cac4a93ac4046399c3daf436e4bfc4bcea9f9942ddb5b7e6"
+    },
+    {
+      "file": "atlas-base-emili-plan.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "2f0bea7f980b2b30dacb514824b0ba6f9fb01832056a2ce2605c511f7312b0fd"
+    },
+    {
+      "file": "atlas-base-emili-w.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "ee674a08984f5f836355077d14b8e17638d669809d901ef06964f57733f559ea"
+    },
+    {
+      "file": "atlas-base-emili-w.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "cf6ba040a2509222368a985ba9bee5c608a11cb67d86389060ed393d25ae43ae"
+    },
+    {
+      "file": "atlas-base-estivella-e.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "aaca2f6f533bd7b8ae03e62d6aa76b8d4e8f57dd799a42fb3ec26ca3a20d50cd"
+    },
+    {
+      "file": "atlas-base-estivella-e.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "3c06c26a4436118e1742723889e8d17a711a6dd6bd2a4371949ffc56629aad0a"
+    },
+    {
+      "file": "atlas-base-estivella-far.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "d4d378f9643fd938ae4fd28f640cfdad90e5b59e5d9669f583d2869965f3e359"
+    },
+    {
+      "file": "atlas-base-estivella-far.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "53b675357cb268f0ba3b1c03d0a98923570623a17fc362223db3116a5f278e8c"
+    },
+    {
+      "file": "atlas-base-estivella-plan.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "a4ac1e2d10c6d59952ede4a2cb6aa58fa9ba17f62092abcf2e788bd5cbc1bd1a"
+    },
+    {
+      "file": "atlas-base-estivella-plan.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "4ffff1f4cb10ef8b2e49501879abd899316fbd210a7df9b24e42129ca72b53d3"
+    },
+    {
+      "file": "atlas-base-estivella-w.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "70656b9a3a6c147cade0f8fbbb32bff9e0440dbb7ae6c1d09b1c2d693436487c"
+    },
+    {
+      "file": "atlas-base-estivella-w.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "25fa7d45337d2143833b220f752d3e03e3c03f6e66c296bb596e3670a27addaa"
+    },
+    {
+      "file": "atlas-base-mestre-giner-a.json",
+      "sourceFolder": "s-a-r1819-retake-ab-stable",
+      "sha256": "7284b0b7fab6c51bc635e911b630aa83d618ab9c5a911f7dfba7401161f6baa0"
+    },
+    {
+      "file": "atlas-base-mestre-giner-a.png",
+      "sourceFolder": "s-a-r1819-retake-ab-stable",
+      "sha256": "2979c472e3edf2e5adf740e7ba1dcbc0675497b475650e274ae46ce34732b568"
+    },
+    {
+      "file": "atlas-base-mestre-giner-b.json",
+      "sourceFolder": "s-a-r1819-retake-ab-stable",
+      "sha256": "1afa80122bd8cc84ac68746a503aeaec36a044ca5df9aef2b8a92a381351b6c4"
+    },
+    {
+      "file": "atlas-base-mestre-giner-b.png",
+      "sourceFolder": "s-a-r1819-retake-ab-stable",
+      "sha256": "1e929fc105480a3596a49cbe94992b8ded53221103cda7c2678519aa061328cd"
+    },
+    {
+      "file": "atlas-base-mestre-giner-far.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "28770449b012a7ae0cea73b2e36f92080542f2c15131d3b8223b2414aaa47a45"
+    },
+    {
+      "file": "atlas-base-mestre-giner-far.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "365bfc51cbbfdf3e669123862c3700c15032088343a6e35c42d8bb04d3dcfe0c"
+    },
+    {
+      "file": "atlas-base-pi-east.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "3ce69ce72bf1050572ec25712e5bac5d7e57749d146051b01aca32c9b85e18f0"
+    },
+    {
+      "file": "atlas-base-pi-east.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "dfaeb49bdb415810edbce57f457664250871bfb39f5094651c062f44cb633a08"
+    },
+    {
+      "file": "atlas-base-pi-far.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "29a5aaae0db8f8323681d303ddae0db48ea854ef10104be184f3ccffcb8a96f7"
+    },
+    {
+      "file": "atlas-base-pi-far.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "9a732915e8488bd0a3f54d4798502c758d9a74eed75565470f995fbff917b5f2"
+    },
+    {
+      "file": "atlas-base-pi-south.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "30d0570eed6431d81f7387fdadcc1e02116b6fa6bd7d70392f1af1ee05f28113"
+    },
+    {
+      "file": "atlas-base-pi-south.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "b2e38de0e27f3d729f67673ab72dd6d34f40ad919f3daa0c576b9941d2fcd81e"
+    },
+    {
+      "file": "atlas-base.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "0e1526efa9fa462ec7f910697eb7117529c5ee403e2d7d7fa57e397fc48bf5e6"
+    },
+    {
+      "file": "atlas-candidate-a71-aerial.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "b4554a4721acb6c8cba66b1bbbceda425551fbfb6a0f3f22404be18021cf9c8b"
+    },
+    {
+      "file": "atlas-candidate-a71-aerial.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "f3d6fe548a9ce19b7480d65c11adaa5c6bf865f983c8e5e09a4174bbb7b1488a"
+    },
+    {
+      "file": "atlas-candidate-a71-near.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "ea1ec8795e8b04c3046d1d4cdc90fd3d1fcd33c144d614652231278b2a3a19b7"
+    },
+    {
+      "file": "atlas-candidate-a71-near.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "69ef85230e34e56e7c6911aab7f5918ae14e99c0d1e4a4dc096d4cf43df7d461"
+    },
+    {
+      "file": "atlas-candidate-a71-opposite.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "965cf2b8cfc511ebf1c92ffe2346b393bb4a3ed7b9eabe19fcbc9fe038a728e5"
+    },
+    {
+      "file": "atlas-candidate-a71-opposite.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "580d79e7e7f5dba4993c44741793fd9cb7b4ce29404cc7a14dac69a89ec448ef"
+    },
+    {
+      "file": "atlas-candidate-emili-e.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "24df76966307057fe2b4c60977b2391c3f0500194bb13963c95e503767008ce3"
+    },
+    {
+      "file": "atlas-candidate-emili-e.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "fa8f26bb3c3d20065c78dcb6b1c6385d6086019067f515452b30446dde71a240"
+    },
+    {
+      "file": "atlas-candidate-emili-plan.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "64aa163a9f9750db6bc964e0708593190f218b77c1dad3c3d3386b7829d2a1e7"
+    },
+    {
+      "file": "atlas-candidate-emili-plan.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "45d8b6f15f983fdec2a352920b69f69bdaee1698136750870874c1c828c5ca6d"
+    },
+    {
+      "file": "atlas-candidate-emili-w.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "b8587bbfbf276922630e9b44e29fd2aa60830a0f7864789510bb9d0c5560bdf2"
+    },
+    {
+      "file": "atlas-candidate-emili-w.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "df4f3e3ca6038681820a2a744cba0784e3b230ec703ea7938c1dd17ca2c05fc7"
+    },
+    {
+      "file": "atlas-candidate-estivella-e.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "d3860ab946cc6dd100a02395c0d7d81cf039dc87530bab4ce9a7a6f268f90d6e"
+    },
+    {
+      "file": "atlas-candidate-estivella-e.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "3fbb7da4889bd65540ad0f022d9f7041470093c907c1c145fac26fda456bdaeb"
+    },
+    {
+      "file": "atlas-candidate-estivella-far.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "229f8a5951aecefad8f7a58f2846ac0dc499b50896e1643c11586e98fcb26f49"
+    },
+    {
+      "file": "atlas-candidate-estivella-far.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "f1dd1c535eb88a0dc60a59b3c0ae72e741917f16fa75b96d220e86227c67b2ba"
+    },
+    {
+      "file": "atlas-candidate-estivella-plan.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "79a0c3db74bba45368f65c2086eba36f9fc1870b54bcf4d9287597aa3903b256"
+    },
+    {
+      "file": "atlas-candidate-estivella-plan.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "1acabc416a046480e1755e2a404f7571ab8f92358f712dbc4b8232a7dd16b6dd"
+    },
+    {
+      "file": "atlas-candidate-estivella-w.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "4ef5e96d52da6d1e4e77115aad99493b2188ec59c75edcdcdd31a12f77761b46"
+    },
+    {
+      "file": "atlas-candidate-estivella-w.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "7e2130c565cf51ef86b25e88d4139b6322e7bfd8fc98eee16e205d1e4659560a"
+    },
+    {
+      "file": "atlas-candidate-mestre-giner-a.json",
+      "sourceFolder": "s-a-r1819-retake-ab-stable",
+      "sha256": "17b5d13d742d0b686e7f76b20e6c72e3fd6f3e0e2ec1afeccbd0f4c5acdb5067"
+    },
+    {
+      "file": "atlas-candidate-mestre-giner-a.png",
+      "sourceFolder": "s-a-r1819-retake-ab-stable",
+      "sha256": "34f496bc7eb69196e3709298b0a902cd67d29543e56312d42f3ff1c40deac8e0"
+    },
+    {
+      "file": "atlas-candidate-mestre-giner-b.json",
+      "sourceFolder": "s-a-r1819-retake-ab-stable",
+      "sha256": "b62e2441b95044529b1a55479507275e37a690c886157f553efff07718264583"
+    },
+    {
+      "file": "atlas-candidate-mestre-giner-b.png",
+      "sourceFolder": "s-a-r1819-retake-ab-stable",
+      "sha256": "65615e40f16b52904336a7bc9a2eee424d32f4feb3161203f406e46840c3376f"
+    },
+    {
+      "file": "atlas-candidate-mestre-giner-far.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "00d1604775995f85cfa467aa7d8d5f3df4a2405bcb000610ce8bdc326861a6b3"
+    },
+    {
+      "file": "atlas-candidate-mestre-giner-far.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "cbf54e4182874f05ff04da8af2aecd46dae49009fc4f3e1c96cab068037b67a2"
+    },
+    {
+      "file": "atlas-candidate-pi-east.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "f6151df7cc00075bd6e68dae6cb8a3c4c0f22be31bbb4b59c0baed160db7370d"
+    },
+    {
+      "file": "atlas-candidate-pi-east.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "12bd71bc1673782c71ed8d79962fca8244df4c3e3c5076339fd478abe33e8f27"
+    },
+    {
+      "file": "atlas-candidate-pi-far.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "0ad005da5d2625a521e1eb81280d7031bb9a1254fac5907e23156b8961257dc9"
+    },
+    {
+      "file": "atlas-candidate-pi-far.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "74b418c2c17fd04630b1d0aa7c08ecf8c6e57e9fd76100423c0f1fe879a3a369"
+    },
+    {
+      "file": "atlas-candidate-pi-south.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "10fdd16c05d3978a1a494365f042b1cb9772ba36fe0e5937bc8e6b38ab56ba70"
+    },
+    {
+      "file": "atlas-candidate-pi-south.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "a73707a582d166cd28b00ef52547a5bea0d33f9ddb1a8a09929b2aff0d685dd6"
+    },
+    {
+      "file": "atlas-candidate.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "062add25d48f7eddb32bba057bc8d3573fd44497bb097d7c507893bacf4855fd"
+    },
+    {
+      "file": "sim-base-a71-aerial.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "3ed3b16ca2946bf3ef353832caf8cc3a475ae622cc7e0e8717ddae5d8bb1fd8b"
+    },
+    {
+      "file": "sim-base-a71-aerial.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "381df33f76c72d58a7802aeaf2952862db032ced2a9578c36179f10bd0b422f5"
+    },
+    {
+      "file": "sim-base-a71-near.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "ff5545eb2535f2363991522da491e002d8502c4d87129364b52dee65f8b55f04"
+    },
+    {
+      "file": "sim-base-a71-near.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "44a7689b8f1835ab1161a19d2035b459b628a80775e8182593dbb4dca36c2505"
+    },
+    {
+      "file": "sim-base-a71-opposite.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "21b7364c112b552fbf782c29a45208251f80addbe663765129aacc30bb6e987c"
+    },
+    {
+      "file": "sim-base-a71-opposite.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "04b63c84b998ba379cd3cfbb788fd5e5b3275676980c12baeaee1ad94015cb1e"
+    },
+    {
+      "file": "sim-base-emili-e.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "05d322bec8968ce5d41467beb421360d10ad3de4c6495fb5e921c31a64e4e522"
+    },
+    {
+      "file": "sim-base-emili-e.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "e88f411c6207ad7cdad72fd3c4e761363db9567aa7ca3141df15aae6c3c504ac"
+    },
+    {
+      "file": "sim-base-emili-plan.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "2a1479d5a594c073fd1ec7bc2e25236939fb98673329750b1370793efd61ff4d"
+    },
+    {
+      "file": "sim-base-emili-plan.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "f5ed0dbc4ca6fadf649c2c2ae7ed8a240782ace748dc316e82e7a75a8de069cf"
+    },
+    {
+      "file": "sim-base-emili-w.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "21df8f264603e3583b2b2b8564e53cff28a1a5701719e2d45b19d7a53a853a94"
+    },
+    {
+      "file": "sim-base-emili-w.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "81a436287f44e26b1dc9c1fdd288be13a20247c354a004e17cf84999e1bbf21b"
+    },
+    {
+      "file": "sim-base-estivella-e.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "c4138cbc0616006617db4a228927c9a50a7bf13e431bd2d440a1c952f879fc78"
+    },
+    {
+      "file": "sim-base-estivella-e.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "b1e02ab95bde77f0da0e240947c09af81295646cef9be5b59e62177256eba6d0"
+    },
+    {
+      "file": "sim-base-estivella-far.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "58285fffe2dd20d804065fe8bb0f6b534c2069f6391fbdc3b6fdcbd1713a6993"
+    },
+    {
+      "file": "sim-base-estivella-far.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "5be5d708748f180e541d3be0bc0b8ef4b7837f5162132fd50b9e8d21eff6415c"
+    },
+    {
+      "file": "sim-base-estivella-plan.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "fa2162fe950b321695b6548b119894a2d6761a18b94acea5c6c94f7671f82fae"
+    },
+    {
+      "file": "sim-base-estivella-plan.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "a90f5328a65bf0a5ca2112b4c617a9021d3891bd5d4642cd0df21f2694312af7"
+    },
+    {
+      "file": "sim-base-estivella-w.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "77387a4087d8a9441966dfb985481fd14ae05c43993348523bef09200eea1469"
+    },
+    {
+      "file": "sim-base-estivella-w.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "26c248551e7e04b77fc8d1f2d586d833f530d67afc42fc54b244f16058773263"
+    },
+    {
+      "file": "sim-base-mestre-giner-a.json",
+      "sourceFolder": "s-a-r1819-retake-ab-stable",
+      "sha256": "b636af44a3751e065ee4585fb3aa57edb41c149b54d15db8c7e72ec1aa257404"
+    },
+    {
+      "file": "sim-base-mestre-giner-a.png",
+      "sourceFolder": "s-a-r1819-retake-ab-stable",
+      "sha256": "ebd49886db133d78430c6a7a22ebb1ad00becd2e02d488573325ad02b9f0bbf6"
+    },
+    {
+      "file": "sim-base-mestre-giner-b.json",
+      "sourceFolder": "s-a-r1819-retake-ab-stable",
+      "sha256": "adeee966cb8a525015704762d3226cdcb94f8c148240f209b59d55a53dc84a6d"
+    },
+    {
+      "file": "sim-base-mestre-giner-b.png",
+      "sourceFolder": "s-a-r1819-retake-ab-stable",
+      "sha256": "c13fde05d3755e8708453852cbe9d072aae46cdef176874346887817a616d2a8"
+    },
+    {
+      "file": "sim-base-mestre-giner-far.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "24a490ba9d8c27d48f4caa8e0d4a63a626fde2f9088cc4845e2084f62fcd4799"
+    },
+    {
+      "file": "sim-base-mestre-giner-far.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "6ec30effa6582391f73e9539cb70dc2b5e50895a37ef910b6f54a1db219a5381"
+    },
+    {
+      "file": "sim-base-pi-east.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "8c080c74ca28cd477f2c48aed41d2d994c8a0223c7358be6a39af74bd4cad5a0"
+    },
+    {
+      "file": "sim-base-pi-east.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "24033261ea160f4e394e5c7f4ab04b889f4417f2c2e6b005edc95f16cb9bfbfe"
+    },
+    {
+      "file": "sim-base-pi-far.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "04e0b8c59b287f1a647de88937329e6e2c42766a7dcc682ef31791316c117d34"
+    },
+    {
+      "file": "sim-base-pi-far.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "bee0b73d8b79af98209660cad3730bec4afbece37ad9cb43220f8f281434a1fe"
+    },
+    {
+      "file": "sim-base-pi-south.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "1f1c31492325f73f4e2a3411729748eb7161960fdc14a1ed226097729581bb7a"
+    },
+    {
+      "file": "sim-base-pi-south.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "83e68b6feae599d251315db64829fc7f16ef1578fddc2980cf8593476946df5a"
+    },
+    {
+      "file": "sim-base.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "81e022db67742b78dee5581e993c3737941b8bcafd6d01aa61c7a559601e932e"
+    },
+    {
+      "file": "sim-candidate-a71-aerial.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "6a66d328b03e08253f2c51baec4a77de3c5f0580aa9b07bc5e7609f25b779900"
+    },
+    {
+      "file": "sim-candidate-a71-aerial.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "381df33f76c72d58a7802aeaf2952862db032ced2a9578c36179f10bd0b422f5"
+    },
+    {
+      "file": "sim-candidate-a71-near.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "3d74e64f6039d04eb11deb36dad770ee15e354efa1a9de15d6d5ec4f479ed087"
+    },
+    {
+      "file": "sim-candidate-a71-near.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "44a7689b8f1835ab1161a19d2035b459b628a80775e8182593dbb4dca36c2505"
+    },
+    {
+      "file": "sim-candidate-a71-opposite.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "7e079f3bf22b0a976970c0719b7f7d7746f782dc8d3fa8e9c76ff7028d979cab"
+    },
+    {
+      "file": "sim-candidate-a71-opposite.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "4faf583218e797cc418e16568f2963fff18aab834964785d4aaba61370773101"
+    },
+    {
+      "file": "sim-candidate-emili-e.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "4b4493d1a70e7c54ca594b432d109a2a063463184475f0adf20c41de4d698680"
+    },
+    {
+      "file": "sim-candidate-emili-e.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "39692ab3b576dfee3ff28f1df077f573cd003d4f720e92c439bbd694c0195099"
+    },
+    {
+      "file": "sim-candidate-emili-plan.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "b9f178255db04a8351d06ffe3d124e24230ec228d63dde4a9af4c4e8d4c8fa7d"
+    },
+    {
+      "file": "sim-candidate-emili-plan.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "bb7510a2c82ca2477a98971f7d246d5ff111c209b46829a65ab6306750ddcbb2"
+    },
+    {
+      "file": "sim-candidate-emili-w.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "53ce9c55a4b4d8a1638cdf24d9ff05d6ee9fcb97f8139d8bfb5bc33737792429"
+    },
+    {
+      "file": "sim-candidate-emili-w.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "914342cc9d53cad775f8de3c2697f8f716a87456c82ced62cb5277afcf55bc7a"
+    },
+    {
+      "file": "sim-candidate-estivella-e.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "7a0ef55d4a82ab252667ab50cd7e9596ff6ed78506249e43319225acd0b5062a"
+    },
+    {
+      "file": "sim-candidate-estivella-e.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "e20dc9b9d57397f1035e9b26f5edeee77774ae2ef8a41f0ffb46e84778df6951"
+    },
+    {
+      "file": "sim-candidate-estivella-far.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "0c85415fff01da37555086f56d32277594ab1cbe6d194ddf85ed4f6651f785ec"
+    },
+    {
+      "file": "sim-candidate-estivella-far.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "eb51f93e16101d3d6f9221df2ca00e3a683689c9e1045fed18a8aaf7002aade0"
+    },
+    {
+      "file": "sim-candidate-estivella-plan.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "ae370921a0ad5621de7ed5f7d8ac3fa5925741038f2ca1edd9011becb7111dc2"
+    },
+    {
+      "file": "sim-candidate-estivella-plan.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "9ce99d7316a459b86769e3ec4289decf7a4442cbf359292dd9bff937b52e0e78"
+    },
+    {
+      "file": "sim-candidate-estivella-w.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "7e46e6e7418638947bfe4bfaeba733e593914965d17f37fbc92737b99c63f906"
+    },
+    {
+      "file": "sim-candidate-estivella-w.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "b6b923d5b4b1349b747639121f98bb388e017b9216499457997db8beada7d54b"
+    },
+    {
+      "file": "sim-candidate-mestre-giner-a.json",
+      "sourceFolder": "s-a-r1819-retake-ab-stable",
+      "sha256": "7dd1d6c42754b99af3bb4544359f885ab45ed0e42fb0c75adb1e49fa0e85510f"
+    },
+    {
+      "file": "sim-candidate-mestre-giner-a.png",
+      "sourceFolder": "s-a-r1819-retake-ab-stable",
+      "sha256": "09d8176ebcd0296cd926c4668cb204549b62e6171f762d4c83c93b4432b36158"
+    },
+    {
+      "file": "sim-candidate-mestre-giner-b.json",
+      "sourceFolder": "s-a-r1819-retake-ab-stable",
+      "sha256": "9509c16e9ea806cdd400b14816f5b2b14ba7f84bdbcd432f02839a7d280e6d72"
+    },
+    {
+      "file": "sim-candidate-mestre-giner-b.png",
+      "sourceFolder": "s-a-r1819-retake-ab-stable",
+      "sha256": "86a52d874d55180d3d0d66519c855b7748a262e45c6569801a35da8570a6dd60"
+    },
+    {
+      "file": "sim-candidate-mestre-giner-far.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "2983b40644ae2728f74864ada70086bd3618eecf0a40672b96cdcfec0eb96f63"
+    },
+    {
+      "file": "sim-candidate-mestre-giner-far.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "0050cad98d25b6a096623a6ef88f32447ebd59325235dd0e31da4d98e4cb0e1d"
+    },
+    {
+      "file": "sim-candidate-pi-east.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "af0702e26ae4ddde2876bdd93efbcb10aa18a3cc1327710f7133015171d55786"
+    },
+    {
+      "file": "sim-candidate-pi-east.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "e116e867fbc65a3ef6460433009b2ebc281683425b5f647eeac7c4eb7bbdf5bb"
+    },
+    {
+      "file": "sim-candidate-pi-far.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "b47a12b3f6914d4627cbf17a65ec48a4025f95e67b6de492beb380ac4ad63d43"
+    },
+    {
+      "file": "sim-candidate-pi-far.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "6bdd5f5ba584bfa6b6b1fce31c889de0c09f11f25d090ad9072716e37639652e"
+    },
+    {
+      "file": "sim-candidate-pi-south.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "c88d7305e91d271425fb233d93fc099d3830ed759d568b262202c192f2cb6f74"
+    },
+    {
+      "file": "sim-candidate-pi-south.png",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "f9fe4fb744df977169a53cfcbc63a0b7a8a9c9daad44f3bb510c979937c36a20"
+    },
+    {
+      "file": "sim-candidate.json",
+      "sourceFolder": "s-a-r1819-full-mestre",
+      "sha256": "77b1712f7b42a7e7e5af3183d3e208c97b13c238a29968646e388f1606c0ba94"
+    }
+  ],
+  "failures": [],
+  "technicalReady": true,
+  "visualAcceptance": "parent-reviewed actual replaced pairs and remaining full views"
+}

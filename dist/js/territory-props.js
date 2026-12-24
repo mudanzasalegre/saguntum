@@ -4,6 +4,8 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 import {streetTrees} from './territory-street-trees.js';
 import {insideRing} from './territory-coordinates.js';
+import {piCrownVertical} from './sagunto-pi-crown-vertical.js';
+import {emiliCrossingStripe} from './sagunto-emili-crossing-stripes.js';
 
 const V=(x,y,z)=>new T.Vector3(x,y,z);
 const up=V(0,1,0), white=new T.Color();
@@ -370,15 +372,20 @@ export async function streetFurniture(){
         if(o.id===13092901625&&o.x===4573&&o.z===4523.98){
           prototypes.ceacvDatePalm??=ceacvDatePalm();
           add('ceacvDatePalm',o.x,y,o.z,0);
-        }else for(const k of ['trunk','crown','treeView'])add(k,o.x,y,o.z,noise*14.19,scale,scale*(.91+noise*.14),scale);
+        }else {
+          const vertical=piCrownVertical(o,y,areas,scale*(.91+noise*.14));
+          for(const k of ['trunk','crown','treeView'])add(k,o.x,y,o.z,noise*14.19,scale,vertical,scale);
+        }
         const square=areas.some(a=>a.kind==='square'&&a.rings.length&&insideRing(o.x,o.z,a.rings[0])&&!a.rings.slice(1).some(r=>insideRing(o.x,o.z,r)));
         add('treeContact',o.x,y+(square?.140:.055),o.z,noise*6,scale*2.2,1,scale*1.80);
         if(square)add('treePit',o.x,y+.146,o.z,0,.99,1,.99);
       }else if(o.kind==='crossing'&&Number.isFinite(o.heading)){
         const w=Math.min(14,o.width||5),n=Math.max(2,Math.floor((w-.3)/.90));
         for(let i=0;i<n;i++){
-          const s=(i-(n-1)/2)*.90,x=o.x+s*Math.cos(o.heading),z=o.z-s*Math.sin(o.heading);
-          add('crossing',x,heightAt(x,z)+.234,z,o.heading,.45,1,2.45);
+          const s=(i-(n-1)/2)*.90,measured=emiliCrossingStripe(o,roads,n,i);
+          let x=o.x+s*Math.cos(o.heading),z=o.z-s*Math.sin(o.heading);
+          if(measured){x+=measured.along*Math.sin(o.heading);z+=measured.along*Math.cos(o.heading);}
+          add('crossing',x,heightAt(x,z)+.234,z,o.heading,.45,1,measured?.length??2.45);
         }
       }else if(prototypes[o.kind]){
         const yaw=direction(o)+(o.kind==='bench'?Math.PI/2:0);
