@@ -1,0 +1,14 @@
+# Sector 21 · Contacto de la pintura en Terol–Palanca Masià
+
+El paso que ya existía en el modelo, identificado por el [nodo OSM 13656764193](https://www.openstreetmap.org/node/13656764193), une el extremo de Palanca Masià con los dos fragmentos de Terol. Su posición y las esquinas de las manzanas se contrastaron con la ortofoto PNOA incorporada al proyecto (vuelo de referencia de 2024) y la cartografía OSM. La [repavimentación municipal de octubre de 2019](https://pre.aytosagunto.es/va/actualitat/les-obres-de-repavimentacio-en-el-nucli-historic-de-sagunt-ja-han-comencat/) incluye Terol, pero no aporta una medición de la pintura actual. La sombra en la ortofoto impide certificar su perímetro, número de bandas o condiciones presentes de accesibilidad.
+
+La revisión no crea ni redibuja el paso. Detectó que parte de su pintura procedural atravesaba hacia abajo la propia malla de calle y desaparecía. Con los cuatro rectángulos del modelo original, se corrige únicamente su contacto vertical (+4,0; +6,5; +6,7 y +1,8 cm), conservando el dibujo, anchura, traslación horizontal, orientación, geometría, número de bandas, rasante, cruces contiguos y los datos de circulación.
+
+En **7.524** muestras de la geometría emitida, 4.327 producían una superficie de pintura bajo la malla de calle; el hundimiento máximo era de 5,2 cm. Tras la corrección ninguna muestra queda enterrada, con separación visual positiva de 1,5 a 7,85 cm respecto a la malla. Se trata de un ajuste de renderización, **no** de una medida del espesor físico de pintura. Los solapes que resultan de la drapización son propios del modelo; no se usa el análisis para modificar la calle real.
+
+Los controles CPU confirmaron que las restantes matrices de mobiliario, la geometría de calles, los sólidos y los registros de navegación no cambian. Trece pruebas de identidad, geometría y terreno impiden aplicar la corrección si se altera el registro esperado. Se conservan las mejoras previamente incorporadas en Plaça del Pi y Emili Llopis. No se toca el acabado longitudinal de Terol, que requiere fuentes independientes.
+
+**Validación de los visores:** 12 vistas reales (tres poses por versión y visor), seis comparaciones correctas, con 140 sondas por pose: 79 por debajo antes y ninguna después. Los diez controles de matrices contiguas permanecen idénticos y el plano 2D es idéntico en ambos visores. El primer intento del candidato en Simulador se cerró inesperadamente; se conservó el registro y se repitió únicamente ese caso, que completó las tres poses sin errores. WebGL2 en la nube, sin certificación de un dispositivo físico ni prueba de WebGPU. No supone certificar el estado actual de la señalización ni dar por terminado el sector.
+
+
+[Comparativa Atlas y Simulador](sector21-palanca-contact-visores.webp) · [Registro técnico](sector21-palanca-contact-qa.json).

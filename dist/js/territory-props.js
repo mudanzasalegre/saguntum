@@ -4,6 +4,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 import {streetTrees} from './territory-street-trees.js';
 import {insideRing} from './territory-coordinates.js';
+import {palancaCrossingContact} from './sagunto-palanca-crossing-contact.js';
 import {piCrownVertical} from './sagunto-pi-crown-vertical.js';
 import {emiliCrossingStripe} from './sagunto-emili-crossing-stripes.js';
 
@@ -381,11 +382,12 @@ export async function streetFurniture(){
         if(square)add('treePit',o.x,y+.146,o.z,0,.99,1,.99);
       }else if(o.kind==='crossing'&&Number.isFinite(o.heading)){
         const w=Math.min(14,o.width||5),n=Math.max(2,Math.floor((w-.3)/.90));
+        const contactOffsets=palancaCrossingContact(o,roads,n,heightAt);
         for(let i=0;i<n;i++){
           const s=(i-(n-1)/2)*.90,measured=emiliCrossingStripe(o,roads,n,i);
           let x=o.x+s*Math.cos(o.heading),z=o.z-s*Math.sin(o.heading);
           if(measured){x+=measured.along*Math.sin(o.heading);z+=measured.along*Math.cos(o.heading);}
-          add('crossing',x,heightAt(x,z)+.234,z,o.heading,.45,1,measured?.length??2.45);
+          add('crossing',x,heightAt(x,z)+.234+(contactOffsets?.[i]??0),z,o.heading,.45,1,measured?.length??2.45);
         }
       }else if(prototypes[o.kind]){
         const yaw=direction(o)+(o.kind==='bench'?Math.PI/2:0);
