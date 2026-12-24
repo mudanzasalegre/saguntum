@@ -1,9 +1,16 @@
+import {libertad22Aerial} from './puerto-libertad22-hip.js';
+import {withGomez36P5Far} from './puerto-gomez36-p5-roof.js';
 import {ARENAL124,arenal124Plan,withArenal124Aerial} from './puerto-arenal124-form.js';
 import {emitLlorente196,withLlorente196Aerial} from './puerto-llorente196-canopy.js';
+import {withLlorente111Far} from './puerto-llorente111-rear.js';
+import {cendoya49Far,cendoya49FarTint} from './puerto-cendoya49-tower.js';
 import {withLlorente156Aerial} from './puerto-llorente156-roof.js';
 import {withLlorente151Aerial} from './puerto-llorente151-roof.js';
 import {withCatorce51Aerial} from './puerto-catorce51-roof.js';
 import {withCatorce55Aerial} from './puerto-catorce55-roof.js';
+import {libertad28WallTint} from './puerto-libertad28-finish.js';
+import {withLibertad28Aerial} from './puerto-libertad28-gable.js';
+import {withLibertadP5P6Seam} from './puerto-libertad-p6-roof.js';
 import {withLlombart45Aerial} from './puerto-llombart45-roof.js';
 import {withCendoya154Aerial} from './puerto-cendoya154-roof.js';
 import {withPabloInteriorAerial} from './puerto-pablo-interior-roof.js';
@@ -47,11 +54,16 @@ export async function aerialGeometry(response,heightAt,key){
   const cendoya154=withCendoya154Aerial(parcels,key,heightAt);
   const llombart=withLlombart45Aerial(parcels,key,heightAt);
   const llorente196=withLlorente196Aerial(parcels,key,heightAt);
+  const libertad6=withLibertadP5P6Seam(parcels,key,heightAt);
+  const libertad28=withLibertad28Aerial(parcels,key,heightAt);
   const catorce55=withCatorce55Aerial(parcels,key,heightAt);
   const catorce51=withCatorce51Aerial(parcels,key,heightAt);
   const llorente151=withLlorente151Aerial(parcels,key,heightAt);
   const llorente156=withLlorente156Aerial(parcels,key,heightAt);
   const arenal124=withArenal124Aerial(parcels,key,heightAt);
+  const llorente111=withLlorente111Far(parcels,key,heightAt);
+  const cendoya49=cendoya49Far(parcels,key,heightAt);
+  const gomez36P5=withGomez36P5Far(parcels,key,heightAt);
   const wall=new Color(),roof=new Color();
   for(const [sector,records] of Object.entries(parcels)){
     const [sx,sz]=sector.split('_').map(Number);
@@ -85,7 +97,10 @@ export async function aerialGeometry(response,heightAt,key){
       const sector21Roof=ramsTop===null&&row!==obrero&&row!==pabloInterior&&row!==cendoya154&&estellesTop===undefined&&!measured&&!catorceRoof&&!llombartRoof&&!palmera&&!terrace&&!octubrePlane&&!dianaRoof&&documentedRoof===undefined?
         sector21ARoof({id,mode:'aerial',height,rings:rings.map(r=>r.map(p=>[p.x,p.y])),usage,profile,x,z,
           floor:ground[ground.length>>1],groundHigh:ground.at(-1),stockTop,coarseFacade:facade,coarseTint:tint}):null;
-      const top=dianaRoof??ramsTop??octubrePlane?.peak??arenal110AerialTop(row,arenal110)??libertadRearAerialTop(row,packageKey,sector,ground)??estellesTop??measured?.top??catorceRoof?.peak??llombartRoof?.peak??catorce55Roof?.peak??llorente156Roof?.peak??(row===pabloInterior?23.74:row===cendoya154?12:row===llorente151?19.74:row===obrero?obreroAerialTop(heightAt):palmera?.peak??terrace?.peak??sector21Roof?.peak??stockTop);
+      const libertadGable=documentedRoof===undefined&&ramsTop===null&&!sector21Roof&&!measured&&!catorce55Roof&&!llorente156Roof&&row!==llorente151&&row===libertad28?.row?libertad28.section:null;
+      const c49plane=documentedRoof===undefined&&!sector21Roof&&!profile&&!measured&&!catorce55Roof&&!llorente156Roof&&row===cendoya49?.row?cendoya49.plane:null;
+      const libertad22=documentedRoof===undefined&&ramsTop===null&&!sector21Roof&&!measured&&!c49plane&&!libertadGable&&row!==libertad6&&!llorente111?.has(row)&&!gomez36P5?.has(row)&&!cendoya49?.neighbours.has(row)&&!catorceRoof&&!llombartRoof&&!catorce55Roof&&!llorente156Roof&&!palmera&&!terrace&&!octubrePlane&&estellesTop===undefined?libertad22Aerial(row,packageKey,sector,ground,stockTop):null;
+      const top=libertad22?.peak??dianaRoof??ramsTop??octubrePlane?.peak??arenal110AerialTop(row,arenal110)??libertadRearAerialTop(row,packageKey,sector,ground)??estellesTop??measured?.top??catorceRoof?.peak??llombartRoof?.peak??catorce55Roof?.peak??llorente156Roof?.peak??(documentedRoof===undefined&&ramsTop===null&&!sector21Roof&&!measured&&row!==llorente151&&row===libertad6?20.295:null)??libertadGable?.peak??(documentedRoof===undefined&&!sector21Roof&&!profile?llorente111?.get(row):null)??(documentedRoof===undefined&&!sector21Roof&&!profile?cendoya49?.neighbours.get(row):null)??c49plane?.peak??(documentedRoof===undefined&&!sector21Roof&&!profile?gomez36P5?.get(row):null)??(row===pabloInterior?23.74:row===cendoya154?12:row===llorente151?19.74:row===obrero?obreroAerialTop(heightAt):palmera?.peak??terrace?.peak??sector21Roof?.peak??stockTop);
       const shape=sector21Roof?.profile??palmera?.profile??profile;
       const style=facade===undefined?null:buildingStyle({id,usage:uses[facade%8]},x,z,height,epochs[facade>>3]);
       wall.set(style?.finish||brick);roof.setHex(tint>=0?tint:usage===1?0xa6a9a2:[0xbda48f,0xbca998,0xb0a292,0xc0b4a0][shade]);
@@ -133,11 +148,11 @@ export async function aerialGeometry(response,heightAt,key){
         }
       }
       let cover;
-      if((shape||terrace||octubrePlane||estellesTop!==undefined||measured||catorceRoof||llombartRoof||catorce55Roof||llorente156Roof||row===pabloInterior||row===llorente151)&&documentedRoof===undefined){
+      if((shape||terrace||octubrePlane||estellesTop!==undefined||measured||catorceRoof||llombartRoof||catorce55Roof||llorente156Roof||row===pabloInterior||row===llorente151||libertadGable||c49plane||libertad22)&&documentedRoof===undefined){
         // Use the same LiDAR fit, clipping and courtyard tessellation as the
         // close LOD. Store one normal per plane, including opposite slopes.
         const polygon=rings.map(r=>r.map(p=>[p.x,p.y]));
-        cover=roofFabric({rings:polygon,profile:shape,roof:top,height,groundHigh:ground.at(-1),style:style??{family:0},lid:roof,x,z,terrace,section:measured?.section,absolutePlane:octubrePlane?.at??catorceRoof?.at??llombartRoof?.at??catorce55Roof?.at??llorente156Roof?.at,
+        cover=roofFabric({rings:polygon,profile:shape,roof:top,height,groundHigh:ground.at(-1),style:style??{family:0},lid:roof,x,z,terrace,section:measured?.section??libertadGable??libertad22,absolutePlane:octubrePlane?.at??catorceRoof?.at??llombartRoof?.at??catorce55Roof?.at??llorente156Roof?.at??c49plane?.at,
           face(points,heights,surface){
             const first=g.position.length/3,ax=points[0][0],az=points[0][1],ay=heights[0];
             const bx=points[1][0]-ax,bz=points[1][1]-az,by=heights[1]-ay;
@@ -158,16 +173,18 @@ export async function aerialGeometry(response,heightAt,key){
           const a=loop[i],b=loop[(i+1)%loop.length],dx=b.x-a.x,dz=b.y-a.y,len=Math.hypot(dx,dz);
           if(len<.01)continue;
           const nx=sign*dz/len,nz=-sign*dx/len;
+          const wallTint=libertadGable&&ri===0?libertad28WallTint([a.x,a.y],[b.x,b.y]):null;
+          const tint49=c49plane&&ri===0?cendoya49FarTint([a.x,a.y],[b.x,b.y]):null,wallColour=wallTint||tint49?new Color(wallTint??tint49):wall;
           const wallSegment=(p,q,yp,yq)=>{
             const k=g.position.length/3;
-            vertex(p.x,yp,p.y,nx,0,nz,wall);vertex(q.x,yq,q.y,nx,0,nz,wall);
+            vertex(p.x,yp,p.y,nx,0,nz,wallColour);vertex(q.x,yq,q.y,nx,0,nz,wallColour);
             const capAt=cover?.wallAt?.([(p.x+q.x)*.5,(p.y+q.y)*.5])??cover?.at;
-            vertex(q.x,capAt?capAt([q.x,q.y]):top,q.y,nx,0,nz,wall);
-            vertex(p.x,capAt?capAt([p.x,p.y]):top,p.y,nx,0,nz,wall);
+            vertex(q.x,capAt?capAt([q.x,q.y]):top,q.y,nx,0,nz,wallColour);
+            vertex(p.x,capAt?capAt([p.x,p.y]):top,p.y,nx,0,nz,wallColour);
             if(sign>0)g.index.push(k,k+2,k+1,k,k+3,k+2);else g.index.push(k,k+1,k+2,k,k+2,k+3);
           };
           const ya=heightAt(a.x,a.y)-1.2,yb=heightAt(b.x,b.y)-1.2;
-          if(measured?.section&&cover?.cuts){
+          if((libertad22||libertadGable||measured?.section)&&cover?.cuts){
             const points=[0,...cover.cuts([a.x,a.y],[b.x,b.y]),1];
             for(let j=1;j<points.length;j++){
               const lo=points[j-1],hi=points[j];

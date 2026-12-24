@@ -1,4 +1,10 @@
+import {libertad22Classic,libertad22Upper} from './puerto-libertad22-hip.js';
+import {gomez36P5Classic} from './puerto-gomez36-p5-roof.js';
+import {llorente111P3Classic} from './puerto-llorente111-rear.js';
+import {cendoya49Classic} from './puerto-cendoya49-tower.js';
 import {FURS_PART,fursPlan} from './sagunto-sector21-furs-front-roof.js';
+import {libertad28WallTint} from './puerto-libertad28-finish.js';
+import {libertad28Classic} from './puerto-libertad28-gable.js';
 import {BON_SUCCES_ERMITA_PART,bonSuccesErmitaPlan} from './sagunto-sector21-ermita-bon-succes.js';
 import {LIBERTAD68_PART,libertad68Bands} from './puerto-libertad-68.js';
 import {ramsRoofClassic} from './sagunto-sector21-rams-deck.js';
@@ -427,6 +433,12 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       localRoof===null&&documentedRoof===undefined&&b.roofColor&&!roofRed;
     const marjalLot=!proxy?null:String(b.id)==='1134646161'&&p.length===4?era:
       String(b.id)==='1134646146'&&p.length===5&&b.tags?.building==='roof'&&b.tags.layer==='1'?senillar:null;
+    const libertad28World=([x,z])=>{const q=atlasToUtm(x,z);return [q.x,q.z];};
+    const libertad28=!part&&!marjalLot&&!gabled&&localRoof===null&&documentedRoof===undefined?libertad28Classic(b,rings.map(r=>r.map(v=>[v.x,v.z])),base,roofY,libertad28World):null;
+    const c49world=([x,z])=>{const q=atlasToUtm(x,z);return [q.x,q.z];};
+    const c49classic=!part&&!marjalLot&&!gabled&&!shapedRoof&&!plane&&!measuredSection&&!ramsWall&&localRoof===null&&documentedRoof===undefined?cendoya49Classic(b,rings.map(r=>r.map(v=>c49world([v.x,v.z]))),base,groundHigh,stockRoofY):null;
+    const libertad22World=([x,z])=>{const q=atlasToUtm(x,z);return [q.x,q.z];};
+    const libertad22=!libertad28&&!c49classic&&!part&&!marjalLot&&!gabled&&!shapedRoof&&!plane&&!measuredSection&&!palmera&&localRoof===null&&documentedRoof===undefined?libertad22Classic(b,rings.map(r=>r.map(v=>[v.x,v.z])),base,roofY,libertad22World):null;
     for(const ring of rings){
      const ringSign=ring===p?sign:-Math.sign(area(ring));
      const faceQuad=saguntoFabric&&ringSign>0?outwardQuad:quad;
@@ -434,6 +446,13 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       const a=ring[i],c=ring[(i+1)%ring.length],l=Math.hypot(c.x-a.x,c.z-a.z);if(l<.05)continue;
       const bottomA=heightAt(a.x,a.z)-1.3,bottomC=heightAt(c.x,c.z)-1.3;
       const wallColor=facade.clone().multiplyScalar(.94+rand()*.10);
+      const libertad28Tint=libertad28&&ring===p?libertad28WallTint(libertad28World([a.x,a.z]),libertad28World([c.x,c.z])):null;
+      if(libertad28Tint)wallColor.set(libertad28Tint);
+      if(c49classic&&ring===p&&i===c49classic.index){
+        for(const piece of c49classic.front){const pts=piece.points.map(([X,Y,Z])=>{const q=ringProject(X,Z);return [q.x,Y,q.z];}),tone=color(piece.tint);
+          for(let j=1;j+1<pts.length;j++)tri(wallBuffer,pts[0],pts[j],pts[j+1],tone);}
+        continue;
+      }
       // Main lower slit and caged middle only; the true upper terrace does
       // not fit the existing Classic cap, so do not enlarge or compress it.
       const lower13=!data.title&&ring===p&&!shapedRoof&&naMarcena13LowerClassic(b,part,i,roofY,h)?naMarcena13LowerPlan({viewer:'classic',a,b:c,sign:ringSign,groundAt:terrainHeightAt||heightAt,roofAt:()=>roofY,bottomOffset:1.3}):null;
@@ -506,7 +525,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
         detailsOnEdge({part,edge:i,a,b:c,sign:ringSign,heightAt,base,roofAt:palmera?()=>stockRoofY:roofAt,detailed:detailed(cx,cz),court:ring!==p,h,balconyLimit,quad:faceQuad,joinery,trim:trimBuffer,stats:fabricStats});
         continue;
       }
-      const [topA,topC]=plane?[plane.at([a.x,a.z]),plane.at([c.x,c.z])]:[roofY,roofY];
+      const [topA,topC]=libertad22?[Math.min(roofY,libertad22.at([a.x,a.z])),Math.min(roofY,libertad22.at([c.x,c.z]))]:plane?[plane.at([a.x,a.z]),plane.at([c.x,c.z])]:[roofY,roofY];
       let libertad=false;
       if(b.id===LIBERTAD68_PART&&ring===p&&i===0&&rings.length===1&&p.length===6&&
          detailed(cx,cz)&&!marjalLot&&!textureFacade&&!plane&&!gabled&&h===8&&b.levels===2){
@@ -518,6 +537,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
         }
       }
       if(!libertad)faceQuad(marjalLot?marjalLot.walls:textureFacade?contextWallBuffer:wallBuffer,[a.x,bottomA,a.z],[c.x,bottomC,c.z],[c.x,topC,c.z],[a.x,topA,a.z],wallColor,textureFacade?[0,(bottomA-base)/12,l/12,(bottomC-base)/12,l/12,(topC-base)/12,0,(topA-base)/12]:[0,0,l/3,0,l/3,h/3,0,h/3]);
+      if(c49classic)faceQuad(wallBuffer,[a.x,roofY,a.z],[c.x,roofY,c.z],[c.x,c49classic.at(c49world([c.x,c.z])),c.z],[a.x,c49classic.at(c49world([a.x,a.z])),a.z],wallColor);
       if(drawnCrist||drawnGilet||drawnCasa)continue;
       // Small, deep window openings add scale without separate meshes.
       if(dianaRoof===null&&detailed(cx,cz)&&surface<3000&&l>4&&l<90&&h>=5) {
@@ -553,6 +573,43 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       emit:(points,tint)=>quad(escolaSolar,...points,color(tint))});
     }
     if(shapedRoof)continue;
+    if(libertad22){
+      for(const ring of rings)for(let i=0;i<ring.length;i++){
+        const a=ring[i],b=ring[(i+1)%ring.length],A=[a.x,a.z],B=[b.x,b.z];
+        libertad22Upper(libertad22,A,B,Math.min(roofY,libertad22.at(A)),Math.min(roofY,libertad22.at(B)),ps=>{
+          const vs=ps.map(([P,Y])=>[P[0],Y,P[1]]);for(let j=1;j+1<vs.length;j++)tri(wallBuffer,vs[0],vs[j],vs[j+1],facade);
+        });
+      }
+      const outline=rings[0],voids=rings.slice(1),ts=THREE.ShapeUtils.triangulateShape(outline.map(v=>new THREE.Vector2(v.x,-v.z)),voids.map(r=>r.map(v=>new THREE.Vector2(v.x,-v.z)))),all=rings.flat();
+      libertad22.emit(ts.map(t=>t.map(i=>[all[i].x,all[i].z])),(ps,ys)=>{const vs=ps.map(([x,z],i)=>[x,ys[i],z]);for(let j=1;j+1<vs.length;j++)tri(roofBuffer,vs[0],vs[j],vs[j+1],roof);});
+      continue;
+    }
+    if(libertad28){
+      for(const ring of rings)for(let i=0;i<ring.length;i++){
+        const a=ring[i],b=ring[(i+1)%ring.length],A=[a.x,a.z],B=[b.x,b.z],ts=[0,...libertad28.cuts(A,B),1];
+        const tone=libertad28WallTint(libertad28World(A),libertad28World(B)),upperColour=tone?color(tone):facade;
+        for(let j=1;j<ts.length;j++){
+          const u=ts[j-1],v=ts[j],p=[A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u],q=[A[0]+(B[0]-A[0])*v,A[1]+(B[1]-A[1])*v];
+          quad(wallBuffer,[p[0],roofY,p[1]],[q[0],roofY,q[1]],[q[0],libertad28.at(q),q[1]],[p[0],libertad28.at(p),p[1]],upperColour);
+        }
+      }
+      const outline=rings[0],voids=rings.slice(1),ts=THREE.ShapeUtils.triangulateShape(outline.map(v=>new THREE.Vector2(v.x,-v.z)),voids.map(r=>r.map(v=>new THREE.Vector2(v.x,-v.z)))),all=rings.flat();
+      libertad28.emit(ts.map(t=>t.map(i=>[all[i].x,all[i].z])),(ps,ys)=>{const vs=ps.map(([x,z],i)=>[x,ys[i],z]);for(let j=1;j+1<vs.length;j++)tri(roofBuffer,vs[0],vs[j],vs[j+1],roof);});
+      continue;
+    }
+    const llorente111P3=!part&&!marjalLot&&!gabled&&!ramsWall&&localRoof===null&&documentedRoof===undefined?llorente111P3Classic(b,base,roofY):null;
+    if(llorente111P3)for(const ring of rings)for(let i=0;i<ring.length;i++){
+      const a=ring[i],q=ring[(i+1)%ring.length];quad(wallBuffer,[a.x,roofY,a.z],[q.x,roofY,q.z],[q.x,llorente111P3.base,q.z],[a.x,llorente111P3.base,a.z],facade);
+    }
+    if(c49classic){
+      const outline=rings[0],voids=rings.slice(1),ts=THREE.ShapeUtils.triangulateShape(outline.map(v=>new THREE.Vector2(v.x,-v.z)),voids.map(r=>r.map(v=>new THREE.Vector2(v.x,-v.z)))),all=rings.flat();
+      for(const t of ts)tri(flatRoofBuffer,...t.map(i=>{const p=all[i];return [p.x,c49classic.at(c49world([p.x,p.z])),p.z];}),roof);
+      continue;
+    }
+    const gomez36P5=!part&&!marjalLot&&!gabled&&!shapedRoof&&!plane&&!measuredSection&&!ramsWall&&!llorente111P3&&localRoof===null&&documentedRoof===undefined?gomez36P5Classic(b,base,roofY,groundHigh):null;
+    if(gomez36P5)for(const ring of rings)for(let i=0;i<ring.length;i++){
+      const a=ring[i],q=ring[(i+1)%ring.length];quad(wallBuffer,[a.x,roofY,a.z],[q.x,roofY,q.z],[q.x,gomez36P5.base,q.z],[a.x,gomez36P5.base,a.z],facade);
+    }
     if(gabled) {
       // The ridge follows the footprint's longer edge; original OSM corners stay unchanged.
       let q=p;
@@ -570,7 +627,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       const rc=b.roofColor?roof:isTile?roof:facade.clone().multiplyScalar(.84+rand()*.10);
       const emitCover=([outline,...voids])=>{
         const triangles=THREE.ShapeUtils.triangulateShape(outline.map(v=>new THREE.Vector2(v.x,-v.z)),voids.map(r=>r.map(v=>new THREE.Vector2(v.x,-v.z)))),allPoints=[outline,...voids].flat();
-        for(const t of triangles)tri(buffer,...t.map(i=>[allPoints[i].x,(ramsWall??roofY)+.08,allPoints[i].z]),rc);
+        for(const t of triangles)tri(buffer,...t.map(i=>[allPoints[i].x,llorente111P3?.deck??gomez36P5?.deck??((ramsWall??roofY)+.08),allPoints[i].z]),rc);
       };
       if(!data.title&&isRomaAtlasParentRoof(b))emitRomaParent=()=>{
         const clipped=remainingRomaAtlasRoof(b,drawnRomaRoofs);
@@ -580,7 +637,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       else emitCover(rings);
       // A low stone parapet turns flat footprints into Mediterranean roof terraces.
       if(localRoof===null&&documentedRoof===undefined&&!isTile&&surface<1800)for(const ring of rings)for(let i=0;i<ring.length;i++){
-        const a=ring[i],b=ring[(i+1)%ring.length],rim=ramsWall??roofY;quad(marjalLot?marjalLot.trim:trimBuffer,[a.x,rim,a.z],[b.x,rim,b.z],[b.x,rim+.4,b.z],[a.x,rim+.4,a.z],facade.clone().multiplyScalar(1.03));
+        const a=ring[i],b=ring[(i+1)%ring.length],rim=llorente111P3?.base??gomez36P5?.base??ramsWall??roofY;quad(marjalLot?marjalLot.trim:trimBuffer,[a.x,rim,a.z],[b.x,rim,b.z],[b.x,rim+.4,b.z],[a.x,rim+.4,a.z],facade.clone().multiplyScalar(1.03));
       }
     }
   }
