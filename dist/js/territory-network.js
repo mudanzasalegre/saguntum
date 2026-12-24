@@ -1,3 +1,4 @@
+import {createGeneralPrimCrossing,isReplacedGeneralPrimCrossing} from './puerto-general-prim-crossing.js';
 import {CASTELL_PAVING,castellPavingMaterial,setCastellPavingEra} from './theatre-castell-paving.js';
 import * as T from 'three';
 import {SectorStream} from './territory-stream.js';
@@ -60,7 +61,9 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     const westGravel=/^[23]_-1$/.test(sector.id)?{indices:new Set()}:null;
     const estanyRoads=sector.id===ESTANY_TILE?main.roads.filter(isEstanyReserveRoad):[];
     const estany=estanyRoads.length===1?{road:estanyRoads[0]}:null;
-    draw(streetGeometry(main,heightAt,fronts,palmeraTriangles,rigolaTriangles,pavers,null,westGravel,estany),rg);
+    const streetMesh=draw(streetGeometry(main,heightAt,fronts,palmeraTriangles,rigolaTriangles,pavers,null,westGravel,estany),rg);
+    const generalPrim=sector.id==='8_1'&&streetMesh?createGeneralPrimCrossing({T,data,sectorId:sector.id,fronts,geometry:streetMesh.geometry,heritage}):null;
+    if(generalPrim)vg.add(generalPrim.group);
     const estanyReserve=estany?.geometry&&draw(estany.geometry,rg);
     if(estanyReserve){
       estanyReserve.name=ESTANY_RESERVE;
@@ -103,7 +106,8 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       projectUtm:(x,z)=>({x,z}),physicalGrade:(x,z)=>heightAt(x,z)+.218}):null;
     if(romaCrossings)rg.add(romaCrossings);
     const replacesRoma=romaCrossings?romaSections.filter(r=>romaCrossings.userData.replaces.includes(r.id)):[];
-    let objects=(palosCrossing||benifairoCrossing||romaCrossings)?(data.objects||[]).filter(o=>
+    let objects=(palosCrossing||benifairoCrossing||romaCrossings||generalPrim)?(data.objects||[]).filter(o=>
+      !(generalPrim&&isReplacedGeneralPrimCrossing(o))&&
       !(palosCrossing&&isReplacedPalosCrossing(o))&&!(benifairoCrossing&&isReplacedBenifairoCrossing(o))&&
       !replacesRoma.some(r=>romaCrossingObject(o,r))):data.objects||[];
     if(sector.id==='8_1'&&!objects.some(o=>o.id==='puerto-virgen-de-begona-2024'))objects=[...objects,{id:'puerto-virgen-de-begona-2024',kind:'virgenBegonaPilotLaunch',x:8025.3,z:1472.5,heading:-65*Math.PI/180,displayOnly:true}];
@@ -116,7 +120,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
         if(road.deck)indexBounds(decks,segment,bounds,road.width*.5);
       }
     }
-    const refresh=prepared?.build(vg,objects,data.roads,data.areas||[],heightAt,heritage,(o,y,yaw,scale)=>{
+    const refreshStock=prepared?.build(vg,objects,data.roads,data.areas||[],heightAt,heritage,(o,y,yaw,scale)=>{
       if(o.kind==='lamp'||o.kind==='street_lamp'){
         // Use the same orientation and bulb offset as the actual furniture.
         const x=o.x+.66*scale*Math.cos(yaw),z=o.z-.66*scale*Math.sin(yaw);
@@ -126,7 +130,8 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       const halfX=size[0]*scale,halfZ=size[1]*scale,reach=Math.hypot(halfX,halfZ);
       indexBounds(solids,{...o,y,halfX,halfZ,height:size[2]*scale,c:Math.cos(yaw),s:Math.sin(yaw)},[o.x-reach,o.z-reach,o.x+reach,o.z+reach]);
     });
-    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,setShelf,westDuplicates,estanyReserve,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola,castell};
+    const refresh=generalPrim?(x,z,budget,key)=>{refreshStock?.(x,z,budget,key);generalPrim.refresh(key);}:refreshStock;
+    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,setShelf,westDuplicates,estanyReserve,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola,castell,generalPrim};
   },tile=>{
     if(tile.castell){castellSurfaces.delete(tile.castell);tile.castell.modern.material.dispose();}
     rigolaEra.detach(tile.rearRigola);tile.rearRigola?.material.dispose();
@@ -134,6 +139,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     tile.palosCrossing?.traverse(m=>m.material?.dispose());
     tile.benifairoCrossing?.traverse(m=>m.material?.dispose());
     tile.romaCrossings?.traverse(m=>m.material?.dispose());
+    tile.generalPrim?.disposeMaterial();
     tile.palmeraFinish?.material.forEach(m=>m.dispose());
     for(const g of [tile.rg,tile.vg]){g.removeFromParent();g.traverse(m=>{if(m.isInstancedMesh)m.dispose();else if(m.geometry)m.geometry.dispose();});}
   },2);
