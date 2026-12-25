@@ -1,0 +1,34 @@
+{
+  "untouchedMeshDigests": 694,
+  "targets": {
+    "Caser\u00edo \u00b7 sagrario \u00b7 plaster.001": {
+      "unchangedVertices": 1662,
+      "normalDelta": 9.407103061676025e-05,
+      "xyUvColorTopologyExact": true
+    },
+    "Caser\u00edo \u00b7 sagrario \u00b7 stone.001": {
+      "unchangedVertices": 4602,
+      "normalDelta": 0.0004609823226928711,
+      "xyUvColorTopologyExact": true
+    }
+  },
+  "outsideRays": 6918,
+  "outsideChanged": 0,
+  "outsideExamples": [],
+  "roofComparison": {
+    "cat-3558208YJ3935G_part2-0": {
+      "before": {
+        "n": 107,
+        "rms": 0.8609272873866757,
+        "median": 0.8450144868565701,
+        "p95abs": 0.9520221162511034
+      },
+      "after": {
+        "n": 107,
+        "rms": 0.07849631852373345,
+        "median": 0.0031819062901661255,
+        "p95abs": 0.166296151571158
+      }
+    }
+  }
+}
