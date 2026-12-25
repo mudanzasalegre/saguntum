@@ -4,6 +4,8 @@ Corte del 24/12/2026, sobre `main` v93 (`5631dd35d2aca1979ea45ad499e3fb2542599bc
 
 ## Integraciones independientes
 
+- v95: acabados de revoco claro en Arenal 45 y 47, tras comprobar ambos visores, la carga por distancia y los planos; [detalle](v95-arenal45-47-integracion.md). No supone integrar en bloque ninguna rama.
+
 - v94: cuatro acabados bajos en Palància 11 y Llorente 126, portados al worker progresivo con pruebas reales; [detalle](v94-palancia-llorente-integracion.md). No implica incorporar íntegramente los commits de otros cuatro frentes de Puerto.
 
 ## Estado por commit
