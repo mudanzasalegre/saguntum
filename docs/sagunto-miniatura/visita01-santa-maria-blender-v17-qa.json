@@ -1,0 +1,221 @@
+{
+  "context-roof-v15": [
+    {
+      "id": "cat-3458305YJ3935G_part2-0",
+      "sourcePlane": {
+        "origin": [
+          733298.743785648,
+          4395668.825721412
+        ],
+        "abc": [
+          -3.8736839912511384e-05,
+          -0.019116492356937617,
+          70.63871926279168
+        ],
+        "testRMS": 0.00846393594088353,
+        "testP95Abs": 0.01301368830208105,
+        "allMedianAbs": 0.009752620907633514,
+        "slope": 0.01911653160423252
+      },
+      "oldRoofZ": 67.92874145507812,
+      "nObserved": 45,
+      "sourceRoofRayTriangleIds": 2,
+      "roofFaces": 4,
+      "wallFaces": 12,
+      "roofVertices": 12,
+      "wallVertices": 18,
+      "actualChangedFaceCount": 16,
+      "targetRangeM": [
+        70.59315346776386,
+        70.6657280334408
+      ],
+      "limitation": "roof/core and upper wall datum only, no assumption of new window count or interior/accessible terrace"
+    },
+    {
+      "id": "cat-3558248YJ3935G_part5-0",
+      "sourcePlane": {
+        "origin": [
+          733347.7973176303,
+          4395622.601671231
+        ],
+        "abc": [
+          -0.04576776875168381,
+          -0.007102851844303288,
+          72.11658936225601
+        ],
+        "testRMS": 0.04884564113344969,
+        "testP95Abs": 0.10610885773735745,
+        "allMedianAbs": 0.025953662367122377,
+        "slope": 0.046315647041034934
+      },
+      "oldRoofZ": 70.7054443359375,
+      "nObserved": 80,
+      "sourceRoofRayTriangleIds": 6,
+      "roofFaces": 7,
+      "wallFaces": 12,
+      "roofVertices": 21,
+      "wallVertices": 18,
+      "actualChangedFaceCount": 19,
+      "targetRangeM": [
+        72.0298928947385,
+        72.2388672155954
+      ],
+      "limitation": "roof/core and upper wall datum only, no assumption of new window count or interior/accessible terrace"
+    }
+  ],
+  "context-rays-v15": {
+    "outside": 6900,
+    "outsideChanged": 0,
+    "outsideMaxDelta": 0,
+    "targets": {
+      "cat-3458305YJ3935G_part2-0": {
+        "before": {
+          "n": 45,
+          "rms": 2.7042067784047905,
+          "median": -2.707252541952016,
+          "q95abs": 2.7272601713465576
+        },
+        "after": {
+          "n": 45,
+          "rms": 0.012293146757626458,
+          "median": -0.0016742338465576267,
+          "q95abs": 0.02012270437043071
+        }
+      },
+      "cat-3558248YJ3935G_part5-0": {
+        "before": {
+          "n": 80,
+          "rms": 1.4409241460168472,
+          "median": -1.4430649198817065,
+          "q95abs": 1.50355729048718
+        },
+        "after": {
+          "n": 80,
+          "rms": 0.03663815620883839,
+          "median": 0.0055981050206384,
+          "q95abs": 0.06898415205943988
+        }
+      }
+    }
+  },
+  "context-roof-v16": [
+    {
+      "id": "cat-3458306YJ3935G_part2-0",
+      "sourcePlane": {
+        "origin": [
+          733299.9002876447,
+          4395666.3034337815
+        ],
+        "abc": [
+          -0.004253246317363664,
+          0.07630494971108646,
+          72.06288184557866
+        ],
+        "testRMS": 0.036685221441856306,
+        "testP95Abs": 0.05533752890601135,
+        "allMedianAbs": 0.01795766601399862,
+        "slope": 0.07642339599002129
+      },
+      "oldRoofZ": 70.9510269165039,
+      "nObserved": 21,
+      "sourceRoofRayTriangleIds": 5,
+      "roofFaces": 6,
+      "wallFaces": 16,
+      "roofVertices": 18,
+      "wallVertices": 24,
+      "actualChangedFaceCount": 22,
+      "targetRangeM": [
+        71.8962796016294,
+        72.20036174848867
+      ],
+      "limitation": "roof/core and upper wall datum only, no assumption of new window count or interior/accessible terrace"
+    },
+    {
+      "id": "cat-3558207YJ3935G_part3-0",
+      "sourcePlane": {
+        "origin": [
+          733384.5001129984,
+          4395652.959466145
+        ],
+        "abc": [
+          0.014685592636496814,
+          0.05272132748167689,
+          69.24427180099646
+        ],
+        "testRMS": 0.008589269397622865,
+        "testP95Abs": 0.01567864077179308,
+        "allMedianAbs": 0.00624664775606476,
+        "slope": 0.05472846610782499
+      },
+      "oldRoofZ": 71.10464477539062,
+      "nObserved": 22,
+      "sourceRoofRayTriangleIds": 2,
+      "roofFaces": 2,
+      "wallFaces": 8,
+      "roofVertices": 6,
+      "wallVertices": 12,
+      "actualChangedFaceCount": 10,
+      "targetRangeM": [
+        69.14222145303906,
+        69.34578013365666
+      ],
+      "limitation": "roof/core and upper wall datum only, no assumption of new window count or interior/accessible terrace"
+    }
+  ],
+  "context-rays-v16": {
+    "outside": 6982,
+    "outsideChanged": 0,
+    "outsideMaxDelta": 0,
+    "targets": {
+      "cat-3458306YJ3935G_part2-0": {
+        "before": {
+          "n": 21,
+          "rms": 1.1014832009680946,
+          "median": -1.1049670805262366,
+          "q95abs": 1.1549670805262338
+        },
+        "after": {
+          "n": 21,
+          "rms": 0.028090299282335543,
+          "median": 0.008286703653453742,
+          "q95abs": 0.060684774942515674
+        }
+      },
+      "cat-3558207YJ3935G_part3-0": {
+        "before": {
+          "n": 22,
+          "rms": 1.8609245159285608,
+          "median": 1.8656355195714127,
+          "q95abs": 1.905650396890755
+        },
+        "after": {
+          "n": 22,
+          "rms": 0.009495990382642372,
+          "median": -0.000562447957882739,
+          "q95abs": 0.01780616043748182
+        }
+      }
+    }
+  },
+  "ribs-v17": {
+    "sourceFaceRange": [
+      25632,
+      26784
+    ],
+    "removed": 1152,
+    "unchangedOriginalFaces": 41376,
+    "newFaces": 2788,
+    "profileMaxRadius": 0.12442266674525185,
+    "sourceAxesMatch": "48 exact original cylinder centers",
+    "originalUVAndColors": "PASS",
+    "status": "Aproximación tipológica proporcional; perfil exacto y cota de arranque no medidos. Dos diagonales del recinto localizado por umbral y foto, no el perímetro, ni la clave, ni otros recintos."
+  },
+  "ribs-v17-regression": {
+    "unchangedOtherMeshDigests": 618,
+    "unchangedGeometryUVColors": true,
+    "unchangedOriginalAndExteriorScenes": true,
+    "retainedNormalMaxDelta": 0.0006711460054410865,
+    "retainedNormalP99Delta": 0.000335591338915451,
+    "scope": "Blender study; not Atlas integration or survey certification"
+  }
+}
