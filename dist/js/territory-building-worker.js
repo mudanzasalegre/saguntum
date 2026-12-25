@@ -1,3 +1,4 @@
+import {applyCendoya49TowerFinish} from './puerto-cendoya49-worker-tower-finish.js';
 import {applyArenal45Plaster} from './puerto-arenal45-worker-plaster.js';
 import {applyArenal47Plaster} from './puerto-arenal47-worker-plaster.js';
 import {applyPalancia11Finish} from './puerto-palancia11-worker-finish.js';
@@ -43,7 +44,7 @@ self.onmessage=async ({data:m})=>{
         }
       }
       const options={fine:true},result=buildBuildingBatch(buildings,profiles,heightAt,options);
-      postGeometry(m.key,result,r=>applyArenal47Plaster(applyArenal45Plaster(applyLlorente126Finish(applyPalancia11Finish(r,buildings,profiles,options),buildings,profiles,options),buildings,profiles,options),buildings,profiles,options));return;
+      postGeometry(m.key,result,r=>applyCendoya49TowerFinish(applyArenal47Plaster(applyArenal45Plaster(applyLlorente126Finish(applyPalancia11Finish(r,buildings,profiles,options),buildings,profiles,options),buildings,profiles,options),buildings,profiles,options),buildings,profiles,options));return;
     }
     const res=m.url.endsWith('/adjoining.bin')?null:await fetch(m.url);
     if(res&&!res.ok)throw Error(String(res.status));
@@ -64,6 +65,6 @@ self.onmessage=async ({data:m})=>{
       trimSources();
     }
     const options={overview:m.key==='overview'},result=buildBuildingBatch(tile.buildings,profiles,heightAt,options);
-    postGeometry(m.key,result,r=>applyArenal47Plaster(applyArenal45Plaster(applyLlorente126Finish(applyPalancia11Finish(r,tile.buildings,profiles,options),tile.buildings,profiles,options),tile.buildings,profiles,options),tile.buildings,profiles,options));
+    postGeometry(m.key,result,r=>applyCendoya49TowerFinish(applyArenal47Plaster(applyArenal45Plaster(applyLlorente126Finish(applyPalancia11Finish(r,tile.buildings,profiles,options),tile.buildings,profiles,options),tile.buildings,profiles,options),tile.buildings,profiles,options),tile.buildings,profiles,options));
   }catch(e){self.postMessage({key:m.key,error:String(e)});}
 };

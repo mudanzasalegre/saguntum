@@ -1,0 +1,126 @@
+{
+  "version": 97,
+  "site": "https://saguntum-atlas-3d.monmode.chatgpt.site",
+  "tests": {
+    "atlas-webgl2": {
+      "ok": true,
+      "release": "97",
+      "rows": [
+        {
+          "place": "glorieta",
+          "stop": "glorieta-conjunto",
+          "triangles": 2377825,
+          "loaded": [
+            "glorieta"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-conjunto",
+          "triangles": 1938770,
+          "loaded": [
+            "theatre"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-entorno",
+          "triangles": 1648684,
+          "loaded": [
+            "horno"
+          ],
+          "mode": "webgl2"
+        }
+      ]
+    },
+    "sim-webgl2": {
+      "ok": true,
+      "release": "97",
+      "rows": [
+        {
+          "place": "glorieta",
+          "stop": "glorieta-conjunto",
+          "triangles": 1171431,
+          "loaded": [
+            "glorieta"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-conjunto",
+          "triangles": 932731,
+          "loaded": [
+            "theatre"
+          ],
+          "mode": "webgl2"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-entorno",
+          "triangles": 911298,
+          "loaded": [
+            "horno"
+          ],
+          "mode": "webgl2"
+        }
+      ]
+    },
+    "sim-2d": {
+      "ok": true,
+      "release": "97",
+      "rows": [
+        {
+          "place": "glorieta",
+          "stop": "glorieta-conjunto",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-conjunto",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-entorno",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        }
+      ]
+    },
+    "atlas-2d": {
+      "ok": true,
+      "release": "97",
+      "rows": [
+        {
+          "place": "glorieta",
+          "stop": "glorieta-conjunto",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "theatre",
+          "stop": "teatro-conjunto",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        },
+        {
+          "place": "horno",
+          "stop": "horno-entorno",
+          "triangles": null,
+          "loaded": null,
+          "mode": "2d"
+        }
+      ]
+    }
+  }
+}
