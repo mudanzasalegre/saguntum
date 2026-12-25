@@ -1,0 +1,241 @@
+{
+  "base": "8f3331a2c1fa3fd70c91f26eaa95915ad69834fd",
+  "scope": "independent source/derived candidate backups only, no runtime branch application, no production or full-street certification",
+  "patches": [
+    {
+      "name": "Sagunto-A-P23",
+      "path_in_archive": "Sagunto-A-P23/candidate.patch",
+      "sha256": "2b790a05e5816a2c017d29cd973d8b7291db5d44f037c099aa6ec88989bc7686",
+      "bytes": 46379,
+      "status": "CPU/root static pass; near only; Classic/P33 HOLD",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Sagunto-A-P2",
+      "path_in_archive": "Sagunto-A-P2/candidate.patch",
+      "sha256": "0b52c7d463538aa5fc2a41327bb811266dd6b4705c28f1b8604ea2cc61b46132",
+      "bytes": 17793,
+      "status": "CPU/root static pass; near only; Classic/far unchanged",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Sagunto-A-tree43489",
+      "path_in_archive": "Sagunto-A-tree43489/candidate.patch",
+      "sha256": "f20d64f3cadc95c975db44ff8693ab340e581fc33bf3e2219768e5b610200408",
+      "bytes": 332,
+      "status": "CPU progressive/Classic and root static pass; actual pending",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Sagunto-B-Montcada2",
+      "path_in_archive": "Sagunto-B-Montcada2/candidate.patch",
+      "sha256": "1d3e226fbc14cd0043a1b4138825ab310c9faefde4a07b897d3220b812f761c9",
+      "bytes": 21323,
+      "status": "CPU/root static pass; actual pending",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Sagunto-B-SantFrancesc23b",
+      "path_in_archive": "Sagunto-B-SantFrancesc23b/candidate.patch",
+      "sha256": "267ca8de9f56b20c6e1b3c1e688e979bf8e55f0cd2c0a5bb071a1756c5d5b46c",
+      "bytes": 65074,
+      "status": "CPU/root static pass; actual pending",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Sagunto-B-RC3360302",
+      "path_in_archive": "Sagunto-B-RC3360302/candidate.patch",
+      "sha256": "edd02b4b971290d10e1f656cdaccb6217e559f919e9aee65f422260e323e0eb2",
+      "bytes": 9718,
+      "status": "CPU/root static pass; actual pending",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Sagunto-B-SantFrancesc29",
+      "path_in_archive": "Sagunto-B-SantFrancesc29/candidate.patch",
+      "sha256": "aa397000ad69a5c36686cde565c0d432f5f52ca87cfca3c9e822907bf71a83b2",
+      "bytes": 15833,
+      "status": "CPU/root static pass; actual pending",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Sagunto-C-Glorieta-south",
+      "path_in_archive": "Sagunto-C-Glorieta-south/candidate.patch",
+      "sha256": "f46da5f4c0c3fc4a7df27d80ea8318d2718e932caf51497b3346b1de1d349d4c",
+      "bytes": 2913,
+      "status": "source-only; CPU/static pass; regenerate Classic pack, actual pending",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Sagunto-C-Glorieta-17",
+      "path_in_archive": "Sagunto-C-Glorieta-17/candidate.patch",
+      "sha256": "35a48297d489aa4c0dd15817800c137f8a6142652527d5f2a4d574ff08743eac",
+      "bytes": 2867,
+      "status": "source-only; CPU/static pass; regenerate Classic pack, actual QA in progress",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-A-Sogorb108",
+      "path_in_archive": "Puerto-A-Sogorb108/candidate.patch",
+      "sha256": "d7bbf697612f94e253d64ea1879b5fa061fa4d26f55358d0aa4fb4f39476baf6",
+      "bytes": 8047,
+      "status": "CPU/root static pass; actual pending",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-A-Sogorb106",
+      "path_in_archive": "Puerto-A-Sogorb106/candidate.patch",
+      "sha256": "be63498848b0fbb4eeee9f5981df1d60c338c92aceeacd2079b16cb414c60d53",
+      "bytes": 10111,
+      "status": "CPU/root static pass; actual pending",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-A-Sogorb102",
+      "path_in_archive": "Puerto-A-Sogorb102/candidate.patch",
+      "sha256": "7ad072e79503da8ae4e9208b6743cf929b7fb5d9338ddaa14efeb2f682c8771d",
+      "bytes": 8512,
+      "status": "CPU/root static pass; actual pending",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-A-Dolors36",
+      "path_in_archive": "Puerto-A-Dolors36/candidate.patch",
+      "sha256": "84459599cb8eef683e3fd9258505b586e78ed951f8b65abcae6f9b375e484ec2",
+      "bytes": 8620,
+      "status": "CPU/root static pass; actual pending",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-A-Gomez93",
+      "path_in_archive": "Puerto-A-Gomez93/candidate.patch",
+      "sha256": "d445cae1e6553d546c81f244388f525688c4ad79d68b110f9dfe07f0cd62c989",
+      "bytes": 8295,
+      "status": "CPU/root static pass; actual pending",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-A-Gomez95-V2",
+      "path_in_archive": "Puerto-A-Gomez95-V2/candidate.patch",
+      "sha256": "3ffdd36767f5b11307e77c8cbef7789c8a2bf136fdacf4e64cb3d119ac32afa4",
+      "bytes": 10326,
+      "status": "CPU/root static pass; actual pending; V1 superseded",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-A-Gomez97",
+      "path_in_archive": "Puerto-A-Gomez97/candidate.patch",
+      "sha256": "b3f7405078a0b57a35217211adeaa5c39bf5be21016c2bea70e69970faaaed24",
+      "bytes": 8385,
+      "status": "CPU/root static pass; actual pending",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-A-Gomez99-V2-fixed",
+      "path_in_archive": "Puerto-A-Gomez99-V2-fixed/candidate.patch",
+      "sha256": "48276bce429caafc955a8c6a355c1aa18809a43c1d1ada35d8c59b00c9f5f6a7",
+      "bytes": 11296,
+      "status": "CPU/root static pass; actual pending; wrong import V2 excluded",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-C-Gomez39-57-union",
+      "path_in_archive": "Puerto-C-Gomez39-57-union/candidate.patch",
+      "sha256": "c71719dae0ef144610b2105d81bdc70f024e482db67adf03975f489d390ab775",
+      "bytes": 13631,
+      "status": "CPU/root static pass; overlaps prior individual candidates; not additive",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-C-Vives39-42-50-union",
+      "path_in_archive": "Puerto-C-Vives39-42-50-union/candidate.patch",
+      "sha256": "97a58663efdc0cf05d2ba436aefb0966ce30bb5b9160cad89bfeded9c6125e92",
+      "bytes": 18740,
+      "status": "CPU/root static pass; replaces prior individual V39/V42; not additive",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-C-Vives50",
+      "path_in_archive": "Puerto-C-Vives50/candidate.patch",
+      "sha256": "d00d5de7a656bc9ddd9462f38b408fa6520e320d992da2fa3a72631edc3d32c8",
+      "bytes": 8055,
+      "status": "CPU/root static pass; alternative to union only",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-C-Arenal37",
+      "path_in_archive": "Puerto-C-Arenal37/candidate.patch",
+      "sha256": "96be0fc00acb0c7fbbd754689fe5d664f16d3498fd2381c45d915881849de2c1",
+      "bytes": 8281,
+      "status": "CPU/root static pass; actual pending",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-C-Llorente116",
+      "path_in_archive": "Puerto-C-Llorente116/candidate.patch",
+      "sha256": "f5b53256750c8ee6596c0f9ec1aa1c85428ca00c25f017bc4245e4b9b09445de",
+      "bytes": 8018,
+      "status": "CPU/root static pass; actual pending",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-C-Llorente137",
+      "path_in_archive": "Puerto-C-Llorente137/candidate.patch",
+      "sha256": "3dabd9e8fad7ce4ddbdb6a9e633a9d0f6a0bbb857f970f8ed99e34e16f53ca8e",
+      "bytes": 8085,
+      "status": "CPU/root static pass; actual pending; structural HOLD",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-public-Llibertat37-V2",
+      "path_in_archive": "Puerto-public-Llibertat37-V2/candidate.patch",
+      "sha256": "d97fbb18a7fdd4fb65fa9dafa29a27687346ffd18cd76bf91c67acb5954bcf6e",
+      "bytes": 3133,
+      "status": "CPU/root static pass; actual Classic/night pending",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-public-Independencia-bank0",
+      "path_in_archive": "Puerto-public-Independencia-bank0/candidate.patch",
+      "sha256": "7f5822b894719b5a393c3528342fcdf572ded027ca82251bd1809a48362cbf40",
+      "bytes": 879,
+      "status": "generator-only patch plus derived gzip/reproduce script, CPU/root static pass; actual pending",
+      "git_apply_check": "PASS independently on exact v95",
+      "extras": [
+        {
+          "name": "Puerto-public-Independencia-bank0/reproduce.py",
+          "sha256": "a184a0be61c34778e5f25976890b362d166d32ecce1be3a2630ee5352922e0e7",
+          "bytes": 2210
+        },
+        {
+          "name": "Puerto-public-Independencia-bank0/candidate/dist/assets/data/barrio-context.json.gz",
+          "sha256": "21905ac8fc4e83fc203aff4e4cd9b3b3deb32f086de2f5b556a1621e9611c3d4",
+          "bytes": 332733
+        }
+      ]
+    },
+    {
+      "name": "Puerto-public-Independencia-paving",
+      "path_in_archive": "Puerto-public-Independencia-paving/candidate.patch",
+      "sha256": "ac617a037eb5756f0fd10ae32376d151a52f1c7268de6b337fcddb992efb37fe",
+      "bytes": 2519,
+      "status": "CPU pass, root preflight originally held during v96 dirty checkout; actual pending",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-public-Llibertat18",
+      "path_in_archive": "Puerto-public-Llibertat18/candidate.patch",
+      "sha256": "7d7a3e07b5dfbb05197645054b021c7444fc93960b505ed1f185f848267befaf",
+      "bytes": 1984,
+      "status": "CPU/root static pass; actual night/Classic pending",
+      "git_apply_check": "PASS independently on exact v95"
+    }
+  ],
+  "excluded": [
+    "Sogorb56 structural V2/V3 (Classic HOLD)",
+    "unresolved roofs, lamps, stairs and candidate drafts",
+    "Cendoya49 v96 separately saved/native and detached commit, previously archived patch",
+    "prior r1964/r1965 zip files"
+  ],
+  "notes": "Alternatives and unions are not additive. Apply independently only against exact base and revalidate actual, not merge blindly."
+}
