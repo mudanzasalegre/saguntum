@@ -1,0 +1,44 @@
+{
+  "untouchedMeshDigests": 692,
+  "targets": {
+    "Pla\u00e7a Major \u00b7 fachada-7-8 \u00b7 ochre": {
+      "unchangedVertices": 382,
+      "normalDelta": 0.00013715028762817383,
+      "xyUvColorTopologyExact": true
+    },
+    "Pla\u00e7a Major \u00b7 fachada-7-8 \u00b7 trim": {
+      "unchangedVertices": 756,
+      "normalDelta": 0.0004645884037017822,
+      "xyUvColorTopologyExact": true
+    },
+    "Pla\u00e7a Major \u00b7 cubierta-7-8 \u00b7 tiles": {
+      "unchangedVertices": 0,
+      "normalDelta": 0,
+      "xyUvColorTopologyExact": true
+    },
+    "Pla\u00e7a Major \u00b7 cubierta-7-8 \u00b7 wood": {
+      "unchangedVertices": 0,
+      "normalDelta": 0,
+      "xyUvColorTopologyExact": true
+    }
+  },
+  "outsideRays": 6926,
+  "outsideChanged": 0,
+  "outsideExamples": [],
+  "roofComparison": {
+    "cat-3558302YJ3935N_part4-0": {
+      "before": {
+        "n": 99,
+        "rms": 0.6237219384073036,
+        "median": -0.396585244588735,
+        "p95abs": 1.115634988241085
+      },
+      "after": {
+        "n": 99,
+        "rms": 0.027756475451569052,
+        "median": 0.0015766816807882833,
+        "p95abs": 0.06319014603626555
+      }
+    }
+  }
+}
