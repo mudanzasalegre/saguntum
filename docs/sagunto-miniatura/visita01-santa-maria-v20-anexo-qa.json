@@ -1,0 +1,69 @@
+{
+  "berenguer-annex-v18": {
+    "meshCount": 6,
+    "triangles": 4482,
+    "boundsNative": {
+      "min": [
+        3347.254813964836,
+        61.900001525878906,
+        -634.8048135510436
+      ],
+      "max": [
+        3357.92918138282,
+        66,
+        -626.0362303161019
+      ]
+    },
+    "directRayCheck": {
+      "oldGenericHits": 0,
+      "newOwnerHits": 141,
+      "withoutExistingContextOverlap": true,
+      "maxNewHeight": 65.70000457763672,
+      "hitHeights": {
+        "cat-3558201YJ3935G_part1-0": 87,
+        "cat-3558201YJ3935G_part2-0": 54
+      }
+    },
+    "sourceCommit": "2ce6cc4d941b67218998dd92cbd0247557aab26b",
+    "originalContextObjectsPreserved": 209,
+    "notCurrentSurvey": true
+  },
+  "annex-v18-regression": {
+    "preservedOldMeshDigests": 620,
+    "exactNativeVertexMaxErrorM": 0.00019066142340307124,
+    "newMeshCount": 6,
+    "terrainAndAnnexJointRays": 141,
+    "annexTopAboveGroundM": {
+      "min": -0.26200103759765625,
+      "max": 4.329498291015625,
+      "negativeCountOver5cm": 17
+    },
+    "scope": "actual V18 Blender native source copy; no formal current survey or product integration"
+  },
+  "annex-terrain-v19": {
+    "subtractedAreaM2": 54.250269743926324,
+    "actualSlabAreaM2": 54.25026974392628,
+    "unchangedTerrainFaces": 36941,
+    "intersectedTerrainFaces": 147,
+    "newTerrainFaces": 178,
+    "insideNoTerrainRays": 6476,
+    "outsideRays": 14350,
+    "outsideMaxHeightDifferenceM": 2.288818359375e-05,
+    "boundaryExcluded": 2,
+    "status": "Only terrain occluded by six exact source slab triangles removed. No lowering or movement of other ground, no source annex modifications."
+  },
+  "annex-seam-v20": {
+    "boundarySegments": 9,
+    "sealedSegments": 117,
+    "triangleCount": 234,
+    "highestSkirtAboveSlabBottomM": 0.009999999999999787,
+    "maxGapDepthM": 0.6998831176757812,
+    "status": "Vertical technical skirt only between exact old external terrain and slab underside, not a historically asserted foundation or wall."
+  },
+  "annex-v20-regression": {
+    "unchangedV19ExistingMeshDigests": 626,
+    "newMeshCount": 1,
+    "originalAndInteriorUnchanged": true,
+    "scope": "Technical contact skirt only; source geometry, terrain cut, outside preserved."
+  }
+}
