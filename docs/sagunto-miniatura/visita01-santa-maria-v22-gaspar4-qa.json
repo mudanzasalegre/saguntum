@@ -1,0 +1,124 @@
+{
+  "geometry": {
+    "target": "cat-3558209YJ3935H_part1-0",
+    "sourcePlane": {
+      "origin": [
+        733397.6228713049,
+        4395648.624447947
+      ],
+      "abc": [
+        -0.3543216795881246,
+        0.02315380391193901,
+        61.25686870081508
+      ],
+      "testRMS": 0.03486640734024623,
+      "testP95Abs": 0.06341398325343482,
+      "allMedianAbs": 0.023344984867044616,
+      "slope": 0.3550773877082884
+    },
+    "sourceReceipt": [
+      {
+        "geometry": 167,
+        "changedFaces": [
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151
+        ],
+        "count": 13,
+        "exactOriginalOtherFaces": 735
+      },
+      {
+        "geometry": 168,
+        "changedFaces": [
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209
+        ],
+        "count": 36,
+        "exactOriginalOtherFaces": 1886
+      }
+    ],
+    "roofDirectPoints": 59,
+    "status": "Roof height/plane only. Generic material and cornice section retained; exact eaves/overhang not surveyed. No new facade or adjacent volumes."
+  },
+  "lidarRays": {
+    "outside": 6966,
+    "outsideChanged": 0,
+    "outsideMaxDelta": 0,
+    "targets": {
+      "cat-3558209YJ3935H_part1-0": {
+        "before": {
+          "n": 59,
+          "rms": 1.3489883561362572,
+          "median": 1.282926168985476,
+          "q95abs": 1.9079261689854756
+        },
+        "after": {
+          "n": 59,
+          "rms": 0.033349417288577085,
+          "median": 0.005843344278446239,
+          "q95abs": 0.06454618029013513
+        }
+      }
+    }
+  },
+  "regression": {
+    "untouchedMeshDigests": 626,
+    "targets": {
+      "167": {
+        "unchangedFaces": 735,
+        "unchangedNormalMaxDelta": 0.00018331408500671387,
+        "xyUvColorMaterialTopologyExact": true
+      },
+      "168": {
+        "unchangedFaces": 1886,
+        "unchangedNormalMaxDelta": 0.00046606361865997314,
+        "xyUvColorMaterialTopologyExact": true
+      }
+    },
+    "interiorUnchanged": true
+  }
+}
