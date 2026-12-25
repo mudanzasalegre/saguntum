@@ -1,0 +1,218 @@
+{
+  "modes": {
+    "atlas": {
+      "pass": true,
+      "signature": "e2d673dd0e1281c591f489e27fb2669f616d859dd6dd908d58cd809e6a2f6dc5",
+      "summary": [
+        {
+          "label": "initial-conditioning",
+          "nativePair": {
+            "glorieta": "patrimonial",
+            "circo": "patrimonial"
+          },
+          "purpose": "ordinary waypoint natural loading; geometry/owners/navigation exactly compared; no relaxed return gate"
+        },
+        {
+          "label": "near",
+          "targetPixels": 11375,
+          "changedPixels": 3239
+        },
+        {
+          "label": "conditioning",
+          "nativePair": {
+            "glorieta": "patrimonial",
+            "circo": "patrimonial"
+          },
+          "purpose": "ordinary waypoint natural loading; geometry/owners/navigation exactly compared; no relaxed return gate"
+        },
+        {
+          "label": "return",
+          "targetPixels": 11375,
+          "changedPixels": 3239
+        }
+      ]
+    },
+    "sim": {
+      "pass": true,
+      "signature": "e2d673dd0e1281c591f489e27fb2669f616d859dd6dd908d58cd809e6a2f6dc5",
+      "summary": [
+        {
+          "label": "initial-conditioning",
+          "nativePair": {
+            "glorieta": "patrimonial",
+            "circo": "patrimonial"
+          },
+          "purpose": "ordinary waypoint natural loading; geometry/owners/navigation exactly compared; no relaxed return gate"
+        },
+        {
+          "label": "near",
+          "targetPixels": 11375,
+          "changedPixels": 3239
+        },
+        {
+          "label": "conditioning",
+          "nativePair": {
+            "glorieta": "patrimonial",
+            "circo": "patrimonial"
+          },
+          "purpose": "ordinary waypoint natural loading; geometry/owners/navigation exactly compared; no relaxed return gate"
+        },
+        {
+          "label": "return",
+          "targetPixels": 11375,
+          "changedPixels": 3239
+        }
+      ]
+    },
+    "classic-safe": {
+      "pass": true,
+      "signature": "e2d673dd0e1281c591f489e27fb2669f616d859dd6dd908d58cd809e6a2f6dc5",
+      "summary": [
+        {
+          "label": "near",
+          "targetPixels": 38420,
+          "changedPixels": 11861
+        },
+        {
+          "label": "far",
+          "visual": "real Classic model geometry and LOD proof; manual view required"
+        },
+        {
+          "label": "return",
+          "targetPixels": 38420,
+          "changedPixels": 11861
+        }
+      ]
+    },
+    "classic-packed": {
+      "pass": true,
+      "signature": "e2d673dd0e1281c591f489e27fb2669f616d859dd6dd908d58cd809e6a2f6dc5",
+      "summary": [
+        {
+          "label": "near",
+          "targetPixels": 38420,
+          "changedPixels": 11874
+        },
+        {
+          "label": "far",
+          "visual": "real Classic model geometry and LOD proof; manual view required"
+        },
+        {
+          "label": "return",
+          "targetPixels": 38420,
+          "changedPixels": 11874
+        }
+      ]
+    },
+    "atlas2d": {
+      "pass": true,
+      "signature": "e2d673dd0e1281c591f489e27fb2669f616d859dd6dd908d58cd809e6a2f6dc5",
+      "summary": []
+    },
+    "sim2d": {
+      "pass": true,
+      "signature": "e2d673dd0e1281c591f489e27fb2669f616d859dd6dd908d58cd809e6a2f6dc5",
+      "summary": []
+    }
+  },
+  "cache": {
+    "v97_cached": true,
+    "v97_offline_exact": true,
+    "v98_stale_edge_retry_and_old_evicted": true,
+    "v98_offline_exact": true,
+    "ok": true,
+    "requests_relevant": [
+      [
+        97,
+        "index.html",
+        "cache=1&atlas3d=progresivo&vista=plano"
+      ],
+      [
+        97,
+        "atlas-sw.js",
+        "v=97"
+      ],
+      [
+        97,
+        "js/glorieta-square.js",
+        ""
+      ],
+      [
+        97,
+        "js/atlas-packed.js",
+        ""
+      ],
+      [
+        98,
+        "index.html",
+        "cache=1&atlas3d=progresivo&vista=plano"
+      ],
+      [
+        98,
+        "atlas-sw.js",
+        "v=98"
+      ],
+      [
+        98,
+        "js/glorieta-square.js",
+        ""
+      ],
+      [
+        98,
+        "js/glorieta-square.js",
+        "atlas=MRxRICKgCAy49RczGAGecaB88Dq+WeE+WBvAAC/X6S4="
+      ],
+      [
+        98,
+        "js/atlas-packed.js",
+        ""
+      ],
+      [
+        98,
+        "js/territory-building-worker.js",
+        ""
+      ],
+      [
+        98,
+        "js/puerto-cendoya49-worker-tower-finish.js",
+        ""
+      ]
+    ]
+  },
+  "package": {
+    "base": "2ce6cc4d941b67218998dd92cbd0247557aab26b",
+    "release": 98,
+    "delta": {
+      "atlas-sw.js": {
+        "base": "e8deb555d60e3f3741aecbdb0fd3bb4b5835fb47bacadb994ddae79734842c56",
+        "candidate": "015c53585e99bef32d66ba487c68c2121bd316cb21a8bb805eb66ff1bb4ea53b",
+        "bytes": 321117
+      },
+      "index.html": {
+        "base": "ba561dd341f35a761e24a91b27c0329b93439b2e75f4630652c7c47d0dae1d9c",
+        "candidate": "eda9449f0faac5a488a28c1fa1170d89ba88b1a06a192cb3f69d7b8fe1ef239c",
+        "bytes": 26921
+      },
+      "js/atlas-packed.js": {
+        "base": "43e9bb7efec93169b60ca279be9cf295326fffb3bacaf8ce7e1676810e07406e",
+        "candidate": "bcfcfb631407da12aa43d02b37b26dc876b8ee12f7524c6966c7d16889e246a1",
+        "bytes": 2907701
+      },
+      "js/glorieta-square.js": {
+        "base": "459d891c61b8aba56e20a98518f2af4ad3d2a22377476382ac76a1075ca83e14",
+        "candidate": "311c512022a0080cb8f5173318019e71a07cf03abe59e13e581bc0002fd7e92e",
+        "bytes": 20843
+      }
+    },
+    "files": 3049,
+    "baseTree": "c9729637ccca9e1bd281afcc460f73b6710f0d2a",
+    "tree53VerifiedModes": [
+      "atlas",
+      "sim",
+      "classic-safe",
+      "classic-packed",
+      "atlas2d",
+      "sim2d"
+    ]
+  }
+}

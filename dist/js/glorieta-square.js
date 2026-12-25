@@ -112,13 +112,13 @@ export function createGlorietaSquare({layout,heightAt,project=projectDefault}){
   mats.leaves=new T.MeshStandardMaterial({name:'Glorieta · copa de sombra',map:leaf,color:0xd7dfaf,alphaTest:.30,side:T.DoubleSide,roughness:.94});
   mats.needles=mats.leaves.clone();mats.needles.name='Glorieta · copa perenne';mats.needles.color.setHex(0x96b59f);
   const batches=new Map(),matrix=new T.Matrix4(),quat=new T.Quaternion(),scale=new T.Vector3();
-  let treeVerticalOrigin=null;
+  let treeVerticalOrigin=null,treeVerticalScale=1.63;
   const axisAngle=Math.atan2(-east.z,east.x),qYaw=y=>new T.Quaternion().setFromAxisAngle(up,y);
   function batch(parent,g,m,pos,rotation,size){
     const key=parent.id+'/'+g.id+'/'+m;
     if(!batches.has(key))batches.set(key,{parent,g,m,items:[]});
     matrix.compose(pos,rotation,size);
-    if(treeVerticalOrigin!==null){const e=matrix.elements,f=1.63;e[1]*=f;e[5]*=f;e[9]*=f;e[13]=treeVerticalOrigin+(e[13]-treeVerticalOrigin)*f;}
+    if(treeVerticalOrigin!==null){const e=matrix.elements,f=treeVerticalScale;e[1]*=f;e[5]*=f;e[9]*=f;e[13]=treeVerticalOrigin+(e[13]-treeVerticalOrigin)*f;}
     batches.get(key).items.push(matrix.clone());
   }
   function box(p,w,h,d,mat,y=0,parent=furniture,yaw=axisAngle){
@@ -259,13 +259,21 @@ export function createGlorietaSquare({layout,heightAt,project=projectDefault}){
     // CNIG PNOA LAZ 2023: scale one existing conifer envelope jointly, not its nominal trunk alone.
     // Existing horizontal crown, root and all other plants remain unchanged.
     const expandUpper=layout.trees.length===59&&i===17&&t.kind==='conifera'&&h===12&&r===4&&t.point?.length===2&&t.point[0]===-.27796683&&t.point[1]===39.6814408&&Math.abs(p.y-48.15)<.15;
-    treeVerticalOrigin=null;
+    // CNIG PNOA LAZ 2023: conservative centre-crown height for existing shade-tree #53.
+    // Use the near-stem top, not mixed outer-crown returns; the 2022 view is dated, not a current survey.
+    const expandShade53=layout.trees.length===59&&i===53&&t.kind==='sombra'&&h===7&&r===3.2&&t.point?.length===2&&t.point[0]===-.27818296&&t.point[1]===39.680962&&Math.abs(p.y-48.15)<.15;
+    treeVerticalOrigin=null;treeVerticalScale=1.63;
     const trunkH=h*(t.kind==='palmera'?.84:t.kind==='conifera'?.95:.60);
     rod(p,move(p,0,0,trunkH),t.kind==='palmera'?.23:.17+rand(i)*.10,'trunk',vegetation);
     if(expandUpper){
       // Preserve the original lower trunk and its exact walking barriers. The same straight axis and radius continue above it.
       rod(move(p,0,0,trunkH),move(p,0,0,1.63*trunkH),.17+rand(i)*.10,'trunk',vegetation);
       treeVerticalOrigin=p.y;
+    }
+    if(expandShade53){
+      // Preserve the original lower trunk, horizontal crown, root and exact walking barriers.
+      rod(move(p,0,0,trunkH),move(p,0,0,1.48*trunkH),.17+rand(i)*.10,'trunk',vegetation);
+      treeVerticalOrigin=p.y;treeVerticalScale=1.48;
     }
     if(t.kind==='palmera'){
       for(let j=0;j<23;j++){const a=spin+j*2.40,tilt=j%3*.14-.23;
