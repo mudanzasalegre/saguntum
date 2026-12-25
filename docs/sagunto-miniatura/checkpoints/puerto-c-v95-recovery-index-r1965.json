@@ -1,0 +1,191 @@
+{
+  "baseManifestSHA256": "05094fa919a30ca1844bd2c19cbe78bcd74358a95ae2b5074f2ff9f7f2bc621a",
+  "baseRef": "8f3331a2c1fa3fd70c91f26eaa95915ad69834fd",
+  "baseTree": "01786aa10d8881393bc6c4cebaac174aba30a88f",
+  "groups": {
+    "arenal61": {
+      "candidateDeltaGitBlobSHA1": {
+        "js/puerto-arenal61-worker-band.js": "d93408f968a8d75fe68159c3a0cd981a47bb95a4",
+        "js/territory-building-worker.js": "8dc6aca1d87fcb3281fcec02af483f92a3399c23"
+      },
+      "candidateManifestSHA256": "f1b73ef6608e24e1398704392af39e915b5a4001e8be7a936fa5bdd91bb352f2",
+      "filesSHA256": {
+        "actual.py": "bcb3c75509534b67428dc0ea2004f41c2ca496c32e3d092fa71586c9f702f68d",
+        "candidate.patch": "208151d766f5ef377e6db4ec69fab573ec19058a931145a1dd9f02f25d237b81",
+        "finalize.py": "d4aadd71d52fd33c1a7814fc4b540dcddc0fb039f58fa4e2261307beca805acf"
+      },
+      "inDeltaBundle": true,
+      "rootActual": "pending separate current run; do not infer from CPU/static",
+      "sanitizedProvenanceSHA256": "89b092302ef3ebda9ec0a98bd1ab7abcb67231c068d52e402f8835368942fc44"
+    },
+    "catorce36-lower": {
+      "candidateDeltaGitBlobSHA1": {
+        "js/puerto-catorce36-worker-lower.js": "afadf635050391c62e5d0e5de59fa1d3fa037c5a",
+        "js/territory-building-worker.js": "77839dc4c3e56549dcb73685117d62ea7c8815cc"
+      },
+      "candidateManifestSHA256": "3ceae566a047688fb83c240369e9c296b4ac0ed2b3d579d65077a3c337b7ed66",
+      "filesSHA256": {
+        "actual.py": "4680181e147489162dac97a8a6a646c90d8652b841d9934db0c5498ce56b2ea3",
+        "candidate.patch": "3f2829bf5ac908dc5d042fe539fe9dc2c3a292e1df6eefbef436fd4e48397719",
+        "finalize.py": "09acaf9fd8436937613ab14302ab4d3b2a9c0f3a6445630f89f6fa0d33073b7d"
+      },
+      "inDeltaBundle": true,
+      "rootActual": "pending separate current run; do not infer from CPU/static",
+      "sanitizedProvenanceSHA256": "e3d8b62bc7bee79b2eb04f001706f3daef0092c9529dddfd78e852690ef07a5d"
+    },
+    "cendoya49-tower": {
+      "candidateDeltaGitBlobSHA1": {
+        "js/puerto-cendoya49-worker-tower-finish.js": "38ebbb07eac8b8ae3bf738eaf132edd8e6997aa0",
+        "js/territory-building-worker.js": "f42d83938967747fca261e396969668b3a6680d8"
+      },
+      "candidateManifestSHA256": "876bb07636cb6237c3d8a01e087aa5f805ae193aac5810243bc9e07ed7d4fa29",
+      "filesSHA256": {
+        "actual.py": "02698c5e7f758f83325731c809510941190e52abd66f07160da9a55a79a30a7f",
+        "candidate.patch": "e9d3801d57800eb27a9bf607ff2ad39092e65f87e0ae75bd50a6d824a2017a8e",
+        "finalize.py": "812625c1f8a51ba85ef5915629c53d0c2e7a8f05724de9be583c6dab446db9ca"
+      },
+      "inDeltaBundle": false,
+      "rootActual": "pending separate current run; do not infer from CPU/static"
+    },
+    "cendoya65": {
+      "candidateDeltaGitBlobSHA1": {
+        "js/puerto-cendoya65-worker-finish.js": "2d5db12cf376b50d51affc5a5545080c279a9eef",
+        "js/territory-building-worker.js": "94c37045639b7546071fd34e6597fd34b62544a8"
+      },
+      "candidateManifestSHA256": "e865cad2c33ccbafd139235f8159efeafeee7347f3432ba9e98698736056ce78",
+      "filesSHA256": {
+        "actual.py": "d0b6b02bcf115709ee657e4f582a467369fbc06cae6e41adc153bd666fe2db03",
+        "candidate.patch": "3c90c41e77502799a7fc8e8914f10fc24e685d1a43e67486c1971ebb029f669a",
+        "finalize.py": "56828c6b660c5caf59bbf31b050e673eadc0d931640ed308b55b51321c5720ba"
+      },
+      "inDeltaBundle": true,
+      "rootActual": "pending separate current run; do not infer from CPU/static",
+      "sanitizedProvenanceSHA256": "4b7d346d068043b5256d11974514fc96b39fe88e44536a99dd0d4f59667efc02"
+    },
+    "cendoya67-71": {
+      "candidateDeltaGitBlobSHA1": {
+        "js/puerto-cendoya67-worker-finish.js": "bc22858aea5bc84d8f3e3eb44e989f126836d1ce",
+        "js/puerto-cendoya71-worker-base.js": "5b83ede200b5076e0d4630addf9c80ac63f731b3",
+        "js/territory-building-worker.js": "b6692e50eed90c69d8ceb2963ddb64d2bf9d7666"
+      },
+      "candidateManifestSHA256": "748e6cb38d3c3c11c0edac80cc76846dda39a5d5966fbe54f93a46e5bdc145f8",
+      "filesSHA256": {
+        "actual.py": "01d8312305e56b40772d6cde5b9b1480fc604af0eb7d83aef324d8f9258ed95d",
+        "candidate.patch": "98f49cec58c4f40a5a32ada20218379b554d42bd207c2b2a28d437b44858ad78",
+        "finalize.py": "5563ca78f9dc3d5db09ad2123b737c672e953729705c4611fd333cc70d69b29c",
+        "fixture.json": "36a3c6bc832da4913145f15e868c5b11b315a2ee1a2f4427668b1786152b50f2",
+        "verify.py": "79f4836c14e695db01d07fa95dc4efed3606614201ddaddf2f578b1c2db216d1"
+      },
+      "inDeltaBundle": false,
+      "rootActual": "pending separate current run; do not infer from CPU/static"
+    },
+    "gomez57-upper-brick": {
+      "candidateDeltaGitBlobSHA1": {
+        "js/puerto-gomez57-worker-brick.js": "bd1014996a63146146f23c2bbeaea4386797ac02",
+        "js/territory-building-worker.js": "66377e8fc29260e78c064234b6915a27ae5a94ee"
+      },
+      "candidateManifestSHA256": "6d29dc367883adc6dd21567ed0986faa3f384b3e45863514a2dc44fecb992ce4",
+      "filesSHA256": {
+        "actual.py": "907f9d248b6a6d57bde01330306254a284d16b8110c7fb6685d85de32c9cd25f",
+        "candidate.patch": "ae6770abfe107960c8503fe95f49b9e98aff2a39f5f464a156bcf899039e7fb2",
+        "finalize.py": "032540d1c20c39b3e09691686fdc4bfaa1bbed79825dcf5d43cd52659e176d25"
+      },
+      "inDeltaBundle": false,
+      "rootActual": "pending separate current run; do not infer from CPU/static"
+    },
+    "libertad51": {
+      "candidateDeltaGitBlobSHA1": {
+        "js/puerto-libertad51-worker-brick.js": "0c74eb3e796bbb9b84499b923ac8169cf07a4630",
+        "js/territory-building-worker.js": "6ce2088350cc286143ba27aa4e34e27eef5dd914"
+      },
+      "candidateManifestSHA256": "14bef9bc94dc616ba8dadf4bfc14d13aa4c6adc23150cec7d735c761b299a0b1",
+      "filesSHA256": {
+        "actual.py": "97267bcdf15e3133489bf5baa76c6a5cc0af3d7b9c159790c46d18346e7195db",
+        "candidate.patch": "0a442543e020d38ab2820d1bc69ad1f39c744483f5c2f96bd1e2ffd627edbccf",
+        "finalize.py": "7c696761311dabb0ce585ef1c8c26d16a9eb0eb7533c49bf9313039140c5686a",
+        "fixture.json": "e8c2e8dcd37c2fa308a4c10cddb871c2edc4dddd0eef175fd6eef657b592ea8a",
+        "verify.py": "4d76723264127973210733325c49d6f41658117ab7df5fafc8dff14da93159b8"
+      },
+      "inDeltaBundle": false,
+      "rootActual": "pending separate current run; do not infer from CPU/static"
+    },
+    "llorente-8439614": {
+      "candidateDeltaGitBlobSHA1": {
+        "js/puerto-llorente-8439614-worker-finish.js": "850c6b50806eaee0f0b2c1120cd30ae15bb089c7",
+        "js/territory-building-worker.js": "27313a78716b316b9c4eb0c44811c5d5334e79f7"
+      },
+      "candidateManifestSHA256": "b3ea02f608fb85a1fb53dda8ad97e1bad4b5bea2645a8125449317674de19f34",
+      "filesSHA256": {
+        "actual.py": "6af6f205da693c5a303db44deb12c382fcb47fa117ba9c6beec0ba0dbf3c14ca",
+        "candidate.patch": "b5e6e08129de3265ee4ed3c8f85d55538658860c65ab038e44cf783b1adc3490",
+        "finalize.py": "37428a3642074bd41879b7317003acb806a32860c38c2b2a2a661245d99502c2"
+      },
+      "inDeltaBundle": true,
+      "rootActual": "pending separate current run; do not infer from CPU/static",
+      "sanitizedProvenanceSHA256": "469ff278c547b3ab97df661cbf3c18e9385b23a1af7693fbe7ec742c4701b699"
+    },
+    "llorente130-134": {
+      "candidateDeltaGitBlobSHA1": {
+        "js/puerto-llorente130-worker-plinth.js": "d8ea4b8eefa73e6c32e50f47e50c386c710e70df",
+        "js/puerto-llorente134-worker-plinth.js": "00dea268b9fa2bd9d9e2a57b5a4a4a44a619742e",
+        "js/territory-building-worker.js": "9a96baec21ce7abe51a7e07066af6c538bd2ac38"
+      },
+      "candidateManifestSHA256": "d8755ba221cabe5130856c6aa92e7a7fdd94f8f6ff47d4b3555166c5fd254863",
+      "filesSHA256": {
+        "actual.py": "4a9c0e1263eab6100296e1089007dace5aff2aa64d8a6b7dc5de75bdb2425968",
+        "candidate.patch": "8cc5c0863e93e6e7fcd27106df658d7db163e02a30a6c61cd33457a9f4bb8533",
+        "finalize.py": "adaa87acc1c38277dc306b1578af82823bccca1b96462c03c4e166083a36a524",
+        "fixture.json": "969b9453ef46db02f2f0381ab6d42b4b0fb769b3263c81270dcae6604d020bd4",
+        "verify.py": "e9c3c55205c1861b5081b08f227d8c17a24b9b688b8a3a6ccb4c7a460a1efcff"
+      },
+      "inDeltaBundle": false,
+      "rootActual": "pending separate current run; do not infer from CPU/static"
+    },
+    "mestre-giner3-5": {
+      "candidateDeltaGitBlobSHA1": {
+        "js/puerto-mestre-giner3-worker-plinth.js": "12b4a316a94519144a68ed37914a94f1d80ca0bf",
+        "js/puerto-mestre-giner5-worker-finish.js": "3a6359eea52447eeb75a424b38b77ccf63759a5b",
+        "js/territory-building-worker.js": "a852a279b24c378c575a54f1ce10c9cbac4f578c"
+      },
+      "candidateManifestSHA256": "062d054f29f3ca45d1f06f062aa231fae6c656f72300599588a410c22353f092",
+      "filesSHA256": {
+        "actual.py": "6e25c6267aba3fff3024d3b50f6810a3198c5090bdbfffdb88632d57b6eb0f20",
+        "candidate.patch": "9ce3dcb781b95a8aa05c3d2b1ea2a58de6df806690af542ae5ad2d7db009ff01",
+        "finalize.py": "cb03060a35ef804d68ef0aaa0d30dac8c59ea4fe792733629a0f26bb9b3ef09a",
+        "fixture.json": "cf73d0df9b763e1bac50161d931807d7aba474d7d16801a3de9f5fd3e969adbb",
+        "verify.py": "5a09c83d992b6b063f00067d1a08e503f68942d06951fa9477270e75d1bcafea"
+      },
+      "inDeltaBundle": false,
+      "rootActual": "pending separate current run; do not infer from CPU/static"
+    },
+    "vives39-lower": {
+      "candidateDeltaGitBlobSHA1": {
+        "js/puerto-vives39-worker-lower.js": "d0b7e09d50e6bbd9eaf35fc41270ccf87271fb08",
+        "js/territory-building-worker.js": "d1dab35c4081703d62cd2d59ee26b0fc13386a7e"
+      },
+      "candidateManifestSHA256": "5f808299aadc96a6deefcfd186013fe68d582a0113e9c74fe294bc072ea62d6b",
+      "filesSHA256": {
+        "actual.py": "a29f8b5f627c0a69490a46ce03c42e1bf3a1c187234e9dcc8b46bd7fa4592bda",
+        "candidate.patch": "5af9e63b2239d5258fed1f860b5bcda319ba06fb96c854d105d443fac2e1c3c8",
+        "finalize.py": "c8842eb532e36290ca4a36f16173a3a4260d877d906a9aba7340fe3dd1a739ea"
+      },
+      "inDeltaBundle": false,
+      "rootActual": "pending separate current run; do not infer from CPU/static"
+    },
+    "vives42-finish": {
+      "candidateDeltaGitBlobSHA1": {
+        "js/puerto-vives42-worker-finish.js": "17e79fa454a7818d8d9a3bdff436b7e598d79dd9",
+        "js/territory-building-worker.js": "06014a8de0985dde770ade492c773fdc0f05c71e"
+      },
+      "candidateManifestSHA256": "46e07c98b5406f13e21a224f550743391f18b4fd83fe58512e2fd007389ff2da",
+      "filesSHA256": {
+        "actual.py": "1066d0a5360af58f47ecb5a68640aefa79623ea0cbfe1236ca6ff441f7eac71b",
+        "candidate.patch": "9bcf970db605551aeba1c67bb392e65b7e73ca9077d2339a081eea99e3cd2c1c",
+        "finalize.py": "a847cb2c9a2a2ca35aa55ddeb061493ed622d5c509d3a285b5997e0c9c067b1f"
+      },
+      "inDeltaBundle": false,
+      "rootActual": "pending separate current run; do not infer from CPU/static"
+    }
+  },
+  "status": "CPU and static candidate proofs recorded; actual visual root gate required before publication; no reset screenshots included"
+}
