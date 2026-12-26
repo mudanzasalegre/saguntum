@@ -1,0 +1,143 @@
+{
+  "commitBase": "1dc936687da85237a2a0f1cf569cb65f16e92ee0",
+  "target": "cat-8341910YJ3984A_part4-0",
+  "source": "CNIG MDS/MDT 50cm 0696-8-1 COB3 (2023–24)",
+  "progressiveReal": {
+    "atlas": {
+      "poses": [
+        {
+          "pose": "street",
+          "RMS": [
+            1.8636500967558765,
+            0.017325842852819504
+          ],
+          "wallDelta": 0,
+          "negatives": 5
+        },
+        {
+          "pose": "roof-near",
+          "RMS": [
+            1.8636500967558765,
+            0.017325842852819504
+          ],
+          "wallDelta": 0,
+          "negatives": 5
+        },
+        {
+          "pose": "roof-reverse",
+          "RMS": [
+            1.8636500967558765,
+            0.017325842852819504
+          ],
+          "wallDelta": 0,
+          "negatives": 5
+        },
+        {
+          "pose": "far-cold",
+          "RMS": [
+            1.3372265710221762,
+            0.01732246062578178
+          ],
+          "wallDelta": 0,
+          "negatives": 1
+        },
+        {
+          "pose": "return",
+          "RMS": [
+            1.8636500967558765,
+            0.017325842852819504
+          ],
+          "wallDelta": 0,
+          "negatives": 5
+        }
+      ],
+      "plan": "d28491f3579e5e15ae3022c4db57a03b663023443516358fc42ae09842e2b2ba"
+    },
+    "sim": {
+      "poses": [
+        {
+          "pose": "street",
+          "RMS": [
+            1.8636500967558765,
+            0.017325842852819504
+          ],
+          "wallDelta": 0,
+          "negatives": 5
+        },
+        {
+          "pose": "roof-near",
+          "RMS": [
+            1.8636500967558765,
+            0.017325842852819504
+          ],
+          "wallDelta": 0,
+          "negatives": 5
+        },
+        {
+          "pose": "roof-reverse",
+          "RMS": [
+            1.8636500967558765,
+            0.017325842852819504
+          ],
+          "wallDelta": 0,
+          "negatives": 5
+        },
+        {
+          "pose": "far-cold",
+          "RMS": [
+            1.3372265710221762,
+            0.01732246062578178
+          ],
+          "wallDelta": 0,
+          "negatives": 1
+        },
+        {
+          "pose": "return",
+          "RMS": [
+            1.8636500967558765,
+            0.017325842852819504
+          ],
+          "wallDelta": 0,
+          "negatives": 5
+        }
+      ],
+      "plan": "8aa11ba0ffb10f83204522690962ae3385890f68faa62c669b368a17539456c1"
+    },
+    "classic": {
+      "roof": {
+        "mode": "seguro",
+        "RMS": [
+          1.2279735860140661,
+          0.017321806668530188
+        ],
+        "negativePaired": 48,
+        "negativeMaxDelta": 0,
+        "lowerPaired": 36,
+        "maxContactDelta": 9.170921583223635e-05,
+        "screenshotChangedPixels": 25485,
+        "pngSHA": [
+          "76a360f8f2c30da8b5daac75bc1cd65a1037de567f9c056a56437cc1dfed2b08",
+          "e343311f59a02b2c3a178e5f237c93a91beaf3679ffd00abb2ad0f637cd647d5"
+        ]
+      },
+      "reverse": {
+        "mode": "seguro",
+        "RMS": [
+          1.2279735860140661,
+          0.017321806668530188
+        ],
+        "negativePaired": 48,
+        "negativeMaxDelta": 0,
+        "lowerPaired": 36,
+        "maxContactDelta": 9.170921583223635e-05,
+        "screenshotChangedPixels": 20036,
+        "pngSHA": [
+          "369ffb48802e55ba653c64cdfe374393ec2debcfa12d97ad45337580f426bffc",
+          "26b3d074b01b34b08663f84bfd0f03f1813892ffa3cb1b223c283cc288335e03"
+        ]
+      }
+    }
+  },
+  "coverageCredit": 0,
+  "limit": "WebGL2 real; Classic seguro; no WebGPU or physical Safari certification; P4 blind so natural Street target at all near views, Fine context loaded."
+}

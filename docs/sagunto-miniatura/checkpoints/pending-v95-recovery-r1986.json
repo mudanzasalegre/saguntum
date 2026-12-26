@@ -1,0 +1,214 @@
+{
+  "base": "8f3331a2c1fa3fd70c91f26eaa95915ad69834fd",
+  "previousCheckpoint": "556ddfd625e29fa2f2d18059d9c76ab808d57d4e",
+  "scope": "Independent candidate patch backup only. Not applied to the branch runtime, main or production. Not additive by assumption. Actual dual-viewer validation and release integration remain pending. No new completed street coverage.",
+  "patches": [
+    {
+      "name": "Sagunto-B-Albalat4",
+      "path_in_archive": "Sagunto-B-Albalat4/candidate.patch",
+      "sha256": "eadd92fe2b1a57644556fa314a7f4a4e710e67be8a448ee9fded6503c28099cf",
+      "bytes": 39314,
+      "files": [
+        "dist/js/sagunto-albalat4-worker-finish.js",
+        "dist/js/territory-building-worker.js"
+      ],
+      "status": "CPU/static root-ready; actual dual-viewer pending; preserve as independent patch",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Sagunto-B-Albalat6",
+      "path_in_archive": "Sagunto-B-Albalat6/candidate.patch",
+      "sha256": "096ae8c8460e664c814638b8ffddb57af54161644b60bb51fad80a7f39a1f317",
+      "bytes": 76423,
+      "files": [
+        "dist/js/sagunto-albalat6-worker-finish.js",
+        "dist/js/territory-building-worker.js"
+      ],
+      "status": "CPU/static root-ready; actual dual-viewer pending; preserve as independent patch",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Sagunto-A-Conqueridor160",
+      "path_in_archive": "Sagunto-A-Conqueridor160/candidate.patch",
+      "sha256": "e3e960258dff5105125d067b19be4ca640c4bea2d895aa1d4686fae5d32de004",
+      "bytes": 7420,
+      "files": [
+        "dist/js/sagunto-conqueridor-measured-crossing.js",
+        "dist/js/territory-network.js"
+      ],
+      "status": "CPU/static root-ready; actual dual-viewer pending; preserve as independent patch",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Sagunto-C-Terol191",
+      "path_in_archive": "Sagunto-C-Terol191/candidate.patch",
+      "sha256": "a2289187fee051573d02e9a773e3a041fc020ea02f95d510591daa9e9484778f",
+      "bytes": 24401,
+      "files": [
+        "dist/js/city.js",
+        "dist/js/sagunto-terol191-crossing.js",
+        "dist/js/territory-network.js"
+      ],
+      "status": "CPU/static root-ready; actual dual-viewer pending; preserve as independent patch",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Sagunto-C-Quartell",
+      "path_in_archive": "Sagunto-C-Quartell/candidate.patch",
+      "sha256": "9240b34836f903ea9da394caba0737d172c0927740bb6e485883da849bea5f83",
+      "bytes": 13343,
+      "files": [
+        "dist/js/sagunto-quartell-crossing-contact.js",
+        "dist/js/territory-network.js"
+      ],
+      "status": "CPU/static root-ready; actual dual-viewer pending; preserve as independent patch",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Sagunto-C-Major-Classic",
+      "path_in_archive": "Sagunto-C-Major-Classic/candidate.patch",
+      "sha256": "5618924c566cabff3ee9af0b1cf1bb0d25f410a2e4c9fc456d0ff0a6069deadf",
+      "bytes": 4000,
+      "files": [
+        "dist/js/city.js"
+      ],
+      "status": "CPU/static root-ready; actual dual-viewer pending; preserve as independent patch",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-A-GF125",
+      "path_in_archive": "Puerto-A-GF125/candidate.patch",
+      "sha256": "9d84b3086155228379b3e7b8a7018ce72f01a46dc5e6d20f6bf2f28feb87973a",
+      "bytes": 8342,
+      "files": [
+        "dist/js/puerto-gomez125-worker-brick.js",
+        "dist/js/territory-building-worker.js"
+      ],
+      "status": "CPU/static root-ready; actual dual-viewer pending; preserve as independent patch",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-A-GF123",
+      "path_in_archive": "Puerto-A-GF123/candidate.patch",
+      "sha256": "bc5b365a52abe3a93fe15871c90f39e5f0e31f868f498a6af29292b9c83f05ab",
+      "bytes": 8331,
+      "files": [
+        "dist/js/puerto-gomez123-worker-brick.js",
+        "dist/js/territory-building-worker.js"
+      ],
+      "status": "CPU/static root-ready; actual dual-viewer pending; preserve as independent patch",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-A-GF121",
+      "path_in_archive": "Puerto-A-GF121/candidate.patch",
+      "sha256": "2a84177ed349de839d7bf1ab89c6540aabc0fcbd91b92e3abf072f98d91a67a5",
+      "bytes": 11095,
+      "files": [
+        "dist/js/puerto-gomez121-worker-stone-dado.js",
+        "dist/js/territory-building-worker.js",
+        "dist/js/territory-facades.js"
+      ],
+      "status": "CPU/static root-ready; actual dual-viewer pending; preserve as independent patch",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-A-GF119",
+      "path_in_archive": "Puerto-A-GF119/candidate.patch",
+      "sha256": "3802f7c5005c65e5701edb6114b6fba22bb797ac4a4ab880011749343aa04b6a",
+      "bytes": 11716,
+      "files": [
+        "dist/js/puerto-gomez119-worker-stone-dado.js",
+        "dist/js/territory-building-worker.js",
+        "dist/js/territory-facades.js"
+      ],
+      "status": "CPU/static root-ready; actual dual-viewer pending; preserve as independent patch",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-A-GF113",
+      "path_in_archive": "Puerto-A-GF113/candidate.patch",
+      "sha256": "f78e3ad39a7adc402f7dd7bbf943eae69b56f79e2917d52ad1d08c8388a2399f",
+      "bytes": 8635,
+      "files": [
+        "dist/js/puerto-gomez113-worker-facing.js",
+        "dist/js/territory-building-worker.js"
+      ],
+      "status": "CPU/static root-ready; actual dual-viewer pending; preserve as independent patch",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-C-GF50",
+      "path_in_archive": "Puerto-C-GF50/candidate.patch",
+      "sha256": "f36499f80b2a8bf8eed14bf6fb5564a2ae29b3224121207685821fafacad3ea4",
+      "bytes": 8035,
+      "files": [
+        "dist/js/puerto-gomez50-worker-lower-rose.js",
+        "dist/js/territory-building-worker.js"
+      ],
+      "status": "CPU/static root-ready; actual dual-viewer pending; preserve as independent patch",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-C-Llibertat28",
+      "path_in_archive": "Puerto-C-Llibertat28/candidate.patch",
+      "sha256": "af545adb4c395734ec56b2cc2e354f96c0930646993b80bbc3ddb64e28969199",
+      "bytes": 7949,
+      "files": [
+        "dist/js/puerto-libertad28-worker-upper-party-wall.js",
+        "dist/js/territory-building-worker.js"
+      ],
+      "status": "CPU/static root-ready; actual dual-viewer pending; preserve as independent patch",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-C-Llombart36",
+      "path_in_archive": "Puerto-C-Llombart36/candidate.patch",
+      "sha256": "2430990b7dcadce3472b57d35bef9c96b4927190d5c1c22ff90b29eecea5f57b",
+      "bytes": 8340,
+      "files": [
+        "dist/js/puerto-llombart36-worker-two-finishes.js",
+        "dist/js/territory-building-worker.js"
+      ],
+      "status": "CPU/static root-ready; actual dual-viewer pending; preserve as independent patch",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-C-Segorbe45",
+      "path_in_archive": "Puerto-C-Segorbe45/candidate.patch",
+      "sha256": "cae243364f1b200707c261887c7132d3608380865a30606a85ecc605c88f7afc",
+      "bytes": 8751,
+      "files": [
+        "dist/js/puerto-segorbe45-worker-white-field.js",
+        "dist/js/territory-building-worker.js"
+      ],
+      "status": "CPU/static root-ready; actual dual-viewer pending; preserve as independent patch",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-C-Segorbe60",
+      "path_in_archive": "Puerto-C-Segorbe60/candidate.patch",
+      "sha256": "63625ec1c4ec76baf08df005afbdd30a85519167721eb9429e6d6a15ed052d20",
+      "bytes": 7796,
+      "files": [
+        "dist/js/puerto-segorbe60-worker-lower-finish.js",
+        "dist/js/territory-building-worker.js"
+      ],
+      "status": "CPU/static root-ready; actual dual-viewer pending; preserve as independent patch",
+      "git_apply_check": "PASS independently on exact v95"
+    },
+    {
+      "name": "Puerto-public-Nou-grate",
+      "path_in_archive": "Puerto-public-Nou-grate/candidate.patch",
+      "sha256": "85747fefb54631697fd720f7a7d7977a829345c1d4fd47d7d3612e0e1b988905",
+      "bytes": 15427,
+      "files": [
+        "dist/js/barrio-context.js"
+      ],
+      "status": "CPU/static root-ready; actual dual-viewer pending; preserve as independent patch",
+      "git_apply_check": "PASS independently on exact v95"
+    }
+  ],
+  "excluded": [],
+  "archiveSha256": "aff2c1d8f02145d92fe38859801099516b9d0496ca24d0cc9c654964aa09eafc"
+}

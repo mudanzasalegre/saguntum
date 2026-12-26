@@ -1,3 +1,4 @@
+import {naMarcena13Front,emitNaMarcena13Front} from './sagunto-sector21-na-marcena13-front.js';
 import {piscinaPalFront,emitPiscinaPalFront} from './sagunto-sector21-piscina-pal-front.js';
 import {palos24Front,emitPalos24Front} from './sagunto-sector21-palos24-front.js';
 import {santTomeuFront,emitSantTomeuFront} from './sagunto-sector21-tomeu-fronts.js';
@@ -82,6 +83,8 @@ const bon14Edges={
 };
 
 export function sector21Front(id,edge,viewer='atlas'){
+ const naMarcena13=naMarcena13Front(id,edge,viewer);
+ if(naMarcena13)return naMarcena13;
  const piscina=piscinaPalFront(id,edge,viewer);
  if(piscina)return piscina;
  const palos=palos24Front(id,edge,viewer);
@@ -146,6 +149,7 @@ export function sector21Front(id,edge,viewer='atlas'){
 }
 
 export function emitSector21Front({front,a,b,sign,roofAt,groundAt,emit}){
+ if(front?.key==='naMarcena13Main')return emitNaMarcena13Front({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='piscinaPal')return emitPiscinaPalFront({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='palos24')return emitPalos24Front({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='santTomeu')return emitSantTomeuFront({front,a,b,sign,roofAt,groundAt,emit});

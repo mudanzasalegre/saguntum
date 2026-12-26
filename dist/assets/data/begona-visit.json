@@ -1249,12 +1249,20 @@
             "b-alameda"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "Una fotografía publicada en 2020 muestra una cubierta abierta en forma de paraguas ante el campanario. Se ve el rótulo de la Alameda en primer plano.",
+          "sourceIds": [
+            "b-alameda-posteguillo2020"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "El eje del paseo y la torre al fondo.",
       "modelNote": "La memoria oral explica usos históricos; la escena se apoya en cartografía contemporánea.",
       "sourceIds": [
-        "b-alameda"
+        "b-alameda",
+        "b-alameda-posteguillo2020"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1650,6 +1658,17 @@
       "locator": "Huella del templo y relación con el callejero.",
       "note": "Base espacial contrastada con Catastro y ortofoto; no es un levantamiento arquitectónico.",
       "accessed": "2026-11-21"
+    },
+    {
+      "id": "b-alameda-posteguillo2020",
+      "title": "Parque Alameda, vista hacia la iglesia de Begoña",
+      "author": "Fernando Posteguillo",
+      "url": "https://es.wikiloc.com/rutas-a-pie/puerto-sagunto-playa-desembocadura-del-palancia-valencia-57412023",
+      "type": "fotografía original de una ruta a pie",
+      "year": 2020,
+      "locator": "Punto «Parque Alameda», fotografía 145478594. Ruta subida el 25 de septiembre de 2020.",
+      "note": "Se usa como testimonio histórico del conjunto, no para medirlo ni afirmar su estado actual. La imagen se consulta en la fuente.",
+      "accessed": "2026-12-23"
     }
   ],
   "timeline": [

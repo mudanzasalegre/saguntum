@@ -1,3 +1,4 @@
+import {withObreroOverview} from './puerto-jesus-obrero-tower.js';
 import {applyCendoya49TowerFinish} from './puerto-cendoya49-worker-tower-finish.js';
 import {applyArenal45Plaster} from './puerto-arenal45-worker-plaster.js';
 import {applyArenal47Plaster} from './puerto-arenal47-worker-plaster.js';
@@ -49,7 +50,7 @@ self.onmessage=async ({data:m})=>{
     const res=m.url.endsWith('/adjoining.bin')?null:await fetch(m.url);
     if(res&&!res.ok)throw Error(String(res.status));
     if(m.key.startsWith('aerial-')){
-      const result=await aerialGeometry(res,heightAt);
+      const result=await aerialGeometry(res,heightAt,m.key);
       if(m.key==='aerial-municipio'){
         try{result.push(...aerialBatches(await contextAerial(),heightAt,.1));}
         catch(error){console.warn('Contexto aéreo limítrofe',error);}
@@ -64,7 +65,7 @@ self.onmessage=async ({data:m})=>{
       sourceTiles.set(m.key,new Map(tile.buildings.map((b,i)=>[b.id,{b,profile:profiles?.[i]}])));
       trimSources();
     }
-    const options={overview:m.key==='overview'},result=buildBuildingBatch(tile.buildings,profiles,heightAt,options);
+    const options={overview:m.key==='overview'},result=buildBuildingBatch(options.overview?withObreroOverview(tile.buildings):tile.buildings,profiles,heightAt,options);
     postGeometry(m.key,result,r=>applyCendoya49TowerFinish(applyArenal47Plaster(applyArenal45Plaster(applyLlorente126Finish(applyPalancia11Finish(r,tile.buildings,profiles,options),tile.buildings,profiles,options),tile.buildings,profiles,options),tile.buildings,profiles,options),tile.buildings,profiles,options));
   }catch(e){self.postMessage({key:m.key,error:String(e)});}
 };

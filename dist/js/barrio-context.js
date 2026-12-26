@@ -4,6 +4,8 @@ import {orchard} from './context-trees.js';
 import {portFronts,footprintTest} from './port-context-fronts.js';
 import {portMaterials} from './port-context-materials.js';
 import {lightWindowSheet} from './context-joinery.js';
+import {bodegaLlorenteNative,emitBodegaLlorente} from './puerto-llorente-bodega.js';
+import {llorenteP3Native} from './puerto-llorente-block-p3.js';
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {pointInPolygon} from './urban-surface.js';
@@ -84,7 +86,108 @@ export function createBarrioContext({contextData={},visitData={},project=project
   const insideBuilding=footprintTest(footprintRows,pointInPolygon);
   const segmentDistance=(x,z,a,b)=>{const dx=b.x-a.x,dz=b.z-a.z,l2=dx*dx+dz*dz,t=l2?Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/l2)):0;return Math.hypot(x-a.x-t*dx,z-a.z-t*dz);};
   const buildingClearance=(x,z)=>insideBuilding(x,z)?0:footprintRows.reduce((best,row)=>[row.outer,...row.holes].reduce((distance,ring)=>ring.reduce((d,a,i)=>Math.min(d,segmentDistance(x,z,a,ring[(i+1)%ring.length])),distance),best),Infinity);
-  portFronts({contextData,footprintRows,insideBuilding,project,ground,signedArea,flat,batches,qa});
+  // Ciudad Dormida, Tipo XII (catálogo municipal G-V 2.12). Seven
+  // open bays on the documented plaza face only; dimensions are interpretive.
+  function independenciaArcade(row,ring,outer,a,b,l,normal,roofY,facade){
+   if(row.id!=='cat-8141401YJ3984A_part1-0'||ring!==outer||row.coordinates?.length!==9||row.holes?.length||row.displayHeightM!==5.8||Math.abs(l-24.904826)>.20)return false;
+   const near=(p,ref)=>{const q=project(...ref);return Math.hypot(p.x-q.x,p.z-q.z)<.08;};
+   const endN=[-.2251691,39.6624821],endS=[-.2253325,39.6622968];
+   if(!((near(a,endN)&&near(b,endS))||(near(b,endN)&&near(a,endS))))return false;
+   const pitch=l/7,half=pitch*.38,spring=2.03,rise=2*half*.46,depth=.22,steps=12;
+   const foot=(u)=>ground(lerp(a.x,b.x,u/l),lerp(a.z,b.z,u/l));
+   if(roofY-Math.max(foot(0),foot(l/2),foot(l))<spring+rise+.4)return false;
+   const at=(u,y,v=0)=>[lerp(a.x,b.x,u/l)-normal.x*v,y,lerp(a.z,b.z,u/l)-normal.z*v];
+   const paint=(kind,verts,color)=>face(kind,verts,color);
+   const wall=(u,v,lu,lv)=>paint('residential-wall',[at(u,lu),at(v,lv),at(v,roofY),at(u,roofY)],facade);
+   const pier=(u,v)=>wall(u,v,foot(u)-.03,foot(v)-.03);
+   let last=0;
+   for(let j=0;j<7;j++){
+    const c=pitch*(j+.5),left=c-half,right=c+half;
+    pier(last,left);
+    const top=(u)=>foot(u)+spring+rise*Math.sqrt(Math.max(0,1-((u-c)/half)**2));
+    const jamb=(u)=>{const lo=foot(u)-.03,hi=top(u);paint('residential-wall',[at(u,lo),at(u,hi),at(u,hi,depth),at(u,lo,depth)],facade);};
+    jamb(left);jamb(right);
+    for(let k=0;k<steps;k++){
+     const u=lerp(left,right,k/steps),v=lerp(left,right,(k+1)/steps),yu=top(u),yv=top(v);
+     wall(u,v,yu,yv);
+     paint('residential-wall',[at(u,yu),at(v,yv),at(v,yv,depth),at(u,yu,depth)],facade);
+    }
+    last=right;
+   }
+   pier(last,l);
+   return true;
+  }
+  // Ciudad Dormida G-V 2.14, Cendoya: only the NE street face of P3.
+  // Catalogue proportions and historic photographs guide this rendering; no access change.
+  function cendoya137Arcade(row,ring,outer,a,b,l,normal,roofY){
+   if(row.id!=='cat-8041607YJ3984A_part3-0'||ring!==outer||row.coordinates?.length!==5||row.holes?.length||row.displayHeightM!==8||Math.abs(l-24.693536)>.20)return false;
+   const near=(p,ref)=>{const q=project(...ref);return Math.hypot(p.x-q.x,p.z-q.z)<.08;};
+   const endNW=[-.2254489,39.6622418],endSE=[-.2252117,39.662116];
+   if(near(a,endNW)&&near(b,endSE)){const first=a;a=b;b=first;}
+   else if(!(near(a,endSE)&&near(b,endNW)))return false;
+   const centers=[.087,.229,.365,.646,.780,.919],portal=.501;
+   const half=.0535*l,doorHalf=.0275*l,spring=1.85,rise=2*half*.47,depth=.22,steps=12;
+   const foot=(u)=>ground(lerp(a.x,b.x,u/l),lerp(a.z,b.z,u/l));
+   if(roofY-Math.max(foot(0),foot(l/2),foot(l))<6.9)return false;
+   const at=(u,y,v=0)=>[lerp(a.x,b.x,u/l)-normal.x*v,y,lerp(a.z,b.z,u/l)-normal.z*v];
+   const p=(u,y,v=0)=>at(u,foot(u)+y,v);
+   const plaster='#d9cdb5',lining='#cabc9f',trim='#e7e0d1',base='#afa087';
+   const wall=(u,v,lu,lv)=>face('residential-wall',[at(u,lu),at(v,lv),at(v,roofY),at(u,roofY)],plaster);
+   const ribbon=(m,u,v,lo,hi,d,color)=>face(m,[p(u,lo,d),p(v,lo,d),p(v,hi,d),p(u,hi,d)],color);
+   const pier=(u,v)=>{wall(u,v,foot(u)-.03,foot(v)-.03);ribbon('residential-wall',u,v,0,.57,-.008,base);};
+   const trimReveal=(u,y,dep)=>face('residential-wall',[p(u,0),p(u,y),p(u,y,dep),p(u,0,dep)],lining);
+   const arch={kind:'arch',w:half},door={kind:'door',w:doorHalf,c:portal};
+   const openings=[...centers.map(c=>({...arch,c})),door].sort((a,b)=>a.c-b.c);
+   const lintel=3.0;let last=0;
+   for(const o of openings){
+    const c=o.c*l,L=c-o.w,R=c+o.w;
+    pier(last,L);
+    if(o.kind==='door'){
+     const d=.12;wall(L,R,foot(L)+lintel,foot(R)+lintel);
+     trimReveal(L,lintel,d);trimReveal(R,lintel,d);
+     face('residential-wall',[p(L,lintel),p(R,lintel),p(R,lintel,d),p(L,lintel,d)],lining);
+     ribbon('residential-wall',L,R,0,lintel,d,'#59483d');
+     const f=.10;
+     ribbon('residential-wall',L-f,L,0,lintel+.10,-.016,trim);
+     ribbon('residential-wall',R,R+f,0,lintel+.10,-.016,trim);
+     ribbon('residential-wall',L,R,lintel,lintel+.10,-.016,trim);
+    }else{
+     const top=(u)=>spring+rise*Math.sqrt(Math.max(0,1-((u-c)/o.w)**2));
+     trimReveal(L,spring,depth);trimReveal(R,spring,depth);
+     for(let k=0;k<steps;k++){
+      const u=lerp(L,R,k/steps),v=lerp(L,R,(k+1)/steps),yu=top(u),yv=top(v);
+      wall(u,v,foot(u)+yu,foot(v)+yv);
+      face('residential-wall',[p(u,yu),p(v,yv),p(v,yv,depth),p(u,yu,depth)],lining);
+     }
+    }
+    last=R;
+   }
+   pier(last,l);
+   ribbon('residential-wall',0,l,3.83,3.96,-.042,trim);
+   for(const c of centers){
+    const x=c*l;
+    ribbon('residential-wall',x-.75,x+.75,4.76,6.52,-.019,trim);
+    ribbon('residential-window',x-.61,x+.61,4.88,6.38,-.027,'#a8a398');
+   }
+   const x=portal*l;
+   ribbon('residential-wall',x-.46,x+.46,4.98,5.90,-.02,trim);
+   ribbon('residential-window',x-.34,x+.34,5.11,5.77,-.027,'#938c80');
+   return true;
+  }
+  function surveyedFacade({row,ring,outer,i,a,b,L,nx,nz,bottom,floor,roofY,facade}){
+   if(ring!==outer)return;
+   if(bodegaLlorenteNative(row,outer,i,floor,roofY)&&emitBodegaLlorente({
+    a:[b.x,b.z],b:[a.x,a.z],nx,nz,gradeA:ground(b.x,b.z),gradeB:ground(a.x,a.z),
+    bottomA:bottom,bottomB:bottom,roof:roofY,emit:(P,c,k)=>face(k,P,c)
+   }))return {windows:4};
+   const normal={x:nx,z:nz};
+   const cendoya=cendoya137Arcade(row,ring,outer,a,b,L,normal,roofY);
+   if(!cendoya&&!independenciaArcade(row,ring,outer,a,b,L,normal,roofY,facade))return;
+   beam('residential-trim',[a.x,roofY+.08,a.z],[b.x,roofY+.08,b.z],.18,.18,'#dfd2bc');
+   return {windows:cendoya?7:0};
+  }
+  portFronts({contextData,footprintRows,insideBuilding,project,ground,signedArea,flat,batches,qa,
+   surveyedFacade,roofOverride:llorenteP3Native});
 
   let adjustedCrowns=0,suppressedTrees=0;
   const grove=orchard(batches);
@@ -106,6 +209,19 @@ export function createBarrioContext({contextData={},visitData={},project=project
   for(const row of contextData.shrubs||[]){const p=project(...row.coordinate),y=ground(p.x,p.z),r=Math.min(row.radiusM,Math.max(0,(buildingClearance(p.x,p.z)-.25)/1.1));if(r<=0)continue;for(let k=0;k<3;k++){const a=k*2.4,g=new THREE.IcosahedronGeometry(1,1);g.scale(r*.8,.42,r*.8);g.translate(p.x+Math.cos(a)*r*.3,y+.45,p.z+Math.sin(a)*r*.3);add('foliage',g,['#778664','#8a9270','#7b895e'][k]);}}
   for(const row of contextData.lamps||[]){const p=project(...row.coordinate),y=ground(p.x,p.z),h=row.heightM||5.3;cylinder('street-steel',p.x,y+h/2,p.z,.035,.075,h,'#596a58',8);if(row.heritageStyle){box('lamp',p.x,y+h+.17,p.z,.25,.4,.25,0,'#d4d6c0');box('street-steel',p.x,y+h+.41,p.z,.39,.075,.39,0,'#596a58');box('street-steel',p.x,y+h-.06,p.z,.31,.075,.31,0,'#596a58');for(const x of [-.14,.14])for(const z of [-.14,.14])box('street-steel',p.x+x,y+h+.17,p.z+z,.022,.47,.022,0,'#596a58');}else{beam('street-steel',[p.x,y+h,p.z],[p.x+.55,y+h+.08,p.z],.045,.045,'#788273');box('lamp',p.x+.6,y+h+.08,p.z,.44,.075,.2,0,'#dcdec8');}}
   grove.emit();
+  // The measured arcades and the clipped paths use independent triangles.
+  // Preserve the smaller indexed facade batches and UVs when both share a
+  // material. An identity index leaves the original hard normals intact.
+  for(const parts of batches.values()){
+   if(!parts.some(g=>g.index))continue;
+   for(const g of parts)if(!g.index){
+    const n=g.getAttribute('position').count;
+    const Index=n>65535?Uint32Array:Uint16Array;
+    const indices=new Index(n);
+    for(let i=0;i<n;i++)indices[i]=i;
+    g.setIndex(new THREE.BufferAttribute(indices,1));
+   }
+  }
   for(const[kind,parts]of batches){const geometry=mergeGeometries(parts,false);parts.forEach(g=>g.dispose());geometry.computeBoundingBox();geometry.computeBoundingSphere();const map=maps[kind]||(kind==='residential-roof'?maps.roof:kind==='residential-wall'||kind==='kerb'?maps.concrete:null),metal=['street-steel','residential-frame'].includes(kind),material=new THREE.MeshStandardMaterial({color:'#ffffff',vertexColors:true,map,bumpMap:map,bumpScale:kind==='gravel'?.022:kind==='concrete'?.015:.005,roughness:kind==='residential-window'?.65:metal?.75:1,metalness:metal?.22:0,side:THREE.DoubleSide});if(kind==='residential-window')lightWindowSheet(material);if(kind==='leaf-crown'){material.side=THREE.FrontSide;material.alphaTest=.31;material.alphaToCoverage=true;material.bumpMap=null;}const mesh=new THREE.Mesh(geometry,material);mesh.name='Barrio · entorno · '+kind;mesh.castShadow=!['asphalt','paving','gravel','concrete','garden','earth','road-paint','court-joint'].includes(kind);mesh.receiveShadow=true;mesh.userData={barrioContext:true,component:kind.startsWith('residential')?'barrio-frente-urbano':['wood','foliage','leaf-crown'].includes(kind)?'barrio-arbolado':kind==='asphalt'||kind==='road-paint'?'barrio-calles':'barrio-accesos',period:'entorno',readingLayer:'entorno',materialKind:kind,baseColor:material.color.clone(),baseMap:map,interpretive:true};(['asphalt','paving','gravel','concrete','garden','earth','road-paint','court-joint'].includes(kind)?surfaces:['wood','foliage','leaf-crown'].includes(kind)?vegetation:kind.startsWith('residential')?architecture:details).add(mesh);resources.geometries.push(geometry);resources.materials.push(material);}
   updateFocuses();style();group.updateMatrixWorld(true);bounds.setFromObject(group);stats.meshes=resources.geometries.length;stats.triangles=resources.geometries.reduce((s,g)=>s+(g.index?.count??g.attributes.position.count)/3,0);stats.fixedBarrioDatumM=baseY;stats.skippedTinyTriangles=qa.skippedTinyTriangles;
  }

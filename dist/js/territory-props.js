@@ -8,6 +8,8 @@ import {palancaCrossingContact} from './sagunto-palanca-crossing-contact.js';
 import {veraCrossingY,applyVeraCrossingY} from './sagunto-vera-crossing-contact.js';
 import {terolCrossingY} from './sagunto-terol-crossing-contact.js';
 import {albalatCrossingY} from './sagunto-albalat-crossing-contact.js';
+import {piCrownVertical} from './sagunto-pi-crown-vertical.js';
+import {emiliCrossingStripe} from './sagunto-emili-crossing-stripes.js';
 
 const V=(x,y,z)=>new T.Vector3(x,y,z);
 const up=V(0,1,0), white=new T.Color();
@@ -117,6 +119,38 @@ function ceacvDatePalm(){
   for(const [color,vertices] of faces)m.faces(vertices,color);
   return m.finish();
 }
+
+function virgenBegonaPilotLaunch(){
+  const m=model();
+  const stations=[[-4.8,.72,.95,.30],[-4.35,1.14,1.05,.14],[-2.8,1.43,1.15,.06],[-.8,1.48,1.24,.04],[1.6,1.37,1.30,.06],[3.25,.84,1.46,.17],[4.32,.37,1.57,.35],[4.8,.03,1.68,.56]];
+  const red=[],deck=[],rail=[];
+  const quad=(s,a,b,c,d)=>s.push(a,b,c,a,c,d);
+  const ring=([x,w,y,k])=>[[x,y,w],[x,k+.42*(y-k),w*.74],[x,k,0],[x,k+.42*(y-k),-w*.74],[x,y,-w]];
+  for(let i=1;i<stations.length;i++){
+    const s=stations[i-1],t=stations[i],a=ring(s),b=ring(t);
+    for(let j=0;j<4;j++)quad(red,a[j],a[j+1],b[j+1],b[j]);
+    quad(deck,a[4],a[0],b[0],b[4]);
+    const edge=([x,w,y],f,dy)=>[x,y+dy,w*f];
+    quad(rail,edge(s,.995,-.08),edge(s,.955,-.19),edge(t,.955,-.19),edge(t,.995,-.08));
+    quad(rail,edge(s,-.995,-.08),edge(t,-.995,-.08),edge(t,-.955,-.19),edge(s,-.955,-.19));
+  }
+  for(const [idx,reverse] of [[0,true],[stations.length-1,false]]){
+    const a=ring(stations[idx]);for(let j=1;j<4;j++)red.push(a[0],a[reverse?j+1:j],a[reverse?j:j+1]);
+  }
+  m.faces(red,'#b74726');m.faces(deck,'#b8b2a1');m.faces(rail,'#2a2a27');
+  m.box(-.07,1.74,0,5.25,.92,1.91,'#dedbd0');
+  m.box(-1.65,2.67,0,1.96,1.28,1.76,'#e3dfd1');
+  m.box(-1.63,3.33,0,2.08,.12,1.87,'#e3dfd1');
+  for(const sign of [-1,1]){
+    for(const x of [-2.05,-1.47,-.91])m.box(x,2.76,sign*.887,.41,.58,.023,'#535756');
+    for(const x of [-.47,.37,1.30,2.04]){
+      m.add(new T.CircleGeometry(.119,8).rotateY(sign>0?0:Math.PI),'#465358',x,1.76,sign*.959);
+    }
+  }
+  m.box(-.657,2.73,0,.024,.60,1.44,'#535756');
+  return m.finish();
+}
+
 
 // A compact and an estate, each instanced as a single mesh. +Z is the
 // front of the vehicle. Only the paintwork takes the instance colour.
@@ -469,13 +503,17 @@ export async function streetFurniture(){
     };
     for(const o of objects){
       const y=heightAt(o.x,o.z);
+      if(o.kind==='virgenBegonaPilotLaunch')prototypes.virgenBegonaPilotLaunch??=virgenBegonaPilotLaunch();
       if(o.kind==='tree'){
         const noise=Math.abs(Math.sin(o.x*.13+o.z*1.71)),scale=1.14+noise*.48;
         onSolid?.(o,y,0,scale);
         if(o.id===13092901625&&o.x===4573&&o.z===4523.98){
           prototypes.ceacvDatePalm??=ceacvDatePalm();
           add('ceacvDatePalm',o.x,y,o.z,0);
-        }else for(const k of ['trunk','crown','treeView'])add(k,o.x,y,o.z,noise*14.19,scale,scale*(.91+noise*.14),scale);
+        }else {
+          const vertical=piCrownVertical(o,y,areas,scale*(.91+noise*.14));
+          for(const k of ['trunk','crown','treeView'])add(k,o.x,y,o.z,noise*14.19,scale,vertical,scale);
+        }
         const square=areas.some(a=>a.kind==='square'&&a.rings.length&&insideRing(o.x,o.z,a.rings[0])&&!a.rings.slice(1).some(r=>insideRing(o.x,o.z,r)));
         add('treeContact',o.x,y+(square?.140:.055),o.z,noise*6,scale*2.2,1,scale*1.80);
         if(square)add('treePit',o.x,y+.146,o.z,0,.99,1,.99);
@@ -484,8 +522,10 @@ export async function streetFurniture(){
         const contactOffsets=palancaCrossingContact(o,roads,n,heightAt);
         const contactPlanes=veraCrossingY(o,roads,n,heightAt)??terolCrossingY(o,roads,n,heightAt)??albalatCrossingY(o,roads,n,heightAt,areas);
         for(let i=0;i<n;i++){
-          const s=(i-(n-1)/2)*.90,x=o.x+s*Math.cos(o.heading),z=o.z-s*Math.sin(o.heading);
-          add('crossing',x,heightAt(x,z)+.234+(contactOffsets?.[i]??0),z,o.heading,.45,1,2.45,undefined,contactPlanes?.[i]);
+          const s=(i-(n-1)/2)*.90,measured=emiliCrossingStripe(o,roads,n,i);
+          let x=o.x+s*Math.cos(o.heading),z=o.z-s*Math.sin(o.heading);
+          if(measured){x+=measured.along*Math.sin(o.heading);z+=measured.along*Math.cos(o.heading);}
+          add('crossing',x,heightAt(x,z)+.234+(contactOffsets?.[i]??0),z,o.heading,.45,1,measured?.length??2.45,undefined,contactPlanes?.[i]);
           pooled.get('crossing').at(-1).centre=o;
         }
       }else if(prototypes[o.kind]){
@@ -495,7 +535,7 @@ export async function streetFurniture(){
           add('theatreRearLamp',o.x,y,o.z,-.5027,1,1,1,'current');
           add(o.kind,o.x,y,o.z,yaw,1,1,1,'historical');
         }else add(o.kind,o.x,y,o.z,yaw);
-        if(!projected.has(o.kind))onSolid?.(o,y,yaw,1);
+        if(!projected.has(o.kind)&&!o.displayOnly)onSolid?.(o,y,yaw,1);
       }
     }
     const batches=[];
@@ -504,6 +544,7 @@ export async function streetFurniture(){
       const mesh=new T.InstancedMesh(prototypes[kind],material,items.length);
       const isCeacvPalm=kind==='ceacvDatePalm';
       if(isCeacvPalm)mesh.name='CEACV · palmera datilera IPA 5117';
+      if(kind==='virgenBegonaPilotLaunch')mesh.name='Virgen de Begoña · lancha (2024)';
         if(kind==='crown')mesh.customDepthMaterial=tree.crownDepth;
       mesh.castShadow=!projected.has(kind)&&kind!=='treeView';mesh.receiveShadow=true;group.add(mesh);
       let previous='';

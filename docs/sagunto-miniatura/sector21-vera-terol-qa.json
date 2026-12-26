@@ -1,0 +1,703 @@
+{
+  "contract": {
+    "contract": {
+      "head": "bab35be00806914bec03dc33c7f61263245141df",
+      "expected": {
+        "sagunto-terol-crossing-contact.js": "17ffb6ad26427743d39bdc0045f3078b47d3dc30",
+        "sagunto-vera-crossing-contact.js": "fba462f5f270014926b3c534826f53e7b4d2d4d4",
+        "territory-props.js": "44547ecccb30d362ee8a4f1b892150c5f33f65cf"
+      },
+      "pins": {
+        "dist/assets/network/3_-1.json": "20387c95dd2b2bc39e15de2e5d3f912777987a70",
+        "dist/assets/territory/atlas-relief/almarda.gz": "204460e204885342173e0b25c3941c3e65376d1d",
+        "dist/assets/territory/atlas-relief/grau.gz": "534ccbb15530c6d962c0f27810e881b673903203",
+        "dist/assets/territory/atlas-relief/index.json": "52682817e94c745271ddc0104fa82bae3f644e76",
+        "dist/assets/territory/atlas-relief/marjal.gz": "c157ca63ba32e5a3c837d76348207a3443e6c3ae",
+        "dist/assets/territory/atlas-relief/palancia.gz": "f8e2df2cd9914b394554963b8071197e8f5ea822",
+        "dist/assets/territory/atlas-relief/puerto.gz": "e97ea174e9107f4fa9a87d813c32388caad7cfa6",
+        "dist/assets/territory/atlas-relief/sagunto.gz": "0667734788ed324883827d49a2de9379a3870871",
+        "dist/assets/territory/heights-core.bin": "34985c65a25a914740177628949aa2512015adba",
+        "dist/assets/territory/heights.bin": "dc6fe93d7fbae48d0018d1996d0e9b8020d01ee4",
+        "dist/assets/territory/street-fronts/3_-1.bin": "58a15ab570cd2ade45b41bd7b1002431aae63f88",
+        "dist/assets/territory/world.json": "f0bf684521c2924333904a34eab04205eeb56f54",
+        "dist/assets/vendor/BufferGeometryUtils.js": "c84dc7b2bbc99849373e17a6efae609e326f9536",
+        "dist/assets/vendor/three.core.js": "5615c898d01c30d5873c10f7efb2ba3b2e706dfc",
+        "dist/assets/vendor/three.module.js": "0d6ea7f621cd864f069a80117eaaba7f4567b20b",
+        "dist/js/atlas-appearance.js": "434b805de7a6c9de1a2fa62927cef4bc80467bf9",
+        "dist/js/castle-dos-mayo-recorrido.js": "dcf1077b5389ef68f1b778e66c599ecb046afff3",
+        "dist/js/castle-east-paths.js": "52585f03f66e27678ca95de6da4627d5debcb099",
+        "dist/js/castle-sant-jordi-brocles.js": "2b88208fbef04428cebe1a280dfc11d5e8948800",
+        "dist/js/sagunto-emili-crossing-stripes.js": "c5c7fb2cdda77709edeb77ba78d21ffbc2aa20b3",
+        "dist/js/sagunto-gilet-sidewalk.js": "aef774424b7bd14d4cd8de7e780ca4427e143fa0",
+        "dist/js/sagunto-palanca-crossing-contact.js": "4b3d875c213e3c319cf50c74bcf5fca31030975e",
+        "dist/js/sagunto-palancia-ramp.js": "ce4f5e318e1f211a5934f51ee4d7da7df08a7391",
+        "dist/js/sagunto-pi-crown-vertical.js": "3baea16e3b1ce915d10fe165d7f32fa100e60a2e",
+        "dist/js/sagunto-sant-francesc-north-margin.js": "ce1def42436a4ef4ae906b298c8585c48505e1aa",
+        "dist/js/sagunto-sector21-palmera-pavement.js": "88a29d3baccec5f8099f969f4d300e1e5408d9ad",
+        "dist/js/territory-coordinates.js": "d12c177f0ce31f0d7f30ebdabddc53b87c22b001",
+        "dist/js/territory-marjal-panoramica-ground.js": "6c5b9a8f5e14b473085e50ef7591d59f66a1bbb7",
+        "dist/js/territory-network.js": "b6e9e824fe0da7e68b2cd81f61e7e06f81c3a485",
+        "dist/js/territory-props.js": "1d7eb8c25f3e3ddbde9d249b2a0bb403c8322b24",
+        "dist/js/territory-realism.js": "7d849ff9566f6e462de106ca6abfcc160bc921e3",
+        "dist/js/territory-street-fronts.js": "dd17808a6ffc20644f0b47524c1d9ec3f18ba841",
+        "dist/js/territory-street-surfaces.js": "0157d2a1192915c97b19b50a2026542aa43ad42b",
+        "dist/js/territory-street-trees.js": "72b5aa0546dc4e1d086a7a6f9ec0b218c6d07b93",
+        "dist/js/territory-street-weather.js": "22d3cfc739cf5382f4d9f117104e8d45cf674b22",
+        "dist/js/territory-surface-photo.js": "7d00090bf3ba21fecaeef1eaae65a22785f7763e",
+        "dist/js/territory-urban-material-record.js": "15f601d51db661d67458f246f7a6143059e4422e",
+        "dist/js/territory-urban-sky.js": "15f478a5acea383ce71f9090c6f236260b672411",
+        "dist/js/territory.js": "453941a6d5f850919d334452e32d234f0e966b63",
+        "dist/js/theatre-castell-paving.js": "c9cfae737c579c7945eb3593a8257243ecd20886",
+        "dist/js/theatre-pre-reform-contact.js": "c90a0f62f1b3067ce6e7a1f6cef0eb277f929701",
+        "dist/js/theatre-road-rigola.js": "53c4f80c916df653288adf52a2ab8f2da0376b3a"
+      },
+      "poses": [
+        [
+          "vera-w",
+          "vera",
+          [
+            3169.0,
+            50.4,
+            -906.3
+          ],
+          [
+            3176.79,
+            48.76,
+            -907.99
+          ],
+          65
+        ],
+        [
+          "vera-plan",
+          "vera",
+          [
+            3176.79,
+            64.5,
+            -907.99
+          ],
+          [
+            3176.79,
+            48.76,
+            -907.99
+          ],
+          35
+        ],
+        [
+          "terol-w",
+          "terol",
+          [
+            3070.5,
+            51.7,
+            -884.4
+          ],
+          [
+            3078.54,
+            50.0,
+            -882.4
+          ],
+          65
+        ],
+        [
+          "terol-plan",
+          "terol",
+          [
+            3078.54,
+            65.8,
+            -882.4
+          ],
+          [
+            3078.54,
+            50.0,
+            -882.4
+          ],
+          35
+        ]
+      ],
+      "reference": "183048d55bfced5ed6e15cf7a6864cf545041de3e35eda1efe2c82b728f3ae70",
+      "hook": "ce077b370b4094b00648b20580b9c6d3b1d4d47945d13dc0fde7d42ef9239d58",
+      "verify": "7dad6f02ebb58576a88ae11aa8d0b4fecb014ac87e741897d6b3c504ca36c882"
+    },
+    "signature": "5ef086e2d8960eb122b258e6d56d587bf489cb9ad4d1bbf4bea06c6e7bf31c17"
+  },
+  "retakeContract": {
+    "contract": {
+      "head": "bab35be00806914bec03dc33c7f61263245141df",
+      "expected": {
+        "sagunto-terol-crossing-contact.js": "17ffb6ad26427743d39bdc0045f3078b47d3dc30",
+        "sagunto-vera-crossing-contact.js": "fba462f5f270014926b3c534826f53e7b4d2d4d4",
+        "territory-props.js": "44547ecccb30d362ee8a4f1b892150c5f33f65cf"
+      },
+      "pins": {
+        "dist/assets/network/3_-1.json": "20387c95dd2b2bc39e15de2e5d3f912777987a70",
+        "dist/assets/territory/atlas-relief/almarda.gz": "204460e204885342173e0b25c3941c3e65376d1d",
+        "dist/assets/territory/atlas-relief/grau.gz": "534ccbb15530c6d962c0f27810e881b673903203",
+        "dist/assets/territory/atlas-relief/index.json": "52682817e94c745271ddc0104fa82bae3f644e76",
+        "dist/assets/territory/atlas-relief/marjal.gz": "c157ca63ba32e5a3c837d76348207a3443e6c3ae",
+        "dist/assets/territory/atlas-relief/palancia.gz": "f8e2df2cd9914b394554963b8071197e8f5ea822",
+        "dist/assets/territory/atlas-relief/puerto.gz": "e97ea174e9107f4fa9a87d813c32388caad7cfa6",
+        "dist/assets/territory/atlas-relief/sagunto.gz": "0667734788ed324883827d49a2de9379a3870871",
+        "dist/assets/territory/heights-core.bin": "34985c65a25a914740177628949aa2512015adba",
+        "dist/assets/territory/heights.bin": "dc6fe93d7fbae48d0018d1996d0e9b8020d01ee4",
+        "dist/assets/territory/street-fronts/3_-1.bin": "58a15ab570cd2ade45b41bd7b1002431aae63f88",
+        "dist/assets/territory/world.json": "f0bf684521c2924333904a34eab04205eeb56f54",
+        "dist/assets/vendor/BufferGeometryUtils.js": "c84dc7b2bbc99849373e17a6efae609e326f9536",
+        "dist/assets/vendor/three.core.js": "5615c898d01c30d5873c10f7efb2ba3b2e706dfc",
+        "dist/assets/vendor/three.module.js": "0d6ea7f621cd864f069a80117eaaba7f4567b20b",
+        "dist/js/atlas-appearance.js": "434b805de7a6c9de1a2fa62927cef4bc80467bf9",
+        "dist/js/castle-dos-mayo-recorrido.js": "dcf1077b5389ef68f1b778e66c599ecb046afff3",
+        "dist/js/castle-east-paths.js": "52585f03f66e27678ca95de6da4627d5debcb099",
+        "dist/js/castle-sant-jordi-brocles.js": "2b88208fbef04428cebe1a280dfc11d5e8948800",
+        "dist/js/sagunto-emili-crossing-stripes.js": "c5c7fb2cdda77709edeb77ba78d21ffbc2aa20b3",
+        "dist/js/sagunto-gilet-sidewalk.js": "aef774424b7bd14d4cd8de7e780ca4427e143fa0",
+        "dist/js/sagunto-palanca-crossing-contact.js": "4b3d875c213e3c319cf50c74bcf5fca31030975e",
+        "dist/js/sagunto-palancia-ramp.js": "ce4f5e318e1f211a5934f51ee4d7da7df08a7391",
+        "dist/js/sagunto-pi-crown-vertical.js": "3baea16e3b1ce915d10fe165d7f32fa100e60a2e",
+        "dist/js/sagunto-sant-francesc-north-margin.js": "ce1def42436a4ef4ae906b298c8585c48505e1aa",
+        "dist/js/sagunto-sector21-palmera-pavement.js": "88a29d3baccec5f8099f969f4d300e1e5408d9ad",
+        "dist/js/territory-coordinates.js": "d12c177f0ce31f0d7f30ebdabddc53b87c22b001",
+        "dist/js/territory-marjal-panoramica-ground.js": "6c5b9a8f5e14b473085e50ef7591d59f66a1bbb7",
+        "dist/js/territory-network.js": "b6e9e824fe0da7e68b2cd81f61e7e06f81c3a485",
+        "dist/js/territory-props.js": "1d7eb8c25f3e3ddbde9d249b2a0bb403c8322b24",
+        "dist/js/territory-realism.js": "7d849ff9566f6e462de106ca6abfcc160bc921e3",
+        "dist/js/territory-street-fronts.js": "dd17808a6ffc20644f0b47524c1d9ec3f18ba841",
+        "dist/js/territory-street-surfaces.js": "0157d2a1192915c97b19b50a2026542aa43ad42b",
+        "dist/js/territory-street-trees.js": "72b5aa0546dc4e1d086a7a6f9ec0b218c6d07b93",
+        "dist/js/territory-street-weather.js": "22d3cfc739cf5382f4d9f117104e8d45cf674b22",
+        "dist/js/territory-surface-photo.js": "7d00090bf3ba21fecaeef1eaae65a22785f7763e",
+        "dist/js/territory-urban-material-record.js": "15f601d51db661d67458f246f7a6143059e4422e",
+        "dist/js/territory-urban-sky.js": "15f478a5acea383ce71f9090c6f236260b672411",
+        "dist/js/territory.js": "453941a6d5f850919d334452e32d234f0e966b63",
+        "dist/js/theatre-castell-paving.js": "c9cfae737c579c7945eb3593a8257243ecd20886",
+        "dist/js/theatre-pre-reform-contact.js": "c90a0f62f1b3067ce6e7a1f6cef0eb277f929701",
+        "dist/js/theatre-road-rigola.js": "53c4f80c916df653288adf52a2ab8f2da0376b3a"
+      },
+      "poses": [
+        [
+          "vera-w-retake",
+          "vera",
+          [
+            3169.0,
+            51.15,
+            -906.3
+          ],
+          [
+            3176.79,
+            48.76,
+            -907.99
+          ],
+          65
+        ]
+      ],
+      "reference": "183048d55bfced5ed6e15cf7a6864cf545041de3e35eda1efe2c82b728f3ae70",
+      "hook": "ce077b370b4094b00648b20580b9c6d3b1d4d47945d13dc0fde7d42ef9239d58",
+      "verify": "7dad6f02ebb58576a88ae11aa8d0b4fecb014ac87e741897d6b3c504ca36c882"
+    },
+    "signature": "d36b8ad3dc6d0f59b3ddf0543350a69831be654d8b86abcc434524af41273644"
+  },
+  "originalVeraWest": {
+    "atlas-base": {
+      "receiptSha": "6ffabe0e81e113a1492710cdd705068d453964f69aa2a6ae0ea35650fc0d54c4",
+      "settled": false,
+      "exception": "",
+      "errors": [],
+      "camera": {
+        "mode": "fly",
+        "eye": [
+          3169,
+          50.550000000000004,
+          -906.3
+        ],
+        "target": [
+          3176.79,
+          48.76,
+          -907.99
+        ],
+        "yaw": -1.3571620369798771,
+        "pitch": -0.20290902351605317,
+        "fov": 65,
+        "targetLift": 0,
+        "visitPose": false,
+        "untouched": false
+      }
+    },
+    "atlas-candidate": {
+      "receiptSha": "d1c518a05158992f0b83c7b69d3c5e865f531e987d21b950876788f54db20369",
+      "settled": false,
+      "exception": "",
+      "errors": [],
+      "camera": {
+        "mode": "fly",
+        "eye": [
+          3169,
+          50.550000000000004,
+          -906.3
+        ],
+        "target": [
+          3176.79,
+          48.76,
+          -907.99
+        ],
+        "yaw": -1.3571620369798771,
+        "pitch": -0.20290902351605317,
+        "fov": 65,
+        "targetLift": 0,
+        "visitPose": false,
+        "untouched": false
+      }
+    },
+    "sim-base": {
+      "receiptSha": "7e587d3d1e9749324c1b4abef71318d58cd01d527695e5948b5af12286954d7b",
+      "settled": false,
+      "exception": "",
+      "errors": [],
+      "camera": {
+        "mode": "fly",
+        "eye": [
+          3169,
+          50.550000000000004,
+          -906.3
+        ],
+        "target": [
+          3176.79,
+          48.76,
+          -907.99
+        ],
+        "yaw": -1.3571620369798771,
+        "pitch": -0.20290902351605317,
+        "fov": 65,
+        "targetLift": 0,
+        "visitPose": false,
+        "untouched": false
+      }
+    },
+    "sim-candidate": {
+      "receiptSha": "ad9300e8964d8601bbca55b53a19eb6c91f2e2a184cf7b687247e1d0d398cfaf",
+      "settled": false,
+      "exception": "",
+      "errors": [],
+      "camera": {
+        "mode": "fly",
+        "eye": [
+          3169,
+          50.550000000000004,
+          -906.3
+        ],
+        "target": [
+          3176.79,
+          48.76,
+          -907.99
+        ],
+        "yaw": -1.3571620369798771,
+        "pitch": -0.20290902351605317,
+        "fov": 65,
+        "targetLift": 0,
+        "visitPose": false,
+        "untouched": false
+      }
+    }
+  },
+  "pairs": {
+    "atlas-vera-w": {
+      "status": "pass",
+      "target": "vera",
+      "capture": "vera-w-retake",
+      "contractSignature": "d36b8ad3dc6d0f59b3ddf0543350a69831be654d8b86abcc434524af41273644",
+      "cameraEye": [
+        3169.0,
+        51.15,
+        -906.3
+      ],
+      "changedYFields": [
+        [
+          1,
+          9,
+          13
+        ],
+        [
+          1,
+          9,
+          13
+        ],
+        [],
+        [],
+        []
+      ],
+      "buriedBefore": 24,
+      "buriedAfter": 0,
+      "above10cmBefore": 0,
+      "above10cmAfter": 0,
+      "clearanceCandidate": [
+        0.014979788165717878,
+        0.07565519640946405
+      ],
+      "bottomMin": 0.0010492982679863871,
+      "localRoadSha": "a581bb53fff23963f55a380b7722b0a4c07925a800700d091f6838505ff8451c",
+      "images": [
+        "5d3bf30dc480a0f6cbe12299e37481e9fea3703e27bb82eaff9072171e4fa7f5",
+        "818c104dd3e0626bffd9db177e49ece2af6b721e365b1f2bd43296ac7bdc6785"
+      ],
+      "receipts": [
+        "4d8ea6d71615dab58b02f41f3f99bb6220c75c383827f8a025bf1694745022a9",
+        "6b41cbe4cd8f2af6a7914fb46582f7025b1c4c3db717343ac0b987ce5a7df278"
+      ]
+    },
+    "atlas-vera-plan": {
+      "status": "pass",
+      "target": "vera",
+      "capture": "vera-plan",
+      "contractSignature": "5ef086e2d8960eb122b258e6d56d587bf489cb9ad4d1bbf4bea06c6e7bf31c17",
+      "cameraEye": [
+        3176.79,
+        64.5,
+        -907.99
+      ],
+      "changedYFields": [
+        [
+          1,
+          9,
+          13
+        ],
+        [
+          1,
+          9,
+          13
+        ],
+        [],
+        [],
+        []
+      ],
+      "buriedBefore": 24,
+      "buriedAfter": 0,
+      "above10cmBefore": 0,
+      "above10cmAfter": 0,
+      "clearanceCandidate": [
+        0.014979788165717878,
+        0.07565519640946405
+      ],
+      "bottomMin": 0.0010492982679863871,
+      "localRoadSha": "a581bb53fff23963f55a380b7722b0a4c07925a800700d091f6838505ff8451c",
+      "images": [
+        "04f2e8bd50385454e8a7a056a4ee4aa496f7e6cd9b69203a04ab79beb0f7c325",
+        "1055d1f8c3344fb80b4ff5ed14260f5d4f9db716341b408d369dd41459bcb579"
+      ],
+      "receipts": [
+        "64e87dae9e6b23228f70ba3d56903b45b277fec0abf5a06b5907bb64826a56b4",
+        "bc4d3b8ee63b200db69fc4c99e246c0dc90367ac3df2216491155edd74c746a8"
+      ]
+    },
+    "atlas-terol-w": {
+      "status": "pass",
+      "target": "terol",
+      "capture": "terol-w",
+      "contractSignature": "5ef086e2d8960eb122b258e6d56d587bf489cb9ad4d1bbf4bea06c6e7bf31c17",
+      "cameraEye": [
+        3070.5,
+        51.7,
+        -884.4
+      ],
+      "changedYFields": [
+        [
+          9,
+          13
+        ],
+        [
+          1,
+          9,
+          13
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          1,
+          9,
+          13
+        ],
+        [
+          13
+        ]
+      ],
+      "buriedBefore": 0,
+      "buriedAfter": 0,
+      "above10cmBefore": 39,
+      "above10cmAfter": 0,
+      "clearanceCandidate": [
+        0.016497911230302975,
+        0.078500726148242
+      ],
+      "bottomMin": 0.0024980582892908387,
+      "localRoadSha": "62461b89fea978e01db7aec11ea3f919da8742d8229b3e020b7740d31d1c33b6",
+      "images": [
+        "ee4860ea75b95374aa2cdf7a5a2a36ed1cefcaf49fbb3f0e7b69faeaf7cf1a05",
+        "adeb4c6fe738e5a161733b05eeb33dab7042061e1b4f67e2068674e9c2dd4017"
+      ],
+      "receipts": [
+        "ca712744f4fe4ecfd8b804a8f1fa0f931c2eefc34ceb30424627545cf67a76de",
+        "5ee4bdc3121dba2051887411ffa4167c5d9be87b21fdc9f1fdcd5861ae553bff"
+      ]
+    },
+    "atlas-terol-plan": {
+      "status": "pass",
+      "target": "terol",
+      "capture": "terol-plan",
+      "contractSignature": "5ef086e2d8960eb122b258e6d56d587bf489cb9ad4d1bbf4bea06c6e7bf31c17",
+      "cameraEye": [
+        3078.54,
+        65.8,
+        -882.4
+      ],
+      "changedYFields": [
+        [
+          9,
+          13
+        ],
+        [
+          1,
+          9,
+          13
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          1,
+          9,
+          13
+        ],
+        [
+          13
+        ]
+      ],
+      "buriedBefore": 0,
+      "buriedAfter": 0,
+      "above10cmBefore": 39,
+      "above10cmAfter": 0,
+      "clearanceCandidate": [
+        0.016497911230302975,
+        0.078500726148242
+      ],
+      "bottomMin": 0.0024980582892908387,
+      "localRoadSha": "62461b89fea978e01db7aec11ea3f919da8742d8229b3e020b7740d31d1c33b6",
+      "images": [
+        "fc5c405643168a640380c41b905ac7abdac0569b4672aebb32bdd90b5b3ad1c7",
+        "052bbc870e1b2ebff360cf01fb64a62f3f230d3c51adf093863129d89542c564"
+      ],
+      "receipts": [
+        "17567b9808a99fce2e009d7c9a74e082e1f4f4fd4873eeb95098df8eacada06d",
+        "dfdddd00783a8758f010c8e05319d1fadd9e8752dfd3b3d97b1819f6f6d1b9de"
+      ]
+    },
+    "sim-vera-w": {
+      "status": "pass",
+      "target": "vera",
+      "capture": "vera-w-retake",
+      "contractSignature": "d36b8ad3dc6d0f59b3ddf0543350a69831be654d8b86abcc434524af41273644",
+      "cameraEye": [
+        3169.0,
+        51.15,
+        -906.3
+      ],
+      "changedYFields": [
+        [
+          1,
+          9,
+          13
+        ],
+        [
+          1,
+          9,
+          13
+        ],
+        [],
+        [],
+        []
+      ],
+      "buriedBefore": 24,
+      "buriedAfter": 0,
+      "above10cmBefore": 0,
+      "above10cmAfter": 0,
+      "clearanceCandidate": [
+        0.014979788165717878,
+        0.07565519640946405
+      ],
+      "bottomMin": 0.0010492982679863871,
+      "localRoadSha": "a581bb53fff23963f55a380b7722b0a4c07925a800700d091f6838505ff8451c",
+      "images": [
+        "aa1bdd50e897be71150f405e82be8e51febe650fa70a7b2f15f1ab231c4bcc30",
+        "5fffe686315c37dc6fb5d9b31f89914a820b79d557b09bba71045dc85ed61dbc"
+      ],
+      "receipts": [
+        "5e2b543f38c055168c9d91ed8022aae76b109a34909fb8a3a78994871fe026f2",
+        "b614f082d835199e39a2093426024427a0ac94889258d7b4e6e8e14fda25e3bb"
+      ]
+    },
+    "sim-vera-plan": {
+      "status": "pass",
+      "target": "vera",
+      "capture": "vera-plan",
+      "contractSignature": "5ef086e2d8960eb122b258e6d56d587bf489cb9ad4d1bbf4bea06c6e7bf31c17",
+      "cameraEye": [
+        3176.79,
+        64.5,
+        -907.99
+      ],
+      "changedYFields": [
+        [
+          1,
+          9,
+          13
+        ],
+        [
+          1,
+          9,
+          13
+        ],
+        [],
+        [],
+        []
+      ],
+      "buriedBefore": 24,
+      "buriedAfter": 0,
+      "above10cmBefore": 0,
+      "above10cmAfter": 0,
+      "clearanceCandidate": [
+        0.014979788165717878,
+        0.07565519640946405
+      ],
+      "bottomMin": 0.0010492982679863871,
+      "localRoadSha": "a581bb53fff23963f55a380b7722b0a4c07925a800700d091f6838505ff8451c",
+      "images": [
+        "74ff5c3f2a8a8a042fcbb521c34a5cdfd0811363d01b893fbb1a7ccb4a363fa8",
+        "113f5a0e2c83b664b1bcaf827df7bc1fad5b036b4e3900593dcd900be2729368"
+      ],
+      "receipts": [
+        "e2637e29ee05fa18d9bba3632990c600f35afd47dea3aa1de6a046b30b631331",
+        "97dab6a95c0c91afa6a88c13732ab217126732d051ab1b5c80daf816c66c58a3"
+      ]
+    },
+    "sim-terol-w": {
+      "status": "pass",
+      "target": "terol",
+      "capture": "terol-w",
+      "contractSignature": "5ef086e2d8960eb122b258e6d56d587bf489cb9ad4d1bbf4bea06c6e7bf31c17",
+      "cameraEye": [
+        3070.5,
+        51.7,
+        -884.4
+      ],
+      "changedYFields": [
+        [
+          9,
+          13
+        ],
+        [
+          1,
+          9,
+          13
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          1,
+          9,
+          13
+        ],
+        [
+          13
+        ]
+      ],
+      "buriedBefore": 0,
+      "buriedAfter": 0,
+      "above10cmBefore": 39,
+      "above10cmAfter": 0,
+      "clearanceCandidate": [
+        0.016497911230302975,
+        0.078500726148242
+      ],
+      "bottomMin": 0.0024980582892908387,
+      "localRoadSha": "62461b89fea978e01db7aec11ea3f919da8742d8229b3e020b7740d31d1c33b6",
+      "images": [
+        "8344f40a7fd98b0db6b6226f1ee75c8e3a73263a6c8ecbefe6ec83d451c3d54f",
+        "e1a123f5ab6ddf3ef619d66607ec75004af2061cd5d4eaf5dd7f25aea32181f5"
+      ],
+      "receipts": [
+        "a624ebfdc4a8f96a64f2cc7f829b30b33fa5dd84bcc885053fbd988748e258a0",
+        "6e6a16326d14fe5b31b346e559f60df85000669e3e16ad5f844398079b385e8b"
+      ]
+    },
+    "sim-terol-plan": {
+      "status": "pass",
+      "target": "terol",
+      "capture": "terol-plan",
+      "contractSignature": "5ef086e2d8960eb122b258e6d56d587bf489cb9ad4d1bbf4bea06c6e7bf31c17",
+      "cameraEye": [
+        3078.54,
+        65.8,
+        -882.4
+      ],
+      "changedYFields": [
+        [
+          9,
+          13
+        ],
+        [
+          1,
+          9,
+          13
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          1,
+          9,
+          13
+        ],
+        [
+          13
+        ]
+      ],
+      "buriedBefore": 0,
+      "buriedAfter": 0,
+      "above10cmBefore": 39,
+      "above10cmAfter": 0,
+      "clearanceCandidate": [
+        0.016497911230302975,
+        0.078500726148242
+      ],
+      "bottomMin": 0.0024980582892908387,
+      "localRoadSha": "62461b89fea978e01db7aec11ea3f919da8742d8229b3e020b7740d31d1c33b6",
+      "images": [
+        "c8b154337b326b8930f4a012a1daedfac7a177ffdbcd32453f218efa3e04cfa8",
+        "fa576c5968c4124824b45bacea152b1c267161dcae266bfc508080a2cbe8323e"
+      ],
+      "receipts": [
+        "fae359213674e22ce5dbb0144811ee809972b3fd9301d5dc259e9152a1429dd7",
+        "1aafd4eb4b656bb5e0c651747da77be406730659f2c8747fa68a7ec466625496"
+      ]
+    }
+  },
+  "2d": {
+    "atlas": {
+      "status": "pass",
+      "sha": [
+        "d28491f3579e5e15ae3022c4db57a03b663023443516358fc42ae09842e2b2ba",
+        "d28491f3579e5e15ae3022c4db57a03b663023443516358fc42ae09842e2b2ba"
+      ]
+    },
+    "sim": {
+      "status": "pass",
+      "sha": [
+        "8aa11ba0ffb10f83204522690962ae3385890f68faa62c669b368a17539456c1",
+        "8aa11ba0ffb10f83204522690962ae3385890f68faa62c669b368a17539456c1"
+      ]
+    }
+  },
+  "technicalReady": true,
+  "visualReviewed": true
+}

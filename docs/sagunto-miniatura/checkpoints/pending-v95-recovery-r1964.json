@@ -1,0 +1,135 @@
+{
+  "archiveSha256": "c685c049ae1c38a6115274accae759fe7b99d8b28681851bec4d47879b1509c2",
+  "base": "8f3331a2c1fa3fd70c91f26eaa95915ad69834fd",
+  "baseTree": "01786aa10d8881393bc6c4cebaac174aba30a88f",
+  "date": "2026-12-25",
+  "patches": [
+    {
+      "bytes": 77322,
+      "gitApplyCheck": "PASS",
+      "path": "b-r1964-bundles/algepsar1/main95.patch",
+      "sha256": "c1b715ad54de2df7db215f2a8497840999c0fd1add445b87890732460be6af5b",
+      "visualVerification": "pending"
+    },
+    {
+      "bytes": 63476,
+      "gitApplyCheck": "PASS",
+      "path": "b-r1964-bundles/furs1/main95.patch",
+      "sha256": "bc97f7150cbf9bcc5e8a2c29c298050878620b909e6d9f168fb84edd608f1150",
+      "visualVerification": "pending"
+    },
+    {
+      "bytes": 46448,
+      "gitApplyCheck": "PASS",
+      "path": "b-r1964-bundles/pharmacy/main95.patch",
+      "sha256": "813cb8eb22a561b883a8bb9729fbccc779f83252e2724821bb47b65af21d4dd4",
+      "visualVerification": "pending"
+    },
+    {
+      "bytes": 7532,
+      "gitApplyCheck": "PASS",
+      "path": "puerto-a-8341125-brick-main-v1-v95/candidate.patch",
+      "sha256": "d3e4a3001be8db8dd3bd359c0857902fa9d262b07d811fa5ce50e9d183e59657",
+      "visualVerification": "pending"
+    },
+    {
+      "bytes": 9380,
+      "gitApplyCheck": "PASS",
+      "path": "puerto-a-8341126-dado-main-v1-v95/candidate.patch",
+      "sha256": "66883f282041791c44f9a758ba23c26e0ab8830c188cb7b40510780d53a7606a",
+      "visualVerification": "pending"
+    },
+    {
+      "bytes": 7430,
+      "gitApplyCheck": "PASS",
+      "path": "puerto-a-8341925-plaster-main-v1-v95/candidate.patch",
+      "sha256": "4475296d9f389c1218ae0f37df043b1c676e454264c56acbe2966b9248b6dc3e",
+      "visualVerification": "pending"
+    },
+    {
+      "bytes": 8651,
+      "gitApplyCheck": "PASS",
+      "path": "puerto-a-8341928-plaster-main-v1-v95/candidate.patch",
+      "sha256": "2736dc62d353c6745adcf166360c24f813d58b3779dfbfceb55e87b3893ea330",
+      "visualVerification": "pending"
+    },
+    {
+      "bytes": 7550,
+      "gitApplyCheck": "PASS",
+      "path": "puerto-a-8341935-brick-main-v1-v95/candidate.patch",
+      "sha256": "dfd70750f495ab3bd45f62b38f6feb2c69f000f093687970ddd2c0e43f28f474",
+      "visualVerification": "pending"
+    },
+    {
+      "bytes": 6478,
+      "gitApplyCheck": "PASS",
+      "path": "puerto-c-cendoya49-tower-v95-prep/candidate.patch",
+      "sha256": "e9d3801d57800eb27a9bf607ff2ad39092e65f87e0ae75bd50a6d824a2017a8e",
+      "visualVerification": "pending"
+    },
+    {
+      "bytes": 14355,
+      "gitApplyCheck": "PASS",
+      "path": "puerto-c-cendoya67-71-v95-prep/candidate.patch",
+      "sha256": "98f49cec58c4f40a5a32ada20218379b554d42bd207c2b2a28d437b44858ad78",
+      "visualVerification": "pending"
+    },
+    {
+      "bytes": 8432,
+      "gitApplyCheck": "PASS",
+      "path": "puerto-c-gomez57-upper-brick-v95-prep/candidate.patch",
+      "sha256": "ae6770abfe107960c8503fe95f49b9e98aff2a39f5f464a156bcf899039e7fb2",
+      "visualVerification": "pending"
+    },
+    {
+      "bytes": 14352,
+      "gitApplyCheck": "PASS",
+      "path": "puerto-c-llorente130-134-v95-prep/candidate.patch",
+      "sha256": "8cc5c0863e93e6e7fcd27106df658d7db163e02a30a6c61cd33457a9f4bb8533",
+      "visualVerification": "pending"
+    },
+    {
+      "bytes": 152599,
+      "gitApplyCheck": "PASS",
+      "path": "s-a-r1941-worker-compose/v95-a6/candidate.patch",
+      "sha256": "938f70d030777fe0ac6ccf4fef364bdd175a7002de58d0738a08061f9c26bb53",
+      "visualVerification": "pending"
+    },
+    {
+      "bytes": 18753,
+      "gitApplyCheck": "PASS",
+      "path": "s-a-r1958-v95-3259024-p3/candidate.patch",
+      "sha256": "94eb89847c481f53cfccb84b1f7c256928d9a4f76aced1aaa4a3393354ace6ed",
+      "visualVerification": "pending"
+    },
+    {
+      "bytes": 29831,
+      "gitApplyCheck": "PASS",
+      "path": "s-a-r1959-v95-roofs/3258214-p2/candidate.patch",
+      "sha256": "ea95cdea18cdd7e353f6f80251f322362e2915a8ff64551f9e1cd799965c7bf8",
+      "visualVerification": "pending"
+    },
+    {
+      "bytes": 45672,
+      "gitApplyCheck": "PASS",
+      "path": "s-a-r1959-v95-roofs/3259023-p2/candidate.patch",
+      "sha256": "84fe0000d3fd9ceae4b5f42f1fcc707512b8ebc7424da733c82d5e79e27eb2a5",
+      "visualVerification": "pending"
+    },
+    {
+      "bytes": 27151,
+      "gitApplyCheck": "PASS",
+      "path": "s-a-r1959-v95-roofs/3259436-p4/candidate.patch",
+      "sha256": "ffb6ec2dc52775753929df9d884958abdaa3a67fb3fd32b62204d6a8bfadf1ad",
+      "visualVerification": "pending"
+    },
+    {
+      "bytes": 1373,
+      "gitApplyCheck": "PASS",
+      "path": "s-a-r1961-palos-v95/candidate.patch",
+      "sha256": "07d8905e783908ac3d9eea40ed5f1390bd2d644f219edd3c4eda84ec9e641507",
+      "visualVerification": "pending"
+    }
+  ],
+  "purpose": "Independent pending changes recovered after lost temporary workspace. Not a runtime release or proof of visual validation. Do not combine without testing."
+}

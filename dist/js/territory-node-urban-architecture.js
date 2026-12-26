@@ -20,16 +20,20 @@ const facade=wgslFn(`fn cadastralFacade(metric:vec4f,data:vec4f,bayIn:vec2f,base
  heights:texture_2d<f32>,fieldSampler:sampler)->mat4x4f{
  let sizes=array<f32,8>(1.,1.9,2.7,3.,2.,2.6,1.12,2.5);
  let openings=array<vec4f,24>(${apertures});
- let index=u32(clamp(floor(data.x+.5),0.,7.)); let scale=sizes[index];
+ // Pair with architecturalMaterial exactly, including the reserved range.
+ let solidFitting=abs(data.x-8.)<.1&&abs(data.y+6.)<.1;
+ let algepsar5=abs(data.x+9.)<.1;
+ let index=select(u32(clamp(floor(data.x+.5),0.,7.)),0u,solidFitting||algepsar5); let scale=sizes[index];
  // Match r180 TSL dFdy: the WebGPU framebuffer Y axis points down. Negate
  // raw dpdy so scanned relief keeps the same tangent basis as WebGL.
  let dxy=dpdx(metric.xy); let dyy=-dpdy(metric.xy); let dbx=dpdx(bayIn); let dby=-dpdy(bayIn);
  let dp=dpdx(viewPoint); let dq=-dpdy(viewPoint);
  let N=normalize(viewNormal); let V=normalize(-viewPoint); let range=-viewPoint.z;
- let archDetail=(1.-smoothstep(220.,780.,range))*ready;
+ let surfaceDetail=(1.-smoothstep(220.,780.,range))*ready;
+ let archDetail=select(surfaceDetail,0.,solidFitting);
  var color=base; var rough=.88; var metal=0.; var gl=0.; var lit=0.; var perturb=vec2f(0.); var reliefWeight=0.;
  var skyWeight=vec3f(0.);var reveal=0.;var revealNormal=vec3f(0.);var joineryCover=0.;
- if(archDetail>.001){
+ if(surfaceDetail>.001){
    let tile=metric.xy/scale; let span=vec2f(.25,.5)*(504./512.);
    let coords=(vec2f(f32(index%4u),f32(index/4u))+4./512.)*vec2f(.25,.5)+fract(tile)*span;
    let grain=textureSampleGrad(surfaces,surfSampler,coords,dxy/scale*span,dyy/scale*span).rgb;
@@ -40,14 +44,16 @@ const facade=wgslFn(`fn cadastralFacade(metric:vec4f,data:vec4f,bayIn:vec2f,base
    color*=1.+weather*broad*select(.035,.065,index==0u);
    rough=mix(.88,nr.b,archDetail*.74);
    if(index==2u||index==6u){metal=archDetail*clamp(.72*(1.-nr.b)+.1,.1,.58);}
-   perturb=nr.rg*2.-1.; reliefWeight=(1.-smoothstep(34.,170.,range))*select(.81,.43,index==0u);
+   perturb=nr.rg*2.-1.; reliefWeight=select((1.-smoothstep(34.,170.,range))*select(.81,.43,index==0u),0.,solidFitting);
    if(abs(data.y+5.)<.1){
      let tone=data.z*.01;let rim=1.-clamp(dot(N,V),0.,1.);
      let exposure=archDetail*(.09+.35*rim*rim)*smoothstep(-.17,.53,refl.y);
      color=mix(base,vec3f(.30,.45,.54),exposure);
      gl=archDetail;lit=gl*step(.73,tone)*tone*.68;reliefWeight=0.;
    }
-   if(data.y>=-1.5){
+   // Class -7 is opaque authored masonry with the existing stock plinth.
+   let authoredPlinth=abs(data.y+7.)<.25;
+   if(data.y>=-1.5||authoredPlinth){
      let above=metric.y; let eave=data.w*.1-above; let localHeight=above-metric.z-bayIn.x*metric.w;
      if(index<2u){
        let tide=.30+.08*sin(metric.x*2.1)+.035*sin(metric.x*7.3);
@@ -59,11 +65,12 @@ const facade=wgslFn(`fn cadastralFacade(metric:vec4f,data:vec4f,bayIn:vec2f,base
      color*=1.-archDetail*(.20*(1.-smoothstep(.35,.47,localHeight))+.12*(1.-smoothstep(0.,.13,abs(eave-.24))));
      color=mix(color,color*.86+.125,(1.-smoothstep(.09,.17,eave))*archDetail*.88);
      let fabric=i32(floor(data.y+.5)); let fam=u32(max(0,fabric)%6);
-     if(fabric>=0&&(fabric<12||fabric>=18)&&fam<3u&&localHeight<.8){
+     if((authoredPlinth||(fabric>=0&&(fabric<12||fabric>=18)&&fam<3u))&&localHeight<.8){
        let gravel=(vec2f(3.,0.)+4./512.)*vec2f(.25,.5)+fract(metric.xy*(1.45/3.))*span;
        let stone=textureSampleGrad(surfaces,surfSampler,gravel,dxy*(1.45/3.)*span,dyy*(1.45/3.)*span).rgb;
        color=mix(color,stone*vec3f(.79,.73,.63),(1.-smoothstep(.55,.59,localHeight))*archDetail*.78);
      }
+     var keepAlgepsarJoinery=false;
      var bay=bayIn;
      if(bay.y<1.){
        let threshold=metric.z+(floor(bay.x)+.5)*metric.w;
@@ -98,11 +105,14 @@ const facade=wgslFn(`fn cadastralFacade(metric:vec4f,data:vec4f,bayIn:vec2f,base
          frameContact=1.-.15*near*(1.-smoothstep(0.,.065,rim));
        }
        let bayUV=(vec2f(f32(fam),f32(variant+select(0u,4u,tone>.64)))+.006+.988*sampleAt)/vec2f(6.,8.);
-       let spanBay=.988/vec2f(6.,8.); let valid=select(0.,1.,all(f>=vec2f(0.))&&all(f<=vec2f(1.)));
+       let spanBay=.988/vec2f(6.,8.); var valid=select(0.,1.,all(f>=vec2f(0.))&&all(f<=vec2f(1.)));
+       // Same supported transparent side margins as the WebGL scan.
+       if(algepsar5&&(sampleAt.x<.035||sampleAt.x>.965)){valid=0.;}
        let trim=textureSampleGrad(joinery,baySampler,bayUV,dbx*spanBay,dby*spanBay)*valid;
        joineryCover=clamp(trim.a*archDetail*(1.-reveal),0.,1.);
        var trimColor=trim.rgb;
        gl=textureSampleGrad(glazing,glassSampler,bayUV,dbx*spanBay,dby*spanBay).r*archDetail*valid*(1.-reveal);
+       if(algepsar5){keepAlgepsarJoinery=trim.a>0.||gl>0.||reveal>0.;}
        if(gl>.025&&range<145.){
          let wall=clamp(abs(dot(V,N)),.055,1.);let ray=-viewAlong*vec2f(1.36,.9);
          let p=clamp(innerPane,vec2f(.002),vec2f(.998)); let exitAt=select(p,1.-p,ray>=vec2f(0.))/max(abs(ray),vec2f(.0001));
@@ -139,6 +149,11 @@ const facade=wgslFn(`fn cadastralFacade(metric:vec4f,data:vec4f,bayIn:vec2f,base
        let tint=mix(vec3f(.95,.94,.92),vec3f(1.03,1.04,1.05),tone)*(1.-gl*(.035+.12*tone));
        trimColor*=tint*frameContact;skyWeight*=tint*frameContact*(1.-reveal);
        color=mix(color,trimColor,trim.a*archDetail*(1.-reveal));lit=gl*step(.64,tone)*mix(.3,1.,tone);reliefWeight*=1.-trim.a;
+     }
+     if(algepsar5&&!keepAlgepsarJoinery){
+       // Keep the stock plinth, coping and sampled joinery in their own finishes.
+       let plaster=smoothstep(.59,.72,localHeight)*smoothstep(.325,.50,eave);
+       color*=mix(vec3f(1.),vec3f(.145,.28,.84),plaster);
      }
      let porous=index<2u||index==3u||index==4u||index==7u;
      if(porous&&wetness>.001){

@@ -18,6 +18,11 @@ import {santMiquelPart} from './sagunto-sant-miquel.js';
 import {cavallersOverhangs} from './sagunto-cavallers.js';
 import {facadeChunks,planChunks,detailLimits,detailBytes} from './territory-local-detail.js';
 
+// Mirror the worker's exact Oasi marker. Tested in parity without importing
+// the worker mesh helper into the initial 2D module graph.
+export function hasMarjalOasiRender(row){
+ return row.id==='osm-1134646166'&&row.usage==='roof'&&row.visualFacadeVariant==='marjal-oasi-pavilion';
+}
 export const distanceTo=(x,z,[l,t,r,b])=>Math.hypot(Math.max(l-x,0,x-r),Math.max(t-z,0,z-b));
 export class SectorStream {
   constructor(index,load,drop,limit=3){
@@ -114,6 +119,7 @@ export function createBuildings({scene,world,grids,heritage,photography,dockOpti
     group.remove(v.mesh);v.mesh.geometry.dispose();shadowRevision++;
   },2);
   let maskStamp=0,detailRevision=0,detailIds=new Set(),active=new Set(),desired=new Map(),busy=false,incoming=null;
+  let octubre60Fine=false,catorce59Fine=false,segorbe90Fine=false,arenal74Fine=false,segorbe96Fine=false,cendoya160Fine=false,gomez73Fine=false;
   let cacheBytes=0,byteLimit=9*1048576,sourceKey='',hits=0,builds=0,evictions=0,refused=0,peakBytes=0;
   let preparedAhead=null,aheadBuilds=0,aheadHits=0;
   const cache=new Map(),retryDetail=new Map();
@@ -145,12 +151,29 @@ export function createBuildings({scene,world,grids,heritage,photography,dockOpti
   }
   function publishDetails(){
     const ids=new Set(),next=new Set();
+    octubre60Fine=false;catorce59Fine=false;segorbe90Fine=false;arenal74Fine=false;segorbe96Fine=false;cendoya160Fine=false;gomez73Fine=false;
     for(const [key,g] of desired){
       const item=cache.get(key);
       if(!item||!stream.live.has(g.sector))continue;
       if(preparedAhead===key){aheadHits++;preparedAhead=null;}
       item.used=performance.now();item.shown=true;next.add(key);
-      for(const r of item.tile.rows)ids.add(r.id);
+      for(const r of item.tile.rows){
+        ids.add(r.id);
+        if(r.id==='cat-8339814YJ3983G_part1-0'&&r.noPortalFrame?.[3]===1&&
+           !heritage.isReplaced(r.id,r.x,r.z,r.rings))octubre60Fine=true;
+        if(r.id==='cat-8541306YJ3984B_part2-0'&&r.noPortalFrame?.[3]===1&&
+           !heritage.isReplaced(r.id,r.x,r.z,r.rings))catorce59Fine=true;
+        if(r.id==='cat-8441824YJ3984A_part1-0'&&r.noPortalFrame?.[1]===1&&
+           !heritage.isReplaced(r.id,r.x,r.z,r.rings))segorbe90Fine=true;
+        if(r.id==='cat-8440427YJ3984A_part2-0'&&r.noPortalFrame?.[4]===1&&
+           !heritage.isReplaced(r.id,r.x,r.z,r.rings))arenal74Fine=true;
+        if(r.id==='cat-8441827YJ3984A_part1-0'&&r.noPortalFrame?.[2]===1&&
+           !heritage.isReplaced(r.id,r.x,r.z,r.rings))segorbe96Fine=true;
+        if(r.id==='cat-8340726YJ3984A_part1-0'&&r.noPortalFrame?.[4]===1&&
+           !heritage.isReplaced(r.id,r.x,r.z,r.rings))cendoya160Fine=true;
+        if(r.id==='cat-8441810YJ3984A_part1-0'&&r.noPortalFrame?.[8]===1&&
+           !heritage.isReplaced(r.id,r.x,r.z,r.rings))gomez73Fine=true;
+      }
     }
     for(const [key,item] of cache){
       item.tile.mesh.visible=next.has(key);
@@ -285,7 +308,8 @@ export function createBuildings({scene,world,grids,heritage,photography,dockOpti
       updateDetail(x,z,alt,budget,view,hint);
       for(const v of overview)mask(v,true);
       for(const v of stream.live.values()){mask(v);if(!v.mesh.visible){v.mesh.visible=true;shadowRevision++;}}
-      if(facades(x,z,alt,budget,stream.live,visibleBuilding,maskStamp,view))
+      if(facades(x,z,alt,budget,stream.live,
+        r=>!hasMarjalOasiRender(r)&&visibleBuilding(r),maskStamp,view,octubre60Fine,catorce59Fine,segorbe90Fine,arenal74Fine,segorbe96Fine,cendoya160Fine,gomez73Fine))
         shadowRevision++;
     },
     safeToWalk(x,z,radius=.32){

@@ -11,6 +11,7 @@ import {describeGroundEffect} from './territory-ground-effects.js';
 import {fetchTerritoryHeightBytes} from './territory-height-transport.js';
 import {marjalPanoramaApronGeometry,marjalPanoramaApronMaterial} from './territory-marjal-panoramica-ground.js';
 import {channelsInTile,channelBed,tidalSheet,releaseTidalSheet} from './channel-bed.js';
+import {refineCiutadellaMidContact} from './sagunto-ciutadella-mid-contact.js';
 
 export async function resource(url, type='json') {
   const response=await fetch(url);
@@ -93,6 +94,7 @@ export async function buildGround(scene,grids,heightAt,renderer) {
     const g=new T.BufferGeometry();
     g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
     g.setIndex(idx);g.computeVertexNormals();g.computeBoundingSphere();
+    refineCiutadellaMidContact(g,x,z,w,h,div,heightAt,grids.base.bounds,lower);
     // Only the close territorial surface owns this exterior patch. Keep the
     // adjacent tile edges and local heritage/stairway surfaces intact.
     if(div>=60&&x<lower.minX-1&&z<lower.minZ-1&&x+w>lower.maxX+1&&z+h>lower.maxZ+1){

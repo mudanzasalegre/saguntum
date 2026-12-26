@@ -1,0 +1,322 @@
+{
+  "plaza-shared-v24-regression.json": {
+    "untouchedMeshDigests": 622,
+    "retainedSourceMeshes": {
+      "167": {
+        "retainedFaces": 570,
+        "maxNormalDelta": 0.0001424551010131836,
+        "coordsUvColorMaterialExact": true
+      },
+      "168": {
+        "retainedFaces": 1546,
+        "maxNormalDelta": 0.0003349967300891876,
+        "coordsUvColorMaterialExact": true
+      },
+      "169": {
+        "retainedFaces": 611,
+        "maxNormalDelta": 0.0,
+        "coordsUvColorMaterialExact": true
+      },
+      "170": {
+        "retainedFaces": 216,
+        "maxNormalDelta": 0.00018846988677978516,
+        "coordsUvColorMaterialExact": true
+      },
+      "171": {
+        "retainedFaces": 542,
+        "maxNormalDelta": 0.0003293454647064209,
+        "coordsUvColorMaterialExact": true
+      },
+      "172": {
+        "retainedFaces": 88,
+        "maxNormalDelta": 0.00032642483711242676,
+        "coordsUvColorMaterialExact": true
+      }
+    },
+    "nativeNewMeshes": 65,
+    "outsideRays": 6281,
+    "outsideChanged": 0,
+    "targetRays": 744,
+    "genericHitsRemaining": 0,
+    "nativeMissing": 0,
+    "outsideExamples": [],
+    "overlapExamples": [],
+    "missingExamples": [],
+    "targetRoofComparison": {
+      "cat-3558301YJ3935G_part1-0": {
+        "before": {
+          "n": 21,
+          "rms": 2.0859980716390534,
+          "median": 0.5379020600987587,
+          "p95abs": 0.5679096894932911
+        },
+        "native": {
+          "n": 21,
+          "rms": 2.17761412742847,
+          "median": -0.16236954634655376,
+          "p95abs": 0.17236954634655177
+        }
+      },
+      "cat-3558301YJ3935G_part2-0": {
+        "before": {
+          "n": 37,
+          "rms": 0.5131294630376118,
+          "median": -0.5029359525965589,
+          "p95abs": 0.5829359525965572
+        },
+        "native": {
+          "n": 37,
+          "rms": 0.9315030516967973,
+          "median": -0.9223695463465589,
+          "p95abs": 1.0023634428309323
+        }
+      },
+      "cat-3558301YJ3935G_part3-0": {
+        "before": {
+          "n": 154,
+          "rms": 0.33745511182643095,
+          "median": -0.23549485152233274,
+          "p95abs": 0.5515100340174534
+        },
+        "native": {
+          "n": 154,
+          "rms": 0.49942553923852734,
+          "median": -0.4923619169520208,
+          "p95abs": 0.5323771757410896
+        }
+      },
+      "cat-3558301YJ3935G_part4-0": {
+        "before": {
+          "n": 104,
+          "rms": 0.46577232620808723,
+          "median": 0.46381206376086226,
+          "p95abs": 0.4983158784581292
+        },
+        "native": {
+          "n": 104,
+          "rms": 0.7162945394329528,
+          "median": -0.7168634428309346,
+          "p95abs": 0.7523622984217468
+        }
+      },
+      "cat-3558302YJ3935N_part2-0": {
+        "before": {
+          "n": 41,
+          "rms": 0.9879331003633651,
+          "median": -0.9995671171473361,
+          "p95abs": 1.3795671171473316
+        },
+        "native": {
+          "n": 41,
+          "rms": 1.3628363600925861,
+          "median": -1.3923664945887424,
+          "p95abs": 1.772374123983269
+        }
+      },
+      "cat-3558302YJ3935N_part3-0": {
+        "before": {
+          "n": 288,
+          "rms": 1.6806038538398376,
+          "median": -0.6928668302820995,
+          "p95abs": 3.1983723692225223
+        },
+        "native": {
+          "n": 288,
+          "rms": 1.2578808509808095,
+          "median": -0.1137033170985049,
+          "p95abs": 2.4578018736170617
+        }
+      },
+      "cat-3558302YJ3935N_part4-0": {
+        "before": {
+          "n": 99,
+          "rms": 0.4766291562154197,
+          "median": -0.3973667997645265,
+          "p95abs": 0.807359933309445
+        },
+        "native": {
+          "n": 99,
+          "rms": 0.6237219384073036,
+          "median": -0.396585244588735,
+          "p95abs": 1.115634988241085
+        }
+      }
+    },
+    "status": "HOLD until no unwanted overlaps/holes or outside ray deltas and visual terrain proof"
+  },
+  "plaza-shared-roofs-v25-regression.json": {
+    "untouchedMeshDigests": 685,
+    "targets": {
+      "Plaça Major · fachada-9-cuerpo-2 · limewhite": {
+        "unchangedVertices": 144,
+        "normalDelta": 0.0,
+        "xyUvColorTopologyExact": true
+      },
+      "Plaça Major · fachada-9-cuerpo-2 · trim": {
+        "unchangedVertices": 0,
+        "normalDelta": 0,
+        "xyUvColorTopologyExact": true
+      },
+      "Plaça Major · cubierta-9-cuerpo-2 · terrace": {
+        "unchangedVertices": 0,
+        "normalDelta": 0,
+        "xyUvColorTopologyExact": true
+      },
+      "Plaça Major · cubierta-9-cuerpo-2 · plaster": {
+        "unchangedVertices": 0,
+        "normalDelta": 0,
+        "xyUvColorTopologyExact": true
+      },
+      "Plaça Major · fachada-9-cuerpo-3 · limewhite": {
+        "unchangedVertices": 216,
+        "normalDelta": 0.0,
+        "xyUvColorTopologyExact": true
+      },
+      "Plaça Major · fachada-9-cuerpo-3 · trim": {
+        "unchangedVertices": 0,
+        "normalDelta": 0,
+        "xyUvColorTopologyExact": true
+      },
+      "Plaça Major · cubierta-9-cuerpo-3 · terrace": {
+        "unchangedVertices": 0,
+        "normalDelta": 0,
+        "xyUvColorTopologyExact": true
+      },
+      "Plaça Major · cubierta-9-cuerpo-3 · plaster": {
+        "unchangedVertices": 0,
+        "normalDelta": 0,
+        "xyUvColorTopologyExact": true
+      }
+    },
+    "outsideRays": 6834,
+    "outsideChanged": 0,
+    "outsideExamples": [],
+    "roofComparison": {
+      "cat-3558301YJ3935G_part2-0": {
+        "before": {
+          "n": 37,
+          "rms": 0.9315030516967973,
+          "median": -0.9223695463465589,
+          "p95abs": 1.0023634428309323
+        },
+        "after": {
+          "n": 37,
+          "rms": 0.011729255040243093,
+          "median": -0.0010167021082736483,
+          "p95abs": 0.02431386789519361
+        }
+      },
+      "cat-3558301YJ3935G_part3-0": {
+        "before": {
+          "n": 154,
+          "rms": 0.49942553923852734,
+          "median": -0.4923619169520208,
+          "p95abs": 0.5323771757410896
+        },
+        "after": {
+          "n": 154,
+          "rms": 0.07906261969719496,
+          "median": 0.00036452347766413595,
+          "p95abs": 0.0509421566285759
+        }
+      }
+    }
+  },
+  "plaza-shared-front-roof-v26-regression.json": {
+    "untouchedMeshDigests": 688,
+    "targets": {
+      "Plaça Major · fachada-9 · limewhite": {
+        "unchangedVertices": 382,
+        "normalDelta": 0.00013715028762817383,
+        "xyUvColorTopologyExact": true
+      },
+      "Plaça Major · fachada-9 · trim": {
+        "unchangedVertices": 288,
+        "normalDelta": 0.00013938546180725098,
+        "xyUvColorTopologyExact": true
+      },
+      "Plaça Major · fachada-9 · limeband": {
+        "unchangedVertices": 468,
+        "normalDelta": 0.0003253370523452759,
+        "xyUvColorTopologyExact": true
+      },
+      "Plaça Major · cubierta-9 · terrace": {
+        "unchangedVertices": 0,
+        "normalDelta": 0,
+        "xyUvColorTopologyExact": true
+      },
+      "Plaça Major · cubierta-9 · plaster": {
+        "unchangedVertices": 0,
+        "normalDelta": 0,
+        "xyUvColorTopologyExact": true
+      }
+    },
+    "outsideRays": 6921,
+    "outsideChanged": 0,
+    "outsideExamples": [],
+    "roofComparison": {
+      "cat-3558301YJ3935G_part4-0": {
+        "before": {
+          "n": 104,
+          "rms": 0.7162945394329528,
+          "median": -0.7168634428309346,
+          "p95abs": 0.7523622984217468
+        },
+        "after": {
+          "n": 104,
+          "rms": 0.022054868844670197,
+          "median": 0.003980093546019248,
+          "p95abs": 0.033187331991082654
+        }
+      }
+    }
+  },
+  "plaza-v28-terrain-qa-v3.json": {
+    "untouchedMeshDigests": 695,
+    "nativePavingRays": 24518,
+    "terrainUnderNativeRays": 0,
+    "oldOutsideChecks": 69030,
+    "outsideLost": 0,
+    "outsideExtra": 0,
+    "outsideDiffAbove0.12mm": 0,
+    "outsideMaxD": 1.52587890625e-05,
+    "extensionChecks": 4194,
+    "extensionBad": 0,
+    "extensionMaxD": 4.477090946863882e-06,
+    "example": [],
+    "borderExactVertexChecks": 337,
+    "borderBad": 0,
+    "borderMaxD": 4.7165881511546104e-07,
+    "extCellChecks": 17901,
+    "extCellBad": 0,
+    "extCellMaxD": 1.5359334838649374e-05
+  },
+  "terrainArea": {
+    "nativePavingUnionArea": 1532.629372060299,
+    "clippedArea": 1532.6286262003605,
+    "sourceOverlapGridExact": true,
+    "status": "Prepared exact local terrain cut + extension; contact boundary and visual QA pending.",
+    "old": {
+      "keptFaces": 34375,
+      "removedArea": 1286.9208848351257,
+      "remainingClippedArea": 85.07911516487448,
+      "sourceFaceCount": 37119,
+      "resultFaceCount": 35638
+    },
+    "extension": {
+      "keptFaces": 8885,
+      "removedArea": 245.70774136523482,
+      "remainingClippedArea": 32.792258634765176,
+      "sourceFaceCount": 9442,
+      "resultFaceCount": 9373
+    }
+  },
+  "sourceOwner": {
+    "source": "v97 exact worker and v95 original same source blobs",
+    "oldGenericFacesRemoved": 1176,
+    "newDetailedMeshes": 65,
+    "newPavingMeshes": 3,
+    "oldTargetDirectHits": 744,
+    "outsideRaysUnchanged": 6281
+  }
+}

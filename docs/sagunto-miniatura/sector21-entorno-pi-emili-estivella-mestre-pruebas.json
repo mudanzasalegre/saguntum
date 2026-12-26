@@ -1,0 +1,1022 @@
+{
+  "baseHead": "4694b8fc6c6c8fe22f3c4de532747f8ceadd7093",
+  "overlay": {
+    "sagunto-emili-crossing-stripes.js": "c5c7fb2cdda77709edeb77ba78d21ffbc2aa20b3",
+    "sagunto-estivella-crown-groups.js": "700a570941ba3e4dddb4394520b6410bd77b1839",
+    "sagunto-pi-crown-vertical.js": "3baea16e3b1ce915d10fe165d7f32fa100e60a2e",
+    "territory-canopy.js": "2f7e96daeb1ae36b79ee235e6244ae9bc08599bd",
+    "territory-props.js": "5cbafe12865a3851db9d136ba9978e7606798791"
+  },
+  "technicalReady": true,
+  "visualAcceptance": "pending independent visual review",
+  "plan": {
+    "atlas": {
+      "size": [
+        800,
+        600
+      ],
+      "pixelDiff": 0,
+      "shaBase": "d28491f3579e5e15ae3022c4db57a03b663023443516358fc42ae09842e2b2ba",
+      "shaCandidate": "d28491f3579e5e15ae3022c4db57a03b663023443516358fc42ae09842e2b2ba",
+      "ready": true,
+      "places": 37,
+      "buildings": 44838,
+      "routeMetres": 9682
+    },
+    "sim": {
+      "size": [
+        800,
+        600
+      ],
+      "pixelDiff": 0,
+      "shaBase": "8aa11ba0ffb10f83204522690962ae3385890f68faa62c669b368a17539456c1",
+      "shaCandidate": "8aa11ba0ffb10f83204522690962ae3385890f68faa62c669b368a17539456c1",
+      "ready": true,
+      "places": 37,
+      "buildings": 44838,
+      "routeMetres": 9682
+    }
+  },
+  "poses": [
+    {
+      "label": "pi-east",
+      "target": "pi",
+      "lod": "near",
+      "pairs": {
+        "atlas": {
+          "changedY": [
+            "crown",
+            "trunk"
+          ],
+          "collisionUnchanged": true,
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 50911,
+          "shaBase": "dfaeb49bdb415810edbce57f457664250871bfb39f5094651c062f44cb633a08",
+          "shaCandidate": "12bd71bc1673782c71ed8d79962fca8244df4c3e3c5076339fd478abe33e8f27"
+        },
+        "sim": {
+          "changedY": [
+            "crown",
+            "trunk"
+          ],
+          "collisionUnchanged": true,
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 59427,
+          "shaBase": "24033261ea160f4e394e5c7f4ab04b889f4417f2c2e6b005edc95f16cb9bfbfe",
+          "shaCandidate": "e116e867fbc65a3ef6460433009b2ebc281683425b5f647eeac7c4eb7bbdf5bb"
+        }
+      }
+    },
+    {
+      "label": "pi-south",
+      "target": "pi",
+      "lod": "near",
+      "pairs": {
+        "atlas": {
+          "changedY": [
+            "crown",
+            "trunk"
+          ],
+          "collisionUnchanged": true,
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 28022,
+          "shaBase": "b2e38de0e27f3d729f67673ab72dd6d34f40ad919f3daa0c576b9941d2fcd81e",
+          "shaCandidate": "a73707a582d166cd28b00ef52547a5bea0d33f9ddb1a8a09929b2aff0d685dd6"
+        },
+        "sim": {
+          "changedY": [
+            "crown",
+            "trunk"
+          ],
+          "collisionUnchanged": true,
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 48079,
+          "shaBase": "83e68b6feae599d251315db64829fc7f16ef1578fddc2980cf8593476946df5a",
+          "shaCandidate": "f9fe4fb744df977169a53cfcbc63a0b7a8a9c9daad44f3bb510c979937c36a20"
+        }
+      }
+    },
+    {
+      "label": "pi-far",
+      "target": "pi",
+      "lod": "far",
+      "pairs": {
+        "atlas": {
+          "changedY": [
+            "treeView"
+          ],
+          "collisionUnchanged": true,
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 599,
+          "shaBase": "9a732915e8488bd0a3f54d4798502c758d9a74eed75565470f995fbff917b5f2",
+          "shaCandidate": "74b418c2c17fd04630b1d0aa7c08ecf8c6e57e9fd76100423c0f1fe879a3a369"
+        },
+        "sim": {
+          "changedY": [
+            "treeView"
+          ],
+          "collisionUnchanged": true,
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 599,
+          "shaBase": "bee0b73d8b79af98209660cad3730bec4afbece37ad9cb43220f8f281434a1fe",
+          "shaCandidate": "6bdd5f5ba584bfa6b6b1fce31c889de0c09f11f25d090ad9072716e37639652e"
+        }
+      }
+    },
+    {
+      "label": "emili-w",
+      "target": "emili",
+      "lod": "any",
+      "pairs": {
+        "atlas": {
+          "changedStripes": [
+            1,
+            2,
+            3
+          ],
+          "extensionRays": 15,
+          "minClearance": 0.04800039672851142,
+          "maxClearance": 0.048000396728518524,
+          "collisionUnchanged": true,
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 34996,
+          "shaBase": "cf6ba040a2509222368a985ba9bee5c608a11cb67d86389060ed393d25ae43ae",
+          "shaCandidate": "df4f3e3ca6038681820a2a744cba0784e3b230ec703ea7938c1dd17ca2c05fc7"
+        },
+        "sim": {
+          "changedStripes": [
+            1,
+            2,
+            3
+          ],
+          "extensionRays": 15,
+          "minClearance": 0.04800039672851142,
+          "maxClearance": 0.048000396728518524,
+          "collisionUnchanged": true,
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 34996,
+          "shaBase": "81a436287f44e26b1dc9c1fdd288be13a20247c354a004e17cf84999e1bbf21b",
+          "shaCandidate": "914342cc9d53cad775f8de3c2697f8f716a87456c82ced62cb5277afcf55bc7a"
+        }
+      }
+    },
+    {
+      "label": "emili-e",
+      "target": "emili",
+      "lod": "any",
+      "pairs": {
+        "atlas": {
+          "changedStripes": [
+            1,
+            2,
+            3
+          ],
+          "extensionRays": 15,
+          "minClearance": 0.04800039672851142,
+          "maxClearance": 0.048000396728518524,
+          "collisionUnchanged": true,
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 587,
+          "shaBase": "9bcb9d0f273d9f5c3387b61a18c8fd8261593a0ce1cf57a2f16f3eead730ee59",
+          "shaCandidate": "fa8f26bb3c3d20065c78dcb6b1c6385d6086019067f515452b30446dde71a240"
+        },
+        "sim": {
+          "changedStripes": [
+            1,
+            2,
+            3
+          ],
+          "extensionRays": 15,
+          "minClearance": 0.04800039672851142,
+          "maxClearance": 0.048000396728518524,
+          "collisionUnchanged": true,
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 2489,
+          "shaBase": "e88f411c6207ad7cdad72fd3c4e761363db9567aa7ca3141df15aae6c3c504ac",
+          "shaCandidate": "39692ab3b576dfee3ff28f1df077f573cd003d4f720e92c439bbd694c0195099"
+        }
+      }
+    },
+    {
+      "label": "emili-plan",
+      "target": "emili",
+      "lod": "any",
+      "pairs": {
+        "atlas": {
+          "changedStripes": [
+            1,
+            2,
+            3
+          ],
+          "extensionRays": 15,
+          "minClearance": 0.04800039672851142,
+          "maxClearance": 0.048000396728518524,
+          "collisionUnchanged": true,
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 2443,
+          "shaBase": "2f0bea7f980b2b30dacb514824b0ba6f9fb01832056a2ce2605c511f7312b0fd",
+          "shaCandidate": "45d8b6f15f983fdec2a352920b69f69bdaee1698136750870874c1c828c5ca6d"
+        },
+        "sim": {
+          "changedStripes": [
+            1,
+            2,
+            3
+          ],
+          "extensionRays": 15,
+          "minClearance": 0.04800039672851142,
+          "maxClearance": 0.048000396728518524,
+          "collisionUnchanged": true,
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 2443,
+          "shaBase": "f5ed0dbc4ca6fadf649c2c2ae7ed8a240782ace748dc316e82e7a75a8de069cf",
+          "shaCandidate": "bb7510a2c82ca2477a98971f7d246d5ff111c209b46829a65ab6306750ddcbb2"
+        }
+      }
+    },
+    {
+      "label": "estivella-w",
+      "target": "estivella",
+      "lod": "near",
+      "pairs": {
+        "atlas": {
+          "baseRows": 0,
+          "candidateRows": 6,
+          "controlMatricesUnchanged": true,
+          "baseKinds": [],
+          "candidateKinds": [
+            [
+              0,
+              "crown"
+            ],
+            [
+              0,
+              "trunk"
+            ],
+            [
+              1,
+              "crown"
+            ],
+            [
+              1,
+              "trunk"
+            ],
+            [
+              2,
+              "crown"
+            ],
+            [
+              2,
+              "trunk"
+            ]
+          ],
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 59342,
+          "shaBase": "25fa7d45337d2143833b220f752d3e03e3c03f6e66c296bb596e3670a27addaa",
+          "shaCandidate": "7e2130c565cf51ef86b25e88d4139b6322e7bfd8fc98eee16e205d1e4659560a"
+        },
+        "sim": {
+          "baseRows": 0,
+          "candidateRows": 6,
+          "controlMatricesUnchanged": true,
+          "baseKinds": [],
+          "candidateKinds": [
+            [
+              0,
+              "crown"
+            ],
+            [
+              0,
+              "trunk"
+            ],
+            [
+              1,
+              "crown"
+            ],
+            [
+              1,
+              "trunk"
+            ],
+            [
+              2,
+              "crown"
+            ],
+            [
+              2,
+              "trunk"
+            ]
+          ],
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 67523,
+          "shaBase": "26c248551e7e04b77fc8d1f2d586d833f530d67afc42fc54b244f16058773263",
+          "shaCandidate": "b6b923d5b4b1349b747639121f98bb388e017b9216499457997db8beada7d54b"
+        }
+      }
+    },
+    {
+      "label": "estivella-e",
+      "target": "estivella",
+      "lod": "near",
+      "pairs": {
+        "atlas": {
+          "baseRows": 0,
+          "candidateRows": 6,
+          "controlMatricesUnchanged": true,
+          "baseKinds": [],
+          "candidateKinds": [
+            [
+              0,
+              "crown"
+            ],
+            [
+              0,
+              "trunk"
+            ],
+            [
+              1,
+              "crown"
+            ],
+            [
+              1,
+              "trunk"
+            ],
+            [
+              2,
+              "crown"
+            ],
+            [
+              2,
+              "trunk"
+            ]
+          ],
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 48545,
+          "shaBase": "3c06c26a4436118e1742723889e8d17a711a6dd6bd2a4371949ffc56629aad0a",
+          "shaCandidate": "3fbb7da4889bd65540ad0f022d9f7041470093c907c1c145fac26fda456bdaeb"
+        },
+        "sim": {
+          "baseRows": 0,
+          "candidateRows": 6,
+          "controlMatricesUnchanged": true,
+          "baseKinds": [],
+          "candidateKinds": [
+            [
+              0,
+              "crown"
+            ],
+            [
+              0,
+              "trunk"
+            ],
+            [
+              1,
+              "crown"
+            ],
+            [
+              1,
+              "trunk"
+            ],
+            [
+              2,
+              "crown"
+            ],
+            [
+              2,
+              "trunk"
+            ]
+          ],
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 48545,
+          "shaBase": "b1e02ab95bde77f0da0e240947c09af81295646cef9be5b59e62177256eba6d0",
+          "shaCandidate": "e20dc9b9d57397f1035e9b26f5edeee77774ae2ef8a41f0ffb46e84778df6951"
+        }
+      }
+    },
+    {
+      "label": "estivella-plan",
+      "target": "estivella",
+      "lod": "any",
+      "pairs": {
+        "atlas": {
+          "baseRows": 0,
+          "candidateRows": 6,
+          "controlMatricesUnchanged": true,
+          "baseKinds": [],
+          "candidateKinds": [
+            [
+              0,
+              "crown"
+            ],
+            [
+              0,
+              "trunk"
+            ],
+            [
+              1,
+              "crown"
+            ],
+            [
+              1,
+              "trunk"
+            ],
+            [
+              2,
+              "crown"
+            ],
+            [
+              2,
+              "trunk"
+            ]
+          ],
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 10584,
+          "shaBase": "4ffff1f4cb10ef8b2e49501879abd899316fbd210a7df9b24e42129ca72b53d3",
+          "shaCandidate": "1acabc416a046480e1755e2a404f7571ab8f92358f712dbc4b8232a7dd16b6dd"
+        },
+        "sim": {
+          "baseRows": 0,
+          "candidateRows": 6,
+          "controlMatricesUnchanged": true,
+          "baseKinds": [],
+          "candidateKinds": [
+            [
+              0,
+              "crown"
+            ],
+            [
+              0,
+              "trunk"
+            ],
+            [
+              1,
+              "crown"
+            ],
+            [
+              1,
+              "trunk"
+            ],
+            [
+              2,
+              "crown"
+            ],
+            [
+              2,
+              "trunk"
+            ]
+          ],
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 10584,
+          "shaBase": "a90f5328a65bf0a5ca2112b4c617a9021d3891bd5d4642cd0df21f2694312af7",
+          "shaCandidate": "9ce99d7316a459b86769e3ec4289decf7a4442cbf359292dd9bff937b52e0e78"
+        }
+      }
+    },
+    {
+      "label": "estivella-far",
+      "target": "estivella",
+      "lod": "far",
+      "pairs": {
+        "atlas": {
+          "baseRows": 0,
+          "candidateRows": 3,
+          "controlMatricesUnchanged": true,
+          "baseKinds": [],
+          "candidateKinds": [
+            [
+              0,
+              "treeView"
+            ],
+            [
+              1,
+              "treeView"
+            ],
+            [
+              2,
+              "treeView"
+            ]
+          ],
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 381,
+          "shaBase": "53b675357cb268f0ba3b1c03d0a98923570623a17fc362223db3116a5f278e8c",
+          "shaCandidate": "f1dd1c535eb88a0dc60a59b3c0ae72e741917f16fa75b96d220e86227c67b2ba"
+        },
+        "sim": {
+          "baseRows": 0,
+          "candidateRows": 3,
+          "controlMatricesUnchanged": true,
+          "baseKinds": [],
+          "candidateKinds": [
+            [
+              0,
+              "treeView"
+            ],
+            [
+              1,
+              "treeView"
+            ],
+            [
+              2,
+              "treeView"
+            ]
+          ],
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 381,
+          "shaBase": "5be5d708748f180e541d3be0bc0b8ef4b7837f5162132fd50b9e8d21eff6415c",
+          "shaCandidate": "eb51f93e16101d3d6f9221df2ca00e3a683689c9e1045fed18a8aaf7002aade0"
+        }
+      }
+    },
+    {
+      "label": "a71-near",
+      "target": "a71",
+      "lod": "near",
+      "pairs": {
+        "atlas": {
+          "baseRows": 4,
+          "candidateRows": 4,
+          "controlMatricesUnchanged": true,
+          "baseKinds": [
+            [
+              0,
+              "crown"
+            ],
+            [
+              0,
+              "trunk"
+            ],
+            [
+              1,
+              "crown"
+            ],
+            [
+              1,
+              "trunk"
+            ]
+          ],
+          "candidateKinds": [
+            [
+              0,
+              "crown"
+            ],
+            [
+              0,
+              "trunk"
+            ],
+            [
+              1,
+              "crown"
+            ],
+            [
+              1,
+              "trunk"
+            ]
+          ],
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 0,
+          "shaBase": "69ef85230e34e56e7c6911aab7f5918ae14e99c0d1e4a4dc096d4cf43df7d461",
+          "shaCandidate": "69ef85230e34e56e7c6911aab7f5918ae14e99c0d1e4a4dc096d4cf43df7d461"
+        },
+        "sim": {
+          "baseRows": 4,
+          "candidateRows": 4,
+          "controlMatricesUnchanged": true,
+          "baseKinds": [
+            [
+              0,
+              "crown"
+            ],
+            [
+              0,
+              "trunk"
+            ],
+            [
+              1,
+              "crown"
+            ],
+            [
+              1,
+              "trunk"
+            ]
+          ],
+          "candidateKinds": [
+            [
+              0,
+              "crown"
+            ],
+            [
+              0,
+              "trunk"
+            ],
+            [
+              1,
+              "crown"
+            ],
+            [
+              1,
+              "trunk"
+            ]
+          ],
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 0,
+          "shaBase": "44a7689b8f1835ab1161a19d2035b459b628a80775e8182593dbb4dca36c2505",
+          "shaCandidate": "44a7689b8f1835ab1161a19d2035b459b628a80775e8182593dbb4dca36c2505"
+        }
+      }
+    },
+    {
+      "label": "a71-opposite",
+      "target": "a71",
+      "lod": "near",
+      "pairs": {
+        "atlas": {
+          "baseRows": 4,
+          "candidateRows": 4,
+          "controlMatricesUnchanged": true,
+          "baseKinds": [
+            [
+              0,
+              "crown"
+            ],
+            [
+              0,
+              "trunk"
+            ],
+            [
+              1,
+              "crown"
+            ],
+            [
+              1,
+              "trunk"
+            ]
+          ],
+          "candidateKinds": [
+            [
+              0,
+              "crown"
+            ],
+            [
+              0,
+              "trunk"
+            ],
+            [
+              1,
+              "crown"
+            ],
+            [
+              1,
+              "trunk"
+            ]
+          ],
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 10834,
+          "shaBase": "d135254f20879625d29360ee207266f3771a86bc8b2679fcf7dd69af62239197",
+          "shaCandidate": "580d79e7e7f5dba4993c44741793fd9cb7b4ce29404cc7a14dac69a89ec448ef"
+        },
+        "sim": {
+          "baseRows": 4,
+          "candidateRows": 4,
+          "controlMatricesUnchanged": true,
+          "baseKinds": [
+            [
+              0,
+              "crown"
+            ],
+            [
+              0,
+              "trunk"
+            ],
+            [
+              1,
+              "crown"
+            ],
+            [
+              1,
+              "trunk"
+            ]
+          ],
+          "candidateKinds": [
+            [
+              0,
+              "crown"
+            ],
+            [
+              0,
+              "trunk"
+            ],
+            [
+              1,
+              "crown"
+            ],
+            [
+              1,
+              "trunk"
+            ]
+          ],
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 21317,
+          "shaBase": "04b63c84b998ba379cd3cfbb788fd5e5b3275676980c12baeaee1ad94015cb1e",
+          "shaCandidate": "4faf583218e797cc418e16568f2963fff18aab834964785d4aaba61370773101"
+        }
+      }
+    },
+    {
+      "label": "a71-aerial",
+      "target": "a71",
+      "lod": "far",
+      "pairs": {
+        "atlas": {
+          "baseRows": 2,
+          "candidateRows": 2,
+          "controlMatricesUnchanged": true,
+          "baseKinds": [
+            [
+              0,
+              "treeView"
+            ],
+            [
+              1,
+              "treeView"
+            ]
+          ],
+          "candidateKinds": [
+            [
+              0,
+              "treeView"
+            ],
+            [
+              1,
+              "treeView"
+            ]
+          ],
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 0,
+          "shaBase": "f3d6fe548a9ce19b7480d65c11adaa5c6bf865f983c8e5e09a4174bbb7b1488a",
+          "shaCandidate": "f3d6fe548a9ce19b7480d65c11adaa5c6bf865f983c8e5e09a4174bbb7b1488a"
+        },
+        "sim": {
+          "baseRows": 2,
+          "candidateRows": 2,
+          "controlMatricesUnchanged": true,
+          "baseKinds": [
+            [
+              0,
+              "treeView"
+            ],
+            [
+              1,
+              "treeView"
+            ]
+          ],
+          "candidateKinds": [
+            [
+              0,
+              "treeView"
+            ],
+            [
+              1,
+              "treeView"
+            ]
+          ],
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 0,
+          "shaBase": "381df33f76c72d58a7802aeaf2952862db032ced2a9578c36179f10bd0b422f5",
+          "shaCandidate": "381df33f76c72d58a7802aeaf2952862db032ced2a9578c36179f10bd0b422f5"
+        }
+      }
+    },
+    {
+      "label": "mestre-giner-a",
+      "target": "mestre",
+      "lod": "near",
+      "pairs": {
+        "atlas": {
+          "baseRows": 2,
+          "candidateRows": 0,
+          "controlMatricesUnchanged": true,
+          "baseKinds": [
+            [
+              0,
+              "crown"
+            ],
+            [
+              0,
+              "trunk"
+            ]
+          ],
+          "candidateKinds": [],
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 5374,
+          "shaBase": "2979c472e3edf2e5adf740e7ba1dcbc0675497b475650e274ae46ce34732b568",
+          "shaCandidate": "34f496bc7eb69196e3709298b0a902cd67d29543e56312d42f3ff1c40deac8e0"
+        },
+        "sim": {
+          "baseRows": 2,
+          "candidateRows": 0,
+          "controlMatricesUnchanged": true,
+          "baseKinds": [
+            [
+              0,
+              "crown"
+            ],
+            [
+              0,
+              "trunk"
+            ]
+          ],
+          "candidateKinds": [],
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 4830,
+          "shaBase": "ebd49886db133d78430c6a7a22ebb1ad00becd2e02d488573325ad02b9f0bbf6",
+          "shaCandidate": "09d8176ebcd0296cd926c4668cb204549b62e6171f762d4c83c93b4432b36158"
+        }
+      }
+    },
+    {
+      "label": "mestre-giner-b",
+      "target": "mestre",
+      "lod": "near",
+      "pairs": {
+        "atlas": {
+          "baseRows": 2,
+          "candidateRows": 0,
+          "controlMatricesUnchanged": true,
+          "baseKinds": [
+            [
+              0,
+              "crown"
+            ],
+            [
+              0,
+              "trunk"
+            ]
+          ],
+          "candidateKinds": [],
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 6136,
+          "shaBase": "1e929fc105480a3596a49cbe94992b8ded53221103cda7c2678519aa061328cd",
+          "shaCandidate": "65615e40f16b52904336a7bc9a2eee424d32f4feb3161203f406e46840c3376f"
+        },
+        "sim": {
+          "baseRows": 2,
+          "candidateRows": 0,
+          "controlMatricesUnchanged": true,
+          "baseKinds": [
+            [
+              0,
+              "crown"
+            ],
+            [
+              0,
+              "trunk"
+            ]
+          ],
+          "candidateKinds": [],
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 6136,
+          "shaBase": "c13fde05d3755e8708453852cbe9d072aae46cdef176874346887817a616d2a8",
+          "shaCandidate": "86a52d874d55180d3d0d66519c855b7748a262e45c6569801a35da8570a6dd60"
+        }
+      }
+    },
+    {
+      "label": "mestre-giner-far",
+      "target": "mestre",
+      "lod": "far",
+      "pairs": {
+        "atlas": {
+          "baseRows": 1,
+          "candidateRows": 0,
+          "controlMatricesUnchanged": true,
+          "baseKinds": [
+            [
+              0,
+              "treeView"
+            ]
+          ],
+          "candidateKinds": [],
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 14163,
+          "shaBase": "365bfc51cbbfdf3e669123862c3700c15032088343a6e35c42d8bb04d3dcfe0c",
+          "shaCandidate": "cbf54e4182874f05ff04da8af2aecd46dae49009fc4f3e1c96cab068037b67a2"
+        },
+        "sim": {
+          "baseRows": 1,
+          "candidateRows": 0,
+          "controlMatricesUnchanged": true,
+          "baseKinds": [
+            [
+              0,
+              "treeView"
+            ]
+          ],
+          "candidateKinds": [],
+          "size": [
+            800,
+            600
+          ],
+          "pixelDiff": 258,
+          "shaBase": "6ec30effa6582391f73e9539cb70dc2b5e50895a37ef910b6f54a1db219a5381",
+          "shaCandidate": "0050cad98d25b6a096623a6ef88f32447ebd59325235dd0e31da4d98e4cb0e1d"
+        }
+      }
+    }
+  ],
+  "failures": [],
+  "pending": [],
+  "passedPairs": 32,
+  "expectedPairs": 32
+}

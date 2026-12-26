@@ -1,0 +1,101 @@
+{
+  "archiveSha256": "3af7b4d137d42c03e87e4effb1bcdb5b79aeb1b5de150f5b7d88adb379eef70e",
+  "base": "8f3331a2c1fa3fd70c91f26eaa95915ad69834fd",
+  "baseTree": "01786aa10d8881393bc6c4cebaac174aba30a88f",
+  "date": "2026-12-25",
+  "patches": [
+    {
+      "bytes": 2758,
+      "gitApplyCheck": "PASS",
+      "path": "r1964-c/patches/s-c-cami-reial-two-palms-draft.patch",
+      "sha256": "c9a1017e084f988b6ba3a105aee925ff48b063f564f3b7cf1be0fd511201649f",
+      "status": "DRAFT: initial CPU only; navigation/Classic pending"
+    },
+    {
+      "bytes": 1750,
+      "gitApplyCheck": "PASS",
+      "path": "r1964-c/patches/s-c-tree155.patch",
+      "sha256": "e8edb6ee91c16cb56b3762c588d94d6d26331ae5f9b9b569d586bd86bfe31aa0",
+      "status": "pending visual verification"
+    },
+    {
+      "bytes": 2864,
+      "gitApplyCheck": "PASS",
+      "path": "r1964-c/patches/s-c-tree58-v2.patch",
+      "sha256": "970fd3e01907d1e64ce4c4d6ffecfc9f6ea3c6aa8226169a1b2f62667a94a3d4",
+      "status": "pending visual verification; rebuild atlas-packed.js with pinned esbuild recipe before integration"
+    },
+    {
+      "bytes": 32128,
+      "gitApplyCheck": "PASS",
+      "path": "recovered-qa/b-r1964-bundles/montcada3/main95.patch",
+      "sha256": "15bd7743998111eb00db00e2790bd490c3c96d75bec12de24e6bd938be3f1423",
+      "status": "pending visual verification"
+    },
+    {
+      "bytes": 24845,
+      "gitApplyCheck": "PASS",
+      "path": "recovered-qa/b-r1964-bundles/teruel2/main95.patch",
+      "sha256": "9419631e9321de24555814442af31cb317d7ea19f02dc6af3e282e71f50341c3",
+      "status": "pending visual verification"
+    },
+    {
+      "bytes": 26193,
+      "gitApplyCheck": "PASS",
+      "path": "recovered-qa/b-r1964-bundles/teruel4/main95.patch",
+      "sha256": "e5e5f38ec97a4adab2203fa7a82add0f24a477b149ebf01d4709894bba5c2760",
+      "status": "pending visual verification"
+    },
+    {
+      "bytes": 8617,
+      "gitApplyCheck": "PASS",
+      "path": "recovered-qa/puerto-c-libertad51-v95-prep/candidate.patch",
+      "sha256": "0a442543e020d38ab2820d1bc69ad1f39c744483f5c2f96bd1e2ffd627edbccf",
+      "status": "pending visual verification"
+    },
+    {
+      "bytes": 12584,
+      "gitApplyCheck": "PASS",
+      "path": "recovered-qa/puerto-c-mestre-giner3-5-v95-prep/candidate.patch",
+      "sha256": "9ce3dcb781b95a8aa05c3d2b1ea2a58de6df806690af542ae5ad2d7db009ff01",
+      "status": "pending visual verification"
+    },
+    {
+      "bytes": 8357,
+      "gitApplyCheck": "PASS",
+      "path": "recovered-qa/puerto-c-vives39-lower-v95-prep/candidate.patch",
+      "sha256": "5af9e63b2239d5258fed1f860b5bcda319ba06fb96c854d105d443fac2e1c3c8",
+      "status": "pending visual verification"
+    },
+    {
+      "bytes": 6174,
+      "gitApplyCheck": "PASS",
+      "path": "recovered-qa/puerto-c-vives42-finish-v95-prep/candidate.patch",
+      "sha256": "9bcf970db605551aeba1c67bb392e65b7e73ca9077d2339a081eea99e3cd2c1c",
+      "status": "pending visual verification"
+    },
+    {
+      "bytes": 408,
+      "gitApplyCheck": "PASS",
+      "path": "recovered-qa/puerto-r1964-recovery/ghost-palm-main95-recovered.patch",
+      "sha256": "30084aba488db8b0f8997976f5f763e945b553b373ac58bd9ebb33ee503d3408",
+      "status": "HOLD: recreated source, CPU not repeated"
+    },
+    {
+      "bytes": 1882,
+      "gitApplyCheck": "PASS",
+      "path": "recovered-qa/puerto-r1964-recovery/llorente152-main95-recovered.patch",
+      "sha256": "c7acf66de05d570beedb5fb28881b77519e8e29bfeed6444b2f58a2170ee27f9",
+      "status": "HOLD: regenerated overlay with new hash; Classic/visual verification pending"
+    },
+    {
+      "bytes": 489,
+      "gitApplyCheck": "PASS",
+      "path": "recovered-qa/puerto-r1964-recovery/nou82-main95-recovered.patch",
+      "sha256": "cc0e4837419bf5d83e2d4df2b4c7ca7cdb833c6d0e9fc53ec8177efc699c06cf",
+      "status": "HOLD: regenerated overlay with new hash; Classic/visual verification pending"
+    }
+  ],
+  "previousCheckpoint": "93f7d4a8c33db0eebdf36bfbd5d548777d66f1b0",
+  "purpose": "Additional independent pending changes; archive only, not a runtime release. Do not combine without testing."
+}

@@ -1,3 +1,4 @@
+import {dianaPatioTop,isDianaPatioPart} from './sagunto-sector21-diana-patios.js';
 import {Color} from '../assets/vendor/three.core.js';
 
 // These four pairs have a measured polygon intersection / union above 98%.
@@ -86,7 +87,11 @@ export function arrangeDecks(data,project,heightAt){
   if(omitted.has(b.id))continue;
   const ring=b.coordinates.map(project),holes=(b.holes||[]).map(r=>r.map(project));
   const bases=ring.map(([x,z])=>heightAt(x,z)).sort((a,b)=>a-b),gy=bases[bases.length>>1];
-  const h=Math.max(2.5,b.height||b.surfaceHeightEstimate||(b.levels?b.levels*3.03:8.5));
+  const stockHeight=Math.max(2.5,b.height||b.surfaceHeightEstimate||(b.levels?b.levels*3.03:8.5));
+  const diana=isDianaPatioPart(b.id)&&b.role==='caserio'&&b.parentId==='3562208YJ3936B'&&
+    !Object.values(data.frontages||{}).some(faces=>faces.some(face=>face.part===b.id))?
+    dianaPatioTop(b.id,'geo',[b.coordinates,...(b.holes||[])],stockHeight,b.levels,bases.at(-1),gy+stockHeight):null;
+  const h=diana===null?stockHeight:diana-gy;
   const part={b,ring,holes,gy,h,top:gy+h,area:Math.abs(area(ring)),role:b.role,levels:b.levels};
   records.set(b.id,part);
   if(!b.parentId||b.role!=='caserio')continue;

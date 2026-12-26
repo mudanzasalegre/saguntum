@@ -1,0 +1,1736 @@
+{
+  "base": "bb3da64b7ac633c2257e0897319def5f01f6e299",
+  "actual": {
+    "atlas-base": {
+      "ready": true,
+      "graphics": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 10
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 122,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 3
+          },
+          "patrimonio": "sin iniciar"
+        }
+      },
+      "poses": [
+        {
+          "label": "berenguer-A",
+          "ids": [],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              3353.5,
+              62.075,
+              -640.5
+            ],
+            "target": [
+              3354.646,
+              65.85,
+              -633.859
+            ],
+            "yaw": -2.9707112130603157,
+            "pitch": 0.5162390590043684,
+            "fov": 86,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": {
+            "tests": [
+              {
+                "u": 0.5,
+                "y": 63.3,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 ashlar",
+                "dist": 7.7827386814189685
+              },
+              {
+                "u": 0.5,
+                "y": 65.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 arcos-anexo \u00b7 rubble",
+                "dist": 8.71658967704459
+              },
+              {
+                "u": 0.5,
+                "y": 67.1,
+                "hit": false,
+                "mesh": null,
+                "dist": null
+              },
+              {
+                "u": 0.5,
+                "y": 69.5,
+                "hit": false,
+                "mesh": null,
+                "dist": null
+              },
+              {
+                "u": 0.05,
+                "y": 69.5,
+                "hit": false,
+                "mesh": null,
+                "dist": null
+              },
+              {
+                "u": 0.95,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 casa \u00b7 lime",
+                "dist": 7.3978938154437985
+              }
+            ],
+            "meshCount": 161,
+            "ready": true
+          },
+          "far": {
+            "nativeUnloaded": true,
+            "heritage": {
+              "requested": [],
+              "loaded": [],
+              "loading": true,
+              "failures": {},
+              "lastPreparation": {
+                "id": "berenguer",
+                "ms": 55468,
+                "level": "patrimonial",
+                "distanceM": 5,
+                "rangeM": 2,
+                "context": true
+              },
+              "theatreEra": "current",
+              "theatreTerrain": null,
+              "silhouettes": [
+                "plaza-mayor",
+                "theatre",
+                "berenguer",
+                "sangre",
+                "salvador",
+                "calvario",
+                "juderia",
+                "museo",
+                "ermita-sant-cristofol",
+                "begona",
+                "museo-industrial",
+                "grau-vell",
+                "trinquet-municipal",
+                "alqueria-aigua-fresca",
+                "economato",
+                "sanatorio",
+                "talleres",
+                "casino",
+                "gerencia",
+                "ayuntamiento",
+                "marjal-moros",
+                "glorieta"
+              ],
+              "lights": 0,
+              "warming": 1,
+              "worker": "sin iniciar",
+              "warmed": [
+                "calvario",
+                "ayuntamiento"
+              ],
+              "approach": null,
+              "visit": null,
+              "levels": {},
+              "contexts": [],
+              "landscapes": {}
+            }
+          },
+          "returned": {
+            "tests": [
+              {
+                "u": 0.5,
+                "y": 63.3,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 ashlar",
+                "dist": 7.7827386814189685
+              },
+              {
+                "u": 0.5,
+                "y": 65.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 arcos-anexo \u00b7 rubble",
+                "dist": 8.71658967704459
+              },
+              {
+                "u": 0.5,
+                "y": 67.1,
+                "hit": false,
+                "mesh": null,
+                "dist": null
+              },
+              {
+                "u": 0.5,
+                "y": 69.5,
+                "hit": false,
+                "mesh": null,
+                "dist": null
+              },
+              {
+                "u": 0.05,
+                "y": 69.5,
+                "hit": false,
+                "mesh": null,
+                "dist": null
+              },
+              {
+                "u": 0.95,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 casa \u00b7 lime",
+                "dist": 7.3978938154437985
+              }
+            ],
+            "meshCount": 161,
+            "ready": true
+          },
+          "errors": []
+        },
+        {
+          "label": "berenguer-B",
+          "ids": [],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              3350.1,
+              62.23000000000001,
+              -639.8
+            ],
+            "target": [
+              3354.646,
+              65.85,
+              -633.859
+            ],
+            "yaw": -2.4884399542265765,
+            "pitch": 0.45609342540817754,
+            "fov": 86,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": {
+            "tests": [
+              {
+                "u": 0.5,
+                "y": 63.3,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 ashlar",
+                "dist": 7.7827386814189685
+              },
+              {
+                "u": 0.5,
+                "y": 65.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 arcos-anexo \u00b7 rubble",
+                "dist": 8.71658967704459
+              },
+              {
+                "u": 0.5,
+                "y": 67.1,
+                "hit": false,
+                "mesh": null,
+                "dist": null
+              },
+              {
+                "u": 0.5,
+                "y": 69.5,
+                "hit": false,
+                "mesh": null,
+                "dist": null
+              },
+              {
+                "u": 0.05,
+                "y": 69.5,
+                "hit": false,
+                "mesh": null,
+                "dist": null
+              },
+              {
+                "u": 0.95,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 casa \u00b7 lime",
+                "dist": 7.3978938154437985
+              }
+            ],
+            "meshCount": 161,
+            "ready": true
+          },
+          "errors": []
+        },
+        {
+          "label": "berenguer-C",
+          "ids": [],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              3348,
+              83,
+              -645
+            ],
+            "target": [
+              3354.646,
+              65.85,
+              -633.859
+            ],
+            "yaw": -2.6037246066089295,
+            "pitch": -0.9231951063324343,
+            "fov": 52,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": {
+            "tests": [
+              {
+                "u": 0.5,
+                "y": 63.3,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 ashlar",
+                "dist": 7.7827386814189685
+              },
+              {
+                "u": 0.5,
+                "y": 65.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 arcos-anexo \u00b7 rubble",
+                "dist": 8.71658967704459
+              },
+              {
+                "u": 0.5,
+                "y": 67.1,
+                "hit": false,
+                "mesh": null,
+                "dist": null
+              },
+              {
+                "u": 0.5,
+                "y": 69.5,
+                "hit": false,
+                "mesh": null,
+                "dist": null
+              },
+              {
+                "u": 0.05,
+                "y": 69.5,
+                "hit": false,
+                "mesh": null,
+                "dist": null
+              },
+              {
+                "u": 0.95,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 casa \u00b7 lime",
+                "dist": 7.3978938154437985
+              }
+            ],
+            "meshCount": 161,
+            "ready": true
+          },
+          "errors": []
+        }
+      ],
+      "2dSha256": "d28491f3579e5e15ae3022c4db57a03b663023443516358fc42ae09842e2b2ba"
+    },
+    "atlas-candidate": {
+      "ready": true,
+      "graphics": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 10
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 1536,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 1
+          },
+          "patrimonio": "sin iniciar"
+        }
+      },
+      "poses": [
+        {
+          "label": "berenguer-A",
+          "ids": [],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              3353.5,
+              62.075,
+              -640.5
+            ],
+            "target": [
+              3354.646,
+              65.85,
+              -633.859
+            ],
+            "yaw": -2.9707112130603157,
+            "pitch": 0.5162390590043684,
+            "fov": 86,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": {
+            "tests": [
+              {
+                "u": 0.5,
+                "y": 63.3,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 lime",
+                "dist": 7.788704406120934
+              },
+              {
+                "u": 0.5,
+                "y": 65.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800280766817173
+              },
+              {
+                "u": 0.5,
+                "y": 67.1,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800283207819287
+              },
+              {
+                "u": 0.5,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800281445242157
+              },
+              {
+                "u": 0.05,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800282655267712
+              },
+              {
+                "u": 0.95,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 casa \u00b7 lime",
+                "dist": 7.3978938154437985
+              }
+            ],
+            "meshCount": 168,
+            "ready": true
+          },
+          "far": {
+            "nativeUnloaded": true,
+            "heritage": {
+              "requested": [],
+              "loaded": [],
+              "loading": true,
+              "failures": {},
+              "lastPreparation": {
+                "id": "berenguer",
+                "ms": 70158,
+                "level": "patrimonial",
+                "distanceM": 5,
+                "rangeM": 2,
+                "context": true
+              },
+              "theatreEra": "current",
+              "theatreTerrain": null,
+              "silhouettes": [
+                "plaza-mayor",
+                "theatre",
+                "berenguer",
+                "sangre",
+                "salvador",
+                "calvario",
+                "juderia",
+                "museo",
+                "ermita-sant-cristofol",
+                "begona",
+                "museo-industrial",
+                "grau-vell",
+                "trinquet-municipal",
+                "alqueria-aigua-fresca",
+                "economato",
+                "sanatorio",
+                "talleres",
+                "casino",
+                "gerencia",
+                "ayuntamiento",
+                "marjal-moros",
+                "glorieta"
+              ],
+              "lights": 0,
+              "warming": 2,
+              "worker": "sin iniciar",
+              "warmed": [
+                "ayuntamiento"
+              ],
+              "approach": null,
+              "visit": null,
+              "levels": {},
+              "contexts": [],
+              "landscapes": {}
+            }
+          },
+          "returned": {
+            "tests": [
+              {
+                "u": 0.5,
+                "y": 63.3,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 lime",
+                "dist": 7.788704406120934
+              },
+              {
+                "u": 0.5,
+                "y": 65.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800280766817173
+              },
+              {
+                "u": 0.5,
+                "y": 67.1,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800283207819287
+              },
+              {
+                "u": 0.5,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800281445242157
+              },
+              {
+                "u": 0.05,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800282655267712
+              },
+              {
+                "u": 0.95,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 casa \u00b7 lime",
+                "dist": 7.3978938154437985
+              }
+            ],
+            "meshCount": 168,
+            "ready": true
+          },
+          "errors": []
+        },
+        {
+          "label": "berenguer-B",
+          "ids": [],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              3350.1,
+              62.23000000000001,
+              -639.8
+            ],
+            "target": [
+              3354.646,
+              65.85,
+              -633.859
+            ],
+            "yaw": -2.4884399542265765,
+            "pitch": 0.45609342540817754,
+            "fov": 86,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": {
+            "tests": [
+              {
+                "u": 0.5,
+                "y": 63.3,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 lime",
+                "dist": 7.788704406120934
+              },
+              {
+                "u": 0.5,
+                "y": 65.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800280766817173
+              },
+              {
+                "u": 0.5,
+                "y": 67.1,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800283207819287
+              },
+              {
+                "u": 0.5,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800281445242157
+              },
+              {
+                "u": 0.05,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800282655267712
+              },
+              {
+                "u": 0.95,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 casa \u00b7 lime",
+                "dist": 7.3978938154437985
+              }
+            ],
+            "meshCount": 168,
+            "ready": true
+          },
+          "errors": []
+        },
+        {
+          "label": "berenguer-C",
+          "ids": [],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              3348,
+              83,
+              -645
+            ],
+            "target": [
+              3354.646,
+              65.85,
+              -633.859
+            ],
+            "yaw": -2.6037246066089295,
+            "pitch": -0.9231951063324343,
+            "fov": 52,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": {
+            "tests": [
+              {
+                "u": 0.5,
+                "y": 63.3,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 lime",
+                "dist": 7.788704406120934
+              },
+              {
+                "u": 0.5,
+                "y": 65.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800280766817173
+              },
+              {
+                "u": 0.5,
+                "y": 67.1,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800283207819287
+              },
+              {
+                "u": 0.5,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800281445242157
+              },
+              {
+                "u": 0.05,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800282655267712
+              },
+              {
+                "u": 0.95,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 casa \u00b7 lime",
+                "dist": 7.3978938154437985
+              }
+            ],
+            "meshCount": 168,
+            "ready": true
+          },
+          "errors": []
+        }
+      ],
+      "2dSha256": "d28491f3579e5e15ae3022c4db57a03b663023443516358fc42ae09842e2b2ba"
+    },
+    "sim-base": {
+      "ready": true,
+      "graphics": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 10
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 266,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 3
+          },
+          "patrimonio": "sin iniciar"
+        }
+      },
+      "poses": [
+        {
+          "label": "berenguer-A",
+          "ids": [],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              3353.5,
+              62.075,
+              -640.5
+            ],
+            "target": [
+              3354.646,
+              65.85,
+              -633.859
+            ],
+            "yaw": -2.9707112130603157,
+            "pitch": 0.5162390590043684,
+            "fov": 86,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": {
+            "tests": [
+              {
+                "u": 0.5,
+                "y": 63.3,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 ashlar",
+                "dist": 7.7827386814189685
+              },
+              {
+                "u": 0.5,
+                "y": 65.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 arcos-anexo \u00b7 rubble",
+                "dist": 8.71658967704459
+              },
+              {
+                "u": 0.5,
+                "y": 67.1,
+                "hit": false,
+                "mesh": null,
+                "dist": null
+              },
+              {
+                "u": 0.5,
+                "y": 69.5,
+                "hit": false,
+                "mesh": null,
+                "dist": null
+              },
+              {
+                "u": 0.05,
+                "y": 69.5,
+                "hit": false,
+                "mesh": null,
+                "dist": null
+              },
+              {
+                "u": 0.95,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 casa \u00b7 lime",
+                "dist": 7.3978938154437985
+              }
+            ],
+            "meshCount": 161,
+            "ready": true
+          },
+          "far": {
+            "nativeUnloaded": true,
+            "heritage": {
+              "requested": [],
+              "loaded": [],
+              "loading": false,
+              "failures": {},
+              "lastPreparation": {
+                "id": "berenguer",
+                "ms": 54102,
+                "level": "patrimonial",
+                "distanceM": 5,
+                "rangeM": 2,
+                "context": true
+              },
+              "theatreEra": "current",
+              "theatreTerrain": null,
+              "silhouettes": [
+                "plaza-mayor",
+                "theatre",
+                "berenguer",
+                "sangre",
+                "salvador",
+                "calvario",
+                "juderia",
+                "museo",
+                "ermita-sant-cristofol",
+                "begona",
+                "museo-industrial",
+                "grau-vell",
+                "trinquet-municipal",
+                "alqueria-aigua-fresca",
+                "economato",
+                "sanatorio",
+                "talleres",
+                "casino",
+                "gerencia",
+                "ayuntamiento",
+                "marjal-moros",
+                "glorieta"
+              ],
+              "lights": 0,
+              "warming": 2,
+              "worker": "sin iniciar",
+              "warmed": [
+                "berenguer"
+              ],
+              "approach": null,
+              "visit": null,
+              "levels": {},
+              "contexts": [],
+              "landscapes": {}
+            }
+          },
+          "returned": {
+            "tests": [
+              {
+                "u": 0.5,
+                "y": 63.3,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 ashlar",
+                "dist": 7.7827386814189685
+              },
+              {
+                "u": 0.5,
+                "y": 65.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 arcos-anexo \u00b7 rubble",
+                "dist": 8.71658967704459
+              },
+              {
+                "u": 0.5,
+                "y": 67.1,
+                "hit": false,
+                "mesh": null,
+                "dist": null
+              },
+              {
+                "u": 0.5,
+                "y": 69.5,
+                "hit": false,
+                "mesh": null,
+                "dist": null
+              },
+              {
+                "u": 0.05,
+                "y": 69.5,
+                "hit": false,
+                "mesh": null,
+                "dist": null
+              },
+              {
+                "u": 0.95,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 casa \u00b7 lime",
+                "dist": 7.3978938154437985
+              }
+            ],
+            "meshCount": 161,
+            "ready": true
+          },
+          "errors": []
+        },
+        {
+          "label": "berenguer-B",
+          "ids": [],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              3350.1,
+              62.23000000000001,
+              -639.8
+            ],
+            "target": [
+              3354.646,
+              65.85,
+              -633.859
+            ],
+            "yaw": -2.4884399542265765,
+            "pitch": 0.45609342540817754,
+            "fov": 86,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": {
+            "tests": [
+              {
+                "u": 0.5,
+                "y": 63.3,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 ashlar",
+                "dist": 7.7827386814189685
+              },
+              {
+                "u": 0.5,
+                "y": 65.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 arcos-anexo \u00b7 rubble",
+                "dist": 8.71658967704459
+              },
+              {
+                "u": 0.5,
+                "y": 67.1,
+                "hit": false,
+                "mesh": null,
+                "dist": null
+              },
+              {
+                "u": 0.5,
+                "y": 69.5,
+                "hit": false,
+                "mesh": null,
+                "dist": null
+              },
+              {
+                "u": 0.05,
+                "y": 69.5,
+                "hit": false,
+                "mesh": null,
+                "dist": null
+              },
+              {
+                "u": 0.95,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 casa \u00b7 lime",
+                "dist": 7.3978938154437985
+              }
+            ],
+            "meshCount": 161,
+            "ready": true
+          },
+          "errors": []
+        },
+        {
+          "label": "berenguer-C",
+          "ids": [],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              3348,
+              83,
+              -645
+            ],
+            "target": [
+              3354.646,
+              65.85,
+              -633.859
+            ],
+            "yaw": -2.6037246066089295,
+            "pitch": -0.9231951063324343,
+            "fov": 52,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": {
+            "tests": [
+              {
+                "u": 0.5,
+                "y": 63.3,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 ashlar",
+                "dist": 7.7827386814189685
+              },
+              {
+                "u": 0.5,
+                "y": 65.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 arcos-anexo \u00b7 rubble",
+                "dist": 8.71658967704459
+              },
+              {
+                "u": 0.5,
+                "y": 67.1,
+                "hit": false,
+                "mesh": null,
+                "dist": null
+              },
+              {
+                "u": 0.5,
+                "y": 69.5,
+                "hit": false,
+                "mesh": null,
+                "dist": null
+              },
+              {
+                "u": 0.05,
+                "y": 69.5,
+                "hit": false,
+                "mesh": null,
+                "dist": null
+              },
+              {
+                "u": 0.95,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 casa \u00b7 lime",
+                "dist": 7.3978938154437985
+              }
+            ],
+            "meshCount": 161,
+            "ready": true
+          },
+          "errors": []
+        }
+      ],
+      "2dSha256": "8aa11ba0ffb10f83204522690962ae3385890f68faa62c669b368a17539456c1"
+    },
+    "sim-candidate": {
+      "ready": true,
+      "graphics": {
+        "requested": "webgl2",
+        "active": "webgl2",
+        "backend": "WebGL 2",
+        "three": "180",
+        "secure": true,
+        "webgpuExposed": false,
+        "fallbackReason": null,
+        "webgpuParity": [
+          {
+            "key": "terrain-orthophoto",
+            "verified": true
+          },
+          {
+            "key": "building-pbr",
+            "verified": true
+          },
+          {
+            "key": "street-pbr",
+            "verified": true
+          },
+          {
+            "key": "heritage-originals",
+            "verified": true
+          },
+          {
+            "key": "heritage-masks-sections",
+            "verified": true
+          },
+          {
+            "key": "water-planar-reflection",
+            "verified": true
+          },
+          {
+            "key": "coastal-foam",
+            "verified": true
+          },
+          {
+            "key": "sky-probe",
+            "verified": true
+          },
+          {
+            "key": "vegetation-instances",
+            "verified": true
+          },
+          {
+            "key": "contact-occlusion",
+            "verified": true
+          },
+          {
+            "key": "lighting-night",
+            "verified": true
+          },
+          {
+            "key": "resource-lifecycle",
+            "verified": false
+          },
+          {
+            "key": "distance-atmosphere",
+            "verified": true
+          },
+          {
+            "key": "mobile-native",
+            "verified": false
+          }
+        ],
+        "streamPrograms": {
+          "limit": 24,
+          "reused": 10
+        },
+        "limits": {
+          "maxTextureDimension2D": 16384,
+          "maxSamples": 4
+        },
+        "ultra": true,
+        "initial": 2,
+        "autoLimit": 2,
+        "initMs": 640,
+        "profile": "Media",
+        "shadowSize": 1536,
+        "contact": false,
+        "contactStats": {
+          "active": false,
+          "samples": 0,
+          "estimatedTargetBytes": 0,
+          "failed": false
+        },
+        "gpu": {
+          "available": false,
+          "scope": "render (including reflections/postprocess)",
+          "samples": 0,
+          "lastMs": null,
+          "p50Ms": null,
+          "p95Ms": null,
+          "discarded": 0
+        },
+        "viewport": [
+          800,
+          600
+        ],
+        "workers": {
+          "edificios": {
+            "active": true,
+            "pending": 3
+          },
+          "patrimonio": "sin iniciar"
+        }
+      },
+      "poses": [
+        {
+          "label": "berenguer-A",
+          "ids": [],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              3353.5,
+              62.075,
+              -640.5
+            ],
+            "target": [
+              3354.646,
+              65.85,
+              -633.859
+            ],
+            "yaw": -2.9707112130603157,
+            "pitch": 0.5162390590043684,
+            "fov": 86,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": {
+            "tests": [
+              {
+                "u": 0.5,
+                "y": 63.3,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 lime",
+                "dist": 7.788704406120934
+              },
+              {
+                "u": 0.5,
+                "y": 65.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800280766817173
+              },
+              {
+                "u": 0.5,
+                "y": 67.1,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800283207819287
+              },
+              {
+                "u": 0.5,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800281445242157
+              },
+              {
+                "u": 0.05,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800282655267712
+              },
+              {
+                "u": 0.95,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 casa \u00b7 lime",
+                "dist": 7.3978938154437985
+              }
+            ],
+            "meshCount": 168,
+            "ready": true
+          },
+          "far": {
+            "nativeUnloaded": true,
+            "heritage": {
+              "requested": [],
+              "loaded": [],
+              "loading": false,
+              "failures": {},
+              "lastPreparation": {
+                "id": "berenguer",
+                "ms": 45006,
+                "level": "patrimonial",
+                "distanceM": 5,
+                "rangeM": 2,
+                "context": true
+              },
+              "theatreEra": "current",
+              "theatreTerrain": null,
+              "silhouettes": [
+                "plaza-mayor",
+                "theatre",
+                "berenguer",
+                "sangre",
+                "salvador",
+                "calvario",
+                "juderia",
+                "museo",
+                "ermita-sant-cristofol",
+                "begona",
+                "museo-industrial",
+                "grau-vell",
+                "trinquet-municipal",
+                "alqueria-aigua-fresca",
+                "economato",
+                "sanatorio",
+                "talleres",
+                "casino",
+                "gerencia",
+                "ayuntamiento",
+                "marjal-moros",
+                "glorieta"
+              ],
+              "lights": 0,
+              "warming": 2,
+              "worker": "sin iniciar",
+              "warmed": [
+                "museo",
+                "juderia"
+              ],
+              "approach": null,
+              "visit": null,
+              "levels": {},
+              "contexts": [],
+              "landscapes": {}
+            }
+          },
+          "returned": {
+            "tests": [
+              {
+                "u": 0.5,
+                "y": 63.3,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 lime",
+                "dist": 7.788704406120934
+              },
+              {
+                "u": 0.5,
+                "y": 65.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800280766817173
+              },
+              {
+                "u": 0.5,
+                "y": 67.1,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800283207819287
+              },
+              {
+                "u": 0.5,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800281445242157
+              },
+              {
+                "u": 0.05,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800282655267712
+              },
+              {
+                "u": 0.95,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 casa \u00b7 lime",
+                "dist": 7.3978938154437985
+              }
+            ],
+            "meshCount": 168,
+            "ready": true
+          },
+          "errors": []
+        },
+        {
+          "label": "berenguer-B",
+          "ids": [],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              3350.1,
+              62.23000000000001,
+              -639.8
+            ],
+            "target": [
+              3354.646,
+              65.85,
+              -633.859
+            ],
+            "yaw": -2.4884399542265765,
+            "pitch": 0.45609342540817754,
+            "fov": 86,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": {
+            "tests": [
+              {
+                "u": 0.5,
+                "y": 63.3,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 lime",
+                "dist": 7.788704406120934
+              },
+              {
+                "u": 0.5,
+                "y": 65.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800280766817173
+              },
+              {
+                "u": 0.5,
+                "y": 67.1,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800283207819287
+              },
+              {
+                "u": 0.5,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800281445242157
+              },
+              {
+                "u": 0.05,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800282655267712
+              },
+              {
+                "u": 0.95,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 casa \u00b7 lime",
+                "dist": 7.3978938154437985
+              }
+            ],
+            "meshCount": 168,
+            "ready": true
+          },
+          "errors": []
+        },
+        {
+          "label": "berenguer-C",
+          "ids": [],
+          "camera": {
+            "mode": "fly",
+            "eye": [
+              3348,
+              83,
+              -645
+            ],
+            "target": [
+              3354.646,
+              65.85,
+              -633.859
+            ],
+            "yaw": -2.6037246066089295,
+            "pitch": -0.9231951063324343,
+            "fov": 52,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "active": {
+            "tests": [
+              {
+                "u": 0.5,
+                "y": 63.3,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 lime",
+                "dist": 7.788704406120934
+              },
+              {
+                "u": 0.5,
+                "y": 65.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800280766817173
+              },
+              {
+                "u": 0.5,
+                "y": 67.1,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800283207819287
+              },
+              {
+                "u": 0.5,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800281445242157
+              },
+              {
+                "u": 0.05,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 anexo \u00b7 rubble",
+                "dist": 7.800282655267712
+              },
+              {
+                "u": 0.95,
+                "y": 69.5,
+                "hit": true,
+                "mesh": "Berenguer \u00b7 casa \u00b7 lime",
+                "dist": 7.3978938154437985
+              }
+            ],
+            "meshCount": 168,
+            "ready": true
+          },
+          "errors": []
+        }
+      ],
+      "2dSha256": "8aa11ba0ffb10f83204522690962ae3385890f68faa62c669b368a17539456c1"
+    }
+  },
+  "limits": "WebGL2 de software; altura interpretativa. Se comprueba descarga nativa y recuperaci\u00f3n; no se a\u00f1ade ni certifica una silueta lejana distinta."
+}

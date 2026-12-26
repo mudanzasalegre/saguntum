@@ -44,6 +44,24 @@ export function usesAbrilSett(f){
     f.points?.length===abrilSettPoints.length&&
     f.points.every(([x,z],i)=>x===abrilSettPoints[i][0]&&z===abrilSettPoints[i][1]);
 }
+// Keep the short return into Hospital unchanged: August 2022
+// street-level evidence resolves only the two straighter Abril links.
+const abrilHospitalPoints=[[3295.2,-794.7],[3287.6,-796.2],[3263.3,-800],[3259.8,-794.9]];
+function usesAbrilHospitalSett(f){
+  return f?.id==='163568660:2'&&f.osm===163568660&&f.kind==='living_street'&&f.width===4&&
+    f.surface==null&&!f.offset&&!f.deck&&!f.bridge&&!f.tunnel&&
+    f.points?.length===abrilHospitalPoints.length&&
+    f.points.every(([x,z],i)=>x===abrilHospitalPoints[i][0]&&z===abrilHospitalPoints[i][1]);
+}
+// Keep the Terol side of the existing crosswalk unchanged. The two
+// directions from Banys No. 2 resolve the setts north from Abril.
+const banysSettPoints=[[3297.7,-827.2],[3298,-824],[3295.2,-794.7]];
+function usesBanysSett(f){
+  return f?.id==='163568651:0'&&f.osm===163568651&&f.kind==='residential'&&f.width===5.5&&
+    f.surface==null&&!f.offset&&!f.deck&&!f.bridge&&!f.tunnel&&
+    f.points?.length===banysSettPoints.length&&
+    f.points.every(([x,z],i)=>x===banysSettPoints[i][0]&&z===banysSettPoints[i][1]);
+}
 function profile(f){
   if(f.kind==='rail')return [5,2];
   if(f.kind==='riverbed')return [7,0];
@@ -197,15 +215,106 @@ export function isTheatreInteriorReference(road){
    road.points?.length>=2&&road.points.every(([x,z])=>Math.hypot(x-caveaStreetOrigin.x,z-caveaStreetOrigin.z)<36);
 }
 
+// Only the audited Llorente/Dolors crossroads. The automatically extended
+// Llorente sidewalk ribbons cross existing Dolors asphalt here. Cut only
+// those four derived strips; keep the road, parcel verges and routing data.
+const llorenteDolorsJunction={
+  '157373153:10':[[8147.1,1085.9],[8249.7,1150.8],[8251.1,1151.6]],
+  '157373153:11':[[8251.1,1151.6],[8344.3,1210.2]],
+  '157375211:3':[[8229,1185.5],[8251.1,1151.6]],
+  '157375211:4':[[8251.1,1151.6],[8270.8,1121.2]],
+};
+function llorenteAsphaltMasks(roads){
+  for(const [id,points] of Object.entries(llorenteDolorsJunction)){
+    const rows=roads.filter(f=>f.id===id);
+    if(rows.length!==1)return null;
+    const f=rows[0],alongLlorente=id.startsWith('157373153:');
+    if(f.osm!==Number(id.split(':')[0])||f.kind!=='residential'||f.width!==5.5||
+      f.bridge||f.deck||f.offset||f.tunnel||
+      (alongLlorente?f.sidewalk!=='both':!f.car||f.sidewalk)||
+      f.points?.length!==points.length||!f.points.every(([x,z],i)=>x===points[i][0]&&z===points[i][1]))return null;
+  }
+  return ['157375211:3','157375211:4'].map(id=>{
+    const [a,b]=llorenteDolorsJunction[id],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz),nx=-dz/len,nz=dx/len;
+    // The full ribbons use the same end normals; keep only the endpoint
+    // rectangle at the shared corner. The six-metre limit is outside the cut.
+    const [p,q]=id.endsWith(':3')?[[b[0]-dx*6/len,b[1]-dz*6/len],b]:[a,[a[0]+dx*6/len,a[1]+dz*6/len]];
+    const s=(v,m)=>[v[0]+nx*m,v[1]+nz*m];
+    return [s(p,-2.75),s(q,-2.75),s(q,2.75),s(p,2.75)];
+  });
+}
+function clipLlorenteSidewalk(start,masks,pos,uv,profiles,idx){
+  const original=idx.splice(start);
+  const point=i=>({i,x:pos[i*3],y:pos[i*3+1],z:pos[i*3+2],u:uv[i*2],v:uv[i*2+1]});
+  const cross=(a,b,p)=>(b[0]-a[0])*(p.z-a[1])-(b[1]-a[1])*(p.x-a[0]);
+  const mix=(p,q,t)=>{
+    if(t<1e-10)return p;if(t>1-1e-10)return q;
+    const v={i:null};for(const k of ['x','y','z','u','v'])v[k]=p[k]+(q[k]-p[k])*t;
+    return v;
+  };
+  const area=(a,b,c)=>{
+    const x=b.x-a.x,y=b.y-a.y,z=b.z-a.z,X=c.x-a.x,Y=c.y-a.y,Z=c.z-a.z;
+    return Math.hypot(y*Z-z*Y,z*X-x*Z,x*Y-y*X);
+  };
+  const extent=11;
+  for(let i=0;i<original.length;i+=3){
+    const src=original.slice(i,i+3),triangle=src.map(point);
+    if(triangle.every(p=>p.x<8251.1-extent)||triangle.every(p=>p.x>8251.1+extent)||
+       triangle.every(p=>p.z<1151.6-extent)||triangle.every(p=>p.z>1151.6+extent)){
+      idx.push(...src);continue;
+    }
+    let remaining=[triangle];
+    for(const clip of masks){
+      const kept=[];
+      for(const polygon of remaining){
+        let inside=polygon;
+        const outside=[];
+        for(let e=0;e<clip.length&&inside.length>=3;e++){
+          const a=clip[e],b=clip[(e+1)%clip.length],left=[],right=[];
+          for(let k=0;k<inside.length;k++){
+            const p=inside[k],q=inside[(k+1)%inside.length],d=cross(a,b,p),f=cross(a,b,q);
+            (d>=0?left:right).push(p);
+            if((d>=0)!==(f>=0)){const cut=mix(p,q,d/(d-f));left.push(cut);right.push(cut);}
+          }
+          if(right.length>=3)outside.push(right);
+          inside=left;
+        }
+        let removedArea=0;
+        for(let k=1;k+1<inside.length;k++){
+          const [a,b,c]=[inside[0],inside[k],inside[k+1]];
+          removedArea+=area(a,b,c);
+        }
+        if(removedArea>1e-8)kept.push(...outside);
+        else kept.push(polygon);
+      }
+      remaining=kept;
+    }
+    if(remaining.length===1&&remaining[0]===triangle){idx.push(...src);continue;}
+    const emit=p=>{
+      if(p.i!==null)return p.i;
+      p.i=pos.length/3;pos.push(p.x,p.y,p.z);uv.push(p.u,p.v);
+      profiles.push(...profiles.slice(src[0]*4,src[0]*4+4));return p.i;
+    };
+    for(const polygon of remaining)for(let k=1;k+1<polygon.length;k++){
+      const a=polygon[0],b=polygon[k],c=polygon[k+1];
+      if(area(a,b,c)<1e-8)continue;
+      idx.push(emit(a),emit(b),emit(c));
+    }
+  }
+}
+
 export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigolaTriangles=null,castellPaving=null,pathContact=null,westGravel=null,estanyReserve=null){
   const rigola=rigolaTriangles?createTheatreRigola(project):null;
   const pos=[],uv=[],profiles=[],idx=[],castellIndices=new Set();
+  const llorenteMasks=llorenteAsphaltMasks(data.roads);
   const castellAxes=castellPaving?castellPavingAxes(project):null;
   const easternPathAnchor=project(...EAST_CONTEXT_PATH_ANCHOR),santJordiMasks=santJordiRimPathMasks(project);
   function ribbon(f){
     const points=f.points;if(!points||points.length<2)return;
     const sanFernandoReserve=westGravel&&isSanFernandoLowerReserve(f);
     const line=[],westRows=westGravel&&(f.osm===180732348||sanFernandoReserve)?new Set():null,width=f.width||4,[slot,style]=profile(f),sidewalk=Boolean(f.offset);
+    const abrilHospital=usesAbrilHospitalSett(f),banysSett=usesBanysSett(f);
+    let abrilLastSettRow=-1,banysCrossingRow=Infinity;
     for(let i=0;i+1<points.length;i++){
       const [x,z]=points[i],dx=points[i+1][0]-x,dz=points[i+1][1]-z;
       if(Math.abs(dx)+Math.abs(dz)<.01)continue;
@@ -228,6 +337,8 @@ export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigola
         if(westDuplicate)westRows.add(line.length);
         line.push([x+dx*j/n,z+dz*j/n,f.deck?T.MathUtils.lerp(f.deck[i],f.deck[i+1],j/n):null]);
       }
+      if(abrilHospital&&i===1)abrilLastSettRow=line.length;
+      if(banysSett&&i===0)banysCrossingRow=line.length+1;
     }
     line.push([...points.at(-1),f.deck?.at(-1)]);if(line.length<2)return;
     let length=0;
@@ -251,7 +362,10 @@ export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigola
         const offset=(f.offset||0)+sign*lateral,vx=x+nx/safe*offset,vz=z+nz/safe*offset;
         const rise=profilePoint?profilePoint[1]:sidewalk?.32:.20;
         pos.push(vx,(deck??heightAt(vx,vz))+rise,vz);
-        uv.push(lateral,length);profiles.push(slot,metres[slot],width/2,style);
+        // Both existing triangles of a quad use the later row for flat
+        // shading. Keep the Abril bend and the Banys crosswalk buffer.
+        const finish=i<=abrilLastSettRow||i>banysCrossingRow?4:slot;
+        uv.push(lateral,length);profiles.push(finish,metres[finish],width/2,style);
       }
       if(rigola&&i&&columns===2&&!sidewalk&&f.id==='163560117:3'){
         const s=first+(i-1)*columns,t=s+columns,at=k=>pos.slice(k*3,k*3+3);
@@ -352,8 +466,12 @@ export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigola
         });
       }
     }
-    for(const [tag,sign] of [['left',-1],['right',1]])if(road.sidewalk===tag||road.sidewalk==='both')
+    for(const [tag,sign] of [['left',-1],['right',1]])if(road.sidewalk===tag||road.sidewalk==='both'){
+      const sidewalkStart=idx.length;
       ribbon({...road,kind:'footway',width:1.2,offset:sign*(road.width/2+.6)});
+      if(llorenteMasks&&(road.id==='157373153:10'||road.id==='157373153:11'))
+        clipLlorenteSidewalk(sidewalkStart,llorenteMasks,pos,uv,profiles,idx);
+    }
   }
   for(const rail of data.rail||[])ribbon({...rail,kind:'rail',width:3.1});
   appendStreetFronts(fronts,heightAt,pos,uv,profiles,idx);

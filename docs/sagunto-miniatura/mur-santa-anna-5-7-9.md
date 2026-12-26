@@ -1,0 +1,21 @@
+# Mur de Santa Anna: tres frentes consecutivos
+Sector 21 · Sagunt, núcleo histórico. Cambio de recopilación, no publicación del Site. Base: `7be6061a5a8cff34d094a8cc2ea6332720a559ef`.
+
+## Evidencia y límites
+Las fichas del PEP, la fotografía de fachada del Catastro y una panorámica de septiembre de 2017 permiten contrastar las composiciones, no determinar con precisión métrica cada vano ni certificar los acabados de 2026.
+
+- Nº 5, RC3258910YJ3935G, P1 e7: [PEP III, p. 65](https://aytosagunto.es/media/vdtfmsam/04-95pl_tomoiii_opt.pdf#page=65), [Catastro](https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=3258910YJ3935G), [panorámica, giro norte](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=39.6790444,-0.281651&heading=76&pitch=7&fov=90). Tres huecos inferiores y dos superiores; se elimina el tercero superior y el balcón saliente ficticios. El resto de los huecos conserva el modelo previo; la carpintería y el acabado exactos no quedan certificados.
+- Nº 7, RC3258909YJ3935G, P2 e7: [PEP III, p. 64](https://aytosagunto.es/media/vdtfmsam/04-95pl_tomoiii_opt.pdf#page=64), [Catastro](https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=3258909YJ3935G), [panorámica histórica](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=39.6790444,-0.281651&heading=150&pitch=7&fov=90). El cuerpo bajo presenta un único portón cerrado de lamas y franja alta, no dos plantas de ventanas con balcones. Revoco claro y dimensiones interpretativas. No se convierte en acceso ni se modifica el P1 contiguo.
+- Nº 9, RC3258908YJ3935G, P2 e3: [PEP III, p. 63](https://aytosagunto.es/media/vdtfmsam/04-95pl_tomoiii_opt.pdf#page=63), [Catastro](https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=3258908YJ3935G), misma panorámica. Se recupera un hueco inferior y otro superior en la vuelta estrecha, omitidos por el umbral genérico de 1,85 m. Anchuras interpretativas. No se atribuye al edificio vecino ni se inventa una nueva entrada.
+
+Se contrastaron huellas y cubiertas de los números 7 y 9 con ICV 2025; no se modifican alturas, tejados, colisión, navegación ni aceras. Las referencias fotográficas no se redistribuyen y no se suman metros ya inventariados.
+
+## Implementación y comprobación
+Guardas de identificador, anillos, eje, clases, altura, niveles y perfil de cubierta. La primera variante ocultaba sin querer el cuerpo P2 del detalle Fine al marcar su único frente como no candidato; el planificador de fachadas descarta filas sin `outerEdges` verdaderos. La variante final recupera exactamente la pertenencia al grupo y mantiene `edgeKinds='ss'` para no generar accesorios ficticios.
+
+Pruebas CPU: 428 grupos y 432 planes de detalle iguales a la base; el P2 se selecciona en 120/120 planes de alcance menor de 125 m frente a cero en la variante rechazada. 108 pruebas Near mantienen la salida de accesorios corregida, sin añadir adornos al garaje. Los otros 3.316 registros Street y 14 Fine del conjunto de control de Sagunt permanecen idénticos; las comprobaciones del Puerto y panorámica también. Modelo base de geometría Fine 140/106/52 triángulos; candidato 126/178/84 para 5/7/9 respectivamente. Conserva los demás cuerpos y los cambios de Gómez Ferrer 73 presentes en la rama.
+
+La comprobación visual local real se efectúa en Atlas progresivo y Simulador con dos cámaras independientes por frente. El modelo lejano, la vuelta al detalle y el plano 2D se contrastan por separado. WebGL de software; no implica validación en iPhone físico ni WebGPU.
+
+
+Resultado: 12 encuadres de referencia y 12 de candidato listos, sin errores JavaScript ni de shader. En cada ángulo se comprueba presencia del ID, descarga del detalle al subir 145 m y recarga al regresar. La zona de fachada objetivo permanece idéntica en la vuelta; tres capturas muestran diferencias transitorias sólo fuera del frente objetivo (fondo izquierdo x0–162 y un borde lejano x219–229). Los cuatro planos 2D (dos modos, dos versiones) coinciden byte a byte. Véanse [comparativa real de ambos visores](mur-santa-anna-5-7-9-visores.webp) y [recibo de diferencias](mur-santa-anna-5-7-9-qa.json).

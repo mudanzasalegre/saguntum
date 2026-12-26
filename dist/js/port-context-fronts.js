@@ -227,19 +227,21 @@ export function footprintTest(rows,inside){
  return (x,z)=>cells.get(key(cell(x),cell(z)))?.some(r=>inside(x,z,r.outer)&&!r.holes.some(h=>inside(x,z,h)))||false;
 }
 
-export function portFronts({contextData,footprintRows,insideBuilding,project,ground,signedArea,flat,batches,qa}){
+export function portFronts({contextData,footprintRows,insideBuilding,project,ground,signedArea,flat,batches,qa,surveyedFacade,roofOverride}){
  const fabric=panels(),streets=streetEdges(contextData,project),parcels=[],entries=new Map();
  const details=qa.streetDetails={doors:[],shops:0,garages:0,awnings:0,balconies:0};
  for(let index=0;index<(contextData.buildings?.length||0);index++){
   const row=contextData.buildings[index],{outer,holes}=footprintRows[index],n=outer.length;
   const centroid=outer.reduce((p,v)=>({x:p.x+v.x/n,z:p.z+v.z/n}),{x:0,z:0});
   const floor=ground(centroid.x,centroid.z),h=row.displayHeightM||9;
-  const roofY=Math.max(floor+h,...outer.map(p=>ground(p.x,p.z)+.8));
+  const stockTop=Math.max(floor+h,...outer.map(p=>ground(p.x,p.z)+.8));
+  const measured=roofOverride?.(row,contextData.buildings,outer,floor,stockTop);
+  const roofY=measured??stockTop;
   const palette=seedOf(row.parentId||row.id),isBrick=h>8.5&&palette%7<3;
   const facade=isBrick?brick[palette%brick.length]:palette%4===0&&row.facadeColor?row.facadeColor:render[palette%render.length];
   const levels=Math.max(1,Math.round(h/3.1)),registered=Number(row.levels)||levels;
   const floors=Math.min(12,Math.max(1,Math.floor(h/2.52)),Math.max(1,Math.abs(registered-levels)<=1?registered:levels));
-  const parcel={row,edges:[],roofY,floor,floors,h,n,holes,palette};
+  const parcel={row,edges:[],roofY,floor,floors,h:measured!=null?roofY-floor:h,n,holes,palette,surveyed:0,windows:0};
   parcels.push(parcel);
   flat('residential-roof',outer,holes,roofY,row.roofColor||'#ac9c88');
   for(const ring of [outer,...holes]){
@@ -249,6 +251,8 @@ export function portFronts({contextData,footprintRows,insideBuilding,project,gro
     if(L<.01)continue;
     const dx=(b.x-a.x)/L,dz=(b.z-a.z)/L,nx=dz*sign,nz=-dx*sign;
     const bottom=Math.min(ground(a.x,a.z),ground(b.x,b.z),floor)-.2;
+    const special=surveyedFacade?.({row,ring,outer,i,a,b,L,nx,nz,bottom,floor,roofY,facade});
+    if(special){parcel.surveyed++;parcel.windows+=special.windows;continue;}
     const reverse=sign>0;
     fabric.quad(isBrick?'residential-brick':'residential-wall',
      [a.x,bottom,a.z],[b.x,bottom,b.z],[b.x,roofY,b.z],[a.x,roofY,a.z],
@@ -274,10 +278,10 @@ export function portFronts({contextData,footprintRows,insideBuilding,project,gro
  for(const {edge} of entries.values())edge.entry=true;
  for(const parcel of parcels){
   const {row,edges,holes,h}=parcel;
-  let windows=0;
+  let windows=parcel.windows;
   for(const edge of edges)windows+=furnish(edge,parcel,fabric.quad,ground,insideBuilding,details);
   qa.buildingParts.push({id:row.id,parentId:row.parentId,heightM:h,sourceFootprintPreserved:true,
-   courtyardHoles:holes.length,interpretedFacade:true,exposedEdges:edges.length,windows});
+   courtyardHoles:holes.length,interpretedFacade:true,exposedEdges:edges.length+parcel.surveyed,windows});
  }
  details.triangles=fabric.emit(batches);
 }

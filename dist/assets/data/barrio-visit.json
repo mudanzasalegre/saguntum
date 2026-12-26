@@ -1244,9 +1244,18 @@
           "confidence": "documented"
         },
         {
-          "text": "El concurso de pintura sobre asfalto se celebra en torno a Libertad.",
+          "text": "En la calle Libertad, el propio asfalto ha servido de lienzo en las fiestas del barrio. El concurso está documentado en 2019; en 2024, el pleno municipal recogió que llevaba varios años sin celebrarse.",
           "sourceIds": [
-            "b-fiestas"
+            "b-fiestas",
+            "b-pintura2019",
+            "b-pleno2024"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "En cambio, el homenaje a María la Jabalina se pintó en una pared de Casas de la Compañía, no en la calzada. Sus autores son Furyo y Sucri, del festival Més que Murs de 2022.",
+          "sourceIds": [
+            "b-mural2022"
           ],
           "confidence": "documented"
         }
@@ -1255,7 +1264,10 @@
       "modelNote": "La sección histórica no certifica toda la movilidad actual. Las pinturas festivas son efímeras y no se convierten en decoración permanente inventada.",
       "sourceIds": [
         "b-catalogo",
-        "b-fiestas"
+        "b-fiestas",
+        "b-pintura2019",
+        "b-pleno2024",
+        "b-mural2022"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1618,6 +1630,39 @@
       "year": null,
       "note": "La trama exterior orienta la visita. No acredita el acceso público a casas, jardines ni corrales.",
       "accessed": "2026-11-21"
+    },
+    {
+      "id": "b-pintura2019",
+      "title": "El concurso de pintura del Barrio Obrero se amplía un día más por las lluvias",
+      "author": "Ayuntamiento de Sagunto",
+      "url": "https://pre.aytosagunto.es/es/actualidad/el-concurso-de-pintura-del-barrio-obrero-se-amplia-un-dia-mas-por-las-lluvias/",
+      "type": "documentación municipal",
+      "locator": "Programación de la edición de agosto de 2019.",
+      "year": 2019,
+      "note": "Documenta esa edición, no una convocatoria en la actualidad.",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "b-pleno2024",
+      "title": "Acta del pleno de 6 de junio de 2024",
+      "author": "Ayuntamiento de Sagunto",
+      "url": "https://aytosagunto.es/media/l4ge40jc/acta-pl240606-anonimizada.pdf#page=37",
+      "type": "documentación municipal",
+      "locator": "Página 37: intervención sobre las fiestas y la interrupción del concurso.",
+      "year": 2024,
+      "note": "Es una intervención recogida en acta, no un registro de la programación posterior.",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "b-mural2022",
+      "title": "Furyo y Sucri rinden homenaje a María la Jabalina",
+      "author": "Ayuntamiento de Sagunto",
+      "url": "https://aytosagunto.es/es/actualidad/vii-mes-que-murs-sagunto-mural-maria-la-jabalina-2022-12-02/",
+      "type": "documentación municipal",
+      "locator": "Més que Murs, diciembre de 2022; pared de Casas de la Compañía.",
+      "year": 2022,
+      "note": "Acredita la obra y la calle, no sus dimensiones, su conservación actual ni derechos de reproducción.",
+      "accessed": "2026-12-23"
     }
   ],
   "timeline": [

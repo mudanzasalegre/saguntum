@@ -1,4 +1,5 @@
 import {createGeneralPrimCrossing,isReplacedGeneralPrimCrossing} from './puerto-general-prim-crossing.js';
+import {createBegonyaCrossing,isReplacedBegonyaCrossing} from './puerto-begonya-crossing.js';
 import {CASTELL_PAVING,castellPavingMaterial,setCastellPavingEra} from './theatre-castell-paving.js';
 import * as T from 'three';
 import {SectorStream} from './territory-stream.js';
@@ -100,6 +101,8 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     const generalPrimRoad=draw(clipSectorPaving(base,sector.bounds,heightAt),rg);
     const generalPrim=sector.id==='8_1'&&generalPrimRoad?createGeneralPrimCrossing({T,data,sectorId:sector.id,fronts,geometry:generalPrimRoad.geometry,heritage,avenues}):null;
     if(generalPrim)vg.add(generalPrim.group);
+    const begonya=sector.id==='8_1'&&generalPrimRoad?createBegonyaCrossing({T,data,sectorId:sector.id,fronts,geometry:generalPrimRoad.geometry,heritage,avenues}):null;
+    if(begonya)vg.add(begonya.group);
     const estanyReserve=estany?.geometry&&draw(estany.geometry,rg);
     if(estanyReserve){
       estanyReserve.name=ESTANY_RESERVE;
@@ -142,10 +145,12 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       projectUtm:(x,z)=>({x,z}),physicalGrade:(x,z)=>heightAt(x,z)+.218}):null;
     if(romaCrossings)rg.add(romaCrossings);
     const replacesRoma=romaCrossings?romaSections.filter(r=>romaCrossings.userData.replaces.includes(r.id)):[];
-    const objects=(palosCrossing||benifairoCrossing||romaCrossings||generalPrim)?(data.objects||[]).filter(o=>
+    let objects=(palosCrossing||benifairoCrossing||romaCrossings||generalPrim||begonya)?(data.objects||[]).filter(o=>
       !(generalPrim&&isReplacedGeneralPrimCrossing(o))&&
+      !(begonya&&isReplacedBegonyaCrossing(o))&&
       !(palosCrossing&&isReplacedPalosCrossing(o))&&!(benifairoCrossing&&isReplacedBenifairoCrossing(o))&&
       !replacesRoma.some(r=>romaCrossingObject(o,r))):data.objects||[];
+    if(sector.id==='8_1'&&!objects.some(o=>o.id==='puerto-virgen-de-begona-2024'))objects=[...objects,{id:'puerto-virgen-de-begona-2024',kind:'virgenBegonaPilotLaunch',x:8025.3,z:1472.5,heading:-65*Math.PI/180,displayOnly:true}];
     for(const road of data.roads){
       if(!road.deck&&!road.foot)continue;
       for(let i=1;i<road.points.length;i++){
@@ -171,15 +176,16 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       vg.add(dormida.group);dormida.setNight(night);lamps.push(...dormida.lamps);
       for(const row of dormida.trees)onSolid({x:row.x,z:row.z,kind:'tree'},row.y,0,row.isPalm?1:.61);
     }
-    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,generalPrim,roads:data.roads,refresh,setShelf,westDuplicates,estanyReserve,summitRoad,dunePaths,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola,castell,dormida};
+    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,generalPrim,begonya,roads:data.roads,refresh,setShelf,westDuplicates,estanyReserve,summitRoad,dunePaths,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola,castell,dormida};
   },tile=>{
-    tile.generalPrim?.disposeMaterial();
     if(tile.castell){castellSurfaces.delete(tile.castell);tile.castell.modern.material.dispose();}
     rigolaEra.detach(tile.rearRigola);tile.rearRigola?.material.dispose();
     shadowRevision++;
     tile.palosCrossing?.traverse(m=>m.material?.dispose());
     tile.benifairoCrossing?.traverse(m=>m.material?.dispose());
     tile.romaCrossings?.traverse(m=>m.material?.dispose());
+    tile.generalPrim?.disposeMaterial();
+    tile.begonya?.disposeMaterial();
     tile.palmeraFinish?.material.forEach(m=>m.dispose());
     tile.dormida?.dispose();
     for(const g of [tile.rg,tile.vg]){g.removeFromParent();g.traverse(m=>{if(m.isInstancedMesh)m.dispose();else if(m.geometry)m.geometry.dispose();});}
@@ -320,7 +326,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       const contact=getPathContact?.()??null;
       const coveredWest=hasDetailedCastleWalks();
       for(const tile of stream.live.values()){
-        tile.setShelf?.(contact);tile.refresh?.(x,z,budget,key);tile.generalPrim?.refresh(key);
+        tile.setShelf?.(contact);tile.refresh?.(x,z,budget,key);tile.generalPrim?.refresh(key);tile.begonya?.refresh(key);
         if(tile.westDuplicates)tile.westDuplicates.visible=!coveredWest;
         if(tile.summitRoad)tile.summitRoad.visible=!hasSummitWalk();
         if(tile.dunePaths)tile.dunePaths.visible=!hasDuneWalks();

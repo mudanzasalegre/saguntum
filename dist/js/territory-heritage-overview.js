@@ -1,3 +1,4 @@
+import {llorenteP3Silhouette} from './puerto-llorente-block-p3.js';
 import * as THREE from 'three';
 import {hornoOverview} from './horno-overview.js';
 import {pantalanComponents} from './pantalan-overview.js';
@@ -147,6 +148,8 @@ export function overviewModels({places,records,area,project,heightAt}){
   groups.set('pantalan',group);
  }
  addCoreSilhouettes(groups,{THREE,atlasProject,registerFrame,maskRing,places,records,area,project,heightAt});
+ const barrio=places.find(p=>p.id==='barrio-obrero');
+ if(!groups.has('barrio-obrero')){const proxy=llorenteP3Silhouette(THREE,records['barrio-obrero'],barrio,project,heightAt);if(proxy)groups.set('barrio-obrero',proxy);}
  const glorieta=places.find(p=>p.id==='glorieta');
  if(glorieta)groups.set('glorieta',romeuOverview(glorieta,project,heightAt));
  return groups;

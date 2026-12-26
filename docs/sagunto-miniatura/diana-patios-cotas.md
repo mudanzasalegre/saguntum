@@ -1,0 +1,15 @@
+# Dos cubiertas interiores en Carrer Diana / Glorieta
+
+Base de recopilación fd399eac77a824577923fca8b01a6c6b54101b48. Referencia catastral 3562208YJ3936B, piezas 1 y 2, sin frentes públicos asignados. Las dos piezas interiores estaban representadas casi a la altura de los edificios contiguos (64–65 m absolutos), aunque la ortofoto y LiDAR muestran superficies mucho más bajas.
+
+Fuentes:
+- [Ortofoto ICV RGB 15 cm de 2025, recorte oficial](https://terramapas.icv.gva.es/0202_2025PVAL0015?service=WMS&request=GetMap&version=1.3.0&layers=2025PVAL0015_RGB&styles=&crs=EPSG%3A25830&bbox=733392%2C4395967%2C733428%2C4396006&width=240&height=260&format=image%2Fpng): dos recintos interiores claramente sombreados; no permite deducir altura, uso ni acceso.
+- CNIG [MDS 50 cm](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13118296) y [MDT 50 cm](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13151986), vuelo 2023, EPSG:25830, SCNE CC BY 4.0. Cinco centros comunes interiores por pieza (E733410–733411/N4395984–4395995); raster y modelo comparados en idénticos puntos.
+- [Foto del Catastro](https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=3562208YJ3936B) y [vista de agosto 2022](https://www.google.com/maps/@?api=1&map_action=pano&pano=KsZ63SbhP9CLgLHX25lXgQ): contexto exterior, no prueban detalles interiores.
+
+Cota de representación P1 51,85 m; P2 53,83 m, aproximación conservadora a las superficies observadas. Se conservan las huellas, la base y los perímetros: no se abren patios a nivel de suelo, no se inventan vanos, acceso, barandillas o parapetos, y no se cambia la navegación. No se declaran cubiertas abiertas al cielo o medidas exactas de 2026. La pieza P14, que tiene una asignación de frente problemática, queda fuera. Palancia queda también fuera.
+
+Prueba CPU real repetida sobre el HEAD indicado: mallas nativas Classic y Sim, territorio Street/Fine con y sin fábrica, Aerial y Classic con y sin fábrica. En nueve vías, sólo las dos piezas cambian; coordenadas medidas a 51,849998/53,830002 m, 12 piezas propias restantes conservadas salvo ausencia de las ya omitidas en Aerial, techo de P8 en skyline idéntico. 180 sondas de pared de cierre de P6/P8/P13 a 55/60 m correctas. Guardas por ID, contorno, uso, altura y perfil. Las cuatro cubiertas del Puerto incorporadas en el HEAD previo se mantienen en el código por los mismos ID y guardas. No se modifica la publicación.
+
+## Resultado real de los visores
+8 vistas cercanas correctas, dos poses por visor y versión; cuatro secuencias alejamiento/retorno con las cotas esperadas y sin errores. La geometría cercana cargada es la Glorieta nativa (rayos sobre las superficies realmente visibles), la lejana es Aerial. Las dos plantas interiores mantienen sus cubiertas cerradas y el detalle se conserva al volver. Plano 2D idéntico por visor. Las texturas pueden seguir cargándose progresivamente; no se afirma igualdad de cada píxel ni validación física en iPhone/WebGPU. [Comparativa](diana-patios-visores.webp) · [Registro](diana-patios-qa.json).

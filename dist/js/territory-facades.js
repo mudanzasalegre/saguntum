@@ -1,8 +1,10 @@
 import * as T from 'three';
 import {insideRing} from './territory-coordinates.js';
+import {conqueridor3161206UpperHead} from './sagunto-sector21-conqueridor-3161206-roof.js';
 import {localScore,viewBucket} from './territory-local-detail.js';
 import {baysOn,balconyBay,edgeSeed,joineryTone,openingBounds} from './territory-building-style.js';
 import {architectureScans} from './territory-building-material.js';
+import {naMarcena13LowerDetail} from './sagunto-sector21-na-marcena13-lower.js';
 import {registerUrbanMaterial} from './territory-urban-material-record.js';
 import {realismUniforms} from './territory-realism.js';
 import {locateStreet} from './frontage-street.js';
@@ -93,9 +95,9 @@ export function nearFacades(group,project,atlas=false){
     zinc=new T.Color('#707b79'),awning=new T.Color('#b9b394'),edge=new T.Color('#d8d1bd'),
     shutter=new T.Color('#526456'),louvre=new T.Color('#738170'),
     bamboo=new T.Color('#b18c5e'),blindIvory=new T.Color('#d4cdb8'),blindSlate=new T.Color('#8b9996'),
-    buff=new T.Color('#d7b88c'),peach=new T.Color('#f0b18b'),blindHem=new T.Color('#72746a'),apron=new T.Color('#bc896e');
+    buff=new T.Color('#d7b88c'),peach=new T.Color('#f0b18b'),blindHem=new T.Color('#72746a'),apron=new T.Color('#bc896e'),casalBlue=new T.Color('#526b99');
   let lastKey='',count=0,limit=max;
-  const finishCode=new Map([[lime,0],[buff,0],[peach,0],[edge,0],[concrete,1],[apron,1],[iron,2],[shutter,2],[louvre,2],
+  const finishCode=new Map([[lime,0],[buff,0],[peach,0],[edge,0],[concrete,1],[apron,1],[casalBlue,0],[iron,2],[shutter,2],[louvre,2],
     [zinc,3],[blindHem,3],[awning,4],[bamboo,4],[blindIvory,4],[blindSlate,4]]);
   const palette=detailPalette(finishCode),hardware=smallFittings(group,compact);
   let tail=capacity;
@@ -108,11 +110,12 @@ export function nearFacades(group,project,atlas=false){
     frame.scale.set(w,h,d);frame.updateMatrix();
     finishes.setX(index,finishCode.get(color));parts.setMatrixAt(index,frame.matrix);parts.setColorAt(index,color);
   }
-  return function update(x,z,range,budget,live,visible,version,view=null){
+  return function update(x,z,range,budget,live,visible,version,view=null,octubre60Fine=false,catorce59Fine=false,segorbe90Fine=false,arenal74Fine=false,segorbe96Fine=false,cendoya160Fine=false,gomez73Fine=false){
     const changed=parts.visible!==(range<200);
     hardware.root.visible=parts.visible=range<200;
     if(!parts.visible)return changed&&parts.count>0;
-    const key=[Math.floor(x/9),Math.floor(z/9),budget,range<70,viewBucket(view),[...live.keys()].join('/'),version].join('|');
+    const key=[Math.floor(x/9),Math.floor(z/9),budget,range<70,viewBucket(view),[...live.keys()].join('/'),version,octubre60Fine,catorce59Fine,segorbe90Fine,arenal74Fine,segorbe96Fine,cendoya160Fine,gomez73Fine].join('|');
+    let cavallers20Extra=null;
     if(key===lastKey)return changed&&parts.count>0;
     const locate=locateStreet(x,z,project);
     hardware.reset();tail=capacity;
@@ -153,6 +156,20 @@ export function nearFacades(group,project,atlas=false){
         const along=Math.min(length,Math.max(0,(x-a[0])*tx+(z-a[1])*tz));
         if(Math.hypot(a[0]+tx*along-x,a[1]+tz*along-z)>radius)continue;
         const bays=r.classic?r.edgeKinds[i].length:baysOn(length,r.spacing),bayWidth=length/bays;
+        // Segorbe 86, public side only. The middle bay above the entrance is
+        // the sole projecting balcony; window relief and stock cadastre stay.
+        const segorbe86Balcony=!r.classic&&i===5&&bays===3&&
+          r.id==='cat-8441822YJ3984A_part1-0'&&loop.length===7&&r.edgeKinds?.[i]==='fpf'&&
+          a[0]===8334.6&&a[1]===1114.8&&b[0]===8341.5&&b[1]===1119.0;
+        // Cavallers 20: one first-floor span over the two documented lower bays.
+        // Keep the old ledge/projection template, and all joinery and upper bays.
+        const cavallers20Balcony=!r.classic&&i===14&&bays===2&&r.style===0&&
+          r.id==='cat-3359808YJ3935G_part4-0'&&loop.length===15&&r.edgeKinds?.[i]==='ff'&&
+          a[0]===3260.1&&a[1]===-705.9&&b[0]===3266&&b[1]===-706.1;
+        // Only the colour of the existing first-floor slab on na Marcena 3.
+        const casal3Slab=!r.classic&&i===4&&bays===5&&r.style===0&&r.storey===4&&r.year===1900&&
+          r.id==='cat-3359403YJ3935G_part1-0'&&loop.length===7&&r.edgeKinds?.[i]==='ffpff'&&r.noPortalFrame?.[i]===2&&
+          a[0]===3198.8&&a[1]===-761.3&&b[0]===3193.3&&b[1]===-749.8;
         const at=(cx,cy,cz,u,v,w,h,d,color,tilt)=>piece(cx+tx*u+nx*v,cy,cz+tz*u+nz*v,yaw,w,h,d,color,tilt);
         for(let j=0;j<bays&&count<limit;j++){
           const px=a[0]+dx*(j+.5)/bays,pz=a[1]+dz*(j+.5)/bays;
@@ -163,11 +180,36 @@ export function nearFacades(group,project,atlas=false){
           // Modular eaves can stop exactly at shared cadastral parts and courtyard walls.
           // The roof skin supplies the physical rim; a band at a nominal eave
           // would cut across sloping roofs and party-wall steps.
-          const topAtBay=r.outerHeights?Math.min(r.outerHeights[i],r.outerHeights[(i+1)%loop.length]):r.eaves;
+          const topAtBay=Math.min(r.outerHeights?Math.min(r.outerHeights[i],r.outerHeights[(i+1)%loop.length]):r.eaves,
+            r.facadeVisualCeiling??Infinity);
           const localGround=r.outerGround?T.MathUtils.lerp(r.outerGround[i],r.outerGround[(i+1)%loop.length],(j+.5)/bays):r.floor;
           const flatEave=!r.outerHeights||Math.abs(r.outerHeights[i]-r.outerHeights[(i+1)%loop.length])<.18;
+          // Street rows feed Near. Keep the old frame until the replacement Fine
+          // row is actually published, and restore it as the Street mesh returns.
+          const octoberShop=octubre60Fine&&!r.classic&&i===3&&j===1&&bays===3&&
+            r.id==='cat-8339814YJ3983G_part1-0'&&loop.length===5&&r.edgeKinds?.[i]==='fpf'&&
+            a[0]===8203.9&&a[1]===1284.8&&b[0]===8211.4&&b[1]===1289.7;
+          const catorce59Door=catorce59Fine&&!r.classic&&i===3&&j===1&&bays===2&&
+            r.id==='cat-8541306YJ3984B_part2-0'&&loop.length===8&&r.edgeKinds?.[i]==='fp'&&
+            a[0]===8403.4&&a[1]===1006.2&&b[0]===8396.2&&b[1]===1001.8;
+          const segorbe90Door=segorbe90Fine&&!r.classic&&i===1&&j===1&&bays===2&&
+            r.id==='cat-8441824YJ3984A_part1-0'&&loop.length===4&&r.edgeKinds?.[i]==='fp'&&
+            a[0]===8321.7&&a[1]===1107.5&&b[0]===8327.4&&b[1]===1110.9;
+          const arenal74Door=arenal74Fine&&!r.classic&&i===4&&j===1&&bays===2&&
+            r.id==='cat-8440427YJ3984A_part2-0'&&loop.length===6&&r.edgeKinds?.[i]==='fp'&&
+            a[0]===8288.6&&a[1]===1126.9&&b[0]===8293.8&&b[1]===1130;
+          const segorbe96Door=segorbe96Fine&&!r.classic&&i===2&&j===1&&bays===2&&
+            r.id==='cat-8441827YJ3984A_part1-0'&&loop.length===4&&r.edgeKinds?.[i]==='fp'&&
+            a[0]===8307.3&&a[1]===1098.3&&b[0]===8312.1&&b[1]===1101.2;
+          const cendoya160Door=cendoya160Fine&&!r.classic&&i===4&&j===1&&bays===2&&
+            r.id==='cat-8340726YJ3984A_part1-0'&&loop.length===6&&r.edgeKinds?.[i]==='fp'&&
+            a[0]===8245.4&&a[1]===1188.9&&b[0]===8252.3&&b[1]===1193.5;
+          const gomez73Door=gomez73Fine&&!r.classic&&i===8&&j===1&&bays===2&&
+            r.id==='cat-8441810YJ3984A_part1-0'&&loop.length===14&&r.edgeKinds?.[i]==='fp'&&
+            a[0]===8363&&a[1]===1100.3&&b[0]===8358.4&&b[1]===1097.5;
+          const customEntry=r.noPortalFrame?.[i]===j||octoberShop||catorce59Door||segorbe90Door||arenal74Door||segorbe96Door||cendoya160Door||gomez73Door;
           const free=(span,depth)=>![-.5,0,.5].some(t=>occupied(px+tx*t*span+nx*depth,pz+tz*t*span+nz*depth));
-          if(r.type&&r.type!=='urban')regionalFittings({
+          if(!customEntry&&r.type&&r.type!=='urban')regionalFittings({
             row:r,kind,j,seed,width:bayWidth,base:localGround,top:topAtBay,flat:flatEave,distance,sign,palette,free,
             box:(u,y,v,w,h,d,c,tilt)=>at(px,y,pz,u,v,w,h,d,c,tilt)
           });
@@ -186,9 +228,9 @@ export function nearFacades(group,project,atlas=false){
             };
             const put=(id,u,y,v,w,h,d)=>hardware.place(id,px+tx*u+nx*v,y,pz+tz*u+nz*v,yaw+(sign>0?Math.PI:0),w,h,d);
             decor={row:r,kind,j,seed,width:bayWidth,base:localGround,top:topAtBay,distance,sign,p:palette,free,box,put,axis};
-            groundLevel(decor);
+            if(!customEntry)groundLevel(decor);
           }
-          if(kind==='p'&&distance<30&&r.style!==3){
+          if(kind==='p'&&distance<30&&r.style!==3&&!customEntry){
             const [l,u,s,b]=openingBounds(r.style,2),span=r.floor+r.storey-localGround,groundSill=localGround+s*span;
             const width=(u-l)*bayWidth,top=localGround+b*span;
             if(span>1.55&&top<topAtBay-.1){
@@ -216,8 +258,10 @@ export function nearFacades(group,project,atlas=false){
             }
             continue;
           }
-          for(let level=1;level<floors&&count<limit;level++){
-            if(r.floor+(level+.87)*r.storey>topAtBay-.05)continue;
+          for(let level=1;level<(r.facadeFloors?.[i]??floors)&&count<limit&&r.blindUpperBay?.[i]!==j;level++){
+            if(level===1&&naMarcena13LowerDetail(r,i,bays,a,b))continue;
+            const levelHead=conqueridor3161206UpperHead(r,i,level)??r.floor+(level+.87)*r.storey;
+            if(levelHead>topAtBay-.05)continue;
             const balcony=balconyBay(j,level,seed);
             const y=r.floor+(level+(balcony?.112:.286))*r.storey;
             const shadeTone=joineryTone(j,level,seed);
@@ -259,30 +303,52 @@ export function nearFacades(group,project,atlas=false){
               continue;
             }
             const promenade=r.type==='promenade';
-            const w=promenade||front>1?bayWidth*.955:Math.min(bayWidth*.83,width+.30),depth=promenade||front===3?1.12:historic?.58:front===1?.39:.83,h=historic?.83:.96;
+            const stockWidth=promenade||front>1?bayWidth*.955:Math.min(bayWidth*.83,width+.30),depth=promenade||front===3?1.12:historic?.58:front===1?.39:.83,h=historic?.83:.96;
             if(y-.065-localGround<2.35)continue;
             // Verify both outer corners as well as the bay centre on angled blocks.
-            if(!free(w,depth))continue;
-            at(px,y,pz,0,depth*.50,w,.13,depth,front?palette.render:stone);
+            if(!free(stockWidth,depth))continue;
+            if(segorbe86Balcony&&(j!==1||level!==1))continue;
+            // Arenal 85, narrow street-side stair tower: flat tall openings
+            // are documented, not projecting balconies. The main facade stays.
+            if(!r.classic&&i===0&&j===0&&bays===1&&loop.length===4&&floors===4&&kind==='f'&&
+              r.id==='cat-8440207YJ3984A_part3-0'&&a[0]===8313.8&&a[1]===1150.4&&b[0]===8312.1&&b[1]===1149.4)continue;
+            // Only replace the east stock projection on the first floor. If
+            // the larger span is occupied or won't fit the detail budget, keep
+            // the stock balcony instead of showing an unfinished special.
+            const centerX=(a[0]+b[0])*.5,centerZ=(a[1]+b[1])*.5,span=length*.84;
+            const railBars=distance<34?(historic?9:7):4;
+            const joined=cavallers20Balcony&&j===1&&level===1&&count+5+railBars<=limit&&
+              [-.5,-.25,0,.25,.5].every(u=>[.12,depth*.5,depth].every(v=>
+                !occupied(centerX+tx*u*span+nx*v,centerZ+tz*u*span+nz*v)));
+            const cx=joined?centerX:px,cz=joined?centerZ:pz,w=joined?span:stockWidth;
+            at(cx,y,cz,0,depth*.50,w,.13,depth,casal3Slab&&j===2&&level===1?casalBlue:front?palette.render:stone);
             const rim=depth-.045;
             const solid=!historic&&!front&&r.seed%3===1;
             if(solid){
               const panel=r.style===2&&r.year>=1940&&r.year<1990?apron:concrete;
-              at(px,y+.33,pz,0,rim,w-.04,.57,.11,panel);
-              if(distance<25)at(px,y+.62,pz,0,rim,w+.01,.045,.15,stone);
+              at(cx,y+.33,cz,0,rim,w-.04,.57,.11,panel);
+              if(distance<25)at(cx,y+.62,cz,0,rim,w+.01,.045,.15,stone);
             }
-            at(px,y+.12,pz,0,rim,w-.09,.04,.045,rail);
-            at(px,y+h,pz,0,rim,w-.05,.055,.052,rail);
+            at(cx,y+.12,cz,0,rim,w-.09,.04,.045,rail);
+            at(cx,y+h,cz,0,rim,w-.05,.055,.052,rail);
             for(const side of [-1,1]){
-              at(px,y+h,pz,side*(w*.5-.06),depth*.49,.04,.052,depth-.06,rail);
+              at(cx,y+h,cz,side*(w*.5-.06),depth*.49,.04,.052,depth-.06,rail);
             }
-            const n=distance<34?(historic?9:7):4;
+            const n=railBars;
             for(let bar=0;bar<n;bar++){
               const offset=(w-.14)*(bar/(n-1)-.5);
               const baseRail=solid?.6:0;
-              at(px,y+(h+baseRail)*.51,pz,offset,rim,.027,h-baseRail-.05,.036,rail);
+              at(cx,y+(h+baseRail)*.51,cz,offset,rim,.027,h-baseRail-.05,.036,rail);
             }
-            if(decor&&count<limit)balconyFittings({...decor,level,w,depth,h,y,rail,historic,solid});
+            // Keep the original instance count before other facades are processed.
+            // Interleave finer bars only after every ordinary part has had its slot.
+            if(joined)cavallers20Extra={count:n-1,emit:()=>{
+              for(let k=0;k<n-1;k++){
+                const u=(w-.14)*((k+.5)/(n-1)-.5);
+                at(cx,y+h*.51,cz,u,rim,.027,h-.05,.036,rail);
+              }
+            }};
+            if(!joined&&decor&&count<limit)balconyFittings({...decor,level,w,depth,h,y,rail,historic,solid});
             if(!historic&&!promenade&&distance<36&&(seed+j*7+level)%11===0){
               const top=r.floor+(level+.83)*r.storey,projection=.86;
               // The canopy pitches away from the wall, with a shallow hanging valance.
@@ -293,6 +359,7 @@ export function nearFacades(group,project,atlas=false){
         }
       }
     }
+    if(cavallers20Extra&&count+cavallers20Extra.count<=limit)cavallers20Extra.emit();
     hardware.flush();
     const previous=parts.count;
     parts.count=count+capacity-tail;

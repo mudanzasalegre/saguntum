@@ -1,0 +1,15 @@
+# Puerto · María Inmaculada, Virgen de los Dolores 38
+
+Base `828fe6cbe2adbc83ff7bffce84011875a338e57c`, público v91 `135e0abf64cab3ed1169c412b163d8a2b34328e3`. RC8441912YJ3984A P1, ordinal 340, e32 [8326,9;1039,9]→[8313,1;1061,2], 25,380 m de planta stock. No duplicar el lateral e31 de Lluís Vives ni modificar el retorno e33 hacia Gómez Ferrer.
+
+## Evidencia y alcance
+[Foto exterior publicada 26/03/2026](https://www.elperiodicodeaqui.com/valencia/camp/un-colegio-del-port-de-sagunt-denuncia-anos-de-peligro-vial-frente-a-sus-puertas-no-podemos-esperar-a-que-ocurra-una-desgracia_100008232_102.html), [vista más amplia del propio colegio](https://www.mariainmaculadapuertosagunto.com/wp-content/uploads/sites/28/2023/03/Colegio-FEC-MIPS-Sagunto.jpg) (fecha de toma no declarada) y [Street View normal agosto 2022](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=39.662217%2C-0.2219103&heading=135&pitch=17&fov=100). Dirección 38 confirmada por el [colegio](https://www.mariainmaculadapuertosagunto.com/donde-estamos/); portal ICV 702848. Fotos de 2026 y 2022 ancladas por el portal, luminaria y encuentros de esquina: tres filas, dos inferiores en ladrillo y una alta de revoco claro, junta continua entre filas, sin balcones salientes de vivienda. La ortofoto ICV2025 confirma huella/masa, no dimensión de huecos. No copiar fotos ni inferir apertura/accesos.
+
+La variante V1 de sólo cambio de color se descartó porque dividía los huecos de las cuatro filas procedurales. V2 conserva el bajo/portal original y representa dos filas visibles superiores sin balcones ficticios, con la junta entre ellas. Se mantienen envolvente, altura, geometría de cubierta, colisiones, ruta, calle y vecinos. La distribución horizontal de las siete crujías conservadas y las carpinterías es interpretativa, no exacta; no se pretende reproducir el inventario real de todas las ventanas ni su color calibrado. Sólo e32, no se toca Classic.
+
+## Comprobaciones
+- CPU con terreno real de la app: Street 171→311 tri, Fine 1673→1589; Wide 325 exactos. 70 triángulos de retornos del bajo conservados incluyendo diez de portal, cubierta, e31/e33 y once vecinos exactos. 24/24 instancias de detalle quitaron sólo accesorios superiores de e32; control #53 activo 24/24, Montesa, Peruga18, Arenal, Catorce49 y Libertad preservados. Sin prueba de acceso físico.
+- [Antes/después](inmaculada-dolores38-visores.webp), WebKit de nube WebGL2; cámaras iguales por pareja. A eye [8319,75729;8,7;1042,83254], B [8312,44329;8,7;1054,12154], target [8320;14,4;1050,55], FOV64. Las ocho capturas listas, pendientes cero, fabric asentado, errores cero. A 45 edificios, 415→408 aberturas, 233.551 píxeles cambian (bbox0,62..618,570); B 46 edificios, 398→391 aberturas, 226.706 píxeles (bbox209,62..800,570). Diferencia exacta entre Atlas y Sim en ambas poses. La franja ya no corta huecos, desaparecen balcones salientes sólo de e32, se conserva la cornisa inferior y se respeta el lateral previamente afinado.
+- Plano 2D idéntico por visor. No es prueba de Classic/Safari físico/WebGPU ni de toda la fachada o sector.
+
+Sólo rama de recopilación, sin main ni publicación.
