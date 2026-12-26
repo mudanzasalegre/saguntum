@@ -37,7 +37,7 @@ const poses=[
  {id:'plaza',fov:43,eye:[3379.984346082042,55.660251859374824,-691.8106167304616],target:[3372.350052477705,54.90308528158292,-690.1373979274409]},
  {id:'lateral',fov:38,eye:[3376.745150001978,55.32550663547406,-695.6665224288544],target:[3373.000531508759,54.84308528158292,-690.8077538255718]}
 ];
-const stairs='Escalinata norte · doble tramo y pretil macizo · stone',terminal='Escalinata norte · pilastra baja oriental · stone',stone='Pavimento y bordes · cavallers · paving';
+const stairs='Escalinata norte · doble tramo y pretil macizo · stone',terminal='Escalinata norte · pilastra baja oriental · stone',stone='Pavimento y bordes · cavallers · sett';
 const range=new T.Box3(new T.Vector3(3368,51,-700),new T.Vector3(3384,59,-679));
 const ray=new T.Raycaster(),isInRange=o=>o.geometry.boundingBox&&range.intersectsBox(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld));
 let before,after;

@@ -1,10 +1,11 @@
+import {readDocument} from '../site-pack/read.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+
 import {ANDREU2} from '../../dist/js/sagunto-sector21-andreu2-front.js';
 import {sector21Front,emitSector21Front} from '../../dist/js/sagunto-sector21-fronts.js';
 
-const asset=p=>JSON.parse(readFileSync(new URL('../../dist/assets/'+p,import.meta.url)));
+const asset=p=>readDocument(new URL('../../dist/assets/'+p,import.meta.url));
 const context=asset('data/plaza-mayor-context.json');
 const city=asset('data/cartography.json');
 const tile=asset('territory/b/6_-2.json');

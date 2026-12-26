@@ -100,6 +100,26 @@ export function nearFacades(group,project,atlas=false){
   const finishCode=new Map([[lime,0],[buff,0],[peach,0],[edge,0],[concrete,1],[apron,1],[casalBlue,0],[iron,2],[shutter,2],[louvre,2],
     [zinc,3],[blindHem,3],[awning,4],[bamboo,4],[blindIvory,4],[blindSlate,4]]);
   const palette=detailPalette(finishCode),hardware=smallFittings(group,compact);
+  // The checked worker rows carry this mark only if their wall finish was
+  // accepted. Tint the existing plinth box, without adding a second skin.
+  const skirts=new Map([
+    [5,['cat-8341126YJ3984A_part1-0','#55534e',7,10.4,[[3,2,0]]]],
+    [42,['cat-8341921YJ3984A_part1-0','#a46855',7,16,[[3,3,0,2]]]],
+    [46,['cat-8341916YJ3984A_part1-0','#969fa3',7,13,[[1,3,0,2]]]],
+    [48,['cat-8341914YJ3984A_part1-0','#a58f73',7,14,[[8,2,0]]]],
+    [67,['cat-8341903YJ3984A_part1-0','#beb4a4',8,15,[[4,3,0,2]]]],
+    [68,['cat-8341904YJ3984A_part1-0','#c9b18f',8,15,[[13,1,0],[14,2,0]]]]
+  ]);
+  for(const entry of skirts.values()){
+    entry[1]=new T.Color(entry[1]);finishCode.set(entry[1],0);
+  }
+  function surveyedPlinth(row,edge,bays,bay,kind,base,cap,width,u,y,v,w,h,d,c,tilt){
+    if(atlas||row.classic||kind!=='f'||c!==palette.render||u!==0||y!==base+.19||v!==.032||
+       w!==width||h!==.405||d!==.085||tilt!==undefined&&tilt!==0)return c;
+    const data=skirts.get(row.surveySkirt);
+    if(!data||row.id!==data[0]||base!==data[2]||cap!==data[3])return c;
+    return data[4].some(([i,n,...at])=>i===edge&&bays===n&&at.includes(bay))?data[1]:c;
+  }
   let tail=capacity;
   function piece(x,y,z,yaw,w,h,d,color,tilt=0){
     if(count>=limit)return;
@@ -211,7 +231,8 @@ export function nearFacades(group,project,atlas=false){
           const free=(span,depth)=>![-.5,0,.5].some(t=>occupied(px+tx*t*span+nx*depth,pz+tz*t*span+nz*depth));
           if(!customEntry&&r.type&&r.type!=='urban')regionalFittings({
             row:r,kind,j,seed,width:bayWidth,base:localGround,top:topAtBay,flat:flatEave,distance,sign,palette,free,
-            box:(u,y,v,w,h,d,c,tilt)=>at(px,y,pz,u,v,w,h,d,c,tilt)
+            box:(u,y,v,w,h,d,c,tilt)=>at(px,y,pz,u,v,w,h,d,
+              r.surveySkirt?surveyedPlinth(r,i,bays,j,kind,localGround,topAtBay,bayWidth,u,y,v,w,h,d,c,tilt):c,tilt)
           });
           if(kind==='c')continue;
           // Keep the entire old rail and reveal budget. Optional detail uses the

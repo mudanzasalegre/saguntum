@@ -1,8 +1,8 @@
+import {readDocument} from './site-pack/read.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import {santaAnnaFront,emitSantaAnnaFront} from '../dist/js/sagunto-santa-anna.js';
-const buildings=JSON.parse(fs.readFileSync(new URL('../dist/assets/data/cartography.json',import.meta.url))).buildings;
+const buildings=readDocument(new URL('../dist/assets/data/cartography.json',import.meta.url)).buildings;
 const project=([lon,lat])=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
 const expected=[['cat-3059414YJ3935G_part2-0',5,'wing'],['cat-3059414YJ3935G_part5-0',3,'church']];
 test('only two physically east-facing cadastral edges are overridden',()=>{

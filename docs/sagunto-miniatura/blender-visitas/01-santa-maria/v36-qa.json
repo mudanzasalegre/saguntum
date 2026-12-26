@@ -1,0 +1,177 @@
+{
+  "version": 36,
+  "engine": "4.3.2",
+  "sourceSHA256": "cde20e22a5ed7309c1d8245c42e2e73d341e01a95286ccffe312fcc84aa346b7",
+  "checks": {
+    "25": {
+      "internal": 242,
+      "kept": 102
+    },
+    "29": {
+      "internal": 248,
+      "kept": 96
+    },
+    "118": {
+      "internal": 57,
+      "kept": 225
+    },
+    "129": {
+      "internal": 10,
+      "kept": 198
+    },
+    "19": {
+      "uRange": [
+        0.015017671510577202,
+        0.985139012336731
+      ],
+      "vRange": [
+        0.24337100982666016,
+        0.9786314368247986
+      ]
+    },
+    "28": {
+      "uRange": [
+        0.01702127978205681,
+        0.9829787015914917
+      ],
+      "vRange": [
+        0.23199999332427979,
+        0.9848170876502991
+      ]
+    },
+    "73": {
+      "uRange": [
+        0.014285708777606487,
+        0.985714316368103
+      ],
+      "vRange": [
+        0.23199999332427979,
+        0.986494779586792
+      ]
+    }
+  },
+  "audit": {
+    "preservedMeshes": 698,
+    "preservedDigest": "848f69860db2e18718e804def6100468b45a0d9eda7803e0d7d58b6aa429e75c",
+    "replaced": [
+      {
+        "name": "Santa María · cabecera-lateral · stone.002",
+        "source_geometry_id": 25,
+        "source_native_index": null,
+        "target_native_index": null,
+        "owner": null,
+        "collection": "02 · Exterior.002",
+        "group": null,
+        "verts": 1032,
+        "triangles": 344,
+        "materials": [
+          "Santa María material 25",
+          "Sillería exterior · piedra caliza y arenisca, juntas",
+          "Interior · sillería gris jaspeada con juntas claras"
+        ],
+        "digest": "efcb77f9e3841833cb1c85e8a4429d92679f243834bfed7fcf575f52705a8091"
+      },
+      {
+        "name": "Santa María · cabecera-lateral · vidrioInterior.002",
+        "source_geometry_id": 28,
+        "source_native_index": null,
+        "target_native_index": null,
+        "owner": null,
+        "collection": "02 · Interior.002",
+        "group": null,
+        "verts": 222,
+        "triangles": 74,
+        "materials": [
+          "Santa María material 28",
+          "Alabastro translúcido · vetas minerales (estudio)"
+        ],
+        "digest": "235c7508c0ed1c38f11fb04e0358be12ca50c3b3bceb4748f941f11ac14c87dd"
+      },
+      {
+        "name": "Santa María · campanario-base · stone.002",
+        "source_geometry_id": 129,
+        "source_native_index": null,
+        "target_native_index": null,
+        "owner": null,
+        "collection": "02 · Campanario.002",
+        "group": null,
+        "verts": 624,
+        "triangles": 208,
+        "materials": [
+          "Santa María material 129",
+          "Sillería exterior · piedra caliza y arenisca, juntas",
+          "Interior · sillería gris jaspeada con juntas claras"
+        ],
+        "digest": "139d14d565ccf89c8d7837e22b76ad65196430d51f049437c18f5182e93300a7"
+      },
+      {
+        "name": "Santa María · muro-norte · vidrioNorteBajo.002",
+        "source_geometry_id": 19,
+        "source_native_index": null,
+        "target_native_index": null,
+        "owner": null,
+        "collection": "02 · Exterior.002",
+        "group": null,
+        "verts": 456,
+        "triangles": 152,
+        "materials": [
+          "Santa María material 19",
+          "Alabastro translúcido · vetas minerales (estudio)"
+        ],
+        "digest": "b3fb8305ab684772275a34dc14e6daf05c1ff1b68bebc4d261b1e7e31ff21aa5"
+      },
+      {
+        "name": "Santa María · muro-occidental · stone.002",
+        "source_geometry_id": 118,
+        "source_native_index": null,
+        "target_native_index": null,
+        "owner": null,
+        "collection": "02 · Exterior.002",
+        "group": null,
+        "verts": 846,
+        "triangles": 282,
+        "materials": [
+          "Santa María material 118",
+          "Sillería exterior · piedra caliza y arenisca, juntas",
+          "Interior · sillería gris jaspeada con juntas claras"
+        ],
+        "digest": "baf81fa80f750dc4c8481bc757b54ae77263fbf2b6a77809370d1c0c98a2dc5f"
+      },
+      {
+        "name": "Santa María · sacristia · stone.002",
+        "source_geometry_id": 29,
+        "source_native_index": null,
+        "target_native_index": null,
+        "owner": null,
+        "collection": "02 · Exterior.002",
+        "group": null,
+        "verts": 1032,
+        "triangles": 344,
+        "materials": [
+          "Santa María material 29",
+          "Sillería exterior · piedra caliza y arenisca, juntas",
+          "Interior · sillería gris jaspeada con juntas claras"
+        ],
+        "digest": "0a28c32b3b1a94121457781069b2d47e2ce62f6d592c808455d19287c5802353"
+      },
+      {
+        "name": "Santa María · traceria-abside · vidrioInterior.002",
+        "source_geometry_id": 73,
+        "source_native_index": null,
+        "target_native_index": null,
+        "owner": null,
+        "collection": "02 · Interior.002",
+        "group": null,
+        "verts": 333,
+        "triangles": 111,
+        "materials": [
+          "Santa María material 73",
+          "Alabastro translúcido · vetas minerales (estudio)"
+        ],
+        "digest": "a141222bef095e5b8c39263b38237bfb908ce1f49beeab6ced9aee0354987edc"
+      }
+    ],
+    "added": []
+  },
+  "sha256": "a8526c41d008a4814298aa3bf4e381f4526ffdb682f5a7bfcb8a7552dcb8f9fc"
+}

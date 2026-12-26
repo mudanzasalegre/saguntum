@@ -1,11 +1,12 @@
+import {readDocument} from '../site-pack/read.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+
 import {amaliaDanesFront,emitAmaliaDanesFront} from '../../dist/js/sagunto-sector21-amalia-fronts.js';
 import {sector21Front,emitSector21Front} from '../../dist/js/sagunto-sector21-fronts.js';
 
-const tile=JSON.parse(readFileSync(new URL('../../dist/assets/territory/b/6_-2.json',import.meta.url)));
-const city=JSON.parse(readFileSync(new URL('../../dist/assets/data/cartography.json',import.meta.url)));
+const tile=readDocument(new URL('../../dist/assets/territory/b/6_-2.json',import.meta.url));
+const city=readDocument(new URL('../../dist/assets/data/cartography.json',import.meta.url));
 const project=(lon,lat)=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
 const id5='cat-3458301YJ3935G_part1-0',id10='cat-3358415YJ3935G_part1-0';
 function outline(id,view){

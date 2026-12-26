@@ -1,7 +1,8 @@
+import {readDocument} from './site-pack/read.mjs';
 import {canvasTestContext} from './canvas-test-context.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+
 import {registerThreeTestLoader} from './three-test-loader.mjs';
 import {majorFront,emitMajorFront} from '../dist/js/sagunto-major-elevations.js';
 import {project} from '../dist/js/territory-coordinates.js';
@@ -11,7 +12,7 @@ const T=await import('three');
 const {openPermanentExcavations}=await import('../dist/js/excavation.js');
 const {createCity}=await import('../dist/js/city.js');
 const assets=new URL('../dist/assets/',import.meta.url);
-const read=name=>JSON.parse(readFileSync(new URL(name,assets)));
+const read=name=>readDocument(new URL(name,assets));
 
 test('a permanent pit preserves the encoding of window UVs outside and across the cut',()=>{
  const geom=new T.BufferGeometry();

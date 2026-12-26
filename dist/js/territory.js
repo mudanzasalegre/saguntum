@@ -12,12 +12,12 @@ import {createGiletFrontage} from './sagunto-sector20-continuidad.js';
 import {createCristReiLinks,createPedresBlavesLower} from './sagunto-pedres-blaves.js';
 import {wantsPlan,markRendered,goToPlan,retry3D} from './render-session.js';
 import * as T from 'three';
-import {sectorBrowser} from './sector-browser.js';
-import {readSector,sectorPose,sectorHash} from './atlas-sectors.js';
+import {minimapToggle} from './minimap-toggle.js';
 import {renderStopRelatedPlaces} from './visit-related-places.js';
 import {renderStopPhotoCollection,renderTheatreHistoricalAlbums,changeTheatreHistoricalAlbum,CASTLE_OVERVIEW_ALBUM} from './castle-panel.js';
 import {project} from './territory-coordinates.js';
 import {beachSlope} from './puerto-orilla.js';
+import {prepareLonja,lonjaGrade} from './ciudad-litoral.js';
 import {resource,territoryBase,networkBase,loadElevation,makeSampler,buildGround} from './territory-ground.js';
 import {createHeritage} from './territory-heritage.js';
 import {movementLead} from './territory-stream-policy.js';
@@ -495,9 +495,9 @@ export async function openSimulator({atlasMode=false}={}){
   // including the keyboard command and taps on the local minimap.
   for(const id of ['expand','extent'])$(id).addEventListener('click',()=>nav?.pauseTour('map'));
   const credits=document.createElement('span');credits.className='sim-attribution';
-  credits.innerHTML='<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · <a href="https://www.ign.es/" target="_blank" rel="noopener">PNOA / IGN</a> · <a href="https://www.catastro.hacienda.gob.es/webinspire/" target="_blank" rel="noopener">Catastro</a> · <a href="https://icv.gva.es/" target="_blank" rel="noopener">ICV</a> · <a href="https://polyhaven.com/license" target="_blank" rel="noopener">Materiales CC0</a>';
+  credits.innerHTML='<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · <a href="https://www.ign.es/" target="_blank" rel="noopener">PNOA / IGN</a> · <a href="https://www.scne.es/" target="_blank" rel="noopener" title="Obra derivada de LiDAR-PNOA-cob3 2022–2025 · CC BY 4.0">LiDAR · SCNE</a> · <a href="https://www.catastro.hacienda.gob.es/webinspire/" target="_blank" rel="noopener">Catastro</a> · <a href="https://icv.gva.es/" target="_blank" rel="noopener" title="CV05 y ortofoto ICV 2025 · Generalitat Valenciana · CC BY 4.0">ICV</a> · <a href="https://polyhaven.com/license" target="_blank" rel="noopener">Materiales CC0</a>';
   document.querySelector('.sim-foot').prepend(credits);
-  $('credits').textContent='Huellas y límites de parcela de Catastro INSPIRE, modelos de elevación y ortofoto PNOA del IGN, límite municipal, ortofoto 2025 y MDSnE 2015 del ICV (CC BY 4.0) y red viaria de OpenStreetMap (ODbL). Las alturas derivan de LiDAR, plantas o estimación. Las fachadas, el reparto del espacio entre calzada y acera y la actividad urbana son interpretativos.';
+  $('credits').textContent='Huellas y límites de parcela de Catastro INSPIRE, modelos de elevación y ortofoto PNOA del IGN, límite municipal, CV05, ortofoto 2025 y MDSnE 2015 del ICV (Generalitat Valenciana, CC BY 4.0), trazados adaptados con LiDAR y red viaria de OpenStreetMap (ODbL). Las alturas derivan de LiDAR, plantas o estimación. Las fachadas, el reparto del espacio entre calzada y acera y la actividad urbana son interpretativos.';
   function panel(id,open){
     if(open){nav?.input.release();nav?.pauseTour('panel');$('instructions').hidden=true;}
     for(const name of ['places','settings']){
@@ -506,11 +506,7 @@ export async function openSimulator({atlasMode=false}={}){
     }
     if(id==='places'&&open)$('query').focus();
   }
-  const sectorUI=sectorBrowser({
-    simulator:!atlasMode,region:()=>selected?.region,
-    beforeOpen(){panel(null,false);map.close();nav?.input.release();nav?.pauseTour('panel');$('instructions').hidden=true;},
-    repeat:()=>openLinkedPlace()
-  });
+  const minimap=minimapToggle($('map-box'),$('map-toggle'),()=>map.redraw(),atlasMode?'progressive':'simulator');
   function hideSceneInterface(context=null){
     panel(null,false);
     document.documentElement.classList.add('sim-clean');
@@ -598,10 +594,6 @@ export async function openSimulator({atlasMode=false}={}){
     updateSantaSectionControls();
   };
   function clear(refresh=true){
-    if(sectorUI.active){
-      sectorUI.sync(null);status.sector=null;status.sectorAerial=false;
-      if(!atlasMode)document.querySelector('.sim-atlas').href=atlasLink(location.href,'auto','#atlas');
-    }
     clearTheatreEra(false);marjalTableView=false;
     if(historical)heritage?.setHistorical(selected.id,false);selected=null;activeStop=null;historical=false;
     status.stop=null;status.stopIndex=0;status.stopCount=0;status.presentationMode=null;
@@ -746,27 +738,7 @@ export async function openSimulator({atlasMode=false}={}){
   $('stop').onchange=e=>chooseStop(e.target.value);
   $('prev').onclick=()=>chooseStop(selected.guide.stops[activeStop.number-2]?.id);
   $('next').onclick=()=>chooseStop(selected.guide.stops[activeStop?.number||0]?.id);
-  function frameSector(view){
-    const {target,position,fov}=sectorPose(view,T,(x,z)=>({x,z}),heightAt,innerWidth/innerHeight,innerHeight);
-    // The full-screen simulator keeps a toolbar over the top of the view.
-    if(view.west&&!view.aerial&&innerWidth<innerHeight)target.y+=innerHeight<680?2:1.38;
-    nav.frame(target,position,fov,true,true);
-  }
   function openLinkedPlace(restored){
-    const view=readSector(location.hash);
-    if(view){
-      tourPanel?.close('selection',false);panel(null,false);map.close();clear();
-      sectorUI.sync(view);status.sector=view.id;status.sectorAerial=view.aerial;
-      if(!atlasMode&&!view.grid)document.querySelector('.sim-atlas').href=atlasLink(location.href,'auto',sectorHash(view));
-      $('instructions').hidden=true;
-      const [x,z]=view.aerial?view.high:view.near;focus2D={x,z};
-      if(nav){
-        if(!flags.buildings){flags.buildings=true;applyFlags();}
-        if(view.visit&&flags.heritage)heritage?.setVisitStop(...view.visit,focus2D);
-        frameSector(view);
-      }else update2D();
-      updateAtlasLinks();return true;
-    }
     const linked=atlasMode?progressiveRoute(location.hash):null;
     const [,simId,simStop]=location.hash.split('/');const id=atlasMode?linked.id:simId,stop=atlasMode?linked.stop:simStop;
     if(linked?.region){const zone=zones.find(p=>p.region===linked.region);if(zone){select(zone,true);updateAtlasLinks();return true;}}
@@ -820,10 +792,10 @@ export async function openSimulator({atlasMode=false}={}){
     $('results').replaceChildren(...nodes);if(!nodes.length)$('results').textContent='Ningún lugar coincide con la búsqueda.';
   }
   $('query').oninput=results;$('region').onchange=results;results();
-  const atlasKeysAvailable=()=>!lost&&!sectorUI.open&&$('settings').hidden&&$('places').hidden&&$('tour-panel').hidden&&$('instructions').hidden;
+  const atlasKeysAvailable=()=>!lost&&$('settings').hidden&&$('places').hidden&&$('tour-panel').hidden&&$('instructions').hidden;
   function update2D(){if(!renderer)map.draw(focus2D,focus2D,{x:0,z:-1});}
   function fallback(message){
-    document.body.classList.add('map-only');$('status').textContent=message;status.ready=true;status.mode='mapa 2D';
+    minimap.reset();document.body.classList.add('map-only');$('status').textContent=message;status.ready=true;status.mode='mapa 2D';
     $('expand').disabled=false;
     $('retry').hidden=false;$('retry').onclick=()=>{save();chooseBackend(requestedBackend());retry3D();};
     $('markers').hidden=true;$('stick').hidden=true;$('altitude').hidden=true;
@@ -873,11 +845,11 @@ export async function openSimulator({atlasMode=false}={}){
   renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();failRender('Contexto WebGL perdido');});
   Object.defineProperty(status,'recover',{value:failRender});
   $('status').textContent='Preparando relieve, costa y edificios…';
-  const [grids,stopModule,visitCameras]=await Promise.all([loadElevation(world.terrain),import('./territory-visit-frames.js'),resource(territoryBase+'visit-cameras.json')]);
+  const [grids,stopModule,visitCameras]=await Promise.all([loadElevation(world.terrain),import('./territory-visit-frames.js'),resource(territoryBase+'visit-cameras.json'),prepareLonja()]);
   const heightAt=makeSampler(grids);stopCamera=stopModule.stopCamera;cameras=visitCameras;
   const sea=createTerritorySea({polygons:world.water,bounds:world.bounds,shorelines:world.shorelines,project,heightAt,mobile,nativeEnvironment:native?.environment,reduced:matchMedia('(prefers-reduced-motion:reduce)').matches});
   scene.add(sea.group);
-  const sandHeight=beachSlope(heightAt);
+  const dockHeight=lonjaGrade(heightAt),sandHeight=beachSlope(dockHeight);
   const underSea=sea.mask.groundHeight(sandHeight);
   // The Glorieta switches four local lamps together. Both renderers must
   // retain those light identities when their intensity returns to zero.
@@ -890,7 +862,7 @@ export async function openSimulator({atlasMode=false}={}){
   let warmStreetAfterFirstDraw=!native&&readVisit()===null&&
     (atlasMode?['','#atlas','#overview'].includes(location.hash):location.hash==='#simulador');
   if(warmStreetAfterFirstDraw)deferNearTreeCrownUntilDraw();
-  heritage=heritageResult;ground.setHeritage(heritage);buildings=createBuildings({scene,world,grids,heritage,photography:ground.photography,dockOptions:{sandHeight,projectUtm:(x,z)=>({x,z}),heightAt,compact:mobile}});
+  heritage=heritageResult;ground.setHeritage(heritage);buildings=createBuildings({scene,world,grids,heritage,photography:ground.photography,dockOptions:{sandHeight,projectUtm:(x,z)=>({x,z}),heightAt:dockHeight,compact:mobile}});
   network=createNetwork({scene,index,heightAt,heritage,mobile,getPathContact:ground.getPathContact,deferStreetMaterial:warmStreetAfterFirstDraw});
   network.streets.add(createPedresBlavesLower({T,project,heightAt:ground.grade}));
   network.streets.add(createPiSquare({projectUtm:(x,z)=>({x,z}),heightAt:ground.grade,compact:mobile}));
@@ -987,7 +959,7 @@ export async function openSimulator({atlasMode=false}={}){
       }else torch.visible=!torch.visible;
     }
     if(action==='map'){
-      nav.input.release();panel(null,false);$('map-box').hidden=false;$('show-map').checked=true;$('expand').click();
+      nav.input.release();panel(null,false);$('map-box').hidden=false;$('show-map').checked=true;minimap.show();$('expand').click();
     }
     if(action==='escape'){
       const entorno=showSceneInterface();
@@ -1060,7 +1032,7 @@ export async function openSimulator({atlasMode=false}={}){
   });
   $('nearby').onclick=()=>command('interact');
   $('dismiss-help').onclick=()=>$('instructions').hidden=true;
-  $('show-map').onchange=e=>{map.close();$('map-box').hidden=!e.target.checked;};
+  $('show-map').onchange=e=>{map.close();$('map-box').hidden=!e.target.checked;if(e.target.checked)minimap.show();};
   $('north').onclick=()=>nav.north();
   $('hide-ui').onclick=()=>hideSceneInterface();
   $('show-ui').onclick=()=>command('escape');
@@ -1075,7 +1047,6 @@ export async function openSimulator({atlasMode=false}={}){
     if(heritage.group.visible!==flags.heritage)buildings.changed();
     buildings.group.visible=flags.buildings;heritage.group.visible=flags.heritage;$('markers').hidden=!flags.labels;
     if(!flags.heritage){clearTheatreEra();heritage.clear();if(historical)clear();}
-    else if(sectorUI.active?.visit)heritage.setVisitStop(...sectorUI.active.visit,focus2D);
     else if(selected&&activeStop)heritage.setVisitStop(selected.id,activeStop.id,activeStop,cameras[selected.id]?.[activeStop.id]?.presentation);
     document.querySelectorAll('[data-flag]').forEach(b=>b.checked=flags[b.dataset.flag]);
     syncMarjalTableFrame(selected);updateSantaSectionControls();syncEntornoView();
@@ -1115,8 +1086,7 @@ export async function openSimulator({atlasMode=false}={}){
   window.addEventListener('resize',()=>{
     resize();
     if(!nav.atVisitFrame)return;
-    if(sectorUI.active)frameSector(sectorUI.active);
-    else if(selected&&activeStop)framePlace(selected,true);
+    if(selected&&activeStop)framePlace(selected,true);
   });
   for(const p of [...zones,...places]){
     const b=document.createElement('button');b.className='sim-marker'+(p.zone?' zone':'');b.textContent=p.name;b.hidden=true;b.onclick=()=>{select(p);writeLink();};
@@ -1259,7 +1229,7 @@ export async function openSimulator({atlasMode=false}={}){
       // At territorial flight speed a neighbourhood can pass before a new
       // exhibit is built. Keep streaming the road corridor and actual view.
       const overflying=native&&nav.mode==='fly'&&nav.speed>180&&detail.range>120;
-      const approach=flags.heritage&&heritage.update(near.x,near.z,detail.range,selected?.id||sectorUI.active?.visit?.[0],budget,overflying?null:lead,nav.atVisitFrame);
+      const approach=flags.heritage&&heritage.update(near.x,near.z,detail.range,selected?.id,budget,overflying?null:lead,nav.atVisitFrame);
       const corridor=approach?{...(lead||{x:near.x,z:near.z,length:0,range:detail.range}),site:approach.site}:lead;
       buildings.update(near.x,near.z,detail.range,budget,corridor,view,peripheral);network.update(near.x,near.z,detail.range,peripheral,flags,corridor);
       status.approach=approach?{...approach,buildings:buildings.stream.live.has(buildings.stream.approachSector),
@@ -1278,7 +1248,7 @@ export async function openSimulator({atlasMode=false}={}){
     renderer.info.reset();gpuTimer.begin();
     try{
       if(native)native.materials.draw(scene,()=>render(scene,camera,contact,tier));
-      else render(scene,camera,contact,tier,heritage.stats.loaded,buildings.stream.revision+network.stream.revision);
+      else heritage.draw(()=>render(scene,camera,contact,tier,heritage.stats.loaded,buildings.stream.revision+network.stream.revision));
     }catch(error){console.error('Render territorial',error);failRender(error.message);return;}
     finally{gpuTimer.end();}
     markRendered();if(ms>0)samples.push(ms);
@@ -1300,7 +1270,7 @@ export async function openSimulator({atlasMode=false}={}){
       status.framesOver100Ms=sorted.filter(duration=>duration>100).length;
       if(native)graphics.materials=native.materials.stats;
       $('stats').textContent=graphics.backend+' · '+graphics.profile+' · '+status.frameMs+' ms/fotograma · '+status.drawCalls+' llamadas · '+status.triangles.toLocaleString('es-ES')+' triángulos · '+status.geometries+' geometrías · '+status.textures+' texturas'+(status.heapMiB?' · JS '+status.heapMiB+' MiB':'')+(gpuTimer.stats.p50Ms!==null?' · GPU '+gpuTimer.stats.p50Ms.toFixed(1)+' ms (render)':'')+' · carga inicial '+(status.loadMs/1000).toFixed(1)+' s';
-      $('engine-detail').textContent=graphics.limits.maxTextureDimension2D+' px de textura máxima · '+graphics.initMs+' ms de arranque · '+graphics.viewport.join(' × ')+' px de render · p95 '+status.frameP95Ms+' ms · '+status.sectors+' sectores · '+(status.fabric.bytes/1048576).toFixed(1)+' MiB de geometría en caché';
+      $('engine-detail').textContent=graphics.limits.maxTextureDimension2D+' px de textura máxima · '+graphics.initMs+' ms de arranque · '+graphics.viewport.join(' × ')+' px de render · p95 '+status.frameP95Ms+' ms · '+status.sectors+' zonas · '+(status.fabric.bytes/1048576).toFixed(1)+' MiB de geometría en caché';
       const visit=heritage.stats.visit;
       const reading=theatreEra==='historical'?'Teatro anterior a 1990':visit?.inspection?'Inspección marina':visit?.section?'Sección de la visita':visit?.mode==='historical'||historical?'Reconstrucción histórica':visit?.interior?'Interior de la visita':'Territorio actual';
       const unavailable=selected&&heritage.stats.failures[selected.id];
@@ -1308,7 +1278,7 @@ export async function openSimulator({atlasMode=false}={}){
       const height=Math.round(camera.position.y-heightAt(camera.position.x,camera.position.z));
       status.speedKmh=Math.round(nav.speed*36)/10;status.heightAGL=height;status.nearby=nearby?.id||null;
       const movement=nav.mode==='orbit'?'':(nav.mode==='walk'?'A pie':'Vuelo libre')+' · '+status.speedKmh.toLocaleString('es-ES')+' km/h · ';
-      $('status').textContent=(nav.landing?'Buscando suelo transitable':loadingVisit?'Cargando la visita':pending?'Cargando sectores':reading)+' · '+movement+Math.abs(height).toLocaleString('es-ES')+(height<0?' m bajo el terreno':' m sobre terreno');
+      $('status').textContent=(nav.landing?'Buscando suelo transitable':loadingVisit?'Cargando la visita':pending?'Cargando el entorno':reading)+' · '+movement+Math.abs(height).toLocaleString('es-ES')+(height<0?' m bajo el terreno':' m sobre terreno');
       if(unavailable)$('status').textContent='Visita 3D no disponible · '+unavailable;
       else if(status.night&&nocturne.stats.error)$('status').textContent='Alumbrado sin conexión. Vuelve a activar Noche para reintentar.';
       if($('quality').value==='auto'){

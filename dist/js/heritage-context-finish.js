@@ -3,7 +3,7 @@ import {FAMILIES,contextFamily,eligibleMaterial,metricUV,fallbackPixels} from '.
 
 // Same CC0 architecture scan cells already shipped for the territorial renderer.
 // The fallback stays available without waiting for image downloads.
-const dir=new URL('../assets/materials/architecture/',import.meta.url);
+import {architectureImage} from './architecture-delivery.js';
 let scans,neutral;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const linear=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4;
@@ -12,9 +12,11 @@ async function loadBitmap(name){
   const compact=typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matches;
   for(const small of [compact,!compact]){
     try{
-      const response=await fetch(new URL(name+(small?'-compact':'')+'.webp',dir));
-      if(!response.ok)throw Error(response.status);
-      return await createImageBitmap(await response.blob(),{colorSpaceConversion:'none'});
+      return await architectureImage(name,small,async url=>{
+        const response=await fetch(url);
+        if(!response.ok)throw Error(response.status);
+        return createImageBitmap(await response.blob(),{colorSpaceConversion:'none'});
+      });
     }catch(error){if(small!==compact)throw error;}
   }
 }

@@ -1,0 +1,788 @@
+{
+  "sourceSHA256": "8be5f358ef461f1f33e58914e21fc484a341a366bd3963bc7f3306cbbffd974f",
+  "version": 33,
+  "engine": "4.3.2",
+  "crownMeasurements": {
+    "crown-N": {
+      "axes": [
+        1
+      ],
+      "coefficients": [
+        0.007859323982017295,
+        23.265013231153645
+      ],
+      "train": {
+        "n": 24,
+        "rms": 0.02573766528584297,
+        "median": -0.0006261931918967178,
+        "p95abs": 0.04130841628975457
+      },
+      "excludedTraining": 3,
+      "holdout": {
+        "n": 8,
+        "rms": 0.039366805538744415,
+        "median": 0.005977219811539314,
+        "p95abs": 0.07962455412920764
+      },
+      "all": {
+        "n": 35,
+        "rms": 0.058576999992893446,
+        "median": 0.002968394527030682,
+        "p95abs": 0.11669577712719736
+      },
+      "testIndices": [
+        2,
+        4,
+        6,
+        16,
+        17,
+        22,
+        25,
+        29
+      ],
+      "limits": [
+        5.12,
+        5.81,
+        -15.65,
+        8.8
+      ],
+      "cluster": [
+        5.16,
+        5.75,
+        -14.9,
+        7.7,
+        22.94,
+        23.57
+      ]
+    },
+    "crown-S": {
+      "axes": [
+        1
+      ],
+      "coefficients": [
+        0.00772685083733169,
+        23.225380906563327
+      ],
+      "train": {
+        "n": 30,
+        "rms": 0.030322340858874395,
+        "median": 0.0026171415825828603,
+        "p95abs": 0.05540028622383522
+      },
+      "excludedTraining": 0,
+      "holdout": {
+        "n": 9,
+        "rms": 0.032561792209391704,
+        "median": 0.0072875060450705575,
+        "p95abs": 0.05910682462764426
+      },
+      "all": {
+        "n": 39,
+        "rms": 0.030853567911470568,
+        "median": 0.0037555198288465874,
+        "p95abs": 0.058531896904689164
+      },
+      "testIndices": [
+        2,
+        3,
+        6,
+        10,
+        13,
+        20,
+        30,
+        36,
+        38
+      ],
+      "limits": [
+        -8.56,
+        -7.96,
+        -15.65,
+        8.8
+      ],
+      "cluster": [
+        -8.57,
+        -8,
+        -14.9,
+        7.7,
+        22.9,
+        23.54
+      ]
+    }
+  },
+  "citation": "Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es",
+  "spurLowerVerticesInset": 27,
+  "objects": {
+    "preservedMeshes": 695,
+    "preservedDigest": "6ab7bbd2943e8a727f78def11591c4c737a170eff7a18d3bda262e7e631d9fe5",
+    "replaced": [
+      {
+        "name": "Encuentros de terrazas · volúmenes de estudio",
+        "source_geometry_id": null,
+        "owner": "santa-maria",
+        "collection": "06 · Cubiertas de sustitución (candidato)",
+        "group": "exterior",
+        "verts": 588,
+        "triangles": 196,
+        "materials": [
+          "Sillería exterior · piedra caliza y arenisca, juntas"
+        ],
+        "digest": "cd3fe79a9e4877a6a33d5e7946330bb47d22ae0fc93f7c18c41fa66983d0911b"
+      },
+      {
+        "name": "Santa María · arcadas-cara-exterior · stone.002",
+        "source_geometry_id": 39,
+        "owner": "santa-maria",
+        "collection": "02 · Exterior.001",
+        "group": "exterior",
+        "verts": 456,
+        "triangles": 152,
+        "materials": [
+          "Sillería exterior · piedra caliza y arenisca, juntas"
+        ],
+        "digest": "387729bc4b30e8c340454c607d4cb980a71eefecebeeb8c508994b95ea768417"
+      },
+      {
+        "name": "Santa María · arcadas-cara-exterior · stone.003",
+        "source_geometry_id": 42,
+        "owner": "santa-maria",
+        "collection": "02 · Exterior.001",
+        "group": "exterior",
+        "verts": 672,
+        "triangles": 224,
+        "materials": [
+          "Sillería exterior · piedra caliza y arenisca, juntas"
+        ],
+        "digest": "58ec0ebe4f2f03d7c71af581d8c5d0fa2506cfbb081e1f665d175a29a0e753e3"
+      },
+      {
+        "name": "Santa María · claristorio · trim.001",
+        "source_geometry_id": 44,
+        "owner": "santa-maria",
+        "collection": "02 · Exterior.001",
+        "group": "exterior",
+        "verts": 22746,
+        "triangles": 7582,
+        "materials": [
+          "V33 · caliza de los cercos",
+          "V33 · derrame de piedra",
+          "V33 · caliza de la tracería",
+          "V33 · varilla oscura"
+        ],
+        "digest": "6ad6df3e60b8595a4d14e85a66e3fc78cb96241f5522714779d86b782974add6"
+      },
+      {
+        "name": "V32 · Mediodía · tres estribos sobre las capillas",
+        "source_geometry_id": null,
+        "owner": "santa-maria",
+        "collection": "12 · Santa María · alzados de las terrazas",
+        "group": "exterior",
+        "verts": 342,
+        "triangles": 114,
+        "materials": [
+          "Sillería exterior · piedra caliza y arenisca, juntas",
+          "V32 · remate de caliza gris cálida"
+        ],
+        "digest": "9c45e91d3e88e8816e99a8b60050c6aee37df179b9ea0297c837dd757afff942"
+      }
+    ],
+    "added": [
+      {
+        "name": "V33 · Cornisas y entregas de arcos de desagüe",
+        "source_geometry_id": null,
+        "owner": "santa-maria",
+        "collection": "13 · Santa María · claristorio y aleros",
+        "group": "exterior",
+        "verts": 1032,
+        "triangles": 344,
+        "materials": [
+          "Sillería exterior · piedra caliza y arenisca, juntas",
+          "V32 · remate de caliza gris cálida"
+        ],
+        "digest": "26ad0686f66ab5c8e02d93d5cdb86ea3ac6f70132e062922805119f9d4546c7b"
+      },
+      {
+        "name": "V33 · Nueve luces con cierre exterior",
+        "source_geometry_id": null,
+        "owner": "santa-maria",
+        "collection": "13 · Santa María · claristorio y aleros",
+        "group": "exterior",
+        "verts": 729,
+        "triangles": 243,
+        "materials": [
+          "V33 · cierre claro mate",
+          "V33 · cierre en sombra"
+        ],
+        "digest": "b03f9a78aad42cef027976d59a9cb1424b4486eeaea1019eadf30f6eb160fd5d"
+      }
+    ]
+  },
+  "controls": {
+    "S-lateral": {
+      "x": -16.470000499725842,
+      "t": 2.675,
+      "sill": 10.55,
+      "peak": 14.68,
+      "width": 1.27,
+      "rise": 1.11,
+      "back": -16.210591736839245,
+      "pointed": true,
+      "originalFacePair": 14,
+      "samples": 2701,
+      "missed": 0,
+      "closed": 1337,
+      "deep": 1337
+    },
+    "S-extremo-oeste": {
+      "x": -8.399999564975253,
+      "t": -21.6,
+      "sill": 16.98,
+      "peak": 20.23,
+      "width": 1.98,
+      "rise": 0.33,
+      "back": -8.114999564975253,
+      "pointed": false,
+      "originalFacePair": 22,
+      "samples": 2701,
+      "missed": 0,
+      "closed": 1297,
+      "deep": 1297
+    },
+    "S-claro-pies": {
+      "x": -8.399999858786547,
+      "t": -9.55,
+      "sill": 15.95,
+      "peak": 19.37,
+      "width": 2.0,
+      "rise": 0.42,
+      "back": -8.114999858786547,
+      "pointed": false,
+      "originalFacePair": 30,
+      "samples": 2701,
+      "missed": 0,
+      "closed": 1291,
+      "deep": 1291
+    },
+    "S-claro-torre": {
+      "x": -8.400000389397842,
+      "t": 2.675,
+      "sill": 15.95,
+      "peak": 21.53,
+      "width": 2.0,
+      "rise": 1.64,
+      "back": -8.115000389397842,
+      "pointed": true,
+      "originalFacePair": 32,
+      "samples": 2701,
+      "missed": 0,
+      "closed": 1333,
+      "deep": 1333
+    },
+    "N-extremo-oeste": {
+      "x": 6.000000246325562,
+      "t": -21.6,
+      "sill": 16.98,
+      "peak": 19.89,
+      "width": 1.9,
+      "rise": 0.2,
+      "back": 5.716528081377108,
+      "pointed": false,
+      "originalFacePair": 40,
+      "samples": 2701,
+      "missed": 0,
+      "closed": 1275,
+      "deep": 1275
+    },
+    "N-claro-pies": {
+      "x": 5.999999932106182,
+      "t": -9.55,
+      "sill": 15.78,
+      "peak": 19.21,
+      "width": 2.02,
+      "rise": 0.37,
+      "back": 5.714999932106182,
+      "pointed": false,
+      "originalFacePair": 48,
+      "samples": 2701,
+      "missed": 0,
+      "closed": 1297,
+      "deep": 1297
+    },
+    "N-claro-torre": {
+      "x": 5.999999932077582,
+      "t": 2.675,
+      "sill": 15.78,
+      "peak": 21.08,
+      "width": 2.02,
+      "rise": 1.66,
+      "back": 5.714999932077582,
+      "pointed": true,
+      "originalFacePair": 50,
+      "samples": 2701,
+      "missed": 0,
+      "closed": 1319,
+      "deep": 1319
+    },
+    "N-lateral-pies": {
+      "x": 14.370000724364838,
+      "t": -9.55,
+      "sill": 9.85,
+      "peak": 14.51,
+      "width": 1.19,
+      "rise": 1.03,
+      "back": 14.113647631581333,
+      "pointed": true,
+      "originalFacePair": 66,
+      "samples": 2701,
+      "missed": 0,
+      "closed": 1369,
+      "deep": 1369
+    },
+    "N-lateral-torre": {
+      "x": 14.370000056465287,
+      "t": 2.675,
+      "sill": 9.85,
+      "peak": 14.51,
+      "width": 1.19,
+      "rise": 1.03,
+      "back": 14.11364696368178,
+      "pointed": true,
+      "originalFacePair": 68,
+      "samples": 2701,
+      "missed": 0,
+      "closed": 1369,
+      "deep": 1369
+    }
+  },
+  "rays": {
+    "temple": {
+      "samples": 6391,
+      "paired": 6391,
+      "lost": 0,
+      "gained": 0,
+      "changed": 148,
+      "before": {
+        "n": 6391,
+        "rms": 1.3806366992736707,
+        "median": 0.007021606445306361,
+        "p95abs": 0.7646649169921815,
+        "maxabs": 27.689368774414064
+      },
+      "after": {
+        "n": 6391,
+        "rms": 1.3484165213006758,
+        "median": 0.007967407226558976,
+        "p95abs": 0.7359694213867201,
+        "maxabs": 27.689368774414064
+      }
+    },
+    "temple_no_inset": {
+      "samples": 6737,
+      "paired": 6737,
+      "lost": 0,
+      "gained": 0,
+      "changed": 149,
+      "before": {
+        "n": 6737,
+        "rms": 1.8140578477037952,
+        "median": 0.009684936523441934,
+        "p95abs": 0.9086580810546876,
+        "maxabs": 27.689368774414064
+      },
+      "after": {
+        "n": 6737,
+        "rms": 1.7908778535026175,
+        "median": 0.010540283203127387,
+        "p95abs": 0.8782613525390613,
+        "maxabs": 27.689368774414064
+      }
+    },
+    "context": {
+      "samples": 7066,
+      "paired": 7066,
+      "lost": 0,
+      "gained": 0,
+      "changed": 0,
+      "before": {
+        "n": 7066,
+        "rms": 1.4566126312348073,
+        "median": 0.246606811523435,
+        "p95abs": 3.0874627075195313,
+        "maxabs": 9.952367919921883
+      },
+      "after": {
+        "n": 7066,
+        "rms": 1.4566126312348073,
+        "median": 0.246606811523435,
+        "p95abs": 3.0874627075195313,
+        "maxabs": 9.952367919921883
+      }
+    },
+    "crown-N": {
+      "samples": 35,
+      "paired": 35,
+      "lost": 0,
+      "gained": 0,
+      "changed": 35,
+      "before": {
+        "n": 35,
+        "rms": 0.4598868958744554,
+        "median": -0.47703601074218227,
+        "p95abs": 0.5391802368164065,
+        "maxabs": 0.5577659912109425
+      },
+      "after": {
+        "n": 35,
+        "rms": 0.05772340249245707,
+        "median": 0.00295336914062716,
+        "p95abs": 0.11669042968750311,
+        "maxabs": 0.24181140136718682
+      },
+      "holdout": {
+        "samples": 8,
+        "paired": 8,
+        "lost": 0,
+        "gained": 0,
+        "changed": 8,
+        "before": {
+          "n": 8,
+          "rms": 0.45785908533090636,
+          "median": -0.4699868774414071,
+          "p95abs": 0.5155944519043018,
+          "maxabs": 0.5238050537109444
+        },
+        "after": {
+          "n": 8,
+          "rms": 0.03936765517295942,
+          "median": 0.005976074218750682,
+          "p95abs": 0.07962856445312237,
+          "maxabs": 0.10165515136718284
+        }
+      },
+      "withoutVerticalFilter": {
+        "samples": 37,
+        "paired": 37,
+        "lost": 0,
+        "gained": 0,
+        "changed": 37,
+        "before": {
+          "n": 37,
+          "rms": 0.4908136717731676,
+          "median": -0.47703601074218227,
+          "p95abs": 0.5452622802734367,
+          "maxabs": 1.2239631347656257
+        },
+        "after": {
+          "n": 37,
+          "rms": 0.1590696775597224,
+          "median": 0.00295336914062716,
+          "p95abs": 0.2927103271484345,
+          "maxabs": 0.7571510009765632
+        }
+      }
+    },
+    "crown-S": {
+      "samples": 39,
+      "paired": 39,
+      "lost": 0,
+      "gained": 0,
+      "changed": 39,
+      "before": {
+        "n": 39,
+        "rms": 0.565031875434914,
+        "median": -0.6017076416015641,
+        "p95abs": 0.693646362304689,
+        "maxabs": 0.7199885253906331
+      },
+      "after": {
+        "n": 39,
+        "rms": 0.10429804904977048,
+        "median": -0.00725476074218534,
+        "p95abs": 0.060072290039066466,
+        "maxabs": 0.622291992187499
+      },
+      "holdout": {
+        "samples": 9,
+        "paired": 9,
+        "lost": 0,
+        "gained": 0,
+        "changed": 9,
+        "before": {
+          "n": 9,
+          "rms": 0.5488769610451387,
+          "median": -0.5839396972656203,
+          "p95abs": 0.6656707763671875,
+          "maxabs": 0.668313110351562
+        },
+        "after": {
+          "n": 9,
+          "rms": 0.032558400659307256,
+          "median": 0.007293579101556702,
+          "p95abs": 0.05909497070312851,
+          "maxabs": 0.07136425781250466
+        }
+      },
+      "withoutVerticalFilter": {
+        "samples": 54,
+        "paired": 54,
+        "lost": 0,
+        "gained": 0,
+        "changed": 54,
+        "before": {
+          "n": 54,
+          "rms": 3.580155157855079,
+          "median": -0.4272425537109399,
+          "p95abs": 6.807733673095707,
+          "maxabs": 6.87971606445312
+        },
+        "after": {
+          "n": 54,
+          "rms": 2.033419163769954,
+          "median": 0.000316955566404431,
+          "p95abs": 7.4517180236816385,
+          "maxabs": 7.477977172851567
+        }
+      }
+    },
+    "spur-S1": {
+      "samples": 19,
+      "paired": 19,
+      "lost": 0,
+      "gained": 0,
+      "changed": 0,
+      "before": {
+        "n": 19,
+        "rms": 0.04453213129835075,
+        "median": -0.006228515624997044,
+        "p95abs": 0.08244604492187049,
+        "maxabs": 0.09108898925781261
+      },
+      "after": {
+        "n": 19,
+        "rms": 0.04453213129835075,
+        "median": -0.006228515624997044,
+        "p95abs": 0.08244604492187049,
+        "maxabs": 0.09108898925781261
+      },
+      "holdout": {
+        "samples": 4,
+        "paired": 4,
+        "lost": 0,
+        "gained": 0,
+        "changed": 0,
+        "before": {
+          "n": 4,
+          "rms": 0.057997191535688226,
+          "median": 0.027432983398441024,
+          "p95abs": 0.08636340332031336,
+          "maxabs": 0.09108898925781261
+        },
+        "after": {
+          "n": 4,
+          "rms": 0.057997191535688226,
+          "median": 0.027432983398441024,
+          "p95abs": 0.08636340332031336,
+          "maxabs": 0.09108898925781261
+        }
+      },
+      "withoutVerticalFilter": {
+        "samples": 19,
+        "paired": 19,
+        "lost": 0,
+        "gained": 0,
+        "changed": 0,
+        "before": {
+          "n": 19,
+          "rms": 0.04453213129835075,
+          "median": -0.006228515624997044,
+          "p95abs": 0.08244604492187049,
+          "maxabs": 0.09108898925781261
+        },
+        "after": {
+          "n": 19,
+          "rms": 0.04453213129835075,
+          "median": -0.006228515624997044,
+          "p95abs": 0.08244604492187049,
+          "maxabs": 0.09108898925781261
+        }
+      }
+    },
+    "spur-S2": {
+      "samples": 13,
+      "paired": 13,
+      "lost": 0,
+      "gained": 0,
+      "changed": 0,
+      "before": {
+        "n": 13,
+        "rms": 0.01625480209987355,
+        "median": 0.0028813476562419282,
+        "p95abs": 0.030450073242187157,
+        "maxabs": 0.031249877929681702
+      },
+      "after": {
+        "n": 13,
+        "rms": 0.01625480209987355,
+        "median": 0.0028813476562419282,
+        "p95abs": 0.030450073242187157,
+        "maxabs": 0.031249877929681702
+      },
+      "holdout": {
+        "samples": 3,
+        "paired": 3,
+        "lost": 0,
+        "gained": 0,
+        "changed": 0,
+        "before": {
+          "n": 3,
+          "rms": 0.019158185194860903,
+          "median": 0.0028813476562419282,
+          "p95abs": 0.02920308837890104,
+          "maxabs": 0.031249877929681702
+        },
+        "after": {
+          "n": 3,
+          "rms": 0.019158185194860903,
+          "median": 0.0028813476562419282,
+          "p95abs": 0.02920308837890104,
+          "maxabs": 0.031249877929681702
+        }
+      },
+      "withoutVerticalFilter": {
+        "samples": 14,
+        "paired": 14,
+        "lost": 0,
+        "gained": 0,
+        "changed": 0,
+        "before": {
+          "n": 14,
+          "rms": 0.7695209622473934,
+          "median": -0.0010859375000080718,
+          "p95abs": 1.0278529602050734,
+          "maxabs": 2.8786872558593757
+        },
+        "after": {
+          "n": 14,
+          "rms": 0.7695209622473934,
+          "median": -0.0010859375000080718,
+          "p95abs": 1.0278529602050734,
+          "maxabs": 2.8786872558593757
+        }
+      }
+    },
+    "spur-S3": {
+      "samples": 18,
+      "paired": 18,
+      "lost": 0,
+      "gained": 0,
+      "changed": 0,
+      "before": {
+        "n": 18,
+        "rms": 0.029771097554739834,
+        "median": -0.004687622070314035,
+        "p95abs": 0.05145705566406133,
+        "maxabs": 0.06795153808593568
+      },
+      "after": {
+        "n": 18,
+        "rms": 0.029771097554739834,
+        "median": -0.004687622070314035,
+        "p95abs": 0.05145705566406133,
+        "maxabs": 0.06795153808593568
+      },
+      "holdout": {
+        "samples": 4,
+        "paired": 4,
+        "lost": 0,
+        "gained": 0,
+        "changed": 0,
+        "before": {
+          "n": 4,
+          "rms": 0.030544614983819326,
+          "median": -0.015960205078123124,
+          "p95abs": 0.046221191406249314,
+          "maxabs": 0.04854626464843648
+        },
+        "after": {
+          "n": 4,
+          "rms": 0.030544614983819326,
+          "median": -0.015960205078123124,
+          "p95abs": 0.046221191406249314,
+          "maxabs": 0.04854626464843648
+        }
+      },
+      "withoutVerticalFilter": {
+        "samples": 19,
+        "paired": 19,
+        "lost": 0,
+        "gained": 0,
+        "changed": 0,
+        "before": {
+          "n": 19,
+          "rms": 0.33591016625025955,
+          "median": -0.005236328125008072,
+          "p95abs": 0.207030419921871,
+          "maxabs": 1.4587403564453183
+        },
+        "after": {
+          "n": 19,
+          "rms": 0.33591016625025955,
+          "median": -0.005236328125008072,
+          "p95abs": 0.207030419921871,
+          "maxabs": 1.4587403564453183
+        }
+      }
+    },
+    "west-N": {
+      "samples": 27,
+      "paired": 27,
+      "lost": 0,
+      "gained": 0,
+      "changed": 26,
+      "before": {
+        "n": 27,
+        "rms": 0.6085241985878432,
+        "median": -0.5633952636718789,
+        "p95abs": 1.066642578125005,
+        "maxabs": 1.2788676757812567
+      },
+      "after": {
+        "n": 27,
+        "rms": 0.35724128001107697,
+        "median": -0.03517504882812261,
+        "p95abs": 0.7513680541992229,
+        "maxabs": 1.0370002441406285
+      }
+    },
+    "west-S": {
+      "samples": 19,
+      "paired": 19,
+      "lost": 0,
+      "gained": 0,
+      "changed": 19,
+      "before": {
+        "n": 19,
+        "rms": 0.6322383804303389,
+        "median": -0.45433154296874534,
+        "p95abs": 0.7856788330078129,
+        "maxabs": 1.5031871337890692
+      },
+      "after": {
+        "n": 19,
+        "rms": 0.23832011900322056,
+        "median": -0.011399414062495339,
+        "p95abs": 0.6499671630859392,
+        "maxabs": 0.8209056396484442
+      }
+    }
+  },
+  "provenance": "EGA26 fig. 4, Perales ARSE 57 p.130, Carme Rosario Torrejón 2019 and Recorriendo Europa 2024. Window profiles, positions and material colours interpreted. PNOA 2023 for parapet elevations.",
+  "exclusions": [
+    "Original reference scene and separate interior",
+    "Window inscriptions and precise carved patterns",
+    "Apse and northern bell tower",
+    "All context, access and street surfaces"
+  ],
+  "sha256": "d1500f03ee778221191c7b97e97330bc15008362e43bde3e611aedb148a090d5",
+  "bytes": 56932400,
+  "file": "01-santa-maria-v33.blend"
+}

@@ -1,5 +1,7 @@
 // Local metres in each tile. A common height grid keeps the rims, tactile
 // crossings and painted marks on exactly the same planes as the roadway.
+import {drawStreetEdges} from './ciudad-cierres.js';
+import {cityPaving} from './ciudad-malla.js';
 import {createPavingTessellator} from './conforming-paving.js';
 import {drawBasins,ditchMask} from './courtyard-water.js';
 import {Color} from '../assets/vendor/three.core.js';
@@ -93,13 +95,14 @@ export function shoulderDrop(sections,x,z){
   }
   return .37*Math.max(0,d)-.025;
 }
-export function drawAvenueTile({size,grid:raw,steps,frame,cells,layers,resolution,base,origin,atlas,basins,ties,banks,batter}){
+export function drawAvenueTile({size,grid:raw,steps,frame,cells,cityFirst,edges,layers,resolution,base,origin,atlas,basins,ties,banks,batter}){
   const grid=avenueGrade(raw,steps,atlas);
   const step=size/steps,width=steps+1;
   fitBanks(banks,origin,grid,steps,step,base);
   const address=x=>Math.max(0,Math.min(steps,Math.round(x/step)));
   const ground=(x,z)=>grid[address(x)+address(z)*width];
-  const sample=createPavingTessellator(ground,{step,offset:base});
+  const sample=cityPaving(createPavingTessellator(ground,{step,offset:base}),
+    {step,steps,cells,cityFirst,layers,colours});
   const mask=new Uint8Array(resolution*resolution),buffers={};
   const [x0,z0,xx,xz,zx,zz]=frame;
   const unpack=a=>{
@@ -145,6 +148,8 @@ export function drawAvenueTile({size,grid:raw,steps,frame,cells,layers,resolutio
       }
     }
   }
+  sample.finish?.(mask,resolution);
+  drawStreetEdges(buffers,edges,frame,grid,steps,base);
   drawBasins(buffers,basins,frame,origin);
   drawBanks(buffers,banks,frame,origin,grid,steps,step,base);
   for(const batch of Object.values(buffers)){

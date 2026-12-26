@@ -54,7 +54,7 @@ export function terrainMap({world,network,zones,places,onPoint}){
   }
   function draw(p,target,direction){
     last=[p,target,direction];
-    if(box.hidden)return;
+    if(box.hidden||box.classList.contains('map-folded'))return;
     background();if(!transform)return;ctx.drawImage(base,0,0);
     const {x,z}=transform;
     if(target&&Math.hypot(target.x-p.x,target.z-p.z)>80){
@@ -102,7 +102,7 @@ export function terrainMap({world,network,zones,places,onPoint}){
     shiftZ=Math.max(north-(t+b)/2,Math.min(south-(t+b)/2,shiftZ-forward*span*dt*.55));
     dirty=true;if(last)draw(...last);
   }
-  return {draw,follow,pan,setImage(value){image=value;redraw();},setContemporaryBase(value){
+  return {draw,follow,pan,redraw,setImage(value){image=value;redraw();},setContemporaryBase(value){
     const next=!!value;if(next===contemporaryBase)return;
     contemporaryBase=next;labels();
   },setVisit(p,stop){visitPlace=p;local.set(p,stop);useLocal=!!p;municipal=false;wide=false;labels();redraw();},

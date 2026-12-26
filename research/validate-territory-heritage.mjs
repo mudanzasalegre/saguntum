@@ -58,7 +58,7 @@ try{
   const T=window.T=await import('/assets/vendor/three.module.js');
   const ground=await import('/js/territory-ground.js');
   const {project}=await import('/js/territory-coordinates.js');
-  const {modelId,releaseModel}=await import('/js/territory-heritage-models.js');
+  const {buildHeritageModel,modelId,releaseModel}=await import('/js/territory-heritage-models.js');
   const {createTerritorySea}=await import('/js/territory-sea.js');
   window.meta=await(await fetch('/assets/territory/world.json')).json();
   window.inventory=await(await import('/js/territory-heritage-catalog.js')).loadHeritageCatalog(project);
@@ -70,15 +70,20 @@ try{
   window.sea=createTerritorySea({polygons:meta.water,shorelines:meta.shorelines,project,heightAt,mobile:true});
   window.terrain=await ground.buildGround(scene,grids,sea.mask.groundHeight(heightAt),gl);
   window.masks=(await import('/js/territory-heritage-roadmask.js')).atlasRoadMasks();
-  window.source={relief:[],maskRoadMaterial:masks.apply};terrain.setHeritage(source);
-  const {hasAtlasContext}=await import('/js/territory-heritage-contexts.js');
-  window.code={modelId,releaseModel,heightAt,project,hasAtlasContext};
+  window.source={group:new T.Group(),relief:[],maskRoadMaterial:masks.apply};terrain.setHeritage(source);
+  const {loadAtlasContext}=await import('/js/territory-heritage-contexts.js');
+  const hasAtlasContext=id=>loadAtlasContext(id)!==null;
+  window.code={buildHeritageModel,modelId,releaseModel,heightAt,project,hasAtlasContext};
   return [...new Set(inventory.places.map(p=>modelId(p.id)))];
  });
  for(const id of ids){
   const stats=await run(async id=>{
    const place=inventory.places.find(p=>code.modelId(p.id)===id),{x,z}=place,start=performance.now();
-   const m=await loader.load(id);masks.update([m]);source.relief=[m.relief];terrain.update(x,z,80);
+   // Mirror the production policy. Castle ground carries a live grade sampler
+   // and the square has a live park. Neither can be cloned into a worker.
+   const native=id==='castle'||id==='glorieta'||!!inventory.records[id]?.scene;
+   const m=native?await code.buildHeritageModel(id,{...inventory,project:code.project,heightAt:code.heightAt,needed:()=>true}):await loader.load(id);
+   masks.update([m]);source.group=m.group;source.relief=[m.relief];terrain.update(x,z,80);
    const lite={...m.setDensity(3000,0)},close={...m.setDensity(10,2)};
    if(close.total&&(close.instances!==close.total||lite.instances>=close.instances))throw Error(id+' densidad de paisaje incorrecta');
    const base=code.heightAt(x,z);
@@ -98,7 +103,7 @@ try{
    const visible=()=>{let n=0;m.group.traverseVisible(o=>{if(o.isMesh)n++;});return n;};
    const present=visible();m.setHistorical(true);const historic=visible();
    if(['pantalan','puerto-antiguo','berenguer'].includes(id)&&present===historic)throw Error(id+' falta la fase alternativa');
-   code.releaseModel(m.group);gl.renderLists.dispose();
+   source.group=new T.Group();code.releaseModel(m.group);gl.renderLists.dispose();
    return {id,ms:Math.round(performance.now()-start),draws,tris,glError,context:m.contextStats,lamps:lamps.length,landscape:close.total?{original:close.total,close:close.instances,far:lite.instances}:null,
     cuts:m.relief.cuts.length,deltaMin:Math.round(100*deltaMin)/100};
   },id);

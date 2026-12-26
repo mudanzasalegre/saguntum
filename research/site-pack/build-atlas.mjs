@@ -12,6 +12,7 @@ const file=new URL('../../dist/js/atlas-packed.js',import.meta.url);
 // copy of encoded images, ground data and street polygons in the deployment.
 const shared=[
  'atlas-opening','territory-heritage-catalog','territory-realism','night-field',
+ 'ciudad-cubiertas','blender-render','asset-delivery','architecture-delivery',
  'sagunto-north-visits','theatre-pre-reform-assembly','theatre-pre-reform-atlas-ground',
  'antiquarium-inscription','glorieta-romeu-patina','quarter-footways','castle-west-dem',
  'atlas-overlaps-data','sector-streets-plan','territory-heritage-silhouettes',

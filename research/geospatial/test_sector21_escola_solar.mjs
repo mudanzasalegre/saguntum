@@ -1,10 +1,11 @@
+import {readDocument} from '../site-pack/read.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+
 import {ESCOLA_SOLAR_PART,emitEscolaSolar,isEscolaSharedEdge} from '../../dist/js/sagunto-escola-solar.js';
 import {insideRing} from '../../dist/js/territory-coordinates.js';
 
-const tile=JSON.parse(readFileSync(new URL('../../dist/assets/territory/b/6_-2.json',import.meta.url)));
+const tile=readDocument(new URL('../../dist/assets/territory/b/6_-2.json',import.meta.url));
 const part=tile.buildings.find(b=>b.id===ESCOLA_SOLAR_PART);
 const emitAt=overrides=>{
  const output=[];
@@ -36,7 +37,7 @@ test('wrong building, failed containment or a sloping deck emit nothing',()=>{
 });
 
 test('Atlas exception applies to the measured 0.008 m² edge crossing only',()=>{
- const geo=JSON.parse(readFileSync(new URL('../../dist/assets/data/cartography.json',import.meta.url)));
+ const geo=readDocument(new URL('../../dist/assets/data/cartography.json',import.meta.url));
  const project=(lon,lat)=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
  const outline=id=>geo.buildings.find(b=>b.id===id).coordinates.slice(0,-1).map(ll=>project(...ll));
  const part=outline(ESCOLA_SOLAR_PART),neighbor=outline('cat-3457912YJ3935G_part1-0');

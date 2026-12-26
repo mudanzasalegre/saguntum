@@ -1,14 +1,15 @@
 // First native TSL port of the ordinary urban material families. This is a
 // pilot, not an equivalent port of all the Atlas GLSL, masks or coastal Water.
 import * as G from 'three/webgpu';
+import {architectureImage} from './architecture-delivery.js';
 import {attribute,uv,positionWorld,cameraPosition,texture,uniform,float,vec2,vec3,fract,floor,mod,mix,smoothstep,step,clamp,abs,sin,max,distance,time} from 'three/tsl';
 const assets=new URL('../assets/materials/',import.meta.url);
 async function readTexture(name,srgb,compact=false){
  const loader=new G.TextureLoader();
- const path=small=>new URL(name+(small?'-compact':'')+'.webp',assets).href;
+ const load=small=>architectureImage(name.slice('architecture/'.length),small,url=>loader.loadAsync(url));
  let map;
- try{map=await loader.loadAsync(path(compact));}
- catch(error){if(!compact)map=await loader.loadAsync(path(true));else throw error;}
+ try{map=await load(compact);}
+ catch(error){if(!compact)map=await load(true);else throw error;}
  map.colorSpace=srgb?G.SRGBColorSpace:G.NoColorSpace;
  map.anisotropy=compact?4:8;
  return map;

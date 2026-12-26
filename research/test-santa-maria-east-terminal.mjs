@@ -1,6 +1,7 @@
+import {readDocument} from './site-pack/read.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {readFileSync} from 'node:fs';
+
 import {pathToFileURL} from 'node:url';
 import {registerThreeTestLoader} from './three-test-loader.mjs';
 registerThreeTestLoader();
@@ -13,7 +14,7 @@ const [
 ]);
 const mock=new Proxy({},{get:(o,k)=>o[k]??(k==='createRadialGradient'?()=>({addColorStop(){}}):()=>{}),set:(o,k,v)=>(o[k]=v,true)});
 globalThis.document={createElement:()=>({getContext:()=>mock}),querySelector:()=>({checked:true})};
-const read=name=>JSON.parse(readFileSync(new URL('../dist/assets/data/'+name+'.json',import.meta.url),'utf8'));
+const read=name=>readDocument(new URL('../dist/assets/data/'+name+'.json',import.meta.url));
 const landmarks=Object.fromEntries(read('landmarks').sites.map(s=>[s.id,s])),record=landmarks['santa-maria'];
 const contextData=read('santa-maria-context'),visitData=read('santa-maria-visit'),data=read('cartography'),terrain=createHeightSampler(read('elevation'));
 const base=process.argv[2]?(await import(pathToFileURL(process.argv[2]))).createSantaMariaContext:null;

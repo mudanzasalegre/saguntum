@@ -1,0 +1,151 @@
+{
+  "version": 35,
+  "engine": "4.3.2",
+  "sourceSHA256": "13e7bc837e7924910d8cd7871c28fff09ba582ce1e4921272d441c3461fcb66a",
+  "checks": {
+    "4": {
+      "exteriorPreserved": 209,
+      "interiorAndReveal": 613
+    },
+    "5": {
+      "exteriorPreserved": 96,
+      "interiorAndReveal": 274
+    },
+    "pane": {
+      "aperture": [
+        0.84,
+        7.02
+      ],
+      "uvLimits": [
+        [
+          1.821768818022207e-05,
+          1.3769640473105517e-06
+        ],
+        [
+          1.0001433416984749,
+          1.0000019855767166
+        ]
+      ]
+    },
+    "joints": [
+      5.67272,
+      6.815440000000001,
+      7.95816,
+      9.10088
+    ],
+    "centres": [
+      [
+        5.690195754799058,
+        3.081,
+        -4.4728974175985545
+      ],
+      [
+        5.154345625942511,
+        3.081,
+        -4.250941026826803
+      ],
+      [
+        5.690195754799058,
+        3.081,
+        7.777102582401447
+      ],
+      [
+        5.154345625942511,
+        3.081,
+        7.999058973173199
+      ]
+    ],
+    "rays": 7
+  },
+  "audit": {
+    "preservedMeshes": 700,
+    "preservedDigest": "1dee6cc821b263b148ecb77ce036da1ad1c688e6110ed895761e5a3dd30b08f1",
+    "replaced": [
+      {
+        "name": "Santa María · muro-norte · stone.002",
+        "source_geometry_id": 4,
+        "source_native_index": null,
+        "target_native_index": null,
+        "owner": null,
+        "collection": "02 · Exterior.002",
+        "group": null,
+        "verts": 2466,
+        "triangles": 822,
+        "materials": [
+          "Santa María material 4",
+          "Sillería exterior · piedra caliza y arenisca, juntas",
+          "Interior · sillería gris jaspeada con juntas claras"
+        ],
+        "digest": "c4709d79ca73bd1d1b2f883b1643c3cbc86cc51bb8eddd843bba9377bd9246a8"
+      },
+      {
+        "name": "Santa María · muro-norte · vidrioNorteBajo.002",
+        "source_geometry_id": 19,
+        "source_native_index": null,
+        "target_native_index": null,
+        "owner": null,
+        "collection": "02 · Exterior.002",
+        "group": null,
+        "verts": 456,
+        "triangles": 152,
+        "materials": [
+          "Santa María material 19",
+          "Alabastro translúcido · vetas minerales (estudio)"
+        ],
+        "digest": "1f20bbb800de95d01d124d75d81fcaf133ef6f1cb0fe02f789c8d081f5ca1d64"
+      },
+      {
+        "name": "Santa María · muro-sur · stone.002",
+        "source_geometry_id": 5,
+        "source_native_index": null,
+        "target_native_index": null,
+        "owner": null,
+        "collection": "02 · Exterior.002",
+        "group": null,
+        "verts": 1110,
+        "triangles": 370,
+        "materials": [
+          "Santa María material 5",
+          "Sillería exterior · piedra caliza y arenisca, juntas",
+          "Interior · sillería gris jaspeada con juntas claras"
+        ],
+        "digest": "074a112849dea5444b85cf7ce04cbfe936d03da86a1e06e94de1c324f3317343"
+      }
+    ],
+    "added": [
+      {
+        "name": "V35 · Evangelio · juntas y cuadrifolio hacia la capilla",
+        "source_geometry_id": null,
+        "source_native_index": null,
+        "target_native_index": 319,
+        "owner": "santa-maria",
+        "collection": "15 · Santa María · luz del Evangelio",
+        "group": "interior",
+        "verts": 1680,
+        "triangles": 560,
+        "materials": [
+          "V35 · travesaños oscuros",
+          "V35 · perfil de piedra a contraluz"
+        ],
+        "digest": "d58c93da3795411ca74e56733366c07d8ededb16d2f1c05cf09c1ad0d70c6966"
+      },
+      {
+        "name": "V35 · Evangelio · puntos de luz sobre los dos herrajes docume",
+        "source_geometry_id": null,
+        "source_native_index": null,
+        "target_native_index": 337,
+        "owner": "santa-maria",
+        "collection": "15 · Santa María · luz del Evangelio",
+        "group": "interior",
+        "verts": 2160,
+        "triangles": 720,
+        "materials": [
+          "V35 · casquillo oscuro",
+          "V35 · difusor opalino"
+        ],
+        "digest": "676fabe473eca4699288446933336c8ead211ced424f9633847bd1960a7b341c"
+      }
+    ]
+  },
+  "sha256": "cde20e22a5ed7309c1d8245c42e2e73d341e01a95286ccffe312fcc84aa346b7"
+}

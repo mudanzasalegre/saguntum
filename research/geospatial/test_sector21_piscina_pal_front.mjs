@@ -1,11 +1,12 @@
+import {readDocument} from '../site-pack/read.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+
 import {registerThreeTestLoader} from '../three-test-loader.mjs';
 registerThreeTestLoader();
 const {sector21Front,emitSector21Front}=await import('../../dist/js/sagunto-sector21-fronts.js');
 const {project}=await import('../../dist/js/territory-coordinates.js');
-const read=f=>JSON.parse(readFileSync(new URL('../../dist/assets/'+f,import.meta.url)));
+const read=f=>readDocument(new URL('../../dist/assets/'+f,import.meta.url));
 const part='cat-3261601YJ3936A_part5-0';
 const a=read('data/cartography.json').buildings.find(x=>x.id===part);
 const t=read('territory/b/6_-2.json').buildings.find(x=>x.id===part);

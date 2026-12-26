@@ -1,7 +1,11 @@
 import * as T from 'three';
 import {decodeAtlasPayload} from './atlas-runtime-json.js';
+import {cityAsphalt} from './ciudad-calzada.js';
+import {touchesStreetEdge} from './ciudad-cierres.js';
+import {cityStreets} from './ciudad-calles.js';
 import {pavingTexture} from './street-materials.js';
 import {avenueFurniture} from './avenue-furniture.js';
+import {surveyFixtures} from './survey-avenues.js';
 import {shoulderDrop} from './avenue-surface.js';
 import {pavingBoundary,joinedHeight} from './avenue-joins.js';
 
@@ -16,7 +20,7 @@ function read(region){
         if(!r.ok)throw Error('HTTP '+r.status);
         const plan=await decodeAtlasPayload(r);
         if(plan.schema!==1||plan.step!==160||!plan.tiles)throw Error('Formato de calles incompatible');
-        return plan;
+        return cityStreets(region,plan);
       });
     cache.set(region,request);
     request.catch(()=>{if(cache.get(region)===request)cache.delete(region);});
@@ -74,7 +78,7 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
 
   function material(kind){
     if(!finishes.has(kind)){
-      const pool=kind==='pool',map=pool?rippleMap():pavingTexture(kind);
+      const pool=kind==='pool',map=pool?rippleMap():kind==='asphalt'?cityAsphalt(compact):pavingTexture(kind);
       const m=new T.MeshStandardMaterial({roughness:pool?.192:kind==='asphalt'?.914:.954,side:T.DoubleSide,
         vertexColors:true,map,bumpMap:map,bumpScale:pool?.014:kind==='asphalt'?.0028:.009});
       m.name='Calle · '+kind;
@@ -104,7 +108,7 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
     const ties=pavingBoundary(plan.seams?.[key],size,frame,heightAt,region==='sagunto'?.102:.034);
     const banks=x<4172&&x+size>2741&&z<-811&&z+size>-1244?plan.river:null;
     const batter=x<9840&&x+size>9530&&z<550&&z+size>-88?plan.batter:null;
-    return {size,basins,ties,banks,batter,grid,steps,frame,cells,layers:plan.layers,resolution:res,atlas,base:atlas?.166:.206,origin:[x,z]};
+    return {size,basins,ties,banks,batter,grid,steps,frame,cells,cityFirst:plan.cityFirst?.[key],edges:plan.cityEdges?.[key],layers:plan.layers,resolution:res,atlas,base:atlas?.166:.206,origin:[x,z]};
   }
 
   function install({key,i,j,basins,ties},result){
@@ -122,15 +126,9 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
       mesh.name='Vía · '+kind;mesh.receiveShadow=true;group.add(mesh);
       triangles+=b.positions.length/9;
     }
-    const items=[];
-    for(const [type,ux,uz,a] of plan.tiles[key][1]){
-      const x=i*size+ux/100,z=j*size+uz/100;
-      const p=projectUtm(x,z);
-      if(inside&&!inside(p.x,p.z))continue;
-      items.push({kind:plan.items[type],x,z,a:a*.001,px:p.x,pz:p.z});
-    }
+    const items=surveyFixtures(plan,region,key,i,j,projectUtm,inside);
     const {grid,steps,visibility,mask}=result;
-    const tile={i,j,grid,steps,ties,visibility,mask,group,triangles,items,water:basinColliders(basins,i*size,j*size)};
+    const tile={i,j,edges:plan.cityEdges?.[key],grid,steps,ties,visibility,mask,group,triangles,items,water:basinColliders(basins,i*size,j*size)};
     live.set(key,tile);geometry.add(group);
     stats.triangles+=triangles;
   }
@@ -185,6 +183,7 @@ export function avenues({parent,projection,compact=false,heightAt,projectUtm=ori
     if(furnishing.collides(x,z,radius,feetY))return true;
     if(!root.visible||!parent.visible)return false;
     if(covers(x,z)===ditchMask&&feetY<gradeAt(x,z,x,z)+1.4)return true;
+    for(const t of live.values())if(touchesStreetEdge(t.edges,x,z,t.i,t.j,radius,feetY,gradeAt))return true;
     for(const tile of live.values())for(const h of tile.water){
       if(feetY>h.y+1.24||x<h.minX-radius||x>h.maxX+radius||z<h.minZ-radius||z>h.maxZ+radius)continue;
       if(touchesFootprint(x,z,radius,h.rings))return true;

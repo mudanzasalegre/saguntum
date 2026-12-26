@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync as file} from 'node:fs';
+import {readDocument} from './site-pack/read.mjs';
 import {registerHooks} from 'node:module';
 import {gunzipSync} from 'node:zlib';
 import * as T from '../dist/assets/vendor/three.core.js';
@@ -14,7 +15,7 @@ const {createTheatre,OUTER_CAVEA_FACE:E}=await import('../dist/js/theatre.js');
 const {createPreReformTheatre}=await import('../dist/js/theatre-pre-reform-assembly.js');
 const project=(lon,lat)=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
 const asset=name=>file(new URL('../dist/assets/'+name,import.meta.url));
-const json=name=>JSON.parse(asset(name));
+const json=name=>readDocument(new URL('../dist/assets/'+name,import.meta.url));
 const world=json('territory/world.json'),sagunto=json('territory/atlas-relief/index.json').find(g=>g.region==='sagunto');
 const grid=(g,b)=>({...g,data:new Int16Array(b.buffer,b.byteOffset,b.byteLength/2)});
 const readGrid=g=>grid(g,asset('territory/'+g.heights));

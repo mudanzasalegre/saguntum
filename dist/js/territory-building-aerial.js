@@ -1,3 +1,4 @@
+import {ciudadRoof,ciudadFoot} from './ciudad-cubiertas.js';
 import {gomez1910Aerial} from './puerto-8341910-gable.js';
 import {gomez1908Aerial} from './puerto-gomez1908-gable.js';
 import {libertad22Aerial} from './puerto-libertad22-hip.js';
@@ -105,8 +106,10 @@ export function aerialBatches(parcels,heightAt,unit=.5,key=null){
       const libertadGable=documentedRoof===undefined&&ramsTop===null&&!sector21Roof&&!measured&&!catorce55Roof&&!llorente156Roof&&row!==llorente151&&row===libertad28?.row?libertad28.section:null;
       const c49plane=documentedRoof===undefined&&!sector21Roof&&!profile&&!measured&&!catorce55Roof&&!llorente156Roof&&row===cendoya49?.row?cendoya49.plane:null;
       const libertad22=documentedRoof===undefined&&ramsTop===null&&!sector21Roof&&!measured&&!c49plane&&!libertadGable&&row!==libertad6&&!llorente111?.has(row)&&!gomez36P5?.has(row)&&!cendoya49?.neighbours.has(row)&&!catorceRoof&&!llombartRoof&&!catorce55Roof&&!llorente156Roof&&!palmera&&!terrace&&!octubrePlane&&estellesTop===undefined?(libertad22Aerial(row,packageKey,sector,ground,stockTop)??gomez1908Aerial(row,packageKey,sector,ground,stockTop)??gomez1910Aerial(row,packageKey,sector,ground,stockTop)):null;
-      const top=libertad22?.peak??dianaRoof??ramsTop??octubrePlane?.peak??arenal110AerialTop(row,arenal110)??libertadRearAerialTop(row,packageKey,sector,ground)??estellesTop??measured?.top??catorceRoof?.peak??llombartRoof?.peak??catorce55Roof?.peak??llorente156Roof?.peak??(documentedRoof===undefined&&ramsTop===null&&!sector21Roof&&!measured&&row!==llorente151&&row===libertad6?20.295:null)??libertadGable?.peak??(documentedRoof===undefined&&!sector21Roof&&!profile?llorente111?.get(row):null)??(documentedRoof===undefined&&!sector21Roof&&!profile?cendoya49?.neighbours.get(row):null)??c49plane?.peak??(documentedRoof===undefined&&!sector21Roof&&!profile?gomez36P5?.get(row):null)??(row===pabloInterior?23.74:row===cendoya154?12:row===llorente151?19.74:row===obrero?obreroAerialTop(heightAt):palmera?.peak??terrace?.peak??sector21Roof?.peak??stockTop);
-      const shape=sector21Roof?.profile??palmera?.profile??profile;
+      const ciudad=!sector21Roof&&!profile&&!measured&&!libertad22&&!terrace&&!palmera&&documentedRoof===undefined?
+        ciudadRoof(id,rings,x,z,ground.at(-1),stockTop):null;
+      const top=libertad22?.peak??dianaRoof??ramsTop??octubrePlane?.peak??arenal110AerialTop(row,arenal110)??libertadRearAerialTop(row,packageKey,sector,ground)??estellesTop??measured?.top??catorceRoof?.peak??llombartRoof?.peak??catorce55Roof?.peak??llorente156Roof?.peak??(documentedRoof===undefined&&ramsTop===null&&!sector21Roof&&!measured&&row!==llorente151&&row===libertad6?20.295:null)??libertadGable?.peak??(documentedRoof===undefined&&!sector21Roof&&!profile?llorente111?.get(row):null)??(documentedRoof===undefined&&!sector21Roof&&!profile?cendoya49?.neighbours.get(row):null)??c49plane?.peak??(documentedRoof===undefined&&!sector21Roof&&!profile?gomez36P5?.get(row):null)??(row===pabloInterior?23.74:row===cendoya154?12:row===llorente151?19.74:row===obrero?obreroAerialTop(heightAt):palmera?.peak??terrace?.peak??sector21Roof?.peak??ciudad?.peak??stockTop);
+      const shape=sector21Roof?.profile??palmera?.profile??ciudad?.profile??profile;
       const style=facade===undefined?null:buildingStyle({id,usage:uses[facade%8]},x,z,height,epochs[facade>>3]);
       wall.set(style?.finish||brick);roof.setHex(tint>=0?tint:usage===1?0xa6a9a2:[0xbda48f,0xbca998,0xb0a292,0xc0b4a0][shade]);
       const platform=saguntoB4Exterior(id);
@@ -188,8 +191,10 @@ export function aerialBatches(parcels,heightAt,unit=.5,key=null){
             vertex(p.x,capAt?capAt([p.x,p.y]):top,p.y,nx,0,nz,wallColour);
             if(sign>0)g.index.push(k,k+2,k+1,k,k+3,k+2);else g.index.push(k,k+1,k+2,k,k+2,k+3);
           };
-          const ya=heightAt(a.x,a.y)-1.2,yb=heightAt(b.x,b.y)-1.2;
-          if((libertad22||libertadGable||measured?.section)&&cover?.cuts){
+          const lowA=heightAt(a.x,a.y)-1.2,lowB=heightAt(b.x,b.y)-1.2;
+          const depth=ciudadFoot(id,a.x,a.y,lowA,b.x,b.y,lowB,heightAt);
+          const ya=lowA-depth,yb=lowB-depth;
+          if((libertad22||libertadGable||measured?.section||ciudad?.warehouse)&&cover?.cuts){
             const points=[0,...cover.cuts([a.x,a.y],[b.x,b.y]),1];
             for(let j=1;j<points.length;j++){
               const lo=points[j-1],hi=points[j];

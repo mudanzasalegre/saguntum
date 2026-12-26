@@ -7,15 +7,24 @@ import {insideTriangleCut} from './polygon-excavation.js';
 export function sectionWindow(){
  const rect={value:new Vector4()},across={value:new Vector2()},enabled={value:0};
  const maxTriangles=64,triangles=Array.from({length:maxTriangles},()=>new Vector4()),triangleCross=Array.from({length:maxTriangles},()=>new Vector2()),nTriangles={value:0};
+ // Only a polygonal cut reads these uniforms. WebGL would otherwise flatten
+ // and upload 128 vectors for every material in every draw, even with no cut.
+ // Keep the original vectors alive for the native WebGPU node bindings.
+ const glStarts={value:new Float32Array(maxTriangles*4),needsUpdate:false};
+ const glBasis={value:new Float32Array(maxTriangles*2),needsUpdate:false};
  let current=null,packed=[],ring=null,planes=[],barriers=new WeakMap();
  function set(cut){
   if(cut===current)return;current=cut;barriers=new WeakMap();
   enabled.value=cut?1:0;
   packed=cut?.triangles||[];nTriangles.value=packed.length;ring=null;planes=[];
   if(packed.length>maxTriangles)throw new Error('El contorno histórico supera el límite de triángulos');
+  glStarts.needsUpdate=glBasis.needsUpdate=packed.length!==0;
   if(cut){
    const row=cut.rect||cut;rect.value.fromArray(row);across.value.fromArray(row,4);
-   packed.forEach((q,i)=>{triangles[i].fromArray(q);triangleCross[i].fromArray(q,4);});
+   packed.forEach((q,i)=>{
+    triangles[i].fromArray(q).toArray(glStarts.value,i*4);
+    triangleCross[i].fromArray(q,4).toArray(glBasis.value,i*2);
+   });
    const [cx,cz,a,b,c,d]=row,det=a*d-b*c;
    const points=cut.outline||[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>({x:cx+(u*d-v*b)/det,z:cz+(v*a-u*c)/det}));
    const xs=points.map(p=>p.x),zs=points.map(p=>p.z),mx=xs.reduce((s,x)=>s+x,0)/xs.length,mz=zs.reduce((s,z)=>s+z,0)/zs.length;
@@ -37,7 +46,7 @@ export function sectionWindow(){
   m.customProgramCacheKey=()=>key+'-territorial-excavation';
   m.onBeforeCompile=(shader,renderer)=>{
    previous(shader,renderer);
-   Object.assign(shader.uniforms,{visitWindow:rect,visitAcross:across,visitExcavating:enabled,visitOccluder:participates,visitTriangles:{value:triangles},visitTriangleCross:{value:triangleCross},visitTriangleCount:nTriangles});
+   Object.assign(shader.uniforms,{visitWindow:rect,visitAcross:across,visitExcavating:enabled,visitOccluder:participates,visitTriangles:glStarts,visitTriangleCross:glBasis,visitTriangleCount:nTriangles});
    shader.vertexShader='varying vec2 vVisitMetric;\n'+shader.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
     vec4 visitPosition=vec4(transformed,1.);
     #ifdef USE_INSTANCING

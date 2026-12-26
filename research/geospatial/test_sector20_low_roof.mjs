@@ -1,3 +1,4 @@
+import {readDocument} from '../site-pack/read.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -6,8 +7,8 @@ import { petresRoofHeight as roof } from '../../dist/js/sagunto-petres-roof-rece
 const low='cat-3059402YJ3936A_part1-0';
 const corner='cat-3059402YJ3936A_part2-0';
 const no5='cat-3059401YJ3936A_part1-0';
-const atlas=JSON.parse(readFileSync(new URL('../../dist/assets/data/cartography.json',import.meta.url)));
-const sim=JSON.parse(readFileSync(new URL('../../dist/assets/territory/b/5_-2.json',import.meta.url)));
+const atlas=readDocument(new URL('../../dist/assets/data/cartography.json',import.meta.url));
+const sim=readDocument(new URL('../../dist/assets/territory/b/5_-2.json',import.meta.url));
 
 test('only the documented Emili Llopis body gets the conservative low-roof override',()=>{
   assert.equal(roof(low),3.9);

@@ -1,5 +1,6 @@
 import * as T from '../assets/vendor/three.core.js';
 import {beachPaths} from './puerto-playa-data.js';
+import {lonjaPockets} from './ciudad-litoral.js';
 import {tuft} from './coastal-dunes.js';
 import {axes} from './street-frames.js';
 import {touchesSegment} from './territory-collision.js';
@@ -162,6 +163,7 @@ export function sandLife({b,frame,finish,at,solid,projectUtm,group,stats,compact
      pockets.push([projectUtm(x,z),h-.022,r*(.69+rnd()*.56),.41+rnd()*.5,rnd()*Math.PI*2]);
    }
  }
+ lonjaPockets(pockets,projectUtm);
  const geo=tuft(0,rnd),material=new T.MeshStandardMaterial({roughness:.964,side:T.DoubleSide,vertexColors:true});
  const layer=new T.InstancedMesh(geo,material,compact?Math.ceil(pockets.length/2):pockets.length);
  const temp=new T.Object3D(),green=new T.Color();

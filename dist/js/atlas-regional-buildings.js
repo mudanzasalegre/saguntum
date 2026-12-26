@@ -1,3 +1,4 @@
+import {prepareCiudad} from './ciudad-cubiertas.js';
 // One cartographic crop per active region. Atlas polygons have different
 // corner counts from the Simulator, so they use the registered edge masks.
 import * as T from 'three';
@@ -32,7 +33,7 @@ function createDormidaGround(options){
 export async function loadRegionalBuildings(region,options={}){
   try{
     const url=new URL('../assets/data/'+region+'-fachadas.bin',import.meta.url);
-    const [response,crowns]=await Promise.all([fetchAtlasResource(url),options.safe?[]:loadAtlasCrowns()]);
+    const [response,crowns]=await Promise.all([fetchAtlasResource(url),options.safe?[]:loadAtlasCrowns(),prepareCiudad()]);
     if(!response.ok)throw Error('HTTP '+response.status);
     const data=await decodeAtlasPayload(response);
     if(data.schema!==2||data.region!==region||!data.parts||!Array.isArray(data.sectors)||!Array.isArray(data.usage))

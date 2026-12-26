@@ -1,9 +1,10 @@
+import {readDocument} from '../site-pack/read.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+
 import {santTomeuFront,emitSantTomeuFront} from '../../dist/js/sagunto-sector21-tomeu-fronts.js';
 import {sector21Front,emitSector21Front} from '../../dist/js/sagunto-sector21-fronts.js';
-const read=p=>JSON.parse(readFileSync(new URL('../../dist/assets/'+p,import.meta.url)));
+const read=p=>readDocument(new URL('../../dist/assets/'+p,import.meta.url));
 const city=read('data/cartography.json').buildings, tile=read('territory/b/6_-2.json').buildings;
 const p2='cat-3458209YJ3935G_part', p3='cat-3458208YJ3935G_part3-0', p4='cat-3458207YJ3935G_part2-0';
 const targets=new Map([[p2+'1-0',[[0],[6]]],[p2+'2-0',[[0],[7]]],[p3,[[1,2],[5,6,7]]],[p4,[[2],[1]]]]);

@@ -6,6 +6,10 @@ import {sectorsWithContext} from '../dist/js/territory-adjoining.js';
 import {registerThreeTestLoader} from './three-test-loader.mjs';
 registerThreeTestLoader();
 const {santMiquelPart}=await import('../dist/js/sagunto-sant-miquel.js');
+const occupancy={};
+for(const file of ['puerto-playa-data','puerto-fornas','puerto-darsena-data','sagunto-cavallers','sagunto-marigil','sagunto-agermanats','sagunto-blasco','street-infill']){
+ Object.assign(occupancy,await import('../dist/js/'+file+'.js'));
+}
 const read=name=>readFileSync(new URL('../dist/js/'+name,import.meta.url),'utf8').replace(/\r\n/g,'\n');
 const p=read('territory-stream-policy.js'),l=read('territory-local-detail.js'),s=read('territory-stream.js');
 const checks=await (async()=>{
@@ -31,7 +35,7 @@ let heritageBlocked=false;
 const imports={beginAerialLayers,T:{Group,BufferGeometry,BufferAttribute,Mesh},MetricGrid:class{},footprintGrid:()=>({}),indexBounds:()=>{},nearCell:()=>false,touchesFootprint:()=>false,territoryBase:"",nearFacades:()=>()=>{},architecturalMaterial:()=>"local",skylineMaterial:()=>"far",selectSectors:p1.selectSectors,...lp,matchMedia:()=>({matches:false}),navigator:{deviceMemory:8},Worker,URL,document:{baseURI:"https://example.invalid"},performance:{now:()=>clock},DecompressionStream:undefined};
 // This scenario exercises the JSON overview. Missing browser gzip streams
 // now use the offline inflater, so request the legacy scenario explicitly.
-Object.assign(imports,{sectorsWithContext,santMiquelPart,beginAerialLayers:args=>beginAerialLayers({...args,enabled:false})});
+Object.assign(imports,{sectorsWithContext,santMiquelPart,...occupancy,beginAerialLayers:args=>beginAerialLayers({...args,enabled:false})});
 const source=s.replace(/^import\s[^;]*;\s*$/gm,"").replace(/^export\s+(?=(?:const|class|function)\b)/gm,"").replace(/import\.meta\.url/g,'"file:///module.js"');
 const make=new Function(...Object.keys(imports),source+"\nreturn createBuildings;")(...Object.values(imports));
 const b=make({scene:new Group(),world:{overview:"overview.json",sectors:[{id:"0_0",bounds:[0,-100,200,100],url:"0_0.json"}]},grids:{},heritage:{isReplaced:id=>heritageBlocked&&id==="a"}});

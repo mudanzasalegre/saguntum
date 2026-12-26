@@ -1,3 +1,5 @@
+import {ensancharSagrari} from './entorno-sagrari.js';
+import {entornoSantaMaria} from './entorno-santa-maria.js';
 import {layCourse,identifyCourse,readCourse} from './quarter-paving.js';
 import {registerDrawnWays} from './context-road-fragments.js';
 import {addFootways,withCavallersReturn} from './footway-edges.js';
@@ -490,6 +492,7 @@ export function createSantaMariaContext({waitForGround=false,data={},landmarks={
   const paving=createPavingTessellator(ground),pave=(s,id,tint)=>{const p=clean(s.coordinates,project),holes=(s.holes||[]).map(r=>clean(r,project)),b=batchFor(id);paving.triangulate(p,holes,(a,c,d)=>{for(const [u,v,w]of publicRealm.clipPaving(a,c,d)){b.triangle('paving',u,v,w,tint);qa.groundSamples.push({x:(u[0]+v[0]+w[0])/3,z:(u[2]+v[2]+w[2])/3,y:(u[1]+v[1]+w[1])/3});}});};
   for(const s of sourceSurfaces)if(!publicRealm.replacedSurfaceIds.has(s.id))pave(s,s.id||'santa-maria-cervantes','#d2c6ae');
   for(const s of corridorSurfaces)pave(s,s.component||'santa-maria-cavallers','#c3baa7');
+  qa.sagrari=ensancharSagrari({corridorSurfaces,project,worldOutline,paving,world,local,batchFor,threshold:base+.12});
   if(corridorSurfaces.some(s=>s.id==='santa-maria-pavimento-cavallers-0')){
    const paint=new Batch(),drape=createPavingTessellator(ground,{offset:.123});
    for(const stripe of CAVALLERS_PAINT){
@@ -535,8 +538,8 @@ export function createSantaMariaContext({waitForGround=false,data={},landmarks={
  };
  const offset=a=>[a[0]*co+a[2]*si,a[1],-a[0]*si+a[2]*co];
  function updateFocuses(){for(const[id,coords]of Object.entries(focusLocals)){const spec=focusSpecs[id];if(!spec)continue;const p=world(...coords),target=new THREE.Vector3(p.x,spec.height(p.x,p.z),p.z),far=offset(spec.far),near=offset(spec.near);for(const v of[far,near])v[1]=Math.max(v[1],currentGround(target.x+v[0],target.z+v[2])+2.5-target.y);const bounds=new THREE.Box3(new THREE.Vector3(p.x-7,target.y-3,p.z-7),new THREE.Vector3(p.x+7,target.y+9,p.z+7));focuses[id]={id,label:spec.label,regionId:'sagunto',coordinate:geographical(p.x,p.z),coordinates:geographical(p.x,p.z),modelLocal:coords,target,offset:far,closeOffset:near,bounds,components:[id],kind:'context',sourceConfidence:'Source position; architectural detail and camera framing are interpretive.'};}}
- function applyMaterials(){group.traverse(mesh=>{if(!mesh.isMesh)return;const d=mesh.userData,m=mesh.material,periods=readingMode==='periods',vertexColors=!periods;if(m.vertexColors!==vertexColors){m.vertexColors=vertexColors;m.needsUpdate=true;}const map=periods?null:d.baseMap;if(m.map!==map){m.map=map;m.needsUpdate=true;}setContextFinishReading(mesh,periods);readCourse(mesh,periods);m.color.copy(d.baseColor);if(periods)m.color.set(PERIOD_COLORS[d.period]||PERIOD_COLORS.mixed);m.emissive.set(selected===d.component?'#4a3517':'#000000');m.emissiveIntensity=selected===d.component?.16:0;});}
- function bindGround(ground){if(disposed||typeof ground!=='function')return;currentGround=ground;disposeLayer(grounded);buildBuildings(ground);buildSurfaces(ground);publicRealm.build({Batch,resources,textures,ground,add:part=>grounded.add(part)});updateFocuses();applyMaterials();group.updateMatrixWorld(true);bounds.setFromObject(group);return api;}
+ function applyMaterials(){group.traverse(mesh=>{if(!mesh.isMesh||mesh.userData.blenderDetail)return;const d=mesh.userData,m=mesh.material,periods=readingMode==='periods',vertexColors=!periods;if(m.vertexColors!==vertexColors){m.vertexColors=vertexColors;m.needsUpdate=true;}const map=periods?null:d.baseMap;if(m.map!==map){m.map=map;m.needsUpdate=true;}setContextFinishReading(mesh,periods);readCourse(mesh,periods);m.color.copy(d.baseColor);if(periods)m.color.set(PERIOD_COLORS[d.period]||PERIOD_COLORS.mixed);m.emissive.set(selected===d.component?'#4a3517':'#000000');m.emissiveIntensity=selected===d.component?.16:0;});}
+ function bindGround(ground){if(disposed||typeof ground!=='function')return;currentGround=ground;disposeLayer(grounded);buildBuildings(ground);buildSurfaces(ground);publicRealm.build({Batch,resources,textures,ground,add:part=>grounded.add(part)});qa.entorno=entornoSantaMaria(grounded,local,yaw,resources);updateFocuses();applyMaterials();group.updateMatrixWorld(true);bounds.setFromObject(group);return api;}
  function setReadingMode(mode){readingMode=mode==='periods'?'periods':'materials';applyMaterials();return readingMode;}
  function selectFocus(id){selected=publicRealm.selectionAliases[id]||(id&&focuses[id]?id:null);applyMaterials();return focuses[selected]||null;}
  function dispose(){if(disposed)return;disposed=true;for(const g of resources.geometries)g.dispose();for(const m of resources.materials)m.dispose();for(const t of resources.textures)t.dispose();resources.geometries.length=resources.materials.length=resources.textures.length=0;group.clear();}

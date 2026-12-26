@@ -84,6 +84,27 @@ function palmFrond(){
   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
   geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.computeVertexNormals();return geo;
 }
+function rosetteLeaf(){
+  // A shallow midrib and two tapering halves share the leaf's curved axis.
+  const positions=[],colors=[];
+  function point(i,side){
+    const t=i/8,envelope=Math.sin(Math.PI*t);
+    return [side*.052*envelope,.54*t-.22*t*t+(side?0:.013*envelope),t];
+  }
+  function triangle(a,b,c,light){
+    positions.push(...a,...b,...c);
+    for(const k of [.9,1,.95])colors.push(light*k,light*k,light*k);
+  }
+  for(let i=0;i<8;i++)for(const side of [-1,1]){
+    const a=point(i,0),b=point(i,side),c=point(i+1,side),d=point(i+1,0);
+    if(i>0)triangle(a,side<0?b:c,side<0?c:b,.84);
+    if(i<7)triangle(a,side<0?c:d,side<0?d:c,.96);
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+  g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();
+  return g;
+}
 export function createGlorietaSquare({layout,heightAt,project=projectDefault}){
   const group=new T.Group();group.name='Glorieta · plaza contemporánea';
   const vegetation=new T.Group();vegetation.name='Glorieta · arbolado';group.add(vegetation);
@@ -112,7 +133,7 @@ export function createGlorietaSquare({layout,heightAt,project=projectDefault}){
   mats.leaves=new T.MeshStandardMaterial({name:'Glorieta · copa de sombra',map:leaf,color:0xd7dfaf,alphaTest:.30,side:T.DoubleSide,roughness:.94});
   mats.needles=mats.leaves.clone();mats.needles.name='Glorieta · copa perenne';mats.needles.color.setHex(0x96b59f);
   const batches=new Map(),matrix=new T.Matrix4(),quat=new T.Quaternion(),scale=new T.Vector3();
-  let treeVerticalOrigin=null,treeVerticalScale=1.63;
+  let treeVerticalOrigin=null,treeVerticalScale=1;
   const axisAngle=Math.atan2(-east.z,east.x),qYaw=y=>new T.Quaternion().setFromAxisAngle(up,y);
   function batch(parent,g,m,pos,rotation,size){
     const key=parent.id+'/'+g.id+'/'+m;
@@ -262,18 +283,14 @@ export function createGlorietaSquare({layout,heightAt,project=projectDefault}){
     // CNIG PNOA LAZ 2023: conservative centre-crown height for existing shade-tree #53.
     // Use the near-stem top, not mixed outer-crown returns; the 2022 view is dated, not a current survey.
     const expandShade53=layout.trees.length===59&&i===53&&t.kind==='sombra'&&h===7&&r===3.2&&t.point?.length===2&&t.point[0]===-.27818296&&t.point[1]===39.680962&&Math.abs(p.y-48.15)<.15;
-    treeVerticalOrigin=null;treeVerticalScale=1.63;
+    const expandShade58=layout.trees.length===59&&i===58&&t.kind==='sombra'&&h===7&&r===3.2&&t.point?.length===2&&t.point[0]===-.27813648&&t.point[1]===39.681142&&Math.abs(p.y-48.15)<.15;
+    treeVerticalOrigin=null;treeVerticalScale=expandUpper?1.63:expandShade53?1.48:expandShade58?2:1;
     const trunkH=h*(t.kind==='palmera'?.84:t.kind==='conifera'?.95:.60);
     rod(p,move(p,0,0,trunkH),t.kind==='palmera'?.23:.17+rand(i)*.10,'trunk',vegetation);
-    if(expandUpper){
+    if(treeVerticalScale!==1){
       // Preserve the original lower trunk and its exact walking barriers. The same straight axis and radius continue above it.
-      rod(move(p,0,0,trunkH),move(p,0,0,1.63*trunkH),.17+rand(i)*.10,'trunk',vegetation);
+      rod(move(p,0,0,trunkH),move(p,0,0,treeVerticalScale*trunkH),.17+rand(i)*.10,'trunk',vegetation);
       treeVerticalOrigin=p.y;
-    }
-    if(expandShade53){
-      // Preserve the original lower trunk, horizontal crown, root and exact walking barriers.
-      rod(move(p,0,0,trunkH),move(p,0,0,1.48*trunkH),.17+rand(i)*.10,'trunk',vegetation);
-      treeVerticalOrigin=p.y;treeVerticalScale=1.48;
     }
     if(t.kind==='palmera'){
       for(let j=0;j<23;j++){const a=spin+j*2.40,tilt=j%3*.14-.23;
@@ -288,7 +305,32 @@ export function createGlorietaSquare({layout,heightAt,project=projectDefault}){
         if(j%3===0&&!con)rod(move(p,0,0,h*.33),q,.085,'trunk',vegetation);}
     }
   }
-  treeVerticalOrigin=null;
+  treeVerticalOrigin=null;treeVerticalScale=1;
+  // South pavement at the Rodrigo monument, OSM 3660952249/50 and
+  // 2022–23 imagery. These two silhouettes are interpretive. The authored
+  // 59-tree layout, patio surfaces and pedestrian barriers are unchanged.
+  const south=[
+    [at([-.2784450151605353,39.680417534885144]),6.05],
+    [at([-.27846867000832776,39.68037331787885]),6.35]
+  ];
+  const access=layout.anchors?.['acceso-sur'];
+  if(layout.trees.length===59&&layout.perimeter.length===19&&layout.trees[0]?.point?.[0]===-.27797613&&
+     layout.trees[58]?.point?.[0]===-.27813648&&access?.[0]===-.27828986&&access[1]===39.6802456&&
+     south.every(([p])=>Math.abs(p.y-49.15)<.15&&layout.trees.every(t=>{
+       const q=project(...t.point);return Math.hypot(q.x-p.x,q.z-p.z)>3;
+     }))){
+    const blade=rosetteLeaf();
+    for(const [i,[p,h]] of south.entries())for(let j=0;j<2;j++){
+      const base=move(p,j*.22,-j*.154),tip=move(base,0,0,h-j*.95);
+      rod(base,tip,.09,'trunk',vegetation);
+      for(let k=0;k<15;k++){
+        const yaw=2.39996323*k+.93*i+.87*j,pitch=.11*(k%4)-.22;
+        const orient=new T.Quaternion().setFromEuler(new T.Euler(pitch,yaw,0,'YXZ'));
+        const length=.82+.21*rand(71+i*89+j*17+k);
+        batch(vegetation,blade,'palm',tip,orient,scale.setScalar(length));
+      }
+    }
+  }
   for(const rec of batches.values()){
     const m=new T.InstancedMesh(rec.g,mats[rec.m],rec.items.length);
     rec.items.forEach((v,i)=>m.setMatrixAt(i,v));m.name='Glorieta · '+rec.m;m.castShadow=!['water','ripple'].includes(rec.m);m.receiveShadow=true;rec.parent.add(m);

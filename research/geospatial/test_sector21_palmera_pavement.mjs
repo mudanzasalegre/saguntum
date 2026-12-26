@@ -1,13 +1,14 @@
+import {readDocument} from '../site-pack/read.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+
 import * as T from '../../dist/assets/vendor/three.module.js';
 import {registerThreeTestLoader} from '../three-test-loader.mjs';
 registerThreeTestLoader();
 const {PALMERA_SECTIONS,PALMERA_VISUAL_OFFSET,isPalmeraAtlasRoad,isPalmeraSimRoad,palmeraPavementGeometry}=await import('../../dist/js/sagunto-sector21-palmera-pavement.js');
 const {streetGeometry}=await import('../../dist/js/territory-street-surfaces.js');
-const data=JSON.parse(readFileSync(new URL('../../dist/assets/network/3_-1.json',import.meta.url)));
-const city=JSON.parse(readFileSync(new URL('../../dist/assets/data/cartography.json',import.meta.url)));
+const data=readDocument(new URL('../../dist/assets/network/3_-1.json',import.meta.url));
+const city=readDocument(new URL('../../dist/assets/data/cartography.json',import.meta.url));
 const way=data.roads.find(isPalmeraSimRoad),atlasWay=city.roads.find(isPalmeraAtlasRoad);
 const projectUtm=(x,z)=>({x,z});
 const surface=(x,z)=>51+.041*(x-3324)-.065*(z+754);

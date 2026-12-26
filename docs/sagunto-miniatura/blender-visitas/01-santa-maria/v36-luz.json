@@ -1,0 +1,60 @@
+{
+  "santa-contactos": {
+    "size": 2048,
+    "bytes": 1031660,
+    "sha256": "09e5aae1582a56bec33ceb98faff99f5071a5d65af9d7304a17736e3ba246a97"
+  },
+  "santa-contactos-movil": {
+    "size": 1024,
+    "bytes": 388268,
+    "sha256": "1c5233090153f47030da3c727b517cd0fdf014d55fb5a53c2170fbe32b7f3d84"
+  },
+  "santa-luz": {
+    "size": 2048,
+    "bytes": 51682,
+    "sha256": "6a76557737977a372ccde83776f2dae4191ede0638bbf7665f4df82cf7715132"
+  },
+  "santa-luz-movil": {
+    "size": 1024,
+    "bytes": 18474,
+    "sha256": "9e95155af788e9c14d5447afa590582b0024afcc1c70aefb13d80547449f6e97"
+  },
+  "samples": 2468004,
+  "source": "a8526c41d008a4814298aa3bf4e381f4526ffdb682f5a7bfcb8a7552dcb8f9fc",
+  "receivers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    25,
+    29,
+    34,
+    35,
+    36,
+    38,
+    40,
+    41,
+    43,
+    45,
+    47,
+    48,
+    49,
+    51,
+    53,
+    54,
+    55,
+    57,
+    65,
+    67,
+    68,
+    69,
+    83,
+    87,
+    89,
+    90,
+    99,
+    118,
+    129
+  ]
+}

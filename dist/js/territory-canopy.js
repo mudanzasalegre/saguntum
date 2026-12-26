@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {cityCanopy,addCityCanopy} from './ciudad-arbolado.js';
 import {streetTrees} from './territory-street-trees.js';
 import {resource,territoryBase} from './territory-ground.js';
 import {travessaCrownGroups} from './sagunto-travessa-crown-groups.js';
@@ -20,7 +21,7 @@ export function createCanopy(scene,heightAt,heritage){
   }
   const ready=Promise.all([streetTrees(),resource(territoryBase+'canopy/index.json'),resource(territoryBase+'canopy/crowns.bin','arrayBuffer'),
     resource(territoryBase+'landscape/canopy-chroma.bin','arrayBuffer').catch(()=>null),
-    resource(territoryBase+'canopy/clearance.bin','arrayBuffer')]).then(([prototype,index,bytes,chroma,clearance])=>{
+    resource(territoryBase+'canopy/clearance.bin','arrayBuffer'),cityCanopy()]).then(([prototype,index,bytes,chroma,clearance,surveyed])=>{
     if(bytes.byteLength!==index.count*7)throw Error('Tamaño del inventario de copas');
     if(clearance.byteLength!==index.count)throw Error('Tamaño del inventario de espacio libre');
     trees=prototype;
@@ -34,7 +35,17 @@ export function createCanopy(scene,heightAt,heritage){
       const t=groups.get(key);
       for(let i=0;i<count;i++,offset+=7){
         const x=tx*500+input.getUint16(offset,true)*.25,z=tz*500+input.getUint16(offset+2,true)*.25;
-        const height=input.getUint8(offset+4),width=radii[offset/7],radius=width*.1;
+        const measured=input.getUint8(offset+4),width=radii[offset/7],radius=width*.1;
+        const seenPalos=tx===6&&tz===-2&&count===63&&index.count===58628&&
+          index.source==='https://wcs-mds.idee.es/mds'&&index.coverage==='mdsn_v025';
+        // Two displaced 13 m maxima over the parking area. Preserve the
+        // source and clearance arrays for the nearby Travessa and Estivella groups.
+        const falsePalos=seenPalos&&measured===13&&width===input.getUint8(offset+5)&&(
+          (i===0&&offset===43481*7&&x===3113.75&&z===-983.75&&width===24&&input.getUint8(offset+6)===206)||
+          (i===3&&offset===43484*7&&x===3154&&z===-981.25&&width===20&&input.getUint8(offset+6)===89));
+        // Apply the single reviewed height reading to both distance levels.
+        const height=seenPalos&&i===8&&offset===43489*7&&x===3006.25&&z===-916.25&&measured===5&&
+          width===33&&input.getUint8(offset+5)===33&&input.getUint8(offset+6)===81?6:measured;
         // The aligned 2023 0.5 m MDS/MDT contradict this 23 m crown at
         // Mestre Giner. The exact stock orthophoto shows paving at its centre.
         // Suppress only the reviewed historical record, not other street
@@ -43,7 +54,7 @@ export function createCanopy(scene,heightAt,heritage){
           index.count===58628&&index.source==='https://wcs-mds.idee.es/mds'&&index.coverage==='mdsn_v025'&&
           x===8295.75&&z===1300.75&&height===23&&width===14&&
           input.getUint8(offset+5)===14&&input.getUint8(offset+6)===168;
-        if(!width||falseMestreGiner){stats.excluded++;continue;}
+        if(!width||falseMestreGiner||falsePalos){stats.excluded++;continue;}
         if(width<input.getUint8(offset+5))stats.narrowed++;
         const green=input.getUint8(offset+6),y=heightAt(x,z);
         const colourIndex=offset/7*2;
@@ -58,6 +69,7 @@ export function createCanopy(scene,heightAt,heritage){
       sector.rows.push(r);sector.low=Math.min(sector.low,r.y);sector.high=Math.max(sector.high,r.y+r.height);sector.max=Math.max(sector.max,r.height);
     }
     stats.localInterpretive=sector?local.length:0;
+    stats.surveyed=addCityCanopy(index,surveyed,groups,heightAt);
     for(const t of groups.values()){
       if(!t.rows.length)continue;
       t.sphere=new T.Sphere(new T.Vector3(t.x,(t.low+t.high)*.5,t.z),Math.hypot(726,(t.high-t.low)*.5));

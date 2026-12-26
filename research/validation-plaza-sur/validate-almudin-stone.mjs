@@ -1,6 +1,6 @@
+import {readDocument} from '../site-pack/read.mjs';
 // Source identity and real aperture regression for the previously opaque south front.
 // node research/validation-plaza-sur/validate_southern_porticoes.mjs
-import fs from 'node:fs';
 import {registerThreeTestLoader} from '../three-test-loader.mjs';
 registerThreeTestLoader();
 const THREE=await import('three');
@@ -8,7 +8,7 @@ const {createPlazaMayor}=await import('../../dist/js/plaza-mayor.js');
 const {createHeightSampler}=await import('../../dist/js/terrain.js');
 const ctx=new Proxy({},{get:(o,k)=>o[k]??(()=>{}),set:(o,k,v)=>(o[k]=v,true)});
 globalThis.document={createElement:()=>({width:256,height:256,getContext:()=>ctx})};
-const read=name=>JSON.parse(fs.readFileSync('dist/assets/data/'+name+'.json','utf8'));
+const read=name=>readDocument('dist/assets/data/'+name+'.json');
 const contextData=read('plaza-mayor-context'),churchContext=read('santa-maria-context'),visitData=read('plaza-mayor-visit');
 const project=(lon,lat)=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
 const model=createPlazaMayor({project,heightAt:createHeightSampler(read('elevation')),contextData,visitData}),visit=model.group.userData.visit;

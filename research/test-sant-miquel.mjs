@@ -1,6 +1,6 @@
 // Run from the repository root using the Three build in dist/.
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readDocument} from './site-pack/read.mjs';
 import {registerThreeTestLoader} from './three-test-loader.mjs';
 import {readSector,sectorHash,sectors,sectorPose} from '../dist/js/atlas-sectors.js';
 import {atlasPlaceIds} from '../dist/js/atlas-order.js';
@@ -11,7 +11,7 @@ const T=await import('three');
 const {createSantMiquel,santMiquelPart,santMiquelFrame}=await import('../dist/js/sagunto-sant-miquel.js');
 const {utmToAtlas,atlasToUtm}=await import('../dist/js/sagunto-urban-extension.js');
 const territory=(x,z)=>({x,z}),atlas=(x,z)=>atlasProject(...utmToAtlas(x,z));
-const file=path=>JSON.parse(readFileSync('dist/assets/'+path+'.json','utf8'));
+const file=path=>readDocument('dist/assets/'+path+'.json');
 const sameParcel=b=>b.id===santMiquelPart;
 const atlasRows=file('data/cartography').buildings.filter(sameParcel);
 const streetRows=file('territory/b/7_-2').buildings.filter(sameParcel);

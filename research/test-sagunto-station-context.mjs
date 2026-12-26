@@ -1,11 +1,11 @@
-import {readFileSync} from 'node:fs';
+import {readDocument} from './site-pack/read.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {registerThreeTestLoader} from './three-test-loader.mjs';
 registerThreeTestLoader();
 const {createStationContext,stationReplacements}=await import('../dist/js/sagunto-station-context.js');
 const {normalizeDecks,atlasBridgeDecks}=await import('../dist/js/sagunto-urban-extension.js');
-const load=p=>JSON.parse(readFileSync(new URL('../dist/'+p,import.meta.url)));
+const load=p=>readDocument(new URL('../dist/'+p,import.meta.url));
 const project=(lon,lat)=>({x:(lon+.278)*85700,z:(39.679-lat)*111320});
 const buildings=load('assets/data/cartography.json').buildings;
 test('station scene reuses seven existing footprints, and real rail alignment is separate',()=>{

@@ -47,6 +47,6 @@ test('assut overlay is not requested outside the feature bounds',async()=>{
 });
 test('assut image failure leaves the existing mosaic intact',async()=>{
  const {images,draws}=await capture(near,{missing:true});
- assert.ok(images.at(-1).endsWith(suffix));
+ assert.equal(images.filter(url=>url.endsWith(suffix)).length,1);
  assert.deepEqual(draws,['fallback.webp','orthophoto.jpg']);
 });

@@ -52,21 +52,22 @@ function fixture(width,height,dpr,coarse,constrained=false,safe=false){
 }
 {
  const {control,frames,buffers}=fixture(1024,1366,2,true);
- frames(60,17);assert.deepEqual(buffers.at(-1),[1816,2422]);
+ frames(60,17);assert.deepEqual(buffers.at(-1),[2048,2732]);
  Object.assign(globalThis,{innerWidth:1366,innerHeight:1024});
- control.resize();frames(60,17);assert.deepEqual(buffers.at(-1),[2422,1816]);
- frames(90,120);assert(control.status().pixelRatio>=1&&control.status().pixelRatio<1.77,'sustained sub-12 FPS should reduce automatic still resolution');
+ control.resize();frames(60,17);assert.deepEqual(buffers.at(-1),[2732,2048]);
+ frames(90,120);assert.equal(control.status().pixelRatio,2,'stationary labels stay sharp');
+ frames(90,120,true);assert(control.status().pixelRatio>=.85&&control.status().pixelRatio<1.35,'sub-12 FPS during movement reduces the render cost');
  control.reset();frames(1,17);assert.equal(control.status().settled,false);
 }
 {
  const {frames,buffers}=fixture(375,812,3,true);frames(40,34);
- assert.deepEqual(buffers[0],[375,812]);assert.deepEqual(buffers.at(-1),[750,1624]);
+ assert.deepEqual(buffers[0],[656,1421]);assert.deepEqual(buffers.at(-1),[1125,2436]);
 }
 for(const [width,height,coarse,safe] of [[3840,2160,false,false],[390,844,true,false],[390,844,true,true]]){
  const device=fixture(width,height,3,coarse,true,safe),profile=device.control.status();
  device.control.setMode('high');device.frames(3,34,true);
  const [w,h]=device.buffers.at(-1);assert(w*h<=profile.pixelBudget);
- if(safe){assert(w<=width&&h<=height);assert.equal(profile.shadowMap,0);}
+ if(safe){assert(w<=2*width&&h<=2*height&&w*h<=1200000);assert.equal(profile.shadowMap,0);}
  stored.clear();
 }
 console.log('PASS: movement, idle detail, framebuffer caps, stationary overload, stable allocations, recovery, tablet rotation, persisted modes.');

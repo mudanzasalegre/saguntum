@@ -42,6 +42,12 @@
       "gzipSha256": "64d2cbaa74f73265acbd72f845590e61eb3b8ccf38cc1dd83f7649fefe557a63",
       "sha256": "ebfe88cce021bf7a381369052027dcd0f425dc1741a166fe2ae267ffd8814511"
     },
+    "cartography": {
+      "bytes": 5640374,
+      "gzipBytes": 649069,
+      "gzipSha256": "1e2f01548412fae38363fbb3ea58e38213af6b79d90c3097e74d1491bf7519bf",
+      "sha256": "a2b02f3311dfc3cc4b0a162400508364ce41f9ea875e77638e983e5065b23340"
+    },
     "coast-cartography": {
       "bytes": 679023,
       "gzipBytes": 102152,
@@ -71,6 +77,12 @@
       "gzipBytes": 23934,
       "gzipSha256": "338fbf191b59c990f40d32a5e52a3ecbd10d5c998ec3a4e6ec7836d0d85ba275",
       "sha256": "f6901e8769c6f1976d6383be4b795dfba481cda1bbb861bf9b6b33ca830b4e46"
+    },
+    "elevation": {
+      "bytes": 4433042,
+      "gzipBytes": 566270,
+      "gzipSha256": "a7d2e4addd969047b240234aa0979399ec8a3144e3c4126465a776c24e70ec80",
+      "sha256": "81ca562af79d56f9d2c06c82bc77a425e3e89d69b91775012dea346c81434917"
     },
     "gerencia-context": {
       "bytes": 1835844,

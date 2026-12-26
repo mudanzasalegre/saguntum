@@ -1,9 +1,10 @@
+import {readDocument} from '../site-pack/read.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+
 import {escolaFront,emitEscolaFront} from '../../dist/js/sagunto-darrere-escola-fronts.js';
 
-const read=path=>JSON.parse(readFileSync(new URL('../../dist/assets/'+path,import.meta.url)));
+const read=path=>readDocument(new URL('../../dist/assets/'+path,import.meta.url));
 const atlas=read('data/cartography.json').buildings,sim=read('territory/b/6_-2.json').buildings;
 const rows=[
  ['3457706YJ3935E_part1-0',3,2,4.8,1],

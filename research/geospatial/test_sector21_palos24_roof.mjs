@@ -1,10 +1,11 @@
+import {readDocument} from '../site-pack/read.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+
 import {ShapeUtils,Vector2} from '../../dist/assets/vendor/three.core.js';
 import {project} from '../../dist/js/territory-coordinates.js';
 import {PALOS24_PART,palos24Roof} from '../../dist/js/sagunto-sector21-palos24-roof.js';
-const read=p=>JSON.parse(readFileSync(new URL('../../dist/assets/'+p,import.meta.url)));
+const read=p=>readDocument(new URL('../../dist/assets/'+p,import.meta.url));
 const sim=read('territory/b/6_-2.json').buildings.find(b=>b.id===PALOS24_PART).rings[0];
 const atlas=read('data/cartography.json').buildings.find(b=>b.id===PALOS24_PART).coordinates.slice(0,-1).map(ll=>{
  const {x,z}=project(...ll);return [x,z];

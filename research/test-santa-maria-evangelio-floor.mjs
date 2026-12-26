@@ -17,7 +17,7 @@ const visit=church.group.userData.visit,q=visit.qa.evangelioChapelEntrance;
 assert.equal(visitData.stops.length,16);
 const stop=visitData.stops[9];assert.equal(stop.id,'santa-maria-capillas');
 assert(stop.interiorView&&!stop.requiresSection&&q.sourceKeys.every(id=>stop.sourceIds.includes(id)));
-assert(stop.gallery.archiveLinks.some(p=>p.label==='Ver las capillas del Evangelio y su umbral'));
+assert(stop.gallery.archiveLinks.some(p=>p.label==='Ver las capillas del Evangelio y de la Epístola'));
 assert.equal(q.levels.length,3);assert.equal(q.lowStepMotifs,3);assert(q.smallTiles>140);
 const [x0,z0,x1,z1]=q.outline,[floor,low,high]=q.levels;
 const floorMesh=m=>m.userData.component===q.id;

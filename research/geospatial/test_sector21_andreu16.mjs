@@ -1,8 +1,9 @@
+import {readDocument} from '../site-pack/read.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+
 import {sector21Front,emitSector21Front} from '../../dist/js/sagunto-sector21-fronts.js';
-const get=p=>JSON.parse(readFileSync(new URL('../../dist/assets/'+p,import.meta.url)));
+const get=p=>readDocument(new URL('../../dist/assets/'+p,import.meta.url));
 const city=get('data/cartography.json'),church=get('data/santa-maria-context.json'),plaza=get('data/plaza-mayor-context.json'),tile=get('territory/b/6_-2.json');
 const a='cat-3459230YJ3935G_part1-0',b='cat-3459231YJ3935G_part1-0';
 const atlasRing=(record)=>record.coordinates.slice(0,-1).map(([lon,lat])=>[(lon+.278)*111320*Math.cos(39.679*Math.PI/180),(39.679-lat)*111320]);

@@ -8,9 +8,14 @@ export function phoneScreen(){
 }
 // Touch tablets keep their own layout. Stage the 3D visits on memory-limited
 // devices, including WebKit where deviceMemory is deliberately unavailable.
-export function stageVisits(safe=false){
+export function compactVisit(safe=false){
  const touch=navigator.maxTouchPoints>0||matchMedia('(any-pointer:coarse)').matches;
  return phoneScreen()||touch&&(safe||!navigator.deviceMemory||navigator.deviceMemory<=4||navigator.hardwareConcurrency<=4);
+}
+// Loading a place and setting the quality of its materials are independent.
+// The complete diagnostic view is available only on devices with headroom.
+export function stageVisits(safe=false){
+ return compactVisit(safe)||new URLSearchParams(globalThis.location?.search).get('carga')!=='completa';
 }
 // v57 shared ?vista=movil as the normal phone link. It now opens the editorial Atlas.
 export function mobileAtlasUrl(href){

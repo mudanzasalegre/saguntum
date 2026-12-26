@@ -1,9 +1,10 @@
+import {readDocument} from '../site-pack/read.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+
 import {andreu14StreetGeometry} from '../../dist/js/sagunto-sector21-andreu14-front.js';
 import {sector21Front,emitSector21Front} from '../../dist/js/sagunto-sector21-fronts.js';
-const get=p=>JSON.parse(readFileSync(new URL('../../dist/assets/'+p,import.meta.url)));
+const get=p=>readDocument(new URL('../../dist/assets/'+p,import.meta.url));
 const city=get('data/cartography.json'),church=get('data/santa-maria-context.json'),tile=get('territory/b/6_-2.json');
 const id='cat-3459230YJ3935G_part1-0';
 const source=city.buildings.find(r=>r.id===id);

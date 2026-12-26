@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {shareDrawMaterials,originalOrder} from './heritage-draw.js';
 import {documentData,loadHeritageCatalog} from './territory-heritage-catalog.js';
 import {buildHeritageModel,inRing,maskRing,modelId,normalizeBuildingId,overlapsRegisteredFootprint,releaseModel,warmHeritageModel} from './territory-heritage-models.js';
 import {overviewModels} from './territory-heritage-overview.js';
@@ -18,6 +19,7 @@ import {heritageWindow} from './territory-stream-policy.js';
 import {sampleHeritageBarriers} from './territory-collision-heritage.js';
 import {reliefDelta} from './territory-heritage-relief.js';
 import {heritageLights} from './territory-heritage-lights.js';
+import {blenderKey,blenderVisit} from './blender-visit.js';
 
 // Glorieta includes the same Consistorial exterior in its context. Choose
 // exactly one resident exterior without widening the mobile model window.
@@ -204,7 +206,22 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   const townHallContext=loaded.get('glorieta')?.townHallContext;
   syncTownHallRepresentations(low.get('ayuntamiento'),townHallContext,loaded.has('ayuntamiento'));
   excavation.set(theatreEarlierMode()?theatreEarlier.ground.contextCut:status.visit?.contextCut);
-  for(const [id,item] of loaded)item.sectionOccluder.value=requestedStop?.model===id?0:1;
+  status.blender={};
+  for(const [id,item] of loaded){
+   item.sectionOccluder.value=requestedStop?.model===id?0:1;
+   if(item.setVisitStop&&blenderKey(id)){
+    if(item.blender===undefined&&(nearNative.has(id)||requestedStop?.model===id)){
+     item.blender=blenderVisit(item.group,id,()=>{
+      if(renderer?.shadowMap)renderer.shadowMap.needsUpdate=true;
+      onChange();
+     });
+    }
+    if(item.blender){
+     item.blender.show(historical===id?{mode:'historical'}:requestedStop?.model===id?status.visit:null);
+     status.blender[id]=item.blender.state;
+    }
+   }
+  }
   indexClaims();
   status.loaded=[...loaded.keys()];status.requested=desired.slice();status.loading=pending;
   status.levels=Object.fromEntries([...loaded].map(([id,item])=>[id,item.setVisitStop?'patrimonial':'urbano']));
@@ -267,6 +284,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
       }catch(error){onError(new Error('Marjal · lámina de paisaje no disponible',{cause:error}));}
      }
      item.sectionOccluder=excavation.model(item);
+     if(renderer?.isWebGLRenderer&&!item.animate)item.drawMaterials=shareDrawMaterials(item.group);
      item.group.updateWorldMatrix(true,true);item.lamps=[];
      if(id==='glorieta')item.townHallContext=item.group.getObjectByProperty('name','Ayuntamiento · fachada de contexto');
      item.group.traverse(o=>{if(o.isPointLight)item.lamps.push(o);});
@@ -297,7 +315,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   const item=loaded.get(id);
   if(!item)return;
   if(requestedStop?.model===id)status.visit=null;
-  loaded.delete(id);item.disposeVisit?.();releaseModel(item.group);
+  loaded.delete(id);item.blender?.dispose();item.disposeVisit?.();releaseModel(item.group);
   if(low.has(id))low.get(id).visible=true;
  }
  function clearTheatreEarlier(signal=true){
@@ -352,6 +370,17 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   notify();
  }
  return {places,group:root,get stats(){return status;},setTheatreEarlier,setTheatreSectionD,
+  draw(run){
+   if(!root.visible)return run();
+   try{
+    renderer.setOpaqueSort(originalOrder);
+    for(const item of loaded.values())item.drawMaterials?.begin();
+    return run();
+   }finally{
+    for(const item of loaded.values())item.drawMaterials?.end();
+    renderer.setOpaqueSort(null);
+   }
+  },
   theatreEastAditusView(viewport){return theatreEarlierMode()?theatreEarlier.scene.eastAditusView(viewport):null;},
   theatreWestAditusView(){return theatreEarlierMode()?theatreEarlier.scene.westAditusView():null;},
   theatreMuseumFacadeView(){return theatreEarlierMode()?theatreEarlier.scene.museumFacadeView():null;},
@@ -541,9 +570,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
    if(historical)loaded.get(historical)?.setHistorical(false);
    historical=enabled?modelId(id):null;
    if(historical)loaded.get(historical)?.setHistorical(true);
-   syncDianaSilhouette();
-   activeBarriers=null;
-   chooseLights();
+   notify();
    return true;
   },
   clear,dispose(){if(disposed)return;disposed=true;exteriors.dispose();background?.dispose();clear();lamps.dispose();roadMasks.dispose();for(const group of low.values())releaseModel(group);root.removeFromParent();}

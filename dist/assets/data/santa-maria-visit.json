@@ -4,7 +4,7 @@
   "title": "Iglesia de Santa María de Sagunto",
   "subtitle": "Dieciséis paradas entre la iglesia y la ciudad",
   "introduction": "Recorre el templo de la Natividad de Nuestra Señora desde la Plaça Major hasta su cabecera. Las portadas, las naves, el campanario y el entorno permiten reconocer una construcción transformada durante siglos. Cada parada enlaza sus hechos con la documentación consultada.",
-  "researchDate": "2026-11-26",
+  "researchDate": "2026-12-26",
   "regionsLabel": "ámbitos",
   "mapButtonLabel": "Plano de Santa María",
   "overviewButtonLabel": "Ver conjunto",
@@ -167,14 +167,16 @@
         }
       ],
       "lookFor": "Relaciona el ábside, las naves y la torre con la pendiente y con la Plaça Major.",
-      "modelNote": "El conjunto representa el edificio conservado mediante una maqueta interpretativa. La forma general se apoya en plantas publicadas y cartografía; no es un levantamiento nuevo.",
+      "modelNote": "La planta sigue la huella cartográfica. Las alturas y pendientes de la cubierta se han contrastado con el vuelo LiDAR de 2023. Las fotos y las secciones publicadas ayudan a distinguir las ventanas altas y los puentes de agua.",
       "sourceIds": [
         "sm-turismo",
         "sm-boe-1982",
         "sm-parroquia",
         "sm-context-catastro",
         "sm-context-mds",
-        "sm-context-pnoa"
+        "sm-context-pnoa",
+        "sm-ega26",
+        "sm-lidar-2023"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -279,7 +281,8 @@
         "sm-entorno",
         "sm-context-catastro",
         "sm-context-mds",
-        "sm-context-pnoa"
+        "sm-context-pnoa",
+        "sm-lidar-2023"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -375,7 +378,8 @@
         "sm-context-catastro",
         "sm-context-mds",
         "sm-context-pnoa",
-        "sm-tarongers-name"
+        "sm-tarongers-name",
+        "sm-lidar-2023"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -704,7 +708,9 @@
         "sm-ruta-iglesia",
         "sm-serrano-2018",
         "sm-south-cross-photo",
-        "sm-rosario-mediodia-2022"
+        "sm-rosario-mediodia-2022",
+        "sm-ega26",
+        "sm-lidar-2023"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -994,7 +1000,8 @@
         "sm-interior-gomez-2023",
         "sm-perales-2023",
         "sm-orgue-1787-instrumento",
-        "sm-orgue-1787-caja"
+        "sm-orgue-1787-caja",
+        "sm-ega26"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1135,7 +1142,8 @@
       "sourceIds": [
         "sm-navarro-2004",
         "sm-zaragoza-2000",
-        "sm-interior-photo-vaults"
+        "sm-interior-photo-vaults",
+        "sm-ega26"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1206,14 +1214,14 @@
       "regionId": "arquitectura",
       "period": "mixed",
       "coordinate": [
-        -0.2791034,
-        39.67918889
+        -0.27897535,
+        39.67914748
       ],
       "coordinates": [
-        -0.2791034,
-        39.67918889
+        -0.27897535,
+        39.67914748
       ],
-      "intro": "La vista virtual se abre en la nave lateral, frente al arco de una capilla. Compara su escala con la nave central. Para ver la cenefa y los dos peldaños de la capilla junto al portón norte, abre la foto 272 desde «Fotografías y fuentes». El umbral queda fuera de este encuadre.",
+      "intro": "Desde la nave lateral, mira hacia la capilla junto al portón norte. Sigue los nervios de piedra hasta el cruce de la bóveda y baja la mirada hacia los dos peldaños y la cenefa. La foto 272 permite comparar la entrada con el modelo.",
       "narrative": "La vista virtual se abre en la nave lateral, frente al arco de una capilla. Compara su escala con la nave central. Para ver la cenefa y los dos peldaños de la capilla junto al portón norte, abre la foto 272 desde «Fotografías y fuentes». El umbral queda fuera de este encuadre.",
       "facts": [
         {
@@ -1262,7 +1270,7 @@
         }
       ],
       "lookFor": "Observa el espesor del arco, la separación entre capillas y la altura de la bóveda. En «Ver las capillas del Evangelio y de la Epístola», la foto 272 muestra las losetas pequeñas en damero del Evangelio.",
-      "modelNote": "La cámara observa un ámbito de la secuencia de capillas. No asigna todas las advocaciones a lugares sin comprobación; los altares e imágenes se omiten cuando falta documentación espacial suficiente. El estudio 3D del retablo se abre por separado: las fotos no sitúan su muro con precisión ni permiten levantar la planta de la capilla. Los escalones y la cenefa del recinto junto al portón norte se ajustan visualmente a las fotos: no se conocen su altura ni despiece exactos.",
+      "modelNote": "La cámara mira hacia la capilla del lado del Evangelio. Las molduras, los peldaños y la cenefa se han interpretado a partir de fotografías. Sus dimensiones son aproximadas. El retablo de los Santos de la Piedra tiene un estudio separado porque las imágenes disponibles no permiten situar su muro con precisión.",
       "sourceIds": [
         "sm-turismo",
         "sm-zaragoza-2000",
@@ -1272,7 +1280,8 @@
         "sm-confraria-retablo-2018",
         "sm-corresa-sants-pedra",
         "sm-evangelio-umbrales-2024",
-        "sm-evangelio-capilla-joanbanjo-2011"
+        "sm-evangelio-capilla-joanbanjo-2011",
+        "sm-ega26"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1284,7 +1293,7 @@
       "readingMinutes": 2,
       "modelLocal": {
         "x": 16.1,
-        "z": -6.2
+        "z": 5.7
       },
       "coordinateSourceIds": [
         "sm-osm",
@@ -1493,11 +1502,13 @@
         }
       ],
       "lookFor": "Localiza la salida del agua sobre el borde exterior y compara los arcos semicirculares con los contrafuertes.",
-      "modelNote": "Se adopta la interpretación funcional del estudio arquitectónico de Zaragozá. La geometría no sustituye un cálculo estructural ni un levantamiento de las conducciones.",
+      "modelNote": "Observa las diferencias de altura entre los estribos, los pretiles y la nave central. El vuelo de 2023 permite ajustar sus cotas exteriores. Las molduras y la forma de los conductos tienen un grado mayor de interpretación.",
       "sourceIds": [
         "sm-zaragoza-2000",
         "sm-cabrera-1987",
-        "sm-cubiertas-epistola-filpoc-2012"
+        "sm-cubiertas-epistola-filpoc-2012",
+        "sm-ega26",
+        "sm-lidar-2023"
       ],
       "confidence": "interpretive",
       "coordinateConfidence": "approximate",
@@ -1853,7 +1864,8 @@
         "sm-diana-debate",
         "sm-context-catastro",
         "sm-context-mds",
-        "sm-context-pnoa"
+        "sm-context-pnoa",
+        "sm-lidar-2023"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -2780,19 +2792,42 @@
       "type": "fotografía exterior",
       "locator": "Original de 3648 × 2736 px, 13 de diciembre de 2012. Paño entre la linterna azul y el campanario.",
       "note": "CC BY-SA 4.0. Enlace al original sin copiarlo. Contraste visual de aleros y bandas inclinadas, no sección de los intradoses ni cota del arranque."
+    },
+    {
+      "id": "sm-ega26",
+      "title": "Santa María de Sagunt · planta, sección y vistas del levantamiento",
+      "author": "A. Ruggieri, T. Gil Piqueras y P. Rodríguez-Navarro",
+      "url": "https://upcommons.upc.edu/bitstreams/ad55ea30-8265-4763-830a-54274d813375/download#page=6",
+      "type": "comunicación académica",
+      "year": 2026,
+      "locator": "EGA26, figuras 3, 4 y 6, pp. 5–7 de la separata",
+      "note": "Referencia para la posición de los pilares, los perfiles del claristorio y la continuidad del pavimento. Las cotas del interior siguen siendo aproximadas.",
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "sm-lidar-2023",
+      "title": "LiDAR PNOA · tercera cobertura de Sagunto",
+      "author": "Sistema Cartográfico Nacional · CNIG",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12598736",
+      "type": "nube de puntos",
+      "year": 2023,
+      "locator": "Tesela 733-4396, huso 30, ETRS89, alturas ortométricas",
+      "note": "Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es. Se han contrastado cubiertas y terrazas. El vuelo no mide los interiores.",
+      "accessed": "2026-12-26"
     }
   ],
   "methodology": [
     "La maqueta parte del edificio conservado y de su entorno inmediato. Combina huellas cartográficas con plantas, secciones y descripciones publicadas; sus superficies y detalles son una síntesis.",
     "Cada hecho tiene referencias y grado de confianza. La geometría interpretativa puede representar un elemento bien documentado sin reproducir exactamente su talla, espesor o estado material.",
-    "El entorno combina plantas y patios del Catastro, alturas estimadas del IGN y colores de cubiertas del PNOA. Las fachadas domésticas y las cubiertas son interpretativas. La calle conserva su desnivel junto al zócalo del templo; el pavimento de la iglesia, las rasantes de los accesos y los peldaños no proceden de un levantamiento métrico.",
+    "Los patios y las plantas del entorno proceden del Catastro. El vuelo LiDAR de 2023 permite ajustar las cotas de varias cubiertas, entre ellas las del frente de la plaza y del entorno del Sagrari. La altura de una cubierta por sí sola no determina la disposición de sus ventanas ni la pendiente de la calle.",
     "Las coordenadas son focos aproximados vinculados a la maqueta. No equivalen a una topografía, a una ruta accesible certificada ni a autorización para entrar en dependencias.",
     "Se separan las fechas de la portada gótica, el pretil de la escalera, la fachada barroca y la torre actual. Un acabado uniforme no demuestra que todo el componente pertenezca a una misma campaña.",
     "La sección retira superficies para explicar el espacio interior, conservando apoyos y nervaduras. No reproduce la cripta cegada, el antiguo órgano ni retablos o esculturas desaparecidos.",
     "Los arcos altos del exterior se interpretan con el estudio arquitectónico de Zaragozá, que destaca su función de evacuación de aguas. No se atribuye a la maqueta capacidad de cálculo estructural.",
     "Se distingue obra ejecutada, estudio, propuesta y anuncio. El comunicado del reloj de 2026 y el balance del anexo de 2025 se presentan con sus fechas y alcance.",
     "Las galerías distinguen fotografías recientes y de archivo. Se alojan únicamente copias con derechos de reutilización comprobados; las referencias con permisos no acreditados se ofrecen por enlace.",
-    "Las tres paradas interiores usan posiciones de observación dentro del modelo y conservan la cubierta. La silueta occidental, la hornacina cóncava y los acabados de bóveda se contrastan con fotografías identificadas; los bancos y los detalles menores siguen siendo esquemáticos."
+    "Las tres paradas interiores usan posiciones de observación dentro del modelo y conservan la cubierta. La silueta occidental, la hornacina cóncava y los acabados de bóveda se contrastan con fotografías identificadas; los bancos y los detalles menores siguen siendo esquemáticos.",
+    "Las cubiertas y el interior son dos lecturas del edificio. Para ver la bóveda y las capillas se conserva la sección interpretada a partir de los planos y fotografías. Falta un levantamiento transversal con cotas comunes que permita unir ambas superficies sin alterar el espacio visible de la iglesia."
   ],
   "readingLegend": [
     {

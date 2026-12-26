@@ -1,7 +1,9 @@
+import {prepareCiudad} from './ciudad-cubiertas.js';
 // Sagunto's Atlas and territorial scene use different metre grids. The small
 // index registers the same cadastral part, street fronts and roof measurements
 // on the Atlas ring. Window layout and finishes remain typological.
 import * as T from 'three';
+import {architectureImage} from './architecture-delivery.js';
 import {buildingStyle,baysOn,balconyBay,edgeSeed,joineryTone} from './territory-building-style.js';
 import {project as projectTerritory} from './territory-coordinates.js';
 import {roofFabric} from './territory-building-roof.js';
@@ -11,7 +13,7 @@ import {decodeAtlasPayload} from './atlas-runtime-json.js';
 let loader;
 export function loadSaguntoFacades(){
  if(!loader)loader=(async()=>{
-  const response=await fetch(new URL('../assets/data/sagunto-fachadas.bin',import.meta.url));
+  const [response]=await Promise.all([fetch(new URL('../assets/data/sagunto-fachadas.bin',import.meta.url)),prepareCiudad()]);
   if(!response.ok)throw Error('HTTP '+response.status);
   const data=await decodeAtlasPayload(response);
   if(data.schema!==1||!data.parts||!Array.isArray(data.usage))throw Error('Índice de fachadas desconocido');
@@ -84,16 +86,25 @@ export function saguntoJoineryTexture(){
   // Loading can finish after the fallback canvas has already been drawn.
   // WebGL2 storage is immutable. Release the 192 × 256 allocation first
   // so Three.js will allocate the real sheet at its native dimensions.
-  const img=new Image();
-  const cancel=()=>{img.onload=null;};
+  let cancelled=false;
+  const cancel=()=>{cancelled=true;};
   tex.addEventListener('dispose',cancel);
-  img.onload=()=>{
-   tex.removeEventListener('dispose',cancel);
-   tex.dispose();
-   tex.image=img;
-   tex.needsUpdate=true;
-  };
-  img.src=new URL('../assets/materials/architecture/joinery'+(compact?'-compact':'')+'.webp',import.meta.url).href;
+  architectureImage('joinery',compact,url=>new Promise((resolve,reject)=>{
+   if(cancelled)return resolve();
+   const img=new Image();
+   img.onload=()=>{
+    if(!cancelled){
+     tex.removeEventListener('dispose',cancel);
+     tex.dispose();
+     tex.image=img;
+     tex.needsUpdate=true;
+    }
+    img.onload=img.onerror=null;
+    resolve();
+   };
+   img.onerror=reject;
+   img.src=url;
+  })).catch(()=>tex.removeEventListener('dispose',cancel));
  }
  return tex;
 }

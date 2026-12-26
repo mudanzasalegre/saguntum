@@ -1,10 +1,11 @@
+import {readDocument} from '../site-pack/read.mjs';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+
 import {test} from 'node:test';
 import {project} from '../../dist/js/territory-coordinates.js';
 import {cristReiFront,emitCristReiFront} from '../../dist/js/sagunto-crist-rei-fronts.js';
 
-const read=file=>JSON.parse(readFileSync(new URL('../../dist/assets/'+file,import.meta.url)));
+const read=file=>readDocument(new URL('../../dist/assets/'+file,import.meta.url));
 const atlas=read('data/cartography.json'),territory=read('territory/b/5_-2.json');
 const targets={39:'7',41:'6',43:'5',45:'4',47:'3'};
 test('each viewer selects the five north-facing fronts only, covering the whole source span',()=>{

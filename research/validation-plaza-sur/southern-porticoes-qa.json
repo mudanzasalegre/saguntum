@@ -185,6 +185,14 @@
       },
       "heightM": 9.85,
       "upperStoreys": 2,
+      "openingAxes": [
+        0.25,
+        0.75,
+        0.25,
+        0.75
+      ],
+      "paintedBands": false,
+      "photoFinish": null,
       "support": "moulded-pier",
       "roof": "tiles",
       "cadastralParentIds": [
@@ -237,6 +245,14 @@
       },
       "heightM": 9.85,
       "upperStoreys": 2,
+      "openingAxes": [
+        0.255,
+        0.715,
+        0.255,
+        0.715
+      ],
+      "paintedBands": true,
+      "photoFinish": "pm-commons-front-2011",
       "support": "moulded-pier",
       "roof": "flat",
       "cadastralParentIds": [

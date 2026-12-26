@@ -14,6 +14,7 @@ export function roofFabric({rings,profile,roof,height,groundHigh,rect,style,lid,
   }
   const triangles=ShapeUtils.triangulateShape(rings[0].map(([x,z])=>new Vector2(x,z)),
     rings.slice(1).map(r=>r.map(([x,z])=>new Vector2(x,z))));
+  if(profile?.warehouse)return profile.warehouse(triangles,all,face,lid);
   if(section){
     const tiled=section.finish==='tile';
     const sheet=tiled?lid:lid.clone().lerp(lid.clone().set('#d9dcd7'),.45);

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {cityCanopy,addAtlasCanopy} from './ciudad-arbolado.js';
 import {streetTrees} from './territory-street-trees.js';
 import {utmToAtlas} from './sagunto-urban-extension.js';
 
@@ -15,8 +16,8 @@ export function loadAtlasCrowns(){
     return name.endsWith('.json')?res.json():new Uint8Array(await res.arrayBuffer());
   }
   return inventory=Promise.all([get('canopy/index.json'),get('canopy/crowns.bin'),
-    get('canopy/clearance.bin'),get('landscape/canopy-chroma.bin').catch(()=>null)])
-    .then(([index,points,limits,colors])=>{
+    get('canopy/clearance.bin'),get('landscape/canopy-chroma.bin').catch(()=>null),cityCanopy()])
+    .then(([index,points,limits,colors,surveyed])=>{
       if(points.length!==index.count*7||limits.length!==index.count)throw Error('Inventario incompleto');
       const view=new DataView(points.buffer),tiles=[];
       let n=0;
@@ -34,6 +35,7 @@ export function loadAtlasCrowns(){
         if(rows.length)tiles.push(new Float32Array(rows));
       }
       if(n!==index.count)throw Error('Cuadrícula incompleta');
+      addAtlasCanopy(index,surveyed,tiles,utmToAtlas);
       return tiles;
     }).catch(error=>{inventory=null;console.warn('Copas de proximidad',error);return [];})
     .finally(()=>clearTimeout(timer));

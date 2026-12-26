@@ -13,6 +13,9 @@ import {applyContextFinish,setContextFinishReading} from './heritage-context-fin
 import * as THREE from 'three';
 import {buildingOccupancy,pointInPolygon,segmentDistance,roadWidth} from './urban-surface.js';
 import {createPavingTessellator} from './conforming-paving.js';
+import {cantoEnrasado} from './entorno-cantos.js';
+import {unirAlmudin} from './entorno-soportales.js';
+import {texturasPlaca,superficiePlaca} from './entorno-placa-major.js';
 
 // Source-registered surroundings of Plaça Major. The ordinary houses
 // are deliberately schematic: source footprints, patios, storeys and roof-height
@@ -77,29 +80,7 @@ function makeTexture(kind){
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
 }
 
-function squareSettsTexture(painted=false){
- const size=384,c=document.createElement('canvas');c.width=c.height=size;const ctx=c.getContext('2d');
- const rows=11,cols=10,dx=size/cols,dy=size/rows;
- // No image sampling: muted grey stone, pale mortar and subtly rotated
- // faces interpreted from dated ground photographs of the square.
- ctx.fillStyle=painted?'#c7aa66':'#9e9a90';ctx.fillRect(0,0,size,size);
- for(let row=0;row<rows;row++){
-  const cut=k=>k*dx+(noise(row*31+((k%cols)+cols)%cols+51)-.5)*9+(row%2?dx*.5:0);
-  for(let col=-1;col<=cols;col++){
-   const k=((col%cols)+cols)%cols,seed=row*37+k*3+201,a=cut(col)+1.2,b=cut(col+1)-1.2,y=row*dy,
-    flank=(noise(seed+67)-.5)*5,ul=1.5+noise(seed+6)*3.0,ur=1.4+noise(seed+91)*4,
-    dl=1.3+noise(seed+40)*4,dr=1.6+noise(seed+9)*2.1,dark=noise(seed);
-   const p=[[a+ul,y+2],[b-ur,y+1.5],[b+flank*.40,y+ur+1.4],[b+flank,y+dy-dr-1],[b-dr+flank,y+dy-1.6],[a+dl+flank,y+dy-1.4],[a+flank,y+dy-dl-2],[a,y+ul+1.5]];
-   ctx.beginPath();ctx.moveTo(...p[0]);for(const x of p.slice(1))ctx.lineTo(...x);ctx.closePath();
-   ctx.fillStyle=painted?`hsl(${39+dark*5},${50+dark*8}%,${45+dark*14}%)`:`hsl(${28+dark*24},${3+dark*8}%,${40+dark*21}%)`;ctx.fill();
-   ctx.strokeStyle=painted?'rgba(75,58,27,.21)':'rgba(48,47,44,.26)';ctx.lineWidth=1.5;ctx.stroke();
-   ctx.beginPath();ctx.moveTo(a+ul+1,y+3.1);ctx.lineTo(b-ur-1,y+2.7);ctx.strokeStyle='rgba(236,231,211,.13)';ctx.lineWidth=1;ctx.stroke();
-  }
- }
- for(let i=0;i<2700;i++){const shade=noise(i+377);ctx.fillStyle=shade>.5?'rgba(232,222,205,.10)':'rgba(46,45,43,.11)';ctx.fillRect(noise(i+180)*size,noise(i+31)*size,.65+noise(i+112)*1.6,.65+noise(i+111)*1.15);}
- const t=new THREE.CanvasTexture(c);t.name=painted?'Plaça Major · pintura sobre adoquín':'Plaça Major · adoquín gris irregular';t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
-}
-
+// The square and the painted centre line share one surveyed course pattern.
 class Batch{
  constructor(){this.parts=new Map();}
  triangle(kind,a,b,c,tint='#ffffff'){
@@ -123,7 +104,9 @@ class Batch{
    if(k==='casement')lightWindowSheet(material);
    const mesh=new THREE.Mesh(geo,material);mesh.name=name+' · '+k;mesh.castShadow=!['paving','setts','joints','paint'].includes(k);mesh.receiveShadow=true;
    mesh.userData={plazaMayorContext:true,component,period,materialKind:k==='setts'?'paving':k,baseColor:material.color.clone(),baseMap:map,schematicFacade:true};
-   if(d.course)identifyCourse(mesh,d,textures);else if(k!=='paint')applyContextFinish(mesh,resources.contextFinish??=new Map(),resources.textures);
+   if(d.course)identifyCourse(mesh,d,textures);
+   else if(k==='paint'||k==='setts')superficiePlaca(mesh,textures);
+   else applyContextFinish(mesh,resources.contextFinish??=new Map(),resources.textures);
     resources.geometries.push(geo);resources.materials.push(material);group.add(mesh);
   }
   return group;
@@ -407,7 +390,7 @@ function otherPorticoApron(core,project,corridor){
 export function createPlazaMayorContext({data={},landmarks={},project=projectDefault,heightAt=()=>0,contextData={},waitForGround=false,adjacentCorridorSurfaces=[]}={}){
  const coordinate=contextData.coordinate||DEFAULT_COORDINATE,center=project(...coordinate),outline=contextData.plazaOutline||[];
  const sourceBuildings=contextData.buildings||[],sourceRoads=contextData.roads||[],sourceSurfaces=contextData.surfaces||[],areaPavedRoadIds=new Set((contextData.areaPavedRoadIds||[]).map(String));
- const resources={geometries:[],materials:[],textures:[]},textures={stone:makeTexture('stone'),paving:makeTexture('paving'),tile:makeTexture('tile'),setts:squareSettsTexture(),paint:squareSettsTexture(true)};resources.textures.push(...Object.values(textures));
+ const resources={geometries:[],materials:[],textures:[]},textures={stone:makeTexture('stone'),paving:makeTexture('paving'),tile:makeTexture('tile'),...texturasPlaca(project)};resources.textures.push(...Object.values(textures));
  const group=new THREE.Group(),grounded=new THREE.Group();group.name='Plaça Major · trama urbana y accesos';grounded.name='Contexto adaptado al terreno final';group.add(grounded);
  const exclusions=[],patches=[],excludedBuildingIds=new Set((contextData.excludedBuildingIds||sourceBuildings.map(b=>b.id)).map(String)),excludedRoadIds=new Set((contextData.excludedRoadIds||[]).map(String)),components=[];
  const stats={buildingParts:sourceBuildings.length,parentParcels:new Set(sourceBuildings.map(b=>b.parentId||b.id)).size,footprintsPreserved:true,courtyards:sourceBuildings.reduce((s,b)=>s+(b.holes?.length||0),0),sourceHeight:0,ignHeight:0,storeyHeight:0,fallbackHeight:0,streetSamples:0,roofCorrections:0,maximumRoofCorrectionM:0,preservedSantaMaria:true};
@@ -572,13 +555,14 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
      for(let i=0;i<rim.length;i++){const j=(i+1)%rim.length;paving.triangulate([rim[i],rim[j],inner[j],inner[i]],[],emit);}
     }
    }
-   for(const ring of[p,...holes])for(let i=0;i<ring.length;i++){const a=ring[i],c=ring[(i+1)%ring.length];b.quad('stone',[a.x,ground(a.x,a.z)+.105,a.z],[c.x,ground(c.x,c.z)+.105,c.z],[c.x,ground(c.x,c.z)-.30,c.z],[a.x,ground(a.x,a.z)-.30,a.z],'#b2a58e');}
+   for(const ring of[p,...holes])for(let i=0;i<ring.length;i++){const a=ring[i],c=ring[(i+1)%ring.length];cantoEnrasado(paving,a,c,b,'stone','#b2a58e');}
   }
   const areaMasks=sourceSurfaces.flatMap(s=>triangles(clean(s.coordinates,project),(s.holes||[]).map(r=>clean(r,project)))).map(p=>({p,bounds:polygonBounds(p)}));
   const a8Route=sourceRoads.find(r=>String(r.id)==='1365045255'),a8Rims=autonomia8Approaches(sourcePolygons,a8Route,project);
   const squareApron=autonomia8SquareApron(sourcePolygons,a8Route,sourceSurfaces.find(s=>s.id==='plaza-pavimento-0'),project);
   const galleryApron=almudinSquareApron(contextData.coreBuildings||[],project);
   const westApron=almudinWestApron(contextData.coreBuildings||[],sourceSurfaces.find(s=>s.id==='plaza-pavimento-0'),project);
+  unirAlmudin(galleryApron,westApron);
   const east=easternArcadesApron(contextData.coreBuildings||[],sourceSurfaces.find(s=>s.id==='plaza-pavimento-0'),project),eastApron=east?.ring;
   const central=otherPorticoApron(contextData.coreBuildings||[],project,'west'),end9=otherPorticoApron(contextData.coreBuildings||[],project,'south');
   const a8Bounds=[...a8Rims,...[squareApron,galleryApron,westApron,eastApron,central?.ring,end9?.ring].filter(Boolean)].map(polygonBounds),rimsOverlap=p=>{
@@ -603,7 +587,7 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
       paving.triangulate(piece,[],(a,c,d)=>{b.triangle('paving',a,c,d,'#bdb7a8');qa.groundSamples.push({x:(a[0]+c[0]+d[0])/3,z:(a[2]+c[2]+d[2])/3,y:(a[1]+c[1]+d[1])/3,kind:'street',sourceId:String(road.id)});});
       // Keep only the exposed original road edges. The clipping boundary
       // against an adjoining paved area is a flush joint, not a kerb.
-      for(let e=0;e<piece.length;e++){const v=piece[e],u=piece[(e+1)%piece.length];if(![[0,3],[1,2]].some(([j,k])=>segmentDistance(v.x,v.z,q[j],q[k]).distance<1e-6&&segmentDistance(u.x,u.z,q[j],q[k]).distance<1e-6))continue;b.quad('stone',[v.x,ground(v.x,v.z)+.105,v.z],[u.x,ground(u.x,u.z)+.105,u.z],[u.x,ground(u.x,u.z)-.3,u.z],[v.x,ground(v.x,v.z)-.3,v.z],'#afa58f');}
+      for(let e=0;e<piece.length;e++){const v=piece[e],u=piece[(e+1)%piece.length];if(![[0,3],[1,2]].some(([j,k])=>segmentDistance(v.x,v.z,q[j],q[k]).distance<1e-6&&segmentDistance(u.x,u.z,q[j],q[k]).distance<1e-6))continue;cantoEnrasado(paving,v,u,b,'stone','#afa58f');}
      }
     }
    }

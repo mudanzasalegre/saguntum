@@ -1,0 +1,317 @@
+id,hunk,ruta,tipo,base,nuevo,sumadas,quitadas,ids,v95,v95_lineas,main,main_lineas,recopilacion,recopilacion_lineas,integracion,integracion_lineas
+1,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+1,2,dist/js/territory-building-worker.js,cambio,42,43,1,1,,base,42,base sin contexto,,diverge,,base sin contexto,
+1,3,dist/js/territory-building-worker.js,cambio,63,64,1,1,,base,63,base sin contexto,,diverge,,diverge,
+1,4,dist/js/sagunto-algepsar-one-worker-finish.js,alta,0,1,23,0,3360802YJ3936A_part3-0,alta libre,,alta libre,,alta libre,,alta libre,
+2,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+2,2,dist/js/territory-building-worker.js,cambio,42,43,1,1,,base,42,base sin contexto,,diverge,,base sin contexto,
+2,3,dist/js/territory-building-worker.js,cambio,63,64,1,1,,base,63,base sin contexto,,diverge,,diverge,
+2,4,dist/js/sagunto-furs-one-worker-finish.js,alta,0,1,23,0,3360805YJ3936A_part13-0,alta libre,,alta libre,,alta libre,,alta libre,
+3,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+3,2,dist/js/territory-building-worker.js,cambio,42,43,1,1,,base,42,base sin contexto,,diverge,,base sin contexto,
+3,3,dist/js/territory-building-worker.js,cambio,63,64,1,1,,base,63,base sin contexto,,diverge,,diverge,
+3,4,dist/js/sagunto-algepsar-pharmacy-worker-finish.js,alta,0,1,23,0,3260608YJ3936A_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+4,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+4,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+4,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+4,4,dist/js/puerto-llorente192-worker-brick.js,alta,0,1,42,0,8341125YJ3984A_part2-0,alta libre,,alta libre,,alta libre,,alta libre,
+5,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+5,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+5,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+5,4,dist/js/territory-facades.js,cambio,1,1,1,0,,base,1,base,1,diverge,,diverge,
+5,5,dist/js/territory-facades.js,cambio,98,99,1,0,,base,98,base,98,diverge,,diverge,
+5,6,dist/js/territory-facades.js,cambio,169,171,1,1,,base,169,base,169,diverge,,base sin contexto,
+5,7,dist/js/puerto-llorente194-dado.js,alta,0,1,46,0,8341126YJ3984A_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+6,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+6,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+6,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+6,4,dist/js/puerto-sogorb114-worker-plaster.js,alta,0,1,33,0,8341925YJ3984A_part2-0,alta libre,,alta libre,,alta libre,,alta libre,
+7,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+7,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+7,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+7,4,dist/js/puerto-sogorb120-worker-plaster.js,alta,0,1,47,0,8341928YJ3984A_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+8,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+8,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+8,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+8,4,dist/js/puerto-sogorb118-worker-brick.js,alta,0,1,36,0,8341935YJ3984A_part2-0,alta libre,,alta libre,,alta libre,,alta libre,
+9,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,posterior,1,diverge,,posterior,2
+9,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,posterior,44,diverge,,posterior,45
+9,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,posterior,65,diverge,,adiciones presentes,
+9,4,dist/js/puerto-cendoya49-worker-tower-finish.js,alta,0,1,32,0,8538405YJ3983H_part1-0,alta libre,,posterior,1,alta libre,,posterior,1
+10,1,dist/js/territory-building-worker.js,cambio,1,1,2,0,,base,1,base,2,diverge,,base,3
+10,2,dist/js/territory-building-worker.js,cambio,43,45,1,1,,base,43,diverge,,diverge,,diverge,
+10,3,dist/js/territory-building-worker.js,cambio,64,66,1,1,,base,64,diverge,,diverge,,diverge,
+10,4,dist/js/puerto-cendoya67-worker-finish.js,alta,0,1,55,0,8439711YJ3983G_part3-0,alta libre,,alta libre,,alta libre,,alta libre,
+10,5,dist/js/puerto-cendoya71-worker-base.js,alta,0,1,55,0,8439709YJ3983G_part2-0,alta libre,,alta libre,,alta libre,,alta libre,
+11,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+11,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+11,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+11,4,dist/js/puerto-gomez57-worker-brick.js,alta,0,1,55,0,8540905YJ3984B_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+12,1,dist/js/territory-building-worker.js,cambio,1,1,2,0,,base,1,base,2,diverge,,base,3
+12,2,dist/js/territory-building-worker.js,cambio,43,45,1,1,,base,43,diverge,,diverge,,diverge,
+12,3,dist/js/territory-building-worker.js,cambio,64,66,1,1,,base,64,diverge,,diverge,,diverge,
+12,4,dist/js/puerto-llorente134-worker-plinth.js,alta,0,1,54,0,8539323YJ3983H_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+12,5,dist/js/puerto-llorente130-worker-plinth.js,alta,0,1,54,0,8539321YJ3983H_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+13,1,dist/js/territory-building-worker.js,cambio,8,8,6,0,,base,8,base,9,diverge,,base,10
+13,2,dist/js/territory-building-worker.js,cambio,18,24,6,0,,base,18,base,19,diverge,,base,20
+13,3,dist/js/territory-building-worker.js,cambio,53,65,1,0,,base,53,base,54,diverge,,base,55
+13,4,dist/js/sagunto-escola13-worker-front.js,alta,0,1,42,0,3457905YJ3935G_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+13,5,dist/js/sagunto-3160706-worker-deck.js,alta,0,1,42,0,3160706YJ3936A_part3-0,alta libre,,alta libre,,alta libre,,alta libre,
+13,6,dist/js/sagunto-3160712-worker-roof.js,alta,0,1,49,0,3160712YJ3936A_part2-0,alta libre,,alta libre,,alta libre,,alta libre,
+13,7,dist/js/sagunto-3259908-worker-deck.js,alta,0,1,26,0,3259908YJ3935G_part4-0,alta libre,,alta libre,,alta libre,,alta libre,
+13,8,dist/js/sagunto-3259416-worker-deck.js,alta,0,1,26,0,3259416YJ3936A_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+13,9,dist/js/sagunto-3259518-worker-deck.js,alta,0,1,26,0,3259518YJ3935G_part6-0,alta libre,,alta libre,,alta libre,,alta libre,
+14,1,dist/js/territory-building-worker.js,cambio,2,2,1,0,,base,2,base,3,diverge,,base,4
+14,2,dist/js/territory-building-worker.js,cambio,18,19,1,0,,base,18,base,19,diverge,,base,20
+14,3,dist/js/sagunto-3259024-p3-worker-roof.js,alta,0,1,27,0,3259024YJ3935G_part3-0,alta libre,,alta libre,,alta libre,,alta libre,
+15,1,dist/js/territory-building-worker.js,cambio,8,8,1,0,,base,8,base,9,diverge,,base,10
+15,2,dist/js/territory-building-worker.js,cambio,18,19,1,0,,base,18,base,19,diverge,,base,20
+15,3,dist/js/territory-building-worker.js,cambio,53,55,1,0,,base,53,base,54,diverge,,base,55
+15,4,dist/js/sagunto-3258214-worker-roof.js,alta,0,1,28,0,3258214YJ3935G_part2-0,alta libre,,alta libre,,alta libre,,alta libre,
+16,1,dist/js/territory-building-worker.js,cambio,2,2,1,0,,base,2,base,3,diverge,,base,4
+16,2,dist/js/territory-building-worker.js,cambio,18,19,1,0,,base,18,base,19,diverge,,base,20
+16,3,dist/js/territory-building-worker.js,cambio,53,55,1,0,,base,53,base,54,diverge,,base,55
+16,4,dist/js/sagunto-3259023-p2-worker-roof.js,alta,0,1,29,0,3259023YJ3935G_part2-0,alta libre,,alta libre,,alta libre,,alta libre,
+17,1,dist/js/territory-building-worker.js,cambio,2,2,1,0,,base,2,base,3,diverge,,base,4
+17,2,dist/js/territory-building-worker.js,cambio,18,19,1,0,,base,18,base,19,diverge,,base,20
+17,3,dist/js/territory-building-worker.js,cambio,53,55,1,0,,base,53,base,54,diverge,,base,55
+17,4,dist/js/sagunto-3259436-p4-worker-roof.js,alta,0,1,28,0,3259436YJ3935G_part4-0,alta libre,,alta libre,,alta libre,,alta libre,
+18,1,dist/js/territory-canopy.js,cambio,33,33,8,1,,base,33,base,33,diverge,,diverge,
+19,1,dist/js/avenue-stream.js,cambio,129,129,15,0,,base,129,base,129,sin archivo,,base,129
+19,2,dist/js/avenue-furniture.js,cambio,123,123,10,0,,base,123,base,123,sin archivo,,base,123
+20,1,dist/js/territory-props.js,cambio,471,471,7,2,,base,471,base,471,diverge,,diverge,
+21,1,dist/js/glorieta-square.js,cambio,112,112,4,1,,base,112,diverge,,base,112,diverge,
+21,2,dist/js/glorieta-square.js,cambio,253,256,9,0,,base,253,diverge,,base,253,diverge,
+21,3,dist/js/glorieta-square.js,cambio,268,280,1,0,,base,268,posterior,288,base,268,posterior,288
+22,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+22,2,dist/js/territory-building-worker.js,cambio,42,43,1,1,,base,42,base sin contexto,,diverge,,base sin contexto,
+22,3,dist/js/territory-building-worker.js,cambio,63,64,1,1,,base,63,base sin contexto,,diverge,,diverge,
+22,4,dist/js/sagunto-montcada3-worker-finish.js,alta,0,1,23,0,3360310YJ3936A_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+23,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+23,2,dist/js/territory-building-worker.js,cambio,42,43,1,1,,base,42,base sin contexto,,diverge,,base sin contexto,
+23,3,dist/js/territory-building-worker.js,cambio,63,64,1,1,,base,63,base sin contexto,,diverge,,diverge,
+23,4,dist/js/sagunto-teruel2-worker-finish.js,alta,0,1,23,0,3360312YJ3936A_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+24,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+24,2,dist/js/territory-building-worker.js,cambio,42,43,1,1,,base,42,base sin contexto,,diverge,,base sin contexto,
+24,3,dist/js/territory-building-worker.js,cambio,63,64,1,1,,base,63,base sin contexto,,diverge,,diverge,
+24,4,dist/js/sagunto-teruel4-worker-finish.js,alta,0,1,23,0,3360313YJ3936A_part2-0,alta libre,,alta libre,,alta libre,,alta libre,
+25,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+25,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+25,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+25,4,dist/js/puerto-libertad51-worker-brick.js,alta,0,1,33,0,8538003YJ3983G_part2-0 8538003YJ3983G_part3-0,alta libre,,alta libre,,alta libre,,alta libre,
+26,1,dist/js/territory-building-worker.js,cambio,1,1,2,0,,base,1,base,2,diverge,,base,3
+26,2,dist/js/territory-building-worker.js,cambio,43,45,1,1,,base,43,diverge,,diverge,,diverge,
+26,3,dist/js/territory-building-worker.js,cambio,64,66,1,1,,base,64,diverge,,diverge,,diverge,
+26,4,dist/js/puerto-mestre-giner3-worker-plinth.js,alta,0,1,54,0,8538206YJ3983H_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+26,5,dist/js/puerto-mestre-giner5-worker-finish.js,alta,0,1,31,0,8538205YJ3983H_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+27,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+27,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+27,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+27,4,dist/js/puerto-vives39-worker-lower.js,alta,0,1,56,0,8540607YJ3984B_part5-0,alta libre,,alta libre,,alta libre,,alta libre,
+28,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+28,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+28,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+28,4,dist/js/puerto-vives42-worker-finish.js,alta,0,1,31,0,8540518YJ3984S_part2-0,alta libre,,alta libre,,alta libre,,alta libre,
+29,1,dist/js/avenue-stream.js,cambio,124,124,1,0,,base,124,base,124,sin archivo,,base,124
+30,1,dist/js/avenue-stream.js,cambio,124,124,1,0,,base,124,base,124,sin archivo,,base,124
+30,2,dist/js/night-field.js,cambio,26,26,10,2,,base,26,base,26,sin archivo,,base,26
+31,1,dist/js/avenue-stream.js,cambio,124,124,1,0,,base,124,base,124,sin archivo,,base,124
+32,1,dist/js/territory-building-worker.js,cambio,2,2,1,0,,base,2,base,3,diverge,,base,4
+32,2,dist/js/territory-building-worker.js,cambio,18,19,1,0,,base,18,base,19,diverge,,base,20
+32,3,dist/js/sagunto-3160210-p23-worker-roof.js,alta,0,1,28,0,3160210YJ3936A_part23-0,alta libre,,alta libre,,alta libre,,alta libre,
+33,1,dist/js/territory-building-worker.js,cambio,2,2,1,0,,base,2,base,3,diverge,,base,4
+33,2,dist/js/territory-building-worker.js,cambio,18,19,1,0,,base,18,base,19,diverge,,base,20
+33,3,dist/js/sagunto-3260112-p2-worker-deck.js,alta,0,1,18,0,3260112YJ3936A_part2-0,alta libre,,alta libre,,alta libre,,alta libre,
+34,1,dist/assets/territory/canopy/crowns.bin,binario,,,0,0,,base,,base,,base,,base,
+35,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+35,2,dist/js/territory-building-worker.js,cambio,42,43,1,1,,base,42,base sin contexto,,diverge,,base sin contexto,
+35,3,dist/js/territory-building-worker.js,cambio,63,64,1,1,,base,63,base sin contexto,,diverge,,diverge,
+35,4,dist/js/sagunto-montcada2-worker-finish.js,alta,0,1,23,0,3360401YJ3936A_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+36,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+36,2,dist/js/territory-building-worker.js,cambio,42,43,1,1,,base,42,base sin contexto,,diverge,,base sin contexto,
+36,3,dist/js/territory-building-worker.js,cambio,63,64,1,1,,base,63,base sin contexto,,diverge,,diverge,
+36,4,dist/js/sagunto-sant-francesc23b-worker-finish.js,alta,0,1,23,0,3360403YJ3936A_part3-0,alta libre,,alta libre,,alta libre,,alta libre,
+37,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+37,2,dist/js/territory-building-worker.js,cambio,42,43,1,1,,base,42,base sin contexto,,diverge,,base sin contexto,
+37,3,dist/js/territory-building-worker.js,cambio,63,64,1,1,,base,63,base sin contexto,,diverge,,diverge,
+37,4,dist/js/sagunto-3360302-historic-render.js,alta,0,1,23,0,3360302YJ3936A_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+38,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+38,2,dist/js/territory-building-worker.js,cambio,42,43,1,1,,base,42,base sin contexto,,diverge,,base sin contexto,
+38,3,dist/js/territory-building-worker.js,cambio,63,64,1,1,,base,63,base sin contexto,,diverge,,diverge,
+38,4,dist/js/sagunto-san-francesc29-worker-finish.js,alta,0,1,23,0,3360303YJ3936A_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+39,1,dist/js/glorieta-square.js,cambio,268,268,44,0,,base,268,diverge,,base,268,diverge,
+40,1,dist/js/glorieta-square.js,cambio,112,112,4,1,,base,112,diverge,,base,112,diverge,
+40,2,dist/js/glorieta-square.js,cambio,253,256,9,0,,base,253,diverge,,base,253,diverge,
+40,3,dist/js/glorieta-square.js,cambio,268,280,1,0,,base,268,posterior,288,base,268,posterior,288
+41,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+41,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+41,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+41,4,dist/js/puerto-sogorb108-worker-brick.js,alta,0,1,46,0,8341922YJ3984A_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+42,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+42,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+42,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+42,4,dist/js/territory-facades.js,cambio,1,1,1,0,,base,1,base,1,diverge,,diverge,
+42,5,dist/js/territory-facades.js,cambio,98,99,1,0,,base,98,base,98,diverge,,diverge,
+42,6,dist/js/territory-facades.js,cambio,169,171,1,1,,base,169,base,169,diverge,,base sin contexto,
+42,7,dist/js/puerto-sogorb106-dado.js,alta,0,1,50,0,8341921YJ3984A_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+43,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+43,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+43,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+43,4,dist/js/puerto-sogorb102-worker-ochre.js,alta,0,1,50,0,8341919YJ3984A_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+44,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+44,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+44,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+44,4,dist/js/puerto-dolors36-worker-upper-brick.js,alta,0,1,48,0,8341918YJ3984A_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+45,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+45,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+45,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+45,4,dist/js/puerto-gomez93-worker-upper-brick.js,alta,0,1,47,0,8341917YJ3984A_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+46,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+46,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+46,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+46,4,dist/js/territory-facades.js,cambio,1,1,1,0,,base,1,base,1,diverge,,diverge,
+46,5,dist/js/territory-facades.js,cambio,98,99,1,0,,base,98,base,98,diverge,,diverge,
+46,6,dist/js/territory-facades.js,cambio,169,171,1,1,,base,169,base,169,diverge,,base sin contexto,
+46,7,dist/js/puerto-gomez95-worker-lower-palette.js,alta,0,1,50,0,8341916YJ3984A_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+47,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+47,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+47,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+47,4,dist/js/puerto-gomez97-worker-upper-tint.js,alta,0,1,46,0,8341915YJ3984A_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+48,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+48,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+48,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+48,4,dist/js/territory-facades.js,cambio,1,1,1,0,,base,1,base,1,diverge,,diverge,
+48,5,dist/js/territory-facades.js,cambio,98,99,1,0,,base,98,base,98,diverge,,diverge,
+48,6,dist/js/territory-facades.js,cambio,169,171,1,1,,base,169,base,169,diverge,,base sin contexto,
+48,7,dist/js/puerto-gomez99-worker-base-tint.js,alta,0,1,57,0,8341914YJ3984A_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+49,1,dist/js/territory-building-worker.js,cambio,1,1,2,0,,base,1,base,2,diverge,,base,3
+49,2,dist/js/territory-building-worker.js,cambio,43,45,1,1,,base,43,diverge,,diverge,,diverge,
+49,3,dist/js/territory-building-worker.js,cambio,64,66,1,1,,base,64,diverge,,diverge,,diverge,
+49,4,dist/js/puerto-gomez39-worker-brick.js,alta,0,1,33,0,8540914YJ3984B_part2-0,alta libre,,alta libre,,alta libre,,alta libre,
+49,5,dist/js/puerto-gomez57-worker-brick.js,alta,0,1,55,0,8540905YJ3984B_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+50,1,dist/js/territory-building-worker.js,cambio,1,1,3,0,,base,1,base,2,diverge,,base,3
+50,2,dist/js/territory-building-worker.js,cambio,43,46,1,1,,base,43,diverge,,diverge,,diverge,
+50,3,dist/js/territory-building-worker.js,cambio,64,67,1,1,,base,64,diverge,,diverge,,diverge,
+50,4,dist/js/puerto-vives39-worker-lower.js,alta,0,1,56,0,8540607YJ3984B_part5-0,alta libre,,alta libre,,alta libre,,alta libre,
+50,5,dist/js/puerto-vives42-worker-finish.js,alta,0,1,31,0,8540518YJ3984S_part2-0,alta libre,,alta libre,,alta libre,,alta libre,
+50,6,dist/js/puerto-vives50-worker-upper-brick.js,alta,0,1,55,0,8540522YJ3984B_part2-0,alta libre,,alta libre,,alta libre,,alta libre,
+51,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+51,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+51,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+51,4,dist/js/puerto-vives50-worker-upper-brick.js,alta,0,1,55,0,8540522YJ3984B_part2-0,alta libre,,alta libre,,alta libre,,alta libre,
+52,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+52,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+52,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+52,4,dist/js/puerto-arenal37-worker-lower-brick.js,alta,0,1,55,0,8639103YJ3983H_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+53,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+53,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+53,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+53,4,dist/js/puerto-llorente116-worker-plinth.js,alta,0,1,54,0,8639116YJ3983H_part2-0,alta libre,,alta libre,,alta libre,,alta libre,
+54,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+54,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+54,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+54,4,dist/js/puerto-llorente137-worker-plinth.js,alta,0,1,54,0,8439606YJ3983G_part2-0,alta libre,,alta libre,,alta libre,,alta libre,
+55,1,dist/js/avenue-stream.js,cambio,124,124,5,2,,base,124,base,124,sin archivo,,base,124
+55,2,dist/js/avenue-furniture.js,cambio,95,95,2,0,,base,95,base,95,sin archivo,,base,95
+55,3,dist/js/night-field.js,cambio,26,26,9,2,,base,26,base,26,sin archivo,,base,26
+56,1,research/validation-v29/prepare_barrio_context.py,cambio,159,159,5,0,,base,159,base,159,base,159,base,159
+57,1,dist/js/barrio-context.js,cambio,64,64,1,1,,base,64,base,64,diverge,,base,66
+58,1,dist/js/avenue-stream.js,cambio,124,124,2,0,,base,124,base,124,sin archivo,,base,124
+58,2,dist/js/night-field.js,cambio,26,26,7,2,,base,26,base,26,sin archivo,,base,26
+59,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+59,2,dist/js/territory-building-worker.js,cambio,42,43,1,1,,base,42,base sin contexto,,diverge,,base sin contexto,
+59,3,dist/js/territory-building-worker.js,cambio,63,64,1,1,,base,63,base sin contexto,,diverge,,diverge,
+59,4,dist/js/sagunto-albalat4-worker-finish.js,alta,0,1,23,0,3361205YJ3936A_part3-0,alta libre,,alta libre,,alta libre,,alta libre,
+60,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+60,2,dist/js/territory-building-worker.js,cambio,42,43,1,1,,base,42,base sin contexto,,diverge,,base sin contexto,
+60,3,dist/js/territory-building-worker.js,cambio,63,64,1,1,,base,63,base sin contexto,,diverge,,diverge,
+60,4,dist/js/sagunto-albalat6-worker-finish.js,alta,0,1,54,0,3361206YJ3936A_part3-0 3361206YJ3936A_part4-0,alta libre,,alta libre,,alta libre,,alta libre,
+61,1,dist/js/territory-network.js,cambio,1,1,1,0,,base,1,base,1,diverge,,diverge,
+61,2,dist/js/territory-network.js,cambio,165,166,3,1,,base,165,base,165,diverge,,base,170
+61,3,dist/js/sagunto-conqueridor-measured-crossing.js,alta,0,1,33,0,,alta libre,,alta libre,,alta libre,,alta libre,
+62,1,dist/js/territory-network.js,cambio,1,1,1,0,,base,1,base,1,diverge,,diverge,
+62,2,dist/js/territory-network.js,cambio,100,101,2,0,,base,100,base,100,diverge,,diverge,
+62,3,dist/js/territory-network.js,cambio,142,145,2,1,,base,142,base,142,diverge,,diverge,
+62,4,dist/js/territory-network.js,cambio,165,169,7,2,,base,165,base,165,diverge,,diverge,
+62,5,dist/js/city.js,cambio,1,1,1,0,,base,1,base,1,diverge,,diverge,
+62,6,dist/js/city.js,cambio,712,713,1,0,,base,712,base,712,diverge,,base,917
+62,7,dist/js/city.js,cambio,818,820,5,1,,base,818,base,818,diverge,,diverge,
+62,8,dist/js/city.js,cambio,843,849,1,1,,base,843,base,843,diverge,,diverge,
+62,9,dist/js/sagunto-terol191-crossing.js,alta,0,1,187,0,,alta libre,,alta libre,,alta libre,,alta libre,
+63,1,dist/js/territory-network.js,cambio,1,1,1,0,,base,1,base,1,diverge,,diverge,
+63,2,dist/js/territory-network.js,cambio,100,101,2,0,,base,100,base,100,diverge,,diverge,
+63,3,dist/js/territory-network.js,cambio,142,145,2,1,,base,142,base,142,diverge,,diverge,
+63,4,dist/js/territory-network.js,cambio,171,175,2,1,,base,171,base,171,diverge,,diverge,
+63,5,dist/js/territory-network.js,cambio,320,325,1,1,,base,320,base,320,diverge,,diverge,
+63,6,dist/js/territory-network.js,cambio,335,340,4,1,,base,335,base,335,diverge,,base,341
+63,7,dist/js/sagunto-quartell-crossing-contact.js,alta,0,1,129,0,,alta libre,,alta libre,,alta libre,,alta libre,
+64,1,dist/js/city.js,cambio,219,219,21,0,,base,219,base,219,diverge,,base,302
+64,2,dist/js/city.js,cambio,712,733,1,0,,base,712,base,712,diverge,,base,917
+64,3,dist/js/city.js,cambio,828,850,1,1,,base,828,base,828,base,849,base,1039
+65,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+65,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+65,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+65,4,dist/js/puerto-gomez125-worker-brick.js,alta,0,1,46,0,8341901YJ3984A_part3-0,alta libre,,alta libre,,alta libre,,alta libre,
+66,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+66,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+66,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+66,4,dist/js/puerto-gomez123-worker-brick.js,alta,0,1,45,0,8341902YJ3984A_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+67,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+67,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+67,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+67,4,dist/js/territory-facades.js,cambio,1,1,1,0,,base,1,base,1,diverge,,diverge,
+67,5,dist/js/territory-facades.js,cambio,98,99,1,0,,base,98,base,98,diverge,,diverge,
+67,6,dist/js/territory-facades.js,cambio,169,171,1,1,,base,169,base,169,diverge,,base sin contexto,
+67,7,dist/js/puerto-gomez121-worker-stone-dado.js,alta,0,1,63,0,8341903YJ3984A_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+68,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+68,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+68,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+68,4,dist/js/territory-facades.js,cambio,1,1,1,0,,base,1,base,1,diverge,,diverge,
+68,5,dist/js/territory-facades.js,cambio,98,99,1,0,,base,98,base,98,diverge,,diverge,
+68,6,dist/js/territory-facades.js,cambio,169,171,1,1,,base,169,base,169,diverge,,base sin contexto,
+68,7,dist/js/puerto-gomez119-worker-stone-dado.js,alta,0,1,63,0,8341904YJ3984A_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+69,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+69,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+69,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+69,4,dist/js/puerto-gomez113-worker-facing.js,alta,0,1,47,0,8341907YJ3984A_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+70,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+70,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+70,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+70,4,dist/js/puerto-gomez50-worker-lower-rose.js,alta,0,1,53,0,8540627YJ3984B_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+71,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+71,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+71,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+71,4,dist/js/puerto-libertad28-worker-upper-party-wall.js,alta,0,1,53,0,8538216YJ3983H_part3-0,alta libre,,alta libre,,alta libre,,alta libre,
+72,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+72,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+72,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+72,4,dist/js/puerto-llombart36-worker-two-finishes.js,alta,0,1,53,0,8439717YJ3983H_part3-0,alta libre,,alta libre,,alta libre,,alta libre,
+73,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+73,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+73,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+73,4,dist/js/puerto-segorbe45-worker-white-field.js,alta,0,1,53,0,8540811YJ3984B_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+74,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+74,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+74,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+74,4,dist/js/puerto-segorbe60-worker-lower-finish.js,alta,0,1,53,0,8540926YJ3984B_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+75,1,dist/js/barrio-context.js,cambio,25,25,24,0,,base,25,base,25,diverge,,base,27
+75,2,dist/js/barrio-context.js,cambio,39,63,1,1,,base,39,base,39,base,43,base,41
+75,3,dist/js/barrio-context.js,cambio,49,73,25,1,,base,49,base,49,base,53,base,51
+75,4,dist/js/barrio-context.js,cambio,64,112,1,1,,base,64,base,64,diverge,,base,66
+75,5,dist/js/barrio-context.js,cambio,106,154,1,1,,base,106,base,106,diverge,,base sin contexto,
+76,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+76,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+76,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+76,4,dist/js/puerto-arenal61-worker-band.js,alta,0,1,55,0,8539306YJ3984B_part2-0,alta libre,,alta libre,,alta libre,,alta libre,
+77,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+77,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+77,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+77,4,dist/js/puerto-catorce36-worker-lower.js,alta,0,1,56,0,8641922YJ3984B_part1-0,alta libre,,alta libre,,alta libre,,alta libre,
+78,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+78,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+78,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+78,4,dist/js/puerto-cendoya65-worker-finish.js,alta,0,1,55,0,8439712YJ3983G_part2-0,alta libre,,alta libre,,alta libre,,alta libre,
+79,1,dist/js/territory-building-worker.js,cambio,1,1,1,0,,base,1,base,2,diverge,,base,3
+79,2,dist/js/territory-building-worker.js,cambio,43,44,1,1,,base,43,diverge,,diverge,,diverge,
+79,3,dist/js/territory-building-worker.js,cambio,64,65,1,1,,base,64,diverge,,diverge,,diverge,
+79,4,dist/js/puerto-llorente-8439614-worker-finish.js,alta,0,1,55,0,8439614YJ3983H_part1-0,alta libre,,alta libre,,alta libre,,alta libre,

@@ -13,6 +13,7 @@ const changes=[
 let changed=native;
 for(const [a,b] of changes){if(changed.split(a).length!==2)throw Error(a);changed=changed.replace(a,b);}
 let t=readFileSync('research/validate-costa-paseo-brazo-tolva.mjs','utf8');
+t=t.replace('const bytes=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength);','');
 t=t.replace('const base=process.argv[2];',"const base='3b37df0';").replaceAll('base-brazo-tolva','base-baranda-mirador')
  .replace(/const matches[\s\S]*?const fetchOriginal=/, "const matches=name=>/Paseo construido · 2024 · barandillas · rail$/.test(name);\n"+
 `const bytes=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength);

@@ -1,8 +1,9 @@
 import {readAtlasDocument} from './atlas-runtime-json.js';
+import {blenderKey,blenderVisit} from './blender-visit.js';
 import {northAtlasTerrain,composeSaguntoPhoto,primeNorthTerrain} from './sagunto-north-terrain.js';
 import {CASTELL_PAVING,setCastellPavingEra} from './theatre-castell-paving.js';
 import {fitTheatreGraniteTerrain} from './theatre-road-rigola.js';
-import {phoneScreen,stageVisits} from './mobile-entry-policy.js';
+import {phoneScreen,stageVisits,compactVisit} from './mobile-entry-policy.js';
 import {partitionStreets} from './atlas-street-tiles.js';
 import {proximityVisitor} from './atlas-proximity.js';
 import {setupAtlasStorage,warmVisit,warmGround} from './atlas-cache.js';
@@ -107,7 +108,7 @@ let renderer,scene,camera,controls,terrain,monuments,city,sacred,civic,urban,sun
 let ready=false,selected='overview',tourStep=-1,closeView=false,showLabels=true,filter='all',toastTimer,lightMode=sharedLight()||'golden',mapSites=[],points={},views={},modelBounds={},roofOpen=false,fallbackCanvas,mapFocus=null;
 let activeRegion='sagunto',atlasHome=true,portGeo,portElevation,portHeight,portRecords={},portHeritage,portTerrain,portCity,portUrban,portSea,portFocus=null,activeTour=[];
 let coastGeo,coastElevation,coastHeight,coastWater,waterMask,coastRecords={},coastHeritage,coastTerrain,coastCity,coastUrban,coastEnvironment,coastFocus=null,marineInspection=false;
-const phone=phoneScreen(),phoneDetail=stageVisits(atlasSafeMode()),builtPlace=new Map();
+const phone=phoneScreen(),compactScene=compactVisit(atlasSafeMode()),stagedVisits=stageVisits(atlasSafeMode()),builtPlace=new Map();
 let modelBuilds=0,readStreet,streetRegion;
 const coastModes={},regionsBuilt=new Set(),regionLoads=new Map(),regionRoots=new Map(),regionUsed=new Map();let focusSerial=0,landmarkData,buildQueue=Promise.resolve(),tourSerial=0;
 const landscapes={},landscapeDataLoads=new Map(),baseDataLoads=new Map();let historicContext;let landscapeConfig={},landscapeRecords={},landscapeFocus=null,lastLandscape='marjal',dataSummary={};
@@ -365,22 +366,17 @@ function refreshMap(){
  if(fallbackCanvas){
   const ratio=1.3;fallbackCanvas.width=innerWidth*ratio;fallbackCanvas.height=innerHeight*ratio;
   castleFallbackMap=theatreFallbackMap=churchFallbackMap=plazaFallbackMap=juderiaFallbackMap=calvarioFallbackMap=null;for(const state of Object.values(visitStates))state.fallbackMap=null;
-  if(sectorView)drawSectorPlan(fallbackCanvas,sectorView);
-  else if(v?.data){
+  if(v?.data){
    const frame=castleFrame(),insets={left:frame.left*ratio,right:(innerWidth-frame.right)*ratio,top:frame.top*ratio,bottom:(innerHeight-frame.bottom)*ratio};
    const plan=v.drawMap(fallbackCanvas,m.data,v.data,visitMapOptions(v,{large:true,insets,showLabels:false}));
    if(visitStates[v.id])visitStates[v.id].fallbackMap=plan;else if(v.id==='castle')castleFallbackMap=plan;else if(v.id==='theatre')theatreFallbackMap=plan;else if(v.id==='santa-maria')churchFallbackMap=plan;else if(v.id==='plaza-mayor')plazaFallbackMap=plan;else if(v.id==='juderia')juderiaFallbackMap=plan;else if(v.id==='calvario')calvarioFallbackMap=plan;
   }else drawHistoricMap(fallbackCanvas,m.data,m.sites,{...m.options,large:true});
  }
 }
-import {sectorBrowser} from './sector-browser.js';
-import {drawSectorPlan,releaseSectorPlan} from './sector-photo.js';
-import {readSector,sectorHash,sectorPose,sectors as streetViews} from './atlas-sectors.js';
+import {minimapToggle} from './minimap-toggle.js';
 import {utmToAtlas as sectorToAtlas,atlasToUtm,extendSaguntoUrban,atlasBridgeDecks} from './sagunto-urban-extension.js';
-let sectorView=null,sectorUI,framedSector=null,activeAvenues=null;
+let activeAvenues=null;
 function selectionFromHash(){
- const sector=readSector(location.hash);
- if(sector&&!sector.grid)return {name:'overview',region:sector.region,stopId:null,sector};
  let value;try{value=decodeURIComponent(location.hash.slice(1));}catch{return{name:'atlas',stopId:null};}
  if(!value||value==='atlas')return{name:'atlas',stopId:null};
  for(const name of guidedIds)if(value===name||value.startsWith(name+'/')){const stop=value.split('/')[1];return{name,stopId:guidedVisit(name)?.data?.stops.some(s=>s.id===stop)?stop:null};}
@@ -391,11 +387,26 @@ function selectionFromHash(){
 }
 function updateSimulatorEntry(){
  const link=document.querySelector('.simulator-entry');
- if(link)link.href=sectorView?sectorHash(sectorView,true):byId[selected]?'#simulador/'+location.hash.slice(1):'#simulador';
+ if(link)link.href=byId[selected]?'#simulador/'+location.hash.slice(1):'#simulador';
 }
 function observationLink(id){
  window.history.replaceState(window.history.state,'','#'+selected+(id?'/'+encodeURIComponent(id):''));
  updateSimulatorEntry();
+}
+let blenderDetail=null;
+function syncBlenderDetail(){
+ const key=blenderKey(selected),visit=key&&guidedVisit();
+ if(blenderDetail&&blenderDetail.state.id!==key){
+  blenderDetail.dispose();blenderDetail=null;
+ }
+ if(!key||!renderer||atlasSafeMode()||!visit?.model||!hasVisit(activeRegion,selected))return;
+ blenderDetail??=blenderVisit(scene,key,()=>{
+  if(renderer?.shadowMap)renderer.shadowMap.needsUpdate=true;
+  updateStatus();
+ });
+ const stop=visit.data?.stops.find(s=>s.id===visit.stopId),focus=visit.model.focuses?.[visit.stopId];
+ blenderDetail?.show({readingMode:visit.readingMode,section:visit.sectionOpen,
+  interior:stop?.interiorView||focus?.interiorView,mode:stop?.mode});
 }
 function castlePanel(){
  document.body.classList.toggle('north-visit-mode',northVisits.has(selected));
@@ -410,6 +421,7 @@ function castlePanel(){
   if(active&&v.data){const stop=v.data.stops.find(s=>s.id===v.stopId);$('scene-caption-title').textContent=stop?stop.title.toUpperCase():v.label;$('scene-caption-subtitle').textContent=id==='theatre'&&theatreEra==='historical'?'Antes de la reforma de 1990':stop?castlePeriodLabel(stop.period):v.subtitle;$('map-region-title').textContent=v.mapTitle;$('map-place-count').textContent=v.data.stops.length+' paradas · '+v.data.regions.length+(id==='castle'?' plaza':' ámbito')+(v.data.regions.length===1?'':'s');$('map-scale-label').textContent=v.scale+' m';$('map-open').setAttribute('aria-label',v.mapAria);$('minimap').setAttribute('aria-label','Plano de las paradas: '+(v.mapEpoch||v.label));}
   document.querySelectorAll('[data-'+id+'-marker]').forEach(el=>{if(!active)el.style.display='none';});
  }
+ syncBlenderDetail();
  if(selected==='berenguer'&&excavation&&berenguerVisit()?.sectionMask){const mode=visitStates.berenguer.sectionOpen?'cut':'current';if(excavation.state.selected!=='berenguer'||excavation.state.mode!==mode)excavation.select('berenguer',{mode});if(mode==='cut')excavation.setCoverShown(false);}
 }
 function archaeologicalSelection(v,id){
@@ -548,9 +560,9 @@ function aboutDialog(){dialog(`<p class="eyebrow">SAGUNTUM · ATLAS VIVO</p><h2>
 function sourcesDialog(){
  const n=value=>(value||0).toLocaleString('es-ES'),labels={sagunto:'Sagunto',puerto:'Puerto',coast:'Costa',marjal:'Marjal',almarda:'Almardà–Almenara',palancia:'Palancia'};
  const rows=Object.entries(dataSummary).map(([id,d])=>`<tr><th>${labels[id]}</th><td>${n(d.mappedParts)}</td><td>${n(d.heightEstimates)}</td></tr>`).join('');
- dialog(`<p class="eyebrow">FUENTES Y METODOLOGÍA</p><h2>La geografía<br>detrás del atlas.</h2><p>Edición del <strong>20 de diciembre de 2026</strong>. La ortofoto verdadera ICV 2025 cubre el núcleo de Sagunto. El Atlas combina PNOA con ${streetViews.length} recortes locales de la <a href="https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion" target="_blank" rel="noopener">ortofoto ICV 2025</a> (CC BY 4.0). La fecha de descarga no equivale a la fecha de vuelo ni certifica el estado actual de cada edificio.</p><h3>Relieve y ortofotografía</h3><p>El servicio del IGN deriva del MDT05, con una malla de origen de 5 m. Las seis escenas mantienen la escala vertical real; las mallas de visualización concentran más detalle en los ámbitos de interés. Los nuevos paisajes usan muestras a intervalos de 5 m. Bordillos, peldaños y transiciones junto a construcciones son interpretaciones para integrar la maqueta.</p><p>Las ortofotos PNOA se sirven con hasta 4.096 píxeles en el lado mayor. Su fecha de vuelo no se ha verificado. El recorte elíptico de cada base es un recurso expositivo. Las dunas conservan el relieve de origen; no se aumenta artificialmente su altura.</p><h3>Calles y sectores</h3><p>En Sectores puedes comparar cada una de las ${streetViews.length} vistas de detalle con su fotografía aérea. El Simulador incluye 501 sectores de 500 m. Sus 53.434 cuerpos edificados incluyen anexos y volúmenes de distintas alturas en una misma parcela. En 925 se ha ajustado el perfil de cubierta con datos de elevación del IGN y del <a href="https://dadesobertes.gva.es/es/dataset/modelo-digital-de-superficies-normalizado-de-edificaciones-mdsne-de-lidar-de-1-metro-de-re-2015" target="_blank" rel="noopener">ICV, MDSnE 2015</a> (CC BY 4.0).</p><p>El <a href="https://aytosagunto.es/media/u1ip2u2f/03-97_catalogo_proteccion_patrimonio_puerto_sagunto_2-de-9_opt.pdf#page=109" target="_blank" rel="noopener">catálogo municipal del Puerto</a> guía los alzados de Ciudad Dormida. En el carrer de la Gola, la ortofoto marca los nueve patios. En Cavallers y José Lerma, la piedra sigue la <a href="https://aytosagunto.es/es/actualidad/2025-11-26-finalizan-las-obras-en-las-calles-caballeros-jose-lerma-y-gilet/" target="_blank" rel="noopener">reforma de 2025</a>. La planta y los usos catastrales ayudan a distinguir las viviendas de los comercios. Las persianas, los acabados, los vehículos y muchas posiciones de puertas y ventanas son interpretaciones.</p><h3>Edificios de contexto en todo el atlas</h3><p>Las seis escenas incorporan cuerpos edificados derivados de INSPIRE de la Dirección General del Catastro, complementados con OpenStreetMap. Se utilizan los municipios necesarios para cada recorte: Sagunto, Canet d’en Berenguer, Puçol y Almenara. Los cuerpos conservan cambios de plantas y patios, con simplificación ligera del contorno.</p><table class="evidence-table"><thead><tr><th>Ámbito</th><th>Cuerpos en los datos</th><th>Con estimación IGN</th></tr></thead><tbody>${rows}</tbody></table><p>Los recortes se solapan y sus cifras no deben sumarse como un inventario de edificios únicos. La escena representa los cuerpos situados dentro de su base, retirando los que duplican monumentos detallados. Las plantas de un mismo edificio pueden generar varios cuerpos.</p><p>Las alturas priorizan valores explícitos, después estimaciones del MDSnE de 2,5 m de la primera cobertura PNOA-LiDAR, número de plantas y, finalmente, alturas interpretadas. Las estimaciones pueden diferir de construcciones posteriores. Los tonos de las cubiertas se muestrean en PNOA; sus faldones y los huecos de las fachadas de contexto son aproximados. Los monumentos conservan sus modelos específicos.</p><h3>Casa del Mestre Penya y Museo Arqueológico</h3><p>La memoria de los arquitectos y las plantas del proyecto de conservación de 2025 permiten distinguir el cuerpo principal y la franja de Dolors dentro de la parcela del museo. La visita separa arquitectura documentada, usos históricos propuestos e interpretación expositiva. Vitrinas, piezas y posiciones son aproximaciones; las reparaciones anunciadas en 2026 no se presentan como ejecutadas. El arco ante el museo se comparte con la visita de la Judería y se distingue del Portalet de la Sang.</p><h3>Iglesia del Salvador y plaza</h3><p>La planta cartográfica se contrasta con la descripción patrimonial oficial, la publicación de las excavaciones de 1992 y referencias visuales del templo. Se diferencia la cubierta actual del artesonado medieval disperso. La sección estudia la arquitectura del edificio; las noticias del subsuelo se explican en el cuaderno sin convertirlas en una excavación visible actual. Las alturas y los detalles interiores sin medición son interpretativos.</p><h3>Ermita de la Sangre y entorno</h3><p>La planta catastral se contrasta con el levantamiento de plantas, alzados y secciones publicado en 2001, las fotografías de la Cofradía y el estudio de la intervención de 2024. El interior incorpora los acabados grises y la nueva clave documentados en esa restauración. Las molduras, la imaginería y las dimensiones menores se simplifican: la escena no es una digitalización fotogramétrica. La plaza y los encuentros del pavimento se adaptan a la malla final del terreno.</p><h3>Casa dels Berenguer y muro de Diana</h3><p>Las huellas de Catastro y OpenStreetMap se contrastan con documentación turística municipal, fotografías institucionales, los planos publicados del acondicionamiento de la plaza y estudios arqueológicos. Las proporciones interiores, los detalles menores y la sección del aljibe son interpretativos. La identificación del depósito como micvé y la atribución del muro a un templo se presentan como propuestas, con sus referencias. El anexo occidental sigue la intervención documentada en 2025; los trámites de 2026 no acreditan por sí solos una obra terminada.</p><h3>Calvario y ermita de la Soledad</h3><p>El recorrido, los muros y la planta cartografiada se combinan con descripciones de Turismo Sagunto, documentación de la Cofradía y el inventario de Campaners. Los alzados se interpretan a partir de fotografías; los detalles cerámicos y la distribución vegetal no constituyen un levantamiento. La cronología diferencia el trazado decimonónico, las atribuciones de la ermita y sus restauraciones.</p><h3>Judería y Portalet de la Sang</h3><p>La documentación municipal, la Red de Juderías y los estudios históricos permiten relacionar el portal conservado con el trazado de Sang Vella y las calles del barrio. Las huellas de los edificios proceden de Catastro y OpenStreetMap; alturas, alzados y acabados sin levantamiento son aproximaciones. La visita diferencia los accesos conservados, las transformaciones posteriores y las localizaciones históricas propuestas.</p><h3>Plaça Major y el entorno de Santa María</h3><p>Las fichas del Plan Especial de Protección, estudios históricos y fotografías institucionales permiten diferenciar las fachadas y localizar la Puerta del Almudín en el número 17. Las plantas del caserío proceden de Catastro y OpenStreetMap; las alturas urbanas siguen siendo estimaciones. Las notas de cada parada separan la fábrica visible, la memoria de usos desaparecidos y los detalles interpretados.</p><h3>Paisajes · lugares 27–29</h3><p>La Marjal dels Moros combina los polígonos húmedos, caminos y observatorios cartografiados con las comunidades vegetales descritas por CEACV y Generalitat. La gran zona estacional no se rellena como laguna permanente. Almardà–Almenara utiliza las pasarelas OSM, envolventes vegetales interpretadas sobre PNOA y el límite publicado de la microrreserva. Las obras de regeneración de 2026 están documentadas en la ficha, pero no se atribuye su perfil final a una ortofoto de vuelo no verificado.</p><p>El Palancia se representa como cauce mediterráneo predominantemente seco. Se conservan sus ejes, puentes y brazos del delta; sólo se añade agua en superficies delimitadas. La vegetación representa comunidades y no un inventario de ejemplares. Los puntos bajos son encuadres orbitales; el recorrido virtual no acredita transitabilidad física, accesos abiertos ni un itinerario señalizado vigente.</p><h3>Agua y ambiente</h3><p>El mar y las lagunas principales incorporan reflejos y ondulación suave. Los niveles de las lagunas son estimaciones visuales a partir del borde del relieve, sin información hidrológica en directo. El fondo rebajado bajo las superficies de agua es expositivo y no una batimetría. Se respetan los huecos de islas y las zonas secas. La animación respeta la preferencia de movimiento reducido del navegador.</p><h3>Nave de Talleres Generales</h3><p>La planta cartográfica y la ortofoto se contrastan con la descripción del BOE, fotografías institucionales del interior y estudios de patrimonio industrial. Se conservan las cuatro naves comunicadas, las dos centrales más altas, las cubiertas y sus lucernarios longitudinales. La apertura de las cubiertas es un recurso de lectura. La posición exacta de cada cercha, las alturas no medidas y los detalles de los oficios son interpretativos; no se reconstruye como conservada la maquinaria desaparecida ni se acredita apertura física actual con la visita digital.</p><h3>Nave de Efectos y Repuestos · Museo Industrial</h3><p>La nave de 1927 se interpreta a partir de la ficha de la Fundació, fotografías de la rehabilitación, el porfolio de espacios y la documentación municipal de apertura en octubre de 2026. La huella cartográfica actual difiere de las dimensiones nominales publicadas; ambas se identifican. El eje ferroviario bajo vidrio, los andenes y las galerías explican el almacén, mientras las paradas relacionan el edificio con las colecciones y la memoria obrera. Alturas no levantadas, escaleras y soportes expositivos son aproximaciones. La sección retira cubiertas y forjados superiores como recurso de lectura, sin describir una transformación física del edificio.</p><h3>Antiguo Economato · la cooperativa y sus plantas</h3><p>La configuración posterior a la reforma de 1954 se contrasta con la documentación de la Universitat de València, las fotografías históricas de CONTRAST y las imágenes municipales del interior de enero de 2026. Se representan los tres cuerpos, los dos pórticos, los pilares octogonales, la galería transversal y las dos plantas sobre rasante. La sección retira las cubiertas y los techos superiores, conservando el forjado intermedio. Los detalles sin medición y el mobiliario comercial son interpretativos. El semisótano se explica desde el exterior; las propuestas del futuro CEAM se distinguen de la fábrica histórica. Los edificios y la avenida del entorno mantienen la cartografía contemporánea.</p><h3>Barrio Obrero · manzanas y viviendas tipo</h3><p>Las siete manzanas del catálogo municipal se contrastan con las huellas actuales de Catastro y la ortofotografía. Las plantas y secciones históricas permiten estudiar una vivienda baja y un extremo de dos alturas. Sus interiores representan tipologías documentadas: los usos propuestos de las habitaciones, el mobiliario y las alturas sin cota son interpretativos. Los planos distinguen las casas de referencia del conjunto del barrio. Las sustituciones, ampliaciones y cambios de los espacios delanteros forman parte de su evolución urbana.</p><h3>Antiguo Sanatorio · edificio, jardines y planta histórica</h3><p>Las huellas de Catastro, la ortofotografía y las fotografías de archivo orientan el edificio en T, sus accesos, pabellones, chalets y jardines. Un plano histórico permite interpretar el fragmento central de la planta baja, con vestíbulo, escalera, capilla y sacristía. Esa lectura histórica se identifica dentro del Centro Cívico actual, cuyo interior ha sido remodelado. Las cotas sin levantamiento, materiales, mobiliario y distribución de la vegetación son aproximaciones documentadas; los elementos desaparecidos no se incorporan a la imagen exterior actual.</p><h3>Patrimonio industrial · lugares 14–22</h3><p>Se contrastan BOE, catálogo municipal, Fundació Port de Sagunt, estudios universitarios, Catastro y ortofotos. Cada ficha indica el respaldo de las formas y las estimaciones. Las rehabilitaciones se describen con la última noticia oficial contrastada. No se representan como conservadas las instalaciones desaparecidas del horno.</p><h3>Costa · lugares 23–26</h3><p>El pantalán compara el paseo y los restos marítimos con una restitución industrial hacia 1984–1987, contrastada con Valenciaport y FHECOR/ACHE. El Grau Vell combina levantamientos UPV y documentación municipal. El antiguo puerto incorpora publicaciones arqueológicas y la consolidación de 2025. El mar, la ciudad y el terreno de contexto mantienen la cartografía contemporánea al cambiar de época.</p><h3>Vía del Pòrtic · calzada y museo bajo la ciudad</h3><p>Las memorias de excavación de ARSE, los estudios de arquitectura doméstica en Pyrenae y las plantas publicadas guían la calzada, los pórticos, la cloaca y la secuencia de ocupación. Las huellas de los dos edificios actuales proceden de Catastro; la museografía se interpreta mediante documentación del proyecto y de las mejoras de accesibilidad de 2022. Las cotas del subsuelo, la posición de cada losa y los alzados perdidos no son un levantamiento. La vista histórica representa una propuesta del siglo II; el arco y la envolvente monumental hipotéticos pueden ocultarse. El proyecto de espacio inmersivo anunciado en 2026 se describe como proyecto, sin representarlo como construido.</p><h3>Arqueología · lugares 9–13</h3><p>Las publicaciones de excavación y la documentación patrimonial distinguen restos, restituciones e hipótesis. Los cortes desplazan el contexto actual; sus bandas de suelo son expositivas y no estratigrafías medidas. Los hipogeos se localizan en su ámbito de visita, con cámaras interpretativas.</p><p>Este atlas es una reproducción interpretativa, no una fotogrametría ni un levantamiento arquitectónico. Los volúmenes derivados de Catastro forman una obra transformada y no constituyen cartografía catastral oficial.</p><div class="sources-list"><a href="https://www.ign.es/web/ign/portal/ide-area-nodo-ide-ign" target="_blank" rel="noopener noreferrer">IGN / CNIG<small>Relieve y servicios oficiales</small></a><a href="https://datos.gob.es/es/catalogo/e00125901-spaignmds-normalizado" target="_blank" rel="noopener noreferrer">MDS normalizado<small>Altura sobre el terreno · PNOA-LiDAR</small></a><a href="https://pnoa.ign.es/" target="_blank" rel="noopener noreferrer">PNOA<small>Ortofotografía aérea</small></a><a href="https://www.catastro.hacienda.gob.es/webinspire/" target="_blank" rel="noopener noreferrer">Dirección General del Catastro<small>Edificios INSPIRE</small></a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap<small>Cartografía colaborativa · ODbL</small></a>${catalog.map(c=>`<a href="${c.sources[0]}" target="_blank" rel="noopener noreferrer">${c.name}<small>${c.landscape?'Documentación del paisaje':'Referencia patrimonial'}</small></a>`).join('')}</div><p>Obra derivada de IGN / PNOA, <a href="https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Edificación derivada de DGC bajo su <a href="https://www.catastro.hacienda.gob.es/webinspire/documentos/Licencia.pdf" target="_blank" rel="noopener noreferrer">licencia INSPIRE</a>. © OpenStreetMap contributors. Three.js · MIT. Texturas arquitectónicas originales del atlas.</p>`);
+ dialog(`<p class="eyebrow">FUENTES Y METODOLOGÍA</p><h2>La geografía<br>detrás del atlas.</h2><p>Edición del <strong>20 de diciembre de 2026</strong>. La ortofoto verdadera ICV 2025 cubre el núcleo de Sagunto. El Atlas combina PNOA con recortes locales de la <a href="https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion" target="_blank" rel="noopener">ortofoto ICV 2025</a> (CC BY 4.0). La fecha de descarga no equivale a la fecha de vuelo ni certifica el estado actual de cada edificio.</p><h3>Relieve y ortofotografía</h3><p>El servicio del IGN deriva del MDT05, con una malla de origen de 5 m. Las seis escenas mantienen la escala vertical real; las mallas de visualización concentran más detalle en los ámbitos de interés. Los nuevos paisajes usan muestras a intervalos de 5 m. Bordillos, peldaños y transiciones junto a construcciones son interpretaciones para integrar la maqueta.</p><p>Las ortofotos PNOA se sirven con hasta 4.096 píxeles en el lado mayor. Su fecha de vuelo no se ha verificado. El recorte elíptico de cada base es un recurso expositivo. Las dunas conservan el relieve de origen; no se aumenta artificialmente su altura.</p><h3>Calles y edificios</h3><p>Los 53.434 cuerpos edificados del modelo incluyen anexos y volúmenes de distintas alturas en una misma parcela. En 925 se ha ajustado el perfil de cubierta con datos de elevación del IGN y del <a href="https://dadesobertes.gva.es/es/dataset/modelo-digital-de-superficies-normalizado-de-edificaciones-mdsne-de-lidar-de-1-metro-de-re-2015" target="_blank" rel="noopener">ICV, MDSnE 2015</a> (CC BY 4.0).</p><p>El <a href="https://aytosagunto.es/media/u1ip2u2f/03-97_catalogo_proteccion_patrimonio_puerto_sagunto_2-de-9_opt.pdf#page=109" target="_blank" rel="noopener">catálogo municipal del Puerto</a> guía los alzados de Ciudad Dormida. En el carrer de la Gola, la ortofoto marca los nueve patios. En Cavallers y José Lerma, la piedra sigue la <a href="https://aytosagunto.es/es/actualidad/2025-11-26-finalizan-las-obras-en-las-calles-caballeros-jose-lerma-y-gilet/" target="_blank" rel="noopener">reforma de 2025</a>. La planta y los usos catastrales ayudan a distinguir las viviendas de los comercios. Las persianas, los acabados, los vehículos y muchas posiciones de puertas y ventanas son interpretaciones.</p><h3>Edificios de contexto en todo el atlas</h3><p>Las seis escenas incorporan cuerpos edificados derivados de INSPIRE de la Dirección General del Catastro, complementados con OpenStreetMap. Se utilizan los municipios necesarios para cada recorte: Sagunto, Canet d’en Berenguer, Puçol y Almenara. Los cuerpos conservan cambios de plantas y patios, con simplificación ligera del contorno.</p><table class="evidence-table"><thead><tr><th>Ámbito</th><th>Cuerpos en los datos</th><th>Con estimación IGN</th></tr></thead><tbody>${rows}</tbody></table><p>Los recortes se solapan y sus cifras no deben sumarse como un inventario de edificios únicos. La escena representa los cuerpos situados dentro de su base, retirando los que duplican monumentos detallados. Las plantas de un mismo edificio pueden generar varios cuerpos.</p><p>Las alturas priorizan valores explícitos, después estimaciones del MDSnE de 2,5 m de la primera cobertura PNOA-LiDAR, número de plantas y, finalmente, alturas interpretadas. Las estimaciones pueden diferir de construcciones posteriores. Los tonos de las cubiertas se muestrean en PNOA; sus faldones y los huecos de las fachadas de contexto son aproximados. Los monumentos conservan sus modelos específicos.</p><h3>Casa del Mestre Penya y Museo Arqueológico</h3><p>La memoria de los arquitectos y las plantas del proyecto de conservación de 2025 permiten distinguir el cuerpo principal y la franja de Dolors dentro de la parcela del museo. La visita separa arquitectura documentada, usos históricos propuestos e interpretación expositiva. Vitrinas, piezas y posiciones son aproximaciones; las reparaciones anunciadas en 2026 no se presentan como ejecutadas. El arco ante el museo se comparte con la visita de la Judería y se distingue del Portalet de la Sang.</p><h3>Iglesia del Salvador y plaza</h3><p>La planta cartográfica se contrasta con la descripción patrimonial oficial, la publicación de las excavaciones de 1992 y referencias visuales del templo. Se diferencia la cubierta actual del artesonado medieval disperso. La sección estudia la arquitectura del edificio; las noticias del subsuelo se explican en el cuaderno sin convertirlas en una excavación visible actual. Las alturas y los detalles interiores sin medición son interpretativos.</p><h3>Ermita de la Sangre y entorno</h3><p>La planta catastral se contrasta con el levantamiento de plantas, alzados y secciones publicado en 2001, las fotografías de la Cofradía y el estudio de la intervención de 2024. El interior incorpora los acabados grises y la nueva clave documentados en esa restauración. Las molduras, la imaginería y las dimensiones menores se simplifican: la escena no es una digitalización fotogramétrica. La plaza y los encuentros del pavimento se adaptan a la malla final del terreno.</p><h3>Casa dels Berenguer y muro de Diana</h3><p>Las huellas de Catastro y OpenStreetMap se contrastan con documentación turística municipal, fotografías institucionales, los planos publicados del acondicionamiento de la plaza y estudios arqueológicos. Las proporciones interiores, los detalles menores y la sección del aljibe son interpretativos. La identificación del depósito como micvé y la atribución del muro a un templo se presentan como propuestas, con sus referencias. El anexo occidental sigue la intervención documentada en 2025; los trámites de 2026 no acreditan por sí solos una obra terminada.</p><h3>Calvario y ermita de la Soledad</h3><p>El recorrido, los muros y la planta cartografiada se combinan con descripciones de Turismo Sagunto, documentación de la Cofradía y el inventario de Campaners. Los alzados se interpretan a partir de fotografías; los detalles cerámicos y la distribución vegetal no constituyen un levantamiento. La cronología diferencia el trazado decimonónico, las atribuciones de la ermita y sus restauraciones.</p><h3>Judería y Portalet de la Sang</h3><p>La documentación municipal, la Red de Juderías y los estudios históricos permiten relacionar el portal conservado con el trazado de Sang Vella y las calles del barrio. Las huellas de los edificios proceden de Catastro y OpenStreetMap; alturas, alzados y acabados sin levantamiento son aproximaciones. La visita diferencia los accesos conservados, las transformaciones posteriores y las localizaciones históricas propuestas.</p><h3>Plaça Major y el entorno de Santa María</h3><p>Las fichas del Plan Especial de Protección, estudios históricos y fotografías institucionales permiten diferenciar las fachadas y localizar la Puerta del Almudín en el número 17. Las plantas del caserío proceden de Catastro y OpenStreetMap; las alturas urbanas siguen siendo estimaciones. Las notas de cada parada separan la fábrica visible, la memoria de usos desaparecidos y los detalles interpretados.</p><h3>Paisajes · lugares 27–29</h3><p>La Marjal dels Moros combina los polígonos húmedos, caminos y observatorios cartografiados con las comunidades vegetales descritas por CEACV y Generalitat. La gran zona estacional no se rellena como laguna permanente. Almardà–Almenara utiliza las pasarelas OSM, envolventes vegetales interpretadas sobre PNOA y el límite publicado de la microrreserva. Las obras de regeneración de 2026 están documentadas en la ficha, pero no se atribuye su perfil final a una ortofoto de vuelo no verificado.</p><p>El Palancia se representa como cauce mediterráneo predominantemente seco. Se conservan sus ejes, puentes y brazos del delta; sólo se añade agua en superficies delimitadas. La vegetación representa comunidades y no un inventario de ejemplares. Los puntos bajos son encuadres orbitales; el recorrido virtual no acredita transitabilidad física, accesos abiertos ni un itinerario señalizado vigente.</p><h3>Agua y ambiente</h3><p>El mar y las lagunas principales incorporan reflejos y ondulación suave. Los niveles de las lagunas son estimaciones visuales a partir del borde del relieve, sin información hidrológica en directo. El fondo rebajado bajo las superficies de agua es expositivo y no una batimetría. Se respetan los huecos de islas y las zonas secas. La animación respeta la preferencia de movimiento reducido del navegador.</p><h3>Nave de Talleres Generales</h3><p>La planta cartográfica y la ortofoto se contrastan con la descripción del BOE, fotografías institucionales del interior y estudios de patrimonio industrial. Se conservan las cuatro naves comunicadas, las dos centrales más altas, las cubiertas y sus lucernarios longitudinales. La apertura de las cubiertas es un recurso de lectura. La posición exacta de cada cercha, las alturas no medidas y los detalles de los oficios son interpretativos; no se reconstruye como conservada la maquinaria desaparecida ni se acredita apertura física actual con la visita digital.</p><h3>Nave de Efectos y Repuestos · Museo Industrial</h3><p>La nave de 1927 se interpreta a partir de la ficha de la Fundació, fotografías de la rehabilitación, el porfolio de espacios y la documentación municipal de apertura en octubre de 2026. La huella cartográfica actual difiere de las dimensiones nominales publicadas; ambas se identifican. El eje ferroviario bajo vidrio, los andenes y las galerías explican el almacén, mientras las paradas relacionan el edificio con las colecciones y la memoria obrera. Alturas no levantadas, escaleras y soportes expositivos son aproximaciones. La sección retira cubiertas y forjados superiores como recurso de lectura, sin describir una transformación física del edificio.</p><h3>Antiguo Economato · la cooperativa y sus plantas</h3><p>La configuración posterior a la reforma de 1954 se contrasta con la documentación de la Universitat de València, las fotografías históricas de CONTRAST y las imágenes municipales del interior de enero de 2026. Se representan los tres cuerpos, los dos pórticos, los pilares octogonales, la galería transversal y las dos plantas sobre rasante. La sección retira las cubiertas y los techos superiores, conservando el forjado intermedio. Los detalles sin medición y el mobiliario comercial son interpretativos. El semisótano se explica desde el exterior; las propuestas del futuro CEAM se distinguen de la fábrica histórica. Los edificios y la avenida del entorno mantienen la cartografía contemporánea.</p><h3>Barrio Obrero · manzanas y viviendas tipo</h3><p>Las siete manzanas del catálogo municipal se contrastan con las huellas actuales de Catastro y la ortofotografía. Las plantas y secciones históricas permiten estudiar una vivienda baja y un extremo de dos alturas. Sus interiores representan tipologías documentadas: los usos propuestos de las habitaciones, el mobiliario y las alturas sin cota son interpretativos. Los planos distinguen las casas de referencia del conjunto del barrio. Las sustituciones, ampliaciones y cambios de los espacios delanteros forman parte de su evolución urbana.</p><h3>Antiguo Sanatorio · edificio, jardines y planta histórica</h3><p>Las huellas de Catastro, la ortofotografía y las fotografías de archivo orientan el edificio en T, sus accesos, pabellones, chalets y jardines. Un plano histórico permite interpretar el fragmento central de la planta baja, con vestíbulo, escalera, capilla y sacristía. Esa lectura histórica se identifica dentro del Centro Cívico actual, cuyo interior ha sido remodelado. Las cotas sin levantamiento, materiales, mobiliario y distribución de la vegetación son aproximaciones documentadas; los elementos desaparecidos no se incorporan a la imagen exterior actual.</p><h3>Patrimonio industrial · lugares 14–22</h3><p>Se contrastan BOE, catálogo municipal, Fundació Port de Sagunt, estudios universitarios, Catastro y ortofotos. Cada ficha indica el respaldo de las formas y las estimaciones. Las rehabilitaciones se describen con la última noticia oficial contrastada. No se representan como conservadas las instalaciones desaparecidas del horno.</p><h3>Costa · lugares 23–26</h3><p>El pantalán compara el paseo y los restos marítimos con una restitución industrial hacia 1984–1987, contrastada con Valenciaport y FHECOR/ACHE. El Grau Vell combina levantamientos UPV y documentación municipal. El antiguo puerto incorpora publicaciones arqueológicas y la consolidación de 2025. El mar, la ciudad y el terreno de contexto mantienen la cartografía contemporánea al cambiar de época.</p><h3>Vía del Pòrtic · calzada y museo bajo la ciudad</h3><p>Las memorias de excavación de ARSE, los estudios de arquitectura doméstica en Pyrenae y las plantas publicadas guían la calzada, los pórticos, la cloaca y la secuencia de ocupación. Las huellas de los dos edificios actuales proceden de Catastro; la museografía se interpreta mediante documentación del proyecto y de las mejoras de accesibilidad de 2022. Las cotas del subsuelo, la posición de cada losa y los alzados perdidos no son un levantamiento. La vista histórica representa una propuesta del siglo II; el arco y la envolvente monumental hipotéticos pueden ocultarse. El proyecto de espacio inmersivo anunciado en 2026 se describe como proyecto, sin representarlo como construido.</p><h3>Arqueología · lugares 9–13</h3><p>Las publicaciones de excavación y la documentación patrimonial distinguen restos, restituciones e hipótesis. Los cortes desplazan el contexto actual; sus bandas de suelo son expositivas y no estratigrafías medidas. Los hipogeos se localizan en su ámbito de visita, con cámaras interpretativas.</p><p>Este atlas es una reproducción interpretativa, no una fotogrametría ni un levantamiento arquitectónico. Los volúmenes derivados de Catastro forman una obra transformada y no constituyen cartografía catastral oficial.</p><div class="sources-list"><a href="https://www.ign.es/web/ign/portal/ide-area-nodo-ide-ign" target="_blank" rel="noopener noreferrer">IGN / CNIG<small>Relieve y servicios oficiales</small></a><a href="https://datos.gob.es/es/catalogo/e00125901-spaignmds-normalizado" target="_blank" rel="noopener noreferrer">MDS normalizado<small>Altura sobre el terreno · PNOA-LiDAR</small></a><a href="https://pnoa.ign.es/" target="_blank" rel="noopener noreferrer">PNOA<small>Ortofotografía aérea</small></a><a href="https://www.catastro.hacienda.gob.es/webinspire/" target="_blank" rel="noopener noreferrer">Dirección General del Catastro<small>Edificios INSPIRE</small></a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap<small>Cartografía colaborativa · ODbL</small></a>${catalog.map(c=>`<a href="${c.sources[0]}" target="_blank" rel="noopener noreferrer">${c.name}<small>${c.landscape?'Documentación del paisaje':'Referencia patrimonial'}</small></a>`).join('')}</div><p>Obra derivada de IGN / PNOA, <a href="https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Edificación derivada de DGC bajo su <a href="https://www.catastro.hacienda.gob.es/webinspire/documentos/Licencia.pdf" target="_blank" rel="noopener noreferrer">licencia INSPIRE</a>. © OpenStreetMap contributors. Three.js · MIT. Texturas arquitectónicas originales del atlas.</p>`);
 }
-function helpDialog(){dialog(`<p class="eyebrow">GUÍA DE EXPLORACIÓN</p><h2>Acércate a la historia.</h2><div class="control-grid"><div><h3>Elegir</h3><p>Abre «Lugares», filtra o busca un nombre. También puedes pulsar una etiqueta de la maqueta.</p></div><div><h3>Orbitar y mirar</h3><p>Arrastra con el botón izquierdo para rodear el punto de interés. En «Mirar», junto al zoom, elige «Mirar desde aquí» para girar la vista desde una posición fija. J y L giran la mirada a izquierda y derecha. I y K miran arriba y abajo. U y O inclinan el horizonte y 0 lo nivela. Da un toque para ajustar el encuadre o mantén la tecla para seguir girando. En una pantalla táctil, arrastra con un dedo para orbitar.</p></div><div><h3>Acercarte</h3><p>Rueda del ratón, pellizco con dos dedos o botones + y −. «Vista cercana» prepara un encuadre del edificio.</p></div><div><h3>Desplazarte</h3><p>Usa las flechas o W, A, S y D para desplazarte por el terreno según la dirección de la cámara. E eleva la vista y Q la baja. Mantén pulsada una tecla para continuar. También puedes arrastrar con el botón derecho o con dos dedos.</p></div></div><h3>Descubrir más</h3><p>La Vía del Pòrtic ofrece veinte paradas entre la plaza y el yacimiento. Las vistas del interior conservan la cubierta actual; Corte permite levantar los edificios y descubrir la cloaca. Histórica propone la calle del siglo II y permite mostrar u ocultar alzados hipotéticos. El plano distingue el espacio arqueológico de la ciudad actual. En la Casa del Mestre Penya, las paradas enlazan las dos plantas del Museo Arqueológico con la plaza y los accesos de la Judería. El plano sitúa los temas del recorrido y «Abrir sección» permite estudiar la organización del edificio. En la Casa dels Berenguer, «Abrir sección» despeja las cubiertas y el aljibe. Las paradas del agua abren la sección automáticamente; al cerrarla se vuelve al conjunto. El Salvador ofrece cámaras de la nave, la cabecera y las capillas, junto con una sección arquitectónica opcional. La ermita de la Sangre incorpora una sección arquitectónica y encuadres interiores para leer la nave, las capillas y el presbiterio. El muro de Diana tiene un recorrido enlazado y una comparación de la fábrica actual con su lectura antigua. «Capas» controla edificios, monumentos, vegetación y ortofoto. En los lugares arqueológicos, compara Actual e Histórica; Corte levanta el suelo con un deslizador. «Hipótesis» controla las partes restituidas que no se conservan. La necrópolis y los hipogeos tienen un selector de ámbito. Los conjuntos industriales ofrecen puntos de observación dentro de sus recintos. Begoña incorpora veinte paradas: la fachada y el campanario, las tres naves, el coro y la Alameda. «Abrir sección» descubre la organización del templo; los puntos interiores conservan la cubierta en su vista habitual. El Economato añade veinte paradas por sus pórticos, naves, plantas y entorno. Su plano permite leer la planta principal y el primer piso; «Abrir sección» retira las cubiertas superiores y conserva el suelo entre ambas plantas. Las seis vistas interiores permiten observar la organización y los soportes a una altura próxima a la mirada. El Barrio Obrero incorpora veinte paradas por sus siete manzanas, viviendas y calles. El plano se acerca a la casa y planta de cada parada interior. Desde la vista general, «Abrir sección» lleva a la vivienda baja de referencia; las cubiertas de los ejemplos históricos pueden abrirse para estudiar su distribución. El Antiguo Sanatorio incorpora una visita al edificio, sus pabellones y jardines. La sección abre el fragmento central documentado de la planta baja histórica, con plano y paradas interiores. Cambia Sagunto / Puerto / Costa / Paisajes para explorar cada ámbito. En los paisajes, los botones numerados acercan la cámara a observatorios, accesos de playa, puentes y delta. «El territorio» reúne las ${catalog.length} visitas, sin avance automático.</p><p><strong>Teclas:</strong> Home vuelve al inicio del atlas; + / − cambian el zoom; Escape cierra el panel activo. En Costa, Actual e Histórica comparan fases del monumento. «Leer restos bajo el agua» retira la lámina marina para observar los bloques; «Sección del almacén» abre la restitución romana.</p>`);}
+function helpDialog(){dialog(`<p class="eyebrow">GUÍA DE EXPLORACIÓN</p><h2>Acércate a la historia.</h2><div class="control-grid"><div><h3>Elegir</h3><p>Abre «Lugares», filtra o busca un nombre. También puedes pulsar una etiqueta de la maqueta.</p></div><div><h3>Orbitar y mirar</h3><p>Arrastra con el botón izquierdo para rodear el punto de interés. En «Mirar», junto al zoom, elige «Mirar desde aquí» para girar la vista desde una posición fija. J y L giran la mirada a izquierda y derecha. I y K miran arriba y abajo. U y O inclinan el horizonte y 0 lo nivela. Da un toque para ajustar el encuadre o mantén la tecla para seguir girando. En una pantalla táctil, arrastra con un dedo para orbitar.</p></div><div><h3>Acercarte</h3><p>Rueda del ratón, pellizco con dos dedos o botones + y −. «Vista cercana» prepara un encuadre del edificio.</p></div><div><h3>Desplazarte</h3><p>Usa las flechas o W, A, S y D para desplazarte por el terreno según la dirección de la cámara. E eleva la vista y Q la baja. Mantén pulsada una tecla para continuar. También puedes arrastrar con el botón derecho o con dos dedos.</p></div></div><h3>Descubrir más</h3><p>La Vía del Pòrtic ofrece veinte paradas entre la plaza y el yacimiento. Las vistas del interior conservan la cubierta actual; Corte permite levantar los edificios y descubrir la cloaca. Histórica propone la calle del siglo II y permite mostrar u ocultar alzados hipotéticos. El plano distingue el espacio arqueológico de la ciudad actual. En la Casa del Mestre Penya, las paradas enlazan las dos plantas del Museo Arqueológico con la plaza y los accesos de la Judería. El plano sitúa los temas del recorrido y «Abrir sección» permite estudiar la organización del edificio. En la Casa dels Berenguer, «Abrir sección» despeja las cubiertas y el aljibe. Las paradas del agua abren la sección automáticamente; al cerrarla se vuelve al conjunto. El Salvador ofrece cámaras de la nave, la cabecera y las capillas, junto con una sección arquitectónica opcional. La ermita de la Sangre incorpora una sección arquitectónica y encuadres interiores para leer la nave, las capillas y el presbiterio. El muro de Diana tiene un recorrido enlazado y una comparación de la fábrica actual con su lectura antigua. En «Capas» puedes elegir edificios, monumentos, vegetación y ortofoto. Pulsa «Ocultar interfaz» o H para ver la escena sin paneles. Para volver, pulsa el botón de la esquina, H o Escape. En los lugares arqueológicos, compara Actual e Histórica; Corte levanta el suelo con un deslizador. «Hipótesis» controla las partes restituidas que no se conservan. La necrópolis y los hipogeos tienen un selector de ámbito. Los conjuntos industriales ofrecen puntos de observación dentro de sus recintos. Begoña incorpora veinte paradas: la fachada y el campanario, las tres naves, el coro y la Alameda. «Abrir sección» descubre la organización del templo; los puntos interiores conservan la cubierta en su vista habitual. El Economato añade veinte paradas por sus pórticos, naves, plantas y entorno. Su plano permite leer la planta principal y el primer piso; «Abrir sección» retira las cubiertas superiores y conserva el suelo entre ambas plantas. Las seis vistas interiores permiten observar la organización y los soportes a una altura próxima a la mirada. El Barrio Obrero incorpora veinte paradas por sus siete manzanas, viviendas y calles. El plano se acerca a la casa y planta de cada parada interior. Desde la vista general, «Abrir sección» lleva a la vivienda baja de referencia; las cubiertas de los ejemplos históricos pueden abrirse para estudiar su distribución. El Antiguo Sanatorio incorpora una visita al edificio, sus pabellones y jardines. La sección abre el fragmento central documentado de la planta baja histórica, con plano y paradas interiores. Cambia Sagunto / Puerto / Costa / Paisajes para explorar cada ámbito. En los paisajes, los botones numerados acercan la cámara a observatorios, accesos de playa, puentes y delta. «El territorio» reúne las ${catalog.length} visitas, sin avance automático.</p><p><strong>Teclas:</strong> Home vuelve al inicio del atlas; + / − cambian el zoom; Escape cierra el panel activo. En Costa, Actual e Histórica comparan fases del monumento. «Leer restos bajo el agua» retira la lámina marina para observar los bloques; «Sección del almacén» abre la restitución romana.</p>`);}
 function monumentDialog(){const c=byId[selected];if(!c)return;if(guidedVisit()){guidedVisit().guide?.showSources();$('editorial').scrollTop=0;return;}if(c.landscape){dialog(landscapeEvidence(c));return;}if(c.coastal){dialog(coastEvidence(c));return;}if(c.industrial){dialog(industrialEvidence(c));return;}if(c.archaeological){dialog(evidenceContent(c));return;}dialog(`<p class="eyebrow">${c.era}</p><h2>${c.name}</h2><p>${c.history}</p><div class="fact-banner"><p>${c.look}</p></div><h3>En esta maqueta</h3><ul>${c.features.map(f=>`<li>${f}</li>`).join('')}</ul><p class="model-note">Modelo arquitectónico interpretativo. La posición y la planta se apoyan en cartografía; los detalles sin medición se han estimado.</p><div class="sources-list">${c.sources.map((url,i)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${i?'Referencia complementaria':'Historia y documentación'}<small>${new URL(url).hostname}</small></a>`).join('')}</div>`);}
 
 function selectArchaeologyFocus(id){const v=guidedVisit();if(v?.data?.sectorOverviews?.[id]){selectVisitStop(selected,v.data.sectorOverviews[id]);return;}mapFocus=id;excavation?.setFocus(id);closeView=false;$('close-view').textContent='Vista cercana';$('close-view').setAttribute('aria-pressed','false');archaeologyPanel();fly(selected);refreshMap();}
@@ -605,7 +617,7 @@ function scenicPreset(name,near){
  return {target,position,fov:angle+(innerWidth<innerHeight?9:0)};
 }
 function preset(name,near=false){
- if(name==='overview'&&sectorView)return sectorPose(sectorView,THREE,(x,z)=>project(...sectorToAtlas(x,z)),cameraFloor,innerWidth/innerHeight,innerHeight);
+
  if(name==='castle'&&castleStopId===REFECTORIO_STOP&&refectorioDetail){
   const frame=castleFrame(),view=refectorioMarkView(THREE,refectorioMark(monuments?.castle),frame.width/Math.max(1,frame.height));
   if(view)return {target:view.target,position:view.eye,fov:view.fov,minDistance:view.minDistance};
@@ -629,6 +641,11 @@ function preset(name,near=false){
    sacred?.sites?.[name]?.userData.layout;
   if(temple)target.copy(temple.localWorld(-1,20,-3));
   let fov=part?.fov||38;
+  if(isChurch&&part?.interiorView){
+   // Open up the aisle and the vault on portrait screens without moving the visitor.
+   const t=Math.max(0,Math.min(1,(innerHeight/innerWidth-.625)/(844/390-.625)));
+   fov+=t*(part.id==='santa-maria-capillas'?19:16);
+  }
   if((selected==='glorieta'||selected==='ayuntamiento'||northVisits.has(selected)||part?.id==='plaza-carrer-major')&&part?.fitBounds===false){
    // The guide and navigation occupy part of the canvas. Preserve the authored
    // pedestrian viewpoint while the visible part of the image gets its intended angle.
@@ -728,6 +745,37 @@ function cameraFloor(x,z){
 }
 let resetAtlasKeys,centrePlan,viewLook,cancelMouseLook;
 const atlasPanelsClosed=()=>!$('info-dialog').open&&$('catalog-panel').hidden&&$('layers-panel').hidden;
+function enableCleanView(){
+ const hide=$('atlas-hide-ui'),show=$('atlas-show-ui');
+ if(!hide||!show)return;
+ hide.hidden=false;
+ function change(clean,focus=true){
+  if(clean===!show.hidden)return;
+  if(clean){
+   if($('info-dialog').open||!$('loading').classList.contains('loaded'))return;
+   closeCatalog();
+   $('layers-panel').hidden=true;
+   $('layers-button').setAttribute('aria-expanded','false');
+  }
+  resetAtlasKeys?.();
+  document.body.classList.toggle('atlas-clean',clean);
+  show.hidden=!clean;
+  if(focus)$(clean?'world':'layers-button').focus({preventScroll:true});
+ }
+ hide.onclick=()=>change(true);
+ show.onclick=()=>change(false);
+ document.addEventListener('keydown',e=>{
+  if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.repeat||
+   e.target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||
+   $('info-dialog').open)return;
+  if(e.key?.toLowerCase()==='h'||(!show.hidden&&e.key==='Escape')){
+   e.preventDefault();
+   change(show.hidden);
+  }
+ },true);
+ window.addEventListener('hashchange',()=>change(false,false));
+ renderer.domElement.addEventListener('webglcontextlost',()=>change(false,false));
+}
 function enablePlanKeys(canvas){
  $('world').setAttribute('aria-label','Plano interactivo. Flechas o WASD para desplazarte.');
  $('world').setAttribute('aria-keyshortcuts','ArrowUp ArrowDown ArrowLeft ArrowRight W A S D');
@@ -745,7 +793,6 @@ function enablePlanKeys(canvas){
 function fly(name,{instant=false,stop=false,manualMs=null}={}){
  resetAtlasKeys?.();cancelMouseLook?.();centrePlan?.();
  if(!ready||!regionsBuilt.has(activeRegion))return;
- framedSector=sectorView;
  controls.autoRotate=false;$('rotate-button').setAttribute('aria-pressed','false');
  const dest=preset(name,closeView),v=guidedVisit(name),part=v?.model?.getFocus?.(v.stopId||v.overviewId,pantalanIds.has(name)?coastModes[name]||'current':excavation?.state.selected===name?excavation.state.mode:'current')||v?.model?.focuses?.[v.stopId||v.overviewId];
  controls.minDistance=dest.minDistance??(part?.fitBounds===false||part?.closeScale===false?1:4);
@@ -864,7 +911,7 @@ function landscapePanel(){
 const phonePlanLoads=new Map(),deferredPlans=new Set();
 async function ensureVisitPlans(place){
  // Keep the guide and its original drawn plan paired, including shared monuments.
- if(!phoneDetail||place==='overview')return;
+ if(!stagedVisits||place==='overview')return;
  const plans=[];
  for(const id of phoneDetailPlaces(place)){
   const guide=guidedVisit(id)?.data;
@@ -883,26 +930,21 @@ async function ensureVisitPlans(place){
  }
  await Promise.all(plans);
 }
-async function focus(name,{instant=false,keepTour=false,castleFocus=null,theatreFocus=null,santaMariaFocus=null,plazaMayorFocus=null,juderiaFocus=null,calvarioFocus=null,visitFocus=null,sector=null}={}){
- sectorView=sector;framedSector=null;sectorUI?.sync(sectorView);
- if(fallbackCanvas&&sectorView&&wantsPlan())dismissMapNotice();
- if(fallbackCanvas&&!sectorView){
-  releaseSectorPlan();fallbackCanvas.setAttribute('aria-label','Mapa de Sagunto, Puerto y paisajes del territorio');
- }
+async function focus(name,{instant=false,keepTour=false,castleFocus=null,theatreFocus=null,santaMariaFocus=null,plazaMayorFocus=null,juderiaFocus=null,calvarioFocus=null,visitFocus=null}={}){
  atlasHome=name==='atlas';if(atlasHome)name='overview';
  const serial=++focusSerial;if(name!=='overview'&&name!=='forum'&&!byId[name])name='overview';if(!keepTour)stopTour();closeCatalog();
  if(selected==='theatre'&&(name!=='theatre'||theatreFocus&&theatreFocus!=='teatro-conjunto'))releaseTheatreEarlierLayer();
  registeredScenes.select(selected,null);
  const previous=portHeritage?.sites[selected]||coastHeritage?.sites[selected];if(previous?.roof)previous.roof.visible=true;if(civic)civic.roofs.forEach(r=>r.object.visible=true);roofOpen=false;portFocus=null;coastFocus=null;landscapeFocus=null;marineInspection=false;coastEnvironment?.setInspection(false);
  const from=selected,startedAt=performance.now();
- const c=byId[name],nextRegion=sector?.region??(c?regionOf(c):atlasHome||name==='forum'?'sagunto':activeRegion),changed=nextRegion!==activeRegion;selected=name;
+ const c=byId[name],nextRegion=(c?regionOf(c):atlasHome||name==='forum'?'sagunto':activeRegion),changed=nextRegion!==activeRegion;selected=name;
  // The launch screen belongs to the first frame only. Keep the last frame
  // presented during a scene swap, including a change of geographical area.
  const transition=renderer&&$('loading').classList.contains('loaded')&&!hasVisit(nextRegion,name);
  clearTimeout(visitProgressTimer);
  clearTimeout(hintTimer);
  if(transition&&preparation.status().target!==name)preparation.cancel();
- if(transition&&phoneDetail&&c&&!isLandscape(nextRegion)&&!renderer.atlasProfile.safe){
+ if(transition&&stagedVisits&&c&&!isLandscape(nextRegion)&&!renderer.atlasProfile.safe){
   const coordinate=mapSites.find(site=>site.id===name)?.coordinate;
   if(coordinate)void warmGround(async()=>{
    const {x,z}=project(...coordinate);
@@ -915,7 +957,7 @@ async function focus(name,{instant=false,keepTour=false,castleFocus=null,theatre
  const prepared=preparation.status();
  if(transition&&!(prepared.ready&&prepared.target===name))visitProgressTimer=setTimeout(()=>{$('visit-progress').hidden=false;},240);
  try{
- if(phoneDetail){
+ if(stagedVisits){
   try{await ensureVisitPlans(name);}catch(error){console.warn('Plano de visita',error.message);}
   if(serial!==focusSerial)return;
  }
@@ -924,8 +966,8 @@ async function focus(name,{instant=false,keepTour=false,castleFocus=null,theatre
  document.body.classList.toggle('detail-mode',!!c);$('intro-content').hidden=!!c;$('detail-content').hidden=!c;editorialVisibility?.sync();
  if(c){$('detail-era').textContent='Visita '+c.number+(c.era?' · '+c.era:'');$('detail-title').innerHTML=c.title;$('detail-copy').textContent=c.description;$('detail-facts').innerHTML=c.facts.map(([a,b])=>`<div><strong>${a}</strong><small>${b}</small></div>`).join('');$('detail-look').textContent=c.features.join(' · ');$('scene-caption-title').textContent=c.name.toUpperCase();$('scene-caption-subtitle').textContent=c.subCategory||c.category;}
  else{$('scene-caption-title').textContent=name==='forum'?'LA PLAZA DE ARMAS':regionInfo[activeRegion].caption;$('scene-caption-subtitle').textContent=regionInfo[activeRegion].subtitle;}
- $('close-view').textContent='Vista cercana';$('close-view').setAttribute('aria-pressed','false');$('close-view').disabled=!ready||!hasVisit(nextRegion,name);$('roof-toggle').disabled=!ready;archaeologyPanel();portPanel();coastPanel();landscapePanel();castlePanel();renderCatalog();refreshMap();window.history.replaceState(null,'',sector?sectorHash(sector):atlasHome?'#atlas':name==='overview'?'#'+activeRegion:'#'+name+(guidedVisit()?.stopId?'/'+encodeURIComponent(guidedVisit().stopId):''));
- if(phoneDetail&&renderer){
+ $('close-view').textContent='Vista cercana';$('close-view').setAttribute('aria-pressed','false');$('close-view').disabled=!ready||!hasVisit(nextRegion,name);$('roof-toggle').disabled=!ready;archaeologyPanel();portPanel();coastPanel();landscapePanel();castlePanel();renderCatalog();refreshMap();window.history.replaceState(null,'',atlasHome?'#atlas':name==='overview'?'#'+activeRegion:'#'+name+(guidedVisit()?.stopId?'/'+encodeURIComponent(guidedVisit().stopId):''));
+ if(stagedVisits&&renderer){
   await buildQueue;
   if(serial!==focusSerial)return;
   for(const region of regionsBuilt)if(region!==nextRegion){
@@ -960,7 +1002,7 @@ async function focus(name,{instant=false,keepTour=false,castleFocus=null,theatre
   observationLink(observation.id);
  }else updateSimulatorEntry();
  excavation?.select(name,archaeologicalVisitIds.has(name)?archaeologicalSelection(guided,visitStates[name].stopId):name==='berenguer'?{mode:visitStates.berenguer.sectionOpen?'cut':'current'}:{});if((name==='domus'&&guided?.stopId==='domus-compluvium')||(name==='necropolis'&&excavation?.state.mode==='historical'))excavation?.setRoofOpen(false);applyRegionVisibility();$('close-view').disabled=!ready;archaeologyPanel();portPanel();coastPanel();landscapePanel();castlePanel();syncRoofButton();resize();
- const manualMs=phoneDetail&&transition&&!keepTour&&c?performance.now()-startedAt:null;
+ const manualMs=stagedVisits&&transition&&!keepTour&&c?performance.now()-startedAt:null;
  fly(name,{instant:instant||changed,manualMs});refreshMap();$('loading').classList.add('loaded');updateStatus();
  if(renderer){
   if(allowPrediction&&!keepTour&&tourStep<0&&transition&&byId[from]&&c&&
@@ -1049,7 +1091,7 @@ function toggleNearView(name=selected){if(!ready)return;refectorioDetail=false;i
  if(theatreEarlierLayer)focusEarlierTheatreView(theatreEarlierLayer.viewId==='early-passage'?'overview':'early-passage');
  return;
  }closeView=!closeView;$('close-view').textContent=closeView?'Vista del conjunto':'Vista cercana';$('close-view').setAttribute('aria-pressed',String(closeView));castlePanel();fly(name);updateStatus();}
-function zoom(factor){if(!controls)return;framedSector=null;animation=null;const d=camera.position.clone().sub(controls.target),len=Math.max(controls.minDistance,Math.min(controls.maxDistance,d.length()*factor));camera.position.copy(controls.target).add(d.setLength(len));controls.update();}
+function zoom(factor){if(!controls)return;animation=null;const d=camera.position.clone().sub(controls.target),len=Math.max(controls.minDistance,Math.min(controls.maxDistance,d.length()*factor));camera.position.copy(controls.target).add(d.setLength(len));controls.update();}
 // CSS owns the canvas box. A landscape width written inline can enlarge
 // the mobile viewport again when the device returns to portrait.
 let viewportWidth,viewportHeight,viewportRatio;
@@ -1058,13 +1100,9 @@ function resize(){trimRegionCache();if(renderer){const w=document.documentElemen
   viewportWidth=w;viewportHeight=h;viewportRatio=devicePixelRatio;
   resolution?.resize();renderer.setSize(w,h,false);
  }
- camera.aspect=w/h;const frame=(guidedVisit()||editorialVisibility?.collapsed)?castleFrame(w,h):null,offset=frame?frame.offsetX:mobile()?0:tourStep>=0?0:-Math.min(180,w*.12),vertical=frame?frame.offsetY:mobile()?-h*(selected==='overview'?(activeRegion==='sagunto'?THREE.MathUtils.clamp(374/h-.41,.06,.17):.06):byId[selected]?.landscape?.112:(byId[selected]?.archaeological||byId[selected]?.industrial||byId[selected]?.coastal)?.21:.12):0;camera.setViewOffset(w,h,sectorView?0:offset,sectorView?(sectorView.id==='agermanats'&&!sectorView.aerial?0:w<=720?-h*.092:-22):vertical,w,h);camera.updateProjectionMatrix();}if(fallbackCanvas)refreshMap();redrawDialogMap?.();}
+ camera.aspect=w/h;const frame=(guidedVisit()||editorialVisibility?.collapsed)?castleFrame(w,h):null,offset=frame?frame.offsetX:mobile()?0:tourStep>=0?0:-Math.min(180,w*.12),vertical=frame?frame.offsetY:mobile()?-h*(selected==='overview'?(activeRegion==='sagunto'?THREE.MathUtils.clamp(374/h-.41,.06,.17):.06):byId[selected]?.landscape?.112:(byId[selected]?.archaeological||byId[selected]?.industrial||byId[selected]?.coastal)?.21:.12):0;camera.setViewOffset(w,h,offset,vertical,w,h);camera.updateProjectionMatrix();}if(fallbackCanvas)refreshMap();redrawDialogMap?.();}
 function setupUI(){
- sectorUI=sectorBrowser({
-   region:()=>atlasHome?null:activeRegion,
-   beforeOpen(){stopTour();closeCatalog();$('layers-panel').hidden=true;$('layers-button').setAttribute('aria-expanded','false');resetAtlasKeys?.();},
-   repeat:sector=>focus('overview',{sector,instant:true})
- });
+ minimapToggle($('map-card'),$('map-toggle'),refreshMap);
  editorialVisibility=createEditorialVisibility({onChange:resize});
  $('brand-home').onclick=e=>{e.preventDefault();focus('atlas');};$('nav-explore').onclick=()=>{closeDialog();focus('atlas');};$('nav-about').onclick=aboutDialog;$('nav-territory').onclick=territoryDialog;$('nav-catalog').onclick=openCatalog;$('open-catalog').onclick=openCatalog;$('catalog-close').onclick=closeCatalog;$('catalog-search').oninput=renderCatalog;
  document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(el=>{el.classList.toggle('active',el===b);el.setAttribute('aria-pressed',String(el===b));});renderCatalog();});
@@ -1082,7 +1120,7 @@ function setupUI(){
  $('map-open').onclick=historicDialog;$('minimap').onclick=historicDialog;$('fallback-map').onclick=historicDialog;$('fallback-dismiss').onclick=continueAtlasPlan;
  $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{toast('La pantalla completa no está disponible en este navegador.');}};
  $('zoom-in').onclick=()=>zoom(.8);$('zoom-out').onclick=()=>zoom(1.25);$('north-button').onclick=()=>{if(!controls)return;animation=null;const d=camera.position.distanceTo(controls.target),p=controls.getPolarAngle();camera.position.copy(controls.target).add(new THREE.Vector3(0,Math.cos(p)*d,-Math.sin(p)*d));controls.update();toast('Vista orientada al norte');};
- document.querySelectorAll('[data-light]').forEach(b=>b.onclick=()=>setLight(b.dataset.light,true));$('rotate-button').onclick=()=>{if(!controls)return;framedSector=null;animation=null;controls.autoRotate=!controls.autoRotate;$('rotate-button').setAttribute('aria-pressed',String(controls.autoRotate));};
+ document.querySelectorAll('[data-light]').forEach(b=>b.onclick=()=>setLight(b.dataset.light,true));$('rotate-button').onclick=()=>{if(!controls)return;animation=null;controls.autoRotate=!controls.autoRotate;$('rotate-button').setAttribute('aria-pressed',String(controls.autoRotate));};
  $('layers-button').onclick=()=>{const open=$('layers-panel').hidden;$('layers-panel').hidden=!open;$('layers-button').setAttribute('aria-expanded',String(open));};$('layers-close').onclick=()=>{$('layers-panel').hidden=true;$('layers-button').setAttribute('aria-expanded','false');};
  document.querySelectorAll('[data-layer]').forEach(el=>el.onchange=()=>{if(el.dataset.layer==='labels')showLabels=el.checked;excavation?.syncVisibility();applyRegionVisibility();});
  for(const id of ['terrain-art','terrain-photo'])$(id).onclick=()=>{const mode=id==='terrain-photo'?'photo':'art';if(terrain){if(excavation)excavation.updateContext(()=>terrain.setMode(mode));else terrain.setMode(mode);}portTerrain?.setMode(mode);coastTerrain?.setMode(mode);coastEnvironment?.invalidate();for(const land of Object.values(landscapes)){land.terrain?.setMode(mode);land.environment?.invalidate();}$('terrain-art').classList.toggle('active',id==='terrain-art');$('terrain-photo').classList.toggle('active',id==='terrain-photo');};
@@ -1090,11 +1128,9 @@ function setupUI(){
  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeDialog);$('info-dialog').onclick=e=>{if(e.target===$('info-dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog();}};
  window.addEventListener('resize',()=>{
   resize();
-  // Refit an authored shot after rotating a phone, preserving a free orbit.
-  if(framedSector&&framedSector===sectorView)fly('overview',{instant:true});
  });
- window.addEventListener('hashchange',()=>{const request=selectionFromHash();if(request.sector){focus('overview',{sector:request.sector,instant:true});return;}if(request.region){changeRegion(request.region);return;}if(sectorView||request.name!==selected||request.stopId!==(guidedVisit()?.stopId||null))focus(request.name,{castleFocus:request.stopId,theatreFocus:request.stopId,santaMariaFocus:request.stopId,plazaMayorFocus:request.stopId,juderiaFocus:request.stopId,calvarioFocus:request.stopId,visitFocus:request.stopId});});
- document.addEventListener('keydown',e=>{if(e.defaultPrevented||sectorUI?.open||$('info-dialog').open)return;if(e.key==='Escape'){closeCatalog();$('layers-panel').hidden=true;$('layers-button').setAttribute('aria-expanded','false');if(tourStep>=0){stopTour();focus('overview');}return;}if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)||e.target.isContentEditable)return;if(e.key==='+'||e.key==='=')zoom(.85);if(e.key==='-')zoom(1.18);if(e.key==='Home')focus('atlas');if(e.key==='Escape'){closeCatalog();$('layers-panel').hidden=true;$('layers-button').setAttribute('aria-expanded','false');if(tourStep>=0){stopTour();focus('overview');}}});
+ window.addEventListener('hashchange',()=>{const request=selectionFromHash();if(request.region){changeRegion(request.region);return;}if(request.name!==selected||request.stopId!==(guidedVisit()?.stopId||null))focus(request.name,{castleFocus:request.stopId,theatreFocus:request.stopId,santaMariaFocus:request.stopId,plazaMayorFocus:request.stopId,juderiaFocus:request.stopId,calvarioFocus:request.stopId,visitFocus:request.stopId});});
+ document.addEventListener('keydown',e=>{if(e.defaultPrevented||$('info-dialog').open)return;if(e.key==='Escape'){closeCatalog();$('layers-panel').hidden=true;$('layers-button').setAttribute('aria-expanded','false');if(tourStep>=0){stopTour();focus('overview');}return;}if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)||e.target.isContentEditable)return;if(e.key==='+'||e.key==='=')zoom(.85);if(e.key==='-')zoom(1.18);if(e.key==='Home')focus('atlas');if(e.key==='Escape'){closeCatalog();$('layers-panel').hidden=true;$('layers-button').setAttribute('aria-expanded','false');if(tourStep>=0){stopTour();focus('overview');}}});
  buildPlaceUI();
 }
 const marker=new THREE.Vector3();
@@ -1130,8 +1166,8 @@ function updateMarkers(){const occupied=[];
   const candidates=v.data.stops.map(stop=>({stop,focus:visit?.focuses?.[stop.id]})).filter(p=>p.focus).sort((a,b)=>a.focus.target.distanceTo(camera.position)-b.focus.target.distanceTo(camera.position));
   let shown=0;for(const {stop,focus:part}of candidates){const el=$(v.id+'-marker-'+stop.id);if(!el)continue;marker.copy(part.markerTarget||part.target);marker.y+=part.interiorView?.25:4;marker.project(camera);const x=(marker.x*.5+.5)*innerWidth,y=(-marker.y*.5+.5)*innerHeight,width=44;
    const inStation=selected==='calvario'&&v.stopId?.startsWith('calvario-estacion-');
-   const insideGallery=(selected==='castle'||selected==='ayuntamiento')&&v.model?.focuses?.[v.stopId]?.interiorView;
-   const includeMarker=!insideGallery&&(!['castle','ayuntamiento'].includes(selected)||!part.interiorView)&&(selected!=='calvario'||(!inStation&&stop.regionId!=='estaciones'));
+   const insideGallery=(selected==='castle'||selected==='ayuntamiento'||selected==='santa-maria')&&v.model?.focuses?.[v.stopId]?.interiorView;
+   const includeMarker=!insideGallery&&(!['castle','ayuntamiento','santa-maria'].includes(selected)||!part.interiorView)&&(selected!=='calvario'||(!inStation&&stop.regionId!=='estaciones'));
    let show=includeMarker&&visible&&shown<pinLimit&&stop.id!==v.stopId&&stop.id!==v.data.stops[0]?.id&&marker.z>-1&&marker.z<1&&x>frame.left+width/2&&x<frame.right-width/2&&y>frame.top+20&&y<frame.bottom-20;
    if(occupied.some(r=>Math.abs(r.x-x)<(r.w+width)/2+10&&Math.abs(r.y-y)<44))show=false;
    if(!v.stopId&&selected==='santa-maria'&&renderer.atlasProfile.mobile&&
@@ -1190,9 +1226,12 @@ function releaseTransfer(transfer,drawing){
 }
 
 function disposeRegion(region,successor){
+ if(blenderDetail&&region===regionOf(byId[blenderDetail.state.id])){
+  blenderDetail.dispose();blenderDetail=null;
+ }
  roomLights.delete(region);
  if(activeAvenues===regionalCity(region)?.avenues)activeAvenues=null;
- if(phoneDetail)renderer.renderLists.dispose();
+ if(stagedVisits)renderer.renderLists.dispose();
  regionalCity(region)?.avenues?.dispose();
  regionalCity(region)?.backdrop?.dispose();
  registeredScenes.dispose(region);
@@ -1217,7 +1256,7 @@ function disposeRegion(region,successor){
   textures.delete(surface.photo);textures.delete(surface.natural);
  }
  for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();
- if(phoneDetail&&surface&&!successor?.photography){
+ if(stagedVisits&&surface&&!successor?.photography){
   for(const tex of new Set([surface.photo,surface.natural])){
    const image=tex?.image;if(image instanceof HTMLCanvasElement){image.width=0;image.height=0;}
   }
@@ -1233,12 +1272,12 @@ function trimRegionCache(keep=activeRegion,reserve=0){
 // changing stops or entering the other half of a shared site uses that scene.
 function hasVisit(region,place){
  if(!regionsBuilt.has(region))return false;
- if(!phoneDetail||place==='overview')return true;
+ if(!stagedVisits||place==='overview')return true;
  const group=builtPlace.get(region);
  return group?.has(place==='forum'?'castle':place)??false;
 }
 function drawingIds(region,place){
- if(!phoneDetail)return null;
+ if(!stagedVisits)return null;
  const ids=place!=='overview'?phoneDetailPlaces(place):
    region==='sagunto'?new Set(['theatre']):region==='coast'?new Set(['grau-vell']):phoneDetailPlaces(place);
  if(region==='sagunto')for(const id of northVisits.keys())ids.add(id);
@@ -1263,7 +1302,7 @@ function releaseDrawing(drawing){
 const preparationKey='saguntum-visit-preparation-v1';
 let interrupted=false;
 try{interrupted=sessionStorage.getItem(preparationKey)==='pending';}catch{}
-const allowPrediction=phoneDetail&&!interrupted&&!atlasSafeMode()&&
+const allowPrediction=stagedVisits&&!interrupted&&!atlasSafeMode()&&
  new URL(location.href).searchParams.get('preparar')!=='0';
 function markPreparation(active){
  try{
@@ -1299,6 +1338,9 @@ function scheduleVisit(hint){
  const from=tourStep>=0?tourStep+1:order.indexOf(selected)+1;
  const learned=tourStep<0?choices.choose(selected,id=>regionOf(byId[id])===activeRegion&&
     !hasVisit(activeRegion,id)&&id!=='castle'):null;
+ // Warming files is cheap. Building a whole second district without a
+ // destination blocked the first seconds of camera movement on the cover.
+ if(!hint&&!learned&&tourStep<0)return;
  const target=hint??learned??nextOutsideGroup(order,from,id=>regionOf(byId[id])!==activeRegion||hasVisit(activeRegion,id));
  // The full castle is exceptionally large. Keep its file cache warm but
  // never overlap its scene with another model in a mobile browser.
@@ -1306,7 +1348,7 @@ function scheduleVisit(hint){
   preparation.cancel();return;
  }
  if(!byId[target]||regionOf(byId[target])!==activeRegion||hasVisit(activeRegion,target))return;
- preparation.schedule(target,hint?140:900);
+ preparation.schedule(target,hint?400:900);
 }
 
 if(interrupted)window.addEventListener('pagehide',()=>markPreparation(false),{once:true});
@@ -1334,10 +1376,10 @@ if(allowPrediction){
 
 async function ensureRegion(region,place,freeView=false){
  if(hasVisit(region,place)){regionUsed.set(region,performance.now());trimRegionCache(region);return;}
- const key=phoneDetail?region+'/'+place:region;
+ const key=stagedVisits?region+'/'+place:region;
  if(regionLoads.has(key))return regionLoads.get(key);
  const task=buildQueue.then(async()=>{
-  const needed=()=>region===activeRegion&&(!phoneDetail||place===selected||(freeView&&selected==='overview'&&!sectorView));
+  const needed=()=>region===activeRegion&&(!stagedVisits||place===selected||(freeView&&selected==='overview'));
   if(!needed())return;
   if(hasVisit(region,place))return;
   const ids=drawingIds(region,place);
@@ -1346,10 +1388,10 @@ async function ensureRegion(region,place,freeView=false){
   // Keep the existing city interactive until the next site's documents are ready.
   const context=staged?null:await loadRegionContexts(region,loadAtlasFiles,ids&&phoneContextNames(ids));
   if(!staged&&!needed())return;
-  if(phoneDetail)armAtlasVisit(place);
+  if(stagedVisits)armAtlasVisit(place);
   let transfer;
   if(regionsBuilt.has(region)){
-   if(phoneDetail&&!staged&&!isLandscape(region))
+   if(stagedVisits&&!staged&&!isLandscape(region))
     transfer={...districtResources(region),retained:new Set()};
    disposeRegion(region,staged||transfer);
    if(!staged){
@@ -1360,7 +1402,7 @@ async function ensureRegion(region,place,freeView=false){
   }
   trimRegionCache(region,1);
   $('loading-status').textContent='Preparando la visita…';
-  const manual=!staged&&phoneDetail&&!isLandscape(region)&&$('loading').classList.contains('loaded')
+  const manual=!staged&&stagedVisits&&!isLandscape(region)&&$('loading').classList.contains('loaded')
    ?manualDrawing(needed):null;
   try{await buildRegion(region,ids,place,context,staged,transfer,manual);}
   catch(error){if(!manual||error!==manual.discarded)throw error;}
@@ -1372,7 +1414,7 @@ async function ensureRegion(region,place,freeView=false){
 // Start the independent local maps while the monument models are being
 // built. Their data still meet in the same order at the ground/streets step.
 function prepareSaguntoMap(place,focus){
- const extend=!phoneDetail||northVisits.has(place);
+ const extend=!compactScene||northVisits.has(place);
  const limit=Math.min(renderer.capabilities.maxTextureSize,renderer.atlasProfile?.textureSize??4096);
  const north=northAtlasTerrain(elevation,rawHeight);
  const extension=north.then(async extended=>{
@@ -1428,15 +1470,15 @@ async function drawRegion(region,ids,place,context,job,shared=job?districtResour
    place==='forum'?'castle':place;
  const locationOnMap=mapSites.find(site=>site.id===focusPlace)?.coordinate;
  const focus=ids&&locationOnMap?project(...locationOnMap):null;
- const terrainOptions={atlasFocus:focus,atlasPhone:phoneDetail,capabilities:renderer.capabilities,atlasProfile:renderer.atlasProfile};
+ const terrainOptions={atlasFocus:focus,atlasPhone:compactScene,capabilities:renderer.capabilities,atlasProfile:renderer.atlasProfile};
  const selectedRecords=records=>ids?Object.fromEntries(Object.entries(records).filter(([id])=>include(id))):records;
  const buildingsReady=region==='sagunto'?null:import('./atlas-regional-buildings.js')
    .then(({loadRegionalBuildings})=>loadRegionalBuildings(region,{compact:deviceProfile().mobile,safe:atlasSafeMode(),
-     reuse:phoneDetail&&!isLandscape(region),previous:shared.blocks}))
+     reuse:stagedVisits&&!isLandscape(region),previous:shared.blocks}))
    .catch(error=>{console.warn('Arquitectura regional · se mantiene la cartografía',error);return null;});
  const quay=async(heritage,heightAt,meshHeightAt)=>{
    const {harbour,dockParts}=await import('./puerto-darsena.js');
-   const model=harbour({projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt,meshHeightAt,compact:phoneDetail});
+   const model=harbour({projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt,meshHeightAt,compact:compactScene});
    for(const id of dockParts)heritage.excludedIds.add(id);
    return model;
  };
@@ -1488,7 +1530,7 @@ async function drawRegion(region,ids,place,context,job,shared=job?districtResour
   'forum-plaza-context':forumPlazaContextData=null
  }=context;
  const castleFinishes=include('castle')&&!atlasSafeMode()?prepareCastleFinishes():null;
- const mapReady=prepareSaguntoMap(place,focus);
+ const mapReady=prepareSaguntoMap(place,compactScene?focus:null);
  if(include('glorieta'))import('./glorieta.js').catch(()=>{});
  await step('Modelando el patrimonio del casco histórico…');
  if(job)await cooperate();
@@ -1576,7 +1618,7 @@ async function drawRegion(region,ids,place,context,job,shared=job?districtResour
  if(stationContext.group.children.length){applySaguntoRoofPhotography(stationContext.group,terrain.photo,extended.data.bounds);addToRegion(stationContext.group);}
  await step('Preparando las calles de Sagunto…');const [facades,features]=await mapReady.facades;
  const relief=facades&&features?.saguntoRelief(deviceProfile().mobile);
- city=await regionCity({data:urbanData,streetMasks:streets?.streetMasks,saguntoFabric:facades,saguntoRelief:relief,project,heightAt:urban.groundHeight,urban:localDrawing(urban,sacred.group,civic.group,archaeology.group),terrainHeightAt:terrain.meshHeightAt,castlePhoneSlope:phoneDetail&&focusPlace==='castle',inBounds:saguntoInside,excludeBuildingIds,exclusions:[...sacred.exclusions,...civic.exclusions,...archaeology.exclusions,...(glorietaSite?.exclusions||streets?.gardens||[])],vegetationExclusions:[...saguntoBridges.vegetationExclusions,...(archaeology.vegetationExclusions||[]),...(glorietaSite?.exclusions||streets?.gardens||[]),...(monuments.theatre?.userData.vegetationExclusions||[]),...(monuments.castle?.userData.vegetationExclusions||[])]});
+ city=await regionCity({data:urbanData,streetMasks:streets?.streetMasks,saguntoFabric:facades,saguntoRelief:relief,project,heightAt:urban.groundHeight,urban:localDrawing(urban,sacred.group,civic.group,archaeology.group),terrainHeightAt:terrain.meshHeightAt,castlePhoneSlope:compactScene&&focusPlace==='castle',inBounds:saguntoInside,excludeBuildingIds,exclusions:[...sacred.exclusions,...civic.exclusions,...archaeology.exclusions,...(glorietaSite?.exclusions||streets?.gardens||[])],vegetationExclusions:[...saguntoBridges.vegetationExclusions,...(archaeology.vegetationExclusions||[]),...(glorietaSite?.exclusions||streets?.gardens||[]),...(monuments.theatre?.userData.vegetationExclusions||[]),...(monuments.castle?.userData.vegetationExclusions||[])]});
  if(relief)ground={features,adapter:relief};
  if(job)await cooperate();
  if(streets?.circus)streets.paving.plant(city.vegetation,streets.circus.trees,project,terrain.meshHeightAt);
@@ -1589,9 +1631,9 @@ async function drawRegion(region,ids,place,context,job,shared=job?districtResour
  if(job)await cooperate();
  const palos=createDoctorPalosEnvelopes({T:THREE,projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt:terrain.meshHeightAt,inside:saguntoInside});
  if(palos.children.length)city.buildings.add(palos);
- const northOptions={projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt:terrain.meshHeightAt,compact:phoneDetail};
+ const northOptions={projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt:terrain.meshHeightAt,compact:compactScene};
  city.buildings.add(createMarigil(northOptions),createInfantSchool(northOptions),createAgermanats(northOptions));
- city.buildings.add(createSantMiquel({projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt:terrain.meshHeightAt,compact:phoneDetail}));
+ city.buildings.add(createSantMiquel({projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt:terrain.meshHeightAt,compact:compactScene}));
  const cuts=Object.values(archaeology.sites).flatMap(s=>s.currentMasks||[s.currentMask]).filter(mask=>mask&&mask.permanent!==false);
  if(streets){
   cuts.push(...streets.excavations.cuts);
@@ -1615,7 +1657,8 @@ async function drawRegion(region,ids,place,context,job,shared=job?districtResour
   'barrio-context':barrioContextData=null,
   'sanatorio-context':sanatorioContextData=null
  }=context;
- const edgeReady=Promise.all([import('./puerto-mar.js'),import('./puerto-orilla.js'),readAtlasDocument('pantalan-context').catch(error=>{
+ const edgeReady=Promise.all([import('./puerto-mar.js'),import('./puerto-orilla.js'),
+   import('./ciudad-litoral.js').then(async m=>{await m.prepareLonja();return m;}),readAtlasDocument('pantalan-context').catch(error=>{
    console.warn('Acceso al Pantalán con cartografía general',error);return {};
  })]);
  await step('Modelando el patrimonio industrial del Puerto…');
@@ -1626,17 +1669,17 @@ async function drawRegion(region,ids,place,context,job,shared=job?districtResour
  const {createFornas,stadiumParts}=await import('./puerto-fornas.js');
  if(job)await cooperate();
  // The stadium uses the unmodified regional DEM, independent of visit cuts.
- const stadium=createFornas({projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt:portHeight,compact:phoneDetail},shared.stadium);
+ const stadium=createFornas({projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt:portHeight,compact:compactScene},shared.stadium);
  for(const id of stadiumParts)portHeritage.excludedIds.add(id);
  const portExcludedRoads=new Set(['447370841',...(portHeritage.excludedRoadIds||[])].map(String));
- const [{portEdge},{beachSlope},contextData]=await edgeReady;
+ const [{portEdge},{beachSlope},{lonjaGrade,lonjaDetail},contextData]=await edgeReady;
  const waterfront=portEdge({heightAt:portHeight,project,records:coastRecords,geo:portGeo,contextData});
  const portUrbanData={...portGeo,roads:waterfront.roads.filter(r=>!portExcludedRoads.has(String(r.osmId||r.id)))};
  if(job)await cooperate();
  portUrban=createUrbanSurface({data:portUrbanData,project,heightAt:portHeight,patches:portHeritage.patches,exclusions:portHeritage.exclusions,collisionPolygons:Object.values(portHeritage.sites).flatMap(s=>s.collisionPolygons||[])});
  await step('Dibujando la llanura del Puerto…');
- const sandHeight=beachSlope(portUrban.groundHeight,project,atlasToUtm);
- portTerrain=await createTerrain({data:portElevation,heightAt:beachSlope(portUrban.groundHeight,project,atlasToUtm,true),renderer:terrainOptions,cooperate,photography,patches:portHeritage.patches,shape:portShape,meshOptions:portMeshOptions,photoUrl:'./assets/data/port-orthophoto.jpg'});addToRegion(portTerrain.group);portHeritage.bindGround?.(portTerrain.meshHeightAt);
+ const dockHeight=lonjaGrade(portUrban.groundHeight,project,atlasToUtm),sandHeight=beachSlope(dockHeight,project,atlasToUtm);
+ portTerrain=await createTerrain({data:portElevation,heightAt:beachSlope(dockHeight,project,atlasToUtm,true),renderer:terrainOptions,cooperate,photography,patches:portHeritage.patches,shape:portShape,meshOptions:{...portMeshOptions,localDetail:[...(portMeshOptions.localDetail||[]),...lonjaDetail(project)]},photoUrl:'./assets/data/port-orthophoto.jpg'});addToRegion(portTerrain.group);portHeritage.bindGround?.(portTerrain.meshHeightAt);
  if(job)await cooperate();
  portSea=waterfront.attach(portTerrain,portHeritage,mobile(),reduced);
  addToRegion(portSea.group);
@@ -1644,7 +1687,7 @@ async function drawRegion(region,ids,place,context,job,shared=job?districtResour
  const [{beachfront},{shoreIds},docks]=await Promise.all([
    import('./puerto-playa.js'),import('./puerto-playa-data.js'),quay(portHeritage,portHeight,portTerrain.meshHeightAt)]);
  if(job)await cooperate();
- const beach=beachfront({sandHeight,projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt:portHeight,meshHeightAt:portTerrain.meshHeightAt,compact:phoneDetail});
+ const beach=beachfront({sandHeight,projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt:portHeight,meshHeightAt:portTerrain.meshHeightAt,compact:compactScene});
  for(const id of shoreIds)portHeritage.excludedIds.add(id);
  portCity=await regionCity({regionalBuildings:await buildingsReady,data:portUrbanData,project,heightAt:portUrban.groundHeight,urban:portUrban,terrainHeightAt:portTerrain.meshHeightAt,inBounds:(x,z,m=0)=>inPortBounds(x,z,m)&&!waterfront.mask.isWater(x,z),excludeBuildingIds:portHeritage.excludedIds,exclusions:portHeritage.exclusions,vegetationExclusions:portHeritage.vegetationExclusions,detailBounds:portMeshOptions.core,treeLimit:720});addToRegion(portCity.group);
 
@@ -1701,7 +1744,7 @@ async function drawRegion(region,ids,place,context,job,shared=job?districtResour
  if(region==='palancia'){
   const {palanciaNeighbours}=await import('./palancia-neighbours.js');
   banks=palanciaNeighbours({project,projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),northVisits,
-    renderer,compact:phoneDetail,heightAt:land.terrain.meshHeightAt});
+    renderer,compact:compactScene,heightAt:land.terrain.meshHeightAt});
   for(const key of banks.parts)land.heritage.excludedIds.add(key);
   land.heritage.sites['rio-palancia'].currentGroup.add(banks.monuments);
  }
@@ -1735,7 +1778,7 @@ async function drawRegion(region,ids,place,context,job,shared=job?districtResour
 }
 
 async function buildRegion(region,ids,place,context,staged,transfer,manual){
- renderer.atlasPhone=phoneDetail;
+ renderer.atlasPhone=compactScene;
  let drawing;
  try{drawing=staged||await drawRegion(region,ids,place,context,manual,transfer);}
  finally{releaseTransfer(transfer,drawing);}
@@ -1805,12 +1848,12 @@ async function buildRegion(region,ids,place,context,staged,transfer,manual){
   const site=mapSites.find(site=>site.id==='castle'),{x,z}=project(...site.coordinate);
   points.castle=new THREE.Vector3(x,terrain.meshHeightAt(x,z)+3,z);
  }
- if(phoneDetail){
+ if(stagedVisits){
   // The cooperative district is packed and partitioned. Only the newly attached
   // registered visits and the exterior layer still need the same treatment.
   packVisitBuffers(staged||manual?[...added.slice(beforeAttach),streets.group]:added);
  }
- if(district&&phoneDetail&&!staged&&!manual)district.buildings.userData.streetBlocks=partitionStreets(district);
+ if(district&&stagedVisits&&!staged&&!manual)district.buildings.userData.streetBlocks=partitionStreets(district);
  builtPlace.set(region,place==='overview'?new Set([focusPlace]):phoneDetailPlaces(place));
  modelBuilds++;
  const surfaceMode=$('terrain-photo').classList.contains('active')?'photo':'art';regionTerrain(region)?.setMode(surfaceMode);
@@ -1834,19 +1877,19 @@ function nativePlaces(){
  return catalog.filter(c=>regionOf(c)===activeRegion&&(guidedVisit(c.id)?.model||sites?.[c.id])).map(c=>c.id);
 }
 function streetPlaces(){
- if(!regionsBuilt.has(activeRegion)||!phoneDetail)return [];
+ if(!regionsBuilt.has(activeRegion)||!stagedVisits)return [];
  const side=activeRegion==='sagunto'?monuments:activeRegion==='puerto'?portHeritage:activeRegion==='coast'?coastHeritage:null;
  return side?.group?.userData.streetModels?.slice()||[];
 }
 function updateStatus(){
- window.atlasStatus={get preparation(){return preparation.status();},programReuse:renderer?.streamPrograms,illumination:nocturne?.stats,lighting:lightMode,beach:regionalCity(activeRegion)?.beach?.stats,horizon:regionalCity(activeRegion)?.backdrop?.stats,harbour:regionalCity(activeRegion)?.harbour?.stats,portWater:portSea?.stats,get avenues(){return activeAvenues?.stats;},get nativePlaces(){return nativePlaces();},get streetPlaces(){return streetPlaces();},sector:sectorView?.id||null,sectorAerial:!!sectorView?.aerial,buildings:regionalCity(activeRegion)?.buildings.userData,saguntoStation:saguntoStation?{...saguntoStation.stats,visible:saguntoStation.group.visible,bridgeSegments:saguntoBridges?.segments.length??0}:null,get stop(){return guidedVisit()?.stopId??landscapeFocus??coastFocus??null;},ready,theme:getTheme(),forumPlaza:{selected:visitStates['forum-plaza'].stopId,readingMode:visitStates['forum-plaza'].readingMode,visit:visitStates['forum-plaza'].guide?.getState(),geometry:forumPlazaVisit()?.stats},grauVell:{selected:visitStates['grau-vell'].stopId,readingMode:visitStates['grau-vell'].readingMode,sectionOpen:visitStates['grau-vell'].sectionOpen,visit:visitStates['grau-vell'].guide?.getState(),geometry:coastHeritage?.sites['grau-vell']?.visit?.stats,context:coastHeritage?.grauContext?.stats},pantalan:Object.fromEntries([...pantalanIds].map(id=>[id,{selected:visitStates[id].stopId,readingMode:visitStates[id].readingMode,mode:coastModes[id],inspection:visitStates[id].sectionOpen,visit:visitStates[id].guide?.getState(),geometry:coastHeritage?.sites[id]?.visit?.stats}])),sanatorio:{selected:visitStates.sanatorio.stopId,readingMode:visitStates.sanatorio.readingMode,sectionOpen:visitStates.sanatorio.sectionOpen,visit:visitStates.sanatorio.guide?.getState(),geometry:sanatorioVisit()?.stats,context:portHeritage?.sanatorioContext?.stats},barrioObrero:{selected:visitStates['barrio-obrero'].stopId,readingMode:visitStates['barrio-obrero'].readingMode,sectionOpen:visitStates['barrio-obrero'].sectionOpen,visit:visitStates['barrio-obrero'].guide?.getState(),geometry:barrioVisit()?.stats,context:portHeritage?.barrioContext?.stats},economato:{selected:visitStates.economato.stopId,readingMode:visitStates.economato.readingMode,sectionOpen:visitStates.economato.sectionOpen,visit:visitStates.economato.guide?.getState(),geometry:economatoVisit()?.stats,context:portHeritage?.economatoContext?.stats},begona:{selected:visitStates.begona.stopId,readingMode:visitStates.begona.readingMode,sectionOpen:visitStates.begona.sectionOpen,visit:visitStates.begona.guide?.getState(),geometry:begonaVisit()?.stats,context:portHeritage?.begonaContext?.stats},casino:{selected:visitStates.casino.stopId,readingMode:visitStates.casino.readingMode,sectionOpen:visitStates.casino.sectionOpen,visit:visitStates.casino.guide?.getState(),geometry:casinoVisit()?.stats,context:portHeritage?.casinoContext?.stats},gerencia:{selected:visitStates.gerencia.stopId,readingMode:visitStates.gerencia.readingMode,sectionOpen:visitStates.gerencia.sectionOpen,visit:visitStates.gerencia.guide?.getState(),geometry:gerenciaVisit()?.stats,context:portHeritage?.gerenciaContext?.stats},museoIndustrial:{selected:visitStates['museo-industrial'].stopId,readingMode:visitStates['museo-industrial'].readingMode,sectionOpen:visitStates['museo-industrial'].sectionOpen,visit:visitStates['museo-industrial'].guide?.getState(),geometry:museoIndustrialVisit()?.stats,context:portHeritage?.museoIndustrialContext?.stats},talleres:{selected:visitStates.talleres.stopId,readingMode:visitStates.talleres.readingMode,sectionOpen:visitStates.talleres.sectionOpen,visit:visitStates.talleres.guide?.getState(),geometry:talleresVisit()?.stats,context:portHeritage?.talleresContext?.stats},horno:{selected:visitStates.horno.stopId,readingMode:visitStates.horno.readingMode,sectionOpen:visitStates.horno.sectionOpen,visit:visitStates.horno.guide?.getState(),geometry:hornoVisit()?.stats,context:portHeritage?.hornoContext?.stats},necropolis:{selected:visitStates.necropolis.stopId,readingMode:visitStates.necropolis.readingMode,mode:excavation?.state.selected==='necropolis'?excavation.state.mode:'current',sector:excavation?.state.selected==='necropolis'?excavation.state.focusId:null,visit:visitStates.necropolis.guide?.getState(),geometry:necropolisVisit()?.stats},circo:{selected:visitStates.circo.stopId,readingMode:visitStates.circo.readingMode,mode:excavation?.state.selected==='circo'?excavation.state.mode:'current',visit:visitStates.circo.guide?.getState(),geometry:circoVisit()?.stats},domus:{selected:visitStates.domus.stopId,readingMode:visitStates.domus.readingMode,mode:excavation?.state.selected==='domus'?excavation.state.mode:'current',visit:visitStates.domus.guide?.getState(),geometry:domusVisit()?.stats},portic:{selected:visitStates.portic.stopId,readingMode:visitStates.portic.readingMode,mode:excavation?.state.selected==='portic'?excavation.state.mode:'current',visit:visitStates.portic.guide?.getState(),geometry:porticVisit()?.stats},museo:{selected:visitStates.museo.stopId,readingMode:visitStates.museo.readingMode,sectionOpen:visitStates.museo.sectionOpen,visit:visitStates.museo.guide?.getState(),geometry:museoVisit()?.stats},salvador:{selected:visitStates.salvador.stopId,readingMode:visitStates.salvador.readingMode,sectionOpen:visitStates.salvador.sectionOpen,visit:visitStates.salvador.guide?.getState(),geometry:salvadorVisit()?.stats},sangre:{selected:visitStates.sangre.stopId,readingMode:visitStates.sangre.readingMode,sectionOpen:visitStates.sangre.sectionOpen,visit:visitStates.sangre.guide?.getState(),geometry:sangreVisit()?.stats},berenguer:{selected:visitStates.berenguer.stopId,readingMode:visitStates.berenguer.readingMode,sectionOpen:visitStates.berenguer.sectionOpen,visit:visitStates.berenguer.guide?.getState(),geometry:berenguerVisit()?.stats},diana:{selected:visitStates.diana.stopId,visit:visitStates.diana.guide?.getState(),mode:excavation?.state.selected==='diana'?excavation.state.mode:'current'},castle:{selected:castleStopId,readingMode:castleReadingMode,visit:castleGuide?.getState(),geometry:castleVisit()?.stats},theatre:{selected:theatreStopId,presentationMode:theatreEra,historicalView:theatreEarlierLayer?.viewId??null,get earlierGroundSource(){return theatreEarlierLayer?.ground.patch.userData.terrainSource??null;},earlierGroundTriangles:theatreEarlierLayer?.ground.counts.near??0,readingMode:theatreReadingMode,sectionOpen:theatreSectionOpen,visit:theatreGuide?.getState(),geometry:theatreVisit()?.stats},santaMaria:{selected:churchStopId,readingMode:churchReadingMode,sectionOpen:churchSectionOpen,visit:churchGuide?.getState(),geometry:churchVisit()?.stats},plazaMayor:{selected:plazaStopId,readingMode:plazaReadingMode,sectionOpen:plazaSectionOpen,visit:plazaGuide?.getState(),geometry:plazaVisit()?.stats},juderia:{selected:juderiaStopId,readingMode:juderiaReadingMode,visit:juderiaGuide?.getState(),geometry:juderiaVisit()?.stats},calvario:{selected:calvarioStopId,readingMode:calvarioReadingMode,visit:calvarioGuide?.getState(),geometry:calvarioVisit()?.stats},mode:renderer?'3d':'2d',renderer:renderer?'Three.js r180':null,places:catalog.length,regions:regionCounts,activeRegion,loadedRegions:[...regionsBuilt],selected,landscapeFocus,coastalModes:{...coastModes},memoryPolicy:{modelBuilds,detail:phoneDetail&&hasVisit(activeRegion,selected)?selected:null,maximumBuiltRegions:deviceProfile().mobile||atlasSafeMode()?1:2},landscapes:Object.fromEntries(Object.entries(landscapes).map(([r,l])=>[r,{loaded:!!l.geo,built:regionsBuilt.has(r),buildings:l.city?.buildings.userData,roads:l.city?.roads.userData,heritage:l.heritage?.stats,water:l.environment?.stats}])),navigation:'Orbit with low observation viewpoints',coast:coastHeritage?{terrain:{samples:coastElevation.width*coastElevation.height,mesh:coastTerrain?.mesh.geometry.userData},buildings:coastCity?.buildings.userData,roads:coastCity?.roads.userData,heritage:coastHeritage.stats,ground:coastUrban?.stats,water:coastEnvironment?.stats}:null};
+ window.atlasStatus={get blender(){return blenderDetail?.state;},get preparation(){return preparation.status();},programReuse:renderer?.streamPrograms,illumination:nocturne?.stats,lighting:lightMode,beach:regionalCity(activeRegion)?.beach?.stats,horizon:regionalCity(activeRegion)?.backdrop?.stats,harbour:regionalCity(activeRegion)?.harbour?.stats,portWater:portSea?.stats,get avenues(){return activeAvenues?.stats;},get nativePlaces(){return nativePlaces();},get streetPlaces(){return streetPlaces();},buildings:regionalCity(activeRegion)?.buildings.userData,saguntoStation:saguntoStation?{...saguntoStation.stats,visible:saguntoStation.group.visible,bridgeSegments:saguntoBridges?.segments.length??0}:null,get stop(){return guidedVisit()?.stopId??landscapeFocus??coastFocus??null;},ready,theme:getTheme(),forumPlaza:{selected:visitStates['forum-plaza'].stopId,readingMode:visitStates['forum-plaza'].readingMode,visit:visitStates['forum-plaza'].guide?.getState(),geometry:forumPlazaVisit()?.stats},grauVell:{selected:visitStates['grau-vell'].stopId,readingMode:visitStates['grau-vell'].readingMode,sectionOpen:visitStates['grau-vell'].sectionOpen,visit:visitStates['grau-vell'].guide?.getState(),geometry:coastHeritage?.sites['grau-vell']?.visit?.stats,context:coastHeritage?.grauContext?.stats},pantalan:Object.fromEntries([...pantalanIds].map(id=>[id,{selected:visitStates[id].stopId,readingMode:visitStates[id].readingMode,mode:coastModes[id],inspection:visitStates[id].sectionOpen,visit:visitStates[id].guide?.getState(),geometry:coastHeritage?.sites[id]?.visit?.stats}])),sanatorio:{selected:visitStates.sanatorio.stopId,readingMode:visitStates.sanatorio.readingMode,sectionOpen:visitStates.sanatorio.sectionOpen,visit:visitStates.sanatorio.guide?.getState(),geometry:sanatorioVisit()?.stats,context:portHeritage?.sanatorioContext?.stats},barrioObrero:{selected:visitStates['barrio-obrero'].stopId,readingMode:visitStates['barrio-obrero'].readingMode,sectionOpen:visitStates['barrio-obrero'].sectionOpen,visit:visitStates['barrio-obrero'].guide?.getState(),geometry:barrioVisit()?.stats,context:portHeritage?.barrioContext?.stats},economato:{selected:visitStates.economato.stopId,readingMode:visitStates.economato.readingMode,sectionOpen:visitStates.economato.sectionOpen,visit:visitStates.economato.guide?.getState(),geometry:economatoVisit()?.stats,context:portHeritage?.economatoContext?.stats},begona:{selected:visitStates.begona.stopId,readingMode:visitStates.begona.readingMode,sectionOpen:visitStates.begona.sectionOpen,visit:visitStates.begona.guide?.getState(),geometry:begonaVisit()?.stats,context:portHeritage?.begonaContext?.stats},casino:{selected:visitStates.casino.stopId,readingMode:visitStates.casino.readingMode,sectionOpen:visitStates.casino.sectionOpen,visit:visitStates.casino.guide?.getState(),geometry:casinoVisit()?.stats,context:portHeritage?.casinoContext?.stats},gerencia:{selected:visitStates.gerencia.stopId,readingMode:visitStates.gerencia.readingMode,sectionOpen:visitStates.gerencia.sectionOpen,visit:visitStates.gerencia.guide?.getState(),geometry:gerenciaVisit()?.stats,context:portHeritage?.gerenciaContext?.stats},museoIndustrial:{selected:visitStates['museo-industrial'].stopId,readingMode:visitStates['museo-industrial'].readingMode,sectionOpen:visitStates['museo-industrial'].sectionOpen,visit:visitStates['museo-industrial'].guide?.getState(),geometry:museoIndustrialVisit()?.stats,context:portHeritage?.museoIndustrialContext?.stats},talleres:{selected:visitStates.talleres.stopId,readingMode:visitStates.talleres.readingMode,sectionOpen:visitStates.talleres.sectionOpen,visit:visitStates.talleres.guide?.getState(),geometry:talleresVisit()?.stats,context:portHeritage?.talleresContext?.stats},horno:{selected:visitStates.horno.stopId,readingMode:visitStates.horno.readingMode,sectionOpen:visitStates.horno.sectionOpen,visit:visitStates.horno.guide?.getState(),geometry:hornoVisit()?.stats,context:portHeritage?.hornoContext?.stats},necropolis:{selected:visitStates.necropolis.stopId,readingMode:visitStates.necropolis.readingMode,mode:excavation?.state.selected==='necropolis'?excavation.state.mode:'current',sector:excavation?.state.selected==='necropolis'?excavation.state.focusId:null,visit:visitStates.necropolis.guide?.getState(),geometry:necropolisVisit()?.stats},circo:{selected:visitStates.circo.stopId,readingMode:visitStates.circo.readingMode,mode:excavation?.state.selected==='circo'?excavation.state.mode:'current',visit:visitStates.circo.guide?.getState(),geometry:circoVisit()?.stats},domus:{selected:visitStates.domus.stopId,readingMode:visitStates.domus.readingMode,mode:excavation?.state.selected==='domus'?excavation.state.mode:'current',visit:visitStates.domus.guide?.getState(),geometry:domusVisit()?.stats},portic:{selected:visitStates.portic.stopId,readingMode:visitStates.portic.readingMode,mode:excavation?.state.selected==='portic'?excavation.state.mode:'current',visit:visitStates.portic.guide?.getState(),geometry:porticVisit()?.stats},museo:{selected:visitStates.museo.stopId,readingMode:visitStates.museo.readingMode,sectionOpen:visitStates.museo.sectionOpen,visit:visitStates.museo.guide?.getState(),geometry:museoVisit()?.stats},salvador:{selected:visitStates.salvador.stopId,readingMode:visitStates.salvador.readingMode,sectionOpen:visitStates.salvador.sectionOpen,visit:visitStates.salvador.guide?.getState(),geometry:salvadorVisit()?.stats},sangre:{selected:visitStates.sangre.stopId,readingMode:visitStates.sangre.readingMode,sectionOpen:visitStates.sangre.sectionOpen,visit:visitStates.sangre.guide?.getState(),geometry:sangreVisit()?.stats},berenguer:{selected:visitStates.berenguer.stopId,readingMode:visitStates.berenguer.readingMode,sectionOpen:visitStates.berenguer.sectionOpen,visit:visitStates.berenguer.guide?.getState(),geometry:berenguerVisit()?.stats},diana:{selected:visitStates.diana.stopId,visit:visitStates.diana.guide?.getState(),mode:excavation?.state.selected==='diana'?excavation.state.mode:'current'},castle:{selected:castleStopId,readingMode:castleReadingMode,visit:castleGuide?.getState(),geometry:castleVisit()?.stats},theatre:{selected:theatreStopId,presentationMode:theatreEra,historicalView:theatreEarlierLayer?.viewId??null,get earlierGroundSource(){return theatreEarlierLayer?.ground.patch.userData.terrainSource??null;},earlierGroundTriangles:theatreEarlierLayer?.ground.counts.near??0,readingMode:theatreReadingMode,sectionOpen:theatreSectionOpen,visit:theatreGuide?.getState(),geometry:theatreVisit()?.stats},santaMaria:{selected:churchStopId,readingMode:churchReadingMode,sectionOpen:churchSectionOpen,visit:churchGuide?.getState(),geometry:churchVisit()?.stats},plazaMayor:{selected:plazaStopId,readingMode:plazaReadingMode,sectionOpen:plazaSectionOpen,visit:plazaGuide?.getState(),geometry:plazaVisit()?.stats},juderia:{selected:juderiaStopId,readingMode:juderiaReadingMode,visit:juderiaGuide?.getState(),geometry:juderiaVisit()?.stats},calvario:{selected:calvarioStopId,readingMode:calvarioReadingMode,visit:calvarioGuide?.getState(),geometry:calvarioVisit()?.stats},mode:renderer?'3d':'2d',renderer:renderer?'Three.js r180':null,places:catalog.length,regions:regionCounts,activeRegion,loadedRegions:[...regionsBuilt],selected,landscapeFocus,coastalModes:{...coastModes},memoryPolicy:{modelBuilds,detail:stagedVisits&&hasVisit(activeRegion,selected)?selected:null,maximumBuiltRegions:deviceProfile().mobile||atlasSafeMode()?1:2},landscapes:Object.fromEntries(Object.entries(landscapes).map(([r,l])=>[r,{loaded:!!l.geo,built:regionsBuilt.has(r),buildings:l.city?.buildings.userData,roads:l.city?.roads.userData,heritage:l.heritage?.stats,water:l.environment?.stats}])),navigation:'Orbit with low observation viewpoints',coast:coastHeritage?{terrain:{samples:coastElevation.width*coastElevation.height,mesh:coastTerrain?.mesh.geometry.userData},buildings:coastCity?.buildings.userData,roads:coastCity?.roads.userData,heritage:coastHeritage.stats,ground:coastUrban?.stats,water:coastEnvironment?.stats}:null};
 }
 
 const approaching=proximityVisitor();
 let proximityPending=false,proximityFailed=false,nextMapHint=0;
 function approachExterior(district,now){
  if(!district?.closeSites||proximityFailed||proximityPending||regionLoads.size||selected!=='overview'||
-  sectorView||tourStep>=0||!controls.enabled||!$('visit-progress').hidden||!atlasPanelsClosed()||
+  tourStep>=0||!controls.enabled||!$('visit-progress').hidden||!atlasPanelsClosed()||
   !document.querySelector('[data-layer=monuments]').checked)return;
  const region=activeRegion;
  const range=camera.position.distanceTo(controls.target);
@@ -1871,11 +1914,11 @@ function approachExterior(district,now){
 async function init(){
  if(!wantsPlan()&&['','#atlas','#sagunto'].includes(location.hash)){
   ensureRegionData('sagunto').catch(()=>{});
-  primeNorthTerrain(!phoneDetail);
+  primeNorthTerrain(!compactScene);
  }
  setupUI();initTheme({onChange:()=>{refreshMap();redrawDialogMap?.();updateStatus();}});
- const {files,inventories,entries,loaded,square}=await takeOpening(phoneDetail,loadAtlasFiles);
- if(phoneDetail)for(const file of files)if(file.endsWith('-plan'))deferredPlans.add(file);
+ const {files,inventories,entries,loaded,square}=await takeOpening(stagedVisits,loadAtlasFiles);
+ if(stagedVisits)for(const file of files)if(file.endsWith('-plan'))deferredPlans.add(file);
  $('glorieta-water').onclick=e=>{glorietaWater=!glorietaWater;e.currentTarget.setAttribute('aria-pressed',String(glorietaWater));};
  $('glorieta-night').onclick=()=>setLight(glorietaNight?previousLight:'night',true);
  const [glorietaRecord,glorietaHistory,stops,layout,buildings]=square;
@@ -1968,10 +2011,10 @@ async function init(){
   try{const result=openAtlasRenderer();renderer=result.renderer;graphicsDetails={backend:'webgl2',attempt:result.attempt,failures:result.failures};}
   catch(error){renderFailure=String(error.message||error);console.error('WebGL unavailable',error);recoverAtlas3D(renderFailure,{unavailable:true});return;}
  }
- if(!renderer){fallbackCanvas=document.createElement('canvas');fallbackCanvas.className='fallback-scene';enablePlanKeys(fallbackCanvas);fallbackCanvas.setAttribute('aria-label','Mapa de Sagunto, Puerto y paisajes del territorio');$('world').appendChild(fallbackCanvas);document.body.classList.add('map-mode');refreshMap();$('loading').classList.add('loaded');$('fallback').hidden=false;window.atlasStatus={ready:false,mode:'2d',reason:renderFailure||'Plano solicitado',places:catalog.length,regions:regionCounts,activeRegion};fallbackCanvas.onclick=e=>{const map=visitFallback(selected);if(!map)return;const r=fallbackCanvas.getBoundingClientRect(),id=map.hitTarget((e.clientX-r.left)*fallbackCanvas.width/r.width,(e.clientY-r.top)*fallbackCanvas.height/r.height);if(id)selectVisitStop(selected,id);};await focus(request.name,{sector:request.sector,castleFocus:request.stopId,theatreFocus:request.stopId,santaMariaFocus:request.stopId,plazaMayorFocus:request.stopId,juderiaFocus:request.stopId,calvarioFocus:request.stopId,visitFocus:request.stopId});await resumeTour(pendingTour);return;}
+ if(!renderer){fallbackCanvas=document.createElement('canvas');fallbackCanvas.className='fallback-scene';enablePlanKeys(fallbackCanvas);fallbackCanvas.setAttribute('aria-label','Mapa de Sagunto, Puerto y paisajes del territorio');$('world').appendChild(fallbackCanvas);document.body.classList.add('map-mode');refreshMap();$('loading').classList.add('loaded');$('fallback').hidden=false;window.atlasStatus={ready:false,mode:'2d',reason:renderFailure||'Plano solicitado',places:catalog.length,regions:regionCounts,activeRegion};fallbackCanvas.onclick=e=>{const map=visitFallback(selected);if(!map)return;const r=fallbackCanvas.getBoundingClientRect(),id=map.hitTarget((e.clientX-r.left)*fallbackCanvas.width/r.width,(e.clientY-r.top)*fallbackCanvas.height/r.height);if(id)selectVisitStop(selected,id);};await focus(request.name,{castleFocus:request.stopId,theatreFocus:request.stopId,santaMariaFocus:request.stopId,plazaMayorFocus:request.stopId,juderiaFocus:request.stopId,calvarioFocus:request.stopId,visitFocus:request.stopId});await resumeTour(pendingTour);return;}
  // Reuse linked shaders across visits. Three releases buffers, textures and
  // vertex bindings normally. Only a bounded set of idle programs survives.
- renderer.streamPrograms={limit:renderer.atlasProfile.safe?4:phoneDetail?36:48,reused:0};
+ renderer.streamPrograms={limit:renderer.atlasProfile.safe?4:stagedVisits?36:48,reused:0};
  resolution=atlasResolution(renderer);
  $('atlas-resolution').value=resolution.status().mode;
  $('atlas-resolution').onchange=e=>{resolution.setMode(e.target.value);if(e.target.value==='eco')preparation.cancel();else scheduleVisit();};
@@ -1986,7 +2029,7 @@ async function init(){
    }
  });
  nocturne.set(lightMode==='night'?1:0,regionInside(activeRegion));
- camera=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,.12,25000);controls=new OrbitControls(camera,renderer.domElement);Object.assign(controls,{enableDamping:true,dampingFactor:.075,rotateSpeed:.55,zoomSpeed:.75,panSpeed:.6,minDistance:4,maxDistance:6500,minPolarAngle:.1,maxPolarAngle:Math.PI*.485,screenSpacePanning:false,autoRotateSpeed:.35});controls.listenToKeyEvents($('world'));const manualCamera=()=>{framedSector=null;animation=null;controls.autoRotate=false;$('rotate-button').setAttribute('aria-pressed','false');};
+ camera=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,.12,25000);controls=new OrbitControls(camera,renderer.domElement);Object.assign(controls,{enableDamping:true,dampingFactor:.075,rotateSpeed:.55,zoomSpeed:.75,panSpeed:.6,minDistance:4,maxDistance:6500,minPolarAngle:.1,maxPolarAngle:Math.PI*.485,screenSpacePanning:false,autoRotateSpeed:.35});controls.listenToKeyEvents($('world'));const manualCamera=()=>{animation=null;controls.autoRotate=false;$('rotate-button').setAttribute('aria-pressed','false');};
  controls.addEventListener('start',manualCamera);controls.addEventListener('end',setShadowFraming);
  viewLook=atlasLook(camera,controls);
  const canSteer=()=>ready&&controls.enabled&&regionsBuilt.has(activeRegion)&&atlasPanelsClosed();
@@ -2003,15 +2046,16 @@ async function init(){
   move:(x,z,y,dt)=>moveAtlasCamera(camera,controls,viewLook.bounds(activeTravelBounds()),(x,z)=>cameraFloor(x,z)+1.55,x,z,y,dt)
  });
  $('look-pad').hidden=false;
+ enableCleanView();
  ambient=new THREE.HemisphereLight('#c5d2cc','#72654b',1.8);scene.add(ambient);sun=new THREE.DirectionalLight('#ffdfa4',3.8);sun.castShadow=renderer.atlasProfile.shadows;sun.shadow.mapSize.set(renderer.atlasProfile.shadowSize,renderer.atlasProfile.shadowSize);Object.assign(sun.shadow.camera,{left:-1200,right:1200,top:1100,bottom:-1100,near:20,far:4000});sun.shadow.normalBias=.22;sun.shadow.bias=-.00008;sun.shadow.radius=2;scene.add(sun,sun.target);
  const fill=rimLight=new THREE.DirectionalLight(atlasRim.color,atlasRim.intensity);fill.position.fromArray(atlasRim.direction);scene.add(fill);const floor=new THREE.Mesh(new THREE.PlaneGeometry(30000,30000),new THREE.MeshStandardMaterial({color:'#3c5754',roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-35;floor.receiveShadow=true;scene.add(floor);
  applyRegionVisibility();
  renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();recoverAtlas3D('Contexto WebGL perdido');});
- ready=true;resize();await focus(request.name,{sector:request.sector,instant:true,castleFocus:request.stopId,theatreFocus:request.stopId,santaMariaFocus:request.stopId,plazaMayorFocus:request.stopId,juderiaFocus:request.stopId,calvarioFocus:request.stopId,visitFocus:request.stopId});setLight(lightMode);updateStatus();
+ ready=true;resize();await focus(request.name,{instant:true,castleFocus:request.stopId,theatreFocus:request.stopId,santaMariaFocus:request.stopId,plazaMayorFocus:request.stopId,juderiaFocus:request.stopId,calvarioFocus:request.stopId,visitFocus:request.stopId});setLight(lightMode);updateStatus();
  if(!regionsBuilt.has(activeRegion))throw Error('No se pudo construir la escena inicial del Atlas');
  await resumeTour(pendingTour);
  let previous=performance.now(),first=true;
- function frame(now){if(document.hidden){resolution?.reset();requestAnimationFrame(frame);return;}if(phoneDetail&&!first){
+ function frame(now){if(document.hidden){resolution?.reset();requestAnimationFrame(frame);return;}if(stagedVisits&&!first&&(compactScene||preparation.busy)){
    // During preparation a resting camera needs fewer identical GPU submissions.
    // Pointer, keyboard and camera activity restore the normal cadence immediately.
    const interval=preparation.busy&&cameraAtRest()?1000/15:1000/30-1;
@@ -2048,14 +2092,14 @@ async function init(){
   }
   viewLook.applyBank();
   if(activeRegion==='puerto')portSea?.update(delta);if(activeRegion==='coast')coastEnvironment?.update(delta);if(isLandscape(activeRegion))landscapes[activeRegion]?.environment?.update(delta);updateMarkers();if(renderer.getContext().isContextLost()){recoverAtlas3D('Contexto WebGL perdido');return;}resolution.tick(now,camera);
-  if(phoneDetail)approachExterior(district,now);
+  if(stagedVisits)approachExterior(district,now);
   if(isLandscape(activeRegion)){
    const {position:p}=camera;
    landscapes[activeRegion]?.density?.(Math.max(0,p.y),renderer.atlasProfile.mobile?1:2,p.x,p.z);
   }
   roomLights.get(activeRegion)?.update(camera);
   if(first)queueVisiblePrograms(renderer,scene,camera);
-  renderer.render(scene,camera);if(!phoneDetail||hasVisit(activeRegion,selected))markRendered(renderer);if(window.atlasStatus)window.atlasStatus.graphics={...graphicsDetails,...resolution.status(),textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries,triangleCount:renderer.info.render.triangles,orthoWarning:regionTerrain(activeRegion)?.group.userData.textureWarning||null};
+  renderer.render(scene,camera);if(!stagedVisits||hasVisit(activeRegion,selected))markRendered(renderer);if(window.atlasStatus)window.atlasStatus.graphics={...graphicsDetails,...resolution.status(),textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries,triangleCount:renderer.info.render.triangles,orthoWarning:regionTerrain(activeRegion)?.group.userData.textureWarning||null};
   if(first){
    first=false;renderer.shadowMap.autoUpdate=false;$('loading').classList.add('loaded');
    setupAtlasStorage();

@@ -1,3 +1,4 @@
+import {readDocument} from '../site-pack/read.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -9,8 +10,8 @@ const {utmToAtlas}=await import('../../dist/js/sagunto-urban-extension.js');
 import {isSector21MeasuredContact} from '../../dist/js/sagunto-sector21-mask-contacts.js';
 const atlas=(lon,lat)=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
 const atlasUtm=(x,z)=>atlas(...utmToAtlas(x,z));
-const tile=key=>JSON.parse(readFileSync(new URL('../../dist/assets/territory/b/'+key+'.json',import.meta.url))).buildings;
-const atlasParts=JSON.parse(readFileSync(new URL('../../dist/assets/data/cartography.json',import.meta.url))).buildings;
+const tile=key=>readDocument(new URL('../../dist/assets/territory/b/'+key+'.json',import.meta.url)).buildings;
+const atlasParts=readDocument(new URL('../../dist/assets/data/cartography.json',import.meta.url)).buildings;
 const poly=id=>atlasParts.find(b=>b.id===id).coordinates.slice(0,-1).map(ll=>atlas(...ll));
 const mask='cat-3459228YJ3935G_part4-0',adjacent='cat-3459227YJ3935G_part1-0';
 const hm=(o,fp)=>o.peak-Math.abs((fp[0]-o.x)*o.nx+(fp[1]-o.z)*o.nz-o.d)*o.slope;

@@ -1,0 +1,390 @@
+{
+  "source": "Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es",
+  "crs": "ETRS89 / UTM 30N (EPSG:25830), alturas ortométricas",
+  "tiles": [
+    {
+      "tile": "733-4396",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12598736",
+      "name": "PNOA_2023_VAL_733-4396_H30_NPC02.laz",
+      "bytes": 31547357,
+      "points": 5224035,
+      "sha256": "a2f6da231061c87cf75d72733bc09d25af17e660873ccdc05ad794a8e480e1cc"
+    },
+    {
+      "tile": "738-4394",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12588562",
+      "name": "PNOA_2023_VAL_738-4394_H30_NPC02.laz",
+      "bytes": 38885107,
+      "points": 6842822,
+      "sha256": "6fe156ead0bc841e22c590ec2879cf940c64ab09a6720a410f36109f417758f2"
+    },
+    {
+      "tile": "737-4394",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12586380",
+      "name": "PNOA_2023_VAL_737-4394_H30_NPC02.laz",
+      "bytes": 35099286,
+      "points": 6440149,
+      "sha256": "f6e02e674d74c41a8d65be1ac201bfe3659e98170f7154d0738f7ff2d5f80c59"
+    },
+    {
+      "tile": "737-4395",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12598628",
+      "name": "PNOA_2023_VAL_737-4395_H30_NPC02.laz",
+      "bytes": 37071085,
+      "points": 6421684,
+      "sha256": "f5338f06fe67a19c42fa3696aee0c8a43a657cdb6740f0be98b890415cfdf0f9"
+    },
+    {
+      "tile": "733-4397",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12581062",
+      "name": "PNOA_2023_VAL_733-4397_H30_NPC02.laz",
+      "bytes": 44315977,
+      "points": 8083028,
+      "sha256": "58d6f566dd6d746a9898b979e1120f79f2d6accdd40365ebee2c1cc939011faf"
+    },
+    {
+      "tile": "732-4396",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12582244",
+      "name": "PNOA_2023_VAL_732-4396_H30_NPC02.laz",
+      "bytes": 30564948,
+      "points": 5285582,
+      "sha256": "12462c5c3bcb31359f10a0a767f1a20d2ee017a9cee318575859c0a73f29b60a"
+    },
+    {
+      "tile": "734-4396",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12600705",
+      "name": "PNOA_2023_VAL_734-4396_H30_NPC02.laz",
+      "bytes": 25599953,
+      "points": 4906298,
+      "sha256": "a071da121318503494befbb98ebe6b7aac059813b1b83e2a255ce91d2f2d91ee"
+    },
+    {
+      "tile": "732-4397",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12584986",
+      "name": "PNOA_2023_VAL_732-4397_H30_NPC02.laz",
+      "bytes": 44413394,
+      "points": 8071204,
+      "sha256": "782f9d51b3f1ed30b24bfbd9663befcad245864b796738ae08216ddaf8e94b83"
+    },
+    {
+      "tile": "734-4397",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12580282",
+      "name": "PNOA_2023_VAL_734-4397_H30_NPC02.laz",
+      "bytes": 42485212,
+      "points": 7952292,
+      "sha256": "79123c826cd42d4a4b0edbe521a31a8637c042cd177fea87da40ef03312a8fc4"
+    },
+    {
+      "tile": "738-4395",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12582472",
+      "name": "PNOA_2023_VAL_738-4395_H30_NPC02.laz",
+      "bytes": 33968777,
+      "points": 6087897,
+      "sha256": "bcfcaee036e286320123d10e40c7506052b35ee533c00da7298648ae5c7dd2fc"
+    },
+    {
+      "tile": "739-4395",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12581357",
+      "name": "PNOA_2023_VAL_739-4395_H30_NPC02.laz",
+      "bytes": 26882056,
+      "points": 5071003,
+      "sha256": "983c0d77ea970d91f137cf0321c1568f159a0aaad405efc70bd1c19d4cf5eb42"
+    },
+    {
+      "tile": "739-4394",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12600098",
+      "name": "PNOA_2023_VAL_739-4394_H30_NPC02.laz",
+      "bytes": 16013420,
+      "points": 3309533,
+      "sha256": "e54d3642b5b31a6ce3eac23f01aa2805219d58f399f9c8bf3e9f4fa1ab472b34"
+    },
+    {
+      "tile": "739-4393",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12587825",
+      "name": "PNOA_2023_VAL_739-4393_H30_NPC02.laz",
+      "bytes": 12165052,
+      "points": 2889573,
+      "sha256": "d5a9fee6f4006964456a744a9d62a6a77485d5bcef1b469d37c037b07f5fb33d"
+    },
+    {
+      "tile": "736-4391",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12598487",
+      "name": "PNOA_2023_VAL_736-4391_H30_NPC02.laz",
+      "bytes": 25487919,
+      "points": 4358457,
+      "sha256": "c89153f44151738aa58a0d6e2f47825633c4e75aeb622de0076e9ed8ea2e0230"
+    },
+    {
+      "tile": "737-4392",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12589051",
+      "name": "PNOA_2023_VAL_737-4392_H30_NPC02.laz",
+      "bytes": 31686014,
+      "points": 6435735,
+      "sha256": "0f5643045d94f4b6c0241887bf0ffeff1f7ce2ffe3bae5d2ba847899b4486fb2"
+    },
+    {
+      "tile": "734-4390",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12579588",
+      "name": "PNOA_2023_VAL_734-4390_H30_NPC02.laz",
+      "bytes": 26299974,
+      "points": 4563559,
+      "sha256": "0beff8d875e871c205fd5284013d106fd51cb4fa682441c905bc79658c9944fc"
+    },
+    {
+      "tile": "734-4391",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12591127",
+      "name": "PNOA_2023_VAL_734-4391_H30_NPC02.laz",
+      "bytes": 31462640,
+      "points": 6121404,
+      "sha256": "a8cd107a9d8eda57c1bcaa693e5a7d0abd4e1ce910f7b719212043e07edb02dd"
+    },
+    {
+      "tile": "735-4390",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12591954",
+      "name": "PNOA_2023_VAL_735-4390_H30_NPC02.laz",
+      "bytes": 25531259,
+      "points": 4383710,
+      "sha256": "a75a4d382be190b86eb3baa9bc9cd2e75a924bb72ceee1faf18a49e24c1b56c9"
+    },
+    {
+      "tile": "735-4391",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12587042",
+      "name": "PNOA_2023_VAL_735-4391_H30_NPC02.laz",
+      "bytes": 37806167,
+      "points": 6695079,
+      "sha256": "36c8c51cfeba380c1e0401923e6a3a414f7b8c35200b8c3815fa9bf886060915"
+    },
+    {
+      "tile": "736-4396",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12590513",
+      "name": "PNOA_2023_VAL_736-4396_H30_NPC02.laz",
+      "bytes": 29354541,
+      "points": 5564574,
+      "sha256": "604672c9c2d8df8b49b3585140d4512083be90098fbf7f54b6ab18a88dd8e088"
+    },
+    {
+      "tile": "738-4396",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12594892",
+      "name": "PNOA_2023_VAL_738-4396_H30_NPC02.laz",
+      "bytes": 35530184,
+      "points": 6391447,
+      "sha256": "7633eb2efa412e0c0f9409b01005de24fa90d7159ea4857573b7d5edc57ef517"
+    },
+    {
+      "tile": "740-4399",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12582061",
+      "name": "PNOA_2023_VAL_740-4399_H30_NPC02.laz",
+      "bytes": 20102421,
+      "points": 3884314,
+      "sha256": "ce92da5d4823cf539aade4b866192749f9ea4766fe6c39e87b65f1d01abde612"
+    },
+    {
+      "tile": "740-4400",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12598816",
+      "name": "PNOA_2023_VAL_740-4400_H30_NPC02.laz",
+      "bytes": 31700622,
+      "points": 5851661,
+      "sha256": "0f640b1cd2f0f71a35c5c5ac27549d56a481e9941e9f4e07bdc462f2d3f84882"
+    },
+    {
+      "tile": "740-4401",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12581115",
+      "name": "PNOA_2023_VAL_740-4401_H30_NPC02.laz",
+      "bytes": 27294360,
+      "points": 4976907,
+      "sha256": "7d6b41e9e1587268aa325251e155eab503461ba2c8ee2102beaf94c3f78c0c2b"
+    },
+    {
+      "tile": "741-4402",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12582308",
+      "name": "PNOA_2023_VAL_741-4402_H30_NPC02.laz",
+      "bytes": 18446450,
+      "points": 3548384,
+      "sha256": "b6975920f563160e4e84d6bebfd56719678c124ac440512c2f2acfcb97769f18"
+    },
+    {
+      "tile": "742-4404",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12588032",
+      "name": "PNOA_2023_VAL_742-4404_H30_NPC02.laz",
+      "bytes": 12305536,
+      "points": 2491213,
+      "sha256": "4f45e3f54f851b5a08d6d449eb70ca17d043f7c593fa33d572f1268bedb05466"
+    },
+    {
+      "tile": "739-4398",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12596846",
+      "name": "PNOA_2023_VAL_739-4398_H30_NPC02.laz",
+      "bytes": 36752235,
+      "points": 6609550,
+      "sha256": "ec8d4f0085d0331f26d5f602900e34de5164eb35772f42680366ee8b4fe6ac4d"
+    },
+    {
+      "tile": "739-4399",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12588875",
+      "name": "PNOA_2023_VAL_739-4399_H30_NPC02.laz",
+      "bytes": 37174561,
+      "points": 6840431,
+      "sha256": "5deb168249f37ad3103a13a05a0f061fcc12b24cb6bd03bf3f10cf000762ac14"
+    },
+    {
+      "tile": "739-4397",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12600541",
+      "name": "PNOA_2023_VAL_739-4397_H30_NPC02.laz",
+      "bytes": 46217234,
+      "points": 8536738,
+      "sha256": "7664881b557a8cca0e5ee4b671378f0e800920c8aa571938ebb85363924af455"
+    },
+    {
+      "tile": "740-4398",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12585467",
+      "name": "PNOA_2023_VAL_740-4398_H30_NPC02.laz",
+      "bytes": 19050038,
+      "points": 4101638,
+      "sha256": "233160bbcd0232483ae8b02f9d4b1fd0b432cf219d36ff4380f4f80cbc525633"
+    },
+    {
+      "tile": "739-4396",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12597242",
+      "name": "PNOA_2023_VAL_739-4396_H30_NPC02.laz",
+      "bytes": 37134581,
+      "points": 6594886,
+      "sha256": "5993857b616b4f17680430388e41ca60d085c50a6c2d1d7b3b6ad1dc5a4ffdba"
+    },
+    {
+      "tile": "736-4395",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12593453",
+      "name": "PNOA_2023_VAL_736-4395_H30_NPC02.laz",
+      "bytes": 33486489,
+      "points": 6349465,
+      "sha256": "cec9e550d9c0bad788c5eed4ae0417d5a3228bc4b2b73ff089a3297ae702ad92"
+    },
+    {
+      "tile": "736-4394",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12591569",
+      "name": "PNOA_2023_VAL_736-4394_H30_NPC02.laz",
+      "bytes": 34429413,
+      "points": 6426864,
+      "sha256": "e39ae4b651fe41200ac314aab59be750756f7acec07c92b2785fa15de2d8395e"
+    },
+    {
+      "tile": "735-4395",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12590500",
+      "name": "PNOA_2023_VAL_735-4395_H30_NPC02.laz",
+      "bytes": 32347520,
+      "points": 6357653,
+      "sha256": "f6e2cff6c2595b16666f33854bd340250dd029a8fe815e4f451332e76c5cf4ab"
+    },
+    {
+      "tile": "737-4396",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12592057",
+      "name": "PNOA_2023_VAL_737-4396_H30_NPC02.laz",
+      "bytes": 30383515,
+      "points": 5750304,
+      "sha256": "0d3285e8d985e9e8eea7c5e361b4ef6da2f66ae5ea3c05c11893596dde684f6c"
+    },
+    {
+      "tile": "735-4396",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12584984",
+      "name": "PNOA_2023_VAL_735-4396_H30_NPC02.laz",
+      "bytes": 27325710,
+      "points": 5280950,
+      "sha256": "7b956757bbc66a25373df00686f610524b5a233636665cf20699fde9e9caa8b2"
+    },
+    {
+      "tile": "732-4395",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12596003",
+      "name": "PNOA_2023_VAL_732-4395_H30_NPC02.laz",
+      "bytes": 46033624,
+      "points": 7707462,
+      "sha256": "6ff06d0f80b61d719c84902cd170e722440f8d36b84e5a55bae60f7988d84894"
+    },
+    {
+      "tile": "734-4395",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12581562",
+      "name": "PNOA_2023_VAL_734-4395_H30_NPC02.laz",
+      "bytes": 35986330,
+      "points": 6829790,
+      "sha256": "f0b488ec0039a2355910ee9fe0a5f3f2e03d85f250e616c1eed34573431aac63"
+    },
+    {
+      "tile": "737-4393",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12588440",
+      "name": "PNOA_2023_VAL_737-4393_H30_NPC02.laz",
+      "bytes": 20522532,
+      "points": 4059013,
+      "sha256": "c44496d1b647c41d79ac98c05b780385be93e0460886108ff11fbdfbeaa7b3a7"
+    },
+    {
+      "tile": "731-4395",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12586111",
+      "name": "PNOA_2023_VAL_731-4395_H30_NPC02.laz",
+      "bytes": 49314390,
+      "points": 8138809,
+      "sha256": "5f431a68b26b098af929a7a57ac1a4a5ff41759fb83fc0a48dfd0352d3a4c7ad"
+    },
+    {
+      "tile": "735-4392",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12596767",
+      "name": "PNOA_2023_VAL_735-4392_H30_NPC02.laz",
+      "bytes": 29503984,
+      "points": 6097757,
+      "sha256": "121b09e0805d541d5c180f985ea3f536f881bac810aac329e08c545ea7b733ef"
+    },
+    {
+      "tile": "735-4394",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12582191",
+      "name": "PNOA_2023_VAL_735-4394_H30_NPC02.laz",
+      "bytes": 31736750,
+      "points": 6237280,
+      "sha256": "0eccd24db63f70e60cfe031236fc9ad73f33f8cdb33193de1d2bc206563bce72"
+    },
+    {
+      "tile": "736-4393",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12586271",
+      "name": "PNOA_2023_VAL_736-4393_H30_NPC02.laz",
+      "bytes": 20324233,
+      "points": 3908030,
+      "sha256": "4cff0371db044e7c674eb82df4a900563520e82e2b3f424f26317223b5bacb4c"
+    },
+    {
+      "tile": "734-4394",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12588672",
+      "name": "PNOA_2023_VAL_734-4394_H30_NPC02.laz",
+      "bytes": 34284493,
+      "points": 6366118,
+      "sha256": "cb0972935f5c3a16aa9daba39a83107e07e741014fea166a22e779561b7672e0"
+    },
+    {
+      "tile": "738-4393",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12582942",
+      "name": "PNOA_2023_VAL_738-4393_H30_NPC02.laz",
+      "bytes": 20467197,
+      "points": 4281432,
+      "sha256": "738c0c77b87d1c852a82239bf3dfe9257f34b6da1f8bea7077095aebc5d2e3da"
+    },
+    {
+      "tile": "733-4391",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12586501",
+      "name": "PNOA_2023_VAL_733-4391_H30_NPC02.laz",
+      "bytes": 32329059,
+      "points": 6251876,
+      "sha256": "7033a1d4429726a28910b4a5f891b7191b97fa219e4229e390a94771cabf1647"
+    },
+    {
+      "tile": "736-4392",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12597392",
+      "name": "PNOA_2023_VAL_736-4392_H30_NPC02.laz",
+      "bytes": 31813874,
+      "points": 6328067,
+      "sha256": "0368a8d1947e9107ceab4a73b0ce64d30e95e9d9cb6295da2c596098ab10afa5"
+    },
+    {
+      "tile": "736-4401",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12598041",
+      "name": "PNOA_2023_VAL_736-4401_H30_NPC02.laz",
+      "bytes": 32312890,
+      "points": 6237583,
+      "sha256": "e36969b0f85d1d919fb36affd361cb6ad7dae2736bf4da5da8dd60b2165b3da4"
+    }
+  ]
+}

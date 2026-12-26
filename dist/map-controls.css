@@ -1,0 +1,139 @@
+@media (max-width:800px) {
+  .sim-tools button {height:42px;}
+}
+@media (max-width:670px) {
+  .sim-tools {gap:3px;left:8px;}
+  .sim-tools #sim-search-open span {display:none;}
+  .sim-tools button {font-size:12px;padding-inline:7px;}
+  body .tool-button {min-width:40px;padding-inline:6px;}
+  .view-toolbar {max-width:calc(100vw - 16px);}
+  body .tool-button.selected span {display:none;}
+}
+@media (max-width:530px) {
+  .sim-tools {flex-wrap:wrap;}
+  .sim-tools #sim-search-open,.sim-tools #sim-settings-open {padding-inline:5px;}
+  .territorial .sim-map:not(.expanded) {top:122px;}
+  .sim-tools {max-width:calc(100vw - 14px);}
+  .territorial .sim-panel {top:122px;}
+}
+@media (max-width:395px) {
+  .sim-top {gap:6px;padding:0 8px;}
+  .sim-top .sim-divider {display:none;}
+  .sim-top h1 {font-size:17px;}
+  #sim-brand .brand {font-size:13px;gap:4px;}
+  #sim-brand .brand-mark {width:20px;}
+  .sim-top .sim-atlas {font-size:11px!important;padding:7px 5px;text-align:center;line-height:1.15;}
+  .sim-bottom {width:calc(100vw - 12px);max-width:calc(100vw - 12px);padding:3px;gap:1px;}
+  .sim-bottom .sim-nav,.sim-bottom .sim-actions {gap:1px;min-width:0;}
+  .sim-bottom .sim-actions {flex:1;padding-left:1px;}
+  .sim-bottom button {font-size:11px;white-space:normal;line-height:1.18;padding:4px;min-width:0;height:40px;}
+  .sim-bottom #sim-tour {max-width:78px;}
+  .sim-bottom [data-mode=orbit],.sim-bottom [data-mode=fly] {max-width:52px;}
+  body .view-toolbar .toolbar-divider {margin-inline:2px;}
+}
+@media (max-height:520px) and (orientation:landscape) {
+  .territorial .sim-tools {top:50px;}
+  .territorial .sim-map:not(.expanded) {top:50px;}
+}
+/* Preserve the opening composition while keeping small text off the bright
+   orthophoto. The gradient follows the theme and ends below the introduction. */
+@media (max-width:760px) and (orientation:portrait) {
+  body:not(.detail-mode):not(.map-mode):not(.tour-mode):not(.editorial-collapsed) .scene-shade {
+    background:linear-gradient(180deg,rgba(var(--atlas-shade),.99) 150px,rgba(var(--atlas-shade),.85) min(360px,47dvh),transparent min(510px,64dvh)),
+      linear-gradient(0deg,rgba(var(--atlas-shade),.8),transparent 25%);
+  }
+  body:not(.detail-mode) .intro-copy {color:var(--atlas-text);}
+}
+/* Both 3D viewers expose the same night switch, independent of the UI theme. */
+.sim-tools #sim-night{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:42px}
+#sim-night svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.sim-tools #sim-night[aria-pressed=true]{background:var(--accent);color:#23362f}
+.map-only .sim-tools #sim-night{display:none}
+@media (max-width:980px),(max-height:540px){
+  .sim-tools #sim-night{padding-inline:6px}
+  #sim-night span{display:none}
+  .view-toolbar .time-options .tool-button span{display:none}
+}
+@media (max-width:359px){
+  .sim-tools #sim-search-open{font-size:0}
+  .sim-tools #sim-search-open span{display:inline;font-size:23px}
+  .sim-tools #sim-search-open{min-width:42px}
+  body.detail-mode .view-toolbar{padding-inline:2px;gap:0}
+  body.detail-mode .view-toolbar .time-options{gap:0}
+  body.detail-mode .view-toolbar .toolbar-divider{display:none}
+  body.detail-mode .view-toolbar .tool-button{width:calc((100vw - 86px) / 5);min-width:0;justify-content:center;padding-inline:0}
+}
+
+/* Full map and compact toggle use separate buttons, including on touch. */
+#map-card .minimap-actions{display:flex;align-items:center;gap:4px;margin:-8px -8px 0 0}
+#map-card #map-open{flex:1;min-width:0;gap:5px;text-align:left;min-height:44px}
+#map-open svg{flex-shrink:0}
+#map-card #minimap{margin-top:0}
+#map-toggle:not([hidden]),#sim-map-toggle:not([hidden]){
+ display:grid;place-items:center;flex:none;box-sizing:border-box;
+ width:44px;height:44px;min-height:44px;padding:0;margin:0;
+ color:inherit;border:0;border-radius:8px;cursor:pointer;background:transparent;
+}
+.minimap-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round}
+.minimap-toggle[aria-expanded=true] .unfold-icon,.minimap-toggle[aria-expanded=false] .fold-icon{display:none}
+#map-toggle:not([hidden]):is(:focus-visible,:hover),#sim-map-toggle:not([hidden]):is(:focus-visible,:hover){
+ color:var(--atlas-accent,#edd298);background:rgb(125 148 140 / 16%);
+}
+.minimap-toggle:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+#map-card.map-folded,#sim-map-box.map-folded{
+ width:46px!important;height:46px!important;min-width:0;min-height:0;
+ box-sizing:border-box;border-radius:12px;padding:0!important;
+}
+#map-card.map-folded .minimap-actions,#sim-map-box.map-folded .sim-map-head{
+ padding:0;margin:0;gap:0;display:block;
+}
+#map-card.map-folded :is(#map-open,#minimap,.map-footer),
+#sim-map-box.map-folded :is(#sim-expand,#sim-north,#sim-map,.sim-map-foot),
+#sim-map-box.expanded #sim-map-toggle,.map-only #sim-map-toggle{display:none!important}
+#sim-map-box:not(.map-folded,.expanded) .sim-map-head{padding:1px 3px 1px 10px;gap:3px}
+#sim-expand{flex:1;min-width:0;text-align:left}
+#sim-north{white-space:nowrap}
+@media (max-width:800px){
+ #sim-map-box:not(.map-folded,.expanded) .sim-map-head{padding:0 0 0 6px;gap:1px}
+ body:not(.map-only) #sim-map-box:not(.map-folded,.expanded){width:157px}
+ #sim-map-box:not(.expanded) .sim-map-head button{font-size:11px;line-height:1.15;padding-inline:1px}
+ #sim-map-box:not(.expanded) #sim-north{width:32px;min-height:44px}
+}
+@media (max-width:700px),(max-height:675px) and (orientation:landscape){
+ body:not(.detail-mode):not(.tour-mode) #map-card{display:block;right:12px;bottom:calc(85px + env(safe-area-inset-bottom))}
+ body:not(.detail-mode):not(.tour-mode) #map-card:not(.map-folded){width:137px;padding:5px}
+ #map-card .minimap-actions{margin:-5px -5px 0 0;gap:0}
+ #map-card #map-open{font-size:9.5px;line-height:1.25;letter-spacing:.025em;gap:2px}
+ #map-card #minimap{height:55px}
+ #map-card .map-footer{display:none}
+}
+@media (max-width:360px) and (orientation:portrait){
+ body:not(.detail-mode):not(.tour-mode) #map-card{right:7px}
+ body:not(.detail-mode):not(.tour-mode) #map-card:not(.map-folded){width:121px}
+ #map-open svg{display:none}
+}
+@media (max-height:615px) and (orientation:portrait){
+ body:not(.detail-mode):not(.tour-mode) .right-tools{top:120px;gap:4px}
+ #map-card #minimap{height:44px}
+}
+@media (min-width:600px) and (max-width:700px){
+ body:not(.detail-mode):not(.tour-mode) #map-card{bottom:calc(121px + env(safe-area-inset-bottom))}
+}
+@media (max-height:675px) and (orientation:landscape){
+ body:not(.detail-mode):not(.tour-mode) #map-card{right:calc(84px + env(safe-area-inset-right));bottom:calc(124px + env(safe-area-inset-bottom))}
+ #map-card #minimap{height:51px}
+ .territorial .sim-foot #sim-help{display:none}
+ .territorial .sim-bottom{bottom:calc(37px + env(safe-area-inset-bottom))}
+}
+@media (max-height:360px) and (orientation:landscape){
+ body:not(.detail-mode):not(.tour-mode) #map-card{bottom:auto;top:118px}
+ #map-card #minimap{height:36px}
+}
+@media (max-width:620px) and (orientation:landscape){
+ .territorial .sim-foot{justify-content:center}
+ .territorial .sim-foot #sim-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .territorial .sim-map:not(.expanded){top:97px}
+}
+@media (max-width:385px) and (orientation:portrait){
+ .territorial .sim-bottom{bottom:calc(60px + env(safe-area-inset-bottom))}
+}

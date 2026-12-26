@@ -7,7 +7,6 @@
 <div id="sim-markers" aria-label="Lugares en el territorio"></div>
 <section class="sim-tools" aria-label="Exploración territorial">
   <button class="sim-search" id="sim-search-open" aria-expanded="false" aria-controls="sim-places"><span aria-hidden="true">⌕</span> Buscar lugar</button>
-  <button id="sectors-button" aria-label="Explorar sectores" title="Explorar sectores" aria-haspopup="dialog" aria-controls="sector-browser" aria-expanded="false">Sectores</button>
   <button id="sim-settings-open" aria-expanded="false" aria-controls="sim-settings">Capas y luz</button>
   <button id="sim-night" type="button" aria-label="Noche" title="Noche" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.4A9.1 9.1 0 0 1 9.6 3.2a9.1 9.1 0 1 0 11.2 11.2Z"/><path d="M17 3v5M14.5 5.5h5"/></svg><span>Noche</span></button>
   <button id="sim-retry" hidden>Reintentar 3D</button>
@@ -34,6 +33,7 @@
   <label>Calidad <select id="sim-quality"><option value="auto">Automática</option><option value="0">Baja</option><option value="1">Media</option><option value="2">Alta</option><option value="3" disabled>Ultra</option></select></label>
   <label>Motor gráfico <select id="sim-engine"><option value="auto">Automático · recomendado</option><option value="webgpu">WebGPU · en evaluación</option><option value="webgl2">WebGL 2</option></select></label>
   <p id="sim-engine-info" role="status"></p>
+  <details><summary>Fuentes del terreno y los edificios</summary><p>Relieve IGN · calles OSM · volúmenes derivados de Catastro. Obra derivada de LiDAR-PNOA-cob3 2022–2025 · <a href="https://www.scne.es/" target="_blank" rel="noopener noreferrer">SCNE</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a><br>Institut Cartogràfic Valencià · <a href="https://dadesobertes.gva.es/dataset/cartografia-oficial-de-la-comunitat-valenciana-a-escala-1-5-000-del-institut-cartografic-valenc5" target="_blank" rel="noopener noreferrer">CV05</a> y <a href="https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&amp;VERSION=1.1.1&amp;REQUEST=GetCapabilities" target="_blank" rel="noopener noreferrer">ortofoto de 2025</a> · trazados adaptados y contrastados con LiDAR · Generalitat Valenciana · <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p></details>
   <details><summary>Compatibilidad gráfica</summary><p id="sim-gpu-result"></p><button id="sim-engine-retry" type="button" hidden>Reintentar motor elegido</button><output id="sim-engine-detail"></output></details>
   <fieldset><legend>Capas visibles</legend>
     <label>Edificios <input type="checkbox" data-flag="buildings" checked></label>
@@ -62,7 +62,7 @@
   </details>
 </section>
 <aside class="sim-map" id="sim-map-box">
-  <div class="sim-map-head"><button id="sim-expand" aria-expanded="false">Mapa general</button><button id="sim-north" title="Orientar la vista aérea al norte" aria-label="Orientar la vista aérea al norte">N ↑</button></div>
+  <div class="sim-map-head"><button id="sim-expand" aria-expanded="false">Mapa general</button><button id="sim-north" title="Orientar la vista aérea al norte" aria-label="Orientar la vista aérea al norte">N ↑</button><button id="sim-map-toggle" class="minimap-toggle" type="button" aria-expanded="true" aria-controls="sim-map" title="Minimizar minimapa" aria-label="Minimizar minimapa" hidden><svg class="fold-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/></svg><svg class="unfold-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg></button></div>
   <canvas id="sim-map" width="540" height="350" tabindex="0" aria-label="Mapa de Sagunto. Pulsa un punto para viajar. El buscador ofrece selección por teclado."></canvas>
   <div class="sim-map-foot"><span id="sim-grid"></span><button id="sim-extent">Ver municipio</button></div>
 </aside>

@@ -1,7 +1,20 @@
 import {startRenderSession,wantsPlan,retry3D,atlasSafeMode,chooseAtlasProfile,chooseProgressiveAtlas,recoverAtlas3D,goToPlan} from './render-session.js';
-import {atlasEngine,atlasLink} from './atlas-render-policy.js';
+import {atlasEngine,atlasLink,compatibilityUrl} from './atlas-render-policy.js';
 import {attachAtlasDiagnostic,noteAtlasFailure} from './atlas-diagnostic.js';
 import {useMobileAtlas,mobileAtlasUrl,stageVisits} from './mobile-entry-policy.js';
+// Old bookmarks resolve to the regular visit, stop or regional overview.
+// The modelling references are not part of the visitor interface.
+const legacy=/^#(simulador\/)?sector(?:\/|$)/;
+if(legacy.test(location.hash)){
+ const view=await import('./atlas-sectors.js').then(m=>m.readSector(location.hash)).catch(()=>null);
+ const canonical=new URL(location.href);
+ canonical.hash=view?.visit?.join('/')||view?.region||'atlas';
+ if(location.hash.startsWith('#simulador/'))canonical.hash=new URL(compatibilityUrl(canonical.href)).hash;
+ history.replaceState(history.state,'',canonical);
+}
+window.addEventListener('hashchange',e=>{
+ if(legacy.test(location.hash)){e.stopImmediatePropagation();location.reload();}
+},true);
 const mobileBoot=useMobileAtlas();
 // Recovery may change the selected engine. Resolve it before preloading any data.
 if(!mobileBoot)startRenderSession();
@@ -23,8 +36,8 @@ if(packedAtlas&&!mobileBoot&&atlasEngine(location.href)==='atlas'){
  preload('./sagunto-north-visits.js');
  if(!atlasSafeMode()&&!wantsPlan()){
   if(['','#atlas','#sagunto'].includes(location.hash)){
-   preload('../assets/data/cartography.json',true);
-   preload('../assets/data/elevation.json',true);
+   preload('../assets/data/cartography.json.gz',true);
+   preload('../assets/data/elevation.json.gz',true);
   }
   const phone=stageVisits();
   const touch=matchMedia('(pointer:coarse), (any-pointer:coarse)').matches;

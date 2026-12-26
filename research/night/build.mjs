@@ -2,6 +2,7 @@
 // Street and site coordinates are those of this atlas, not a city inventory.
 import {readFileSync,readdirSync,writeFileSync} from 'node:fs';
 import {gzipSync,gunzipSync} from 'node:zlib';
+import {readDocument} from '../site-pack/read.mjs';
 import assert from 'node:assert/strict';
 import {terrainSampler,insideRing} from '../../dist/js/territory-coordinates.js';
 import {registerThreeTestLoader} from '../three-test-loader.mjs';
@@ -11,7 +12,7 @@ const {lamps}=await import('../../dist/js/avenue-models.js');
 const {dormidaStreet}=await import('../../dist/js/puerto-dormida-street.js');
 const {atlasToUtm}=await import('../../dist/js/sagunto-urban-extension.js');
 const base='dist/assets/territory/';
-const json=name=>JSON.parse(readFileSync(name,'utf8'));
+const json=readDocument;
 const world=json(base+'world.json');
 function load(g){
  const data=readFileSync(base+g.heights);

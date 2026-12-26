@@ -1,0 +1,1693 @@
+{
+  "version": 34,
+  "source": "santa-maria-estudio-v31.blend",
+  "sourceSHA256": "bf6dae62b7444f57c1cf7dbdbff0b6e74e5cdaa619ab4f41734ca7d627ae4208",
+  "file": "01-santa-maria-v34.blend",
+  "sha256": "13e7bc837e7924910d8cd7871c28fff09ba582ce1e4921272d441c3461fcb66a",
+  "engine": "4.3.2",
+  "origin": [
+    733354.5363769531,
+    4395673.325500488,
+    59.323028564453125
+  ],
+  "citation": "Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es",
+  "objects": {
+    "preservedMeshes": 684,
+    "preservedDigest": "ecc908cce4eba80df85dcd590cfcd4f2fe0273e84d4c4e4ca8ae9791773ea344",
+    "replaced": [
+      {
+        "name": "Caserío · cervantes · plaster.001",
+        "source_geometry_id": 151,
+        "owner": "santa-maria-context",
+        "collection": "02 · Entorno.001",
+        "group": "context",
+        "verts": 4854,
+        "triangles": 1618,
+        "materials": [
+          "Santa María material 151"
+        ],
+        "digest": "8774e39f1c921614ab0da90575cc393ea5ef2422c9f8eb5360dbb417f4ecbd3c"
+      },
+      {
+        "name": "Caserío · cervantes · stone.001",
+        "source_geometry_id": 152,
+        "owner": "santa-maria-context",
+        "collection": "02 · Entorno.001",
+        "group": "context",
+        "verts": 9528,
+        "triangles": 3176,
+        "materials": [
+          "Santa María material 152"
+        ],
+        "digest": "38c43221ad7301944f715dc275895b2061553540271c57f73352917858b0ccdc"
+      },
+      {
+        "name": "Caserío · sagrario · plaster.001",
+        "source_geometry_id": 167,
+        "owner": "santa-maria-context",
+        "collection": "02 · Entorno.001",
+        "group": "context",
+        "verts": 1710,
+        "triangles": 570,
+        "materials": [
+          "Santa María material 167"
+        ],
+        "digest": "8a69d793c46bd926c9ce6103556207dd527163faed07a93e4aa778c41915d0b1"
+      },
+      {
+        "name": "Caserío · sagrario · stone.001",
+        "source_geometry_id": 168,
+        "owner": "santa-maria-context",
+        "collection": "02 · Entorno.001",
+        "group": "context",
+        "verts": 4638,
+        "triangles": 1546,
+        "materials": [
+          "Santa María material 168"
+        ],
+        "digest": "9b0d02376e6edf9d6d21a8cc2c0fef8993c05becbc05e74810f9bbb187059985"
+      },
+      {
+        "name": "Caserío · sagrario · tile.001",
+        "source_geometry_id": 169,
+        "owner": "santa-maria-context",
+        "collection": "02 · Entorno.001",
+        "group": "context",
+        "verts": 1833,
+        "triangles": 611,
+        "materials": [
+          "Santa María material 169"
+        ],
+        "digest": "44cb01edebb0eda2b59bd37c28864176da565eddfb1011b182142601f5ae7bd2"
+      },
+      {
+        "name": "Cubierta y terrazas medidas sobre huella de origen",
+        "source_geometry_id": null,
+        "owner": "santa-maria",
+        "collection": "06 · Cubiertas de sustitución (candidato)",
+        "group": "exterior",
+        "verts": 3661,
+        "triangles": 1747,
+        "materials": [
+          "Cubierta cerámica envejecida · albedo y normal métricos",
+          "Terrazas · acabado mineral (estudio)"
+        ],
+        "digest": "231d562e479f137db75cbd92f5bac019947816573ea881bb4192da3099710728"
+      },
+      {
+        "name": "Encuentros de terrazas · volúmenes de estudio",
+        "source_geometry_id": null,
+        "owner": "santa-maria",
+        "collection": "06 · Cubiertas de sustitución (candidato)",
+        "group": "exterior",
+        "verts": 588,
+        "triangles": 196,
+        "materials": [
+          "Sillería exterior · piedra caliza y arenisca, juntas"
+        ],
+        "digest": "cd3fe79a9e4877a6a33d5e7946330bb47d22ae0fc93f7c18c41fa66983d0911b"
+      },
+      {
+        "name": "Santa María · arcadas-cara-exterior · stone.002",
+        "source_geometry_id": 39,
+        "owner": "santa-maria",
+        "collection": "02 · Exterior.001",
+        "group": "exterior",
+        "verts": 456,
+        "triangles": 152,
+        "materials": [
+          "Sillería exterior · piedra caliza y arenisca, juntas"
+        ],
+        "digest": "387729bc4b30e8c340454c607d4cb980a71eefecebeeb8c508994b95ea768417"
+      },
+      {
+        "name": "Santa María · arcadas-cara-exterior · stone.003",
+        "source_geometry_id": 42,
+        "owner": "santa-maria",
+        "collection": "02 · Exterior.001",
+        "group": "exterior",
+        "verts": 672,
+        "triangles": 224,
+        "materials": [
+          "Sillería exterior · piedra caliza y arenisca, juntas"
+        ],
+        "digest": "58ec0ebe4f2f03d7c71af581d8c5d0fa2506cfbb081e1f665d175a29a0e753e3"
+      },
+      {
+        "name": "Santa María · claristorio · trim.001",
+        "source_geometry_id": 44,
+        "owner": "santa-maria",
+        "collection": "02 · Exterior.001",
+        "group": "exterior",
+        "verts": 22746,
+        "triangles": 7582,
+        "materials": [
+          "V33 · caliza de los cercos",
+          "V33 · derrame de piedra",
+          "V33 · caliza de la tracería",
+          "V33 · varilla oscura"
+        ],
+        "digest": "6ad6df3e60b8595a4d14e85a66e3fc78cb96241f5522714779d86b782974add6"
+      },
+      {
+        "name": "Santa María · cornisas · trim.001",
+        "source_geometry_id": 32,
+        "owner": "santa-maria",
+        "collection": "02 · Exterior.001",
+        "group": "exterior",
+        "verts": 424,
+        "triangles": 296,
+        "materials": [
+          "Santa María material 32"
+        ],
+        "digest": "0b2d0c6e98f79e7abe0665d964e9877657c311d567346cf28fdd356839b2e7b6"
+      },
+      {
+        "name": "Santa María · muro-sur · stone.001",
+        "source_geometry_id": 5,
+        "owner": "santa-maria",
+        "collection": "02 · Exterior.001",
+        "group": "exterior",
+        "verts": 1954,
+        "triangles": 1014,
+        "materials": [
+          "Santa María material 5",
+          "Sillería exterior · piedra caliza y arenisca, juntas"
+        ],
+        "digest": "f332716528c427e663446945483d49d850a8224ea225027dfa66cc6ac3a19968"
+      }
+    ],
+    "added": [
+      {
+        "name": "V32 · Evangelio · dos estribos sobre las capillas",
+        "source_geometry_id": null,
+        "owner": "santa-maria",
+        "collection": "12 · Santa María · alzados de las terrazas",
+        "group": "exterior",
+        "verts": 228,
+        "triangles": 76,
+        "materials": [
+          "Sillería exterior · piedra caliza y arenisca, juntas",
+          "V32 · remate de caliza gris cálida"
+        ],
+        "digest": "d029799de9ee1f8224b2fa5ad0e93ec223c5dd7d7cc13a2538844232691794a9"
+      },
+      {
+        "name": "V32 · Evangelio · pretiles de capillas",
+        "source_geometry_id": null,
+        "owner": "santa-maria",
+        "collection": "12 · Santa María · alzados de las terrazas",
+        "group": "exterior",
+        "verts": 228,
+        "triangles": 76,
+        "materials": [
+          "Sillería exterior · piedra caliza y arenisca, juntas",
+          "V32 · remate de caliza gris cálida"
+        ],
+        "digest": "61444eea6387537ad733cd7149ff8961c70f1f06e6561aa7879d67d857c96f21"
+      },
+      {
+        "name": "V32 · Mediodía · tres estribos sobre las capillas",
+        "source_geometry_id": null,
+        "owner": "santa-maria",
+        "collection": "12 · Santa María · alzados de las terrazas",
+        "group": "exterior",
+        "verts": 342,
+        "triangles": 114,
+        "materials": [
+          "Sillería exterior · piedra caliza y arenisca, juntas",
+          "V32 · remate de caliza gris cálida"
+        ],
+        "digest": "9c45e91d3e88e8816e99a8b60050c6aee37df179b9ea0297c837dd757afff942"
+      },
+      {
+        "name": "V32 · Pretiles de las naves laterales",
+        "source_geometry_id": null,
+        "owner": "santa-maria",
+        "collection": "12 · Santa María · alzados de las terrazas",
+        "group": "exterior",
+        "verts": 456,
+        "triangles": 152,
+        "materials": [
+          "Sillería exterior · piedra caliza y arenisca, juntas",
+          "V32 · remate de caliza gris cálida"
+        ],
+        "digest": "9e2bd8b0659474a6de54c835fe6358a3e227d53e857af0b4b3f1a4391348d1ec"
+      },
+      {
+        "name": "V33 · Cornisas y entregas de arcos de desagüe",
+        "source_geometry_id": null,
+        "owner": "santa-maria",
+        "collection": "13 · Santa María · claristorio y aleros",
+        "group": "exterior",
+        "verts": 1032,
+        "triangles": 344,
+        "materials": [
+          "Sillería exterior · piedra caliza y arenisca, juntas",
+          "V32 · remate de caliza gris cálida"
+        ],
+        "digest": "26ad0686f66ab5c8e02d93d5cdb86ea3ac6f70132e062922805119f9d4546c7b"
+      },
+      {
+        "name": "V33 · Nueve luces con cierre exterior",
+        "source_geometry_id": null,
+        "owner": "santa-maria",
+        "collection": "13 · Santa María · claristorio y aleros",
+        "group": "exterior",
+        "verts": 729,
+        "triangles": 243,
+        "materials": [
+          "V33 · cierre claro mate",
+          "V33 · cierre en sombra"
+        ],
+        "digest": "b03f9a78aad42cef027976d59a9cb1424b4486eeaea1019eadf30f6eb160fd5d"
+      },
+      {
+        "name": "V34 · Pretiles de las capillas del Mediodía y entrega",
+        "source_geometry_id": null,
+        "owner": "santa-maria",
+        "collection": "14 · Santa María · terraza del Mediodía",
+        "group": "exterior",
+        "verts": 252,
+        "triangles": 84,
+        "materials": [
+          "Sillería exterior · piedra caliza y arenisca, juntas",
+          "V32 · remate de caliza gris cálida"
+        ],
+        "digest": "e8959f0aacd48537e7a50f43fb5a855354ca8c82cbde319afcb97bff72338686"
+      }
+    ]
+  },
+  "rays": {
+    "temple": {
+      "samples": 6391,
+      "paired": 6391,
+      "lost": 0,
+      "gained": 0,
+      "changed": 509,
+      "before": {
+        "n": 6391,
+        "rms": 1.5454577406284382,
+        "median": 0.004265258789061477,
+        "p95abs": 1.0174191284179699,
+        "maxabs": 27.689368774414064
+      },
+      "after": {
+        "n": 6391,
+        "rms": 1.3458013960540516,
+        "median": 0.004265258789061477,
+        "p95abs": 0.6794896240234394,
+        "maxabs": 27.689368774414064
+      }
+    },
+    "temple_no_inset": {
+      "samples": 6737,
+      "paired": 6737,
+      "lost": 0,
+      "gained": 0,
+      "changed": 594,
+      "before": {
+        "n": 6737,
+        "rms": 1.9586769862779607,
+        "median": 0.006897705078117156,
+        "p95abs": 1.729371826171868,
+        "maxabs": 27.689368774414064
+      },
+      "after": {
+        "n": 6737,
+        "rms": 1.7886431568874317,
+        "median": 0.006609985351559544,
+        "p95abs": 0.849410327148439,
+        "maxabs": 27.689368774414064
+      }
+    },
+    "cat-3458305YJ3935G_part3-0": {
+      "samples": 10,
+      "paired": 10,
+      "lost": 0,
+      "gained": 0,
+      "changed": 10,
+      "before": {
+        "n": 10,
+        "rms": 1.0585619338446746,
+        "median": -1.0476369628906284,
+        "p95abs": 1.1391354370117184,
+        "maxabs": 1.1526217041015627
+      },
+      "after": {
+        "n": 10,
+        "rms": 0.02169989301095763,
+        "median": 0.003229125976559999,
+        "p95abs": 0.03438992919922086,
+        "maxabs": 0.03440893554687818
+      },
+      "holdout": {
+        "samples": 3,
+        "paired": 3,
+        "lost": 0,
+        "gained": 0,
+        "changed": 3,
+        "before": {
+          "n": 3,
+          "rms": 1.0493561892894372,
+          "median": -1.0426522216796883,
+          "p95abs": 1.0606522216796848,
+          "maxabs": 1.0626522216796843
+        },
+        "after": {
+          "n": 3,
+          "rms": 0.03426166212352569,
+          "median": 0.034007934570311704,
+          "p95abs": 0.034404711914065446,
+          "maxabs": 0.03440893554687818
+        }
+      }
+    },
+    "cat-3558207YJ3935G_part4-0": {
+      "samples": 222,
+      "paired": 222,
+      "lost": 0,
+      "gained": 0,
+      "changed": 221,
+      "before": {
+        "n": 222,
+        "rms": 0.2671409908482357,
+        "median": -0.0894592895507813,
+        "p95abs": 0.40589013671874946,
+        "maxabs": 2.0207028808593748
+      },
+      "after": {
+        "n": 222,
+        "rms": 0.15216590751776277,
+        "median": 0.00020288085936925881,
+        "p95abs": 0.03284972534179502,
+        "maxabs": 1.7521176757812498
+      },
+      "holdout": {
+        "samples": 49,
+        "paired": 49,
+        "lost": 0,
+        "gained": 0,
+        "changed": 49,
+        "before": {
+          "n": 49,
+          "rms": 0.2058300712472606,
+          "median": -0.14135778808594068,
+          "p95abs": 0.378416259765629,
+          "maxabs": 0.4962808837890691
+        },
+        "after": {
+          "n": 49,
+          "rms": 0.01992940100663512,
+          "median": -0.0024722900390656832,
+          "p95abs": 0.04312878417968587,
+          "maxabs": 0.07813208007812023
+        }
+      }
+    },
+    "context": {
+      "samples": 7066,
+      "paired": 7066,
+      "lost": 0,
+      "gained": 0,
+      "changed": 231,
+      "before": {
+        "n": 7066,
+        "rms": 1.4576762977895843,
+        "median": 0.24708032226562437,
+        "p95abs": 3.0874627075195313,
+        "maxabs": 9.952367919921883
+      },
+      "after": {
+        "n": 7066,
+        "rms": 1.4566126312348073,
+        "median": 0.246606811523435,
+        "p95abs": 3.0874627075195313,
+        "maxabs": 9.952367919921883
+      }
+    },
+    "spur-N1": {
+      "samples": 23,
+      "paired": 23,
+      "lost": 0,
+      "gained": 0,
+      "changed": 23,
+      "before": {
+        "n": 23,
+        "rms": 6.29807166614306,
+        "median": -6.121418334960936,
+        "p95abs": 7.130716003417969,
+        "maxabs": 7.37985278320312
+      },
+      "after": {
+        "n": 23,
+        "rms": 0.0923592550752214,
+        "median": 0.0016181640624921556,
+        "p95abs": 0.2131232299804735,
+        "maxabs": 0.24502087402343875
+      },
+      "holdout": {
+        "samples": 5,
+        "paired": 5,
+        "lost": 0,
+        "gained": 0,
+        "changed": 5,
+        "before": {
+          "n": 5,
+          "rms": 6.508990428918031,
+          "median": -6.285941650390626,
+          "p95abs": 7.277189453124995,
+          "maxabs": 7.37985278320312
+        },
+        "after": {
+          "n": 5,
+          "rms": 0.16240792317223363,
+          "median": 0.12627758789062682,
+          "p95abs": 0.24034948730468955,
+          "maxabs": 0.24502087402343875
+        }
+      }
+    },
+    "spur-N1_all": {
+      "samples": 27,
+      "paired": 27,
+      "lost": 0,
+      "gained": 0,
+      "changed": 25,
+      "before": {
+        "n": 27,
+        "rms": 6.372876736811099,
+        "median": -6.121418334960936,
+        "p95abs": 8.401602844238276,
+        "maxabs": 9.918247558593748
+      },
+      "after": {
+        "n": 27,
+        "rms": 1.0023271963845686,
+        "median": -0.01009082031249875,
+        "p95abs": 2.934155822753905,
+        "maxabs": 3.1120799560546857
+      }
+    },
+    "spur-N2": {
+      "samples": 22,
+      "paired": 22,
+      "lost": 0,
+      "gained": 0,
+      "changed": 22,
+      "before": {
+        "n": 22,
+        "rms": 5.832579844398007,
+        "median": -5.84186169433594,
+        "p95abs": 5.897906158447268,
+        "maxabs": 5.907990844726569
+      },
+      "after": {
+        "n": 22,
+        "rms": 0.03776260197547551,
+        "median": -0.009367797851560056,
+        "p95abs": 0.07518626098632451,
+        "maxabs": 0.08388537597656409
+      },
+      "holdout": {
+        "samples": 5,
+        "paired": 5,
+        "lost": 0,
+        "gained": 0,
+        "changed": 5,
+        "before": {
+          "n": 5,
+          "rms": 5.8322719376847525,
+          "median": -5.856556518554683,
+          "p95abs": 5.871833251953129,
+          "maxabs": 5.875640991210943
+        },
+        "after": {
+          "n": 5,
+          "rms": 0.032957844398281255,
+          "median": -0.017445190429683066,
+          "p95abs": 0.04986669921875375,
+          "maxabs": 0.0506287841796933
+        }
+      }
+    },
+    "spur-N2_all": {
+      "samples": 23,
+      "paired": 23,
+      "lost": 0,
+      "gained": 0,
+      "changed": 23,
+      "before": {
+        "n": 23,
+        "rms": 5.998514556615859,
+        "median": -5.845702026367192,
+        "p95abs": 5.906992370605475,
+        "maxabs": 8.897884033203127
+      },
+      "after": {
+        "n": 23,
+        "rms": 0.6250404505973534,
+        "median": -0.014184082031249545,
+        "p95abs": 0.08314471435546976,
+        "maxabs": 2.9923511962890643
+      }
+    },
+    "spur-S1": {
+      "samples": 19,
+      "paired": 19,
+      "lost": 0,
+      "gained": 0,
+      "changed": 19,
+      "before": {
+        "n": 19,
+        "rms": 5.475702448028246,
+        "median": -5.768266479492183,
+        "p95abs": 5.850013732910163,
+        "maxabs": 5.876999999999995
+      },
+      "after": {
+        "n": 19,
+        "rms": 0.04453213129835075,
+        "median": -0.006228515624997044,
+        "p95abs": 0.08244604492187049,
+        "maxabs": 0.09108898925781261
+      },
+      "holdout": {
+        "samples": 4,
+        "paired": 4,
+        "lost": 0,
+        "gained": 0,
+        "changed": 4,
+        "before": {
+          "n": 4,
+          "rms": 5.795147407324908,
+          "median": -5.792971069335934,
+          "p95abs": 5.843987030029304,
+          "maxabs": 5.846984741210946
+        },
+        "after": {
+          "n": 4,
+          "rms": 0.057997191535688226,
+          "median": 0.027432983398441024,
+          "p95abs": 0.08636340332031336,
+          "maxabs": 0.09108898925781261
+        }
+      }
+    },
+    "spur-S1_all": {
+      "samples": 19,
+      "paired": 19,
+      "lost": 0,
+      "gained": 0,
+      "changed": 19,
+      "before": {
+        "n": 19,
+        "rms": 5.475702448028246,
+        "median": -5.768266479492183,
+        "p95abs": 5.850013732910163,
+        "maxabs": 5.876999999999995
+      },
+      "after": {
+        "n": 19,
+        "rms": 0.04453213129835075,
+        "median": -0.006228515624997044,
+        "p95abs": 0.08244604492187049,
+        "maxabs": 0.09108898925781261
+      }
+    },
+    "spur-S2": {
+      "samples": 13,
+      "paired": 13,
+      "lost": 0,
+      "gained": 0,
+      "changed": 13,
+      "before": {
+        "n": 13,
+        "rms": 5.882797422682252,
+        "median": -5.885902832031249,
+        "p95abs": 5.912229125976566,
+        "maxabs": 5.916619995117188
+      },
+      "after": {
+        "n": 13,
+        "rms": 0.01625480209987355,
+        "median": 0.0028813476562419282,
+        "p95abs": 0.030450073242187157,
+        "maxabs": 0.031249877929681702
+      },
+      "holdout": {
+        "samples": 3,
+        "paired": 3,
+        "lost": 0,
+        "gained": 0,
+        "changed": 3,
+        "before": {
+          "n": 3,
+          "rms": 5.90039680922076,
+          "median": -5.909301879882818,
+          "p95abs": 5.915888183593751,
+          "maxabs": 5.916619995117188
+        },
+        "after": {
+          "n": 3,
+          "rms": 0.019158185194860903,
+          "median": 0.0028813476562419282,
+          "p95abs": 0.02920308837890104,
+          "maxabs": 0.031249877929681702
+        }
+      }
+    },
+    "spur-S2_all": {
+      "samples": 14,
+      "paired": 14,
+      "lost": 0,
+      "gained": 0,
+      "changed": 14,
+      "before": {
+        "n": 14,
+        "rms": 6.137834865668278,
+        "median": -5.886116455078124,
+        "p95abs": 6.927537872314453,
+        "maxabs": 8.804956787109376
+      },
+      "after": {
+        "n": 14,
+        "rms": 0.7695209622473934,
+        "median": -0.0010859375000080718,
+        "p95abs": 1.0278529602050734,
+        "maxabs": 2.8786872558593757
+      }
+    },
+    "spur-S3": {
+      "samples": 18,
+      "paired": 18,
+      "lost": 0,
+      "gained": 0,
+      "changed": 18,
+      "before": {
+        "n": 18,
+        "rms": 4.926604809344854,
+        "median": -4.942836730957033,
+        "p95abs": 4.994294586181637,
+        "maxabs": 5.0393299560546865
+      },
+      "after": {
+        "n": 18,
+        "rms": 0.029771097554739834,
+        "median": -0.004687622070314035,
+        "p95abs": 0.05145705566406133,
+        "maxabs": 0.06795153808593568
+      },
+      "holdout": {
+        "samples": 4,
+        "paired": 4,
+        "lost": 0,
+        "gained": 0,
+        "changed": 4,
+        "before": {
+          "n": 4,
+          "rms": 4.955432898384628,
+          "median": -4.949546325683592,
+          "p95abs": 5.026437408447265,
+          "maxabs": 5.0393299560546865
+        },
+        "after": {
+          "n": 4,
+          "rms": 0.030544614983819326,
+          "median": -0.015960205078123124,
+          "p95abs": 0.046221191406249314,
+          "maxabs": 0.04854626464843648
+        }
+      }
+    },
+    "spur-S3_all": {
+      "samples": 19,
+      "paired": 19,
+      "lost": 0,
+      "gained": 0,
+      "changed": 18,
+      "before": {
+        "n": 19,
+        "rms": 4.806868728468282,
+        "median": -4.940026977539063,
+        "p95abs": 4.991645446777339,
+        "maxabs": 5.0393299560546865
+      },
+      "after": {
+        "n": 19,
+        "rms": 0.33591016625025955,
+        "median": -0.005236328125008072,
+        "p95abs": 0.207030419921871,
+        "maxabs": 1.4587403564453183
+      }
+    },
+    "wall-N1": {
+      "samples": 17,
+      "paired": 17,
+      "lost": 0,
+      "gained": 0,
+      "changed": 17,
+      "before": {
+        "n": 17,
+        "rms": 0.8015683571536051,
+        "median": -0.8121794433593834,
+        "p95abs": 0.8302069091796938,
+        "maxabs": 0.8308948974609365
+      },
+      "after": {
+        "n": 17,
+        "rms": 0.016106252698940615,
+        "median": 0.0020115966796794282,
+        "p95abs": 0.026998779296883407,
+        "maxabs": 0.03294360351563341
+      },
+      "holdout": {
+        "samples": 4,
+        "paired": 4,
+        "lost": 0,
+        "gained": 0,
+        "changed": 4,
+        "before": {
+          "n": 4,
+          "rms": 0.8093173823828901,
+          "median": -0.8099273681640682,
+          "p95abs": 0.8191386169433678,
+          "maxabs": 0.8198546142578209
+        },
+        "after": {
+          "n": 4,
+          "rms": 0.018149742890536162,
+          "median": -0.016416931152349434,
+          "p95abs": 0.024747283935554518,
+          "maxabs": 0.025512573242195913
+        }
+      }
+    },
+    "wall-N1_all": {
+      "samples": 34,
+      "paired": 34,
+      "lost": 0,
+      "gained": 0,
+      "changed": 28,
+      "before": {
+        "n": 34,
+        "rms": 1.1500369513351638,
+        "median": -0.43350341796875114,
+        "p95abs": 0.8303359069824268,
+        "maxabs": 5.825351440429685
+      },
+      "after": {
+        "n": 34,
+        "rms": 1.1045095867987025,
+        "median": 0.018507995605467897,
+        "p95abs": 0.9266027526855403,
+        "maxabs": 5.825351440429685
+      }
+    },
+    "wall-N2": {
+      "samples": 17,
+      "paired": 17,
+      "lost": 0,
+      "gained": 0,
+      "changed": 17,
+      "before": {
+        "n": 17,
+        "rms": 0.8679015802356911,
+        "median": -0.8649897460937552,
+        "p95abs": 0.8833125000000053,
+        "maxabs": 0.8852534179687552
+      },
+      "after": {
+        "n": 17,
+        "rms": 0.011594528537914928,
+        "median": 0.0004082031250050022,
+        "p95abs": 0.021734570312503365,
+        "maxabs": 0.022798339843745907
+      },
+      "holdout": {
+        "samples": 4,
+        "paired": 4,
+        "lost": 0,
+        "gained": 0,
+        "changed": 4,
+        "before": {
+          "n": 4,
+          "rms": 0.8670946009982187,
+          "median": -0.8687482910156206,
+          "p95abs": 0.8844256896972695,
+          "maxabs": 0.8852534179687552
+        },
+        "after": {
+          "n": 4,
+          "rms": 0.017019562577636576,
+          "median": -0.0004545288085893162,
+          "p95abs": 0.02259888305663793,
+          "maxabs": 0.022798339843745907
+        }
+      }
+    },
+    "wall-N2_all": {
+      "samples": 24,
+      "paired": 24,
+      "lost": 0,
+      "gained": 0,
+      "changed": 23,
+      "before": {
+        "n": 24,
+        "rms": 1.4004320704353488,
+        "median": -0.8609885864257762,
+        "p95abs": 0.8848894958496146,
+        "maxabs": 5.852416259765619
+      },
+      "after": {
+        "n": 24,
+        "rms": 1.2678540938093261,
+        "median": 0.006442443847653578,
+        "p95abs": 0.9006070251464848,
+        "maxabs": 5.852416259765619
+      }
+    },
+    "wall-S1": {
+      "samples": 20,
+      "paired": 20,
+      "lost": 0,
+      "gained": 0,
+      "changed": 20,
+      "before": {
+        "n": 20,
+        "rms": 2.2080222198985515,
+        "median": -0.7280042724609359,
+        "p95abs": 6.628949218749995,
+        "maxabs": 6.654046752929688
+      },
+      "after": {
+        "n": 20,
+        "rms": 0.028284071440730967,
+        "median": 0.001342041015625739,
+        "p95abs": 0.04806417846680165,
+        "maxabs": 0.08551623535156239
+      },
+      "holdout": {
+        "samples": 4,
+        "paired": 4,
+        "lost": 0,
+        "gained": 0,
+        "changed": 4,
+        "before": {
+          "n": 4,
+          "rms": 3.383756397169762,
+          "median": -0.7280119018554743,
+          "p95abs": 5.771140380859373,
+          "maxabs": 6.654046752929688
+        },
+        "after": {
+          "n": 4,
+          "rms": 0.04296056825224539,
+          "median": 0.0032673950195274415,
+          "p95abs": 0.07371173706054746,
+          "maxabs": 0.08551623535156239
+        }
+      }
+    },
+    "wall-S1_all": {
+      "samples": 25,
+      "paired": 25,
+      "lost": 0,
+      "gained": 0,
+      "changed": 20,
+      "before": {
+        "n": 25,
+        "rms": 1.9753732876991346,
+        "median": -0.7070042724609351,
+        "p95abs": 5.457706542968729,
+        "maxabs": 6.654046752929688
+      },
+      "after": {
+        "n": 25,
+        "rms": 0.049496644942026026,
+        "median": 0.0041496582031186335,
+        "p95abs": 0.10199267578124989,
+        "maxabs": 0.1119957275390675
+      }
+    },
+    "wall-S2": {
+      "samples": 17,
+      "paired": 17,
+      "lost": 0,
+      "gained": 0,
+      "changed": 17,
+      "before": {
+        "n": 17,
+        "rms": 4.107915853238329,
+        "median": -0.8065522460937586,
+        "p95abs": 6.4967026367187515,
+        "maxabs": 6.562758300781255
+      },
+      "after": {
+        "n": 17,
+        "rms": 0.013636903957605596,
+        "median": 0.0012980957031203388,
+        "p95abs": 0.024106152343750853,
+        "maxabs": 0.03644580078125159
+      },
+      "holdout": {
+        "samples": 4,
+        "paired": 4,
+        "lost": 0,
+        "gained": 0,
+        "changed": 4,
+        "before": {
+          "n": 4,
+          "rms": 4.392950603048125,
+          "median": -3.4732398681640646,
+          "p95abs": 6.178317565917975,
+          "maxabs": 6.185092285156259
+        },
+        "after": {
+          "n": 4,
+          "rms": 0.013581311659387566,
+          "median": 0.00981585693358511,
+          "p95abs": 0.017693475341793174,
+          "maxabs": 0.018437011718745566
+        }
+      }
+    },
+    "wall-S2_all": {
+      "samples": 29,
+      "paired": 29,
+      "lost": 0,
+      "gained": 0,
+      "changed": 24,
+      "before": {
+        "n": 29,
+        "rms": 3.1459661269099506,
+        "median": -0.7743977050781297,
+        "p95abs": 6.447680908203125,
+        "maxabs": 6.562758300781255
+      },
+      "after": {
+        "n": 29,
+        "rms": 0.40305013963338676,
+        "median": 0.007834350585937955,
+        "p95abs": 0.8262727050781222,
+        "maxabs": 0.8318986816406237
+      }
+    },
+    "edge-N1": {
+      "samples": 19,
+      "paired": 19,
+      "lost": 0,
+      "gained": 0,
+      "changed": 19,
+      "before": {
+        "n": 19,
+        "rms": 0.8021529847160334,
+        "median": -0.8002073974609374,
+        "p95abs": 0.8345025634765676,
+        "maxabs": 0.8354814453124959
+      },
+      "after": {
+        "n": 19,
+        "rms": 0.02315826338878244,
+        "median": -0.0006788330078109084,
+        "p95abs": 0.04027221679687182,
+        "maxabs": 0.06318859863280579
+      },
+      "holdout": {
+        "samples": 4,
+        "paired": 4,
+        "lost": 0,
+        "gained": 0,
+        "changed": 4,
+        "before": {
+          "n": 4,
+          "rms": 0.8024273812474572,
+          "median": -0.8047656250000017,
+          "p95abs": 0.8309878540039122,
+          "maxabs": 0.8343937988281311
+        },
+        "after": {
+          "n": 4,
+          "rms": 0.023900884800643077,
+          "median": -0.003961486816407955,
+          "p95abs": 0.0363330322265611,
+          "maxabs": 0.03772595214843477
+        }
+      }
+    },
+    "edge-N1_all": {
+      "samples": 29,
+      "paired": 29,
+      "lost": 0,
+      "gained": 0,
+      "changed": 27,
+      "before": {
+        "n": 29,
+        "rms": 0.6499064419015492,
+        "median": -0.7863054199218737,
+        "p95abs": 0.8316694335937541,
+        "maxabs": 0.8354814453124959
+      },
+      "after": {
+        "n": 29,
+        "rms": 0.4294926290098606,
+        "median": 0.011347534179691365,
+        "p95abs": 0.8506520751953133,
+        "maxabs": 0.8573265380859425
+      }
+    },
+    "edge-N2": {
+      "samples": 14,
+      "paired": 14,
+      "lost": 0,
+      "gained": 0,
+      "changed": 14,
+      "before": {
+        "n": 14,
+        "rms": 0.797089262610855,
+        "median": -0.8029984741210967,
+        "p95abs": 0.821516021728516,
+        "maxabs": 0.8280061035156194
+      },
+      "after": {
+        "n": 14,
+        "rms": 0.0284038032153795,
+        "median": -0.005207946777346706,
+        "p95abs": 0.051440802001948054,
+        "maxabs": 0.08757189941405841
+      },
+      "holdout": {
+        "samples": 3,
+        "paired": 3,
+        "lost": 0,
+        "gained": 0,
+        "changed": 3,
+        "before": {
+          "n": 3,
+          "rms": 0.7980581089564099,
+          "median": -0.798021362304695,
+          "p95abs": 0.8070213623046868,
+          "maxabs": 0.8080213623046859
+        },
+        "after": {
+          "n": 3,
+          "rms": 0.007635096564852273,
+          "median": 0.00012011718749249667,
+          "p95abs": 0.011055944824217078,
+          "maxabs": 0.011573608398435908
+        }
+      }
+    },
+    "edge-N2_all": {
+      "samples": 21,
+      "paired": 21,
+      "lost": 0,
+      "gained": 0,
+      "changed": 21,
+      "before": {
+        "n": 21,
+        "rms": 0.6526519010623936,
+        "median": -0.7880061035156274,
+        "p95abs": 0.818021362304691,
+        "maxabs": 0.8280061035156194
+      },
+      "after": {
+        "n": 21,
+        "rms": 0.5071258300027198,
+        "median": 0.006396972656247613,
+        "p95abs": 0.8989757080078107,
+        "maxabs": 0.9104252929687533
+      }
+    },
+    "edge-S1": {
+      "samples": 9,
+      "paired": 9,
+      "lost": 0,
+      "gained": 0,
+      "changed": 8,
+      "before": {
+        "n": 9,
+        "rms": 0.6980125975634487,
+        "median": -0.7132032470703109,
+        "p95abs": 0.8248532714843776,
+        "maxabs": 0.8632954101562547
+      },
+      "after": {
+        "n": 9,
+        "rms": 0.1545945442168372,
+        "median": -0.03000622558593591,
+        "p95abs": 0.310066796875003,
+        "maxabs": 0.43011547851563137
+      },
+      "holdout": {
+        "samples": 3,
+        "paired": 3,
+        "lost": 0,
+        "gained": 0,
+        "changed": 3,
+        "before": {
+          "n": 3,
+          "rms": 0.7649705481445674,
+          "median": -0.7132032470703109,
+          "p95abs": 0.8482861938476602,
+          "maxabs": 0.8632954101562547
+        },
+        "after": {
+          "n": 3,
+          "rms": 0.04545825216346572,
+          "median": -0.03000622558593591,
+          "p95abs": 0.06599249267578529,
+          "maxabs": 0.06999096679687966
+        }
+      }
+    },
+    "edge-S1_all": {
+      "samples": 10,
+      "paired": 10,
+      "lost": 0,
+      "gained": 0,
+      "changed": 8,
+      "before": {
+        "n": 10,
+        "rms": 0.6642877121490389,
+        "median": -0.710720947265628,
+        "p95abs": 0.8200480041503929,
+        "maxabs": 0.8632954101562547
+      },
+      "after": {
+        "n": 10,
+        "rms": 0.15584692034849157,
+        "median": -0.03000622558593591,
+        "p95abs": 0.31157645874023854,
+        "maxabs": 0.43011547851563137
+      }
+    },
+    "edge-S2": {
+      "samples": 16,
+      "paired": 16,
+      "lost": 0,
+      "gained": 0,
+      "changed": 16,
+      "before": {
+        "n": 16,
+        "rms": 0.480243287197859,
+        "median": -0.45607220458984443,
+        "p95abs": 0.7410082702636736,
+        "maxabs": 0.7535541992187547
+      },
+      "after": {
+        "n": 16,
+        "rms": 0.01343510808719156,
+        "median": 0.0005830688476606838,
+        "p95abs": 0.02080084228516199,
+        "maxabs": 0.02703540039063057
+      },
+      "holdout": {
+        "samples": 4,
+        "paired": 4,
+        "lost": 0,
+        "gained": 0,
+        "changed": 4,
+        "before": {
+          "n": 4,
+          "rms": 0.28121390233236015,
+          "median": -0.16157971191406517,
+          "p95abs": 0.44221636962890254,
+          "maxabs": 0.46486340332030807
+        },
+        "after": {
+          "n": 4,
+          "rms": 0.00964788327266244,
+          "median": 0.0034697265624998863,
+          "p95abs": 0.014622717285156737,
+          "maxabs": 0.015356933593750455
+        }
+      }
+    },
+    "edge-S2_all": {
+      "samples": 22,
+      "paired": 22,
+      "lost": 0,
+      "gained": 0,
+      "changed": 22,
+      "before": {
+        "n": 22,
+        "rms": 1.5855450136161584,
+        "median": -0.43700421142578705,
+        "p95abs": 4.743754656982417,
+        "maxabs": 5.0393299560546865
+      },
+      "after": {
+        "n": 22,
+        "rms": 0.02158427860875629,
+        "median": -0.0013956909179668742,
+        "p95abs": 0.04747072143554617,
+        "maxabs": 0.06517651367187227
+      }
+    },
+    "crown-N": {
+      "samples": 35,
+      "paired": 35,
+      "lost": 0,
+      "gained": 0,
+      "changed": 35,
+      "before": {
+        "n": 35,
+        "rms": 0.4598868958744554,
+        "median": -0.47703601074218227,
+        "p95abs": 0.5391802368164065,
+        "maxabs": 0.5577659912109425
+      },
+      "after": {
+        "n": 35,
+        "rms": 0.05772340249245707,
+        "median": 0.00295336914062716,
+        "p95abs": 0.11669042968750311,
+        "maxabs": 0.24181140136718682
+      },
+      "holdout": {
+        "samples": 8,
+        "paired": 8,
+        "lost": 0,
+        "gained": 0,
+        "changed": 8,
+        "before": {
+          "n": 8,
+          "rms": 0.45785908533090636,
+          "median": -0.4699868774414071,
+          "p95abs": 0.5155944519043018,
+          "maxabs": 0.5238050537109444
+        },
+        "after": {
+          "n": 8,
+          "rms": 0.03936765517295942,
+          "median": 0.005976074218750682,
+          "p95abs": 0.07962856445312237,
+          "maxabs": 0.10165515136718284
+        }
+      }
+    },
+    "crown-N_all": {
+      "samples": 37,
+      "paired": 37,
+      "lost": 0,
+      "gained": 0,
+      "changed": 37,
+      "before": {
+        "n": 37,
+        "rms": 0.4908136717731676,
+        "median": -0.47703601074218227,
+        "p95abs": 0.5452622802734367,
+        "maxabs": 1.2239631347656257
+      },
+      "after": {
+        "n": 37,
+        "rms": 0.1590696775597224,
+        "median": 0.00295336914062716,
+        "p95abs": 0.2927103271484345,
+        "maxabs": 0.7571510009765632
+      }
+    },
+    "crown-S": {
+      "samples": 39,
+      "paired": 39,
+      "lost": 0,
+      "gained": 0,
+      "changed": 39,
+      "before": {
+        "n": 39,
+        "rms": 0.565031875434914,
+        "median": -0.6017076416015641,
+        "p95abs": 0.693646362304689,
+        "maxabs": 0.7199885253906331
+      },
+      "after": {
+        "n": 39,
+        "rms": 0.10429804904977048,
+        "median": -0.00725476074218534,
+        "p95abs": 0.060072290039066466,
+        "maxabs": 0.622291992187499
+      },
+      "holdout": {
+        "samples": 9,
+        "paired": 9,
+        "lost": 0,
+        "gained": 0,
+        "changed": 9,
+        "before": {
+          "n": 9,
+          "rms": 0.5488769610451387,
+          "median": -0.5839396972656203,
+          "p95abs": 0.6656707763671875,
+          "maxabs": 0.668313110351562
+        },
+        "after": {
+          "n": 9,
+          "rms": 0.032558400659307256,
+          "median": 0.007293579101556702,
+          "p95abs": 0.05909497070312851,
+          "maxabs": 0.07136425781250466
+        }
+      }
+    },
+    "crown-S_all": {
+      "samples": 54,
+      "paired": 54,
+      "lost": 0,
+      "gained": 0,
+      "changed": 54,
+      "before": {
+        "n": 54,
+        "rms": 3.580155157855079,
+        "median": -0.4272425537109399,
+        "p95abs": 6.807733673095707,
+        "maxabs": 6.87971606445312
+      },
+      "after": {
+        "n": 54,
+        "rms": 2.033419163769954,
+        "median": 0.000316955566404431,
+        "p95abs": 7.4517180236816385,
+        "maxabs": 7.477977172851567
+      }
+    },
+    "south_deck": {
+      "samples": 189,
+      "paired": 189,
+      "lost": 0,
+      "gained": 0,
+      "changed": 189,
+      "before": {
+        "n": 189,
+        "rms": 0.5201055669127486,
+        "median": 0.4690306396484374,
+        "p95abs": 0.8397316894531286,
+        "maxabs": 0.9090526123046914
+      },
+      "after": {
+        "n": 189,
+        "rms": 0.03490252386980897,
+        "median": 0.0006041259765652285,
+        "p95abs": 0.10211352539062943,
+        "maxabs": 0.1452387695312467
+      },
+      "holdout": {
+        "samples": 42,
+        "paired": 42,
+        "lost": 0,
+        "gained": 0,
+        "changed": 42,
+        "before": {
+          "n": 42,
+          "rms": 0.5159368331189653,
+          "median": 0.4479136962890635,
+          "p95abs": 0.8109801635742115,
+          "maxabs": 0.8797545166015652
+        },
+        "after": {
+          "n": 42,
+          "rms": 0.04792492263132782,
+          "median": -0.002216003417970569,
+          "p95abs": 0.12564346313476946,
+          "maxabs": 0.1452387695312467
+        }
+      }
+    }
+  },
+  "originalProvenancePreserved": 696,
+  "scenes": [
+    "01 · Interior y original v95 (interpretación documentada)",
+    "02 · Exterior georreferenciado · estudio LiDAR 2023",
+    "03 · Interior documentado · interpretación"
+  ],
+  "contextWindowsBefore": {
+    "Caserío · cervantes · plaster.001": {
+      "testedFaces": 10,
+      "contacts": 0,
+      "objects": []
+    },
+    "Caserío · cervantes · stone.001": {
+      "testedFaces": 36,
+      "contacts": 0,
+      "objects": []
+    },
+    "Caserío · sagrario · plaster.001": {
+      "testedFaces": 20,
+      "contacts": 0,
+      "objects": []
+    },
+    "Caserío · sagrario · stone.001": {
+      "testedFaces": 48,
+      "contacts": 0,
+      "objects": []
+    },
+    "Caserío · sagrario · tile.001": {
+      "testedFaces": 135,
+      "contacts": 0,
+      "objects": []
+    }
+  },
+  "contextWindowsAfter": {
+    "Caserío · cervantes · plaster.001": {
+      "testedFaces": 10,
+      "contacts": 0,
+      "objects": []
+    },
+    "Caserío · cervantes · stone.001": {
+      "testedFaces": 36,
+      "contacts": 0,
+      "objects": []
+    },
+    "Caserío · sagrario · plaster.001": {
+      "testedFaces": 20,
+      "contacts": 0,
+      "objects": []
+    },
+    "Caserío · sagrario · stone.001": {
+      "testedFaces": 48,
+      "contacts": 0,
+      "objects": []
+    },
+    "Caserío · sagrario · tile.001": {
+      "testedFaces": 135,
+      "contacts": 0,
+      "objects": []
+    }
+  },
+  "largestResiduals": [
+    {
+      "xyzLocalM": [
+        12.793623046949506,
+        13.154499512165785,
+        9.524971435546874
+      ],
+      "surfaceM": 37.21434020996094,
+      "object": "Santa María · campanario · stone.001"
+    },
+    {
+      "xyzLocalM": [
+        12.783623046940193,
+        13.654499512165785,
+        9.514971435546883
+      ],
+      "surfaceM": 35.24781799316406,
+      "object": "Santa María · campanario · trim.001"
+    },
+    {
+      "xyzLocalM": [
+        12.393623046809807,
+        12.70449951197952,
+        9.534971435546879
+      ],
+      "surfaceM": 34.90812683105469,
+      "object": "Santa María · campanario · trim.001"
+    },
+    {
+      "xyzLocalM": [
+        16.003623046912253,
+        -10.995500488206744,
+        23.42597143554687
+      ],
+      "surfaceM": -0.0750885009765625,
+      "object": "Santa María · cimiento · stone.001"
+    },
+    {
+      "xyzLocalM": [
+        18.813623046968132,
+        -5.505500487983227,
+        23.42497143554688
+      ],
+      "surfaceM": -0.075103759765625,
+      "object": "Santa María · cimiento · stone.001"
+    }
+  ],
+  "unaffectedContext": {
+    "samples": 6834,
+    "paired": 6834,
+    "lost": 0,
+    "gained": 0,
+    "changed": 0,
+    "before": {
+      "n": 6834,
+      "rms": 1.4808765885830597,
+      "median": 0.293239379882813,
+      "p95abs": 3.4419529113769496,
+      "maxabs": 9.952367919921883
+    },
+    "after": {
+      "n": 6834,
+      "rms": 1.4808765885830597,
+      "median": 0.293239379882813,
+      "p95abs": 3.4419529113769496,
+      "maxabs": 9.952367919921883
+    }
+  },
+  "trianglesInAddedObjects": 1089,
+  "controls": {
+    "S-lateral": {
+      "x": -16.470000499725842,
+      "t": 2.675,
+      "sill": 10.55,
+      "peak": 14.68,
+      "width": 1.27,
+      "rise": 1.11,
+      "back": -16.210591736839245,
+      "pointed": true,
+      "originalFacePair": 14,
+      "samples": 2701,
+      "missed": 0,
+      "closed": 1337,
+      "deep": 1337
+    },
+    "S-extremo-oeste": {
+      "x": -8.399999564975253,
+      "t": -21.6,
+      "sill": 16.98,
+      "peak": 20.23,
+      "width": 1.98,
+      "rise": 0.33,
+      "back": -8.114999564975253,
+      "pointed": false,
+      "originalFacePair": 22,
+      "samples": 2701,
+      "missed": 0,
+      "closed": 1297,
+      "deep": 1297
+    },
+    "S-claro-pies": {
+      "x": -8.399999858786547,
+      "t": -9.55,
+      "sill": 15.95,
+      "peak": 19.37,
+      "width": 2.0,
+      "rise": 0.42,
+      "back": -8.114999858786547,
+      "pointed": false,
+      "originalFacePair": 30,
+      "samples": 2701,
+      "missed": 0,
+      "closed": 1291,
+      "deep": 1291
+    },
+    "S-claro-torre": {
+      "x": -8.400000389397842,
+      "t": 2.675,
+      "sill": 15.95,
+      "peak": 21.53,
+      "width": 2.0,
+      "rise": 1.64,
+      "back": -8.115000389397842,
+      "pointed": true,
+      "originalFacePair": 32,
+      "samples": 2701,
+      "missed": 0,
+      "closed": 1333,
+      "deep": 1333
+    },
+    "N-extremo-oeste": {
+      "x": 6.000000246325562,
+      "t": -21.6,
+      "sill": 16.98,
+      "peak": 19.89,
+      "width": 1.9,
+      "rise": 0.2,
+      "back": 5.716528081377108,
+      "pointed": false,
+      "originalFacePair": 40,
+      "samples": 2701,
+      "missed": 0,
+      "closed": 1275,
+      "deep": 1275
+    },
+    "N-claro-pies": {
+      "x": 5.999999932106182,
+      "t": -9.55,
+      "sill": 15.78,
+      "peak": 19.21,
+      "width": 2.02,
+      "rise": 0.37,
+      "back": 5.714999932106182,
+      "pointed": false,
+      "originalFacePair": 48,
+      "samples": 2701,
+      "missed": 0,
+      "closed": 1297,
+      "deep": 1297
+    },
+    "N-claro-torre": {
+      "x": 5.999999932077582,
+      "t": 2.675,
+      "sill": 15.78,
+      "peak": 21.08,
+      "width": 2.02,
+      "rise": 1.66,
+      "back": 5.714999932077582,
+      "pointed": true,
+      "originalFacePair": 50,
+      "samples": 2701,
+      "missed": 0,
+      "closed": 1319,
+      "deep": 1319
+    },
+    "N-lateral-pies": {
+      "x": 14.370000724364838,
+      "t": -9.55,
+      "sill": 9.85,
+      "peak": 14.51,
+      "width": 1.19,
+      "rise": 1.03,
+      "back": 14.113647631581333,
+      "pointed": true,
+      "originalFacePair": 66,
+      "samples": 2701,
+      "missed": 0,
+      "closed": 1369,
+      "deep": 1369
+    },
+    "N-lateral-torre": {
+      "x": 14.370000056465287,
+      "t": 2.675,
+      "sill": 9.85,
+      "peak": 14.51,
+      "width": 1.19,
+      "rise": 1.03,
+      "back": 14.11364696368178,
+      "pointed": true,
+      "originalFacePair": 68,
+      "samples": 2701,
+      "missed": 0,
+      "closed": 1369,
+      "deep": 1369
+    }
+  },
+  "window": {
+    "rays": 5593,
+    "changed": 0,
+    "vacant": 173
+  },
+  "course": {
+    "rays": 5593,
+    "changed": 2911,
+    "vacant": 0
+  }
+}

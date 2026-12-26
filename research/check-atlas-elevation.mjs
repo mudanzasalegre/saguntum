@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {readDocument} from './site-pack/read.mjs';
 import {gunzipSync} from 'node:zlib';
 import {project,terrainSampler} from '../dist/js/territory-coordinates.js';
 
 const assets=new URL('../dist/assets/',import.meta.url);
 const bytes=path=>readFile(new URL(path,assets));
-const json=async path=>JSON.parse(await bytes(path));
+const json=path=>readDocument(new URL(path,assets));
 const {terrain}=await json('territory/world.json');
 async function raster(g){
   const b=await bytes('territory/'+g.heights);

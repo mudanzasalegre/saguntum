@@ -1,5 +1,6 @@
 import {createGeneralPrimCrossing,isReplacedGeneralPrimCrossing} from './puerto-general-prim-crossing.js';
 import {createBegonyaCrossing,isReplacedBegonyaCrossing} from './puerto-begonya-crossing.js';
+import {createCrossingSurvey} from './sagunto-crossing-survey.js';
 import {CASTELL_PAVING,castellPavingMaterial,setCastellPavingEra} from './theatre-castell-paving.js';
 import * as T from 'three';
 import {SectorStream} from './territory-stream.js';
@@ -170,13 +171,18 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       const halfX=size[0]*scale,halfZ=size[1]*scale,reach=Math.hypot(halfX,halfZ);
       indexBounds(solids,{...o,y,halfX,halfZ,height:size[2]*scale,c:Math.cos(yaw),s:Math.sin(yaw)},[o.x-reach,o.z-reach,o.x+reach,o.z+reach]);
     };
+    const crossingSurvey=sector.id==='3_-1'&&prepared?.build?createCrossingSurvey({
+      data,sectorId:sector.id,fronts,road:generalPrimRoad,streets,heritage,avenues,parent:vg,
+      buildFallback:(group,rows)=>prepared.build(group,rows,data.roads,data.areas||[],heightAt,heritage,undefined,avenues)
+    }):null;
+    if(crossingSurvey)objects=objects.filter(o=>!crossingSurvey.owns.has(o));
     const refresh=prepared?.build(vg,objects,data.roads,data.areas||[],heightAt,heritage,onSolid,avenues);
     const dormida=sector.id==='8_0'?dormidaStreet({projectUtm:(x,z)=>({x,z}),heightAt}):null;
     if(dormida){
       vg.add(dormida.group);dormida.setNight(night);lamps.push(...dormida.lamps);
       for(const row of dormida.trees)onSolid({x:row.x,z:row.z,kind:'tree'},row.y,0,row.isPalm?1:.61);
     }
-    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,generalPrim,begonya,roads:data.roads,refresh,setShelf,westDuplicates,estanyReserve,summitRoad,dunePaths,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola,castell,dormida};
+    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,generalPrim,begonya,crossingSurvey,roads:data.roads,refresh,setShelf,westDuplicates,estanyReserve,summitRoad,dunePaths,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola,castell,dormida};
   },tile=>{
     if(tile.castell){castellSurfaces.delete(tile.castell);tile.castell.modern.material.dispose();}
     rigolaEra.detach(tile.rearRigola);tile.rearRigola?.material.dispose();
@@ -186,6 +192,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     tile.romaCrossings?.traverse(m=>m.material?.dispose());
     tile.generalPrim?.disposeMaterial();
     tile.begonya?.disposeMaterial();
+    tile.crossingSurvey?.dispose();
     tile.palmeraFinish?.material.forEach(m=>m.dispose());
     tile.dormida?.dispose();
     for(const g of [tile.rg,tile.vg]){g.removeFromParent();g.traverse(m=>{if(m.isInstancedMesh)m.dispose();else if(m.geometry)m.geometry.dispose();});}
@@ -327,6 +334,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       const coveredWest=hasDetailedCastleWalks();
       for(const tile of stream.live.values()){
         tile.setShelf?.(contact);tile.refresh?.(x,z,budget,key);tile.generalPrim?.refresh(key);tile.begonya?.refresh(key);
+        tile.crossingSurvey?.refresh(x,z,budget,key);
         if(tile.westDuplicates)tile.westDuplicates.visible=!coveredWest;
         if(tile.summitRoad)tile.summitRoad.visible=!hasSummitWalk();
         if(tile.dunePaths)tile.dunePaths.visible=!hasDuneWalks();
@@ -341,7 +349,10 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     },
     animate(delta,flags,eye=null){
       viewer=eye;
-      if(observer&&avenues.update(observer[0],observer[1],roadRange,night,flags.cars))shadowRevision++;
+      if(observer&&avenues.update(observer[0],observer[1],roadRange,night,flags.cars)){
+        shadowRevision++;
+        stream.live.get('3_-1')?.crossingSurvey?.refresh();
+      }
       // Runs immediately before either renderer, including frames between
       // streaming updates and async model mount/eviction and layer toggles.
       const estany=stream.live.get(ESTANY_TILE)?.estanyReserve;

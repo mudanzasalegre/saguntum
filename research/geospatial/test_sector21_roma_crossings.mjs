@@ -1,6 +1,7 @@
+import {readDocument} from '../site-pack/read.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+
 import {registerThreeTestLoader} from '../three-test-loader.mjs';
 registerThreeTestLoader();
 const {
@@ -8,7 +9,7 @@ const {
  romaAtlasCrossings,romaTerritoryCrossings
 }=await import('../../dist/js/sagunto-sector21-roma-crossings.js');
 
-const read=p=>JSON.parse(readFileSync(new URL('../../dist/assets/'+p,import.meta.url)));
+const read=p=>readDocument(new URL('../../dist/assets/'+p,import.meta.url));
 const tile=read('network/3_-1.json'), city=read('data/cartography.json');
 const projectUtm=(x,z)=>({x,z}),height=(x,z)=>48.03+(x-3095)*.004+(z+978)*.009;
 const xy=([E,N])=>[E-730000,4395000-N];

@@ -54,7 +54,7 @@ Registro acordado con el módulo de iglesia y el módulo de entorno:
 | 7 | `santa-maria-portada-principal` | portadas | -1.1 | -27.72 | -0.27941274 | 39.67912133 |
 | 8 | `santa-maria-naves` | arquitectura | -1.1 | -3.4 | -0.27915104 | 39.6790367 |
 | 9 | `santa-maria-bovedas` | arquitectura | -1.1 | 2.6 | -0.27908648 | 39.67901582 |
-| 10 | `santa-maria-capillas` | arquitectura | 16.1 | -6.2 | -0.2791034 | 39.67918889 |
+| 10 | `santa-maria-capillas` | arquitectura | 16.1 | 5.7 | -0.27897535 | 39.67914748 |
 | 11 | `santa-maria-abside` | arquitectura | -1.1 | 17 | -0.27893152 | 39.67896571 |
 | 12 | `santa-maria-contrafuertes` | arquitectura | -12 | -3.4 | -0.27920032 | 39.67894643 |
 | 13 | `santa-maria-campanario` | torre | 16.46 | 11.2 | -0.27891454 | 39.67913132 |

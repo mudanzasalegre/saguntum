@@ -29,7 +29,10 @@ assert.notEqual(look([.13,.7,.13],[0,-1,0],[foot]),look([.13,.7,.38],[0,-1,0],[f
 const j=JSON.parse(await readFile(new URL('../dist/assets/data/santa-maria-visit.json',import.meta.url)));
 const stop=j.stops.find(s=>s.id==='santa-maria-capillas');
 assert.equal(j.stops.length,16);
-assert.deepEqual(stop.modelLocal,{x:16.1,z:-6.2});
+// The stop now looks at the two documented ribs beside the north portal.
+// The independently presented retable remains unregistered.
+assert.deepEqual(stop.modelLocal,{x:16.1,z:5.7});
+assert(stop.modelLocal.z>2.65&&stop.modelLocal.z<8.8);
 assert.equal(stop.interiorView,true);
 const html=renderStopPhotoCollection(stop.gallery);
 assert(html.includes('Ver el retablo de los Santos de la Piedra en 3D'));

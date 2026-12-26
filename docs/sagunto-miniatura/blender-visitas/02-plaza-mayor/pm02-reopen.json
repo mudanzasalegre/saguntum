@@ -1,0 +1,3072 @@
+{
+  "version": 1,
+  "source": "02-plaza-mayor-compartida.blend",
+  "sourceSHA256": "d0b97af7b41ec0ca24b550c80456a3574d5f3d2d67c570c9d278e8b7f8407a8b",
+  "file": "02-plaza-mayor-v01.blend",
+  "sha256": "c4a04c63c8be389b6f250845706ad886034ce07b29a771ee48cbe041fdad7395",
+  "engine": "4.3.2",
+  "nativeVisit": "plaza-mayor",
+  "origin": [
+    733394.3300882475,
+    4395718.534713198,
+    51.873264340078464
+  ],
+  "preservedProvenance": 548,
+  "preservedMeshes": 479,
+  "replaced": 69,
+  "added": 26,
+  "groups": {
+    "exterior": {
+      "3": [
+        "0030 · Plaça Major · fachada-12 · ochre",
+        "0031 · Plaça Major · fachada-12 · glass",
+        "0032 · Plaça Major · fachada-12 · darkWood",
+        "0033 · Plaça Major · fachada-12 · trim",
+        "0034 · Plaça Major · fachada-12 · metal",
+        "0037 · Plaça Major · soportal-12 · metal",
+        "0040 · Plaça Major · soportal-12 · trim",
+        "0044 · Plaça Major · cubierta-12 · tiles",
+        "0045 · Plaça Major · cubierta-12 · plaster",
+        "0046 · Plaça Major · cubierta-12 · wood",
+        "0049 · Plaça Major · fachada-13 · glass",
+        "0050 · Plaça Major · fachada-13 · darkWood",
+        "0051 · Plaça Major · fachada-13 · trim",
+        "0052 · Plaça Major · fachada-13 · metal",
+        "0053 · Plaça Major · soportal-13 · plaster",
+        "0054 · Plaça Major · soportal-13 · darkWood",
+        "0055 · Plaça Major · soportal-13 · metal",
+        "0056 · Plaça Major · soportal-13 · glass",
+        "0058 · Plaça Major · soportal-13 · trim",
+        "0062 · Plaça Major · cubierta-13 · tiles",
+        "0063 · Plaça Major · cubierta-13 · plaster",
+        "0066 · Plaça Major · fachada-14 · plaster",
+        "0069 · Plaça Major · fachada-14 · trim",
+        "0070 · Plaça Major · fachada-14 · metal",
+        "0071 · Plaça Major · soportal-14 · plaster",
+        "0072 · Plaça Major · soportal-14 · darkWood",
+        "0073 · Plaça Major · soportal-14 · metal",
+        "0074 · Plaça Major · soportal-14 · glass",
+        "0076 · Plaça Major · soportal-14 · trim",
+        "0080 · Plaça Major · cubierta-14 · tiles",
+        "0081 · Plaça Major · cubierta-14 · plaster",
+        "0082 · Plaça Major · cubierta-14 · wood",
+        "0083 · Plaça Major · fachada-15 · grey",
+        "0084 · Plaça Major · fachada-15 · glass",
+        "0085 · Plaça Major · fachada-15 · darkWood",
+        "0086 · Plaça Major · fachada-15 · trim",
+        "0087 · Plaça Major · fachada-15 · metal",
+        "0088 · Plaça Major · soportal-15 · grey",
+        "0089 · Plaça Major · soportal-15 · darkWood",
+        "0090 · Plaça Major · soportal-15 · metal",
+        "0091 · Plaça Major · soportal-15 · glass",
+        "0093 · Plaça Major · soportal-15 · trim",
+        "0099 · Plaça Major · cubierta-15 · terrace",
+        "0100 · Plaça Major · cubierta-15 · plaster",
+        "0186 · Plaça Major · fachada-17 · orange",
+        "0187 · Plaça Major · fachada-17 · trim",
+        "0188 · Plaça Major · fachada-17 · almudinRender",
+        "0189 · Plaça Major · fachada-17 · glass",
+        "0190 · Plaça Major · fachada-17 · wood",
+        "0194 · Plaça Major · almudin-hojas · darkWood",
+        "02 · 12 · Cuerpo alto sobre la terraza",
+        "02 · 12 · Frente de dos plantas sobre el soportal",
+        "02 · 12 · Terraza anterior y pretil",
+        "02 · 12–13 · Volumen alto sobre la medianera",
+        "02 · 13 · Jambas y dovelas del fondo del porche",
+        "02 · 13 · Mirador de cal y entrepaños moldurados",
+        "02 · 13 · Persianas de listones",
+        "02 · 13 · Portón con entablado de madera",
+        "02 · 13 · Tejaroz del mirador",
+        "02 · 14 · Cerco recto y cierre de tablas horizontales",
+        "02 · 14 · Enlucido entre las cuatro luces",
+        "02 · 14 · Terraza baja tras la cubierta",
+        "02 · 14 · Terrazas interiores y cota baja de fondo",
+        "02 · 14 · Vierteaguas de teja",
+        "02 · 15 · Volúmenes altos y remate de la terraza",
+        "02 · 16 · Carpintería bajo el techo de madera",
+        "02 · 16 · Dintel de madera y persiana del primer balcón",
+        "02 · 17 · Jambas en almagra y persiana sobre la portada",
+        "02 · 17 · Techo liso y cierre transversal de la galería",
+        "02 · 17 · Terraza tras el faldón",
+        "02 · Almudín · Entablado sobre las dos hojas conservadas",
+        "02 · Dovelas vistas en arco-transversal-13",
+        "02 · Dovelas vistas en arco-transversal-14",
+        "02 · Dovelas vistas en arco-transversal-15",
+        "02 · Dovelas vistas en arco-transversal-16",
+        "02 · Dovelas vistas en arco-transversal-17",
+        "0202 · Plaça Major · almudin-portada · stone",
+        "0203 · Plaça Major · almudin-portada · trim",
+        "0204 · Plaça Major · almudin-escudo · stone",
+        "0205 · Plaça Major · almudin-escudo · trim",
+        "0207 · Plaça Major · cubierta-17 · tiles",
+        "0208 · Plaça Major · cubierta-17 · plaster",
+        "0209 · Plaça Major · cubierta-17 · wood",
+        "0216 · Plaça Major · fachada-16 · limewhite",
+        "0218 · Plaça Major · fachada-16 · trim",
+        "0219 · Plaça Major · fachada-16 · glass",
+        "0220 · Plaça Major · fachada-16 · honeyWood",
+        "0222 · Plaça Major · soportal-16 · plaster",
+        "0223 · Plaça Major · soportal-16 · darkWood",
+        "0224 · Plaça Major · soportal-16 · metal",
+        "0225 · Plaça Major · soportal-16 · glass",
+        "0227 · Plaça Major · soportal-16 · trim",
+        "0232 · Plaça Major · cubierta-16 · tiles",
+        "0233 · Plaça Major · cubierta-16 · plaster",
+        "0234 · Plaça Major · cubierta-16 · wood"
+      ]
+    }
+  },
+  "lighting": {
+    "02 · Plaça Major y Puerta del Almudín": {
+      "engine": "CYCLES",
+      "view": "AgX",
+      "world": "Cielo de estudio · luz ambiente",
+      "exposure": 0.0,
+      "lights": {
+        "Sol de estudio": {
+          "kind": "SUN",
+          "location": [
+            -36.0,
+            -52.0,
+            61.0
+          ],
+          "rotation": [
+            0.8205579519271851,
+            -3.072532450687504e-08,
+            -0.5846012830734253
+          ],
+          "energy": 3.5999999046325684,
+          "color": [
+            1.0,
+            0.8870000243186951,
+            0.7490000128746033
+          ],
+          "hidden": false
+        }
+      }
+    }
+  },
+  "packedImages": {
+    "6_-1.webp": "8428855454bea88ae3e923e8fd5e5bec10a1e24c23dbc9a10b17f64478b80304",
+    "6_-2.webp": "ee9ba6fb4a570a0e4f5b79e663c2a1b727163213ff1aa4a4fc358514d07b628a",
+    "7_-1.webp": "840969e08619f10d4a79652b201bc53f2fc3e2b836362c9289941a114934f9f6",
+    "7_-2.webp": "ad5e38c998608cd6732a2603438c75020a3d8f199582723b4f58b26a115bd08d",
+    "texture-03f2b1b4221c91559c6774670b00399f0eaf7fc447698042479243b": "03f2b1b4221c91559c6774670b00399f0eaf7fc447698042479243b91cc2deca",
+    "texture-06fb733df6d038ca60e162f9e34682b2729dad70b261dd08af0b853": "06fb733df6d038ca60e162f9e34682b2729dad70b261dd08af0b853e3cc910f8",
+    "texture-0bc5b168324e811155f8c8988678124f5e44cf4a3010fb31cc40e4b": "0bc5b168324e811155f8c8988678124f5e44cf4a3010fb31cc40e4bc4302060b",
+    "texture-0e048cb62fb0e83f54d9b58a593bfcd58aff27f5bf6d3acc37aead2": "0e048cb62fb0e83f54d9b58a593bfcd58aff27f5bf6d3acc37aead26a65399cf",
+    "texture-13d423e85b44a1a87f670109a08fcd0bad4bf6a07ad10ead6dd86c7": "13d423e85b44a1a87f670109a08fcd0bad4bf6a07ad10ead6dd86c76243728f2",
+    "texture-1812378892462f843d20564c8c52b8f1068fe6d8fc0bf33bacfb52f": "1812378892462f843d20564c8c52b8f1068fe6d8fc0bf33bacfb52f50d747880",
+    "texture-23a4c1e71207c89292bff66f67330a72770d2e343b64fd4b7c9550c": "23a4c1e71207c89292bff66f67330a72770d2e343b64fd4b7c9550cfe6949cec",
+    "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d": "30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d67a87717f",
+    "texture-3683d0f738c07a8cc1e99780f8d62b84f2e079b742d4a1274640727": "3683d0f738c07a8cc1e99780f8d62b84f2e079b742d4a1274640727653640033",
+    "texture-403a171013d021c358ed475fd41f2d8daccf898ffcabe726b4be5a0": "403a171013d021c358ed475fd41f2d8daccf898ffcabe726b4be5a010ec5c62f",
+    "texture-5be22f93aac5ce6efd745ccca01cc3d78597bc9b13fabd884d0048a": "5be22f93aac5ce6efd745ccca01cc3d78597bc9b13fabd884d0048a8f5b822cc",
+    "texture-5d402ee1f007e62d4b7fdea7bd48df28a23b0f718905fd51c5f9e14": "5d402ee1f007e62d4b7fdea7bd48df28a23b0f718905fd51c5f9e1441daffbf3",
+    "texture-5e06c184a4acdde01102be93204c29d04546145c8c0606f9a8f4dfb": "5e06c184a4acdde01102be93204c29d04546145c8c0606f9a8f4dfb83815ab94",
+    "texture-73b6c20de587ee5cddebaff7450c20094a01ca9b22cdaf4aec2a536": "73b6c20de587ee5cddebaff7450c20094a01ca9b22cdaf4aec2a536cd178e5f3",
+    "texture-7cde74eac6d91fe6dd38593ee793cf4cec6accd3ffe211c7cf8fe02": "7cde74eac6d91fe6dd38593ee793cf4cec6accd3ffe211c7cf8fe02b7783d5f9",
+    "texture-8729dba19fa54ccfa199ee8b8da7913d47b3cd26bc453c4506c024b": "8729dba19fa54ccfa199ee8b8da7913d47b3cd26bc453c4506c024bd7a90a63b",
+    "texture-8cd3023ac472b122483f09e82c40b69540ae8a23a361deae1db8b97": "8cd3023ac472b122483f09e82c40b69540ae8a23a361deae1db8b9756bcba1f9",
+    "texture-8d4b0a1a644a6d9badeef354af622f50c599878e2e27cafa94f9946": "8d4b0a1a644a6d9badeef354af622f50c599878e2e27cafa94f9946d0a1e9a95",
+    "texture-919cc67d0b6e30df1e372eab926033b13d4b686dd4241448b0de5e3": "919cc67d0b6e30df1e372eab926033b13d4b686dd4241448b0de5e3c6476d022",
+    "texture-95944b12307e6146d02e8366b05cfa9e819575f63e4dd228c455b31": "95944b12307e6146d02e8366b05cfa9e819575f63e4dd228c455b314eefdb83b",
+    "texture-965d3a84721d7faca327dcf154b0ca0f6de8f02e38491c8e8658cf3": "965d3a84721d7faca327dcf154b0ca0f6de8f02e38491c8e8658cf3d1c72b4cf",
+    "texture-9720a5adb75dc26987504f61d523f8e8c77fa33b68c948ffd2e120f": "9720a5adb75dc26987504f61d523f8e8c77fa33b68c948ffd2e120f7bbe9b5d5",
+    "texture-984405487b4e0fd8e8d44a4d374029572150a920ec1853447df4069": "984405487b4e0fd8e8d44a4d374029572150a920ec1853447df4069195675e80",
+    "texture-9c7d936d29672726f22fe3969ef234b634f1835f982a5696f493151": "9c7d936d29672726f22fe3969ef234b634f1835f982a5696f49315119acdf4be",
+    "texture-a129d7f17befe8ed34ba8d36cb83b5eab486d67c5c8f5c9d4dc38d4": "a129d7f17befe8ed34ba8d36cb83b5eab486d67c5c8f5c9d4dc38d4921473a11",
+    "texture-a3e107b4597b1ff89931d30b0f95efef11e21f0227d99fd0f29c931": "a3e107b4597b1ff89931d30b0f95efef11e21f0227d99fd0f29c93116d8d4842",
+    "texture-a5e233510d5033f9a6068dba69516d07655dc4b8b32c63ed3b94832": "a5e233510d5033f9a6068dba69516d07655dc4b8b32c63ed3b94832ef344930a",
+    "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac": "a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac0bd02070d",
+    "texture-b41015595c3f3e9f35753f7379c9d195f8dc36815fcc0f950997552": "b41015595c3f3e9f35753f7379c9d195f8dc36815fcc0f950997552709ce363b",
+    "texture-cb745152e7f6a6652661431bff138c7bddade65614ce451d0f15d8c": "cb745152e7f6a6652661431bff138c7bddade65614ce451d0f15d8cdc83c605b",
+    "texture-cc4b565f91ebe28e759e0ab48d13fee0cafa16197d78cd4cba649d9": "cc4b565f91ebe28e759e0ab48d13fee0cafa16197d78cd4cba649d9b568160be",
+    "texture-dd3138b29158d84f9243bfc72c954754380e39f8cc2774776ab5aa4": "dd3138b29158d84f9243bfc72c954754380e39f8cc2774776ab5aa416de03fa4",
+    "texture-eacc5518a148c124d3d0006b6a68c4d66825d0d15a6446a34e99d3f": "eacc5518a148c124d3d0006b6a68c4d66825d0d15a6446a34e99d3fea26e4edb"
+  },
+  "materialNodes": {
+    "02 · Acabado de la cota baja del 14": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Canto de madera bajo teja": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Carpintería de miel del paso": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Cerco de caliza gris": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Cubierta clara del 14": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Enlucido de cal tostada": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Entablado de nogal": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Entablado oscuro 0": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Entablado oscuro 1": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Entablado oscuro 2": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Entablado oscuro 3": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Entablado oscuro 4": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Entrecalles en gris perla": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Hierro pavonado": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Madera agrisada del pie": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Madera encarnada bajo el arco": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Madera velada": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Mortero fino de terraza": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Mortero oscuro de azotea": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Perfil de cal claro": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Persiana clara del 16": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Persiana de madera color avellana": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Persiana plegada": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Persianas de madera tostada": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Piedra parda de las dovelas 0": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Piedra parda de las dovelas 1": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Piedra parda de las dovelas 2": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Piedra parda de las dovelas 3": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Revoco de almagra": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Revoco de cal en blanco cálido": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Sillar más poroso": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Sombra del respiradero": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Teja curva 0": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Teja curva 1": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Teja curva 2": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Teja curva 3": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Teja curva 4": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Terraza de mortero gris cálido": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Terraza de mortero rosado": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Terraza gris verdosa": {
+      "pbr": true,
+      "images": []
+    },
+    "02 · Zócalo de mortero oscuro": {
+      "pbr": true,
+      "images": []
+    },
+    "M0030 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0031 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0032 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0033 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0034 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0037 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0040 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0044 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-5be22f93aac5ce6efd745ccca01cc3d78597bc9b13fabd884d0048a"
+      ]
+    },
+    "M0045 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0046 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0049 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0050 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0051 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0052 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0053 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0054 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0055 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0056 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0058 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0062 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-5be22f93aac5ce6efd745ccca01cc3d78597bc9b13fabd884d0048a"
+      ]
+    },
+    "M0063 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0066 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0069 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0070 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0071 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0072 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0073 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0074 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0076 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0080 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-5be22f93aac5ce6efd745ccca01cc3d78597bc9b13fabd884d0048a"
+      ]
+    },
+    "M0081 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0082 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0083 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0084 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0085 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0086 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0087 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0088 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0089 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0090 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0091 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0093 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0099 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0100 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0186 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0187 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0188 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0189 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0190 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0194 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0202 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-8d4b0a1a644a6d9badeef354af622f50c599878e2e27cafa94f9946"
+      ]
+    },
+    "M0203 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-8d4b0a1a644a6d9badeef354af622f50c599878e2e27cafa94f9946"
+      ]
+    },
+    "M0204 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-3683d0f738c07a8cc1e99780f8d62b84f2e079b742d4a1274640727"
+      ]
+    },
+    "M0205 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0207 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-5be22f93aac5ce6efd745ccca01cc3d78597bc9b13fabd884d0048a"
+      ]
+    },
+    "M0208 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0209 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0216 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0218 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0219 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0220 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0222 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0223 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0224 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0225 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0227 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0232 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-5be22f93aac5ce6efd745ccca01cc3d78597bc9b13fabd884d0048a"
+      ]
+    },
+    "M0233 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0234 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    }
+  },
+  "rays": {
+    "building13": {
+      "samples": 223,
+      "paired": 223,
+      "lost": 0,
+      "gained": 0,
+      "changed": 125,
+      "before": {
+        "n": 223,
+        "rms": 0.3943997173796254,
+        "median": 0.129361630117522,
+        "p95abs": 0.715900875722996,
+        "maxabs": 1.9212914460543544
+      },
+      "after": {
+        "n": 223,
+        "rms": 0.26996103972345986,
+        "median": -0.013843325937159534,
+        "p95abs": 0.6480772062894001,
+        "maxabs": 0.7907831389065905
+      }
+    },
+    "whole13": {
+      "samples": 300,
+      "paired": 300,
+      "lost": 0,
+      "gained": 0,
+      "changed": 163,
+      "before": {
+        "n": 300,
+        "rms": 0.634405296737884,
+        "median": 0.14247088304721345,
+        "p95abs": 1.793036746347317,
+        "maxabs": 2.303535824453462
+      },
+      "after": {
+        "n": 300,
+        "rms": 0.4802846264818105,
+        "median": 0.02127752367221092,
+        "p95abs": 0.9457922026272912,
+        "maxabs": 2.277330380117526
+      }
+    },
+    "building14": {
+      "samples": 419,
+      "paired": 419,
+      "lost": 0,
+      "gained": 0,
+      "changed": 419,
+      "before": {
+        "n": 419,
+        "rms": 1.7948571785365717,
+        "median": -0.6753897126559139,
+        "p95abs": 5.607996029531585,
+        "maxabs": 7.496457217538719
+      },
+      "after": {
+        "n": 419,
+        "rms": 1.1385394688616977,
+        "median": -0.019914248788722944,
+        "p95abs": 0.8880460847262265,
+        "maxabs": 13.216015933359031
+      }
+    },
+    "whole14": {
+      "samples": 499,
+      "paired": 499,
+      "lost": 0,
+      "gained": 0,
+      "changed": 487,
+      "before": {
+        "n": 499,
+        "rms": 1.9011216074824433,
+        "median": -0.5866384919527903,
+        "p95abs": 5.6199206511136195,
+        "maxabs": 7.496457217538719
+      },
+      "after": {
+        "n": 499,
+        "rms": 1.1509481360776619,
+        "median": -0.018487857187160728,
+        "p95abs": 0.994829141366846,
+        "maxabs": 13.216015933359031
+      }
+    },
+    "both": {
+      "samples": 642,
+      "paired": 642,
+      "lost": 0,
+      "gained": 0,
+      "changed": 544,
+      "before": {
+        "n": 642,
+        "rms": 1.4685177820081852,
+        "median": -0.09021173414028638,
+        "p95abs": 2.432235202157858,
+        "maxabs": 7.496457217538719
+      },
+      "after": {
+        "n": 642,
+        "rms": 0.933447390609829,
+        "median": -0.01850842603481695,
+        "p95abs": 0.7052066923733818,
+        "maxabs": 13.216015933359031
+      }
+    },
+    "building12": {
+      "samples": 449,
+      "paired": 449,
+      "lost": 0,
+      "gained": 0,
+      "changed": 449,
+      "before": {
+        "n": 449,
+        "rms": 1.320679633536229,
+        "median": 0.8576974455472097,
+        "p95abs": 1.9317877775784609,
+        "maxabs": 2.406731509530914
+      },
+      "after": {
+        "n": 449,
+        "rms": 0.27493712719116475,
+        "median": -0.005433047616847375,
+        "p95abs": 0.7701167878512214,
+        "maxabs": 1.57547418531216
+      }
+    },
+    "whole12": {
+      "samples": 574,
+      "paired": 574,
+      "lost": 0,
+      "gained": 0,
+      "changed": 554,
+      "before": {
+        "n": 574,
+        "rms": 1.4124723620238446,
+        "median": 0.8479339567776805,
+        "p95abs": 2.016500301992524,
+        "maxabs": 3.6069763762112785
+      },
+      "after": {
+        "n": 574,
+        "rms": 0.6512279558737297,
+        "median": -0.006949405038724876,
+        "p95abs": 1.3209971040133337,
+        "maxabs": 3.6069763762112785
+      }
+    },
+    "westAll": {
+      "samples": 1871,
+      "paired": 1871,
+      "lost": 0,
+      "gained": 0,
+      "changed": 1773,
+      "before": {
+        "n": 1871,
+        "rms": 1.6079254108859817,
+        "median": -0.9030551179293553,
+        "p95abs": 3.4290551179293516,
+        "maxabs": 8.311855770742525
+      },
+      "after": {
+        "n": 1871,
+        "rms": 0.6750453903692677,
+        "median": -0.007022036874658966,
+        "p95abs": 0.5769771118164044,
+        "maxabs": 13.216015933359031
+      }
+    },
+    "context": {
+      "samples": 10457,
+      "paired": 10457,
+      "lost": 0,
+      "gained": 0,
+      "changed": 0,
+      "before": {
+        "n": 10457,
+        "rms": 1.5974656200232147,
+        "median": -0.05173419507778476,
+        "p95abs": 2.8633327007267657,
+        "maxabs": 12.471438784921531
+      },
+      "after": {
+        "n": 10457,
+        "rms": 1.5974656200232147,
+        "median": -0.05173419507778476,
+        "p95abs": 2.8633327007267657,
+        "maxabs": 12.471438784921531
+      }
+    },
+    "building15": {
+      "samples": 561,
+      "paired": 561,
+      "lost": 0,
+      "gained": 0,
+      "changed": 561,
+      "before": {
+        "n": 561,
+        "rms": 1.931746781061615,
+        "median": -0.9740551179293533,
+        "p95abs": 3.984055117929344,
+        "maxabs": 4.19307037671841
+      },
+      "after": {
+        "n": 561,
+        "rms": 0.24939243467212868,
+        "median": 0.002810970937844104,
+        "p95abs": 0.10469208081997294,
+        "maxabs": 2.4206973298434065
+      }
+    },
+    "whole15": {
+      "samples": 656,
+      "paired": 656,
+      "lost": 0,
+      "gained": 0,
+      "changed": 656,
+      "before": {
+        "n": 656,
+        "rms": 1.9886430516593079,
+        "median": -0.9730551179293485,
+        "p95abs": 3.6140551179293467,
+        "maxabs": 12.256944882070648
+      },
+      "after": {
+        "n": 656,
+        "rms": 0.7048022288128896,
+        "median": 0.00471850267611984,
+        "p95abs": 0.2652827437696992,
+        "maxabs": 13.190172421133148
+      }
+    },
+    "building16": {
+      "samples": 138,
+      "paired": 138,
+      "lost": 0,
+      "gained": 0,
+      "changed": 138,
+      "before": {
+        "n": 138,
+        "rms": 1.5045614985640197,
+        "median": -1.539844607675441,
+        "p95abs": 1.8386930268649033,
+        "maxabs": 2.0129870026949703
+      },
+      "after": {
+        "n": 138,
+        "rms": 0.22045234450815238,
+        "median": -0.0265535920504405,
+        "p95abs": 0.14834988721646247,
+        "maxabs": 2.478651675546537
+      }
+    },
+    "whole16": {
+      "samples": 188,
+      "paired": 188,
+      "lost": 0,
+      "gained": 0,
+      "changed": 188,
+      "before": {
+        "n": 188,
+        "rms": 1.5370999252509732,
+        "median": -1.5071169465426344,
+        "p95abs": 1.966313459206932,
+        "maxabs": 3.8759198576565908
+      },
+      "after": {
+        "n": 188,
+        "rms": 0.5644296306988158,
+        "median": -0.033096865976222745,
+        "p95abs": 0.5696791860567451,
+        "maxabs": 3.5065833098050234
+      }
+    },
+    "building17": {
+      "samples": 81,
+      "paired": 81,
+      "lost": 0,
+      "gained": 0,
+      "changed": 81,
+      "before": {
+        "n": 81,
+        "rms": 1.8047914350619172,
+        "median": -0.7789550202731021,
+        "p95abs": 3.5746151765230962,
+        "maxabs": 8.311855770742525
+      },
+      "after": {
+        "n": 81,
+        "rms": 1.6392557790944318,
+        "median": -0.00678399976528965,
+        "p95abs": 2.2402951081637212,
+        "maxabs": 9.691174008047213
+      }
+    },
+    "whole17": {
+      "samples": 117,
+      "paired": 117,
+      "lost": 0,
+      "gained": 0,
+      "changed": 117,
+      "before": {
+        "n": 117,
+        "rms": 2.3907819910981267,
+        "median": -0.8158342927340385,
+        "p95abs": 5.249856459429446,
+        "maxabs": 8.311855770742525
+      },
+      "after": {
+        "n": 117,
+        "rms": 2.344981581212873,
+        "median": -0.006900576913722034,
+        "p95abs": 4.5212348773981645,
+        "maxabs": 9.700567928945652
+      }
+    },
+    "westWhole": {
+      "samples": 2334,
+      "paired": 2334,
+      "lost": 0,
+      "gained": 0,
+      "changed": 2165,
+      "before": {
+        "n": 2334,
+        "rms": 1.7039514442639025,
+        "median": -0.7906205476168502,
+        "p95abs": 3.4440398591402896,
+        "maxabs": 12.256944882070648
+      },
+      "after": {
+        "n": 2334,
+        "rms": 0.9263321060723675,
+        "median": -0.006653384530910245,
+        "p95abs": 1.121438906991851,
+        "maxabs": 13.216015933359031
+      }
+    },
+    "otherFronts": {
+      "samples": 2760,
+      "paired": 2760,
+      "lost": 0,
+      "gained": 0,
+      "changed": 0,
+      "before": {
+        "n": 2760,
+        "rms": 1.9080328119271706,
+        "median": -0.32430597242154136,
+        "p95abs": 4.773014621103175,
+        "maxabs": 8.206970883047212
+      },
+      "after": {
+        "n": 2760,
+        "rms": 1.9080328119271706,
+        "median": -0.32430597242154136,
+        "p95abs": 4.773014621103175,
+        "maxabs": 8.206970883047212
+      }
+    },
+    "roof13": {
+      "samples": 92,
+      "paired": 92,
+      "lost": 0,
+      "gained": 0,
+      "changed": 92,
+      "before": {
+        "n": 92,
+        "rms": 0.1544734530419022,
+        "median": 0.10092535082065268,
+        "p95abs": 0.28391054979525876,
+        "maxabs": 0.35499456468783563
+      },
+      "after": {
+        "n": 92,
+        "rms": 0.03808938577933186,
+        "median": -0.026151065194977008,
+        "p95abs": 0.049900698984036394,
+        "maxabs": 0.19961114820278425
+      },
+      "holdout": {
+        "samples": 20,
+        "paired": 20,
+        "lost": 0,
+        "gained": 0,
+        "changed": 20,
+        "before": {
+          "n": 20,
+          "rms": 0.1303738025577853,
+          "median": 0.06322912279330595,
+          "p95abs": 0.29052410570346543,
+          "maxabs": 0.2921198088284598
+        },
+        "after": {
+          "n": 20,
+          "rms": 0.030083664228727162,
+          "median": -0.029218692148102576,
+          "p95abs": 0.03970877393521022,
+          "maxabs": 0.0421319001559155
+        }
+      }
+    },
+    "roof13_all": {
+      "samples": 94,
+      "paired": 94,
+      "lost": 0,
+      "gained": 0,
+      "changed": 94,
+      "before": {
+        "n": 94,
+        "rms": 0.24899401335414292,
+        "median": 0.10092535082065268,
+        "p95abs": 0.2910280119534637,
+        "maxabs": 1.845243588125335
+      },
+      "after": {
+        "n": 94,
+        "rms": 0.1766422249940727,
+        "median": -0.026151065194977008,
+        "p95abs": 0.05112146314419377,
+        "maxabs": 1.5223523527737726
+      }
+    },
+    "eaves13": {
+      "samples": 18,
+      "paired": 18,
+      "lost": 0,
+      "gained": 0,
+      "changed": 18,
+      "before": {
+        "n": 18,
+        "rms": 7.605291083283924,
+        "median": -5.812991885507476,
+        "p95abs": 10.974992038095364,
+        "maxabs": 11.043030948007477
+      },
+      "after": {
+        "n": 18,
+        "rms": 0.028534582969117567,
+        "median": 0.01912389818393123,
+        "p95abs": 0.04212216504848809,
+        "maxabs": 0.05633050855435329
+      },
+      "holdout": {
+        "samples": 4,
+        "paired": 4,
+        "lost": 0,
+        "gained": 0,
+        "changed": 4,
+        "before": {
+          "n": 4,
+          "rms": 6.917451811063673,
+          "median": -5.767991885507477,
+          "p95abs": 10.38774750074185,
+          "maxabs": 10.903000430429351
+        },
+        "after": {
+          "n": 4,
+          "rms": 0.022088947803298783,
+          "median": 0.01912389818393123,
+          "p95abs": 0.030212856924164196,
+          "maxabs": 0.03119512621127285
+        }
+      }
+    },
+    "eaves13_all": {
+      "samples": 18,
+      "paired": 18,
+      "lost": 0,
+      "gained": 0,
+      "changed": 18,
+      "before": {
+        "n": 18,
+        "rms": 7.605291083283924,
+        "median": -5.812991885507476,
+        "p95abs": 10.974992038095364,
+        "maxabs": 11.043030948007477
+      },
+      "after": {
+        "n": 18,
+        "rms": 0.028534582969117567,
+        "median": 0.01912389818393123,
+        "p95abs": 0.04212216504848809,
+        "maxabs": 0.05633050855435329
+      }
+    },
+    "roof14": {
+      "samples": 89,
+      "paired": 89,
+      "lost": 0,
+      "gained": 0,
+      "changed": 89,
+      "before": {
+        "n": 89,
+        "rms": 0.9396757299046267,
+        "median": -0.8960027497652874,
+        "p95abs": 1.4136893952730987,
+        "maxabs": 1.5100390046480996
+      },
+      "after": {
+        "n": 89,
+        "rms": 0.03416669579274906,
+        "median": -0.026877993905912945,
+        "p95abs": 0.05298187574184965,
+        "maxabs": 0.06204839769564785
+      },
+      "holdout": {
+        "samples": 20,
+        "paired": 20,
+        "lost": 0,
+        "gained": 0,
+        "changed": 20,
+        "before": {
+          "n": 20,
+          "rms": 1.0100305314509714,
+          "median": -0.920911807382474,
+          "p95abs": 1.4006449921969264,
+          "maxabs": 1.4572814362887243
+        },
+        "after": {
+          "n": 20,
+          "rms": 0.03547362686777746,
+          "median": -0.033982486093414366,
+          "p95abs": 0.05033157666958417,
+          "maxabs": 0.05731683667934817
+        }
+      }
+    },
+    "roof14_all": {
+      "samples": 89,
+      "paired": 89,
+      "lost": 0,
+      "gained": 0,
+      "changed": 89,
+      "before": {
+        "n": 89,
+        "rms": 0.9396757299046267,
+        "median": -0.8960027497652874,
+        "p95abs": 1.4136893952730987,
+        "maxabs": 1.5100390046480996
+      },
+      "after": {
+        "n": 89,
+        "rms": 0.03416669579274906,
+        "median": -0.026877993905912945,
+        "p95abs": 0.05298187574184965,
+        "maxabs": 0.06204839769564785
+      }
+    },
+    "rear14": {
+      "samples": 34,
+      "paired": 34,
+      "lost": 0,
+      "gained": 0,
+      "changed": 34,
+      "before": {
+        "n": 34,
+        "rms": 0.23010297043229966,
+        "median": 0.21439550462924473,
+        "p95abs": 0.3602161833401805,
+        "maxabs": 0.37983953539096404
+      },
+      "after": {
+        "n": 34,
+        "rms": 0.009932043763648637,
+        "median": -0.002197512948882263,
+        "p95abs": 0.017887315939555032,
+        "maxabs": 0.021711483633147566
+      },
+      "holdout": {
+        "samples": 7,
+        "paired": 7,
+        "lost": 0,
+        "gained": 0,
+        "changed": 7,
+        "before": {
+          "n": 7,
+          "rms": 0.21689581358686022,
+          "median": 0.17761907640658592,
+          "p95abs": 0.3279880339261211,
+          "maxabs": 0.3621784025784649
+        },
+        "after": {
+          "n": 7,
+          "rms": 0.011348217493102221,
+          "median": -0.008259219491847603,
+          "p95abs": 0.018083621347319927,
+          "maxabs": 0.02009027417935272
+        }
+      }
+    },
+    "rear14_all": {
+      "samples": 34,
+      "paired": 34,
+      "lost": 0,
+      "gained": 0,
+      "changed": 34,
+      "before": {
+        "n": 34,
+        "rms": 0.23010297043229966,
+        "median": 0.21439550462924473,
+        "p95abs": 0.3602161833401805,
+        "maxabs": 0.37983953539096404
+      },
+      "after": {
+        "n": 34,
+        "rms": 0.009932043763648637,
+        "median": -0.002197512948882263,
+        "p95abs": 0.017887315939555032,
+        "maxabs": 0.021711483633147566
+      }
+    },
+    "high13": {
+      "samples": 24,
+      "paired": 24,
+      "lost": 0,
+      "gained": 0,
+      "changed": 24,
+      "before": {
+        "n": 24,
+        "rms": 2.0053068351556984,
+        "median": -1.9374877351168536,
+        "p95abs": 2.3546028779391186,
+        "maxabs": 2.406731509530914
+      },
+      "after": {
+        "n": 24,
+        "rms": 0.01286925262155896,
+        "median": 8.03190823646105e-05,
+        "p95abs": 0.02505910257007926,
+        "maxabs": 0.027502993905912376
+      },
+      "holdout": {
+        "samples": 5,
+        "paired": 5,
+        "lost": 0,
+        "gained": 0,
+        "changed": 5,
+        "before": {
+          "n": 5,
+          "rms": 1.995582539936881,
+          "median": -1.9708623689059124,
+          "p95abs": 2.241615298593416,
+          "maxabs": 2.28983758863248
+        },
+        "after": {
+          "n": 5,
+          "rms": 0.01599994062771056,
+          "median": -0.004263858163724876,
+          "p95abs": 0.02392618217207314,
+          "maxabs": 0.024585018789395008
+        }
+      }
+    },
+    "high13_all": {
+      "samples": 55,
+      "paired": 55,
+      "lost": 0,
+      "gained": 0,
+      "changed": 54,
+      "before": {
+        "n": 55,
+        "rms": 1.3951406569081184,
+        "median": 0.038561459219089045,
+        "p95abs": 2.309205386484042,
+        "maxabs": 2.406731509530914
+      },
+      "after": {
+        "n": 55,
+        "rms": 0.5233382892300124,
+        "median": -0.025142764413729424,
+        "p95abs": 1.3588304674766987,
+        "maxabs": 1.5369542878512235
+      }
+    },
+    "terrace12": {
+      "samples": 48,
+      "paired": 48,
+      "lost": 0,
+      "gained": 0,
+      "changed": 48,
+      "before": {
+        "n": 48,
+        "rms": 1.0114834823075927,
+        "median": 1.0164636808987737,
+        "p95abs": 1.2440364653226026,
+        "maxabs": 1.2994074064847112
+      },
+      "after": {
+        "n": 48,
+        "rms": 0.034430072267653995,
+        "median": 0.0011765104886194422,
+        "p95abs": 0.07088976732455661,
+        "maxabs": 0.11465997632778624
+      },
+      "holdout": {
+        "samples": 11,
+        "paired": 11,
+        "lost": 0,
+        "gained": 0,
+        "changed": 11,
+        "before": {
+          "n": 11,
+          "rms": 1.0191461089440905,
+          "median": 1.0169269377347092,
+          "p95abs": 1.2409622770901798,
+          "maxabs": 1.28204168382846
+        },
+        "after": {
+          "n": 11,
+          "rms": 0.018870720287775665,
+          "median": -0.005153750741847318,
+          "p95abs": 0.03555694580078139,
+          "maxabs": 0.04112310472689984
+        }
+      }
+    },
+    "terrace12_all": {
+      "samples": 48,
+      "paired": 48,
+      "lost": 0,
+      "gained": 0,
+      "changed": 48,
+      "before": {
+        "n": 48,
+        "rms": 1.0114834823075927,
+        "median": 1.0164636808987737,
+        "p95abs": 1.2440364653226026,
+        "maxabs": 1.2994074064847112
+      },
+      "after": {
+        "n": 48,
+        "rms": 0.034430072267653995,
+        "median": 0.0011765104886194422,
+        "p95abs": 0.07088976732455661,
+        "maxabs": 0.11465997632778624
+      }
+    },
+    "high12": {
+      "samples": 40,
+      "paired": 40,
+      "lost": 0,
+      "gained": 0,
+      "changed": 40,
+      "before": {
+        "n": 40,
+        "rms": 0.9436681700367614,
+        "median": -0.9460293000582567,
+        "p95abs": 1.1842365754488753,
+        "maxabs": 1.2232818024996561
+      },
+      "after": {
+        "n": 40,
+        "rms": 0.013159838811365543,
+        "median": -0.00013421949185499216,
+        "p95abs": 0.022353976571933713,
+        "maxabs": 0.036910952890281123
+      },
+      "holdout": {
+        "samples": 9,
+        "paired": 9,
+        "lost": 0,
+        "gained": 0,
+        "changed": 9,
+        "before": {
+          "n": 9,
+          "rms": 0.8864005425238051,
+          "median": -0.8383391755465368,
+          "p95abs": 1.1116061433199718,
+          "maxabs": 1.1523436921480936
+        },
+        "after": {
+          "n": 9,
+          "rms": 0.018692591680034065,
+          "median": 0.003188534414405808,
+          "p95abs": 0.03089190992153589,
+          "maxabs": 0.036910952890281123
+        }
+      }
+    },
+    "high12_all": {
+      "samples": 46,
+      "paired": 46,
+      "lost": 0,
+      "gained": 0,
+      "changed": 45,
+      "before": {
+        "n": 46,
+        "rms": 1.068088053754124,
+        "median": -0.9125209992770067,
+        "p95abs": 1.3530589872952596,
+        "maxabs": 3.076981869375338
+      },
+      "after": {
+        "n": 46,
+        "rms": 0.5102820846797752,
+        "median": -0.0010891145113802736,
+        "p95abs": 0.0943493073824726,
+        "maxabs": 3.076981869375338
+      }
+    },
+    "inner12": {
+      "samples": 139,
+      "paired": 139,
+      "lost": 0,
+      "gained": 0,
+      "changed": 139,
+      "before": {
+        "n": 139,
+        "rms": 1.4570420472740586,
+        "median": 1.3314688078518984,
+        "p95abs": 1.9756407438870538,
+        "maxabs": 2.049997006094088
+      },
+      "after": {
+        "n": 139,
+        "rms": 0.045791272469146174,
+        "median": 0.0028140226956523406,
+        "p95abs": 0.07246069654263251,
+        "maxabs": 0.19437286695279
+      },
+      "holdout": {
+        "samples": 31,
+        "paired": 31,
+        "lost": 0,
+        "gained": 0,
+        "changed": 31,
+        "before": {
+          "n": 31,
+          "rms": 1.3811917772970466,
+          "median": 1.2461929289456535,
+          "p95abs": 1.9804849821683064,
+          "maxabs": 1.9927100187894027
+        },
+        "after": {
+          "n": 31,
+          "rms": 0.043091784817177896,
+          "median": 0.017530209219088988,
+          "p95abs": 0.06844909986294567,
+          "maxabs": 0.15200775464810334
+        }
+      }
+    },
+    "inner12_all": {
+      "samples": 147,
+      "paired": 147,
+      "lost": 0,
+      "gained": 0,
+      "changed": 146,
+      "before": {
+        "n": 147,
+        "rms": 1.4870791320164642,
+        "median": 1.3560024992581532,
+        "p95abs": 1.978177487051117,
+        "maxabs": 3.0669971281644024
+      },
+      "after": {
+        "n": 147,
+        "rms": 0.25822713801576214,
+        "median": 0.0034591642972117143,
+        "p95abs": 0.1157162488318954,
+        "maxabs": 3.0669971281644024
+      }
+    },
+    "rear12": {
+      "samples": 69,
+      "paired": 69,
+      "lost": 0,
+      "gained": 0,
+      "changed": 69,
+      "before": {
+        "n": 69,
+        "rms": 1.4742532023291448,
+        "median": -1.46756622632779,
+        "p95abs": 1.7147429841402868,
+        "maxabs": 1.7727291901949798
+      },
+      "after": {
+        "n": 69,
+        "rms": 0.009406386164255145,
+        "median": -0.00022857984340873827,
+        "p95abs": 0.017693057382470553,
+        "maxabs": 0.02274200757778999
+      },
+      "holdout": {
+        "samples": 15,
+        "paired": 15,
+        "lost": 0,
+        "gained": 0,
+        "changed": 15,
+        "before": {
+          "n": 15,
+          "rms": 1.4922362772230795,
+          "median": -1.46756622632779,
+          "p95abs": 1.7257952912691963,
+          "maxabs": 1.7438571198824775
+        },
+        "after": {
+          "n": 15,
+          "rms": 0.010812579260320683,
+          "median": -0.004508975351228628,
+          "p95abs": 0.019297976816066858,
+          "maxabs": 0.02274200757778999
+        }
+      }
+    },
+    "rear12_all": {
+      "samples": 69,
+      "paired": 69,
+      "lost": 0,
+      "gained": 0,
+      "changed": 69,
+      "before": {
+        "n": 69,
+        "rms": 1.4742532023291448,
+        "median": -1.46756622632779,
+        "p95abs": 1.7147429841402868,
+        "maxabs": 1.7727291901949798
+      },
+      "after": {
+        "n": 69,
+        "rms": 0.009406386164255145,
+        "median": -0.00022857984340873827,
+        "p95abs": 0.017693057382470553,
+        "maxabs": 0.02274200757778999
+      }
+    },
+    "inner14": {
+      "samples": 30,
+      "paired": 30,
+      "lost": 0,
+      "gained": 0,
+      "changed": 30,
+      "before": {
+        "n": 30,
+        "rms": 0.5591855672764449,
+        "median": -0.38624170240200684,
+        "p95abs": 0.9899850190523944,
+        "maxabs": 1.0740746491793516
+      },
+      "after": {
+        "n": 30,
+        "rms": 0.03263612345943172,
+        "median": -0.027860049569977008,
+        "p95abs": 0.04856000074185046,
+        "maxabs": 0.0542034333590351
+      },
+      "holdout": {
+        "samples": 7,
+        "paired": 7,
+        "lost": 0,
+        "gained": 0,
+        "changed": 7,
+        "before": {
+          "n": 7,
+          "rms": 0.46041911816024145,
+          "median": -0.3021758454684118,
+          "p95abs": 0.7361551545504453,
+          "maxabs": 0.7712804597262277
+        },
+        "after": {
+          "n": 7,
+          "rms": 0.032301569106893406,
+          "median": -0.026588687265288513,
+          "p95abs": 0.04730096753872743,
+          "maxabs": 0.04999811109341579
+        }
+      }
+    },
+    "inner14_all": {
+      "samples": 30,
+      "paired": 30,
+      "lost": 0,
+      "gained": 0,
+      "changed": 30,
+      "before": {
+        "n": 30,
+        "rms": 0.5591855672764449,
+        "median": -0.38624170240200684,
+        "p95abs": 0.9899850190523944,
+        "maxabs": 1.0740746491793516
+      },
+      "after": {
+        "n": 30,
+        "rms": 0.03263612345943172,
+        "median": -0.027860049569977008,
+        "p95abs": 0.04856000074185046,
+        "maxabs": 0.0542034333590351
+      }
+    },
+    "upper14": {
+      "samples": 39,
+      "paired": 39,
+      "lost": 0,
+      "gained": 0,
+      "changed": 39,
+      "before": {
+        "n": 39,
+        "rms": 2.08190087301672,
+        "median": -2.078232730234035,
+        "p95abs": 2.305476016366852,
+        "maxabs": 2.4422720368746695
+      },
+      "after": {
+        "n": 39,
+        "rms": 0.045638251431627364,
+        "median": -0.00023529371060249105,
+        "p95abs": 0.09387685865201265,
+        "maxabs": 0.20349090894497124
+      },
+      "holdout": {
+        "samples": 9,
+        "paired": 9,
+        "lost": 0,
+        "gained": 0,
+        "changed": 9,
+        "before": {
+          "n": 9,
+          "rms": 2.1511818001113694,
+          "median": -2.1359469636324775,
+          "p95abs": 2.344133853280914,
+          "maxabs": 2.4422720368746695
+        },
+        "after": {
+          "n": 9,
+          "rms": 0.04817364570673807,
+          "median": -0.002636416757468396,
+          "p95abs": 0.10032931226529057,
+          "maxabs": 0.10549127515591294
+        }
+      }
+    },
+    "upper14_all": {
+      "samples": 45,
+      "paired": 45,
+      "lost": 0,
+      "gained": 0,
+      "changed": 45,
+      "before": {
+        "n": 45,
+        "rms": 2.2735329235089474,
+        "median": -2.0958261140230974,
+        "p95abs": 3.320397769296539,
+        "maxabs": 3.611883242929352
+      },
+      "after": {
+        "n": 45,
+        "rms": 0.40216663170319106,
+        "median": -0.00284881910123147,
+        "p95abs": 1.196943545663725,
+        "maxabs": 1.3399563630465394
+      }
+    },
+    "end14": {
+      "samples": 79,
+      "paired": 79,
+      "lost": 0,
+      "gained": 0,
+      "changed": 79,
+      "before": {
+        "n": 79,
+        "rms": 0.8321470284757443,
+        "median": -0.8033114655856011,
+        "p95abs": 1.074913516366851,
+        "maxabs": 1.139594424569978
+      },
+      "after": {
+        "n": 79,
+        "rms": 0.03589099428413823,
+        "median": -0.02662384351528857,
+        "p95abs": 0.05355536206997442,
+        "maxabs": 0.1312478605862779
+      },
+      "holdout": {
+        "samples": 17,
+        "paired": 17,
+        "lost": 0,
+        "gained": 0,
+        "changed": 17,
+        "before": {
+          "n": 17,
+          "rms": 0.7953981397749893,
+          "median": -0.767951968515284,
+          "p95abs": 1.0394149812105993,
+          "maxabs": 1.0418808015230994
+        },
+        "after": {
+          "n": 17,
+          "rms": 0.032751935494755635,
+          "median": -0.014250796640290275,
+          "p95abs": 0.052802671429888905,
+          "maxabs": 0.05370697339809993
+        }
+      }
+    },
+    "end14_all": {
+      "samples": 79,
+      "paired": 79,
+      "lost": 0,
+      "gained": 0,
+      "changed": 79,
+      "before": {
+        "n": 79,
+        "rms": 0.8321470284757443,
+        "median": -0.8033114655856011,
+        "p95abs": 1.074913516366851,
+        "maxabs": 1.139594424569978
+      },
+      "after": {
+        "n": 79,
+        "rms": 0.03589099428413823,
+        "median": -0.02662384351528857,
+        "p95abs": 0.05355536206997442,
+        "maxabs": 0.1312478605862779
+      }
+    },
+    "low14": {
+      "samples": 20,
+      "paired": 20,
+      "lost": 0,
+      "gained": 0,
+      "changed": 20,
+      "before": {
+        "n": 20,
+        "rms": 5.66114240891764,
+        "median": 5.658948055898776,
+        "p95abs": 5.7544237028714305,
+        "maxabs": 5.804791561758151
+      },
+      "after": {
+        "n": 20,
+        "rms": 0.014024377253535378,
+        "median": 0.0007879606839331643,
+        "p95abs": 0.027490628238582105,
+        "maxabs": 0.029255069101225217
+      },
+      "holdout": {
+        "samples": 4,
+        "paired": 4,
+        "lost": 0,
+        "gained": 0,
+        "changed": 4,
+        "before": {
+          "n": 4,
+          "rms": 5.632655151538445,
+          "median": 5.618417965566746,
+          "p95abs": 5.712433163320651,
+          "maxabs": 5.725964657461276
+        },
+        "after": {
+          "n": 4,
+          "rms": 0.01603350908630413,
+          "median": 0.0009204069729946696,
+          "p95abs": 0.026824800812264366,
+          "maxabs": 0.029255069101225217
+        }
+      }
+    },
+    "low14_all": {
+      "samples": 21,
+      "paired": 21,
+      "lost": 0,
+      "gained": 0,
+      "changed": 21,
+      "before": {
+        "n": 21,
+        "rms": 5.761809976434343,
+        "median": 5.654742123281586,
+        "p95abs": 5.804791561758151,
+        "maxabs": 7.496457217538719
+      },
+      "after": {
+        "n": 21,
+        "rms": 2.884003589704083,
+        "median": 0.0005007902737759196,
+        "p95abs": 0.029255069101225217,
+        "maxabs": 13.216015933359031
+      }
+    },
+    "lower14": {
+      "samples": 13,
+      "paired": 13,
+      "lost": 0,
+      "gained": 0,
+      "changed": 13,
+      "before": {
+        "n": 13,
+        "rms": 1.1840360143338386,
+        "median": 1.1734774748440842,
+        "p95abs": 1.3034592863675272,
+        "maxabs": 1.334032040273776
+      },
+      "after": {
+        "n": 13,
+        "rms": 0.009982064114066417,
+        "median": 0.003734799062840466,
+        "p95abs": 0.017606527578460877,
+        "maxabs": 0.020830135976900976
+      },
+      "holdout": {
+        "samples": 3,
+        "paired": 3,
+        "lost": 0,
+        "gained": 0,
+        "changed": 3,
+        "before": {
+          "n": 3,
+          "rms": 1.2653034698239367,
+          "median": 1.283077450430028,
+          "p95abs": 1.3289365812894012,
+          "maxabs": 1.334032040273776
+        },
+        "after": {
+          "n": 3,
+          "rms": 0.014316492752536991,
+          "median": 0.012924496328459156,
+          "p95abs": 0.020039572012056795,
+          "maxabs": 0.020830135976900976
+        }
+      }
+    },
+    "lower14_all": {
+      "samples": 13,
+      "paired": 13,
+      "lost": 0,
+      "gained": 0,
+      "changed": 13,
+      "before": {
+        "n": 13,
+        "rms": 1.1840360143338386,
+        "median": 1.1734774748440842,
+        "p95abs": 1.3034592863675272,
+        "maxabs": 1.334032040273776
+      },
+      "after": {
+        "n": 13,
+        "rms": 0.009982064114066417,
+        "median": 0.003734799062840466,
+        "p95abs": 0.017606527578460877,
+        "maxabs": 0.020830135976900976
+      }
+    },
+    "balcony15": {
+      "samples": 50,
+      "paired": 50,
+      "lost": 0,
+      "gained": 0,
+      "changed": 50,
+      "before": {
+        "n": 50,
+        "rms": 2.2091032801833688,
+        "median": 2.2159448820706444,
+        "p95abs": 2.2359448820706547,
+        "maxabs": 2.2359753996487797
+      },
+      "after": {
+        "n": 50,
+        "rms": 0.027255658954279116,
+        "median": 0.0011316496487694394,
+        "p95abs": 0.03001425489224231,
+        "maxabs": 0.14314081128873113
+      },
+      "holdout": {
+        "samples": 11,
+        "paired": 11,
+        "lost": 0,
+        "gained": 0,
+        "changed": 11,
+        "before": {
+          "n": 11,
+          "rms": 2.1999556749865214,
+          "median": 2.2159448820706444,
+          "p95abs": 2.2209525114651782,
+          "maxabs": 2.2259448820706496
+        },
+        "after": {
+          "n": 11,
+          "rms": 0.0443271186829771,
+          "median": -4.327710904306059e-05,
+          "p95abs": 0.08493646558560641,
+          "maxabs": 0.14314081128873113
+        }
+      }
+    },
+    "balcony15_all": {
+      "samples": 50,
+      "paired": 50,
+      "lost": 0,
+      "gained": 0,
+      "changed": 50,
+      "before": {
+        "n": 50,
+        "rms": 2.2091032801833688,
+        "median": 2.2159448820706444,
+        "p95abs": 2.2359448820706547,
+        "maxabs": 2.2359753996487797
+      },
+      "after": {
+        "n": 50,
+        "rms": 0.027255658954279116,
+        "median": 0.0011316496487694394,
+        "p95abs": 0.03001425489224231,
+        "maxabs": 0.14314081128873113
+      }
+    },
+    "roof15": {
+      "samples": 247,
+      "paired": 247,
+      "lost": 0,
+      "gained": 0,
+      "changed": 247,
+      "before": {
+        "n": 247,
+        "rms": 0.9819080747376366,
+        "median": -0.9640551179293482,
+        "p95abs": 1.073055117929357,
+        "maxabs": 1.103055117929344
+      },
+      "after": {
+        "n": 247,
+        "rms": 0.050865092133994406,
+        "median": 0.011031551992530808,
+        "p95abs": 0.09013452275768116,
+        "maxabs": 0.12550079664028146
+      },
+      "holdout": {
+        "samples": 54,
+        "paired": 54,
+        "lost": 0,
+        "gained": 0,
+        "changed": 54,
+        "before": {
+          "n": 54,
+          "rms": 0.9784828136162563,
+          "median": -0.9640551179293482,
+          "p95abs": 1.0671951997164661,
+          "maxabs": 1.0740551179293476
+        },
+        "after": {
+          "n": 54,
+          "rms": 0.04467542792168496,
+          "median": 0.01761278978549541,
+          "p95abs": 0.08190696119107556,
+          "maxabs": 0.10208440843783251
+        }
+      }
+    },
+    "roof15_all": {
+      "samples": 317,
+      "paired": 317,
+      "lost": 0,
+      "gained": 0,
+      "changed": 314,
+      "before": {
+        "n": 317,
+        "rms": 2.3488754146890294,
+        "median": -0.9830551179293536,
+        "p95abs": 4.035855117929356,
+        "maxabs": 16.153598941171538
+      },
+      "after": {
+        "n": 317,
+        "rms": 1.5657394772261872,
+        "median": 0.006835385000343308,
+        "p95abs": 0.09986927681230211,
+        "maxabs": 16.153598941171538
+      }
+    },
+    "first15": {
+      "samples": 34,
+      "paired": 34,
+      "lost": 0,
+      "gained": 0,
+      "changed": 34,
+      "before": {
+        "n": 34,
+        "rms": 3.4432154298239315,
+        "median": -3.4440398591402896,
+        "p95abs": 3.4740451997164628,
+        "maxabs": 3.4840398591402817
+      },
+      "after": {
+        "n": 34,
+        "rms": 0.013665812105028706,
+        "median": 0.0034781462308046684,
+        "p95abs": 0.02628733616004907,
+        "maxabs": 0.03633600171841067
+      },
+      "holdout": {
+        "samples": 7,
+        "paired": 7,
+        "lost": 0,
+        "gained": 0,
+        "changed": 7,
+        "before": {
+          "n": 7,
+          "rms": 3.435527054047825,
+          "median": -3.4240703767184186,
+          "p95abs": 3.4610551179293467,
+          "maxabs": 3.464055117929348
+        },
+        "after": {
+          "n": 7,
+          "rms": 0.01251308277599438,
+          "median": 0.006013851797206371,
+          "p95abs": 0.022063168203457904,
+          "maxabs": 0.02220342699251887
+        }
+      }
+    },
+    "first15_all": {
+      "samples": 34,
+      "paired": 34,
+      "lost": 0,
+      "gained": 0,
+      "changed": 34,
+      "before": {
+        "n": 34,
+        "rms": 3.4432154298239315,
+        "median": -3.4440398591402896,
+        "p95abs": 3.4740451997164628,
+        "maxabs": 3.4840398591402817
+      },
+      "after": {
+        "n": 34,
+        "rms": 0.013665812105028706,
+        "median": 0.0034781462308046684,
+        "p95abs": 0.02628733616004907,
+        "maxabs": 0.03633600171841067
+      }
+    },
+    "second15": {
+      "samples": 25,
+      "paired": 25,
+      "lost": 0,
+      "gained": 0,
+      "changed": 25,
+      "before": {
+        "n": 25,
+        "rms": 4.074104420783482,
+        "median": -4.063070376718414,
+        "p95abs": 4.163067324960596,
+        "maxabs": 4.19307037671841
+      },
+      "after": {
+        "n": 25,
+        "rms": 0.017677950695685708,
+        "median": -0.0029354890231019226,
+        "p95abs": 0.033476089609033005,
+        "maxabs": 0.03646819750034069
+      },
+      "holdout": {
+        "samples": 6,
+        "paired": 6,
+        "lost": 0,
+        "gained": 0,
+        "changed": 6,
+        "before": {
+          "n": 6,
+          "rms": 4.055613108245172,
+          "median": -4.038555117929349,
+          "p95abs": 4.135566562021147,
+          "maxabs": 4.143070376718413
+        },
+        "after": {
+          "n": 6,
+          "rms": 0.020014189920070993,
+          "median": -0.01601037915981607,
+          "p95abs": 0.030858493173486323,
+          "maxabs": 0.03386102613247033
+        }
+      }
+    },
+    "second15_all": {
+      "samples": 25,
+      "paired": 25,
+      "lost": 0,
+      "gained": 0,
+      "changed": 25,
+      "before": {
+        "n": 25,
+        "rms": 4.074104420783482,
+        "median": -4.063070376718414,
+        "p95abs": 4.163067324960596,
+        "maxabs": 4.19307037671841
+      },
+      "after": {
+        "n": 25,
+        "rms": 0.017677950695685708,
+        "median": -0.0029354890231019226,
+        "p95abs": 0.033476089609033005,
+        "maxabs": 0.03646819750034069
+      }
+    },
+    "rear15": {
+      "samples": 33,
+      "paired": 33,
+      "lost": 0,
+      "gained": 0,
+      "changed": 33,
+      "before": {
+        "n": 33,
+        "rms": 3.3077148023355623,
+        "median": -3.313055117929352,
+        "p95abs": 3.3510734284762265,
+        "maxabs": 3.363055117929349
+      },
+      "after": {
+        "n": 33,
+        "rms": 0.018823448551953892,
+        "median": -0.0072897370699820385,
+        "p95abs": 0.03203728929721592,
+        "maxabs": 0.058442691171535444
+      },
+      "holdout": {
+        "samples": 7,
+        "paired": 7,
+        "lost": 0,
+        "gained": 0,
+        "changed": 7,
+        "before": {
+          "n": 7,
+          "rms": 3.323194896317034,
+          "median": -3.323055117929357,
+          "p95abs": 3.363055117929349,
+          "maxabs": 3.363055117929349
+        },
+        "after": {
+          "n": 7,
+          "rms": 0.029035681992530583,
+          "median": -0.02104461988247408,
+          "p95abs": 0.04967450269497531,
+          "maxabs": 0.058442691171535444
+        }
+      }
+    },
+    "rear15_all": {
+      "samples": 33,
+      "paired": 33,
+      "lost": 0,
+      "gained": 0,
+      "changed": 33,
+      "before": {
+        "n": 33,
+        "rms": 3.3077148023355623,
+        "median": -3.313055117929352,
+        "p95abs": 3.3510734284762265,
+        "maxabs": 3.363055117929349
+      },
+      "after": {
+        "n": 33,
+        "rms": 0.018823448551953892,
+        "median": -0.0072897370699820385,
+        "p95abs": 0.03203728929721592,
+        "maxabs": 0.058442691171535444
+      }
+    },
+    "roof16": {
+      "samples": 66,
+      "paired": 66,
+      "lost": 0,
+      "gained": 0,
+      "changed": 66,
+      "before": {
+        "n": 66,
+        "rms": 1.5852917088079894,
+        "median": -1.5606624787691956,
+        "p95abs": 1.848194369638339,
+        "maxabs": 1.8886602204684095
+      },
+      "after": {
+        "n": 66,
+        "rms": 0.05025909492048542,
+        "median": -0.02473443921841323,
+        "p95abs": 0.10014065710921116,
+        "maxabs": 0.1832244294527854
+      },
+      "holdout": {
+        "samples": 15,
+        "paired": 15,
+        "lost": 0,
+        "gained": 0,
+        "changed": 15,
+        "before": {
+          "n": 15,
+          "rms": 1.5810586333186227,
+          "median": -1.583915957773101,
+          "p95abs": 1.7876485017184152,
+          "maxabs": 1.8521532624606039
+        },
+        "after": {
+          "n": 15,
+          "rms": 0.04959292949589388,
+          "median": -0.033323306405911524,
+          "p95abs": 0.08766583570279064,
+          "maxabs": 0.10627069410122658
+        }
+      }
+    },
+    "roof16_all": {
+      "samples": 66,
+      "paired": 66,
+      "lost": 0,
+      "gained": 0,
+      "changed": 66,
+      "before": {
+        "n": 66,
+        "rms": 1.5852917088079894,
+        "median": -1.5606624787691956,
+        "p95abs": 1.848194369638339,
+        "maxabs": 1.8886602204684095
+      },
+      "after": {
+        "n": 66,
+        "rms": 0.05025909492048542,
+        "median": -0.02473443921841323,
+        "p95abs": 0.10014065710921116,
+        "maxabs": 0.1832244294527854
+      }
+    },
+    "ridge16": {
+      "samples": 35,
+      "paired": 35,
+      "lost": 0,
+      "gained": 0,
+      "changed": 35,
+      "before": {
+        "n": 35,
+        "rms": 1.5416892215033526,
+        "median": -1.5443883698824692,
+        "p95abs": 1.6334645417574791,
+        "maxabs": 1.6996819489840362
+      },
+      "after": {
+        "n": 35,
+        "rms": 0.04763545515043222,
+        "median": -0.014168643319976582,
+        "p95abs": 0.08891607984341611,
+        "maxabs": 0.12766046460903624
+      },
+      "holdout": {
+        "samples": 8,
+        "paired": 8,
+        "lost": 0,
+        "gained": 0,
+        "changed": 8,
+        "before": {
+          "n": 8,
+          "rms": 1.5351118751985122,
+          "median": -1.5438024323824706,
+          "p95abs": 1.5706622956637246,
+          "maxabs": 1.5809734528902908
+        },
+        "after": {
+          "n": 8,
+          "rms": 0.04907346014532019,
+          "median": -0.01168756421841266,
+          "p95abs": 0.09574240430630282,
+          "maxabs": 0.10627252515591579
+        }
+      }
+    },
+    "ridge16_all": {
+      "samples": 35,
+      "paired": 35,
+      "lost": 0,
+      "gained": 0,
+      "changed": 35,
+      "before": {
+        "n": 35,
+        "rms": 1.5416892215033526,
+        "median": -1.5443883698824692,
+        "p95abs": 1.6334645417574791,
+        "maxabs": 1.6996819489840362
+      },
+      "after": {
+        "n": 35,
+        "rms": 0.04763545515043222,
+        "median": -0.014168643319976582,
+        "p95abs": 0.08891607984341611,
+        "maxabs": 0.12766046460903624
+      }
+    },
+    "rear16": {
+      "samples": 19,
+      "paired": 19,
+      "lost": 0,
+      "gained": 0,
+      "changed": 19,
+      "before": {
+        "n": 19,
+        "rms": 0.9380819858191072,
+        "median": 0.9343634611722109,
+        "p95abs": 0.9927107512112741,
+        "maxabs": 1.0059338957425226
+      },
+      "after": {
+        "n": 19,
+        "rms": 0.03188703504918801,
+        "median": -0.03334894117153908,
+        "p95abs": 0.043149550886448645,
+        "maxabs": 0.045057430898772566
+      },
+      "holdout": {
+        "samples": 4,
+        "paired": 4,
+        "lost": 0,
+        "gained": 0,
+        "changed": 4,
+        "before": {
+          "n": 4,
+          "rms": 0.9530384051818516,
+          "median": 0.9412158781644031,
+          "p95abs": 0.9838607145901811,
+          "maxabs": 0.9912415129300243
+        },
+        "after": {
+          "n": 4,
+          "rms": 0.02393135759547515,
+          "median": -0.003984011972317347,
+          "p95abs": 0.03918015524242263,
+          "maxabs": 0.04260259691439927
+        }
+      }
+    },
+    "rear16_all": {
+      "samples": 19,
+      "paired": 19,
+      "lost": 0,
+      "gained": 0,
+      "changed": 19,
+      "before": {
+        "n": 19,
+        "rms": 0.9380819858191072,
+        "median": 0.9343634611722109,
+        "p95abs": 0.9927107512112741,
+        "maxabs": 1.0059338957425226
+      },
+      "after": {
+        "n": 19,
+        "rms": 0.03188703504918801,
+        "median": -0.03334894117153908,
+        "p95abs": 0.043149550886448645,
+        "maxabs": 0.045057430898772566
+      }
+    },
+    "roof17": {
+      "samples": 19,
+      "paired": 19,
+      "lost": 0,
+      "gained": 0,
+      "changed": 19,
+      "before": {
+        "n": 19,
+        "rms": 1.2849390886955863,
+        "median": -1.290946597421538,
+        "p95abs": 1.3203048737887237,
+        "maxabs": 1.324862002694978
+      },
+      "after": {
+        "n": 19,
+        "rms": 0.03560339950465904,
+        "median": -0.023087710702789366,
+        "p95abs": 0.055607180917633746,
+        "maxabs": 0.06427484449184817
+      },
+      "holdout": {
+        "samples": 4,
+        "paired": 4,
+        "lost": 0,
+        "gained": 0,
+        "changed": 4,
+        "before": {
+          "n": 4,
+          "rms": 1.2972256551334407,
+          "median": -1.3045720857027874,
+          "p95abs": 1.3241024812106024,
+          "maxabs": 1.324862002694978
+        },
+        "after": {
+          "n": 4,
+          "rms": 0.043217154137051406,
+          "median": -0.03667230542935229,
+          "p95abs": 0.06283023389614577,
+          "maxabs": 0.06427484449184817
+        }
+      }
+    },
+    "roof17_all": {
+      "samples": 19,
+      "paired": 19,
+      "lost": 0,
+      "gained": 0,
+      "changed": 19,
+      "before": {
+        "n": 19,
+        "rms": 1.2849390886955863,
+        "median": -1.290946597421538,
+        "p95abs": 1.3203048737887237,
+        "maxabs": 1.324862002694978
+      },
+      "after": {
+        "n": 19,
+        "rms": 0.03560339950465904,
+        "median": -0.023087710702789366,
+        "p95abs": 0.055607180917633746,
+        "maxabs": 0.06427484449184817
+      }
+    },
+    "inner17": {
+      "samples": 43,
+      "paired": 43,
+      "lost": 0,
+      "gained": 0,
+      "changed": 43,
+      "before": {
+        "n": 43,
+        "rms": 0.6277703550372439,
+        "median": -0.5215575593355979,
+        "p95abs": 1.0142012971285708,
+        "maxabs": 1.1012163728121607
+      },
+      "after": {
+        "n": 43,
+        "rms": 0.013166215392971794,
+        "median": 0.00049444261752285,
+        "p95abs": 0.03115229746847844,
+        "maxabs": 0.03411371167935329
+      },
+      "holdout": {
+        "samples": 9,
+        "paired": 9,
+        "lost": 0,
+        "gained": 0,
+        "changed": 9,
+        "before": {
+          "n": 9,
+          "rms": 0.6202892351789202,
+          "median": -0.5303130524996646,
+          "p95abs": 0.9129828523043527,
+          "maxabs": 1.0789135163668533
+        },
+        "after": {
+          "n": 9,
+          "rms": 0.013599271002842092,
+          "median": -0.00150445874966465,
+          "p95abs": 0.02649974428899781,
+          "maxabs": 0.03411371167935329
+        }
+      }
+    },
+    "inner17_all": {
+      "samples": 43,
+      "paired": 43,
+      "lost": 0,
+      "gained": 0,
+      "changed": 43,
+      "before": {
+        "n": 43,
+        "rms": 0.6277703550372439,
+        "median": -0.5215575593355979,
+        "p95abs": 1.0142012971285708,
+        "maxabs": 1.1012163728121607
+      },
+      "after": {
+        "n": 43,
+        "rms": 0.013166215392971794,
+        "median": 0.00049444261752285,
+        "p95abs": 0.03115229746847844,
+        "maxabs": 0.03411371167935329
+      }
+    }
+  },
+  "largestResiduals": {
+    "building13": [
+      {
+        "point": [
+          -20.750088247470558,
+          5.855286801233888,
+          11.334735659921535
+        ],
+        "surface": 12.125518798828125,
+        "object": "0062 · Plaça Major · cubierta-13 · tiles"
+      },
+      {
+        "point": [
+          -20.76008824747987,
+          6.305286801420152,
+          11.254735659921536
+        ],
+        "surface": 12.033554077148438,
+        "object": "0062 · Plaça Major · cubierta-13 · tiles"
+      },
+      {
+        "point": [
+          -20.76008824747987,
+          6.755286801606417,
+          11.254735659921536
+        ],
+        "surface": 12.003662109375,
+        "object": "0062 · Plaça Major · cubierta-13 · tiles"
+      }
+    ],
+    "whole13": [
+      {
+        "point": [
+          -21.860088247573003,
+          10.155286801978946,
+          9.324735659921537
+        ],
+        "surface": 11.602066040039062,
+        "object": "0062 · Plaça Major · cubierta-13 · tiles"
+      },
+      {
+        "point": [
+          -17.310088247526437,
+          8.105286801233888,
+          9.924735659921538
+        ],
+        "surface": 12.20001220703125,
+        "object": "0062 · Plaça Major · cubierta-13 · tiles"
+      },
+      {
+        "point": [
+          -22.240088247461244,
+          10.2652868013829,
+          9.30473565992154
+        ],
+        "surface": 11.534027099609375,
+        "object": "0062 · Plaça Major · cubierta-13 · tiles"
+      }
+    ],
+    "building14": [
+      {
+        "point": [
+          -28.88008824759163,
+          18.67528680153191,
+          17.00373565992153
+        ],
+        "surface": 3.7877197265625,
+        "object": "02 · 14 · Terrazas interiores y cota baja de fondo"
+      },
+      {
+        "point": [
+          -17.490088247461244,
+          13.855286801233888,
+          17.294735659921542
+        ],
+        "surface": 10.010452270507812,
+        "object": "02 · 14 · Terrazas interiores y cota baja de fondo"
+      },
+      {
+        "point": [
+          -17.500088247470558,
+          14.32528680190444,
+          17.284735659921537
+        ],
+        "surface": 10.008651733398438,
+        "object": "02 · 14 · Terrazas interiores y cota baja de fondo"
+      }
+    ],
+    "whole14": [
+      {
+        "point": [
+          -28.88008824759163,
+          18.67528680153191,
+          17.00373565992153
+        ],
+        "surface": 3.7877197265625,
+        "object": "02 · 14 · Terrazas interiores y cota baja de fondo"
+      },
+      {
+        "point": [
+          -17.490088247461244,
+          13.855286801233888,
+          17.294735659921542
+        ],
+        "surface": 10.010452270507812,
+        "object": "02 · 14 · Terrazas interiores y cota baja de fondo"
+      },
+      {
+        "point": [
+          -17.500088247470558,
+          14.32528680190444,
+          17.284735659921537
+        ],
+        "surface": 10.008651733398438,
+        "object": "02 · 14 · Terrazas interiores y cota baja de fondo"
+      }
+    ],
+    "both": [
+      {
+        "point": [
+          -28.88008824759163,
+          18.67528680153191,
+          17.00373565992153
+        ],
+        "surface": 3.7877197265625,
+        "object": "02 · 14 · Terrazas interiores y cota baja de fondo"
+      },
+      {
+        "point": [
+          -17.490088247461244,
+          13.855286801233888,
+          17.294735659921542
+        ],
+        "surface": 10.010452270507812,
+        "object": "02 · 14 · Terrazas interiores y cota baja de fondo"
+      },
+      {
+        "point": [
+          -17.500088247470558,
+          14.32528680190444,
+          17.284735659921537
+        ],
+        "surface": 10.008651733398438,
+        "object": "02 · 14 · Terrazas interiores y cota baja de fondo"
+      }
+    ],
+    "building12": [
+      {
+        "point": [
+          -21.110088247573003,
+          2.215286801569164,
+          11.974735659921535
+        ],
+        "surface": 10.399261474609375,
+        "object": "02 · 12 · Terraza anterior y pretil"
+      },
+      {
+        "point": [
+          -20.690088247531094,
+          2.2252868013456464,
+          11.934735659921536
+        ],
+        "surface": 10.397781372070312,
+        "object": "02 · 12 · Terraza anterior y pretil"
+      },
+      {
+        "point": [
+          -20.280088247498497,
+          2.1552868019789457,
+          11.894735659921537
+        ],
+        "surface": 10.397506713867188,
+        "object": "02 · 12 · Terraza anterior y pretil"
+      }
+    ],
+    "whole12": [
+      {
+        "point": [
+          -18.120088247582316,
+          -2.154713198542595,
+          10.444735659921534
+        ],
+        "surface": 14.051712036132812,
+        "object": "0029 · Plaça Major · cubierta-11 · plaster"
+      },
+      {
+        "point": [
+          -19.54008824750781,
+          -1.8047131979838014,
+          10.454735659921539
+        ],
+        "surface": 14.051712036132812,
+        "object": "0029 · Plaça Major · cubierta-11 · plaster"
+      },
+      {
+        "point": [
+          -20.200088247540407,
+          -1.574713198468089,
+          10.454735659921539
+        ],
+        "surface": 14.051712036132812,
+        "object": "0029 · Plaça Major · cubierta-11 · plaster"
+      }
+    ],
+    "westAll": [
+      {
+        "point": [
+          -28.88008824759163,
+          18.67528680153191,
+          17.00373565992153
+        ],
+        "surface": 3.7877197265625,
+        "object": "02 · 14 · Terrazas interiores y cota baja de fondo"
+      },
+      {
+        "point": [
+          -13.830088247545063,
+          27.905286801978946,
+          2.153735659921537
+        ],
+        "surface": 11.84490966796875,
+        "object": "02 · 17 · Terraza tras el faldón"
+      },
+      {
+        "point": [
+          -13.840088247554377,
+          28.39528680127114,
+          2.1837356599215383
+        ],
+        "surface": 11.836318969726562,
+        "object": "02 · 17 · Terraza tras el faldón"
+      }
+    ],
+    "context": [
+      {
+        "point": [
+          34.77991175244097,
+          20.085286801680923,
+          14.625735659921531
+        ],
+        "surface": 2.154296875,
+        "object": "0481 · Caserío · caserio-este · plaster"
+      },
+      {
+        "point": [
+          34.81991175247822,
+          18.085286801680923,
+          14.625735659921531
+        ],
+        "surface": 2.1543121337890625,
+        "object": "0481 · Caserío · caserio-este · plaster"
+      },
+      {
+        "point": [
+          34.79991175245959,
+          19.095286801457405,
+          14.625735659921531
+        ],
+        "surface": 2.1543121337890625,
+        "object": "0481 · Caserío · caserio-este · plaster"
+      }
+    ],
+    "building15": [
+      {
+        "point": [
+          -33.72008824755903,
+          22.475286801345646,
+          18.25373565992153
+        ],
+        "surface": 15.833038330078125,
+        "object": "0099 · Plaça Major · cubierta-15 · terrace"
+      },
+      {
+        "point": [
+          -34.020088247489184,
+          16.4452868020162,
+          18.223735659921545
+        ],
+        "surface": 15.803085327148438,
+        "object": "0099 · Plaça Major · cubierta-15 · terrace"
+      },
+      {
+        "point": [
+          -33.18008824752178,
+          22.285286801867187,
+          18.21373565992154
+        ],
+        "surface": 15.834762573242188,
+        "object": "0099 · Plaça Major · cubierta-15 · terrace"
+      }
+    ],
+    "whole15": [
+      {
+        "point": [
+          -31.51008824747987,
+          20.385286801494658,
+          2.643735659921539
+        ],
+        "surface": 15.833908081054688,
+        "object": "0099 · Plaça Major · cubierta-15 · terrace"
+      },
+      {
+        "point": [
+          -15.07008824753575,
+          22.105286801233888,
+          9.52473565992154
+        ],
+        "surface": 16.190673828125,
+        "object": "0100 · Plaça Major · cubierta-15 · plaster"
+      },
+      {
+        "point": [
+          -12.900088247610256,
+          21.41528680175543,
+          12.444735659921534
+        ],
+        "surface": 15.929290771484375,
+        "object": "0099 · Plaça Major · cubierta-15 · terrace"
+      }
+    ],
+    "building16": [
+      {
+        "point": [
+          -13.360088247573003,
+          26.065286801196635,
+          11.964735659921537
+        ],
+        "surface": 9.486083984375,
+        "object": "0232 · Plaça Major · cubierta-16 · tiles"
+      },
+      {
+        "point": [
+          -12.480088247451931,
+          25.6952868020162,
+          12.664735659921533
+        ],
+        "surface": 12.33843994140625,
+        "object": "0232 · Plaça Major · cubierta-16 · tiles"
+      },
+      {
+        "point": [
+          -9.090088247554377,
+          24.625286801718175,
+          13.164735659921533
+        ],
+        "surface": 12.936309814453125,
+        "object": "0232 · Plaça Major · cubierta-16 · tiles"
+      }
+    ],
+    "whole16": [
+      {
+        "point": [
+          -9.400088247610256,
+          20.635286801494658,
+          12.704735659921539
+        ],
+        "surface": 16.211318969726562,
+        "object": "0100 · Plaça Major · cubierta-15 · plaster"
+      },
+      {
+        "point": [
+          -12.400088247610256,
+          21.64528680127114,
+          12.574735659921544
+        ],
+        "surface": 15.912506103515625,
+        "object": "0086 · Plaça Major · fachada-15 · trim"
+      },
+      {
+        "point": [
+          -12.020088247489184,
+          21.365286801941693,
+          12.684735659921543
+        ],
+        "surface": 15.91302490234375,
+        "object": "0086 · Plaça Major · fachada-15 · trim"
+      }
+    ],
+    "building17": [
+      {
+        "point": [
+          -13.830088247545063,
+          27.905286801978946,
+          2.153735659921537
+        ],
+        "surface": 11.84490966796875,
+        "object": "02 · 17 · Terraza tras el faldón"
+      },
+      {
+        "point": [
+          -13.840088247554377,
+          28.39528680127114,
+          2.1837356599215383
+        ],
+        "surface": 11.836318969726562,
+        "object": "02 · 17 · Terraza tras el faldón"
+      },
+      {
+        "point": [
+          -5.700088247540407,
+          26.905286801978946,
+          15.23473565992154
+        ],
+        "surface": 11.996337890625,
+        "object": "0207 · Plaça Major · cubierta-17 · tiles"
+      }
+    ],
+    "whole17": [
+      {
+        "point": [
+          -14.230088247451931,
+          26.995286801829934,
+          2.163735659921535
+        ],
+        "surface": 11.864303588867188,
+        "object": "02 · 17 · Terraza tras el faldón"
+      },
+      {
+        "point": [
+          -14.240088247461244,
+          27.465286801569164,
+          2.163735659921535
+        ],
+        "surface": 11.856048583984375,
+        "object": "02 · 17 · Terraza tras el faldón"
+      },
+      {
+        "point": [
+          -13.830088247545063,
+          27.905286801978946,
+          2.153735659921537
+        ],
+        "surface": 11.84490966796875,
+        "object": "02 · 17 · Terraza tras el faldón"
+      }
+    ],
+    "westWhole": [
+      {
+        "point": [
+          -28.88008824759163,
+          18.67528680153191,
+          17.00373565992153
+        ],
+        "surface": 3.7877197265625,
+        "object": "02 · 14 · Terrazas interiores y cota baja de fondo"
+      },
+      {
+        "point": [
+          -31.51008824747987,
+          20.385286801494658,
+          2.643735659921539
+        ],
+        "surface": 15.833908081054688,
+        "object": "0099 · Plaça Major · cubierta-15 · terrace"
+      },
+      {
+        "point": [
+          -14.230088247451931,
+          26.995286801829934,
+          2.163735659921535
+        ],
+        "surface": 11.864303588867188,
+        "object": "02 · 17 · Terraza tras el faldón"
+      }
+    ],
+    "otherFronts": [
+      {
+        "point": [
+          -27.740088247461244,
+          -6.364713198505342,
+          5.354735659921538
+        ],
+        "surface": 13.56170654296875,
+        "object": "0028 · Plaça Major · cubierta-11 · terrace"
+      },
+      {
+        "point": [
+          -28.300088247517124,
+          -6.374713198281825,
+          5.374735659921541
+        ],
+        "surface": 13.56170654296875,
+        "object": "0028 · Plaça Major · cubierta-11 · terrace"
+      },
+      {
+        "point": [
+          -27.340088247554377,
+          -6.8147131986916065,
+          5.374735659921541
+        ],
+        "surface": 13.56170654296875,
+        "object": "0028 · Plaça Major · cubierta-11 · terrace"
+      }
+    ]
+  }
+}

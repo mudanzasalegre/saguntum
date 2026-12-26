@@ -1,8 +1,9 @@
+import {readDocument} from '../site-pack/read.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+
 import {sector21Front,emitSector21Front} from '../../dist/js/sagunto-sector21-fronts.js';
-const asset=p=>JSON.parse(readFileSync(new URL('../../dist/assets/'+p,import.meta.url)));
+const asset=p=>readDocument(new URL('../../dist/assets/'+p,import.meta.url));
 const city=asset('data/cartography.json'),tile=asset('territory/b/6_-2.json');
 const parts=[1,2,3].map(i=>'cat-3259428YJ3935G_part'+i+'-0');
 const faces={atlas:[[0],[],[3]],territory:[[16,0],[2],[4,0]]};

@@ -45,7 +45,7 @@ export function sampleAtlasPavement(context,arcade,select=pavement,maxDimension=
  const a=new Vector3(),b=new Vector3(),c=new Vector3();
  let coverage=0,triangles=0;
  for(const mesh of surfaces){
-  const pos=mesh.geometry.attributes.position,index=mesh.geometry.index,step=index?.count??pos.count;
+  const pos=mesh.geometry.entornoRasante??mesh.geometry.attributes.position,index=mesh.geometry.index,step=index?.count??pos.count;
   for(let i=0;i<step;i+=3){
    a.fromBufferAttribute(pos,index?index.getX(i):i).applyMatrix4(mesh.matrixWorld);
    b.fromBufferAttribute(pos,index?index.getX(i+1):i+1).applyMatrix4(mesh.matrixWorld);

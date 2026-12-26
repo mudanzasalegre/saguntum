@@ -8,7 +8,7 @@ import {registerUrbanMaterial} from './territory-urban-material-record.js';
 import {realismUniforms} from './territory-realism.js';
 import {loadArchitectureLayers} from './territory-architecture-layer-loader.js';
 
-const dir=new URL('../assets/materials/architecture/',import.meta.url);
+import {architectureImage} from './architecture-delivery.js';
 const apertures=Array.from({length:24},(_,i)=>
   'vec4('+openingBounds(Math.floor(i/4),i%4).map(v=>v.toFixed(6)).join(',')+')').join(',');
 function broadRoofPhoto(shader,photography,coord,eligible,strength='1.'){
@@ -58,7 +58,7 @@ export function architectureScans(full=false){
     tex.anisotropy=small?4:8;
   }
   loadArchitectureLayers(slots,{
-    compact,load:(name,small)=>textures.loadAsync(new URL(stems[name]+(small?'-compact':'')+'.webp',dir).href),
+    compact,load:(name,small)=>architectureImage(stems[name],small,url=>textures.loadAsync(url)),
     fallback:name=>{
       const tex=new T.DataTexture(new Uint8Array(neutral[name]),1,1,T.RGBAFormat);
       tex.minFilter=tex.magFilter=T.LinearFilter;tex.generateMipmaps=false;

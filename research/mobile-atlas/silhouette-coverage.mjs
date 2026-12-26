@@ -88,7 +88,6 @@ const noMass={
  circo:'Restos arqueológicos, muro/umbral y excavación; una capa baja, no el volumen completo del circo',
  'forum-plaza':'Plaza y lectura arqueológica de piezas; no otro edificio ni duplicar el Foro dentro del Castillo',
  necropolis:'Recinto, tumbas y cavidades parcialmente excavadas: capa baja/estudio, no techos imaginados',
- 'barrio-obrero':'Tejido de manzanas y casas independientes; seguir por patios e hileras verificados, sin una gran masa del barrio',
  'puerto-antiguo':'Restos del Alter y depósitos marítimos; consulta/época separada, no puerto antiguo reconstruido en la escena actual',
  'dunas-almarda':'Relieve, vegetación y elementos lineales; no edificio para representar un sistema dunar',
  'rio-palancia':'Cauce, vegetación, puentes y desembocadura por tramos, no una masa genérica del río'
@@ -96,7 +95,8 @@ const noMass={
 const pending={};
 const piece={glorieta:['Únicamente el pedestal y las figuras de Romeu; no plaza, árboles ni viviendas','silueta-glorieta-romeu.md']};
 const shelter={'marjal-moros':['Caseta de les Fotges, no una masa para el humedal; legible a unos 100 m','paisajes-marjal-fotges-reserva.md']};
-const domain={dedicated,alias,sharedPiece,reserve,piece,shelter,noMass,pending};
+const rear={'barrio-obrero':['Sólo la parte posterior P3 de Teodoro Llorente. El resto del barrio conserva sus propias manzanas.','puerto-llorente-cuatro-frentes.md']};
+const domain={dedicated,alias,sharedPiece,reserve,piece,shelter,rear,noMass,pending};
 const rows=places.map(place=>{
  const id=place.id,key=modelId(id),bucket=Object.entries(domain).filter(([,data])=>Object.hasOwn(data,id));
  assert.equal(bucket.length,1,id+' lacks an explicit coverage label');
@@ -119,6 +119,12 @@ const rows=places.map(place=>{
  let meshes=0,triangles=0;
  if(mesh)mesh.traverse(o=>{if(o.isMesh){meshes++;const g=o.geometry;triangles+=(g.index?.count??g.attributes.position.count)/3*(o.isInstancedMesh?o.count:1);}});
  if(state==='shelter')assert.equal(triangles,60);
+ if(state==='rear'){
+  assert.deepEqual(mesh.userData.claims,[]);
+  assert.deepEqual(mesh.userData.visualClaimIds,['cat-8240511YJ3984A_part3-0']);
+  assert.equal(mesh.userData.contextRoofY,24.735);
+  assert.equal(triangles,16);
+ }
  if(id==='horno'){
   const tube=mesh.getObjectByName('Tubo anular de aire · silueta');
   assert.equal(tube.geometry.index.count/3,288+48);
@@ -136,8 +142,8 @@ for(const group of Object.values(groups)){
  modelStatus[main.state]=(modelStatus[main.state]||0)+1;
 }
 const visitStatus=Object.fromEntries(Object.keys(domain).map(k=>[k,rows.filter(r=>r.state===k).length]));
-assert.deepEqual(visitStatus,{dedicated:20,alias:1,sharedPiece:1,reserve:4,piece:1,shelter:1,noMass:9,pending:0});
-assert.deepEqual({...modelStatus},{dedicated:20,reserve:3,piece:1,shelter:1,noMass:9});
-assert.equal(rows.filter(row=>row.overview.meshes>0).length,28);
-assert.equal(rows.length,37);assert.equal(Object.keys(groups).length,34);assert.equal(low.size,25);
+assert.deepEqual(visitStatus,{dedicated:20,alias:1,sharedPiece:1,reserve:4,piece:1,shelter:1,rear:1,noMass:8,pending:0});
+assert.deepEqual({...modelStatus},{dedicated:20,reserve:3,piece:1,shelter:1,rear:1,noMass:8});
+assert.equal(rows.filter(row=>row.overview.meshes>0).length,29);
+assert.equal(rows.length,37);assert.equal(Object.keys(groups).length,34);assert.equal(low.size,26);
 console.log(JSON.stringify({visits:rows.length,models:Object.keys(groups).length,lowModels:low.size,visitStatus,modelStatus,requests,rows},null,2));

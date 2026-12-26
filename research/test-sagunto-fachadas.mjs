@@ -2,13 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
+import {readDocument} from './site-pack/read.mjs';
 import {registerThreeTestLoader} from './three-test-loader.mjs';
 
 registerThreeTestLoader();
 const {saguntoPart,detailsOnEdge,drawSaguntoRoof,saguntoJoineryTexture}=await import('../dist/js/sagunto-fachadas.js');
 const dir=new URL('../dist/assets/data/',import.meta.url),read=n=>fs.readFileSync(new URL(n,dir));
 const fabric=JSON.parse(gunzipSync(read('sagunto-fachadas.bin')));
-const inventory=JSON.parse(read('cartography.json')),buildings=new Map(inventory.buildings.map(b=>[b.id,b]));
+const inventory=readDocument(new URL('cartography.json',dir)),buildings=new Map(inventory.buildings.map(b=>[b.id,b]));
 
 test('a late joinery sheet replaces immutable GPU storage and respects an unloaded city',()=>{
  let image;

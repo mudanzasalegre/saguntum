@@ -1,10 +1,11 @@
+import {readDocument} from './site-pack/read.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+
 import {project,insideRing} from '../dist/js/territory-coordinates.js';
 import {piVisualFootprint,creuPavement} from '../dist/js/sagunto-casas-del-pi.js';
 
-const atlas=JSON.parse(readFileSync(new URL('../dist/assets/data/cartography.json',import.meta.url)));
+const atlas=readDocument(new URL('../dist/assets/data/cartography.json',import.meta.url));
 test('only the supplemental OSM volume is trimmed; the source and parcel roofs stay intact',()=>{
  const source=atlas.buildings.find(b=>b.id==='1425386115');
  const parts=atlas.buildings.filter(b=>b.id.startsWith('cat-3159901YJ3935G'));
@@ -19,7 +20,7 @@ test('only the supplemental OSM volume is trimmed; the source and parcel roofs s
  for(let x=3017;x<3034;x+=.12)for(let z=-756;z<-744;z+=.12){
   if(insideRing(x,z,cut))assert.ok(insideRing(x,z,original)&&parts.every(b=>!insideRing(x,z,ring(b))));
  }
- const sim=JSON.parse(readFileSync(new URL('../dist/assets/territory/b/6_-2.json',import.meta.url)));
+ const sim=readDocument(new URL('../dist/assets/territory/b/6_-2.json',import.meta.url));
  assert.ok(!sim.buildings.some(b=>b.id===source.id));
  assert.ok(parts.every(a=>sim.buildings.some(b=>b.id===a.id)));
 });

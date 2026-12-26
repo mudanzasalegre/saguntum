@@ -1,9 +1,10 @@
+import {readDocument} from '../site-pack/read.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+
 import {sector21Front,emitSector21Front} from '../../dist/js/sagunto-sector21-fronts.js';
 import {ABRIL9} from '../../dist/js/sagunto-sector21-abril9-front.js';
-const tile=JSON.parse(readFileSync(new URL('../../dist/assets/territory/b/6_-2.json',import.meta.url)));
+const tile=readDocument(new URL('../../dist/assets/territory/b/6_-2.json',import.meta.url));
 const ring=tile.buildings.find(b=>b.id===ABRIL9).rings[0];
 const sign=Math.sign(ring.reduce((s,[x,z],i)=>{
  const [u,v]=ring[(i+1)%ring.length];return s+x*v-z*u;
@@ -59,8 +60,8 @@ test('invalid length, reversed normal, nonfinite ground and loss of usable heigh
 });
 
 test('the Atlas keeps the registered context footprint as sole owner',()=>{
- const context=JSON.parse(readFileSync(new URL('../../dist/assets/data/plaza-mayor-context.json',import.meta.url)));
- const base=JSON.parse(readFileSync(new URL('../../dist/assets/data/cartography.json',import.meta.url)));
+ const context=readDocument(new URL('../../dist/assets/data/plaza-mayor-context.json',import.meta.url));
+ const base=readDocument(new URL('../../dist/assets/data/cartography.json',import.meta.url));
  const local=context.buildings.filter(b=>b.id===ABRIL9),original=base.buildings.find(b=>b.id===ABRIL9);
  assert.equal(local.length,1);
  assert.ok(context.excludedBuildingIds.includes(ABRIL9));

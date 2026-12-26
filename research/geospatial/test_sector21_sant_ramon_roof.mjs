@@ -1,12 +1,13 @@
+import {readDocument} from '../site-pack/read.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+
 import {santRamonRearRoof,SANT_RAMON_REAR_PART as part} from '../../dist/js/sagunto-sector21-sant-ramon-roof.js';
 import {roofFabric} from '../../dist/js/territory-building-roof.js';
 import {isSector21MeasuredContact} from '../../dist/js/sagunto-sector21-mask-contacts.js';
 
-const tile=JSON.parse(readFileSync(new URL('../../dist/assets/territory/b/6_-2.json',import.meta.url)));
-const city=JSON.parse(readFileSync(new URL('../../dist/assets/data/cartography.json',import.meta.url)));
+const tile=readDocument(new URL('../../dist/assets/territory/b/6_-2.json',import.meta.url));
+const city=readDocument(new URL('../../dist/assets/data/cartography.json',import.meta.url));
 const rings=tile.buildings.find(b=>b.id===part).rings;
 const heights=[70.0214991,70.0292071,70.9287891,70.9410571];
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,`${a} vs. ${b}`);

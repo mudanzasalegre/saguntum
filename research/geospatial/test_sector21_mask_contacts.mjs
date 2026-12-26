@@ -1,8 +1,9 @@
+import {readDocument} from '../site-pack/read.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+
 import {isSector21MeasuredContact} from '../../dist/js/sagunto-sector21-mask-contacts.js';
-const buildings=JSON.parse(readFileSync(new URL('../../dist/assets/data/cartography.json',import.meta.url))).buildings;
+const buildings=readDocument(new URL('../../dist/assets/data/cartography.json',import.meta.url)).buildings;
 const project=(lon,lat)=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
 const get=id=>buildings.find(b=>b.id===id).coordinates.slice(0,-1).map(ll=>project(...ll));
 for(const [part,mask] of [
@@ -171,7 +172,7 @@ test('Bru i Vidal and Teruel restore only the registered parts',()=>{
  }
 });
 test('Bru i Vidal remains one uncut Simulador body across the sector 21/22 seam',()=>{
- const b=id=>JSON.parse(readFileSync(new URL('../../dist/assets/territory/b/'+id+'.json',import.meta.url))).buildings;
+ const b=id=>readDocument(new URL('../../dist/assets/territory/b/'+id+'.json',import.meta.url)).buildings;
  const west=b('6_-2'),east=b('7_-2'), id='cat-3661313YJ3936B_part3-0';
  const single=west.filter(x=>x.id===id);
  assert.equal(single.length,1);
@@ -250,7 +251,7 @@ test('Bru i Vidal upper cap only fills its original notch; no C4 roof or second 
  assert.equal(isSector21MeasuredContact(part,get(neighbor),get(mask),project),false);
  for(const id of ['cat-3458302YJ3935G_part2-0','cat-3458303YJ3935G_part1-0','cat-3458208YJ3935G_part1-0'])
   assert.equal(isSector21MeasuredContact(id,get(id),get(mask),project),false);
- const b=id=>JSON.parse(readFileSync(new URL('../../dist/assets/territory/b/'+id+'.json',import.meta.url))).buildings;
+ const b=id=>readDocument(new URL('../../dist/assets/territory/b/'+id+'.json',import.meta.url)).buildings;
  const west=b('6_-2').filter(x=>x.id===part), east=b('7_-2').filter(x=>x.id===part);
  assert.equal(west.length,1);
  assert.equal(east.length,0);

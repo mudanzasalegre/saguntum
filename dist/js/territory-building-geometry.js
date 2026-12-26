@@ -1,3 +1,4 @@
+import {ciudadRoof,ciudadFoot} from './ciudad-cubiertas.js';
 import {tenenciaElevation,emitTenenciaElevation,tenenciaPlaster,tenenciaWing,emitTenenciaWing} from './puerto-tenencia-frente.js';
 import {gomez1910Near} from './puerto-8341910-gable.js';
 import {gomez1908Near} from './puerto-gomez1908-gable.js';
@@ -146,13 +147,17 @@ export function buildBuildingBatch(buildings,profiles,heightAt,{overview=false,f
     const sector21Roof=!atlas&&!overview&&!localFacade&&!plane&&!terrace&&!palmera&&localRoof===null&&documentedRoof===undefined&&!measuredSection?
       sector21ARoof({id:b.id,mode:'street',height,rings,usage:b.usage,levels:b.levels,fabric,profile:fabric?.[3],x,z,
         floor,groundHigh:ground.at(-1),stockTop:stockRoof,roofColor:b.roofColor,styleFamily:style.family}):null;
-    const roof=segorbe75?.top??pablo47?.top??plane?.peak??localRoof??palmera?.peak??terrace?.peak??sector21Roof?.peak??stockRoof;
+    const ciudad=!sector21Roof&&!measuredSection&&!plane&&localRoof===null&&!palmera&&!terrace&&!localFacade&&documentedRoof===undefined&&!fabric?.[3]?
+      ciudadRoof(b.id,rings,x,z,ground.at(-1),stockRoof,atlas):null;
+    // The existing parapet rises 34 cm above the surface observed by LiDAR.
+    const ciudadRim=ciudad?.flat&&!style.plain&&style.family!==3&&height>=4.6;
+    const roof=segorbe75?.top??pablo47?.top??plane?.peak??localRoof??palmera?.peak??terrace?.peak??sector21Roof?.peak??(ciudad?ciudad.peak+(ciudadRim?.34:0):stockRoof);
     const platform=atlas?null:saguntoB4Exterior(b.id);
     const wall=new Color(platform?.wall||style.finish),recess=wall.clone().multiplyScalar(.62),lid=new Color(platform?.roof||b.roofColor||roofPalette[style.seed%4]);
     const begin=indices.length;
     const oasi=!atlas&&!overview&&isMarjalOasi(b,rings,fabric),firstVertex=positions.length/3;
-    const pitched=!block&&!plane&&localRoof===null&&documentedRoof===undefined&&rings.length===1&&ridge(outer,b,lid);
-    const observedProfile=sector21Roof?.profile??palmera?.profile??(!plane&&localRoof===null&&documentedRoof===undefined?fabric?.[3]:null);
+    const pitched=!ciudad&&!block&&!plane&&localRoof===null&&documentedRoof===undefined&&rings.length===1&&ridge(outer,b,lid);
+    const observedProfile=ciudad&&!ciudad.flat?ciudad.profile:sector21Roof?.profile??palmera?.profile??(!plane&&localRoof===null&&documentedRoof===undefined?fabric?.[3]:null);
     const hip=b.id===riberaFarm&&!observedProfile&&rings.length===1;
     let eaves=hip?roof-Math.min(1.37,(roof-ground.at(-1))*.21):palmera||terrace?stockRoof:!observedProfile&&pitched?roof-pitched.rise:roof;
     const outerEdges=[],edgeKinds=[];let noPortalFrame=null,naMarcena13LowerApplied=false;
@@ -176,11 +181,13 @@ export function buildBuildingBatch(buildings,profiles,heightAt,{overview=false,f
     // Pablo47 uses its measured front eave, without new openings.
     if(segorbe75)eaves=floor+(stockRoof-floor)/Math.max(1,Math.round((stockRoof-floor)/style.storey));
     if(pablo47)eaves=pablo47.eaves;
+    // A tall shed is often a single cadastral level. Keep the existing opening band.
+    if(ciudad&&!ciudad.flat)eaves=ciudad.warehouse?Math.min(ciudad.eave,stockRoof):ciudad.eave;
     if(sector21Roof)eaves=sector21Roof.eave??sector21Roof.eaves;
     const wallHeight=eaves-floor,storeys=sector21Roof?.storeys??Math.max(1,Math.round(wallHeight/style.storey));
     // On a gable the roof rises above the last complete storey. Repeating
     // the facade shader up to the ridge paints a partial extra window.
-    const lintel=palmera||terrace?stockRoof:pitched&&!observedProfile&&!hip&&!measuredSection?eaves:Infinity;
+    const lintel=ciudad&&!ciudad.flat?eaves:palmera||terrace?stockRoof:pitched&&!observedProfile&&!hip&&!measuredSection?eaves:Infinity;
     style.storey=wallHeight/storeys;
     // Montesa meets Hospital at this blind upper return; preserve the lower
     // openings and use the existing one-level facade/LOD path, not a new mask.
@@ -354,6 +361,12 @@ export function buildBuildingBatch(buildings,profiles,heightAt,{overview=false,f
           continue;
         }
         const y0=heightAt(...a)-1.2,y1=heightAt(...c)-1.2;
+        const depth=ciudadFoot(b.id,a[0],a[1],y0,c[0],c[1],y1,heightAt);
+        if(depth){
+          const verts=[a,c,c,a],bottom=[y0-depth,y1-depth,y1,y0];
+          if((area>0)!==(ri===0)){verts.reverse();bottom.reverse();}
+          face(verts,bottom,0,wall,-1);
+        }
         const bays=baysOn(len,style.spacing),seed=edgeSeed(style.seed,i);
         const obstruction=ri===0&&fabric?.[5]?parseInt(fabric[5][i],32)||0:0;
         const facadeCode=seed+1024*obstruction;
@@ -2036,7 +2049,7 @@ export function buildBuildingBatch(buildings,profiles,heightAt,{overview=false,f
         points.map(([x,,z])=>[x,z]),points.map(p=>p[1]),surface,new Color(tone),-3));
     }
     rows.push({id:b.id,rings,usage:b.usage,year:fabric?.[4],floor,roof:llorenteTop??octubrePlane?.peak??arenalMass?.top??upperPlane?.peak??catorce51Roof?.top??flatTop??libertadP6??libertad28?.peak??libertad22?.peak??roof,eaves,style:style.family,type:style.type,storey:style.storey,
-      cover:observedProfile?'measured':farmRoof||pitched?'pitched':'flat',study,domestic:style.domestic,
+      cover:ciudad||observedProfile?'measured':farmRoof||pitched?'pitched':'flat',study,domestic:style.domestic,
       spacing:style.spacing,seed:style.seed,outerEdges,edgeKinds,outerHeights:llorenteTop!==null?outer.map(()=>llorenteTop):arenalMass?outer.map(()=>arenalMass.top):libertadP6!==null?outer.map(()=>libertadP6):llorente111P3!==null?outer.map(()=>llorente111P3):gomez36P5!==null?outer.map(()=>gomez36P5):outer.map(octubrePlane?.at??libertad28?.at??cendoya49?.at??libertad22?.at??cover.at),outerGround:outer.map(p=>heightAt(...p)),
       ...(arenalMass||octubrePlane||llorenteTop!==null||libertadP6!==null||libertad28||llorente111P3!==null||cendoya49||gomez36P5!==null||libertad22?{facadeVisualCeiling:roof}:{}),
       ...(oasi?{visualFacadeVariant:MARJAL_OASI_RENDER}:{}),

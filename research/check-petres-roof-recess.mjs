@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {readDocument} from './site-pack/read.mjs';
+import {canvasTestContext} from './canvas-test-context.mjs';
 import {registerThreeTestLoader} from './three-test-loader.mjs';
 import {project} from '../dist/js/territory-coordinates.js';
 
@@ -13,8 +15,7 @@ globalThis.fetch=async url=>{
  try{return new Response(await readFile(new URL(url)));}
  catch{return new Response('',{status:404});}
 };
-const flatPixels=new Uint8ClampedArray(256*256*4);
-const ctx=new Proxy({getImageData:()=>({data:flatPixels})}, {get:(target,key)=>target[key]??(()=>{})});
+const ctx=canvasTestContext();
 globalThis.document={createElement:()=>({getContext:()=>ctx})};
 globalThis.createImageBitmap=async()=>({width:1024,height:512,close(){}});
 await import('../dist/js/territory-building-worker.js');
@@ -36,14 +37,18 @@ const metric=(a,b)=>assert.ok(Math.abs(a-b)<.001,`${a} vs ${b}`);
 
 test('Atlas meshes use the same local corrections in both source backgrounds',async()=>{
  for(const file of ['cartography.json','palancia-cartography.json']){
-  const data=JSON.parse(await readFile(new URL('data/'+file,root)));
+  const data=readDocument(new URL('data/'+file,root));
   for(const [id,expected] of parts){
    const b=data.buildings.find(b=>b.id===id);
    assert.ok(b);
    const {buildings}=createCity({data:{buildings:[b],title:data.title},project,heightAt:()=>40,inBounds:()=>true,treeLimit:0});
    assert.equal(buildings.userData.petresHistoricalHeightCount,1);
    assert.equal(buildings.userData.empiricalHeightCount,0);
-   const points=buildings.children.flatMap(m=>Array.from(m.geometry.attributes.position.array).filter((_,i)=>i%3===1));
+   const points=[];
+   buildings.traverse(m=>{if(m.isMesh&&['Fachadas','Azoteas','Cornisas','Tejados de terracota','Fachadas de contexto · vanos interpretativos'].includes(m.name)){
+    const p=m.geometry.getAttribute('position');
+    for(let i=0;i<p.count;i++)points.push(p.getY(i));
+   }});
    metric(Math.max(...points),40+expected+.08);
   }
  }

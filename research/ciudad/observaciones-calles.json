@@ -1,0 +1,32 @@
+{
+  "puerto": {
+    "fuentes": {
+      "ventN": "https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A25830&BBOX=738540%2C4394853%2C738654%2C4394946&WIDTH=760&HEIGHT=620&LAYERS=2025PVAL0015_RGB&STYLES=&FORMAT=image%2Fjpeg",
+      "ventS": "https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG%3A25830&BBOX=738472%2C4394706%2C738574%2C4394793&WIDTH=680&HEIGHT=580&LAYERS=2025PVAL0015_RGB&STYLES=&FORMAT=image%2Fjpeg"
+    },
+    "credito": "Ortofoto 2025PVAL0015_RGB, Generalitat Valenciana, ICV, CC BY 4.0. Posición central por lectura visual de ortofoto a 15 cm, orientación según eje OSM. Anchura aproximada por número de bandas.",
+    "pasos": [
+      [
+        "ventN",
+        "8_0_44032024:0",
+        8584.25,
+        102.15,
+        8
+      ],
+      [
+        "ventS",
+        "8_0_44032024:0",
+        8524.35,
+        241.8,
+        8
+      ],
+      [
+        "ventS",
+        "8_0_44032044:2",
+        8512.2,
+        248.4,
+        6.6
+      ]
+    ]
+  }
+}

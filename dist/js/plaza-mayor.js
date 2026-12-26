@@ -1,4 +1,7 @@
 import {HeritageBatch} from './heritage-batch.js';
+import {asentarPorticos} from './entorno-soportales.js';
+import {piedraPorticos} from './entorno-placa-major.js';
+import {setContextFinishReading} from './heritage-context-finish.js';
 import * as THREE from 'three';
 
 // Conserved Plaça Major. Footprints are OSM / Catastro; the municipal PEP
@@ -308,7 +311,7 @@ export function createPlazaMayor({record,project,heightAt=()=>0,visitData,contex
    // Keep the walk level while closing the slab down into the foundation.
    // A 10 cm plate left a visible air gap above the base-.12 terrain cap.
    const slabBottom=-.30;f.box(b,G('paving'),0,(floor+slabBottom)/2,-depth/2,len,floor-slabBottom,depth+.10);
-   for(let x=-len/2+.15;x<len/2;x+=.41)f.box(b,G('stone'),x,floor+.009,-depth/2,.014,.014,depth,0,.72);
+   for(let x=-len/2+.15;x<len/2;x+=.41)f.box(b,G('stone'),x,floor-([16,17].includes(spec.number) ? .008 : .006),-depth/2,.014,.014,depth,0,.72);
    if(!spec.almudin)lantern(b,G,f,0,gh-.73,-depth*.52);
    if(spec.number>=13&&spec.number<=17){crossArch(b,`arco-transversal-${spec.number}`,f,-len/2,0,depth,gh,spec.crossArch||'lowered',qa);qa.openings.at(-1).origin[1]+=base;}
    const outward=[Math.sin(f.yaw),0,Math.cos(f.yaw)];for(let n=0;n<spec.bays;n++){const x=-len/2+(n+.5)*len/spec.bays;qa.openings.push({id:`soportal-${spec.number}-${n}`,kind:'portico',origin:f.p(x,base+1.65,.85),direction:outward.map(v=>-v),distance:depth-.25,width:len/spec.bays-.45});}
@@ -376,6 +379,8 @@ export function createPlazaMayor({record,project,heightAt=()=>0,visitData,contex
   if(!secondary)qa.facades.push({id:row.id,address:spec.number,cataloguePage:spec.page,sourceId:spec.sourceId||'pm-pep',frontWidthM:len,front:{midpoint:[info.mx,info.mz],normal:[info.nx,info.nz],yaw:f.yaw,galleryDepth:depth,baseM:base,sourceEdgeIndex:info.i},heightM:top,upperStoreys:spec.storeys,openingAxes,paintedBands:!!spec.paintedBands,photoFinish:spec.photoFinish||null,...(spec.elevationSource?{elevationSource:spec.elevationSource}:{}),support:spec.support,roof:spec.roof,cadastralParentIds:row.cadastralParentIds||[],cadastralParts:(row.cadastralParts||[]).map(p=>({id:p.id,levels:p.levels,height:p.surfaceHeightEstimate||null})),footprintSource:row.source||'OpenStreetMap',elevationStatus:row.elevationNote||'Visual estimate from municipal PEP photograph, institutional exterior photographs and IGN surface heights'});
  }
  for(const row of rows){addBuilding(row);for(let i=0;i<(row.secondaryFootprints||[]).length;i++)addBuilding(row,true,i);}
+ const ajustarPorticos=asentarPorticos(bindings,heightAt);
+ piedraPorticos(bindings,resources);
  // Verify the walk through the common boundary, not only separate openings
  // seen from the square. Both documented fronts use one level street datum.
  const south9=buildings.find(v=>v.spec.number===9&&!v.group.name.includes('posterior')),south78=buildings.find(v=>v.spec.number==='7-8'&&!v.group.name.includes('posterior'));
@@ -415,11 +420,11 @@ export function createPlazaMayor({record,project,heightAt=()=>0,visitData,contex
  let selected=null,readingMode='materials',sectionOpen=false,ground=heightAt;
  const markerGeo=new THREE.BufferGeometry(),markerMat=new THREE.LineBasicMaterial({color:'#d5a15f',transparent:true,opacity:.78,depthTest:false}),marker=new THREE.Line(markerGeo,markerMat);marker.name='Plaça Major · foco de visita';marker.visible=false;marker.renderOrder=50;group.add(marker);resources.geometries.push(markerGeo);resources.materials.push(markerMat);
  const meshes=[];group.traverse(o=>{if(o.isMesh)meshes.push(o);});
- function apply(){const focus=selected?focuses[selected]:null;for(const mesh of meshes){const m=mesh.material,d=mesh.userData;if(d.photographicDetail){d.periodView=readingMode==='periods';mesh.visible=d.photoReady&&!d.periodView;continue;}if(!d.baseColor)continue;const map=readingMode==='periods'?null:d.baseMap;if(m.map!==map){m.map=map;m.needsUpdate=true;}m.color.copy(readingMode==='periods'?new THREE.Color(PERIODS[d.period]||PERIODS.interpretation):d.baseColor);m.emissive?.set(focus?.components?.includes(d.component)?'#60431e':'#000000');if(m.emissive)m.emissiveIntensity=.19;}}
+ function apply(){const focus=selected?focuses[selected]:null;for(const mesh of meshes){const m=mesh.material,d=mesh.userData;if(d.photographicDetail){d.periodView=readingMode==='periods';mesh.visible=d.photoReady&&!d.periodView;continue;}if(!d.baseColor)continue;if(d.contextFinish==='placa-portico')setContextFinishReading(mesh,readingMode==='periods');const map=readingMode==='periods'?null:d.baseMap;if(m.map!==map){m.map=map;m.needsUpdate=true;}m.color.copy(readingMode==='periods'?new THREE.Color(PERIODS[d.period]||PERIODS.interpretation):d.baseColor);m.emissive?.set(focus?.components?.includes(d.component)?'#60431e':'#000000');if(m.emissive)m.emissiveIntensity=.19;}}
  function selectFocus(id){selected=id&&focuses[id]?id:null;apply();marker.visible=!!selected&&selected!=='plaza-conjunto';if(marker.visible){const t=focuses[selected].target,a=[];for(let i=0;i<=64;i++){const ang=i*TAU/64;a.push(t.x+Math.cos(ang)*.65,t.y+.05,t.z+Math.sin(ang)*.65);}markerGeo.setAttribute('position',new THREE.Float32BufferAttribute(a,3));markerGeo.computeBoundingSphere();}return selected?focuses[selected]:null;}
  function setReadingMode(mode){readingMode=mode==='periods'?'periods':'materials';apply();return readingMode;}
  function setSection(){sectionOpen=false;return false;}
- function bindGround(finalHeightAt){ground=finalHeightAt||heightAt;for(const focus of Object.values(focuses))for(const offset of[focus.offset,focus.closeOffset])offset[1]=Math.max(offset[1],ground(focus.target.x+offset[0],focus.target.z+offset[2])+2.1-focus.target.y);return group;}
+ function bindGround(finalHeightAt){ground=finalHeightAt||heightAt;ajustarPorticos(ground);for(const focus of Object.values(focuses))for(const offset of[focus.offset,focus.closeOffset])offset[1]=Math.max(offset[1],ground(focus.target.x+offset[0],focus.target.z+offset[2])+2.1-focus.target.y);return group;}
  const stats={stops:Object.keys(focuses).length,coreBuildings:rows.length,buildingBodies:buildings.length,documentedFacades:qa.facades.length,meshes:meshes.length,triangles:meshes.reduce((s,m)=>s+(m.geometry.index?.count||m.geometry.attributes.position.count)/3,0),trueApertures:qa.openings.length,sourceKeys:[...new Set(['pm-pep','pm-rutas',...rows.flatMap(r=>r.sourceKeys||[]),...qa.facades.flatMap(f=>[f.photoFinish,f.elevationSource]).filter(Boolean)])],portalAddress:17,sourceBasedPortalPlacement:true,historicalInteriorInvented:false,periods:plazaMayorPeriods.map(p=>p.id)};
  const plan={id:'plaza-mayor',label:'Plaça Major y Puerta del Almudín',coordinate:record?.coordinate||[-.27863,39.67946],outline:contextData?.plazaOutline||[],components:planComponents,stops:Object.values(focuses).map(f=>({id:f.id,label:f.label,coordinates:f.coordinates,regionId:f.regionId})),note:'Cartografía OSM/Catastro; alzados interpretados a partir del PEP y fotografías institucionales. Las funciones desaparecidas se localizan como sectores, sin edificios ficticios.'};
  const visit={focuses,bounds,stats,periods:plazaMayorPeriods,plan,selectFocus,setReadingMode,setSection,bindGround,getState:()=>({selected,readingMode,sectionOpen}),qa,metadata:{state:'Conserved square with individually documented frontages and open porticoes',metricStatus:'Footprints cartographic; heights, roof slopes, apertures and decoration visually estimated, not photogrammetry',almudin:'Portal at present-day Plaça Major 17, cadastral 3459611. Carpanel opening and carved four-bar shield documented in municipal PEP p133 and institutional photographs.',interiors:'No reconstruction of the different eighteenth-century Almudín in Carrer Abril, no invented former council hall, oven or private interiors.'}};

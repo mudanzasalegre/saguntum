@@ -6,6 +6,7 @@ import {portMaterials} from './port-context-materials.js';
 import {lightWindowSheet} from './context-joinery.js';
 import {bodegaLlorenteNative,emitBodegaLlorente} from './puerto-llorente-bodega.js';
 import {llorenteP3Native} from './puerto-llorente-block-p3.js';
+import {independenciaContext,divideTreePit,treeGrateTexture} from './barrio-independencia.js';
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {pointInPolygon} from './urban-surface.js';
@@ -23,6 +24,7 @@ const signedArea=p=>p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a.x*b.
  * interpreted. Existing heritage/context owners are never replaced here.
  */
 export function createBarrioContext({contextData={},visitData={},project=projectDefault,heightAt=()=>0}={}){
+ contextData=independenciaContext(contextData);
  const coordinate=contextData.coordinate||[-.2254082,39.661704],anchor=project(...coordinate),baseY=heightAt(anchor.x,anchor.z),yaw=contextData.yaw??0;
  const group=new THREE.Group(),surfaces=new THREE.Group(),architecture=new THREE.Group(),details=new THREE.Group(),vegetation=new THREE.Group();
  group.name='Barrio Obrero · calles y contexto urbano';surfaces.name='Barrio · aceras y suelo exterior';architecture.name='Barrio · edificios cartografiados del entorno';details.name='Barrio · bordillos y mobiliario';vegetation.name='Barrio · arbolado registrado en PNOA';group.add(surfaces,architecture,details,vegetation);
@@ -41,7 +43,7 @@ export function createBarrioContext({contextData={},visitData={},project=project
  function clear(){for(const r of resources.geometries)r.dispose();for(const r of resources.materials)r.dispose();resources.geometries.length=resources.materials.length=0;surfaces.clear();architecture.clear();details.clear();vegetation.clear();for(const k of ['buildingParts','groundSamples','trees','crossings'])qa[k].length=0;qa.skippedTinyTriangles=0;}
  function build(){
   clear();const batches=new Map();
-  const add=(kind,g,color)=>{
+  const add=(kind,g,color,part=null)=>{
    let geometry=g.index?g.toNonIndexed():g.clone();g.dispose();
    // Metre-scale atlas coordinates are stored in Float32 GPU attributes. Tiny
    // slivers from source/grid clipping may collapse after that conversion.
@@ -51,7 +53,16 @@ export function createBarrioContext({contextData={},visitData={},project=project
    if(!geometry.attributes.position.count){geometry.dispose();return;}
    geometry.computeVertexNormals();const position=geometry.attributes.position,c=new THREE.Color(color),colors=[],uv=[];
    for(let i=0;i<position.count;i++){const v=.986+noise(i+position.count)*.028;colors.push(c.r*v,c.g*v,c.b*v);uv.push(position.getX(i)/2,position.getZ(i)/2);}
-   geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));if(!batches.has(kind))batches.set(kind,[]);batches.get(kind).push(geometry);
+   geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+   geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+   if(part?.component==='barrio-tree-pit'&&!batches.has('tree-grate')){
+    const split=divideTreePit(contextData,part,geometry);
+    if(split){
+     if(!maps['tree-grate'])resources.textures.push(maps['tree-grate']=treeGrateTexture());
+     batches.set('tree-grate',[split.grate]);geometry=split.pit;
+    }
+   }
+   if(!batches.has(kind))batches.set(kind,[]);batches.get(kind).push(geometry);
   };
   const box=(kind,x,y,z,w,h,d,angle,color)=>{if(w<=0||h<=0||d<=0)return;const g=new THREE.BoxGeometry(w,h,d);g.rotateY(angle);g.translate(x,y,z);add(kind,g,color);};
   const beam=(kind,a,b,w,d,color)=>{const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),delta=B.clone().sub(A),l=delta.length();if(l<.001)return;const g=new THREE.BoxGeometry(w,l,d);g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize()));g.translate(...A.add(B).multiplyScalar(.5).toArray());add(kind,g,color);};
@@ -66,7 +77,22 @@ export function createBarrioContext({contextData={},visitData={},project=project
    add('paving',strip,'#baa894');
   });
   const pavement=contextData.pavementMesh;
-  if(pavement){const lift=pavement.surfaceLiftM??.035,vertices=pavement.vertices.map(([x,z])=>[x,ground(x,z)+lift,z]);for(const part of pavement.groups){const a=[];for(const ix of part.indices)a.push(...vertices[ix]);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(a,3));const kind=part.component==='barrio-road'?'asphalt':['barrio-tree-bed','barrio-tree-pit'].includes(part.component)?'earth':part.component==='barrio-sidewalk'?'paving':'paving',color=kind==='asphalt'?'#777d79':kind==='earth'?'#a99d83':part.component==='barrio-sidewalk'?'#bdbcb1':'#c2ae9f';add(kind,g,color);for(let i=0;i<part.indices.length;i+=3){const p=part.indices.slice(i,i+3).map(ix=>vertices[ix]);qa.groundSamples.push({kind:part.component,x:p.reduce((s,v)=>s+v[0]/3,0),z:p.reduce((s,v)=>s+v[2]/3,0)});}}}
+  if(pavement){
+   const lift=pavement.surfaceLiftM??.035,vertices=pavement.vertices.map(([x,z])=>[x,ground(x,z)+lift,z]);
+   for(const part of pavement.groups){
+    const a=[];for(const ix of part.indices)a.push(...vertices[ix]);
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(a,3));
+    const {component}=part;
+    const kind=component==='barrio-road'?'asphalt':['barrio-tree-bed','barrio-tree-pit'].includes(component)?'earth':'paving';
+    const color=kind==='asphalt'?'#777d79':kind==='earth'?'#a99d83':component==='barrio-sidewalk'?'#bdbcb1':
+      contextData.id==='barrio-context'&&component==='barrio-plaza'?'#afa497':'#c2ae9f';
+    add(kind,g,color,part);
+    for(let i=0;i<part.indices.length;i+=3){
+     const p=part.indices.slice(i,i+3).map(ix=>vertices[ix]);
+     qa.groundSamples.push({kind:component,x:p.reduce((s,v)=>s+v[0]/3,0),z:p.reduce((s,v)=>s+v[2]/3,0)});
+    }
+   }
+  }
   const sourcePolygons=(contextData.surfaces||[]).map(r=>({component:r.component,outer:linePoints(r),holes:(r.holes||[]).map(p=>p.map(q=>project(...q)))}));
   const contains=(kind,x,z)=>sourcePolygons.some(r=>r.component===kind&&pointInPolygon(x,z,r.outer)&&!r.holes.some(h=>pointInPolygon(x,z,h)));
   const paint=(a,b,width,color,kind='road-paint')=>{const dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);if(l<.001)return;const nx=-dz/l*width/2,nz=dx/l*width/2,points=[{x:a.x+nx,z:a.z+nz},{x:b.x+nx,z:b.z+nz},{x:b.x-nx,z:b.z-nz},{x:a.x-nx,z:a.z-nz}];face(kind,points.map(p=>[p.x,ground(p.x,p.z)+.054,p.z]),color);};
@@ -222,7 +248,26 @@ export function createBarrioContext({contextData={},visitData={},project=project
     g.setIndex(new THREE.BufferAttribute(indices,1));
    }
   }
-  for(const[kind,parts]of batches){const geometry=mergeGeometries(parts,false);parts.forEach(g=>g.dispose());geometry.computeBoundingBox();geometry.computeBoundingSphere();const map=maps[kind]||(kind==='residential-roof'?maps.roof:kind==='residential-wall'||kind==='kerb'?maps.concrete:null),metal=['street-steel','residential-frame'].includes(kind),material=new THREE.MeshStandardMaterial({color:'#ffffff',vertexColors:true,map,bumpMap:map,bumpScale:kind==='gravel'?.022:kind==='concrete'?.015:.005,roughness:kind==='residential-window'?.65:metal?.75:1,metalness:metal?.22:0,side:THREE.DoubleSide});if(kind==='residential-window')lightWindowSheet(material);if(kind==='leaf-crown'){material.side=THREE.FrontSide;material.alphaTest=.31;material.alphaToCoverage=true;material.bumpMap=null;}const mesh=new THREE.Mesh(geometry,material);mesh.name='Barrio · entorno · '+kind;mesh.castShadow=!['asphalt','paving','gravel','concrete','garden','earth','road-paint','court-joint'].includes(kind);mesh.receiveShadow=true;mesh.userData={barrioContext:true,component:kind.startsWith('residential')?'barrio-frente-urbano':['wood','foliage','leaf-crown'].includes(kind)?'barrio-arbolado':kind==='asphalt'||kind==='road-paint'?'barrio-calles':'barrio-accesos',period:'entorno',readingLayer:'entorno',materialKind:kind,baseColor:material.color.clone(),baseMap:map,interpretive:true};(['asphalt','paving','gravel','concrete','garden','earth','road-paint','court-joint'].includes(kind)?surfaces:['wood','foliage','leaf-crown'].includes(kind)?vegetation:kind.startsWith('residential')?architecture:details).add(mesh);resources.geometries.push(geometry);resources.materials.push(material);}
+  for(const [kind,parts] of batches){
+   const geometry=mergeGeometries(parts,false);
+   parts.forEach(g=>g.dispose());geometry.computeBoundingBox();geometry.computeBoundingSphere();
+   const map=maps[kind]||(kind==='residential-roof'?maps.roof:kind==='residential-wall'||kind==='kerb'?maps.concrete:null);
+   const grate=kind==='tree-grate',metal=grate||['street-steel','residential-frame'].includes(kind);
+   const material=new THREE.MeshStandardMaterial({color:'#ffffff',vertexColors:true,map,bumpMap:map,
+    bumpScale:kind==='gravel'?.022:kind==='concrete'?.015:.005,roughness:kind==='residential-window'?.65:metal?.75:1,
+    metalness:metal?.22:0,side:THREE.DoubleSide});
+   if(kind==='residential-window')lightWindowSheet(material);
+   if(kind==='leaf-crown'){material.side=THREE.FrontSide;material.alphaTest=.31;material.alphaToCoverage=true;material.bumpMap=null;}
+   const mesh=new THREE.Mesh(geometry,material);
+   const flat=grate||['asphalt','paving','gravel','concrete','garden','earth','road-paint','court-joint'].includes(kind);
+   const tree=['wood','foliage','leaf-crown'].includes(kind),residential=kind.startsWith('residential');
+   mesh.name='Barrio · entorno · '+kind;mesh.castShadow=!flat;mesh.receiveShadow=true;
+   mesh.userData={barrioContext:true,component:residential?'barrio-frente-urbano':tree?'barrio-arbolado':
+     kind==='asphalt'||kind==='road-paint'?'barrio-calles':'barrio-accesos',period:'entorno',readingLayer:'entorno',
+     materialKind:grate?'earth':kind,...(grate?{barrioTreeGrate:19}:{}),baseColor:material.color.clone(),baseMap:map,interpretive:true};
+   (flat?surfaces:tree?vegetation:residential?architecture:details).add(mesh);
+   resources.geometries.push(geometry);resources.materials.push(material);
+  }
   updateFocuses();style();group.updateMatrixWorld(true);bounds.setFromObject(group);stats.meshes=resources.geometries.length;stats.triangles=resources.geometries.reduce((s,g)=>s+(g.index?.count??g.attributes.position.count)/3,0);stats.fixedBarrioDatumM=baseY;stats.skippedTinyTriangles=qa.skippedTinyTriangles;
  }
  function updateFocuses(){for(const[id,row]of Object.entries(contextData.focusSpecs||{})){const p=project(...row.targetCoordinates),target=new THREE.Vector3(p.x,ground(p.x,p.z)+(row.targetHeight||1),p.z),offsets=[row.far,row.near].map(v=>{let y=Math.max(v[1],ground(p.x+v[0],p.z+v[2])+2.5-target.y);for(const t of qa.trees){if(!t.rendered)continue;const q=project(...t.coordinate);if(Math.hypot(p.x+v[0]-q.x,p.z+v[2]-q.z)<t.maximumHorizontalRadiusM+.8)y=Math.max(y,t.baseM+t.heightM+1.2-target.y);}for(const r of [...(contextData.buildings||[]),...(contextData.sharedContext?.architectureEnvelopes||[])]){const ring=planRing(r.coordinates,project),holes=(r.holes||[]).map(h=>planRing(h,project)),x=p.x+v[0],z=p.z+v[2];if(pointInPolygon(x,z,ring)&&!holes.some(h=>pointInPolygon(x,z,h))){const h=r.displayHeightM||r.surfaceHeightEstimate||Math.max(3.1,(r.levels||1)*3);y=Math.max(y,ground(x,z)+h+1.5-target.y);}}return[v[0],y,v[2]];}),radius=row.radius||100;focuses[id]={id,label:row.label,coordinate:row.targetCoordinates,coordinates:row.targetCoordinates,target,offset:offsets[0],closeOffset:offsets[1],bounds:new THREE.Box3(new THREE.Vector3(p.x-radius,baseY-1,p.z-radius),new THREE.Vector3(p.x+radius,baseY+35,p.z+radius)),components:[id],elevation:target.y-baseY,localTarget:[(p.x-anchor.x)*Math.cos(yaw)-(p.z-anchor.z)*Math.sin(yaw),target.y-baseY,(p.x-anchor.x)*Math.sin(yaw)+(p.z-anchor.z)*Math.cos(yaw)],floor:null,regionId:row.regionId||'entorno',readingLayer:row.regionId||'entorno',kind:'context',fitBounds:false,fov:row.fov||54,minDistance:5,sourceConfidence:'Mapped PNOA and cadastral setting, interpreted heights and furniture; not a current condition survey.'};}}

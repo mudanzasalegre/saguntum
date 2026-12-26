@@ -1,0 +1,7818 @@
+{
+  "docs": [
+    {
+      "name": "survey-sagunto-street.js",
+      "rows": 24,
+      "bytes": 62278,
+      "payload": 273327
+    },
+    {
+      "name": "survey-sagunto-fine.js",
+      "rows": 24,
+      "bytes": 150131,
+      "payload": 656173
+    },
+    {
+      "name": "survey-puerto-street.js",
+      "rows": 42,
+      "bytes": 96554,
+      "payload": 444286
+    },
+    {
+      "name": "survey-puerto-fine.js",
+      "rows": 42,
+      "bytes": 249326,
+      "payload": 1240725
+    },
+    {
+      "name": "survey-sagunto-aerial.js",
+      "rows": 4,
+      "bytes": 2115,
+      "payload": 7968
+    }
+  ],
+  "rows": [
+    {
+      "id": "cat-3360802YJ3936A_part3-0",
+      "origin": "1",
+      "route": "Street",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 39,
+        "area": 510.31553257913555,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.2048702836036682,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 208,
+        "area": 510.31549115095754,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 4.008914343740018e-05,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 31,
+        "fursCorner": false
+      },
+      "verifiedBefore": "57cdf6a9311947dbb7ddfc0c97e0231e18037ee4aa0e32f6f4b8f1148dc785be",
+      "expectedAfter": "9ef74884f83f0c3a10622b1afbf2c208a2e6bd4ca25c3b83ca01b0915cb66e7c"
+    },
+    {
+      "id": "cat-3360802YJ3936A_part3-0",
+      "origin": "1",
+      "route": "Fine",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 447,
+        "area": 532.8103289696725,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.08264757692813873,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 684,
+        "area": 532.8103291279607,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 1.3402748725075942e-06,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 383,
+        "fursCorner": false
+      },
+      "verifiedBefore": "c039555a0caa3ab03ae68d4930f81d04ea551159f2d239775c7b5ac07936b105",
+      "expectedAfter": "f97a85b99eeddc144877297bc9de2790a570f47d5cbf618c6d6858c2bed77333"
+    },
+    {
+      "id": "cat-3360805YJ3936A_part13-0",
+      "origin": "2",
+      "route": "Street",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 26,
+        "area": 701.4209710255687,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.2708119824528694,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 130,
+        "area": 701.4209711430738,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 2.1857664882272432e-05,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 20,
+        "fursCorner": false
+      },
+      "verifiedBefore": "690b4b125b89ad9c6c9651b8cf74329040aa275c34275d9cba50d8360f8d8195",
+      "expectedAfter": "d7db0c2f241d5cb2a0ae311f364c7f78b00a3e0fd46a019a0caa3747702aa415"
+    },
+    {
+      "id": "cat-3360805YJ3936A_part13-0",
+      "origin": "2",
+      "route": "Fine",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 438,
+        "area": 732.6411808580174,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.1338418391936827,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 584,
+        "area": 732.6412491992478,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 1.5130130341165054e-06,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 398,
+        "fursCorner": true
+      },
+      "verifiedBefore": "11f5b6bfa4df706913cfd9eb77ea8ececf6315e7e3094bd949ffaa7964b525c8",
+      "expectedAfter": "9a41c2fd737edd20fab2bb2dc31ca090cce02005862b60f566fd134345870d06"
+    },
+    {
+      "id": "cat-3260608YJ3936A_part1-0",
+      "origin": "3",
+      "route": "Street",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 54,
+        "area": 790.2876747129376,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.24946846067905426,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 136,
+        "area": 790.2876748741519,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.02368644068249082,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 46,
+        "fursCorner": false
+      },
+      "verifiedBefore": "731f777eb184db3185ce3cffc195602c23895e936887ad3288bb61ac6ae0c5f5",
+      "expectedAfter": "2ab3cd86941d953264db1683502c8e18821ee117fc4489f7ccc36cef72405371"
+    },
+    {
+      "id": "cat-3260608YJ3936A_part1-0",
+      "origin": "3",
+      "route": "Fine",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 294,
+        "area": 809.765891637434,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.1407722532749176,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 394,
+        "area": 809.7658919314723,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 5.903852432280997e-07,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 268,
+        "fursCorner": false
+      },
+      "verifiedBefore": "ee1daf116e3c0f17ed090daf2ea0897626fbb6d24b5ad6f63290ce26593e62f5",
+      "expectedAfter": "eeff7d0a7dfcceb691dffafabd7843be5540015b94a47d004b69703be2891f7d"
+    },
+    {
+      "id": "cat-8341125YJ3984A_part2-0",
+      "origin": "4",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 20,
+        "area": 187.70338029991623,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.24916791915893555,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 36,
+        "area": 187.70338048979232,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.24916791915893555,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            2,
+            3073,
+            0,
+            [
+              0,
+              6
+            ],
+            92,
+            [
+              4,
+              16
+            ],
+            2
+          ]
+        ],
+        "bands": [
+          [
+            10.066666666666666,
+            13.133333333333333,
+            "b99b77",
+            1
+          ]
+        ],
+        "selected": [
+          6,
+          7,
+          12,
+          13
+        ],
+        "stockRGB": [
+          0.8307698965072632,
+          0.6583748459815979,
+          0.46207699179649353
+        ]
+      },
+      "verifiedBefore": "0d637887d169f9b98013d17c5584535e532f6ff03248312690e04c1131484b73",
+      "expectedAfter": "ac66d704989b6fe40ff5135b06f063e13427c0ff039ced6ba50dac1a84fedeb4"
+    },
+    {
+      "id": "cat-8341125YJ3984A_part2-0",
+      "origin": "4",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 116,
+        "area": 194.3883197113775,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.10568869113922119,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 132,
+        "area": 194.3883201789976,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.10568869113922119,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            2,
+            3073,
+            0,
+            [
+              0,
+              6
+            ],
+            92,
+            [
+              4,
+              16
+            ],
+            2
+          ]
+        ],
+        "bands": [
+          [
+            10.066666666666666,
+            13.133333333333333,
+            "b99b77",
+            1
+          ]
+        ],
+        "selected": [
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          38,
+          39,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          92,
+          93
+        ],
+        "stockRGB": [
+          0.8307698965072632,
+          0.6583748459815979,
+          0.46207699179649353
+        ]
+      },
+      "verifiedBefore": "b2990ccf28675c74025737177af981b6aa04bec7475ca6a9be7cf39158974204",
+      "expectedAfter": "93a2ab7526cc79ad1adb4b171f1a0f7a2dddb7e7c620e8b17fd5fa710623dfcc"
+    },
+    {
+      "id": "cat-8341126YJ3984A_part1-0",
+      "origin": "5",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 15,
+        "area": 104.74189859290578,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.005943596363067627,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 23,
+        "area": 104.74189882362984,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.005943596363067627,
+        "duplicate": 0
+      },
+      "updates": {
+        "surveySkirt": 5
+      },
+      "detail": {
+        "edges": [
+          [
+            3,
+            19999,
+            0,
+            [
+              0,
+              6
+            ],
+            34,
+            [
+              4,
+              8
+            ],
+            2
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            7.65,
+            "55534e",
+            null
+          ]
+        ],
+        "selected": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "stockRGB": [
+          0.6938717365264893,
+          0.5394794940948486,
+          0.37123769521713257
+        ]
+      },
+      "verifiedBefore": "921504f1d09a0368d81b3430946fa71df86a5bb4ffa4d32c23d3bc57020ab5b7",
+      "expectedAfter": "6011e8b235ab8cccccc9a25550926424f42ff5eedf28634db01a90622a295a1b"
+    },
+    {
+      "id": "cat-8341126YJ3984A_part1-0",
+      "origin": "5",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 47,
+        "area": 107.57779252844834,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.005943596363067627,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 59,
+        "area": 107.57779288789531,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.005943596363067627,
+        "duplicate": 0
+      },
+      "updates": {
+        "surveySkirt": 5
+      },
+      "detail": {
+        "edges": [
+          [
+            3,
+            19999,
+            0,
+            [
+              0,
+              6
+            ],
+            34,
+            [
+              4,
+              8
+            ],
+            2
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            7.65,
+            "55534e",
+            null
+          ]
+        ],
+        "selected": [
+          9,
+          10,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "stockRGB": [
+          0.6938717365264893,
+          0.5394794940948486,
+          0.37123769521713257
+        ]
+      },
+      "verifiedBefore": "510db1551b6cb6186978a291d88c3d5a09c8c407dba7090352dad5b9e46cee17",
+      "expectedAfter": "ae94a66e037f76c7f1242d489d71a0f3a100bc3c7f6b4d0c663cd241b2bee548"
+    },
+    {
+      "id": "cat-8341925YJ3984A_part2-0",
+      "origin": "6",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 47,
+        "area": 432.84441172112366,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.21030640602111816,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 47,
+        "area": 432.84441172112366,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.21030640602111816,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            10,
+            13077,
+            1,
+            [
+              2,
+              20
+            ],
+            90,
+            [
+              6,
+              60
+            ],
+            3
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            null,
+            "bba68d",
+            0
+          ]
+        ],
+        "selected": [
+          29,
+          30,
+          35,
+          36,
+          41,
+          42
+        ],
+        "stockRGB": [
+          0.43415364623069763,
+          0.19120168685913086,
+          0.12477181851863861
+        ]
+      },
+      "verifiedBefore": "d1df1aace2b3da87ccac9605c3b21ced6f0859206d64caaa6a68203151c156ac",
+      "expectedAfter": "5fca324d33a5e20c8d304c953b610b0be59c29c8e2ee424bb687198eb0742164"
+    },
+    {
+      "id": "cat-8341925YJ3984A_part2-0",
+      "origin": "6",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 191,
+        "area": 444.08658190733235,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.1252854495367916,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 191,
+        "area": 444.08658190733235,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.1252854495367916,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            10,
+            13077,
+            1,
+            [
+              2,
+              20
+            ],
+            90,
+            [
+              6,
+              60
+            ],
+            3
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            null,
+            "bba68d",
+            0
+          ]
+        ],
+        "selected": [
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          77,
+          78,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          131,
+          132,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          185,
+          186
+        ],
+        "stockRGB": [
+          0.43415364623069763,
+          0.19120168685913086,
+          0.12477181851863861
+        ]
+      },
+      "verifiedBefore": "c8f0f0b7200477672ede283ecd28bd0efc60e7c5f0b5ff1b6ebbe93dc97c0f83",
+      "expectedAfter": "4e0fb9114a07400dd4814b8ab205d15aa6d52502142e9b58d4add7946e23fb31"
+    },
+    {
+      "id": "cat-8341928YJ3984A_part1-0",
+      "origin": "7",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 32,
+        "area": 387.5687357724739,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.21828466653823853,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 48,
+        "area": 387.5687360879653,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.21828466653823853,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            6,
+            3108,
+            1,
+            [
+              2,
+              20
+            ],
+            88,
+            [
+              4,
+              14
+            ],
+            2
+          ]
+        ],
+        "bands": [
+          [
+            7.823999999999995,
+            10.757333333333328,
+            "c8bda8",
+            0
+          ]
+        ],
+        "selected": [
+          18,
+          19,
+          24,
+          25
+        ],
+        "stockRGB": [
+          0.48514994978904724,
+          0.21223075687885284,
+          0.13013647496700287
+        ]
+      },
+      "verifiedBefore": "8532b4cdf90a09b577568327bc66ca1024bdf939155c812553993b2939f3f409",
+      "expectedAfter": "5e446d8dcacb0163ba5beb70242753927236eaff159e90b93fc19bd6ee2af6dc"
+    },
+    {
+      "id": "cat-8341928YJ3984A_part1-0",
+      "origin": "7",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 128,
+        "area": 395.4026511018841,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.12342721223831177,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 148,
+        "area": 395.4026519364925,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.02481763066013309,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            6,
+            3108,
+            1,
+            [
+              2,
+              20
+            ],
+            88,
+            [
+              4,
+              14
+            ],
+            2
+          ]
+        ],
+        "bands": [
+          [
+            7.823999999999995,
+            10.757333333333328,
+            "c8bda8",
+            0
+          ]
+        ],
+        "selected": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          34,
+          35,
+          74,
+          75,
+          76,
+          77,
+          88,
+          89
+        ],
+        "stockRGB": [
+          0.48514994978904724,
+          0.21223075687885284,
+          0.13013647496700287
+        ]
+      },
+      "verifiedBefore": "1c2a10d5c1b7f637f75c4e37a04b90eae4f78715f35755bc7c3f208c39512fe3",
+      "expectedAfter": "1cbec945a6ef377ddf5bbbc203df87ee2ce0f50aa823734ff8468027a671ccb0"
+    },
+    {
+      "id": "cat-8341935YJ3984A_part2-0",
+      "origin": "8",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 52,
+        "area": 750.7671380593688,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.21543705463409424,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 52,
+        "area": 750.7671380593688,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.21543705463409424,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            12,
+            4908,
+            0,
+            [
+              19
+            ],
+            100,
+            [
+              2,
+              20
+            ],
+            1
+          ],
+          [
+            13,
+            5945,
+            0,
+            [
+              1
+            ],
+            100,
+            [
+              2,
+              20
+            ],
+            1
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            null,
+            null,
+            1
+          ]
+        ],
+        "selected": [
+          40,
+          41,
+          46,
+          47
+        ],
+        "stockRGB": [
+          0.6795424818992615,
+          0.5583403706550598,
+          0.4019777774810791
+        ]
+      },
+      "verifiedBefore": "d6152ee5297d52ee2e843c3b5141604ef8c13617ab619d3ad05e97f239b1b049",
+      "expectedAfter": "ed013c5a9145d9a5c713d445e4c7f18315f506379bd9d64db06f0ab63c704d58"
+    },
+    {
+      "id": "cat-8341935YJ3984A_part2-0",
+      "origin": "8",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 148,
+        "area": 762.1496933661438,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.15647307761653653,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 148,
+        "area": 762.1496933661438,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.15647307761653653,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            12,
+            4908,
+            0,
+            [
+              19
+            ],
+            100,
+            [
+              2,
+              20
+            ],
+            1
+          ],
+          [
+            13,
+            5945,
+            0,
+            [
+              1
+            ],
+            100,
+            [
+              2,
+              20
+            ],
+            1
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            null,
+            null,
+            1
+          ]
+        ],
+        "selected": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          88,
+          89,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          142,
+          143
+        ],
+        "stockRGB": [
+          0.6795424818992615,
+          0.5583403706550598,
+          0.4019777774810791
+        ]
+      },
+      "verifiedBefore": "5920eb9e8fe65a8d0498aef4bf7024b072e2645098eb2d1dfa56f5cc8613071a",
+      "expectedAfter": "f8971895cb47b2b4d68a3c78a66b545204b964d1b2d594ed0d4c356923134990"
+    },
+    {
+      "id": "cat-8439711YJ3983G_part3-0",
+      "origin": "10",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 47,
+        "area": 488.95819220479444,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.08536744117736816,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 55,
+        "area": 488.95819224505647,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.08536744117736816,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            6,
+            21560,
+            0,
+            [
+              1,
+              19
+            ],
+            70,
+            [
+              4,
+              16
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            8.5,
+            "554847",
+            null
+          ]
+        ],
+        "selected": [
+          23,
+          24,
+          29,
+          30
+        ],
+        "stockRGB": [
+          0.7230551242828369,
+          0.6583748459815979,
+          0.5028864741325378
+        ]
+      },
+      "verifiedBefore": "13bd85fe4e4c8b1b6a1f460cc6a8ed74b0efb94062b13bef0da9f138528a9ded",
+      "expectedAfter": "d404856847c421d94ae00cc599018b7cb64add4b54048e796ef8d7e67926ff90"
+    },
+    {
+      "id": "cat-8439711YJ3983G_part3-0",
+      "origin": "10",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 111,
+        "area": 495.6191184060874,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.08536744117736816,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 119,
+        "area": 495.6191184759364,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.08536744117736816,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            6,
+            21560,
+            0,
+            [
+              1,
+              19
+            ],
+            70,
+            [
+              4,
+              16
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            8.5,
+            "554847",
+            null
+          ]
+        ],
+        "selected": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          39,
+          40,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          77,
+          78
+        ],
+        "stockRGB": [
+          0.7230551242828369,
+          0.6583748459815979,
+          0.5028864741325378
+        ]
+      },
+      "verifiedBefore": "490c4f630f5b2d91660ad5e2c75d9bbce57fe3352599e480e5d2bb1c7f5c076b",
+      "expectedAfter": "454c3a2b0afef993cea165b07380099199fe34e872c8dc1fc45aface8bb60968"
+    },
+    {
+      "id": "cat-8439709YJ3983G_part2-0",
+      "origin": "10",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 44,
+        "area": 504.1502063924153,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.05420410633087158,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 56,
+        "area": 504.1502070488527,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.05420410633087158,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            5,
+            14223,
+            0,
+            [
+              0,
+              6
+            ],
+            80,
+            [
+              6,
+              10
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            5.854166507720947,
+            "95715b",
+            null
+          ]
+        ],
+        "selected": [
+          18,
+          19,
+          24,
+          25,
+          30,
+          31
+        ],
+        "stockRGB": [
+          0.6514056324958801,
+          0.4125426113605499,
+          0.2462013214826584
+        ]
+      },
+      "verifiedBefore": "ef28b05056bd5674183d7f168a596c8e648d5bb77cbdb682bd6a8e0431df173d",
+      "expectedAfter": "518941352fee9e382b2ee387ae959d89b4b1b09235d97cfdb3b2b44d71cd94f7"
+    },
+    {
+      "id": "cat-8439709YJ3983G_part2-0",
+      "origin": "10",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 188,
+        "area": 512.7414865532867,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.05420410633087158,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 196,
+        "area": 512.7414865754456,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.05420410633087158,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            5,
+            14223,
+            0,
+            [
+              0,
+              6
+            ],
+            80,
+            [
+              6,
+              10
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            5.854166507720947,
+            "95715b",
+            null
+          ]
+        ],
+        "selected": [
+          18,
+          19,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          126,
+          127
+        ],
+        "stockRGB": [
+          0.6514056324958801,
+          0.4125426113605499,
+          0.2462013214826584
+        ]
+      },
+      "verifiedBefore": "82fa7ad47f3e52671cdbbec4e352041233aaf8d2e03a2e2189deb47567769629",
+      "expectedAfter": "417a1dffd42c5f3ca503fe7ec7099e64c597aa767d1c59e2cb7b51192f4ace79"
+    },
+    {
+      "id": "cat-8540905YJ3984B_part1-0",
+      "origin": "11 49",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 42,
+        "area": 344.4420432164966,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.17798614501953125,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 54,
+        "area": 344.4420432668573,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.17798614501953125,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            4,
+            13833,
+            0,
+            [
+              0,
+              6
+            ],
+            70,
+            [
+              6,
+              24
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            10.116000175476074,
+            null,
+            "a5654c",
+            1
+          ]
+        ],
+        "selected": [
+          14,
+          15,
+          20,
+          21,
+          26,
+          27
+        ],
+        "stockRGB": [
+          0.838798999786377,
+          0.7379103899002075,
+          0.6239603757858276
+        ]
+      },
+      "verifiedBefore": "cc1b08197ae2449d925478e3dc78bf7b65ca06975385bf52032059aa99439b14",
+      "expectedAfter": "541b1d133e5cc629d05a046efd285a992d2401f5d3a46348ce970c0f20868302"
+    },
+    {
+      "id": "cat-8540905YJ3984B_part1-0",
+      "origin": "11 49",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 138,
+        "area": 351.2055127614772,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.07548648118972778,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 150,
+        "area": 351.20551288439106,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.07548648118972778,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            4,
+            13833,
+            0,
+            [
+              0,
+              6
+            ],
+            70,
+            [
+              6,
+              24
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            10.116000175476074,
+            null,
+            "a5654c",
+            1
+          ]
+        ],
+        "selected": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          46,
+          47,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          84,
+          85,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          122,
+          123
+        ],
+        "stockRGB": [
+          0.838798999786377,
+          0.7379103899002075,
+          0.6239603757858276
+        ]
+      },
+      "verifiedBefore": "ccc85b79fc4746a834b97ae92d57241e812d27fba9c5d7eb04580b5c98cf0b74",
+      "expectedAfter": "97208ddfe66f007d391059f465e83d0fc4fc42c6e7031b0b142aaab0a25f73e3"
+    },
+    {
+      "id": "cat-8539323YJ3983H_part1-0",
+      "origin": "12",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 44,
+        "area": 421.80764085418514,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.06382691860198975,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 56,
+        "area": 421.80764102016457,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.06382691860198975,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            8,
+            19606,
+            0,
+            [
+              0,
+              6
+            ],
+            70,
+            [
+              6,
+              10
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            5.650000095367432,
+            "8f6e5d",
+            null
+          ]
+        ],
+        "selected": [
+          24,
+          25,
+          30,
+          31,
+          36,
+          37
+        ],
+        "stockRGB": [
+          0.68668532371521,
+          0.4793201684951782,
+          0.35153260827064514
+        ]
+      },
+      "verifiedBefore": "586473088b2cfa6b1e62a0ed1b6f5db985109a8ba546f22999619e815b5cb962",
+      "expectedAfter": "9b245db6b426d450c6339d69ef0b684a4c3b233274bc9675c333089a59424f93"
+    },
+    {
+      "id": "cat-8539323YJ3983H_part1-0",
+      "origin": "12",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 140,
+        "area": 428.72830237393305,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.06382691860198975,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 156,
+        "area": 428.7283027113737,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.04060651058784125,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            8,
+            19606,
+            0,
+            [
+              0,
+              6
+            ],
+            70,
+            [
+              6,
+              10
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            5.650000095367432,
+            "8f6e5d",
+            null
+          ]
+        ],
+        "selected": [
+          24,
+          25,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          100,
+          101
+        ],
+        "stockRGB": [
+          0.68668532371521,
+          0.4793201684951782,
+          0.35153260827064514
+        ]
+      },
+      "verifiedBefore": "47d5f1f6038256a8c6969a7518ca2de29e5cdc4a0506dd592ad7c7e525cae632",
+      "expectedAfter": "dc2d3f80ebcfc7f1acb4b8345cfe93343ece48dcf3d533604b7d3e0868618e85"
+    },
+    {
+      "id": "cat-8539321YJ3983H_part1-0",
+      "origin": "12",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 32,
+        "area": 466.66025344428624,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.22138673067092896,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 44,
+        "area": 466.66025440300075,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.22138673067092896,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            4,
+            5012,
+            0,
+            [
+              0,
+              6
+            ],
+            106,
+            [
+              6,
+              10
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            5.599999904632568,
+            "5f5e5a",
+            null
+          ]
+        ],
+        "selected": [
+          12,
+          13,
+          18,
+          19,
+          24,
+          25
+        ],
+        "stockRGB": [
+          0.6444796919822693,
+          0.3613067865371704,
+          0.2345505803823471
+        ]
+      },
+      "verifiedBefore": "abb1d528fe82d6e318451df6c79a184b0ed4b359757fb4b165ce2c3fdfb625bf",
+      "expectedAfter": "508bfe5c46c3d887a4818a5960c42c74a8da5f25a74361c49ef943fa6c1305e8"
+    },
+    {
+      "id": "cat-8539321YJ3983H_part1-0",
+      "origin": "12",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 176,
+        "area": 477.000424226158,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.09367024898529053,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 192,
+        "area": 477.0004246413745,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.0388557317077754,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            4,
+            5012,
+            0,
+            [
+              0,
+              6
+            ],
+            106,
+            [
+              6,
+              10
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            5.599999904632568,
+            "5f5e5a",
+            null
+          ]
+        ],
+        "selected": [
+          12,
+          13,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          120,
+          121
+        ],
+        "stockRGB": [
+          0.6444796919822693,
+          0.3613067865371704,
+          0.2345505803823471
+        ]
+      },
+      "verifiedBefore": "e86a3f5b711da253ac3792acfefa904f089fe1b93383e38859ccfc4018689453",
+      "expectedAfter": "799331a3e2253a1039ca0d51c446890f9629204e6dcdfe88c092fe54d9975509"
+    },
+    {
+      "id": "cat-3160706YJ3936A_part3-0",
+      "origin": "13",
+      "route": "Street",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 36,
+        "area": 378.93041769409507,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.0700695812702179,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 56,
+        "area": 389.84932039703256,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.06299773405771703,
+        "duplicate": 0
+      },
+      "updates": {
+        "roof": 62.02,
+        "outerHeights": [
+          62.02,
+          62.02,
+          62.02,
+          62.02,
+          62.02,
+          62.02,
+          62.02,
+          62.02,
+          62.02,
+          62.02
+        ],
+        "facadeVisualCeiling": 61.6
+      },
+      "detail": {
+        "onlyRoofY": false
+      },
+      "verifiedBefore": "5ec5ccf722baab71f84fe720368d9698572b1860860ae85f924b5f15039487df",
+      "expectedAfter": "d4bfc834103072ba716efd822c0fd4b00355de450045000368fa91b6a7cd6f37"
+    },
+    {
+      "id": "cat-3160706YJ3936A_part3-0",
+      "origin": "13",
+      "route": "Fine",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 42,
+        "area": 378.93046041877733,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.0700695812702179,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 64,
+        "area": 389.8493631218139,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.06299773405771703,
+        "duplicate": 0
+      },
+      "updates": {
+        "roof": 62.02,
+        "outerHeights": [
+          62.02,
+          62.02,
+          62.02,
+          62.02,
+          62.02,
+          62.02,
+          62.02,
+          62.02,
+          62.02,
+          62.02
+        ],
+        "facadeVisualCeiling": 61.6
+      },
+      "detail": {
+        "onlyRoofY": false
+      },
+      "verifiedBefore": "95b832492b853b385d363350060d1c0eea0429bc185f88e9fd787967941c9be6",
+      "expectedAfter": "4da7628fce9e0a2edce1de9bdb7f43e212556b3c8e9ba78a4832f8fb652f45ae"
+    },
+    {
+      "id": "cat-3160712YJ3936A_part2-0",
+      "origin": "13",
+      "route": "Street",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 10,
+        "area": 245.27077673298515,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 6.42997619509697,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 18,
+        "area": 263.0097221438757,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 1.520650263856351,
+        "duplicate": 0
+      },
+      "updates": {
+        "roof": 65.162,
+        "outerHeights": [
+          65.162,
+          65.162,
+          65.162,
+          65.162
+        ],
+        "facadeVisualCeiling": 64
+      },
+      "detail": {
+        "onlyRoofY": false
+      },
+      "verifiedBefore": "1f80bac200c47c6be78c9eb0e16fc62dcb253dcc41db4ef9ba690386502adc4e",
+      "expectedAfter": "19b91c9736d765e31cb8a6d6f8ff974f89f9c156aa4c3804be893d500fc95868"
+    },
+    {
+      "id": "cat-3160712YJ3936A_part2-0",
+      "origin": "13",
+      "route": "Fine",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 10,
+        "area": 245.27077673298515,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 6.42997619509697,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 18,
+        "area": 263.0097221438757,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 1.520650263856351,
+        "duplicate": 0
+      },
+      "updates": {
+        "roof": 65.162,
+        "outerHeights": [
+          65.162,
+          65.162,
+          65.162,
+          65.162
+        ],
+        "facadeVisualCeiling": 64
+      },
+      "detail": {
+        "onlyRoofY": false
+      },
+      "verifiedBefore": "1f80bac200c47c6be78c9eb0e16fc62dcb253dcc41db4ef9ba690386502adc4e",
+      "expectedAfter": "19b91c9736d765e31cb8a6d6f8ff974f89f9c156aa4c3804be893d500fc95868"
+    },
+    {
+      "id": "cat-3160712YJ3936A_part2-0",
+      "origin": "13",
+      "route": "Aerial",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 10,
+        "area": 251.2356101680223,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 6.25,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 18,
+        "area": 264.0717995467075,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 1.047846720531464,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "onlyRoofY": false
+      },
+      "verifiedBefore": "5e1dfce142f12853f44d16f0e9dec822b535065582d1db3bff3eb3a1c24db57b",
+      "expectedAfter": "2c18c72d7d101144eb8bba589efba09533650f343f91b33774948753f1c22182"
+    },
+    {
+      "id": "cat-3259908YJ3935G_part4-0",
+      "origin": "13",
+      "route": "Street",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 13,
+        "area": 290.1447665678538,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 2.6949993893504143,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 23,
+        "area": 298.5562583445045,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.4826577202654416,
+        "duplicate": 0
+      },
+      "updates": {
+        "roof": 75.01817321777344,
+        "outerHeights": [
+          75.01817321777344,
+          75.01817321777344,
+          75.01817321777344,
+          75.01817321777344,
+          75.01817321777344
+        ],
+        "facadeVisualCeiling": 74.435
+      },
+      "detail": {
+        "onlyRoofY": false
+      },
+      "verifiedBefore": "9fe938780b6dea1492e043fb7b15090018d493f178dbef333522c6ca0e3f6bc5",
+      "expectedAfter": "b0e44cba1f1f5a5e69eee4b5a57b25b621a73833e1fae89e34a7cd685945c977"
+    },
+    {
+      "id": "cat-3259908YJ3935G_part4-0",
+      "origin": "13",
+      "route": "Fine",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 13,
+        "area": 290.1447665678538,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 2.6949993893504143,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 23,
+        "area": 298.5562583445045,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.4826577202654416,
+        "duplicate": 0
+      },
+      "updates": {
+        "roof": 75.01817321777344,
+        "outerHeights": [
+          75.01817321777344,
+          75.01817321777344,
+          75.01817321777344,
+          75.01817321777344,
+          75.01817321777344
+        ],
+        "facadeVisualCeiling": 74.435
+      },
+      "detail": {
+        "onlyRoofY": false
+      },
+      "verifiedBefore": "9fe938780b6dea1492e043fb7b15090018d493f178dbef333522c6ca0e3f6bc5",
+      "expectedAfter": "b0e44cba1f1f5a5e69eee4b5a57b25b621a73833e1fae89e34a7cd685945c977"
+    },
+    {
+      "id": "cat-3259416YJ3936A_part1-0",
+      "origin": "13",
+      "route": "Street",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 13,
+        "area": 189.3150763309807,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 1.2049151584506035,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 23,
+        "area": 195.84989368195,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.24622368906557907,
+        "duplicate": 0
+      },
+      "updates": {
+        "roof": 62.48500061035156,
+        "outerHeights": [
+          62.48500061035156,
+          62.48500061035156,
+          62.48500061035156,
+          62.48500061035156,
+          62.48500061035156
+        ],
+        "facadeVisualCeiling": 61.99499999999999
+      },
+      "detail": {
+        "onlyRoofY": false
+      },
+      "verifiedBefore": "0eb207383a24edb5d1d01d9f50b3a69a7bc974ac439defb74fb669e5d2f4bb60",
+      "expectedAfter": "d64bf1937e0b35b47b2b2dbe1efc57a5fda70448f440dfe2a52a3b1f99a73746"
+    },
+    {
+      "id": "cat-3259416YJ3936A_part1-0",
+      "origin": "13",
+      "route": "Fine",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 13,
+        "area": 189.3150763309807,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 1.2049151584506035,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 23,
+        "area": 195.84989368195,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.24622368906557907,
+        "duplicate": 0
+      },
+      "updates": {
+        "roof": 62.48500061035156,
+        "outerHeights": [
+          62.48500061035156,
+          62.48500061035156,
+          62.48500061035156,
+          62.48500061035156,
+          62.48500061035156
+        ],
+        "facadeVisualCeiling": 61.99499999999999
+      },
+      "detail": {
+        "onlyRoofY": false
+      },
+      "verifiedBefore": "0eb207383a24edb5d1d01d9f50b3a69a7bc974ac439defb74fb669e5d2f4bb60",
+      "expectedAfter": "d64bf1937e0b35b47b2b2dbe1efc57a5fda70448f440dfe2a52a3b1f99a73746"
+    },
+    {
+      "id": "cat-3259518YJ3935G_part6-0",
+      "origin": "13",
+      "route": "Street",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 34,
+        "area": 159.75532526423717,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.2691708505153656,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 50,
+        "area": 169.41190961773682,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.2691708505153656,
+        "duplicate": 0
+      },
+      "updates": {
+        "roof": 59.62099838256836,
+        "outerHeights": [
+          59.62099838256836,
+          59.62099838256836,
+          59.62099838256836,
+          59.62099838256836,
+          59.62099838256836,
+          59.62099838256836,
+          59.62099838256836,
+          59.62099838256836
+        ],
+        "facadeVisualCeiling": 59.160000000000004
+      },
+      "detail": {
+        "onlyRoofY": false
+      },
+      "verifiedBefore": "44d4ee800cd52bea52a65164def4c1a839ea2ba03b06bc18eb8b5a37d119829e",
+      "expectedAfter": "6f383d1fad31781d0484c585f960ea3687feee8ac9028fa1458a940e12275e1e"
+    },
+    {
+      "id": "cat-3259518YJ3935G_part6-0",
+      "origin": "13",
+      "route": "Fine",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 34,
+        "area": 159.75532526423717,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.2691708505153656,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 50,
+        "area": 169.41190961773682,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.2691708505153656,
+        "duplicate": 0
+      },
+      "updates": {
+        "roof": 59.62099838256836,
+        "outerHeights": [
+          59.62099838256836,
+          59.62099838256836,
+          59.62099838256836,
+          59.62099838256836,
+          59.62099838256836,
+          59.62099838256836,
+          59.62099838256836,
+          59.62099838256836
+        ],
+        "facadeVisualCeiling": 59.160000000000004
+      },
+      "detail": {
+        "onlyRoofY": false
+      },
+      "verifiedBefore": "44d4ee800cd52bea52a65164def4c1a839ea2ba03b06bc18eb8b5a37d119829e",
+      "expectedAfter": "6f383d1fad31781d0484c585f960ea3687feee8ac9028fa1458a940e12275e1e"
+    },
+    {
+      "id": "cat-3259024YJ3935G_part3-0",
+      "origin": "14",
+      "route": "Street",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 10,
+        "area": 72.878280201963,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 6.372169829456641,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 18,
+        "area": 89.99822356744599,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.9262747510587732,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "onlyRoofY": false
+      },
+      "verifiedBefore": "4c77f14a72606bfef20dffe382be36868ee729f8153975eb72f34b73dc4fdd6b",
+      "expectedAfter": "88278d88a5c8e29d8e12a3fb8392e9ee3e9503f0e13d2eb69d7bb03c0ac3c80e"
+    },
+    {
+      "id": "cat-3259024YJ3935G_part3-0",
+      "origin": "14",
+      "route": "Fine",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 10,
+        "area": 72.878280201963,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 6.372169829456641,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 18,
+        "area": 89.99822356744599,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.9262747510587732,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "onlyRoofY": false
+      },
+      "verifiedBefore": "4c77f14a72606bfef20dffe382be36868ee729f8153975eb72f34b73dc4fdd6b",
+      "expectedAfter": "88278d88a5c8e29d8e12a3fb8392e9ee3e9503f0e13d2eb69d7bb03c0ac3c80e"
+    },
+    {
+      "id": "cat-3258214YJ3935G_part2-0",
+      "origin": "15",
+      "route": "Street",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 20,
+        "area": 241.65607003166932,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.43441837280988693,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 20,
+        "area": 222.5665618446323,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.43641135178545754,
+        "duplicate": 0
+      },
+      "updates": {
+        "roof": 73.01740264892578,
+        "eaves": 72.66747283935547,
+        "outerHeights": [
+          73.01740264892578,
+          73.01215362548828,
+          72.66747283935547,
+          72.7042007446289,
+          72.71987915039062,
+          72.83478546142578
+        ]
+      },
+      "detail": {
+        "onlyRoofY": false
+      },
+      "verifiedBefore": "3afb32d38186496b20585b807ccd03a2236d7d47883de334876348a361af512a",
+      "expectedAfter": "fcf15ccdfd573258db8fcdcb7e7c5e98f6d7fa803007e43cbce34bf773b319d9"
+    },
+    {
+      "id": "cat-3258214YJ3935G_part2-0",
+      "origin": "15",
+      "route": "Fine",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 26,
+        "area": 241.65639126903145,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.2172081097960472,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 26,
+        "area": 222.5668543142894,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.21820459636210954,
+        "duplicate": 0
+      },
+      "updates": {
+        "roof": 73.01740264892578,
+        "eaves": 72.66747283935547,
+        "outerHeights": [
+          73.01740264892578,
+          73.01215362548828,
+          72.66747283935547,
+          72.7042007446289,
+          72.71987915039062,
+          72.83478546142578
+        ]
+      },
+      "detail": {
+        "onlyRoofY": false
+      },
+      "verifiedBefore": "f5dfe38587dbb1416217f7d436c7001969cb59758e5127fb980fc991765b5351",
+      "expectedAfter": "6962ca77be2a2b630dbd82d9522f2dbc65d985cd49eb992c2520a9c22477e4bf"
+    },
+    {
+      "id": "cat-3258214YJ3935G_part2-0",
+      "origin": "15",
+      "route": "Aerial",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 10,
+        "area": 238.9839444476407,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 11.625,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 10,
+        "area": 213.49350815345133,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 11.678301707369975,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "onlyRoofY": false
+      },
+      "verifiedBefore": "19cb5ee139392aee9cf21ff27c8f7cd22cb931e7de46343085eb7208c832a6b2",
+      "expectedAfter": "1f8a145c523ec7bcba4a898bb1227108c2a19f22353eb31953e943c2a0957630"
+    },
+    {
+      "id": "cat-3259023YJ3935G_part2-0",
+      "origin": "16",
+      "route": "Street",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 27,
+        "area": 254.5771470416202,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.1601538062095642,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 41,
+        "area": 274.7479491448842,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.037068868055939674,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "onlyRoofY": false
+      },
+      "verifiedBefore": "8bd839b4a6e5cea33730ebdb7c941f7153ce719e66f66fcb34134d6a785ccde9",
+      "expectedAfter": "2ec951e1f9ae3614eaa178ee19ec1a7d35c41a501d31697baea26868f67a59eb"
+    },
+    {
+      "id": "cat-3259023YJ3935G_part2-0",
+      "origin": "16",
+      "route": "Fine",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 33,
+        "area": 254.57726089217914,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.1601538062095642,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 49,
+        "area": 274.7480569682132,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.037068868055939674,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "onlyRoofY": false
+      },
+      "verifiedBefore": "23387a9311a36026746b33d2da8077705c4d5c0a11e8344b05e9778bed16408c",
+      "expectedAfter": "a3281b9eb274d2780156657c6fa5e419b5745a2bcd7eda66b2a15ea074ad53d3"
+    },
+    {
+      "id": "cat-3259023YJ3935G_part2-0",
+      "origin": "16",
+      "route": "Aerial",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 10,
+        "area": 243.19188452852916,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 14.053748624781784,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 10,
+        "area": 254.88468880673673,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 14.041947507198733,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "onlyRoofY": false
+      },
+      "verifiedBefore": "372414274ed7be5d150a965985c72774c6b11597148f8601ac08c1e5662ed3fa",
+      "expectedAfter": "7222ddfcba735ef8924750a487a511d58f3ed2f7d978119f0cb06a46c2bb395f"
+    },
+    {
+      "id": "cat-3259436YJ3935G_part4-0",
+      "origin": "17",
+      "route": "Street",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 13,
+        "area": 485.6674409630241,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 6.840270385146141,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 23,
+        "area": 513.3643632589155,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 1.4716417666268613,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "onlyRoofY": false
+      },
+      "verifiedBefore": "16663dc7672f167e86e54d673a98c5c1b1dcde386c6f5e8fce3dc51ea50d07e6",
+      "expectedAfter": "f21ef06f5adde196dcf36e9fc352890dc9c3f028c7668dc1b18598f101f40f55"
+    },
+    {
+      "id": "cat-3259436YJ3935G_part4-0",
+      "origin": "17",
+      "route": "Fine",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 13,
+        "area": 485.6674409630241,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 6.840270385146141,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 23,
+        "area": 513.3643632589155,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 1.4716417666268613,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "onlyRoofY": false
+      },
+      "verifiedBefore": "16663dc7672f167e86e54d673a98c5c1b1dcde386c6f5e8fce3dc51ea50d07e6",
+      "expectedAfter": "f21ef06f5adde196dcf36e9fc352890dc9c3f028c7668dc1b18598f101f40f55"
+    },
+    {
+      "id": "cat-3259436YJ3935G_part4-0",
+      "origin": "17",
+      "route": "Aerial",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 10,
+        "area": 477.81264262647846,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 13.75,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 18,
+        "area": 495.44683063174256,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.8325906514392684,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "onlyRoofY": false
+      },
+      "verifiedBefore": "5ecc6d958d44d82955d4b245d5058117389f66b17096910bad6c540498748782",
+      "expectedAfter": "d7a5da7a3b23cc2f7257033096960e603cbf33e4cdb19514a60ea3ea6779f077"
+    },
+    {
+      "id": "cat-3360310YJ3936A_part1-0",
+      "origin": "22",
+      "route": "Street",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 64,
+        "area": 529.1173128093759,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.045097045600414276,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 109,
+        "area": 529.1173232624878,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 1.6536353909268419e-06,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 60,
+        "fursCorner": false
+      },
+      "verifiedBefore": "93b3fa7bf7b0c662b4aa50245718206ec3cfd1bdbfb1346fc799e410fdd54f17",
+      "expectedAfter": "bc189439129324603e38b0a90576211611f030575423909388aea009db8b301f"
+    },
+    {
+      "id": "cat-3360310YJ3936A_part1-0",
+      "origin": "22",
+      "route": "Fine",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 160,
+        "area": 537.1532663603869,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.045097045600414276,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 218,
+        "area": 537.1532664651003,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 2.164815956484391e-06,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 144,
+        "fursCorner": false
+      },
+      "verifiedBefore": "1555b070805465930582dee838d1cfa29caf89b2d681bafdfea5bc8358abddb6",
+      "expectedAfter": "b26233bfceb52f52f10f97e86335a9b09af12af3d7cdbe561efbed5d2760ce65"
+    },
+    {
+      "id": "cat-3360312YJ3936A_part1-0",
+      "origin": "23",
+      "route": "Street",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 26,
+        "area": 315.3897216111182,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.08535827696323395,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 72,
+        "area": 315.3897216111182,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 4.1843840854573665e-05,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 22,
+        "fursCorner": false
+      },
+      "verifiedBefore": "167f1430a829751255408d19f3aaafa8d7d5487852ed53d72dfea9454dbf085b",
+      "expectedAfter": "38224ac8874621d36b406bba10cdf964deaaf85ec6fed4942cb062d622a0a4fa"
+    },
+    {
+      "id": "cat-3360312YJ3936A_part1-0",
+      "origin": "23",
+      "route": "Fine",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 122,
+        "area": 324.19514381985846,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.08535827696323395,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 183,
+        "area": 324.19514381985846,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 7.821960523150092e-06,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 106,
+        "fursCorner": false
+      },
+      "verifiedBefore": "d670c7f4af9a1ac2f3225c2890c5dd1b1aa93c00c0d5230d47a870392fef546d",
+      "expectedAfter": "101603ed0c6b9556b8ecd6b1564853e04cecee0b12b85aa2bd0db36503e151e0"
+    },
+    {
+      "id": "cat-3360313YJ3936A_part2-0",
+      "origin": "24",
+      "route": "Street",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 29,
+        "area": 365.19906071365295,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.32011502236127853,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 75,
+        "area": 365.1990607315323,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.08872195488109903,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 25,
+        "fursCorner": false
+      },
+      "verifiedBefore": "71d18d31982bf1facb147e39df3235fc469acdfe1dd4ae1d71f95d1c7190ebc2",
+      "expectedAfter": "2332ca97ea9829ef7051d6ed2af5d26f89c8c8da3929058b73b1d14bc06e7f50"
+    },
+    {
+      "id": "cat-3360313YJ3936A_part2-0",
+      "origin": "24",
+      "route": "Fine",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 125,
+        "area": 374.0260645887743,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.13942964040587716,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 180,
+        "area": 374.0260646088588,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 1.7892565813234003e-06,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 109,
+        "fursCorner": false
+      },
+      "verifiedBefore": "95f2f0614763b9a57e7174f0e2d18718e1cb353374e8a1830cf88831c108987a",
+      "expectedAfter": "c3c7cdb561c7a2224191be8027b97b63c6814fb2b06a260b3f4c5cd8c6ae6297"
+    },
+    {
+      "id": "cat-8538003YJ3983G_part2-0",
+      "origin": "25",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 14,
+        "area": 96.16812783633537,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.18378102779388428,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 14,
+        "area": 96.16812783633537,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.18378102779388428,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            0,
+            21587,
+            0,
+            [
+              1
+            ],
+            61,
+            [
+              2,
+              14
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            null,
+            "b59b75",
+            1
+          ]
+        ],
+        "selected": [
+          2,
+          3
+        ],
+        "stockRGB": [
+          0.7681511640548706,
+          0.6653872728347778,
+          0.520995557308197
+        ]
+      },
+      "verifiedBefore": "f973f2da016f1924c2b51bd1c16aa99c543844b3cb9e231fef464c0a8668620c",
+      "expectedAfter": "87d26f2a5447e8463a9760c3b0eff49f5dcd39df6058aa860a3fbf563cec5636"
+    },
+    {
+      "id": "cat-8538003YJ3983G_part2-0",
+      "origin": "25",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 46,
+        "area": 99.0000796062051,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.10386407375335693,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 46,
+        "area": 99.0000796062051,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.10386407375335693,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            0,
+            21587,
+            0,
+            [
+              1
+            ],
+            61,
+            [
+              2,
+              14
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            null,
+            "b59b75",
+            1
+          ]
+        ],
+        "selected": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          34,
+          35
+        ],
+        "stockRGB": [
+          0.7681511640548706,
+          0.6653872728347778,
+          0.520995557308197
+        ]
+      },
+      "verifiedBefore": "2d3e7dbbd4040ab8db6405e043288e55b09b8ce0ffea018f9872daa85d62cf88",
+      "expectedAfter": "cd0a67e80f4d5d450fbef46d2f412b3b8e5a33def8287be44214cf875a46fa4e"
+    },
+    {
+      "id": "cat-8538003YJ3983G_part3-0",
+      "origin": "25",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 48,
+        "area": 370.4382804132468,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.02471923828125,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 48,
+        "area": 370.4382804132468,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.02471923828125,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            6,
+            22689,
+            0,
+            [
+              19
+            ],
+            60,
+            [
+              2,
+              14
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            null,
+            "b59b75",
+            1
+          ]
+        ],
+        "selected": [
+          24,
+          25
+        ],
+        "stockRGB": [
+          0.7681511640548706,
+          0.6653872728347778,
+          0.520995557308197
+        ]
+      },
+      "verifiedBefore": "5e0115bbda89123206a5ab859f6baa4b2a2fef837c385abb67d39b9592189e94",
+      "expectedAfter": "313a15952aed28da4633ffd41356d67837058c419bf2138ee645aaca79e12f53"
+    },
+    {
+      "id": "cat-8538003YJ3983G_part3-0",
+      "origin": "25",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 80,
+        "area": 372.6305193842219,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.02471923828125,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 80,
+        "area": 372.6305193842219,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.02471923828125,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            6,
+            22689,
+            0,
+            [
+              19
+            ],
+            60,
+            [
+              2,
+              14
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            null,
+            "b59b75",
+            1
+          ]
+        ],
+        "selected": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          56,
+          57
+        ],
+        "stockRGB": [
+          0.7681511640548706,
+          0.6653872728347778,
+          0.520995557308197
+        ]
+      },
+      "verifiedBefore": "1fc53e9b100aca799a4c82b6fee31df8ceafa2d41c731cca2042649b67f97ebb",
+      "expectedAfter": "b7bd17bbfc10fedf6474bb65ab52752005797ffafc7daeadc39f85b1f5b83c4d"
+    },
+    {
+      "id": "cat-8538206YJ3983H_part1-0",
+      "origin": "26",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 30,
+        "area": 283.7765827213103,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.23452669382095337,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 38,
+        "area": 283.77658276664675,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.23452669382095337,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            2,
+            22421,
+            0,
+            [
+              1,
+              19
+            ],
+            60,
+            [
+              4,
+              8
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            4.650000095367432,
+            "b99b93",
+            null
+          ]
+        ],
+        "selected": [
+          12,
+          13,
+          18,
+          19
+        ],
+        "stockRGB": [
+          0.7230551242828369,
+          0.6583748459815979,
+          0.5028864741325378
+        ]
+      },
+      "verifiedBefore": "5ae773ce70dd5b2787fef1015d59e57c58b1166a44b0341f8e428cf728387be4",
+      "expectedAfter": "a2c048a33b1bdc7a00c982fcc0ddef0435f73c4a88ea150919322d84cafb4fff"
+    },
+    {
+      "id": "cat-8538206YJ3983H_part1-0",
+      "origin": "26",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 94,
+        "area": 288.89164522351484,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.12542530288842108,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 106,
+        "area": 288.8916453768414,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.05070782777723337,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            2,
+            22421,
+            0,
+            [
+              1,
+              19
+            ],
+            60,
+            [
+              4,
+              8
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            4.650000095367432,
+            "b99b93",
+            null
+          ]
+        ],
+        "selected": [
+          12,
+          13,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55
+        ],
+        "stockRGB": [
+          0.7230551242828369,
+          0.6583748459815979,
+          0.5028864741325378
+        ]
+      },
+      "verifiedBefore": "13a779c2a1937651567174f7d106eb161bf87488efa2ffb75866c1082095bbc9",
+      "expectedAfter": "cef03231558363bb5b278ced3eb61d2988e7e285a78f0b6f485d50989b1a0112"
+    },
+    {
+      "id": "cat-8538205YJ3983H_part1-0",
+      "origin": "26",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 26,
+        "area": 341.4604564389373,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.33476370573043823,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 26,
+        "area": 341.4604564389373,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.33476370573043823,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            0,
+            22033,
+            0,
+            [
+              1,
+              19
+            ],
+            70,
+            [
+              4,
+              28
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            null,
+            "b7a28a",
+            null
+          ]
+        ],
+        "selected": [
+          4,
+          5,
+          10,
+          11
+        ],
+        "stockRGB": [
+          0.7912979125976562,
+          0.7011018991470337,
+          0.6038273572921753
+        ]
+      },
+      "verifiedBefore": "365bcf02d62947c5e197b893f61c0b03aa711fd3fa55fc8b6dc3ebe8d92b1401",
+      "expectedAfter": "8d0891516630eea96389b5fd834f4d92e3c452d21ed8521ee9aa699ce3d0a76b"
+    },
+    {
+      "id": "cat-8538205YJ3983H_part1-0",
+      "origin": "26",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 90,
+        "area": 348.0688155802577,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.14623274827783847,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 90,
+        "area": 348.0688155802577,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.14623274827783847,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            0,
+            22033,
+            0,
+            [
+              1,
+              19
+            ],
+            70,
+            [
+              4,
+              28
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            null,
+            "b7a28a",
+            null
+          ]
+        ],
+        "selected": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          36,
+          37,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          74,
+          75
+        ],
+        "stockRGB": [
+          0.7912979125976562,
+          0.7011018991470337,
+          0.6038273572921753
+        ]
+      },
+      "verifiedBefore": "19b91f6cb5379e6f31c7e0077e3ae8c440ae869cfbae5c77e224327bae6a2bf1",
+      "expectedAfter": "6f97dd35b3210f33580ed4750cc2d3323a07f64c158da4033f14d2b74a1fdd47"
+    },
+    {
+      "id": "cat-8540607YJ3984B_part5-0",
+      "origin": "27 50",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 64,
+        "area": 801.3487485587113,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.16517579555511475,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 76,
+        "area": 801.3487494331862,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.16517579555511475,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            4,
+            4656,
+            0,
+            [
+              1,
+              19
+            ],
+            144,
+            [
+              6,
+              24
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            8.880000114440918,
+            "b78f63",
+            null
+          ]
+        ],
+        "selected": [
+          20,
+          21,
+          26,
+          27,
+          32,
+          33
+        ],
+        "stockRGB": [
+          0.8549926280975342,
+          0.7758222222328186,
+          0.6172065734863281
+        ]
+      },
+      "verifiedBefore": "1cdba096ba73e8d5e3e4a14fcaf20956419b8d45cdb77f1f06e19978ccad8db7",
+      "expectedAfter": "052f1b4adb2533c458adb5856f78f3d689c4fb4f16a99735d222beb8d470fe8b"
+    },
+    {
+      "id": "cat-8540607YJ3984B_part5-0",
+      "origin": "27 50",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 384,
+        "area": 823.7634935405426,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.12018575160519375,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 396,
+        "area": 823.7634939043256,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.12018575160519375,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            4,
+            4656,
+            0,
+            [
+              1,
+              19
+            ],
+            144,
+            [
+              6,
+              24
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            8.880000114440918,
+            "b78f63",
+            null
+          ]
+        ],
+        "selected": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          36,
+          37,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          122,
+          123,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          208,
+          209
+        ],
+        "stockRGB": [
+          0.8549926280975342,
+          0.7758222222328186,
+          0.6172065734863281
+        ]
+      },
+      "verifiedBefore": "c1b34635b37f5954fd1d861191e2c655fbcd6face55b589e9a22c9fd8697eb40",
+      "expectedAfter": "4a5f47fbf9f35362f8e3235bbbf57dd30a1844c07951f3093fee629cef375c44"
+    },
+    {
+      "id": "cat-8540518YJ3984S_part2-0",
+      "origin": "28 50",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 17,
+        "area": 358.06219152592,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.4158376455307007,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 17,
+        "area": 358.06219152592,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.4158376455307007,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            3,
+            14211,
+            0,
+            [
+              1
+            ],
+            100,
+            [
+              2,
+              20
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            null,
+            "aaa9a4",
+            null
+          ]
+        ],
+        "selected": [
+          9,
+          10
+        ],
+        "stockRGB": [
+          0.7681511640548706,
+          0.7083757519721985,
+          0.6038273572921753
+        ]
+      },
+      "verifiedBefore": "4bb6ae469546af03be63250a0bdcdcaa9c54433b7dea65afc0a1590d8f51193e",
+      "expectedAfter": "8e89e883b950b538a18f6f290b7dee5da2a7d46c688fad6c7705d2d79f04d031"
+    },
+    {
+      "id": "cat-8540518YJ3984S_part2-0",
+      "origin": "28 50",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 65,
+        "area": 363.7827301160944,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.13943176190265383,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 65,
+        "area": 363.7827301160944,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.13943176190265383,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            3,
+            14211,
+            0,
+            [
+              1
+            ],
+            100,
+            [
+              2,
+              20
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            null,
+            "aaa9a4",
+            null
+          ]
+        ],
+        "selected": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          57,
+          58
+        ],
+        "stockRGB": [
+          0.7681511640548706,
+          0.7083757519721985,
+          0.6038273572921753
+        ]
+      },
+      "verifiedBefore": "e4801f6e6ab97121ee6b5af46e9193f40eeda72d308e48c82318eaee0d6cbc44",
+      "expectedAfter": "3603b92a29068bf50ab3f18cec2367722f92f6dbd0f41d0909e06ec385512241"
+    },
+    {
+      "id": "cat-3160210YJ3936A_part23-0",
+      "origin": "32",
+      "route": "Street",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 29,
+        "area": 779.4417765964787,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.14031005650758743,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 47,
+        "area": 802.9289631389812,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.14033550886201465,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "onlyRoofY": false
+      },
+      "verifiedBefore": "abb168a9410a2657cfaa1d60a62f287d2618318ba872e01fcc136b1adbfa29a0",
+      "expectedAfter": "d8a4dc21019271d8759e76de352df4159badc8da5377717e9c72db83a819bf62"
+    },
+    {
+      "id": "cat-3160210YJ3936A_part23-0",
+      "origin": "32",
+      "route": "Fine",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 35,
+        "area": 779.4418009501237,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.14031005650758743,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 55,
+        "area": 802.9289875321239,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.14033550886201465,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "onlyRoofY": false
+      },
+      "verifiedBefore": "376948919d2f85076d86a7c6ebc2b8ab5874c70f6475b652088764eb44b03819",
+      "expectedAfter": "ea723d5455f8c54861af97ee1951c82ad5b644d3395064d991cde057fe59cddb"
+    },
+    {
+      "id": "cat-3260112YJ3936A_part2-0",
+      "origin": "33",
+      "route": "Street",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 13,
+        "area": 258.0622723303384,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.8553454577922821,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 13,
+        "area": 258.12308015316137,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.8594260155306138,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "onlyRoofY": true
+      },
+      "verifiedBefore": "fc544ea620164656285124b3e713e81783d699eb2b0b29e8cced2e39cd8fe735",
+      "expectedAfter": "354384a93c90e88cd84cac0535001f2975c4cded0307bb9a341ed2f250d54eb2"
+    },
+    {
+      "id": "cat-3260112YJ3936A_part2-0",
+      "origin": "33",
+      "route": "Fine",
+      "district": "6_-2",
+      "type": "cubierta",
+      "before": {
+        "n": 13,
+        "area": 258.0622723303384,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.8553454577922821,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 13,
+        "area": 258.12308015316137,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.8594260155306138,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "onlyRoofY": true
+      },
+      "verifiedBefore": "fc544ea620164656285124b3e713e81783d699eb2b0b29e8cced2e39cd8fe735",
+      "expectedAfter": "354384a93c90e88cd84cac0535001f2975c4cded0307bb9a341ed2f250d54eb2"
+    },
+    {
+      "id": "cat-3360401YJ3936A_part1-0",
+      "origin": "35",
+      "route": "Street",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 45,
+        "area": 354.4920003750992,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.13496460020542145,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 68,
+        "area": 354.4919956306473,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 1.3082299601528358e-05,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 43,
+        "fursCorner": false
+      },
+      "verifiedBefore": "344c19cba129a076c8a4ab5aab78d70dc2299373e7045fca969c20b2cd38f6fb",
+      "expectedAfter": "ee7d69e262ba70d9212d4965d585e98cf462c4707d9d75b4357108d7790b7ab4"
+    },
+    {
+      "id": "cat-3360401YJ3936A_part1-0",
+      "origin": "35",
+      "route": "Fine",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 77,
+        "area": 358.3027946249064,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.13496460020542145,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 109,
+        "area": 358.3027898039288,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 1.7648992813936876e-06,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 69,
+        "fursCorner": false
+      },
+      "verifiedBefore": "678f84eb7659666ddc74b8fa60135c87ea31b89584eec94dbb6cdb47872164ca",
+      "expectedAfter": "7b5969779e0c9461eff37926ab5c29ab6d00c57cbcd9caa3180f6ddf38591652"
+    },
+    {
+      "id": "cat-3360403YJ3936A_part3-0",
+      "origin": "36",
+      "route": "Street",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 75,
+        "area": 1026.841359255875,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.17761440575122833,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 111,
+        "area": 1026.8413672337222,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.011263274833658061,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 73,
+        "fursCorner": false
+      },
+      "verifiedBefore": "f66c9e7c9de3922346da9cad17228a3cca020b157d5601ef1f2845b325a5f3a0",
+      "expectedAfter": "907f44202aead1ccb4af85143fcfc0bdbc3cfc0623aef876fd01f07b6dc9dcb6"
+    },
+    {
+      "id": "cat-3360403YJ3936A_part3-0",
+      "origin": "36",
+      "route": "Fine",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 481,
+        "area": 1060.015574296669,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.1338213103179371,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 535,
+        "area": 1060.0155699819063,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 1.571593047231579e-06,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 465,
+        "fursCorner": false
+      },
+      "verifiedBefore": "616376b14fb440bb60abab956e823911a3d72a34f4b31f36b7a84c2852114dc7",
+      "expectedAfter": "35a88ee77bca9329476baa0aa30b6b36f470b31ce46e38f5b7e42655a02377c0"
+    },
+    {
+      "id": "cat-3360302YJ3936A_part1-0",
+      "origin": "37",
+      "route": "Street",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 28,
+        "area": 177.23841912283538,
+        "flat": 2,
+        "tiny": 0,
+        "minimum": 0.0022284721215341517,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 50,
+        "area": 177.23841914526906,
+        "flat": 2,
+        "tiny": 0,
+        "minimum": 5.042996597896774e-05,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 24,
+        "fursCorner": false
+      },
+      "verifiedBefore": "63e93e779d99a18467951d9c980a70d61140a1b2ea48619f510837aa4dfec73a",
+      "expectedAfter": "fcf36e3b203a587041ff9da7c7ad915335bd4a8d2d34658abc23ca5d3de391d1"
+    },
+    {
+      "id": "cat-3360302YJ3936A_part1-0",
+      "origin": "37",
+      "route": "Fine",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 28,
+        "area": 177.23841912283538,
+        "flat": 2,
+        "tiny": 0,
+        "minimum": 0.0022284721215341517,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 50,
+        "area": 177.23841914526906,
+        "flat": 2,
+        "tiny": 0,
+        "minimum": 5.042996597896774e-05,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 24,
+        "fursCorner": false
+      },
+      "verifiedBefore": "63e93e779d99a18467951d9c980a70d61140a1b2ea48619f510837aa4dfec73a",
+      "expectedAfter": "fcf36e3b203a587041ff9da7c7ad915335bd4a8d2d34658abc23ca5d3de391d1"
+    },
+    {
+      "id": "cat-3360303YJ3936A_part1-0",
+      "origin": "38",
+      "route": "Street",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 20,
+        "area": 172.49023332884792,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.10998290777206421,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 43,
+        "area": 172.49023334155464,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 7.942923198069209e-05,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 18,
+        "fursCorner": false
+      },
+      "verifiedBefore": "d729687bc2865b0535c2b1c148b52b5791083509beef53fd01f72100248af49a",
+      "expectedAfter": "5ff4380b8d8526ca3604ae4d226f3b6e0af658e428ca8c6b8306f2f4cde3c053"
+    },
+    {
+      "id": "cat-3360303YJ3936A_part1-0",
+      "origin": "38",
+      "route": "Fine",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 52,
+        "area": 175.18987852078655,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.09958936274051666,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 82,
+        "area": 175.1898785305334,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 2.665692355931119e-06,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 44,
+        "fursCorner": false
+      },
+      "verifiedBefore": "1a25742cc40ddaa8d91728f83f5373e1fdb5606c5ad3b1327634229e2591cf23",
+      "expectedAfter": "9c884b9873d635d5ef408752fe535555bd9fde62eeba547f46479c1df32a4f13"
+    },
+    {
+      "id": "cat-8341922YJ3984A_part1-0",
+      "origin": "41",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 23,
+        "area": 198.02009958278376,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.23665034770965576,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 31,
+        "area": 198.02009965700955,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.23665034770965576,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            3,
+            11411,
+            0,
+            [
+              1,
+              19
+            ],
+            84,
+            [
+              4,
+              26
+            ],
+            2
+          ]
+        ],
+        "bands": [
+          [
+            7.65,
+            15.401,
+            null,
+            1
+          ]
+        ],
+        "selected": [
+          9,
+          10,
+          15,
+          16
+        ],
+        "stockRGB": [
+          0.7230551242828369,
+          0.5840784311294556,
+          0.423267662525177
+        ]
+      },
+      "verifiedBefore": "5fda55ee75c7f0d1c1024c2ecf000e695e7754d8b4a04d60680ffe07c309d083",
+      "expectedAfter": "6577b6d84674a50ffb630ed88c3dfc1956fb920f3bd210e6c284a00fdaa7cd17"
+    },
+    {
+      "id": "cat-8341922YJ3984A_part1-0",
+      "origin": "41",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 87,
+        "area": 204.49036596607226,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.13352936506271362,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 99,
+        "area": 204.49036607463972,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.03204876267795253,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            3,
+            11411,
+            0,
+            [
+              1,
+              19
+            ],
+            84,
+            [
+              4,
+              26
+            ],
+            2
+          ]
+        ],
+        "bands": [
+          [
+            7.65,
+            15.401,
+            null,
+            1
+          ]
+        ],
+        "selected": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          41,
+          42,
+          49,
+          50,
+          51,
+          52,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          79,
+          80
+        ],
+        "stockRGB": [
+          0.7230551242828369,
+          0.5840784311294556,
+          0.423267662525177
+        ]
+      },
+      "verifiedBefore": "13c38b0554a145592c504615b8ea955580a184ad29d163977598c81785e32af1",
+      "expectedAfter": "0eaa2bc848cf1e02d910d1812f4821556357b303bf091f767e2c4c47326705f4"
+    },
+    {
+      "id": "cat-8341921YJ3984A_part1-0",
+      "origin": "42",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 29,
+        "area": 278.271783032993,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.20978665351867676,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 41,
+        "area": 278.2717838038486,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.20978665351867676,
+        "duplicate": 0
+      },
+      "updates": {
+        "surveySkirt": 42
+      },
+      "detail": {
+        "edges": [
+          [
+            3,
+            4711,
+            0,
+            [
+              0,
+              6
+            ],
+            90,
+            [
+              6,
+              10
+            ],
+            3
+          ]
+        ],
+        "bands": [
+          [
+            5.79,
+            7.8,
+            "a46855",
+            null
+          ]
+        ],
+        "selected": [
+          9,
+          10,
+          15,
+          16,
+          21,
+          22
+        ],
+        "stockRGB": [
+          0.8307698965072632,
+          0.6583748459815979,
+          0.46207699179649353
+        ]
+      },
+      "verifiedBefore": "3a02d178d17ac4990882024b537a6da4d696e448175ad556eb3cd81848eae962",
+      "expectedAfter": "c244aecd1421cdd480bc9e1d821ba7310ed73b477a2156b1cc0b8bee87a7f643"
+    },
+    {
+      "id": "cat-8341921YJ3984A_part1-0",
+      "origin": "42",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 173,
+        "area": 287.7458411739114,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.08870476484298706,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 189,
+        "area": 287.7458420368216,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.0156709021929326,
+        "duplicate": 0
+      },
+      "updates": {
+        "surveySkirt": 42
+      },
+      "detail": {
+        "edges": [
+          [
+            3,
+            4711,
+            0,
+            [
+              0,
+              6
+            ],
+            90,
+            [
+              6,
+              10
+            ],
+            3
+          ]
+        ],
+        "bands": [
+          [
+            5.79,
+            7.8,
+            "a46855",
+            null
+          ]
+        ],
+        "selected": [
+          9,
+          10,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          117,
+          118
+        ],
+        "stockRGB": [
+          0.8307698965072632,
+          0.6583748459815979,
+          0.46207699179649353
+        ]
+      },
+      "verifiedBefore": "803da3e241162b09032a575f4d081623364e72c21c7eb50a065d7fdc335542ff",
+      "expectedAfter": "9a104c71f237d74ff947020775f4e702239664c4a24f6d982992082765bfa3b5"
+    },
+    {
+      "id": "cat-8341919YJ3984A_part1-0",
+      "origin": "43",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 86,
+        "area": 926.9165237257907,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.16150319576263428,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 94,
+        "area": 926.9165239795122,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.16150319576263428,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            2,
+            13816,
+            0,
+            [
+              19
+            ],
+            80,
+            [
+              2,
+              28
+            ],
+            2
+          ],
+          [
+            14,
+            5780,
+            0,
+            [
+              19
+            ],
+            80,
+            [
+              2,
+              28
+            ],
+            2
+          ]
+        ],
+        "bands": [
+          [
+            7.8,
+            15.001,
+            "c9a05f",
+            null
+          ]
+        ],
+        "selected": [
+          18,
+          19,
+          78,
+          79
+        ],
+        "stockRGB": [
+          0.7230551242828369,
+          0.5840784311294556,
+          0.423267662525177
+        ]
+      },
+      "verifiedBefore": "0d69f75a431bf623a73da19a06dfdbad38e6e59cfa39d7f6d3eef690789efc44",
+      "expectedAfter": "cd8c09be6830a50eb7f61082d428e00150eb6c161d4ea12085106c16f395730b"
+    },
+    {
+      "id": "cat-8341919YJ3984A_part1-0",
+      "origin": "43",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 372,
+        "area": 949.9482838786427,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.1465032696723938,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 388,
+        "area": 949.9482846336549,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.11773721485588695,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            2,
+            13816,
+            0,
+            [
+              19
+            ],
+            80,
+            [
+              2,
+              28
+            ],
+            2
+          ],
+          [
+            14,
+            5780,
+            0,
+            [
+              19
+            ],
+            80,
+            [
+              2,
+              28
+            ],
+            2
+          ]
+        ],
+        "bands": [
+          [
+            7.8,
+            15.001,
+            "c9a05f",
+            null
+          ]
+        ],
+        "selected": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          50,
+          51,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          88,
+          89,
+          294,
+          295,
+          296,
+          297,
+          298,
+          299,
+          310,
+          311,
+          312,
+          313,
+          314,
+          315,
+          326,
+          327,
+          332,
+          333,
+          334,
+          335,
+          336,
+          337,
+          348,
+          349,
+          350,
+          351,
+          352,
+          353,
+          364,
+          365
+        ],
+        "stockRGB": [
+          0.7230551242828369,
+          0.5840784311294556,
+          0.423267662525177
+        ]
+      },
+      "verifiedBefore": "a6f0b59861e287f182bfc7439872f65c1545d4a1665c3b66ba61ade1054bb86f",
+      "expectedAfter": "7a418d93fca2813c5252a785e737e2be44b6d657959aa0effa365d4e062e5194"
+    },
+    {
+      "id": "cat-8341918YJ3984A_part1-0",
+      "origin": "44",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 52,
+        "area": 569.3403689031582,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.07986938953399658,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 56,
+        "area": 569.3403692580827,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.07986938953399658,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            4,
+            5258,
+            0,
+            [
+              1
+            ],
+            110,
+            [
+              2,
+              14
+            ],
+            1
+          ]
+        ],
+        "bands": [
+          [
+            10.666666666666666,
+            18.001,
+            "cfb29a",
+            1
+          ]
+        ],
+        "selected": [
+          20,
+          21
+        ],
+        "stockRGB": [
+          0.7011018991470337,
+          0.7083757519721985,
+          0.6172065734863281
+        ]
+      },
+      "verifiedBefore": "e0fa70775d6adb2750cff9bf4fe8b9a229a5fafe888f5241b93496a2f3127afb",
+      "expectedAfter": "554fe4b77fcf69ca493c676b16fb1992ac0880a7476e2bd7e04c4463aed57d40"
+    },
+    {
+      "id": "cat-8341918YJ3984A_part1-0",
+      "origin": "44",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 148,
+        "area": 579.1116232536293,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.07986938953399658,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 152,
+        "area": 579.1116232690622,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.07986938953399658,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            4,
+            5258,
+            0,
+            [
+              1
+            ],
+            110,
+            [
+              2,
+              14
+            ],
+            1
+          ]
+        ],
+        "bands": [
+          [
+            10.666666666666666,
+            18.001,
+            "cfb29a",
+            1
+          ]
+        ],
+        "selected": [
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          68,
+          69
+        ],
+        "stockRGB": [
+          0.7011018991470337,
+          0.7083757519721985,
+          0.6172065734863281
+        ]
+      },
+      "verifiedBefore": "9a74e7316c8b3977ce97329782709460866149be68229e848c13b51562c3990a",
+      "expectedAfter": "821308cfecafa6c9b00ccfe1135691bb91220299d24b897bd0861b9346fea47c"
+    },
+    {
+      "id": "cat-8341917YJ3984A_part1-0",
+      "origin": "45",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 41,
+        "area": 373.1410188604905,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.15400183200836182,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 49,
+        "area": 373.1410189146747,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.15400183200836182,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            3,
+            19606,
+            0,
+            [
+              0,
+              6
+            ],
+            70,
+            [
+              4,
+              16
+            ],
+            2
+          ]
+        ],
+        "bands": [
+          [
+            10.5,
+            14.001,
+            "b46d57",
+            1
+          ]
+        ],
+        "selected": [
+          15,
+          16,
+          21,
+          22
+        ],
+        "stockRGB": [
+          0.6938717365264893,
+          0.5394794940948486,
+          0.37123769521713257
+        ]
+      },
+      "verifiedBefore": "9751fd53cbe12b3c449851d8cd6976b3cd83109d1abda7df92f77545b233be66",
+      "expectedAfter": "ccd703f8b6742dcff731efdaeef4c227837226e5e8337d8b6e71b73a535102e0"
+    },
+    {
+      "id": "cat-8341917YJ3984A_part1-0",
+      "origin": "45",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 111,
+        "area": 378.22359770427585,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.0911182165145874,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 119,
+        "area": 378.2235977136467,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.0911182165145874,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            3,
+            19606,
+            0,
+            [
+              0,
+              6
+            ],
+            70,
+            [
+              4,
+              16
+            ],
+            2
+          ]
+        ],
+        "bands": [
+          [
+            10.5,
+            14.001,
+            "b46d57",
+            1
+          ]
+        ],
+        "selected": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          47,
+          48,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          85,
+          86
+        ],
+        "stockRGB": [
+          0.6938717365264893,
+          0.5394794940948486,
+          0.37123769521713257
+        ]
+      },
+      "verifiedBefore": "e1825fd0142b1790db65748ac73d86987fdf80545686be5ecfae93a13a95d5d7",
+      "expectedAfter": "2eedefa6d1b4f6a7bfe82aaedb31060dce4f0175fc4dcccc93156aff162c355b"
+    },
+    {
+      "id": "cat-8341916YJ3984A_part1-0",
+      "origin": "46",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 33,
+        "area": 404.341098224177,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.1996195912361145,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 57,
+        "area": 404.3410986793266,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.1996195912361145,
+        "duplicate": 0
+      },
+      "updates": {
+        "surveySkirt": 46
+      },
+      "detail": {
+        "edges": [
+          [
+            1,
+            20856,
+            0,
+            [
+              0,
+              6
+            ],
+            60,
+            [
+              6,
+              24
+            ],
+            3
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            7.8,
+            "969fa3",
+            null
+          ],
+          [
+            7.8,
+            10,
+            "bc825f",
+            null
+          ]
+        ],
+        "selected": [
+          5,
+          6,
+          11,
+          12,
+          17,
+          18
+        ],
+        "stockRGB": [
+          0.6444796919822693,
+          0.6239603757858276,
+          0.5271151065826416
+        ]
+      },
+      "verifiedBefore": "47289b7f118593e5a2b8077038c57b539e2f359982bb0db3bdcb9dad067aa60e",
+      "expectedAfter": "26c90c270f7340080302d01d309fb5e094d5510257691c79dde80b0db073d1b0"
+    },
+    {
+      "id": "cat-8341916YJ3984A_part1-0",
+      "origin": "46",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 129,
+        "area": 410.5015697408881,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.08448892831802368,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 157,
+        "area": 410.50157040625476,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.014991539976637394,
+        "duplicate": 0
+      },
+      "updates": {
+        "surveySkirt": 46
+      },
+      "detail": {
+        "edges": [
+          [
+            1,
+            20856,
+            0,
+            [
+              0,
+              6
+            ],
+            60,
+            [
+              6,
+              24
+            ],
+            3
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            7.8,
+            "969fa3",
+            null
+          ],
+          [
+            7.8,
+            10,
+            "bc825f",
+            null
+          ]
+        ],
+        "selected": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          21,
+          22,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          59,
+          60,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          97,
+          98
+        ],
+        "stockRGB": [
+          0.6444796919822693,
+          0.6239603757858276,
+          0.5271151065826416
+        ]
+      },
+      "verifiedBefore": "0adab96bc94a703ef7694760ee1b4413dad71dc0bbabc132a50f68782b8b6e68",
+      "expectedAfter": "5532c13b4f23abb4ce3d692304f565a0960a31411c5564d3606bde9ab58d008f"
+    },
+    {
+      "id": "cat-8341915YJ3984A_part1-0",
+      "origin": "47",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 52,
+        "area": 442.8751684210217,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.20058417320251465,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 60,
+        "area": 442.8751686024881,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.20058417320251465,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            3,
+            21316,
+            0,
+            [
+              0,
+              6
+            ],
+            80,
+            [
+              4,
+              16
+            ],
+            2
+          ]
+        ],
+        "bands": [
+          [
+            11,
+            15.001,
+            "d1b99c",
+            null
+          ]
+        ],
+        "selected": [
+          16,
+          17,
+          22,
+          23
+        ],
+        "stockRGB": [
+          0.6514056324958801,
+          0.4125426113605499,
+          0.2462013214826584
+        ]
+      },
+      "verifiedBefore": "a99dba1c604cb75dde04a0cdc0dfe0c1babf6966da3c0538b03fe721c3b7184d",
+      "expectedAfter": "aaa7007995c67da45d674d581d4a7c4956cc5edc1cbd32ef04e84e3cc717062d"
+    },
+    {
+      "id": "cat-8341915YJ3984A_part1-0",
+      "origin": "47",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 116,
+        "area": 448.3468409015213,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.08501869440078735,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 124,
+        "area": 448.3468409840608,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.08501869440078735,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            3,
+            21316,
+            0,
+            [
+              0,
+              6
+            ],
+            80,
+            [
+              4,
+              16
+            ],
+            2
+          ]
+        ],
+        "bands": [
+          [
+            11,
+            15.001,
+            "d1b99c",
+            null
+          ]
+        ],
+        "selected": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          48,
+          49,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          86,
+          87
+        ],
+        "stockRGB": [
+          0.6514056324958801,
+          0.4125426113605499,
+          0.2462013214826584
+        ]
+      },
+      "verifiedBefore": "aa952c0d046e52149c9e3a931ca259957d81b5f37ca08949f6278d732e5bcf22",
+      "expectedAfter": "8e7823bdd03585c09954d0e391c22b31998e7e67bd4ff88339dfead79ff1e65a"
+    },
+    {
+      "id": "cat-8341914YJ3984A_part1-0",
+      "origin": "48",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 74,
+        "area": 516.6543661637517,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.08960205316543579,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 82,
+        "area": 516.6543667118038,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.08960205316543579,
+        "duplicate": 0
+      },
+      "updates": {
+        "surveySkirt": 48
+      },
+      "detail": {
+        "edges": [
+          [
+            8,
+            20989,
+            0,
+            [
+              0,
+              6
+            ],
+            70,
+            [
+              4,
+              8
+            ],
+            2
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            7.8,
+            "a58f73",
+            null
+          ]
+        ],
+        "selected": [
+          40,
+          41,
+          46,
+          47
+        ],
+        "stockRGB": [
+          0.6444796919822693,
+          0.6239603757858276,
+          0.5271151065826416
+        ]
+      },
+      "verifiedBefore": "9c8fa560a8d811fb40c22f412cadb6ff4d4ab8c86ba2cfdbbb2a5998e57a7ce3",
+      "expectedAfter": "f9d2ab76aacf3d7fec3ad7d8850a9d11ab5cbb0e006eb8250a504a3655e5f42b"
+    },
+    {
+      "id": "cat-8341914YJ3984A_part1-0",
+      "origin": "48",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 144,
+        "area": 521.3987911783188,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.08349424600601196,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 156,
+        "area": 521.3987915811681,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.05478719470782153,
+        "duplicate": 0
+      },
+      "updates": {
+        "surveySkirt": 48
+      },
+      "detail": {
+        "edges": [
+          [
+            8,
+            20989,
+            0,
+            [
+              0,
+              6
+            ],
+            70,
+            [
+              4,
+              8
+            ],
+            2
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            7.8,
+            "a58f73",
+            null
+          ]
+        ],
+        "selected": [
+          40,
+          41,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83
+        ],
+        "stockRGB": [
+          0.6444796919822693,
+          0.6239603757858276,
+          0.5271151065826416
+        ]
+      },
+      "verifiedBefore": "a252f408c9067e979c74fd6a8ea0319817ef7959965aaf604c8e44e853f98744",
+      "expectedAfter": "68d69796255598f6ed41a9afcb48cbc122ede1e3a21989c3fdd15354677b23c7"
+    },
+    {
+      "id": "cat-8540914YJ3984B_part2-0",
+      "origin": "49",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 32,
+        "area": 252.3346056108727,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.2207874059677124,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 32,
+        "area": 252.3346056108727,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.2207874059677124,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            4,
+            3705,
+            0,
+            [
+              1,
+              19
+            ],
+            91,
+            [
+              4,
+              40
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            null,
+            "b28870",
+            1
+          ]
+        ],
+        "selected": [
+          14,
+          15,
+          20,
+          21
+        ],
+        "stockRGB": [
+          0.7605245113372803,
+          0.6583748459815979,
+          0.520995557308197
+        ]
+      },
+      "verifiedBefore": "165f43f78e08bfa9a92e78fc02ecc126bf4e8ff02e5624420116a59da531e380",
+      "expectedAfter": "d15bd6b34d865db5ddd922ac3c9aeabb9ea2748a22efab0af72cfb5d065a11b0"
+    },
+    {
+      "id": "cat-8540914YJ3984B_part2-0",
+      "origin": "49",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 128,
+        "area": 259.67358642682007,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.12456327676773071,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 128,
+        "area": 259.67358642682007,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.12456327676773071,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            4,
+            3705,
+            0,
+            [
+              1,
+              19
+            ],
+            91,
+            [
+              4,
+              40
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            null,
+            "b28870",
+            1
+          ]
+        ],
+        "selected": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          62,
+          63,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          116,
+          117
+        ],
+        "stockRGB": [
+          0.7605245113372803,
+          0.6583748459815979,
+          0.520995557308197
+        ]
+      },
+      "verifiedBefore": "af68bf045c12c97f8a4730327db5edc052ebbde6b97f7f2150c663ca43161d54",
+      "expectedAfter": "7b3474c365e0400aadfa27df245ea05c390f46a93a79d782fde4fb54bb4f300c"
+    },
+    {
+      "id": "cat-8540522YJ3984B_part2-0",
+      "origin": "50 51",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 29,
+        "area": 252.83179616367846,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.05518066883087158,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 41,
+        "area": 252.83179627556558,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.05518066883087158,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            3,
+            4990,
+            0,
+            [
+              1,
+              19
+            ],
+            88,
+            [
+              6,
+              42
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            8.933333396911621,
+            null,
+            "c3ad86",
+            1
+          ]
+        ],
+        "selected": [
+          9,
+          10,
+          15,
+          16,
+          21,
+          22
+        ],
+        "stockRGB": [
+          0.8549926280975342,
+          0.7758222222328186,
+          0.6172065734863281
+        ]
+      },
+      "verifiedBefore": "4b4949cd004267782cd0fdcecdaec56053ac5d628e64cb256a450d9a189c2b4c",
+      "expectedAfter": "413453279fccd38a689fd36cacf71e35f6c5200a92a3f515f5eb80b5d8d3b4a0"
+    },
+    {
+      "id": "cat-8540522YJ3984B_part2-0",
+      "origin": "50 51",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 173,
+        "area": 263.1504831857631,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.05518066883087158,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 185,
+        "area": 263.1504833177381,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.05518066883087158,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            3,
+            4990,
+            0,
+            [
+              1,
+              19
+            ],
+            88,
+            [
+              6,
+              42
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            8.933333396911621,
+            null,
+            "c3ad86",
+            1
+          ]
+        ],
+        "selected": [
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          57,
+          58,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          111,
+          112,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          165,
+          166
+        ],
+        "stockRGB": [
+          0.8549926280975342,
+          0.7758222222328186,
+          0.6172065734863281
+        ]
+      },
+      "verifiedBefore": "e72e5e05250f3d40209fb8d01c8f01b8fe21233c744f901a0fb97af70e72a755",
+      "expectedAfter": "60527ab26767a2cfd174f555c77447996a857fc337ac89c6890e02da4026e1f9"
+    },
+    {
+      "id": "cat-8639103YJ3983H_part1-0",
+      "origin": "52",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 39,
+        "area": 560.2877867410011,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.19013041257858276,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 47,
+        "area": 560.2877868939457,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.19013041257858276,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            3,
+            5691,
+            0,
+            [
+              1,
+              19
+            ],
+            100,
+            [
+              4,
+              12
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            7.0,
+            "a97158",
+            1
+          ]
+        ],
+        "selected": [
+          17,
+          18,
+          23,
+          24
+        ],
+        "stockRGB": [
+          0.7605245113372803,
+          0.6583748459815979,
+          0.520995557308197
+        ]
+      },
+      "verifiedBefore": "7998bee68f75540a0d53bbf840b39b0aa2c19c434008b88f6cdb2eb727e77f03",
+      "expectedAfter": "a071369c49762a82369a626d9d40d5363d4d3d3680ae22da1d4a2643488f5caa"
+    },
+    {
+      "id": "cat-8639103YJ3983H_part1-0",
+      "origin": "52",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 135,
+        "area": 567.6121304979209,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.10720795392990112,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 151,
+        "area": 567.6121307868793,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.056016070370866804,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            3,
+            5691,
+            0,
+            [
+              1,
+              19
+            ],
+            100,
+            [
+              4,
+              12
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            7.0,
+            "a97158",
+            1
+          ]
+        ],
+        "selected": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76
+        ],
+        "stockRGB": [
+          0.7605245113372803,
+          0.6583748459815979,
+          0.520995557308197
+        ]
+      },
+      "verifiedBefore": "61735be1b412eee4e5f9959259152f1ae0b394a5e3198d96c6a363bef7f73a31",
+      "expectedAfter": "7f474df04ae397760f9c8aada69a9a097a86896421a35ee49269b27df60fd9dc"
+    },
+    {
+      "id": "cat-8639116YJ3983H_part2-0",
+      "origin": "53",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 36,
+        "area": 566.4696486456137,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.21712619066238403,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 48,
+        "area": 566.4696510545077,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.21712619066238403,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            4,
+            5298,
+            0,
+            [
+              0,
+              6
+            ],
+            120,
+            [
+              6,
+              10
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            4.5,
+            "807b77",
+            null
+          ]
+        ],
+        "selected": [
+          16,
+          17,
+          22,
+          23,
+          28,
+          29
+        ],
+        "stockRGB": [
+          0.6172065734863281,
+          0.44520118832588196,
+          0.2622506618499756
+        ]
+      },
+      "verifiedBefore": "d873c78695d94a0ddc5bf56dfda4d2b1176f2a905ea86787b381bc1732acfc6d",
+      "expectedAfter": "35f18c8cad03a83a473909433d26aae72c9fabd40e0cb4ea1eab96e5c4c9e3dd"
+    },
+    {
+      "id": "cat-8639116YJ3983H_part2-0",
+      "origin": "53",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 186,
+        "area": 577.6851474199152,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.09208118915557861,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 202,
+        "area": 577.6851477483877,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.019233061970741757,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            4,
+            5298,
+            0,
+            [
+              0,
+              6
+            ],
+            120,
+            [
+              6,
+              10
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            4.5,
+            "807b77",
+            null
+          ]
+        ],
+        "selected": [
+          22,
+          23,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          130,
+          131
+        ],
+        "stockRGB": [
+          0.6172065734863281,
+          0.44520118832588196,
+          0.2622506618499756
+        ]
+      },
+      "verifiedBefore": "6cf18bb1f533d24e720011772cbf1a76655c889fff790f64fef8cfbb810e11cd",
+      "expectedAfter": "cc6a077efd8431757d7d0a04b02e93ecb6d6adcce25a33993d865474c4509bf3"
+    },
+    {
+      "id": "cat-8439606YJ3983G_part2-0",
+      "origin": "54",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 42,
+        "area": 395.9904172177197,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.06532835960388184,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 50,
+        "area": 395.99041741697175,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.06532835960388184,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            5,
+            12416,
+            0,
+            [
+              0,
+              6
+            ],
+            88,
+            [
+              4,
+              8
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            5.5,
+            "d2c8b7",
+            null
+          ]
+        ],
+        "selected": [
+          18,
+          19,
+          24,
+          25
+        ],
+        "stockRGB": [
+          0.6514056324958801,
+          0.4125426113605499,
+          0.2462013214826584
+        ]
+      },
+      "verifiedBefore": "5c60d8be56f27e5c119103efc14cf43fa7e42e78cc96c72d3126d9ede25f4bfd",
+      "expectedAfter": "a0c381969f91fa736f29735900bec57b2d8f3a34e4a0f85c8bc94774184738c1"
+    },
+    {
+      "id": "cat-8439606YJ3983G_part2-0",
+      "origin": "54",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 138,
+        "area": 402.58883838340256,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.06532835960388184,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 150,
+        "area": 402.58883890484157,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.033360671163852766,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            5,
+            12416,
+            0,
+            [
+              0,
+              6
+            ],
+            88,
+            [
+              4,
+              8
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            5.5,
+            "d2c8b7",
+            null
+          ]
+        ],
+        "selected": [
+          18,
+          19,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ],
+        "stockRGB": [
+          0.6514056324958801,
+          0.4125426113605499,
+          0.2462013214826584
+        ]
+      },
+      "verifiedBefore": "3030bbbac18aa43f96c8ddc3342230229c91d0ece1d9358de5cdaf6276a22048",
+      "expectedAfter": "e134053c0c11b0a2b30f17628e15424c7b5c34ba1bc175301acff49173a1c801"
+    },
+    {
+      "id": "cat-3361205YJ3936A_part3-0",
+      "origin": "59",
+      "route": "Street",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 55,
+        "area": 970.1565615819968,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.0750732421875,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 97,
+        "area": 970.1565735934342,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.011503099787682903,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 51,
+        "fursCorner": false
+      },
+      "verifiedBefore": "5725bd325125cd6d1031c50912915f57f5a0a8b5d1a5dfc988d4f309281ff8f9",
+      "expectedAfter": "4408f49c52bd0d707ea3b37f6ac7ed794ff1fefac64fca6a83c23254e61eeab3"
+    },
+    {
+      "id": "cat-3361205YJ3936A_part3-0",
+      "origin": "59",
+      "route": "Fine",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 215,
+        "area": 984.5845768565691,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.0750732421875,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 273,
+        "area": 984.5845885581479,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 1.845485887839981e-06,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 199,
+        "fursCorner": false
+      },
+      "verifiedBefore": "91ab6c6d4d97f77b2de013596c14221ee4b1fdf46c86a25835a555b39300c82e",
+      "expectedAfter": "006663261c251adfcd8441cc6e8c698b285a49ccd9b94d7eeb183cc8b46fea0f"
+    },
+    {
+      "id": "cat-3361206YJ3936A_part3-0",
+      "origin": "60",
+      "route": "Street",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 47,
+        "area": 806.4621142489259,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.5200279653072357,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 89,
+        "area": 806.462114896568,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.00022951120760083169,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 45,
+        "fursCorner": false
+      },
+      "verifiedBefore": "a964833981beae00950594bf89868e927918cccd6dd67e0ff83ff9e67b327165",
+      "expectedAfter": "d21a99e5fa2d31c284c8f049abfa62b463386568170c898a0eca1def3e6f7c9c"
+    },
+    {
+      "id": "cat-3361206YJ3936A_part3-0",
+      "origin": "60",
+      "route": "Fine",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 213,
+        "area": 818.1775440748147,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.12540260392868544,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 267,
+        "area": 818.1775441649769,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 6.603033131312653e-07,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 197,
+        "fursCorner": false
+      },
+      "verifiedBefore": "a25c961e65ff3c91e9f6ed14ff140332b2e001cd6c61f7dc67ec20d7d872cf4b",
+      "expectedAfter": "6dd7cab80176afde90b28c913f7dc7077f7bc35ca045efc134bbe733d3bb4a9d"
+    },
+    {
+      "id": "cat-3361206YJ3936A_part4-0",
+      "origin": "60",
+      "route": "Street",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 38,
+        "area": 572.0762466834732,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.2957691103219986,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 105,
+        "area": 572.0762468745471,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 3.661090076167878e-06,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 32,
+        "fursCorner": false
+      },
+      "verifiedBefore": "b36fb260058bc345f4e0fcd168a8e44c5a55b5b9a68720fb22fc4a76dd56896f",
+      "expectedAfter": "06249e706449d768aff80698955c619c3e43419a243f30555ddbdd2e317ab9a2"
+    },
+    {
+      "id": "cat-3361206YJ3936A_part4-0",
+      "origin": "60",
+      "route": "Fine",
+      "district": "6_-2",
+      "type": "fachada",
+      "before": {
+        "n": 278,
+        "area": 591.42505018558,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.1169941167744314,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 369,
+        "area": 591.4250502700357,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 5.717336491664385e-07,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "reused": 254,
+        "fursCorner": false
+      },
+      "verifiedBefore": "e91be05d715583cda8f98d28d488303eb70a2f2d294b904f5d4c1b34e18d2d82",
+      "expectedAfter": "9e082ef047c2da0b52472e730bff120b0acbd4886fc1f9aaef281dc984d99ab8"
+    },
+    {
+      "id": "cat-8341901YJ3984A_part3-0",
+      "origin": "65",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 38,
+        "area": 366.3100824199291,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.2903394401073456,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 46,
+        "area": 366.31008249041895,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.019936778362977442,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            11,
+            20194,
+            0,
+            [
+              19
+            ],
+            70,
+            [
+              2,
+              8
+            ],
+            1
+          ]
+        ],
+        "bands": [
+          [
+            11.8,
+            14.7,
+            "bb795d",
+            1
+          ]
+        ],
+        "selected": [
+          32,
+          33
+        ],
+        "stockRGB": [
+          0.5840784311294556,
+          0.5583403706550598,
+          0.47353148460388184
+        ]
+      },
+      "verifiedBefore": "f56b64687672b1983ad1893a3c69a3db709cde06860a4d55ad84b88f8e3714c0",
+      "expectedAfter": "951710b7df3f401bff076176af715a63be3eb8194e04d7146118de70e5abe80d"
+    },
+    {
+      "id": "cat-8341901YJ3984A_part3-0",
+      "origin": "65",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 70,
+        "area": 368.795762081509,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.14645198001106985,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 78,
+        "area": 368.7957622242829,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.14645198001106985,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            11,
+            20194,
+            0,
+            [
+              19
+            ],
+            70,
+            [
+              2,
+              8
+            ],
+            1
+          ]
+        ],
+        "bands": [
+          [
+            11.8,
+            14.7,
+            "bb795d",
+            1
+          ]
+        ],
+        "selected": [
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          64,
+          65
+        ],
+        "stockRGB": [
+          0.5840784311294556,
+          0.5583403706550598,
+          0.47353148460388184
+        ]
+      },
+      "verifiedBefore": "6e2ea0ebb8227d47f0f38cf64fb25d3330b8dc35c5c66a35db46d05810f166a2",
+      "expectedAfter": "a14386985c1070329a174c26b4877402e6e0a638f5b20265baf2caef3427ba98"
+    },
+    {
+      "id": "cat-8341902YJ3984A_part1-0",
+      "origin": "66",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 45,
+        "area": 307.4946922337118,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.027703076601028442,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 61,
+        "area": 307.4946923135733,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.012816871061956265,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            0,
+            18603,
+            0,
+            [
+              1,
+              19
+            ],
+            80,
+            [
+              4,
+              16
+            ],
+            2
+          ]
+        ],
+        "bands": [
+          [
+            12.35,
+            15.7,
+            "d7c6aa",
+            1
+          ]
+        ],
+        "selected": [
+          9,
+          10,
+          15,
+          16
+        ],
+        "stockRGB": [
+          0.7011018991470337,
+          0.5972017645835876,
+          0.47353148460388184
+        ]
+      },
+      "verifiedBefore": "f3ce23e1ae5fa0c4569ccdd551bbde18024b75885649fcbfe85f5d48bff9cc6f",
+      "expectedAfter": "b4a09c618bdf4891e111699c64ed96a966821aa8b2e3e1cf357c26271d730166"
+    },
+    {
+      "id": "cat-8341902YJ3984A_part1-0",
+      "origin": "66",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 109,
+        "area": 313.49711363524887,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.027703076601028442,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 125,
+        "area": 313.49711401262493,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.027703076601028442,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            0,
+            18603,
+            0,
+            [
+              1,
+              19
+            ],
+            80,
+            [
+              4,
+              16
+            ],
+            2
+          ]
+        ],
+        "bands": [
+          [
+            12.35,
+            15.7,
+            "d7c6aa",
+            1
+          ]
+        ],
+        "selected": [
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          41,
+          42,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          79,
+          80
+        ],
+        "stockRGB": [
+          0.7011018991470337,
+          0.5972017645835876,
+          0.47353148460388184
+        ]
+      },
+      "verifiedBefore": "d49dfda921009928d0755431010c124e313399f7c38ea385eeafc38d65e4bfe6",
+      "expectedAfter": "4b4aa708260c82ea0de37dddcd08bf2778b9464e7ccaf24db2893460a98d0de6"
+    },
+    {
+      "id": "cat-8341903YJ3984A_part1-0",
+      "origin": "67",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 60,
+        "area": 463.5026580792926,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.15095007419586182,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 72,
+        "area": 463.5026584251346,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.15095007419586182,
+        "duplicate": 0
+      },
+      "updates": {
+        "surveySkirt": 67
+      },
+      "detail": {
+        "edges": [
+          [
+            4,
+            10620,
+            0,
+            [
+              0,
+              6
+            ],
+            70,
+            [
+              6,
+              10
+            ],
+            3
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            8.8,
+            "beb4a4",
+            3
+          ]
+        ],
+        "selected": [
+          20,
+          21,
+          26,
+          27,
+          32,
+          33
+        ],
+        "stockRGB": [
+          0.8307698965072632,
+          0.6583748459815979,
+          0.46207699179649353
+        ]
+      },
+      "verifiedBefore": "f576b03ed869c274677c4632177e7bf851269cf60857230ff251f92988c663fa",
+      "expectedAfter": "74b61708dc7c55b763b08809583fc783fe03190778fbea14a85415de33c1f834"
+    },
+    {
+      "id": "cat-8341903YJ3984A_part1-0",
+      "origin": "67",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 162,
+        "area": 470.8458877878652,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.09672269225120544,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 178,
+        "area": 470.8458885955636,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.0635277422375789,
+        "duplicate": 0
+      },
+      "updates": {
+        "surveySkirt": 67
+      },
+      "detail": {
+        "edges": [
+          [
+            4,
+            10620,
+            0,
+            [
+              0,
+              6
+            ],
+            70,
+            [
+              6,
+              10
+            ],
+            3
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            8.8,
+            "beb4a4",
+            3
+          ]
+        ],
+        "selected": [
+          26,
+          27,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          102,
+          103
+        ],
+        "stockRGB": [
+          0.8307698965072632,
+          0.6583748459815979,
+          0.46207699179649353
+        ]
+      },
+      "verifiedBefore": "c0278312ce9f6fe3fa918bc9dbfa9d63695e5d32a1343e42688bd6c3fde7a730",
+      "expectedAfter": "2be62587fb4ca0be64614c787544fcf21643af57af707e5f13d34b0e44007eba"
+    },
+    {
+      "id": "cat-8341904YJ3984A_part1-0",
+      "origin": "68",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 96,
+        "area": 565.84493174177,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.019782721996307373,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 108,
+        "area": 565.8449320073701,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.019782721996307373,
+        "duplicate": 0
+      },
+      "updates": {
+        "surveySkirt": 68
+      },
+      "detail": {
+        "edges": [
+          [
+            13,
+            10674,
+            0,
+            [
+              6
+            ],
+            70,
+            [
+              2,
+              2
+            ],
+            1
+          ],
+          [
+            14,
+            10687,
+            0,
+            [
+              0,
+              6
+            ],
+            70,
+            [
+              4,
+              8
+            ],
+            2
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            8.8,
+            "c9b18f",
+            3
+          ]
+        ],
+        "selected": [
+          64,
+          65,
+          70,
+          71,
+          76,
+          77
+        ],
+        "stockRGB": [
+          0.68668532371521,
+          0.4793201684951782,
+          0.35153260827064514
+        ]
+      },
+      "verifiedBefore": "93af319780e0f515b17ee1f2579a863c9c9af1d58ecaf05f3fcdcf65b15a9c2f",
+      "expectedAfter": "9e506a8377fa47953b293749c4f49c21d8540a01749947300d1ce965381b0c08"
+    },
+    {
+      "id": "cat-8341904YJ3984A_part1-0",
+      "origin": "68",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 262,
+        "area": 577.1609460805984,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.019782721996307373,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 278,
+        "area": 577.1609464169294,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.019782721996307373,
+        "duplicate": 0
+      },
+      "updates": {
+        "surveySkirt": 68
+      },
+      "detail": {
+        "edges": [
+          [
+            13,
+            10674,
+            0,
+            [
+              6
+            ],
+            70,
+            [
+              2,
+              2
+            ],
+            1
+          ],
+          [
+            14,
+            10687,
+            0,
+            [
+              0,
+              6
+            ],
+            70,
+            [
+              4,
+              8
+            ],
+            2
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            8.8,
+            "c9b18f",
+            3
+          ]
+        ],
+        "selected": [
+          128,
+          129,
+          166,
+          167,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209
+        ],
+        "stockRGB": [
+          0.68668532371521,
+          0.4793201684951782,
+          0.35153260827064514
+        ]
+      },
+      "verifiedBefore": "27456a21fe6931a00ee22996bb01b7fc1a359f4160f58c206d2da0aa4db10103",
+      "expectedAfter": "76e2fb61be6473ed1715918b6f46ff716efd236adf41a16b9b4e6446f1835c12"
+    },
+    {
+      "id": "cat-8341907YJ3984A_part1-0",
+      "origin": "69",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 27,
+        "area": 285.2264506506918,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.1343573033809662,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 43,
+        "area": 285.22645115026563,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.028981721992948333,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            3,
+            18851,
+            0,
+            [
+              0,
+              6
+            ],
+            40,
+            [
+              4,
+              14
+            ],
+            2
+          ]
+        ],
+        "bands": [
+          [
+            8.778000000000004,
+            11.678000000000003,
+            "c09b83",
+            null
+          ]
+        ],
+        "selected": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "stockRGB": [
+          0.8307698965072632,
+          0.6583748459815979,
+          0.46207699179649353
+        ]
+      },
+      "verifiedBefore": "0e16fb58ff54127d7feb11a1e7653a1178d663795eaeca830bed77a580f64c12",
+      "expectedAfter": "06df09383c732edffd6ddf2875b19f48c53dbaf673033194ce33ac7becb2f0f5"
+    },
+    {
+      "id": "cat-8341907YJ3984A_part1-0",
+      "origin": "69",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 63,
+        "area": 288.6656521109477,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.11984920501708984,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 83,
+        "area": 288.6656523831005,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.08451015939288863,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            3,
+            18851,
+            0,
+            [
+              0,
+              6
+            ],
+            40,
+            [
+              4,
+              14
+            ],
+            2
+          ]
+        ],
+        "bands": [
+          [
+            8.778000000000004,
+            11.678000000000003,
+            "c09b83",
+            null
+          ]
+        ],
+        "selected": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          33,
+          34,
+          37,
+          38,
+          39,
+          40,
+          51,
+          52
+        ],
+        "stockRGB": [
+          0.8307698965072632,
+          0.6583748459815979,
+          0.46207699179649353
+        ]
+      },
+      "verifiedBefore": "bbfbdbe8091f43efaf52d07433c270330649bc383581a8d429e35531ed148003",
+      "expectedAfter": "84e095fb21406bd9e2d56dfde00afd1d990e36e40b40525da5945a6f4624b566"
+    },
+    {
+      "id": "cat-8540627YJ3984B_part1-0",
+      "origin": "70",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 36,
+        "area": 249.00680048097274,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.20912444591522217,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 48,
+        "area": 249.00680053619703,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.20912444591522217,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            4,
+            4506,
+            1,
+            [
+              2,
+              20
+            ],
+            90,
+            [
+              6,
+              24
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            8.800000190734863,
+            "bf928a",
+            null
+          ]
+        ],
+        "selected": [
+          16,
+          17,
+          22,
+          23,
+          28,
+          29
+        ],
+        "stockRGB": [
+          0.4793201684951782,
+          0.30054378509521484,
+          0.18782077729701996
+        ]
+      },
+      "verifiedBefore": "64ff61192dc7706835cd9314dab6347510c0e5da1b9214d43c64d357e7b808e2",
+      "expectedAfter": "63cb8914cfa1c6f71dce3cd4869a8b8a049f8341521b36879248bfc7cf8823f4"
+    },
+    {
+      "id": "cat-8540627YJ3984B_part1-0",
+      "origin": "70",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 180,
+        "area": 259.23888269190854,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.11821877956390381,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 192,
+        "area": 259.2388830712035,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.07641880848520317,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            4,
+            4506,
+            1,
+            [
+              2,
+              20
+            ],
+            90,
+            [
+              6,
+              24
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            8.800000190734863,
+            "bf928a",
+            null
+          ]
+        ],
+        "selected": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          32,
+          33,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          86,
+          87,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          140,
+          141
+        ],
+        "stockRGB": [
+          0.4793201684951782,
+          0.30054378509521484,
+          0.18782077729701996
+        ]
+      },
+      "verifiedBefore": "3b3515d74325baffd74b728753c6bd516a42a2c113c09deae1e891bff9f2bea3",
+      "expectedAfter": "9e8670f9bc16138b1249b883a03b55c115c6113b9c7788abfad841c927493df9"
+    },
+    {
+      "id": "cat-8439717YJ3983H_part3-0",
+      "origin": "72",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 38,
+        "area": 337.1610653058037,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.18009519577026367,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 46,
+        "area": 337.1610653314153,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.18009519577026367,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            8,
+            12448,
+            0,
+            [
+              0,
+              6
+            ],
+            80,
+            [
+              4,
+              28
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            8.050000190734863,
+            "c79988",
+            null
+          ],
+          [
+            8.050000190734863,
+            null,
+            "b08264",
+            1
+          ]
+        ],
+        "selected": [
+          24,
+          25,
+          30,
+          31
+        ],
+        "stockRGB": [
+          0.68668532371521,
+          0.4793201684951782,
+          0.35153260827064514
+        ]
+      },
+      "verifiedBefore": "72ace1f6b2b7751a1edca48735fc9c50ae61cae82b3cbb57f8c3e9d08a6827cb",
+      "expectedAfter": "d3d416e1aa422d4b5a9474446550f7d8eb3817cb85bbd7c2cff130062e9b0cc2"
+    },
+    {
+      "id": "cat-8439717YJ3983H_part3-0",
+      "origin": "72",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 102,
+        "area": 342.6216721950685,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.08529603481292725,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 110,
+        "area": 342.6216723705713,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.08529603481292725,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            8,
+            12448,
+            0,
+            [
+              0,
+              6
+            ],
+            80,
+            [
+              4,
+              28
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            8.050000190734863,
+            "c79988",
+            null
+          ],
+          [
+            8.050000190734863,
+            null,
+            "b08264",
+            1
+          ]
+        ],
+        "selected": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          56,
+          57,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          94,
+          95
+        ],
+        "stockRGB": [
+          0.68668532371521,
+          0.4793201684951782,
+          0.35153260827064514
+        ]
+      },
+      "verifiedBefore": "7d39b666f531d7071609a26951e3bff0929c04588a5173b600d0417061c924e0",
+      "expectedAfter": "57e96dac242aa6b1f91d30a15d175db5132f87b2ac41d8294060f636e64f3d55"
+    },
+    {
+      "id": "cat-8540811YJ3984B_part1-0",
+      "origin": "73",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 39,
+        "area": 315.52987663924154,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.019874274730682373,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 55,
+        "area": 315.52987692751697,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.019874274730682373,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            9,
+            21213,
+            0,
+            [
+              0,
+              6
+            ],
+            44,
+            [
+              4,
+              14
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            6.5,
+            9,
+            "e2dfd8",
+            null
+          ]
+        ],
+        "selected": [
+          29,
+          30,
+          31,
+          32
+        ],
+        "stockRGB": [
+          0.8307698965072632,
+          0.6583748459815979,
+          0.46207699179649353
+        ]
+      },
+      "verifiedBefore": "256a17efa4ceecb6fcb1c90c590ffc74eab0551ec424e09da97a0b7e4ed9640c",
+      "expectedAfter": "13265c6417c0e4df48213c1ca27c47d3cf173761019e3c819f7961308e7628c5"
+    },
+    {
+      "id": "cat-8540811YJ3984B_part1-0",
+      "origin": "73",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 71,
+        "area": 318.7452906649327,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.019874274730682373,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 91,
+        "area": 318.7452913224131,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.001306247982399314,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            9,
+            21213,
+            0,
+            [
+              0,
+              6
+            ],
+            44,
+            [
+              4,
+              14
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            6.5,
+            9,
+            "e2dfd8",
+            null
+          ]
+        ],
+        "selected": [
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          45,
+          46,
+          49,
+          50,
+          51,
+          52,
+          63,
+          64
+        ],
+        "stockRGB": [
+          0.8307698965072632,
+          0.6583748459815979,
+          0.46207699179649353
+        ]
+      },
+      "verifiedBefore": "0e6e25399abc9f755f628200261c15bf93d06e5a01042bcea2e6eb864b426b10",
+      "expectedAfter": "07daf8325a15e110d4ae0b52a2efa79a6f6b4858b2f15cb2e3d05a762f50c9e1"
+    },
+    {
+      "id": "cat-8540926YJ3984B_part1-0",
+      "origin": "74",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 23,
+        "area": 210.0891635890346,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.26697415113449097,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 31,
+        "area": 210.08916361152563,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.26697415113449097,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            3,
+            4932,
+            0,
+            [
+              0,
+              6
+            ],
+            90,
+            [
+              4,
+              16
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            8.699999809265137,
+            "d8cbb1",
+            null
+          ]
+        ],
+        "selected": [
+          9,
+          10,
+          15,
+          16
+        ],
+        "stockRGB": [
+          0.68668532371521,
+          0.4793201684951782,
+          0.35153260827064514
+        ]
+      },
+      "verifiedBefore": "1d7bd32e6315373604d08df2e321faca747cc18fedb73232d953a269f9a975da",
+      "expectedAfter": "d50762d427573ee30093ccc21b958fb1ec64fb93e609756cb5216e641148de4f"
+    },
+    {
+      "id": "cat-8540926YJ3984B_part1-0",
+      "origin": "74",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 119,
+        "area": 217.2392235841698,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.11326509714126587,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 127,
+        "area": 217.23922392922483,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.09153310662458987,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            3,
+            4932,
+            0,
+            [
+              0,
+              6
+            ],
+            90,
+            [
+              4,
+              16
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            8.699999809265137,
+            "d8cbb1",
+            null
+          ]
+        ],
+        "selected": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          25,
+          26,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          79,
+          80
+        ],
+        "stockRGB": [
+          0.68668532371521,
+          0.4793201684951782,
+          0.35153260827064514
+        ]
+      },
+      "verifiedBefore": "c406aaad3584e2a89c61aff54f4612dfbf18c770e696f7f20643fd763a1b5026",
+      "expectedAfter": "502f09969f3b38b4e80b51ea6524bc4516060a91818495ed87b720eddfa8e6ba"
+    },
+    {
+      "id": "cat-8539306YJ3984B_part2-0",
+      "origin": "76",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 26,
+        "area": 310.9833016105713,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.12994873523712158,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 34,
+        "area": 310.98330195318476,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.12994873523712158,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            1,
+            4546,
+            0,
+            [
+              1
+            ],
+            88,
+            [
+              2,
+              2
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            8.819999694824219,
+            9.039999961853027,
+            "ae7964",
+            null
+          ]
+        ],
+        "selected": [
+          8,
+          9
+        ],
+        "stockRGB": [
+          0.8549926280975342,
+          0.7758222222328186,
+          0.6172065734863281
+        ]
+      },
+      "verifiedBefore": "ff32bd1db95568c747ebd384dddfd791f074e077843317d286ef317928ff6ec9",
+      "expectedAfter": "92044d3753e60693b9ab2e60410a509d3c585b2d75ae8f07a759ac69dc535701"
+    },
+    {
+      "id": "cat-8539306YJ3984B_part2-0",
+      "origin": "76",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 74,
+        "area": 316.0744531736929,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.12262358826089687,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 82,
+        "area": 316.0744535913937,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.12262358826089687,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            1,
+            4546,
+            0,
+            [
+              1
+            ],
+            88,
+            [
+              2,
+              2
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            8.819999694824219,
+            9.039999961853027,
+            "ae7964",
+            null
+          ]
+        ],
+        "selected": [
+          24,
+          25
+        ],
+        "stockRGB": [
+          0.8549926280975342,
+          0.7758222222328186,
+          0.6172065734863281
+        ]
+      },
+      "verifiedBefore": "ccc599d68748c874739346b44b2d0d184270eece50e61f20b67325af5c8342c1",
+      "expectedAfter": "50b5e347914acbd968084a2d8e874ac21bf84304c229dbefda60b15797ccba82"
+    },
+    {
+      "id": "cat-8641922YJ3984B_part1-0",
+      "origin": "77",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 20,
+        "area": 112.31347229625258,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.1888427734375,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 28,
+        "area": 112.31347229625258,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.1888427734375,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            2,
+            20122,
+            0,
+            [
+              0,
+              6
+            ],
+            52,
+            [
+              4,
+              16
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            8.600000381469727,
+            "e2dfd8",
+            null
+          ]
+        ],
+        "selected": [
+          6,
+          7,
+          12,
+          13
+        ],
+        "stockRGB": [
+          0.6514056324958801,
+          0.4125426113605499,
+          0.2462013214826584
+        ]
+      },
+      "verifiedBefore": "3aa3fb32cd718b5d734717ba99c9a1500238314c89667fe65722b024b0e347fb",
+      "expectedAfter": "6624766af1cb21c24eefca25a9f49d6b950d9aaf2aeee8f5ee279077634506f7"
+    },
+    {
+      "id": "cat-8641922YJ3984B_part1-0",
+      "origin": "77",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 84,
+        "area": 116.16439570132616,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.08005714416503906,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 92,
+        "area": 116.16439570132616,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.08005714416503906,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            2,
+            20122,
+            0,
+            [
+              0,
+              6
+            ],
+            52,
+            [
+              4,
+              16
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            8.600000381469727,
+            "e2dfd8",
+            null
+          ]
+        ],
+        "selected": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          22,
+          23,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          60,
+          61
+        ],
+        "stockRGB": [
+          0.6514056324958801,
+          0.4125426113605499,
+          0.2462013214826584
+        ]
+      },
+      "verifiedBefore": "0cf81cd5fd995a0ce3cbb70fc9be6d5252fc6d62cc3ef1a203789b91a96a047c",
+      "expectedAfter": "8c37b4db1819399f8b3f5eb4a8d5e54b825428e53d2b205964e176b6672323c0"
+    },
+    {
+      "id": "cat-8439712YJ3983G_part2-0",
+      "origin": "78",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 20,
+        "area": 275.46888759194053,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.02484130859375,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 24,
+        "area": 275.46888759809855,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.02484130859375,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            0,
+            21972,
+            0,
+            [
+              1
+            ],
+            86,
+            [
+              2,
+              6
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            8.444062232971191,
+            "d0a08a",
+            null
+          ]
+        ],
+        "selected": [
+          4,
+          5
+        ],
+        "stockRGB": [
+          0.8549926280975342,
+          0.7758222222328186,
+          0.6172065734863281
+        ]
+      },
+      "verifiedBefore": "c2df5e3d47b4ba526c68196055741e3a2a17c46e158356f9f70747025d2b1aa1",
+      "expectedAfter": "3155082736d974480e7b6b29a6375ecef0cafc21732252543e5706ec16536df5"
+    },
+    {
+      "id": "cat-8439712YJ3983G_part2-0",
+      "origin": "78",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 52,
+        "area": 280.0337803010444,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.02484130859375,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 52,
+        "area": 280.0337803010444,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.02484130859375,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            0,
+            21972,
+            0,
+            [
+              1
+            ],
+            86,
+            [
+              2,
+              6
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            8.444062232971191,
+            "d0a08a",
+            null
+          ]
+        ],
+        "selected": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "stockRGB": [
+          0.8549926280975342,
+          0.7758222222328186,
+          0.6172065734863281
+        ]
+      },
+      "verifiedBefore": "c59a78af5bb89598f545ebcd246f8a938837bef4a3ad8cefe355b63d29d053ce",
+      "expectedAfter": "37bf17e348dd34c70fc830a0618c283f1c1a9c1b2c9e400c7dbbc0825953ea23"
+    },
+    {
+      "id": "cat-8439614YJ3983H_part1-0",
+      "origin": "79",
+      "route": "Street",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 57,
+        "area": 775.6322419142004,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.123138427734375,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 65,
+        "area": 775.6322419288534,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.123138427734375,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            6,
+            3299,
+            0,
+            [
+              1,
+              19
+            ],
+            130,
+            [
+              4,
+              16
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            8.25,
+            "48413e",
+            null
+          ]
+        ],
+        "selected": [
+          29,
+          30,
+          35,
+          36
+        ],
+        "stockRGB": [
+          0.7230551242828369,
+          0.5840784311294556,
+          0.423267662525177
+        ]
+      },
+      "verifiedBefore": "3ad7d036c61fb1eabfd7aba4742feafdad094d49b5201325de37b0fe82260cce",
+      "expectedAfter": "426656ee5efcce49708a203e2c439df1ab77b6a9ac33de3002c1b1e5c98f48e5"
+    },
+    {
+      "id": "cat-8439614YJ3983H_part1-0",
+      "origin": "79",
+      "route": "Fine",
+      "district": "16_2",
+      "type": "fachada",
+      "before": {
+        "n": 185,
+        "area": 785.4622297054316,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.12183666229248047,
+        "duplicate": 0
+      },
+      "after": {
+        "n": 193,
+        "area": 785.462230065415,
+        "flat": 0,
+        "tiny": 0,
+        "minimum": 0.12183666229248047,
+        "duplicate": 0
+      },
+      "updates": {},
+      "detail": {
+        "edges": [
+          [
+            6,
+            3299,
+            0,
+            [
+              1,
+              19
+            ],
+            130,
+            [
+              4,
+              16
+            ],
+            null
+          ]
+        ],
+        "bands": [
+          [
+            null,
+            8.25,
+            "48413e",
+            null
+          ]
+        ],
+        "selected": [
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          45,
+          46,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          115,
+          116
+        ],
+        "stockRGB": [
+          0.7230551242828369,
+          0.5840784311294556,
+          0.423267662525177
+        ]
+      },
+      "verifiedBefore": "4f2d17a8b7b1ea79e3903416eeefee00a5ede368353b60d47b5583582acefdb8",
+      "expectedAfter": "c1c9cd9bca4e98991f29ae1b9946d8a23b5e69181772ca409167071e7fb30499"
+    }
+  ]
+}

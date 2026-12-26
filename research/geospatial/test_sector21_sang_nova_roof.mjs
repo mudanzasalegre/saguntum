@@ -1,13 +1,14 @@
+import {readDocument} from '../site-pack/read.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+
 import {sangNovaRoof} from '../../dist/js/sagunto-sector21-sang-nova-roof.js';
 import {roofFabric} from '../../dist/js/territory-building-roof.js';
 import {isSector21MeasuredContact} from '../../dist/js/sagunto-sector21-mask-contacts.js';
 
 const part='cat-3657301YJ3935H_part2-0', mask='cat-3657304YJ3935N_part1-0';
-const tile=JSON.parse(readFileSync(new URL('../../dist/assets/territory/b/6_-2.json',import.meta.url)));
-const city=JSON.parse(readFileSync(new URL('../../dist/assets/data/cartography.json',import.meta.url)));
+const tile=readDocument(new URL('../../dist/assets/territory/b/6_-2.json',import.meta.url));
+const city=readDocument(new URL('../../dist/assets/data/cartography.json',import.meta.url));
 const get=id=>city.buildings.find(b=>b.id===id).coordinates.slice(0,-1);
 const project=(lon,lat)=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
 test('Sang Nova retains just the precisely located small rear body and its historical elevation guard',()=>{

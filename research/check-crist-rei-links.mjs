@@ -14,7 +14,8 @@ test('upper Pedres joins existing stairs; west reaches are kept separate',()=>{
  const top=project(...upper.points.at(-1));
  assert.ok(Math.abs(top.x-2724)<.15&&Math.abs(top.z+738.02)<.15);
  const group=createCristReiLinks({T,project,heightAt});
- assert.equal(group.children.length,3);
+ assert.deepEqual(group.children.filter(m=>!m.userData.interpretedTreads).map(m=>m.name),[upper.id,north.id,south.id]);
+ assert.equal(group.children.filter(m=>m.userData.interpretedTreads>0).length,1);
  assert.ok(group.children.every(m=>m.isMesh&&m.userData.visualOnly));
 });
 

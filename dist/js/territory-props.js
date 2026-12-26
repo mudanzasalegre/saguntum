@@ -507,15 +507,19 @@ export async function streetFurniture(){
       if(o.kind==='tree'){
         const noise=Math.abs(Math.sin(o.x*.13+o.z*1.71)),scale=1.14+noise*.48;
         onSolid?.(o,y,0,scale);
+        // Approximate silhouette in the Chabret school garden, 2022–24.
+        // Keep the existing walking barrier, root and projected shadow centre.
+        const young=o.id===6865910155&&o.x===3466.54&&o.z===-957.9&&Math.abs(y-48)<.15;
+        const spread=young?.38:scale;
         if(o.id===13092901625&&o.x===4573&&o.z===4523.98){
           prototypes.ceacvDatePalm??=ceacvDatePalm();
           add('ceacvDatePalm',o.x,y,o.z,0);
         }else {
-          const vertical=piCrownVertical(o,y,areas,scale*(.91+noise*.14));
-          for(const k of ['trunk','crown','treeView'])add(k,o.x,y,o.z,noise*14.19,scale,vertical,scale);
+          const vertical=young?.56:piCrownVertical(o,y,areas,scale*(.91+noise*.14));
+          for(const k of ['trunk','crown','treeView'])add(k,o.x,y,o.z,noise*14.19,spread,vertical,spread);
         }
         const square=areas.some(a=>a.kind==='square'&&a.rings.length&&insideRing(o.x,o.z,a.rings[0])&&!a.rings.slice(1).some(r=>insideRing(o.x,o.z,r)));
-        add('treeContact',o.x,y+(square?.140:.055),o.z,noise*6,scale*2.2,1,scale*1.80);
+        add('treeContact',o.x,y+(square?.140:.055),o.z,noise*6,spread*2.2,1,spread*1.80);
         if(square)add('treePit',o.x,y+.146,o.z,0,.99,1,.99);
       }else if(o.kind==='crossing'&&Number.isFinite(o.heading)){
         const w=Math.min(14,o.width||5),n=Math.max(2,Math.floor((w-.3)/.90));

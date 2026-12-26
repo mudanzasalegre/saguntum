@@ -1,0 +1,783 @@
+{
+  "sourceSHA256": "d1500f03ee778221191c7b97e97330bc15008362e43bde3e611aedb148a090d5",
+  "version": 34,
+  "engine": "4.3.2",
+  "measurements": {
+    "south_deck": {
+      "axes": [
+        0,
+        1
+      ],
+      "coefficients": [
+        0.033011489187653335,
+        -0.002107675487704519,
+        10.263932714996992
+      ],
+      "train": {
+        "n": 139,
+        "rms": 0.01618572500904564,
+        "median": 0.0025238305418717744,
+        "p95abs": 0.02896465827524998
+      },
+      "excludedTraining": 8,
+      "holdout": {
+        "n": 42,
+        "rms": 0.04792314270003743,
+        "median": -0.002217478801719963,
+        "p95abs": 0.1256436637081932
+      },
+      "all": {
+        "n": 189,
+        "rms": 0.03490158615525343,
+        "median": 0.0006030877761862286,
+        "p95abs": 0.10210879510679936
+      },
+      "testIndices": [
+        0,
+        2,
+        9,
+        11,
+        15,
+        19,
+        22,
+        25,
+        27,
+        33,
+        38,
+        41,
+        45,
+        47,
+        50,
+        64,
+        69,
+        70,
+        72,
+        77,
+        85,
+        90,
+        91,
+        116,
+        126,
+        131,
+        133,
+        137,
+        143,
+        148,
+        154,
+        157,
+        159,
+        170,
+        171,
+        172,
+        174,
+        178,
+        180,
+        181,
+        184,
+        188
+      ]
+    },
+    "edge-S1": {
+      "axes": [
+        1
+      ],
+      "coefficients": [
+        0.03148732804920197,
+        10.589635541597827
+      ],
+      "train": {
+        "n": 6,
+        "rms": 0.09471710714432964,
+        "median": -0.020280726539021465,
+        "p95abs": 0.14568218893604712
+      },
+      "excludedTraining": 0,
+      "holdout": {
+        "n": 3,
+        "rms": 0.18524170186187822,
+        "median": -0.1798584967244068,
+        "p95abs": 0.23224146256284664
+      },
+      "all": {
+        "n": 9,
+        "rms": 0.13198124725412802,
+        "median": -0.037723224303491065,
+        "p95abs": 0.21478047395003336
+      },
+      "testIndices": [
+        0,
+        1,
+        4
+      ],
+      "limits": [
+        -22.04,
+        -21.53,
+        -15.61,
+        -4.71
+      ],
+      "cluster": [
+        -22.15,
+        -21.45,
+        -14.9,
+        -4.55,
+        10.08,
+        10.65
+      ]
+    },
+    "edge-S2": {
+      "axes": [
+        1
+      ],
+      "coefficients": [
+        -0.0014972642955370628,
+        10.43932066571756
+      ],
+      "train": {
+        "n": 12,
+        "rms": 0.014477516183316047,
+        "median": -0.0013963749702385897,
+        "p95abs": 0.022461654836106598
+      },
+      "excludedTraining": 0,
+      "holdout": {
+        "n": 4,
+        "rms": 0.009652371830034588,
+        "median": 0.0034698182723591486,
+        "p95abs": 0.014625366138265504
+      },
+      "all": {
+        "n": 16,
+        "rms": 0.013434691161874355,
+        "median": 0.0005906816949989846,
+        "p95abs": 0.020803390012849476
+      },
+      "testIndices": [
+        8,
+        10,
+        14,
+        15
+      ],
+      "limits": [
+        -22.04,
+        -21.53,
+        -3.72,
+        7.05
+      ],
+      "cluster": [
+        -22.15,
+        -21.45,
+        -2.7,
+        7.7,
+        10.08,
+        10.65
+      ]
+    }
+  },
+  "citation": "Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es",
+  "faces": {
+    "Santa María · muro-sur · stone.001": {
+      "preserved": 924,
+      "refitted": [
+        65,
+        68,
+        71,
+        74,
+        76,
+        78,
+        80,
+        82,
+        530,
+        532,
+        567,
+        569,
+        618,
+        621,
+        622,
+        623,
+        624,
+        625,
+        626,
+        627,
+        628,
+        629,
+        645,
+        666,
+        668,
+        669,
+        693,
+        694,
+        695,
+        696,
+        697,
+        698,
+        699,
+        889,
+        891,
+        898,
+        900,
+        940,
+        944,
+        945,
+        946,
+        947,
+        948,
+        949,
+        950,
+        951,
+        969,
+        971,
+        972,
+        973
+      ],
+      "clipped": 66,
+      "newFaces": 24,
+      "cornerNormalMaxDelta": 0.0006711522000841796,
+      "existingCornersPositionColorUVSlotExact": true
+    },
+    "Santa María · cornisas · trim.001": {
+      "preserved": 264,
+      "refitted": [
+        123,
+        124,
+        125,
+        132,
+        147,
+        149,
+        150,
+        151,
+        253,
+        254,
+        255,
+        262,
+        275,
+        277,
+        278,
+        279
+      ],
+      "clipped": 0,
+      "newFaces": 32,
+      "cornerNormalMaxDelta": 2.8211457902216353e-05,
+      "existingCornersPositionColorUVSlotExact": true
+    },
+    "Cubierta y terrazas medidas sobre huella de origen": {
+      "preserved": 1739,
+      "refitted": [
+        1303,
+        1304,
+        1382,
+        1383
+      ],
+      "clipped": 0,
+      "newFaces": 8,
+      "cornerNormalMaxDelta": 0.0,
+      "existingCornersPositionColorUVSlotExact": true
+    }
+  },
+  "westConstantM": 10.354971435546872,
+  "objects": {
+    "preservedMeshes": 699,
+    "preservedDigest": "1b24aeb585160fad5b8d9c302e990c21c1407da6bc75b5f8bad68d104982b109",
+    "replaced": [
+      {
+        "name": "Cubierta y terrazas medidas sobre huella de origen",
+        "source_geometry_id": null,
+        "owner": "santa-maria",
+        "collection": "06 · Cubiertas de sustitución (candidato)",
+        "group": "exterior",
+        "verts": 3661,
+        "triangles": 1747,
+        "materials": [
+          "Cubierta cerámica envejecida · albedo y normal métricos",
+          "Terrazas · acabado mineral (estudio)"
+        ],
+        "digest": "231d562e479f137db75cbd92f5bac019947816573ea881bb4192da3099710728"
+      },
+      {
+        "name": "Santa María · cornisas · trim.001",
+        "source_geometry_id": 32,
+        "owner": "santa-maria",
+        "collection": "02 · Exterior.001",
+        "group": "exterior",
+        "verts": 424,
+        "triangles": 296,
+        "materials": [
+          "Santa María material 32"
+        ],
+        "digest": "0b2d0c6e98f79e7abe0665d964e9877657c311d567346cf28fdd356839b2e7b6"
+      },
+      {
+        "name": "Santa María · muro-sur · stone.001",
+        "source_geometry_id": 5,
+        "owner": "santa-maria",
+        "collection": "02 · Exterior.001",
+        "group": "exterior",
+        "verts": 1954,
+        "triangles": 1014,
+        "materials": [
+          "Santa María material 5",
+          "Sillería exterior · piedra caliza y arenisca, juntas"
+        ],
+        "digest": "f332716528c427e663446945483d49d850a8224ea225027dfa66cc6ac3a19968"
+      }
+    ],
+    "added": [
+      {
+        "name": "V34 · Pretiles de las capillas del Mediodía y entrega",
+        "source_geometry_id": null,
+        "owner": "santa-maria",
+        "collection": "14 · Santa María · terraza del Mediodía",
+        "group": "exterior",
+        "verts": 252,
+        "triangles": 84,
+        "materials": [
+          "Sillería exterior · piedra caliza y arenisca, juntas",
+          "V32 · remate de caliza gris cálida"
+        ],
+        "digest": "e8959f0aacd48537e7a50f43fb5a855354ca8c82cbde319afcb97bff72338686"
+      }
+    ]
+  },
+  "rays": {
+    "temple": {
+      "samples": 6391,
+      "paired": 6391,
+      "lost": 0,
+      "gained": 0,
+      "changed": 177,
+      "before": {
+        "n": 6391,
+        "rms": 1.3484165213006758,
+        "median": 0.007967407226558976,
+        "p95abs": 0.7359694213867201,
+        "maxabs": 27.689368774414064
+      },
+      "after": {
+        "n": 6391,
+        "rms": 1.3458013960540516,
+        "median": 0.004265258789061477,
+        "p95abs": 0.6794896240234394,
+        "maxabs": 27.689368774414064
+      }
+    },
+    "temple_no_inset": {
+      "samples": 6737,
+      "paired": 6737,
+      "lost": 0,
+      "gained": 0,
+      "changed": 203,
+      "before": {
+        "n": 6737,
+        "rms": 1.7908778535026175,
+        "median": 0.010540283203127387,
+        "p95abs": 0.8782613525390613,
+        "maxabs": 27.689368774414064
+      },
+      "after": {
+        "n": 6737,
+        "rms": 1.7886431568874317,
+        "median": 0.006609985351559544,
+        "p95abs": 0.849410327148439,
+        "maxabs": 27.689368774414064
+      }
+    },
+    "context": {
+      "samples": 7066,
+      "paired": 7066,
+      "lost": 0,
+      "gained": 0,
+      "changed": 0,
+      "before": {
+        "n": 7066,
+        "rms": 1.4566126312348073,
+        "median": 0.246606811523435,
+        "p95abs": 3.0874627075195313,
+        "maxabs": 9.952367919921883
+      },
+      "after": {
+        "n": 7066,
+        "rms": 1.4566126312348073,
+        "median": 0.246606811523435,
+        "p95abs": 3.0874627075195313,
+        "maxabs": 9.952367919921883
+      }
+    },
+    "south_deck": {
+      "samples": 189,
+      "paired": 189,
+      "lost": 0,
+      "gained": 0,
+      "changed": 189,
+      "before": {
+        "n": 189,
+        "rms": 0.5201055669127486,
+        "median": 0.4690306396484374,
+        "p95abs": 0.8397316894531286,
+        "maxabs": 0.9090526123046914
+      },
+      "after": {
+        "n": 189,
+        "rms": 0.03490252386980897,
+        "median": 0.0006041259765652285,
+        "p95abs": 0.10211352539062943,
+        "maxabs": 0.1452387695312467
+      },
+      "holdout": {
+        "samples": 42,
+        "paired": 42,
+        "lost": 0,
+        "gained": 0,
+        "changed": 42,
+        "before": {
+          "n": 42,
+          "rms": 0.5159368331189653,
+          "median": 0.4479136962890635,
+          "p95abs": 0.8109801635742115,
+          "maxabs": 0.8797545166015652
+        },
+        "after": {
+          "n": 42,
+          "rms": 0.04792492263132782,
+          "median": -0.002216003417970569,
+          "p95abs": 0.12564346313476946,
+          "maxabs": 0.1452387695312467
+        }
+      }
+    },
+    "edge-S1": {
+      "samples": 9,
+      "paired": 9,
+      "lost": 0,
+      "gained": 0,
+      "changed": 8,
+      "before": {
+        "n": 9,
+        "rms": 0.6980125975634487,
+        "median": -0.7132032470703109,
+        "p95abs": 0.8248532714843776,
+        "maxabs": 0.8632954101562547
+      },
+      "after": {
+        "n": 9,
+        "rms": 0.1545945442168372,
+        "median": -0.03000622558593591,
+        "p95abs": 0.310066796875003,
+        "maxabs": 0.43011547851563137
+      },
+      "holdout": {
+        "samples": 3,
+        "paired": 3,
+        "lost": 0,
+        "gained": 0,
+        "changed": 3,
+        "before": {
+          "n": 3,
+          "rms": 0.7649705481445674,
+          "median": -0.7132032470703109,
+          "p95abs": 0.8482861938476602,
+          "maxabs": 0.8632954101562547
+        },
+        "after": {
+          "n": 3,
+          "rms": 0.04545825216346572,
+          "median": -0.03000622558593591,
+          "p95abs": 0.06599249267578529,
+          "maxabs": 0.06999096679687966
+        }
+      },
+      "withoutVerticalFilter": {
+        "samples": 10,
+        "paired": 10,
+        "lost": 0,
+        "gained": 0,
+        "changed": 8,
+        "before": {
+          "n": 10,
+          "rms": 0.6642877121490389,
+          "median": -0.710720947265628,
+          "p95abs": 0.8200480041503929,
+          "maxabs": 0.8632954101562547
+        },
+        "after": {
+          "n": 10,
+          "rms": 0.15584692034849157,
+          "median": -0.03000622558593591,
+          "p95abs": 0.31157645874023854,
+          "maxabs": 0.43011547851563137
+        }
+      }
+    },
+    "edge-S2": {
+      "samples": 16,
+      "paired": 16,
+      "lost": 0,
+      "gained": 0,
+      "changed": 16,
+      "before": {
+        "n": 16,
+        "rms": 0.480243287197859,
+        "median": -0.45607220458984443,
+        "p95abs": 0.7410082702636736,
+        "maxabs": 0.7535541992187547
+      },
+      "after": {
+        "n": 16,
+        "rms": 0.01343510808719156,
+        "median": 0.0005830688476606838,
+        "p95abs": 0.02080084228516199,
+        "maxabs": 0.02703540039063057
+      },
+      "holdout": {
+        "samples": 4,
+        "paired": 4,
+        "lost": 0,
+        "gained": 0,
+        "changed": 4,
+        "before": {
+          "n": 4,
+          "rms": 0.28121390233236015,
+          "median": -0.16157971191406517,
+          "p95abs": 0.44221636962890254,
+          "maxabs": 0.46486340332030807
+        },
+        "after": {
+          "n": 4,
+          "rms": 0.00964788327266244,
+          "median": 0.0034697265624998863,
+          "p95abs": 0.014622717285156737,
+          "maxabs": 0.015356933593750455
+        }
+      },
+      "withoutVerticalFilter": {
+        "samples": 22,
+        "paired": 22,
+        "lost": 0,
+        "gained": 0,
+        "changed": 20,
+        "before": {
+          "n": 22,
+          "rms": 0.49714648893986574,
+          "median": -0.2913203124999981,
+          "p95abs": 0.7527178039550826,
+          "maxabs": 0.8737272949218777
+        },
+        "after": {
+          "n": 22,
+          "rms": 0.02158427860875629,
+          "median": -0.0013956909179668742,
+          "p95abs": 0.04747072143554617,
+          "maxabs": 0.06517651367187227
+        }
+      }
+    },
+    "spur-S1": {
+      "samples": 19,
+      "paired": 19,
+      "lost": 0,
+      "gained": 0,
+      "changed": 0,
+      "before": {
+        "n": 19,
+        "rms": 0.04453213129835075,
+        "median": -0.006228515624997044,
+        "p95abs": 0.08244604492187049,
+        "maxabs": 0.09108898925781261
+      },
+      "after": {
+        "n": 19,
+        "rms": 0.04453213129835075,
+        "median": -0.006228515624997044,
+        "p95abs": 0.08244604492187049,
+        "maxabs": 0.09108898925781261
+      },
+      "holdout": {
+        "samples": 4,
+        "paired": 4,
+        "lost": 0,
+        "gained": 0,
+        "changed": 0,
+        "before": {
+          "n": 4,
+          "rms": 0.057997191535688226,
+          "median": 0.027432983398441024,
+          "p95abs": 0.08636340332031336,
+          "maxabs": 0.09108898925781261
+        },
+        "after": {
+          "n": 4,
+          "rms": 0.057997191535688226,
+          "median": 0.027432983398441024,
+          "p95abs": 0.08636340332031336,
+          "maxabs": 0.09108898925781261
+        }
+      },
+      "withoutVerticalFilter": {
+        "samples": 19,
+        "paired": 19,
+        "lost": 0,
+        "gained": 0,
+        "changed": 0,
+        "before": {
+          "n": 19,
+          "rms": 0.04453213129835075,
+          "median": -0.006228515624997044,
+          "p95abs": 0.08244604492187049,
+          "maxabs": 0.09108898925781261
+        },
+        "after": {
+          "n": 19,
+          "rms": 0.04453213129835075,
+          "median": -0.006228515624997044,
+          "p95abs": 0.08244604492187049,
+          "maxabs": 0.09108898925781261
+        }
+      }
+    },
+    "spur-S2": {
+      "samples": 13,
+      "paired": 13,
+      "lost": 0,
+      "gained": 0,
+      "changed": 0,
+      "before": {
+        "n": 13,
+        "rms": 0.01625480209987355,
+        "median": 0.0028813476562419282,
+        "p95abs": 0.030450073242187157,
+        "maxabs": 0.031249877929681702
+      },
+      "after": {
+        "n": 13,
+        "rms": 0.01625480209987355,
+        "median": 0.0028813476562419282,
+        "p95abs": 0.030450073242187157,
+        "maxabs": 0.031249877929681702
+      },
+      "holdout": {
+        "samples": 3,
+        "paired": 3,
+        "lost": 0,
+        "gained": 0,
+        "changed": 0,
+        "before": {
+          "n": 3,
+          "rms": 0.019158185194860903,
+          "median": 0.0028813476562419282,
+          "p95abs": 0.02920308837890104,
+          "maxabs": 0.031249877929681702
+        },
+        "after": {
+          "n": 3,
+          "rms": 0.019158185194860903,
+          "median": 0.0028813476562419282,
+          "p95abs": 0.02920308837890104,
+          "maxabs": 0.031249877929681702
+        }
+      },
+      "withoutVerticalFilter": {
+        "samples": 14,
+        "paired": 14,
+        "lost": 0,
+        "gained": 0,
+        "changed": 0,
+        "before": {
+          "n": 14,
+          "rms": 0.7695209622473934,
+          "median": -0.0010859375000080718,
+          "p95abs": 1.0278529602050734,
+          "maxabs": 2.8786872558593757
+        },
+        "after": {
+          "n": 14,
+          "rms": 0.7695209622473934,
+          "median": -0.0010859375000080718,
+          "p95abs": 1.0278529602050734,
+          "maxabs": 2.8786872558593757
+        }
+      }
+    },
+    "spur-S3": {
+      "samples": 18,
+      "paired": 18,
+      "lost": 0,
+      "gained": 0,
+      "changed": 0,
+      "before": {
+        "n": 18,
+        "rms": 0.029771097554739834,
+        "median": -0.004687622070314035,
+        "p95abs": 0.05145705566406133,
+        "maxabs": 0.06795153808593568
+      },
+      "after": {
+        "n": 18,
+        "rms": 0.029771097554739834,
+        "median": -0.004687622070314035,
+        "p95abs": 0.05145705566406133,
+        "maxabs": 0.06795153808593568
+      },
+      "holdout": {
+        "samples": 4,
+        "paired": 4,
+        "lost": 0,
+        "gained": 0,
+        "changed": 0,
+        "before": {
+          "n": 4,
+          "rms": 0.030544614983819326,
+          "median": -0.015960205078123124,
+          "p95abs": 0.046221191406249314,
+          "maxabs": 0.04854626464843648
+        },
+        "after": {
+          "n": 4,
+          "rms": 0.030544614983819326,
+          "median": -0.015960205078123124,
+          "p95abs": 0.046221191406249314,
+          "maxabs": 0.04854626464843648
+        }
+      },
+      "withoutVerticalFilter": {
+        "samples": 19,
+        "paired": 19,
+        "lost": 0,
+        "gained": 0,
+        "changed": 0,
+        "before": {
+          "n": 19,
+          "rms": 0.33591016625025955,
+          "median": -0.005236328125008072,
+          "p95abs": 0.207030419921871,
+          "maxabs": 1.4587403564453183
+        },
+        "after": {
+          "n": 19,
+          "rms": 0.33591016625025955,
+          "median": -0.005236328125008072,
+          "p95abs": 0.207030419921871,
+          "maxabs": 1.4587403564453183
+        }
+      }
+    }
+  },
+  "window": {
+    "rays": 5593,
+    "changed": 0,
+    "vacant": 173
+  },
+  "course": {
+    "rays": 5593,
+    "changed": 2911,
+    "vacant": 0
+  },
+  "provenance": "PNOA 2023. Refit to 189 unique returns. Inclinations of the two short transitions beneath the existing buttresses are interpretations.",
+  "exclusions": [
+    "Western deck surface",
+    "Gothic chapel opening",
+    "Access, thresholds and interior",
+    "Terrace east of the final southern buttress",
+    "Context and paving"
+  ],
+  "sha256": "13e7bc837e7924910d8cd7871c28fff09ba582ce1e4921272d441c3461fcb66a",
+  "bytes": 56957077,
+  "file": "01-santa-maria-v34.blend"
+}

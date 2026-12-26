@@ -4,6 +4,7 @@ import {addHorizon} from './territory-horizon.js';
 import {closeOrthophoto} from './territory-ortho.js';
 import {project,terrainSampler} from './territory-coordinates.js';
 import {createDosMayoLowerCut} from './castle-dos-mayo-lower-cut.js';
+import {refineLonja} from './ciudad-litoral.js';
 import {refineFosoTerrain} from './castle-ciudadela-foso-refine.js';
 import {conservationGround} from './territory-heritage-ground.js';
 import {setSurfaceBuildings,terrainTextureLimits} from './territory-surface-photo.js';
@@ -95,6 +96,7 @@ export async function buildGround(scene,grids,heightAt,renderer) {
     g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
     g.setIndex(idx);g.computeVertexNormals();g.computeBoundingSphere();
     refineCiutadellaMidContact(g,x,z,w,h,div,heightAt,grids.base.bounds,lower);
+    refineLonja(g,x,z,w,h,div,heightAt);
     // Only the close territorial surface owns this exterior patch. Keep the
     // adjacent tile edges and local heritage/stairway surfaces intact.
     if(div>=60&&x<lower.minX-1&&z<lower.minZ-1&&x+w>lower.maxX+1&&z+h>lower.maxZ+1){

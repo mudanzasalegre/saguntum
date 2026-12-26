@@ -1,8 +1,9 @@
+import {readDocument} from '../site-pack/read.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+
 import {sector21Front,emitSector21Front} from '../../dist/js/sagunto-sector21-fronts.js';
-const asset=p=>JSON.parse(readFileSync(new URL('../../dist/assets/'+p,import.meta.url)));
+const asset=p=>readDocument(new URL('../../dist/assets/'+p,import.meta.url));
 const context=asset('data/plaza-mayor-context.json'),city=asset('data/cartography.json'),tile=asset('territory/b/6_-2.json');
 const id='cat-3459228YJ3935G_part1-0';
 const a=context.buildings.find(r=>r.id===id);

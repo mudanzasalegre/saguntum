@@ -4,7 +4,7 @@
   "title": "Plaça Major y Puerta del Almudín",
   "subtitle": "Dieciséis paradas entre soportales, mercado y ciudad",
   "introduction": "Explora la plaza como un conjunto vivo: galerías que atraviesan varias fincas, columnas reutilizadas, fachadas transformadas y calles que enlazan con Santa María y la ladera. El portal del Almudín se sitúa bajo el soportal del número 17. Cada parada distingue lo que se conserva, lo que cuentan las fuentes y lo que la maqueta interpreta.",
-  "researchDate": "2026-11-19",
+  "researchDate": "2026-12-26",
   "regionsLabel": "ámbitos",
   "mapButtonLabel": "Plano de la plaza",
   "overviewButtonLabel": "Ver conjunto",
@@ -197,7 +197,9 @@
         "pm-osm",
         "pm-front-sur-2010",
         "pm-front-sur-2011",
-        "pm-photo-2019"
+        "pm-photo-2019",
+        "pm-frente-2026",
+        "pm-lidar-3"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -383,7 +385,9 @@
       "modelNote": "La galería conserva pasos abiertos y arcos transversales. Las viviendas mantienen sus volúmenes; la maqueta no ofrece un corte de interiores privados.",
       "sourceIds": [
         "pm-pep",
-        "pm-rutas"
+        "pm-rutas",
+        "pm-frente-2026",
+        "pm-lidar-3"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -649,7 +653,9 @@
         "pm-pep",
         "pm-rutas",
         "pm-catastro",
-        "pm-portal-2018"
+        "pm-portal-2018",
+        "pm-frente-2026",
+        "pm-lidar-3"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1922,6 +1928,27 @@
       "locator": "Vista de 9 de abril de 2018, a la derecha del frente norte de la plaza, frente de dos ejes del nº 2",
       "note": "Permite distinguir el revoco claro, el balcón corrido del primer piso y dos balcones superiores. Se interpreta junto a la ficha municipal p. 181; foto consultada como referencia, no usada como textura o levantamiento.",
       "accessed": "2026-12-11"
+    },
+    {
+      "id": "pm-frente-2026",
+      "title": "Acto de la Policía Local en la Plaça Major",
+      "author": "Ajuntament de Sagunt",
+      "url": "https://aytosagunto.es/es/actualidad/2026-09-29-la-policia-local-de-sagunto-reconoce-la-labor-de-mas-de-50-miembros-del-cuerpo-y-dos-jubilados/",
+      "type": "fotografía municipal",
+      "year": 2026,
+      "locator": "Galería del 29 de septiembre. Vista de los soportales occidentales",
+      "note": "Permite contrastar la distribución de balconeras, el mirador y el vuelo de los balcones con las fichas del PEP.",
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "pm-lidar-3",
+      "title": "LiDAR del PNOA, tercera cobertura",
+      "author": "Sistema Cartográfico Nacional · CNIG",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12598736",
+      "type": "nube de puntos",
+      "locator": "Tesela 733-4396, ETRS89 / UTM 30N",
+      "note": "Se contrastan las alturas de las cubiertas del 12 al 17. El láser aéreo tiene escasa cobertura en galerías y patios.",
+      "accessed": "2026-12-26"
     }
   ],
   "methodology": [
@@ -1932,7 +1959,8 @@
     "Las huellas y plantas proceden de cartografía; las alturas, materiales, huecos y remates tienen distinto grado de apoyo. El PEP y las fotografías informan de estados documentados, sin asegurar que cada detalle se conserve idéntico en la fecha de consulta.",
     "Los focos del mercado, la llotgeta, el abastecimiento y otros usos desaparecidos son ámbitos de lectura. No identifican excavaciones, accesos autorizados ni plantas interiores comprobadas.",
     "La galería se puede observar abierta entre sus apoyos y arcos. Se conservan las plantas altas del modelo; no se incorporan cámaras del grano, hornos o salas municipales sin plantas suficientes.",
-    "Las fotografías consultadas sirven de referencia de investigación. Esta iteración no incorpora una galería histórica ni reutiliza esas imágenes como texturas."
+    "Las fotografías consultadas sirven de referencia de investigación. Esta iteración no incorpora una galería histórica ni reutiliza esas imágenes como texturas.",
+    "La revisión del frente del 12 al 17 combina las fichas municipales con vistas de calle y puntos del vuelo LiDAR. El mirador del 13, los balcones del 14 y la última planta del 15 se modelan por separado. Quedan dudas sobre las alturas del patio del 14 y la profundidad de los huecos."
   ],
   "readingLegend": [
     {

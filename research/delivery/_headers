@@ -1,0 +1,7 @@
+/assets/*
+  Access-Control-Allow-Origin: https://saguntum-atlas-3d.monmode.chatgpt.site
+  Access-Control-Expose-Headers: Content-Length, ETag
+  Timing-Allow-Origin: https://saguntum-atlas-3d.monmode.chatgpt.site
+  Cross-Origin-Resource-Policy: cross-origin
+  Cache-Control: public, max-age=31536000, immutable, no-transform
+  X-Content-Type-Options: nosniff

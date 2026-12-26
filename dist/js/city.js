@@ -1,3 +1,4 @@
+import {ciudadRoof,ciudadFoot} from './ciudad-cubiertas.js';
 import {indexedNormals} from './atlas-indexed-normals.js';
 import {atlasOutlines} from './atlas-overlaps.js';
 import {gomez1910Classic} from './puerto-8341910-classic.js';
@@ -38,6 +39,7 @@ import {SANTS_RING,createSantsRing,replacesSantsRing,santsApproachAsphalt} from 
 import {streetInfill} from './street-infill.js';
 import {gardenWater} from './courtyard-margins.js';
 import {atlasToUtm,utmToAtlas} from './sagunto-urban-extension.js';
+import {classicCrossingPlan,classicCrossing,majorLevelWays} from './sagunto-crossing-survey.js';
 import {SANT_RAMON_REAR_PART,santRamonRearRoof} from './sagunto-sector21-sant-ramon-roof.js';
 import {sector20VisualBuilding,createGiletFrontage} from './sagunto-sector20-continuidad.js';
 import {dianaPatioTop,isDianaPatioPart} from './sagunto-sector21-diana-patios.js';
@@ -512,7 +514,9 @@ function* buildCity({data,project,heightAt,urban,saguntoFabric=null,saguntoRelie
     const plane=data.title?null:b.id===SANT_RAMON_REAR_PART
       ?santRamonRearRoof(b.id,rings.map(r=>r.map(v=>[v.x,v.z])),groundHigh,atlasToUtm)
       :b.id===ESCOLA28_UPPER_PART?escola28Roof(b.id,rings.map(r=>r.map(v=>[v.x,v.z])),groundHigh,project):null;
-    const roofY=plane?.peak??localRoof??palmera?.peak??stockRoofY;
+    const ciudad=part&&!data.title&&!plane&&localRoof===null&&!palmera&&!part.profile&&documentedRoof===undefined?
+      ciudadRoof(b.id,rings,(box.minX+box.maxX)*.5,(box.minZ+box.maxZ)*.5,groundHigh,stockRoofY,true):null;
+    const roofY=plane?.peak??localRoof??palmera?.peak??ciudad?.peak??stockRoofY;
     const palosSection=!data.title&&part&&b.id===PALOS24_PART?palos24Roof(b.id,rings.map(r=>r.map(v=>[v.x,v.z])),groundHigh,stockRoofY,atlasToUtm,stockRoofY+.08):null;
     const measuredSection=palosSection||(!data.title&&part&&hasRomaRoofPart(b.id)?romaRoof(b.id,rings.map(r=>r.map(v=>[v.x,v.z])),groundHigh,stockRoofY,atlasToUtm):null);
     if(stockRoofY>estimatedRoofY+.001){terrainRoofCorrections++;maximumRoofCorrectionM=Math.max(maximumRoofCorrectionM,stockRoofY-estimatedRoofY);}
@@ -552,8 +556,8 @@ function* buildCity({data,project,heightAt,urban,saguntoFabric=null,saguntoRelie
     const wall=part?.style.family===2?brickWalls:wallBuffer;
     if(part){
       fabricStats.parts++;if(part.year)fabricStats.years++;
-      if(!plane&&!measuredSection)shapedRoof=localRoof===null&&documentedRoof===undefined&&drawSaguntoRoof({part:palmera?{...part,profile:palmera.profile}:part,p,holes,area:surface,roofY,groundHigh,h,tile:roofRed,roof,tri,buffer:roofRed?roofBuffer:flatRoofBuffer});
-      if(shapedRoof){if(plane||part.profile)fabricStats.lidarRoofProfiles++;else fabricStats.interpretedPitches++;}
+      if(!plane&&!measuredSection)shapedRoof=localRoof===null&&documentedRoof===undefined&&drawSaguntoRoof({part:ciudad||palmera?{...part,profile:(ciudad||palmera).profile}:part,p,holes,area:surface,roofY,groundHigh,h,tile:roofRed,roof,tri,buffer:roofRed?roofBuffer:flatRoofBuffer});
+      if(shapedRoof){if(plane||ciudad||part.profile)fabricStats.lidarRoofProfiles++;else fabricStats.interpretedPitches++;}
     }
     const ramsWall=!data.title&&part&&!roofRed&&!gabled&&!shapedRoof&&!plane&&!measuredSection&&!palmera&&localRoof===null&&documentedRoof===undefined?ramsRoofClassic(b,part,h,roofY,groundHigh):null;
     buildingGrid.add(box,{p},7);buildingCount++;outlines.add(b.id);
@@ -572,6 +576,9 @@ function* buildCity({data,project,heightAt,urban,saguntoFabric=null,saguntoRelie
       const a=ring[i],c=ring[(i+1)%ring.length],l=Math.hypot(c.x-a.x,c.z-a.z);if(l<.05)continue;
       const bottomA=heightAt(a.x,a.z)-1.3,bottomC=heightAt(c.x,c.z)-1.3;
       const wallColor=facade.clone().multiplyScalar(.94+rand()*.10);
+      const depth=ciudadFoot(b.id,a.x,a.z,bottomA,c.x,c.z,bottomC,terrainHeightAt||heightAt);
+      if(depth)faceQuad(wall,[a.x,bottomA-depth,a.z],[c.x,bottomC-depth,c.z],
+        [c.x,bottomC,c.z],[a.x,bottomA,a.z],wallColor);
       const libertad28Tint=libertad28&&ring===p?libertad28WallTint(libertad28World([a.x,a.z]),libertad28World([c.x,c.z])):null;
       if(libertad28Tint)wallColor.set(libertad28Tint);
       if(c49classic&&ring===p&&i===c49classic.index){
@@ -625,7 +632,7 @@ function* buildCity({data,project,heightAt,urban,saguntoFabric=null,saguntoRelie
         if(edgeMask?.includes('c'))fabricStats.courtEdges++;
         const roofAt=t=>shapedRoof?shapedRoof.at([a.x+(c.x-a.x)*t,a.z+(c.z-a.z)*t]):roofY;
         const wallSpan=(lo,hi)=>{
-          const sectionAt=measuredSection?.wallAt([a.x+(c.x-a.x)*(lo+hi)/2,a.z+(c.z-a.z)*(lo+hi)/2]);
+          const sectionAt=(measuredSection??(ciudad?.warehouse?shapedRoof:null))?.wallAt([a.x+(c.x-a.x)*(lo+hi)/2,a.z+(c.z-a.z)*(lo+hi)/2]);
           const wallTop=sectionAt?u=>sectionAt([a.x+(c.x-a.x)*u,a.z+(c.z-a.z)*u]):roofAt;
           const left=[a.x+(c.x-a.x)*lo,bottomA+(bottomC-bottomA)*lo,a.z+(c.z-a.z)*lo];
           const right=[a.x+(c.x-a.x)*hi,bottomA+(bottomC-bottomA)*hi,a.z+(c.z-a.z)*hi];
@@ -637,8 +644,8 @@ function* buildCity({data,project,heightAt,urban,saguntoFabric=null,saguntoRelie
               [right[0],roofY+.4,right[2]],[left[0],roofY+.4,left[2]],facade.clone().multiplyScalar(1.03));
         };
         const da=shapedRoof?.crest?.([a.x,a.z]),db=shapedRoof?.crest?.([c.x,c.z]);
-        if(measuredSection){
-          const cuts=[0,...measuredSection.cuts([a.x,a.z],[c.x,c.z]),1];
+        if(measuredSection||ciudad?.warehouse){
+          const cuts=[0,...(measuredSection??shapedRoof).cuts([a.x,a.z],[c.x,c.z]),1];
           for(let j=1;j<cuts.length;j++)wallSpan(cuts[j-1],cuts[j]);
         }else if(da*db<0){const split=da/(da-db);wallSpan(0,split);wallSpan(split,1);}else wallSpan(0,1);
         if(drawnCrist||drawnGilet||drawnCasa)continue;
@@ -929,6 +936,7 @@ function* buildCity({data,project,heightAt,urban,saguntoFabric=null,saguntoRelie
     }
   }
   const capita=capitaPallaresPlan(data,project);
+  const terolPaint=classicCrossingPlan(data),levelWays=majorLevelWays(data);
   for(const seg of segments){
     if(cooperate&&++batch%80===0)yield;
     const {a,b,road,width:w}=seg,len=Math.hypot(b.x-a.x,b.z-a.z),mx=(a.x+b.x)/2,mz=(a.z+b.z)/2;
@@ -1029,6 +1037,7 @@ function* buildCity({data,project,heightAt,urban,saguntoFabric=null,saguntoRelie
           const before=target.indexCount;
           quad(target,...pavement,col);
           if(target===paved&&capita?.accepts(seg))capita.runs.push([before,paved.indexCount-before]);
+          if(target===paved&&terolPaint?.roads.has(road))terolPaint.runs.push([before,paved.indexCount-before]);
         }
         if(theatreRoad){
           theatreRoadLength+=len;theatreRoadSegments++;
@@ -1039,7 +1048,7 @@ function* buildCity({data,project,heightAt,urban,saguntoFabric=null,saguntoRelie
         if(terrainHeightAt)for(let i=0;i<4;i++)supportEdge(pavement[i],pavement[(i+1)%4]);
       }
     }
-    if((oldTown||data.title)&&!natural&&!theatreRoad&&road.kind!=='steps'&&w>2){
+    if((oldTown||data.title)&&!natural&&!theatreRoad&&road.kind!=='steps'&&w>2&&!levelWays?.has(road)){
       for(const side of [-1,1]){
         const oa={x:a.x+nx*w*.5*side,z:a.z+nz*w*.5*side},ob={x:b.x+nx*w*.5*side,z:b.z+nz*w*.5*side},ia={x:oa.x-nx*.14*side,z:oa.z-nz*.14*side},ib={x:ob.x-nx*.14*side,z:ob.z-nz*.14*side};
         quad(curbs,[oa.x,edgeTop(oa.x,oa.z)+.08,oa.z],[ob.x,edgeTop(ob.x,ob.z)+.08,ob.z],[ib.x,edgeTop(ib.x,ib.z)+.08,ib.z],[ia.x,edgeTop(ia.x,ia.z)+.08,ia.z],color('#d7cdbb'));
@@ -1054,7 +1063,12 @@ function* buildCity({data,project,heightAt,urban,saguntoFabric=null,saguntoRelie
   const simpleMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide});
   avenues?.maskRoad(roadMat);avenues?.maskRoad(simpleMat);
   if(cooperate)yield;
-  for(const [buffer,mat,name] of [[paved,roadMat,'Pavimentos sobre trazado OSM'],[creuAsphalt,simpleMat,'Creu de Santa Anna · calzada'],[santsAsphalt,simpleMat,'Sants de la Pedra · accesos existentes'],[palanciaRamp,simpleMat,'Palancia · rampa este sobre el relieve'],[giletContact,roadMat,'Gilet · contacto con el relieve'],[cristReiContact,roadMat,'Crist Rei y Mestre · contacto con el relieve'],[paths,simpleMat,'Sendas sobre el relieve'],[easternPaths,simpleMat,'Sendas orientales ajustadas al terreno'],[stepsBuffer,roadMat,'Escalinatas con huellas y contrahuellas'],[curbs,simpleMat,'Bordes de piedra'],[supports,simpleMat,'Faldones bajo los pavimentos']])if(buffer.p.length){const mesh=meshFrom(buffer,mat,name);mesh.castShadow=false;if(buffer===easternPaths)mesh.userData={component:'east-context-paths',sourceIds:[...easternPathIds]};if(buffer===paved)finishCapitaPallares(mesh,capita);roads.add(mesh);}
+  for(const [buffer,mat,name] of [[paved,roadMat,'Pavimentos sobre trazado OSM'],[creuAsphalt,simpleMat,'Creu de Santa Anna · calzada'],[santsAsphalt,simpleMat,'Sants de la Pedra · accesos existentes'],[palanciaRamp,simpleMat,'Palancia · rampa este sobre el relieve'],[giletContact,roadMat,'Gilet · contacto con el relieve'],[cristReiContact,roadMat,'Crist Rei y Mestre · contacto con el relieve'],[paths,simpleMat,'Sendas sobre el relieve'],[easternPaths,simpleMat,'Sendas orientales ajustadas al terreno'],[stepsBuffer,roadMat,'Escalinatas con huellas y contrahuellas'],[curbs,simpleMat,'Bordes de piedra'],[supports,simpleMat,'Faldones bajo los pavimentos']])if(buffer.p.length){const mesh=meshFrom(buffer,mat,name);mesh.castShadow=false;if(buffer===easternPaths)mesh.userData={component:'east-context-paths',sourceIds:[...easternPathIds]};if(buffer===paved){
+    finishCapitaPallares(mesh,capita);
+    const paint=classicCrossing(mesh.geometry,terolPaint,ringProject,inBounds,avenues);
+    if(paint)roads.add(paint);
+  }
+  roads.add(mesh);}
   if(theatreAsphalt.p.length){
     const map=asphaltTexture(THREE);
     const material=new THREE.MeshStandardMaterial({vertexColors:true,map,roughness:.98,side:THREE.DoubleSide,

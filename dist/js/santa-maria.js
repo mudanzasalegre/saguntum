@@ -43,7 +43,7 @@ const STOPS=[
  ['santa-maria-portada-principal','La portada barroca','exterior',-1.1,-27.72,9.3,10,[2,12,-35]],
  ['santa-maria-naves','Tres naves y pilares octogonales','interior',-1.1,-3.4,9,17,[32,34,-32]],
  ['santa-maria-bovedas','Bóvedas y nervios','interior',-1.1,2.6,18,12,[26,28,-24]],
- ['santa-maria-capillas','Capillas entre contrafuertes','interior',16.1,-6.2,5.8,8,[24,28,-15]],
+ ['santa-maria-capillas','Capillas entre contrafuertes','interior',16.1,5.7,7.6,8,[24,28,-15]],
  ['santa-maria-abside','El ábside y sus tracerías','exterior',-1.1,17,13.5,12,[-24,18,32]],
  ['santa-maria-contrafuertes','Contrafuertes y puentes de agua','exterior',-12,-3.4,20,12,[-32,20,6]],
  ['santa-maria-campanario','El Campanar de la Vila','campanario',16.46,11.2,28,26,[34,16,35]],
@@ -1957,7 +1957,7 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  const interiorViews={
   'santa-maria-naves':{target:[-1.1,7.2,-3.4],eye:[-1.1,1.95,-24.7],nearEye:[-1.1,1.95,-17.8],fov:70},
   'santa-maria-bovedas':{target:[-1.1,22.2,2.6],eye:[-1.1,2.1,-7.5],nearEye:[-1.1,2.1,-3.0],fov:72},
-  'santa-maria-capillas':{target:[16.1,4.1,-6.2],eye:[10.65,1.95,-6.8],nearEye:[12.45,1.95,-6.55],fov:67}
+  'santa-maria-capillas':{target:[16.1,7.6,5.7],eye:[10.15,1.95,3.8],nearEye:[12.1,1.95,4.4],fov:79}
  };
  for(const[id,view]of Object.entries(interiorViews)){const focus=focuses[id],target=localWorld(...view.target),offset=rotate(view.eye.map((v,i)=>v-view.target[i])),closeOffset=rotate(view.nearEye.map((v,i)=>v-view.target[i]));Object.assign(focus,{target,offset,closeOffset,interiorView:true,fitBounds:false,closeScale:false,minDistance:.5,fov:view.fov,requiresSection:false,eyeLocal:view.eye,nearEyeLocal:view.nearEye,localTarget:view.target});}
  const westFocus=focuses['santa-maria-portada-principal'];
@@ -1989,7 +1989,7 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
    m.emissiveIntensity=match?(natural?.065:.18):0;
   }
  }
- function selectFocus(id){selected=id&&focuses[id]?id:null;applyMaterials();marker.visible=!!selected&&selected!=='santa-maria-conjunto';if(marker.visible){const p=group.worldToLocal(focuses[selected].target.clone()),pos=[];for(let i=0;i<=64;i++){const a=i*TAU/64;pos.push(p.x+Math.cos(a)*1.9,p.y+.16,p.z+Math.sin(a)*1.9);}markerGeo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));markerGeo.computeBoundingSphere();}return selected?focuses[selected]:null;}
+ function selectFocus(id){selected=id&&focuses[id]?id:null;applyMaterials();marker.visible=!!selected&&selected!=='santa-maria-conjunto'&&!focuses[selected]?.interiorView;if(marker.visible){const p=group.worldToLocal(focuses[selected].target.clone()),pos=[];for(let i=0;i<=64;i++){const a=i*TAU/64;pos.push(p.x+Math.cos(a)*1.9,p.y+.16,p.z+Math.sin(a)*1.9);}markerGeo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));markerGeo.computeBoundingSphere();}return selected?focuses[selected]:null;}
  function setReadingMode(mode){readingMode=mode==='periods'?'periods':'materials';applyMaterials();return readingMode;}
  function setSection(open){sectionOpen=!!open;for(const mesh of meshes)mesh.visible=!(sectionOpen&&sectionRemoved.has(mesh.userData.component));return sectionOpen;}
  function bindGround(finalHeightAt){ground=finalHeightAt||heightAt;for(const focus of Object.values(focuses)){if(focus.interiorView)continue;for(const off of[focus.offset,focus.closeOffset])off[1]=Math.max(off[1],ground(focus.target.x+off[0],focus.target.z+off[2])+3.5-focus.target.y);}return group;}

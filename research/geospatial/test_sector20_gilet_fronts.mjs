@@ -1,9 +1,10 @@
+import {readDocument} from '../site-pack/read.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+
 import {project} from '../../dist/js/territory-coordinates.js';
 import {giletFront,emitGiletFront} from '../../dist/js/sagunto-gilet-fronts.js';
-const get=file=>JSON.parse(readFileSync(new URL('../../dist/assets/'+file,import.meta.url)));
+const get=file=>readDocument(new URL('../../dist/assets/'+file,import.meta.url));
 const refs=new Map([['2859510',63],['2859306',83],['2859307',81],['2859308',79],['2859309',77],['2859504',75],['2859505',73]]);
 test('exactly one verified street-facing edge for each front and viewer',()=>{
  for(const [viewer,data] of Object.entries({atlas:get('data/cartography.json'),territory:get('territory/b/5_-2.json')})){

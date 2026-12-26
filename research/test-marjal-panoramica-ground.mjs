@@ -46,8 +46,10 @@ const source=readFileSync(new URL('js/territory-ground.js',overlay),'utf8');
 const start=source.indexOf('  function patch('),stop=source.indexOf('  // Batch the far landscape',start);
 assert(start>=0&&stop>start);
 const boundaries=world.terrain.bounds;
-const create=new Function('T','heightAt','left','top','right','bottom','lower',
-  source.slice(start,stop)+'\nreturn patch;')(T,grade,...boundaries,{minX:-Infinity,maxX:-Infinity,minZ:-Infinity,maxZ:-Infinity});
+const {refineCiutadellaMidContact}=await j('sagunto-ciutadella-mid-contact');
+const {refineLonja}=await j('ciudad-litoral');
+const create=new Function('T','heightAt','left','top','right','bottom','lower','grids','refineCiutadellaMidContact','refineLonja',
+  source.slice(start,stop)+'\nreturn patch;')(T,grade,...boundaries,{minX:-Infinity,maxX:-Infinity,minZ:-Infinity,maxZ:-Infinity},{base:world.terrain},refineCiutadellaMidContact,refineLonja);
 const [left,top]=boundaries,size=600;
 const w=5043.4,z=4774;
 const tileX=left+Math.floor((w-left)/size)*size,tileZ=top+Math.floor((z-top)/size)*size;

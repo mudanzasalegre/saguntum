@@ -4,6 +4,7 @@ import {nightLenses} from './night-lenses.js';
 import {linkNightGL} from './night-webgl.js';
 import {utmToAtlas} from './territory-coordinates.js';
 import {decodeAtlasPayload} from './atlas-runtime-json.js';
+import {surveyLights} from './survey-avenues.js';
 
 export function receivers(rows,project){
  function point(x,y,z){
@@ -26,8 +27,9 @@ export function receivers(rows,project){
 export async function lightField({renderer,scene,project,native,stats,signal}){
  const response=await fetch(new URL('../assets/territory/night.bin',import.meta.url),{signal});
  if(!response.ok)throw Error('Alumbrado HTTP '+response.status);
- const {rows,version,counts,places}=await decodeAtlasPayload(response);
+ const data=await decodeAtlasPayload(response);
  if(signal?.aborted)throw new DOMException('Vista cerrada','AbortError');
+ const {rows,version,counts,places}=surveyLights(data);
  if(version!==2||!rows?.length)throw Error('Datos de alumbrado incompletos');
  const lights=receivers(rows,project),grid=lightGrid(lights);
  const blocks=new T.DataTexture(grid.data,rowSize,grid.rows,T.RGBAFormat,T.FloatType);

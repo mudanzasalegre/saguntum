@@ -95,6 +95,7 @@ export function avenueFurniture({parent,heightAt,projectUtm,compact,atlas,gradeA
       const street=gradeAt(x,z,px,pz)+grade;
       if(!Number.isFinite(street))continue;
       let y=gradeAt(x,z,px,pz,.097)+grade,scale=1,tint='#ffffff',az=yaw,tilt=0,sy=1,sz=1;
+      if(kind==='light-arm'&&item.mountDrop===.76&&x===8416.28&&z===1386.4&&a===2.139)y-=item.mountDrop;
       if(island[kind]){
         y=street+.061;
         if(kind==='pollard'||kind==='fan'||kind==='dwarf'){
@@ -123,6 +124,15 @@ export function avenueFurniture({parent,heightAt,projectUtm,compact,atlas,gradeA
       }else if(planting[kind]){
         tint=greens[seed%greens.length];scale=.87+.24*rand;
         sy=.91+(seed%37)*.0071;az+=seed;
+        // Measure the actual crown mesh. Change only the vertical extent of
+        // these two palms, keeping trunk and foliage on the same transform.
+        if(kind==='palm'&&((x===3439.17&&z===-781.56&&item.heightM===14.93)||
+           (x===3445.78&&z===-779.34&&item.heightM===16.61))){
+          const crown=pool(kind).crown?.geometry;
+          if(crown&&!crown.boundingBox)crown.computeBoundingBox();
+          const top=crown?.boundingBox?.max.y;
+          if(top>5&&top<12)sy=item.heightM/(scale*top);
+        }
         put('pit',px,y,pz,yaw,1,'#ffffff');
       }else if(kind==='hedge'||kind==='low'){
         tint=greens[seed%greens.length];y=street+.053;sy=.85+.27*rand;

@@ -11,12 +11,14 @@ globalThis.document={createElement(){
 const contextData=JSON.parse(fs.readFileSync('dist/assets/data/plaza-mayor-context.json','utf8'));
 const model=createPlazaMayorContext({contextData,heightAt:(x,z)=>49+x*.014+z*.035});
 const find=(name,g=model.group)=>g.getObjectByName(name);
-const setts=find('Pavimento · pavimento · setts'),paint=find('Pavimento · pavimento · paint'),peixateria=find('Pavimento · peixateria · paving');
+const setts=find('Pavimento · pavimento · setts'),paint=find('Pavimento · pavimento · paint'),peixateria=find('Pavimento · peixateria · limestone');
 assert(setts&&paint&&peixateria);
 assert.equal(setts.userData.materialKind,'paving');
 assert.equal(setts.material.map.image.width,384);
 assert.equal(paint.material.map.image.width,384);
-assert.equal(peixateria.material.map.image.width,256);
+assert.equal(peixateria.material.map.image.width,384);
+assert.equal(peixateria.userData.streetCourse,'limestone');
+assert(peixateria.material.map.isDataTexture);
 assert(setts.material.map.image.marks.length>110);
 assert(new Set(setts.material.map.image.marks).size>90,'Independently varied grey stones');
 assert(new Set(paint.material.map.image.marks).size>90,'Paint uses matching stone courses');

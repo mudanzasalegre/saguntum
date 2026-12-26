@@ -1,13 +1,14 @@
+import {readDocument} from '../site-pack/read.mjs';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {readFileSync as read} from 'node:fs';
+
 import {ESCOLA28_UPPER_PART as id,escola28Roof} from '../../dist/js/sagunto-sector21-escola28-roof.js';
 import {isSector21MeasuredContact} from '../../dist/js/sagunto-sector21-mask-contacts.js';
 import {roofFabric} from '../../dist/js/territory-building-roof.js';
 
 const assets=new URL('../../dist/assets/',import.meta.url);
-const atlas=JSON.parse(read(new URL('data/cartography.json',assets))).buildings;
-const sim=JSON.parse(read(new URL('territory/b/6_-2.json',assets))).buildings;
+const atlas=readDocument(new URL('data/cartography.json',assets)).buildings;
+const sim=readDocument(new URL('territory/b/6_-2.json',assets)).buildings;
 const atlasRing=key=>atlas.find(b=>b.id===key).coordinates.slice(0,-1);
 const toScene=(lon,lat)=>({x:(lon+.2795)*85680,z:(39.6776-lat)*111100});
 const part1='cat-3457102YJ3935E_part1-0',adjacent='cat-3457103YJ3935E_part2-0';

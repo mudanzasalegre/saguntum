@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {readDocument} from '../site-pack/read.mjs';
 import {registerThreeTestLoader} from '../three-test-loader.mjs';
 registerThreeTestLoader();
 const T=await import('three');
@@ -13,7 +14,7 @@ const {stopCamera}=await import('../../dist/js/territory-visit-frames.js');
 const {heightOnPavement}=await import('../../dist/js/territory-heritage-paving.js');
 const {nearestSheet}=await import('../../dist/js/territory-surface-photo.js');
 const {visitSheets}=await import('../../dist/js/sector-sheets.js');
-const read=f=>fs.readFileSync('dist/assets/'+f),json=f=>JSON.parse(read(f));
+const read=f=>fs.readFileSync('dist/assets/'+f),json=f=>readDocument('dist/assets/'+f);
 globalThis.fetch=async url=>new Response(read(String(url).split('/assets/').pop()));
 const inventory=await loadHeritageCatalog(project),mobile=json('mobile/places.json');
 assert.deepEqual(inventory.issues,[]);

@@ -740,3 +740,15 @@ body.landscape-guide #detail-content h1{font-size:clamp(28px,2.7vw,39px);line-he
   body.landscape-guide #editorial-hide{min-width:44px;justify-content:center}
   body.landscape-guide #landscape-select{font-size:13px}
 }
+
+/* The canvas stays interactive, with an independent, reachable way back. */
+#atlas-hide-ui{width:100%;margin-top:12px;min-height:44px}
+body.atlas-clean>:is(main,.topbar,.bottomline,.scene-shade,.scene-grain,#sim-return){display:none!important}
+#atlas-show-ui:not([hidden]){
+ position:fixed;z-index:90;top:calc(12px + env(safe-area-inset-top,0px));
+ right:calc(12px + env(safe-area-inset-right,0px));width:44px;height:44px;
+ display:grid;place-items:center;border-radius:50%;color:#fff;
+ background:rgb(17 33 33 / 68%);border:1px solid rgb(255 255 255 / 40%);
+}
+#atlas-show-ui:is(:hover,:focus-visible){background:#152e2b}
+body.atlas-clean #world:focus:not(:focus-visible){outline:none}

@@ -1,10 +1,11 @@
+import {readDocument} from '../site-pack/read.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+
 import {ShapeUtils,Vector2} from '../../dist/assets/vendor/three.core.js';
 import {project} from '../../dist/js/territory-coordinates.js';
 import {ROMA_ROOF_PARTS,romaRoof} from '../../dist/js/sagunto-sector21-roma-roof.js';
-const get=p=>JSON.parse(readFileSync(new URL('../../dist/assets/'+p,import.meta.url)));
+const get=p=>readDocument(new URL('../../dist/assets/'+p,import.meta.url));
 const sim=new Map(get('territory/b/6_-2.json').buildings.map(b=>[b.id,b.rings[0]]));
 const atlas=new Map(get('data/cartography.json').buildings.filter(b=>ROMA_ROOF_PARTS.includes(b.id)).map(b=>[b.id,b.coordinates.slice(0,-1).map(ll=>{
  const {x,z}=project(...ll);return [x,z];
