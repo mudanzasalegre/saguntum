@@ -189,6 +189,12 @@ export function createMonumentVisit({element, data, monumentId='castle', monumen
   let archiveZone=null, archiveZoneOpen=false;
   const presentationModes = (data.presentationModes || []).filter(mode => ['current','historical'].includes(mode.id));
   const visited = new Set(), validIds = new Set(stops.map(s => s.id));
+  let roomAction=null;
+  function attachRoom(){
+    if(!roomAction||!active||tab!=='visit')return;
+    const body=element.querySelector('#'+contentId);
+    if(body&&body.firstChild!==roomAction)body.prepend(roomAction);
+  }
   try { for (const id of JSON.parse(localStorage.getItem(storageKey) || '[]')) if (validIds.has(id)) visited.add(id); } catch {}
   const persist = () => { try { localStorage.setItem(storageKey, JSON.stringify([...visited])); } catch {} };
   const sourceLink = id => {
@@ -279,6 +285,7 @@ export function createMonumentVisit({element, data, monumentId='castle', monumen
       '<div id="' + contentId + '" role="tabpanel" aria-labelledby="' + tabId(tab) + '">' + (tab === 'timeline' ? chronology() : tab === 'sources' ? documents() : circusComparison() + (selected ? current() : overview())) + '</div>' +
       (!ready && !preparing ? '<p class="castle-route-note castle-map-only">Estás explorando la documentación y el plano. Las vistas de la maqueta requieren WebGL.</p>' : '') +
       ((data.relatedVisits || []).length ? '<nav class="related-visits" aria-label="Lugares del conjunto">' + data.relatedVisits.filter(item => /^[a-z][a-z0-9-]*$/.test(item.id)).map(item => '<a href="#' + esc(item.id) + '">' + esc(item.label) + '</a>').join('') + '</nav>' : '');
+    attachRoom();
     if (element.parentElement?.parentElement) element.parentElement.parentElement.scrollTop = oldScroll;
   }
   function revealContent() {
@@ -328,6 +335,10 @@ export function createMonumentVisit({element, data, monumentId='castle', monumen
     render(); revealContent(); element.querySelector('#' + tabId(tab))?.focus();
   });
   return {
+    setRoomAction(button){
+      if(button!==roomAction)roomAction?.remove();
+      roomAction=button;attachRoom();
+    },
     setState(next) {
       const changed = selected !== next.stopId;
       if(scope==='theatre'&&presentationMode!==next.presentationMode){

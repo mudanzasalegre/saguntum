@@ -1,3 +1,4 @@
+import {roofEquipment} from './ciudad-azoteas.js';
 // Transverse profiles measured on the 2023 PNOA cloud. One function is used
 // for the roof surface, wall head and every intersection with a fold or step.
 // No new XY extent or independent footprint is created.
@@ -75,7 +76,7 @@ function drawSeams(seams,face,lid){
   }
 }
 
-export function warehouseRoof(row,rings,x,z,groundHigh,stockTop,classic,asUtm){
+export function warehouseRoof(row,rings,x,z,groundHigh,stockTop,classic,asUtm,equipment,heightAt,alias){
   if(!Array.isArray(row)||row.length!==9||!valid(row.slice(0,7)))return null;
   const [u0,v0,w,d,old,angle,gradient,knots,wings]=row;
   const outer=rings?.[0];
@@ -88,7 +89,9 @@ export function warehouseRoof(row,rings,x,z,groundHigh,stockTop,classic,asUtm){
   if(!wings.every(q=>valid(q)&&q.length===5&&Math.hypot(q[3],q[4])<=2100))return null;
   const origin=classic?asUtm(x,z):{x,z};
   const du=origin.x-u0*.01,dv=origin.z-v0*.01;
-  if(!Number.isFinite(du+dv)||Math.hypot(du,dv)>(classic?5:.92))return null;
+  const simplified=!classic&&outer[0]?.isVector2&&valid(alias)&&alias.length===4&&
+    Math.abs(x-alias[0]*.01)<.006&&Math.abs(z-alias[1]*.01)<.006;
+  if(!Number.isFinite(du+dv)||Math.hypot(du,dv)>(classic||simplified?5:.92))return null;
   const east=classic?asUtm(x+1,z):{x:x+1,z},south=classic?asUtm(x,z+1):{x,z:z+1};
   const a=east.x-origin.x,b=south.x-origin.x,c=east.z-origin.z,e=south.z-origin.z;
   if(!Number.isFinite(a+b+c+e)||Math.abs(a*e-b*c-1)>.05)return null;
@@ -120,11 +123,13 @@ export function warehouseRoof(row,rings,x,z,groundHigh,stockTop,classic,asUtm){
   const xs=outer.map(p=>[p.x??p[0],p.z??p.y??p[1]]);
   // The axis-aligned centre may move several metres for an asymmetric long
   // shed when switching projections. Validate the transformed extents too.
-  const registered=(project,span)=>{
+  const registered=(project,span,shift=0)=>{
     const values=xs.map(project),lo=Math.min(...values),hi=Math.max(...values);
-    return Math.abs(hi-lo-span*.1)<=.85&&Math.abs((hi+lo)*.5)<.48;
+    return Math.abs(hi-lo-span*.1)<=(simplified?.01:.85)&&Math.abs((hi+lo)*.5-shift)<(simplified?.01:.48);
   };
-  if(!registered(u,w)||!registered(v,d))return null;
+  if(simplified){
+    if(!registered(u,alias[2],du)||!registered(v,alias[3],dv))return null;
+  }else if(!registered(u,w)||!registered(v,d))return null;
   let peak=-Infinity,eave=Infinity;
   for(let k=0;k<xs.length;k++){
     const p=xs[k],q=xs[(k+1)%xs.length],rs=[0,...cuts(p,q),1];
@@ -136,7 +141,23 @@ export function warehouseRoof(row,rings,x,z,groundHigh,stockTop,classic,asUtm){
   }
   // Stronger discrepancy checks during fitting apply to all parts that were
   // previously given the four-metre default for a single cadastral level.
-  if(!Number.isFinite(peak+eave)||peak-groundHigh>45||eave<=groundHigh+.92||Math.abs(peak-stockTop)>25)return null;
+  if(!Number.isFinite(peak+eave)||peak-groundHigh>45||eave<=groundHigh||Math.abs(peak-stockTop)>25)return null;
+  if(eave<=groundHigh+.92){
+    // On a very long sloping parcel the high terrain and the lower annex
+    // can be separated by hundreds of metres. Check their actual clearance.
+    if(!classic||typeof heightAt!=='function')return null;
+    for(let i=0;i<xs.length;i++){
+      const p=xs[i],q=xs[(i+1)%xs.length],rs=[0,...cuts(p,q),1];
+      for(let j=1;j<rs.length;j++){
+        const lo=rs[j-1],hi=rs[j],roof=wallAt(interpolate(p,q,(lo+hi)*.5));
+        const count=Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1])*(hi-lo)/.45)||1;
+        for(let l=0;l<=count;l++){
+          const xy=interpolate(p,q,lo+(hi-lo)*l/count);
+          if(!(roof(xy)-heightAt(...xy)>.92))return null;
+        }
+      }
+    }
+  }
   const profile=[cs*a+sn*c,cs*b+sn*e,null,0];
   profile.warehouse=(triangles,all,face,lid)=>{
     const seams=seamBook(decks);
@@ -163,5 +184,14 @@ export function warehouseRoof(row,rings,x,z,groundHigh,stockTop,classic,asUtm){
     drawSeams(seams,face,lid);
     return {at,wallAt,cuts,rim:false,crest:null,surface:6,deck:eave};
   };
-  return {peak,eave,profile,flat:false,warehouse:true};
+  let fittings;
+  if(equipment){
+    const scale=1/(a*e-b*c);
+    const point=(s,t)=>{
+      const X=cs*s-sn*t-du,Z=sn*s+cs*t-dv;
+      return [x+scale*(X*e-Z*b),z+scale*(Z*a-X*c)];
+    };
+    fittings=roofEquipment(equipment,point,at,knots);
+  }
+  return {peak,eave,profile,flat:false,warehouse:true,fittings};
 }

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {applyPalancia} from './ciudad-palancia.js';
 import {grove} from './planted-grove.js';
 import {leafy,marshPlant} from './wetland-plants.js';
 const deltaWalk=new Set(['121237228','1340572969','1149181246','1149181244']);
@@ -22,7 +23,7 @@ function footprintGrid(buildings,project){const cells=new Map(),size=50;for(cons
 function makeInstances(name,geometry,material,items,parent){if(!items.length){geometry.dispose();return null;}const mesh=new THREE.InstancedMesh(geometry,material,items.length),matrix=new THREE.Matrix4(),q=new THREE.Quaternion();mesh.name=name;for(let i=0;i<items.length;i++){const p=items[i];q.setFromAxisAngle(UP,p.yaw||0);matrix.compose(new THREE.Vector3(p.x,p.y,p.z),q,new THREE.Vector3(p.sx??p.s,p.sy??p.s,p.sz??p.s));mesh.setMatrixAt(i,matrix);if(p.color)mesh.setColorAt(i,new THREE.Color(p.color));}mesh.castShadow=true;mesh.receiveShadow=true;mesh.computeBoundingBox();mesh.computeBoundingSphere();parent.add(mesh);return mesh;}
 // Both the road network and the landscape use the same physical spans.
 function corridorPolygon(line,width){const left=[],right=[];for(const q of line.points){left.push({x:q.x+q.nx*width,z:q.z+q.nz*width});right.push({x:q.x-q.nx*width,z:q.z-q.nz*width});}return [...left,...right.reverse()];}
-export function createPalanciaLandscape({heightAt,project,records,data,networkBridges=false}){
+export function createPalanciaLandscape({heightAt,project,records,data,networkBridges=false,deltaFrame}){
  const record=records['rio-palancia'],survey=record.survey,group=new THREE.Group();group.name='Paisaje 29 · Río Palancia';const currentGroup=new THREE.Group();currentGroup.name='Cauce bajo y delta · estado territorial';group.add(currentGroup);
  const shape=data.terrainShape||{cx:2500,cz:250,rx:4600,rz:2300},within=p=>((p.x-shape.cx)/(shape.rx-100))**2+((p.z-shape.cz)/(shape.rz-100))**2<1;
  const rand=random(),main=stationLine(projected(survey.mainAxis,project).filter(within)),south=stationLine(projected(survey.southAxis,project).filter(within)),delta=projected(survey.deltaPolygon,project),waterPolygons=survey.waterPolygons.map(p=>projected(p.outer,project));
@@ -73,6 +74,7 @@ export function createPalanciaLandscape({heightAt,project,records,data,networkBr
       yaw:riparian()*TAU,color:['#e8ddd0','#a2998a','#c8c0b9','#d7cfbf','#858682'][i%5]});shoreCobbles++;
   }
  }
+ const deltaSurvey=applyPalancia({heightAt,project,survey,delta,inside,free,trees,reeds,shrubs,grass,deltaFrame});
  const stoneMat=new THREE.MeshStandardMaterial({color:'#d2cebd',roughness:1});
  // Instance colours now modulate leaf clusters that have their own
  // shaded interiors. Keep the two branch and crown transforms identical.
@@ -80,7 +82,7 @@ export function createPalanciaLandscape({heightAt,project,records,data,networkBr
   const plant=marshPlant(kind).children[0];
   makeInstances(name,plant.geometry,plant.material,items,vegetation);
  }
- const shade=(p,i)=>({...p,color:i%2?'#f7f5e1':'#dce6cd'});
+ const shade=(p,i)=>({...p,color:p.surveyTint??(i%2?'#f7f5e1':'#dce6cd')});
  plant('shrub',shrubs.map(shade),'Adelfas y matorral abierto');
  const taray=grove();
  taray.tree({p:{x:0,z:0},i:231,kind:'olive',base:-.18,h:3.26,r:1.518,density:19});
@@ -104,6 +106,7 @@ export function createPalanciaLandscape({heightAt,project,records,data,networkBr
    note:'El tramo de grava pasa entre el Mediterráneo y el carrizal. Hacia el Puerto, una losa de hormigón cruza el vado del brazo sur.'};
  group.updateMatrixWorld(true);const stats={mainAxisM:Math.round(main.length),southAxisM:Math.round(south.length),bridgeComplexes:5,bridgeDecks:bridgeDetails.length,trees:trees.length,shrubs:shrubs.length,reedClumps:reeds.length,grassClumps:grass.length,cobbles:cobbles.length,shoreCobbles,bridgeRocks:stones.length,waterPolygons:waterPolygons.length,interpretation:'Individual plants, sediment and bridge sections are not measured inventories.'};
  let triangles=0,meshes=0;group.traverse(o=>{if(o.isMesh){meshes++;triangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3*(o.isInstancedMesh?o.count:1);}});Object.assign(stats,{meshes,triangles});
+ if(deltaSurvey)stats.deltaSurvey=deltaSurvey;
  const site={id:record.id,group,currentGroup,point,views:{offset:[1900,2350,2450],closeOffset:[380,300,430]},focuses,patches:[],exclusions:[],vegetationExclusions:[corridorPolygon(main,65),corridorPolygon(south,50),delta],excludedRoadIds:crossingIds,waterPolygons:survey.waterPolygons,vegetation,stats,bridgeDetails,bridgeHeightAt:structures.heightAt};
  return{group,sites:{[record.id]:site}};
 }

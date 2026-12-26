@@ -28,3 +28,13 @@ Los ensayos de geometría no miden el rendimiento del navegador. La revisión de
 `node research/entornos/comprobar-soportales.mjs` prueba el apoyo de las quince plataformas, el encuentro de los números 15 y 16 y las cuatro parejas de segmentos que cambian de punto intermedio. `node research/entornos/comprobar-placa.mjs` compara la máscara y las colisiones al activar el umbral en relieve, valida las transformaciones y consumo de los mapas de la piedra y reconstruye el mensaje del trabajador en Node. La [ficha de la visita](../../docs/sagunto-miniatura/entornos/02-placa-major.md) identifica la evidencia y las aproximaciones.
 
 `python -B research/entornos/cintas-02.py` consulta dos WMS oficiales y calcula los perfiles de las hiladas que se ven con iluminación y ocupación diferentes. Requiere NumPy, Pillow y SciPy. Solo se imprimen valores agregados.
+
+## Judería y seguimiento en teléfono
+
+`node research/entornos/comprobar-03.mjs` prueba la unión de las esquinas de Sang Vella, Segovia y Antigons, la posición de las rejillas, las colisiones, el control clásico y el mensaje del trabajador. `python -B research/entornos/juderia.py --actual` coteja la planta contra las seis visitas próximas. Las opciones de reproducción y el origen de las coordenadas se detallan en la [ficha de la visita](../../docs/sagunto-miniatura/entornos/03-juderia.md).
+
+`node research/entornos/telefono.mjs juderia calvario` inicia por separado cada visita en calidad móvil 0 y comprueba sus paradas, el residente y la liberación de geometrías. Admite otros identificadores del Atlas como argumentos.
+
+## Calvari
+
+`node research/entornos/comprobar-04.mjs` recorre las ocho terrazas, contrasta los apoyos y las pisadas de la ermita en el Atlas, el simulador y el trabajador, y verifica el regreso desde la geometría de Blender a la nativa cuando se dispone del paquete local. La [ficha de fuentes y verificación](../../docs/sagunto-miniatura/entornos/04-calvari.md) describe la reconstrucción sin red de la rasante con `calvari.py`, sus datos agregados y el control móvil.

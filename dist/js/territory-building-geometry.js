@@ -148,7 +148,7 @@ export function buildBuildingBatch(buildings,profiles,heightAt,{overview=false,f
       sector21ARoof({id:b.id,mode:'street',height,rings,usage:b.usage,levels:b.levels,fabric,profile:fabric?.[3],x,z,
         floor,groundHigh:ground.at(-1),stockTop:stockRoof,roofColor:b.roofColor,styleFamily:style.family}):null;
     const ciudad=!sector21Roof&&!measuredSection&&!plane&&localRoof===null&&!palmera&&!terrace&&!localFacade&&documentedRoof===undefined&&!fabric?.[3]?
-      ciudadRoof(b.id,rings,x,z,ground.at(-1),stockRoof,atlas):null;
+      ciudadRoof(b.id,rings,x,z,ground.at(-1),stockRoof,atlas,heightAt):null;
     // The existing parapet rises 34 cm above the surface observed by LiDAR.
     const ciudadRim=ciudad?.flat&&!style.plain&&style.family!==3&&height>=4.6;
     const roof=segorbe75?.top??pablo47?.top??plane?.peak??localRoof??palmera?.peak??terrace?.peak??sector21Roof?.peak??(ciudad?ciudad.peak+(ciudadRim?.34:0):stockRoof);
@@ -333,6 +333,7 @@ export function buildBuildingBatch(buildings,profiles,heightAt,{overview=false,f
     }
     const farmRoof=hip&&hippedFarm(outer,roof,ground.at(-1),face);
     const cover=farmRoof||roofFabric({rings,profile:observedProfile,roof,height,groundHigh:ground.at(-1),rect:pitched,style,lid,x,z,face:capFace,terrace,allowRim:localRoof===null&&!style.plain&&!octubrePlane,absolutePlane:plane?.at,section:measuredSection});
+    if(!overview)ciudad?.fittings?.(face,lid,fine);
     if(catorceRoof)roofFabric({rings,profile:null,roof:catorceRoof.peak,height,groundHigh:ground.at(-1),style,lid,x,z,face,absolutePlane:catorceRoof.at});
     // Preserve the neutral stock roof surface instead of inferring tiles from hue.
     if(llombartRoof)roofFabric({rings,profile:null,roof:llombartRoof.peak,height,groundHigh:ground.at(-1),style,lid,x,z,face:(p,y,_surface,c,family)=>face(p,y,4,c,family),absolutePlane:llombartRoof.at});

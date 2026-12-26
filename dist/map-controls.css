@@ -137,3 +137,65 @@
 @media (max-width:385px) and (orientation:portrait){
  .territorial .sim-bottom{bottom:calc(60px + env(safe-area-inset-bottom))}
 }
+
+/* Interior inspection stays in the visit's single canvas. */
+.visit-room-entry,#sim-visit-actions .visit-room-entry{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ border:1px solid var(--atlas-accent,var(--accent,#e4c587));border-radius:6px;padding:8px 13px;
+ min-height:44px;font-size:14px;line-height:1.25;font-weight:600;cursor:pointer;text-decoration:none;
+ color:var(--atlas-accent,var(--accent,#e4c587));background:transparent;
+}
+[role=tabpanel]>.visit-room-entry{width:100%;margin:2px 0 12px}
+.visit-room-entry[aria-busy=true]{cursor:progress;opacity:.7}
+.visit-room-entry:is(:hover,:focus-visible),#sim-visit-actions .visit-room-entry:is(:hover,:focus-visible){
+ background:var(--atlas-accent,var(--accent,#e4c587));color:#132d31;
+}
+.visit-room-entry svg,#visit-room svg{
+ width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;
+ stroke-linejoin:round;stroke-linecap:round;
+}
+body.in-visit-room>:not(#visit-room,#world,#sim-world){visibility:hidden!important}
+body.in-visit-room :is(#world,#sim-world)>:not(canvas){visibility:hidden!important}
+#visit-room[open]{
+ position:fixed;inset:0;transform:none;width:100%;max-width:none;height:100%;max-height:none;
+ box-sizing:border-box;margin:0;padding:0;overflow:hidden;box-shadow:none;border:0;border-radius:0;
+ background:transparent;color:#fffaf0;touch-action:none;user-select:none;cursor:grab;
+ font-family:inherit;line-height:1.4;
+ --room-x:max(16px,env(safe-area-inset-left));--room-y:max(18px,env(safe-area-inset-bottom));
+}
+#visit-room::backdrop{background:transparent;backdrop-filter:none}
+#visit-room:active{cursor:grabbing}
+#visit-room header{
+ display:flex;gap:20px;align-items:center;
+ padding:max(17px,env(safe-area-inset-top)) var(--room-x) 44px;
+ background:linear-gradient(to bottom,#0e252be8,transparent);
+}
+#visit-room h2,#visit-room p{margin:0;color:inherit;text-shadow:0 1px 5px #081c22;font-weight:400}
+#visit-room h2{font-size:clamp(20px,3vw,30px);line-height:1.15}
+#visit-room p{font-size:13px}
+#visit-room :is(header button,.room-step,.room-lens){
+ display:flex;align-items:center;gap:4px;box-shadow:0 4px 15px #17202129;
+ border:1px solid #e6debf60;border-radius:9px;padding:3px;background:#102e33ed;
+}
+#visit-room button{
+ display:flex;flex:none;align-items:center;justify-content:center;min-width:44px;min-height:44px;
+ font-size:14px;color:inherit;padding:5px;border:0;border-radius:6px;cursor:pointer;background:transparent;
+}
+#visit-room header button{gap:7px;padding-inline:12px 17px}
+#visit-room button:is(:hover,:active){background:#e8c986;color:#0f302f}
+#visit-room button:focus-visible{outline:2px solid #f4d493;outline-offset:3px}
+#visit-room .room-step,#visit-room .room-lens,#visit-room .room-help{position:absolute;bottom:var(--room-y)}
+#visit-room .room-step{left:var(--room-x);flex-direction:column}
+#visit-room .room-lens{right:max(16px,env(safe-area-inset-right))}
+#visit-room .room-help{left:50%;transform:translateX(-50%);padding:10px 15px;border-radius:8px;
+ background:#102e33c9;text-align:center;pointer-events:none}
+@media (max-width:820px),(pointer:coarse){
+ #visit-room .room-help{display:none}
+}
+@media (max-width:620px),(max-height:420px){
+ #visit-room header{gap:13px;padding-bottom:24px}
+ #visit-room header button span{display:none}
+ #visit-room header button{padding:5px}
+ #visit-room p{font-size:12px}
+ #visit-room h2{font-size:20px}
+}

@@ -223,7 +223,7 @@ console.table(progress);
 console.log(Object.fromEntries(Object.entries(list).map(([k,v])=>[k,v.length])));
 for(const [tag,w] of Object.entries(progress)){
   if(!w.checked)continue;
-  const crisp=tag==='near'||tag==='fine';
+  const crisp=industrial||tag==='near'||tag==='fine';
   assert.ok(w.matched>=(crisp?1:.99)*w.checked,tag+' · pérdida de registro');
   assert.ok(w.triangles>=w.matched,tag+' · faltan triángulos');
   assert.ok(w.maxPlaneErrM<.009,tag+' · cota de vértice');
@@ -231,4 +231,4 @@ for(const [tag,w] of Object.entries(progress)){
   assert.equal(w.maxGapM,0,tag+' · separación bajo fachada');
   assert.ok(w.lowestEaveM>.5,tag+' · alero bajo el terreno');
 }
-assert.ok(progress.near.checked>=(industrial?76:6280),'Regresión de cobertura medida');
+assert.ok(progress.near.checked>=(industrial?122:6567),'Regresión de cobertura medida');

@@ -1,6 +1,7 @@
 import {makeDosMayoNetworkCut} from './castle-dos-mayo-recorrido.js';
 import {isSantJordiRimPath,santJordiRimPathMasks,santJordiNearMasks,clipSantJordiRimPath} from './castle-sant-jordi-brocles.js';
 import {castellPavingAxes,isCastellPavingRoad,coversCastellPavingCell,castellPavingUV} from './theatre-castell-paving.js';
+import {deltaTrack} from './ciudad-sendas.js';
 import {marshWidth,traceMarshTrail} from './marjal-paths.js';
 import {palePalanciaRamp} from './sagunto-palancia-ramp.js';
 import * as T from 'three';
@@ -416,6 +417,7 @@ export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigola
   }
   for(const road of data.roads)if(!road.tunnel){
     if(isTheatreInteriorReference(road))continue;
+    if(deltaTrack(road,heightAt,pos,idx,uv,profiles))continue;
     const trackWidth=marshWidth(road);
     if(trackWidth){
       traceMarshTrail({points:road.points,width:trackWidth,heightAt,pos,idx,uv,profiles,way:road.osm});

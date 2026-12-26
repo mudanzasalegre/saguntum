@@ -39,3 +39,34 @@ node research/blender/check-ensemble.mjs --remote
 ```
 
 Para la [entrega web](../delivery/README.md) solo se admite el subconjunto de `modelos/public` descrito por el catálogo vigente. La carpeta completa puede contener ensayos anteriores. Tras cambiar fuentes o datos del visor, regenerar el paquete y el índice de caché según la [guía del sitio](../site-pack/README.md).
+
+## Visitas con vista interior
+
+[03 · Judería y ermita de la Magdalena](../../docs/sagunto-miniatura/blender-visitas/03-juderia/README.md) y [04 · Calvari y ermita de la Soledad](../../docs/sagunto-miniatura/blender-visitas/04-calvario/README.md) conservan sus propios itinerarios. Se entra a petición del visitante. El diálogo reutiliza el lienzo actual, las geometrías y los materiales del estudio. Al regresar se recuperan parada, dirección de cámara y controles de la vista exterior. Con ahorro de datos o sin el detalle verificado permanece el itinerario original.
+
+El origen de cada escena se mantiene en EPSG:25830. Para el interior de la Soledad se conserva la escala original de Arthur y se utiliza su registro con el portón y las cuatro capillas. Se dibujan las dos ermitas con la puerta exterior cerrada. La escena de visita carece del terreno exterior, que se cruzaría con el pavimento de la nave. La cámara comprueba el piso, ocho direcciones y tres alturas de paso frente a la geometría del interior. El paso virtual no presupone accesibilidad pública.
+
+El segundo canal UV aloja la luz difusa y la oclusión. Se calculan con 64 muestras del disco de lectura de Blender y 72 direcciones de oclusión. Los mapas se sirven en WebP sin pérdida, a 1536 o 768 píxeles por lado. Las esquinas de los materiales con tinte de vértice se separan de los mismos materiales sin tinte.
+
+### Reproducción del empaquetado
+
+Generar las bases nativas de `juderia` y `calvario` como en el ejemplo anterior. Para 04, `$cal` apunta a la copia original del piloto V7 de Arthur. El comando de captura recibe el editable reabierto y el destino privado de cada control.
+
+```powershell
+$docs = 'docs/sagunto-miniatura/blender-visitas'
+$ju = "$docs/03-juderia/ju03-qa.json"
+$ca = "$docs/04-calvario/ca04-qa.json"
+$glb = "$work/modelos"
+$cal8 = "$work/04-calvario-v08.blend"
+& $bin -b --factory-startup --disable-autoexec "$work/03-juderia-v01.blend" --python-exit-code 1 -P "$tools/snapshot.py" -- "$work/ju03"
+& $bin -b --factory-startup --disable-autoexec $cal --python-exit-code 1 -P "$tools/snapshot.py" -- "$work/cal7"
+& $bin -b --factory-startup --disable-autoexec $cal8 --python-exit-code 1 -P "$tools/snapshot.py" -- "$work/ca04"
+& $bin -b --factory-startup --disable-autoexec $cal8 --python-exit-code 1 -P "$tools/maps-calvari.py" -- "$work/maps-calvari"
+python research/blender/bake-interior.py "$work/ju03/03" $ju "$work/luz-ju03"
+python research/blender/bake-interior.py "$work/ca04/Calvari" $ca "$work/luz-ca04"
+python research/blender/visit-web.py "$raw/juderia" "$work/ju03/03" $glb $ju "--light=$work/luz-ju03"
+python research/blender/calvari-web.py "$raw/calvario" "$work/cal7/Calvari" "$work/ca04/Calvari" "$work/maps-calvari" $glb $ca "$work/luz-ca04"
+python research/blender/catalogue.py $glb santa-maria plaza-mayor juderia calvario
+node research/blender/check-rooms.mjs "$glb/public"
+node research/blender/check-rooms.mjs --remote
+```

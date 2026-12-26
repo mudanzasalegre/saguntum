@@ -56,6 +56,11 @@ def estimate(ring,xy,y,ids):
     for axis,limit,base in recesses(ring):
         theta=round(math.atan2(axis[1],axis[0])*100000);x0=round(float(limit)*100)
         direction=np.array([math.cos(theta*.00001),math.sin(theta*.00001)])
+        # A centimetre-rounding error can put the continuous main eave on
+        # the annex side of the cut. Keep that edge on the principal deck.
+        along=ring@direction-x0*.01
+        same=along[np.abs(along)<.085]
+        if len(same):x0+=int(np.ceil(max(0,float(same.max()))*100))+3
         t=q@direction-x0*.01
         inside=(t>=.07)
         if inside.sum()<23 or inside.mean()>.26:continue

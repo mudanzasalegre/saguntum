@@ -8,6 +8,7 @@ import {heritageWorker} from './territory-heritage-loader.js';
 import {prepareCastleFinishes} from './atlas-castle-finishes.js';
 import {dressHeritageSurfaces} from './territory-heritage-surface.js';
 import {heightOnPavement} from './territory-heritage-paving.js';
+import {escucharGradasCalvari} from './entorno-calvari-pisadas.js';
 import {atlasRoadMasks,maxLocalHeritage} from './territory-heritage-roadmask.js';
 import {bindHeritageVisit} from './territory-heritage-visit.js';
 import {sectionWindow} from './territory-heritage-section.js';
@@ -99,7 +100,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   activeBarriers=[];
   for(const [id,item] of loaded){
    if(theatreEarlierMode()&&id==='theatre')continue;
-   const phase=historical===id?'historic':requestedStop?.model===id&&item.setVisitStop?requestedStop.stop:null;
+   const phase=historical===id?'historic':requestedStop?.model===id&&item.setVisitStop?requestedStop.stop:item.gradas?.corrected?'calvari-actual':null;
    const hiddenTownHall=item.townHallContext?.visible===false;
    if(!phase&&!hiddenTownHall){if(item.walkBarriers?.length)activeBarriers.push(excavation.clipBarriers(item.walkBarriers));continue;}
    const circus=id==='circo'&&status.visit?.mode==='historical';
@@ -211,6 +212,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
    item.sectionOccluder.value=requestedStop?.model===id?0:1;
    if(item.setVisitStop&&blenderKey(id)){
     if(item.blender===undefined&&(nearNative.has(id)||requestedStop?.model===id)){
+     if(id==='calvario')item.gradas=escucharGradasCalvari(item,()=>{activeBarriers=null;});
      item.blender=blenderVisit(item.group,id,()=>{
       if(renderer?.shadowMap)renderer.shadowMap.needsUpdate=true;
       onChange();
@@ -315,7 +317,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   const item=loaded.get(id);
   if(!item)return;
   if(requestedStop?.model===id)status.visit=null;
-  loaded.delete(id);item.blender?.dispose();item.disposeVisit?.();releaseModel(item.group);
+  loaded.delete(id);item.blender?.dispose();item.gradas?.dispose();item.disposeVisit?.();releaseModel(item.group);
   if(low.has(id))low.get(id).visible=true;
  }
  function clearTheatreEarlier(signal=true){
@@ -370,6 +372,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   notify();
  }
  return {places,group:root,get stats(){return status;},setTheatreEarlier,setTheatreSectionD,
+  room(place){return place?loaded.get(modelId(place))?.blender?.room(place):null;},
   draw(run){
    if(!root.visible)return run();
    try{
@@ -459,7 +462,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
    if(status.visit?.place==='circo'&&status.visit.mode==='historical'&&excavation.contains(x,z))return historicalDeckAt(x,z);
    let height=null;
    if(root.visible)for(const [id,item] of loaded)if(id!==historical&&(!theatreEarlierMode()||id!=='theatre')){
-    const h=heightOnPavement(item.publicDeck,x,z);if(h!==null&&(height===null||h>height))height=h;
+    const h=item.gradas?.at(x,z)??heightOnPavement(item.publicDeck,x,z);if(h!==null&&(height===null||h>height))height=h;
    }
    return height;
   },

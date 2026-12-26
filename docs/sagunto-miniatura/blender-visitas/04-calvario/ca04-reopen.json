@@ -1,0 +1,1941 @@
+{
+  "version": 8,
+  "source": "Saguntum-Calvari-piloto-Blender.blend",
+  "sourceSHA256": "d9e0739df8528742c2c4e160eb2dfeda72ddf1bc44bd43420d7e86c0f4d0c007",
+  "file": "04-calvario-v08.blend",
+  "sha256": "7fd48c021c0bd28cc015422b3a28b4bce7f3c617d8971bfcb6477fa2f31b3a3b",
+  "engine": "4.3.2",
+  "nativeVisit": "calvario",
+  "origin": [
+    733236.06640625,
+    4395556.874328613,
+    86.32171630859375
+  ],
+  "preservedProvenance": 502,
+  "preservedMeshes": 416,
+  "replaced": 86,
+  "added": 118,
+  "groups": {
+    "exterior": {
+      "3": [
+        "04 · Arco del Calvari · Molduras de cal y ménsulas",
+        "04 · Casalicio 03 · Albardilla y cornisa",
+        "04 · Casalicio 04 · Albardilla y cornisa",
+        "04 · Casalicio 05 · Albardilla y cornisa",
+        "04 · Casalicio 06 · Albardilla y cornisa",
+        "04 · Casalicio 07 · Albardilla y cornisa",
+        "04 · Casalicio 08 · Albardilla y cornisa",
+        "04 · Casalicio 09 · Albardilla y cornisa",
+        "04 · Casalicio 10 · Albardilla y cornisa",
+        "04 · Casalicio 11 · Albardilla y cornisa",
+        "04 · Casalicio 12 · Albardilla y cornisa",
+        "04 · Casalicio 13 · Albardilla y cornisa",
+        "04 · Cobijas del contrafuerte posterior este",
+        "04 · Cobijas del contrafuerte posterior oeste",
+        "04 · Contrafuerte del presbiterio este",
+        "04 · Contrafuerte del presbiterio oeste",
+        "04 · Dobles hiladas bajo alero y remate sobre la cal",
+        "04 · Tejaroz posterior este",
+        "04 · Tejaroz posterior oeste",
+        "04 · Trasdós y encuentro del hastial con la cubierta",
+        "Caballete y limatesas de teja curva",
+        "Calvario · campana · bronze",
+        "Calvario · campana · metal",
+        "Calvario · campana · wood",
+        "Calvario · casalicio-iii · limeRecess",
+        "Calvario · casalicio-iii · limeTrim",
+        "Calvario · casalicios · metal.001",
+        "Calvario · casalicios · metal.002",
+        "Calvario · casalicios · metal.003",
+        "Calvario · casalicios · metal.004",
+        "Calvario · casalicios · metal.005",
+        "Calvario · casalicios · metal.006",
+        "Calvario · casalicios · metal.007",
+        "Calvario · casalicios · metal.009",
+        "Calvario · casalicios · metal.010",
+        "Calvario · casalicios · plaster",
+        "Calvario · casalicios · plaster.002",
+        "Calvario · casalicios · plaster.003",
+        "Calvario · casalicios · plaster.007",
+        "Calvario · casalicios · plaster.008",
+        "Calvario · ermita · door",
+        "Calvario · ermita · metal",
+        "Calvario · ermita · plaster",
+        "Calvario · ermita · shadow",
+        "Calvario · ermita · stone",
+        "Calvario · ermita · whiteStone",
+        "Calvario · ermita-laterales · flankPocket",
+        "Calvario · ermita-laterales · limeRecess",
+        "Calvario · ermita-laterales · soledadFlank",
+        "Calvario · fachada · joint",
+        "Calvario · fachada · ochre",
+        "Calvario · fachada · whiteStone",
+        "Calvario · hornacinas · blue",
+        "Calvario · hornacinas · cream",
+        "Calvario · hornacinas · joint",
+        "Calvario · hornacinas · plaster",
+        "Calvario · hornacinas · sepia",
+        "Cantos cerrados de cubierta",
+        "Contrafuerte bajo teja",
+        "Contrafuerte bajo teja.001",
+        "Contrafuerte bajo teja.002",
+        "Contrafuerte bajo teja.003",
+        "Cubierta de contrafuerte",
+        "Cubierta de contrafuerte.001",
+        "Cubierta de contrafuerte.002",
+        "Cubierta de contrafuerte.003",
+        "Interior en sombra · no transitable",
+        "Interior en sombra · no transitable.001",
+        "Interior en sombra · no transitable.002",
+        "Interior en sombra · no transitable.003",
+        "Jambas y dintel de ventana",
+        "Jambas y dintel de ventana.001",
+        "Jambas y dintel de ventana.002",
+        "Jambas y dintel de ventana.003",
+        "Marco de madera aproximado",
+        "Marco de madera aproximado.001",
+        "Marco de madera aproximado.002",
+        "Marco de madera aproximado.003",
+        "Marco de madera aproximado.004",
+        "Marco de madera aproximado.005",
+        "Marco de madera aproximado.006",
+        "Marco de madera aproximado.007",
+        "Marco de madera aproximado.008",
+        "Marco de madera aproximado.009",
+        "Marco de madera aproximado.010",
+        "Marco de madera aproximado.011",
+        "Marco de madera aproximado.012",
+        "Marco de madera aproximado.013",
+        "Marco de madera aproximado.014",
+        "Marco de madera aproximado.015",
+        "Marco de madera aproximado.016",
+        "Marco de madera aproximado.017",
+        "Marco de madera aproximado.018",
+        "Marco de madera aproximado.019",
+        "Nave y ábside · cal y encuentros de cubierta",
+        "Teja curva en contrafuerte",
+        "Teja curva en contrafuerte.001",
+        "Teja curva en contrafuerte.002",
+        "Teja curva en contrafuerte.003",
+        "Tejas curvas · cinco faldones, sin salientes",
+        "ala-derecha · soporte de teja",
+        "ala-izquierda · soporte de teja",
+        "cadera-trasera · soporte de teja",
+        "nave-derecha · soporte de teja",
+        "nave-izquierda · soporte de teja"
+      ]
+    },
+    "interior": {
+      "3": [
+        "04 · Soledad · Altar, retablo y cruz de madera",
+        "04 · Soledad · Bóveda de la cabecera",
+        "04 · Soledad · Carpintería interior del claristorio",
+        "04 · Soledad · Cañón y cuatro derrames altos",
+        "04 · Soledad · Cierre opaco de entrada",
+        "04 · Soledad · Fajones, capiteles y cornisa curva",
+        "04 · Soledad · Huecos ciegos del presbiterio",
+        "04 · Soledad · Lámparas suspendidas de las capillas posterio",
+        "04 · Soledad · Nave y cuatro capillas",
+        "04 · Soledad · Pavimento alto, testero y escalón",
+        "04 · Soledad · Pavimento de la nave y las capillas",
+        "04 · Soledad · Seis candeleros y vasos votivos"
+      ]
+    },
+    "referencia": {
+      "3": [
+        "Relieve híbrido CNIG 50cm"
+      ]
+    }
+  },
+  "lighting": {
+    "Calvari · Exterior georreferenciado": {
+      "engine": "CYCLES",
+      "view": "AgX",
+      "world": "Cielo",
+      "exposure": 0.0,
+      "lights": {
+        "Sol": {
+          "kind": "SUN",
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.5585053563117981,
+            -0.6632251143455505,
+            -0.5410520434379578
+          ],
+          "energy": 2.200000047683716,
+          "color": [
+            1.0,
+            0.8999999761581421,
+            0.7699999809265137
+          ],
+          "hidden": false
+        }
+      }
+    },
+    "Siete Dolores · Activos sin georreferenciar": {
+      "engine": "CYCLES",
+      "view": "AgX",
+      "world": "Cielo.001",
+      "exposure": 0.0,
+      "lights": {
+        "Sol.001": {
+          "kind": "SUN",
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.550000011920929,
+            -0.4000000059604645,
+            -0.30000001192092896
+          ],
+          "energy": 2.0999999046325684,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hidden": false
+        }
+      }
+    },
+    "Soledad · Interior documentado 2022": {
+      "engine": "CYCLES",
+      "view": "AgX",
+      "world": "Ambiente",
+      "exposure": 0.0,
+      "lights": {
+        "Entrada luz natural": {
+          "kind": "AREA",
+          "location": [
+            0.0,
+            -0.550000011920929,
+            3.0
+          ],
+          "rotation": [
+            1.2571756839752197,
+            -0.0,
+            0.0
+          ],
+          "energy": 320.0,
+          "color": [
+            0.8600000143051147,
+            0.9100000262260437,
+            1.0
+          ],
+          "hidden": false
+        },
+        "Luz tenue zona altar": {
+          "kind": "AREA",
+          "location": [
+            0.0,
+            5.900000095367432,
+            4.599999904632568
+          ],
+          "rotation": [
+            0.5954099297523499,
+            -0.0,
+            0.0
+          ],
+          "energy": 140.0,
+          "color": [
+            1.0,
+            0.8399999737739563,
+            0.6499999761581421
+          ],
+          "hidden": false
+        }
+      }
+    }
+  },
+  "packedImages": {
+    "ca04-terrazo.png": "8968460ec0d07eadfcce7fc4743bf11b96db40e2a0900ad9ca245700dae34ef8",
+    "calvari-lime-normal.png": "075339510c7d45ab4ae74b31e9abcb102d486ea13a08bcd7d8dde0c465287322",
+    "native-0.png": "b9a2a1fa5be56b9c04bb4a715129ac2237409debd8dde57faa962ea675a8062c",
+    "native-1.png": "3437f8a633b59fd6a4aa0089eaa6b74292e62b81b7e607de765016ca33c72607",
+    "native-10.png": "e233d8a2f47763bec86e95091fa515333ed4f18a9e2f4c4331e6911877d9298b",
+    "native-11.png": "4bc18c9cf1d601c5acfe11687e639e8e547de3d1aed41a56415e64162e195dab",
+    "native-14.png": "475b047a8b1b0c98607a198cbb3c888b183a6b8210f8952139a2775293c28cb2",
+    "native-15.png": "27b27f691efafc075a270c16b264e0497430dbd5ba0aafc9931167c06a08d2fd",
+    "native-16.png": "ac8c1894efc99e7c6e2384457efd58990a78f62687b75eb1371952bf279e24e6",
+    "native-17.png": "65e23e86a6d8b88bc4dbd88961870c9ed4dd92fde291cd34d7bbdcfc9bddcf32",
+    "native-2.png": "7c926047bb99602ec1243fc72fe0a8c7c4b4cc34e0b1c7f64c6a49dd03e80e85",
+    "native-3.png": "1abd4b3de62ae8e1d6df8324d0dadd2264ba744298fea59a56fdef249a691ff8",
+    "native-4.png": "afbb5ccc51e6f63473ab800fec8e8ac503e58966b7d32976bd77b72bc0dd8ad9",
+    "native-5.png": "53912e75785f8ce336dfa7952c86fab2db33f049b741a114765e60e30a5a6fa2",
+    "native-6.png": "ffe32f862fced4956d0974c5d934d5b3753dce23026686aea73ca1907de26856",
+    "native-7.png": "094d0ddb153cc6768451a325fbb1a195235b55b9ad96222e7ca980dbba690121",
+    "native-8.png": "6e8c0a746ef39a1d0739caff0347e4dacc2ec63e58ccea77df87137b5ea77df2",
+    "native-9.png": "a314a45a2b235879238e9a04d9d49dcfcb6edbdb519d6f39e7d1cb26215df946",
+    "terrain-pnoa-context.png": "08bc59754b7eede67037def49c61abe08954075bfa204dafb3d5b835f016fcd6"
+  },
+  "materialNodes": {
+    "04 · Hierro oscuro · altar": {
+      "pbr": true,
+      "images": []
+    },
+    "04 · Latón envejecido · lámparas": {
+      "pbr": true,
+      "images": []
+    },
+    "04 · Luz de los cuatro huecos altos": {
+      "pbr": true,
+      "images": []
+    },
+    "04 · Rejas de los casalicios": {
+      "pbr": true,
+      "images": []
+    },
+    "04 · Terrazo gris · Árido generado": {
+      "pbr": true,
+      "images": [
+        "ca04-terrazo.png"
+      ]
+    },
+    "04 · Vidrio rojo votivo": {
+      "pbr": true,
+      "images": []
+    },
+    "Altar y plataforma marfil": {
+      "pbr": true,
+      "images": []
+    },
+    "Azul grisáceo documentado en retablo": {
+      "pbr": true,
+      "images": []
+    },
+    "Base terracota mate": {
+      "pbr": true,
+      "images": []
+    },
+    "Bóveda cal cálida": {
+      "pbr": true,
+      "images": []
+    },
+    "Cal beige grisácea · referencia interior 2022": {
+      "pbr": true,
+      "images": []
+    },
+    "Cal · mapa nativo portable PBR": {
+      "pbr": true,
+      "images": [
+        "native-0.png",
+        "calvari-lime-normal.png"
+      ]
+    },
+    "Calvari material 0": {
+      "pbr": true,
+      "images": [
+        "native-0.png",
+        "native-0.png"
+      ]
+    },
+    "Calvari material 1": {
+      "pbr": true,
+      "images": []
+    },
+    "Calvari material 10": {
+      "pbr": true,
+      "images": []
+    },
+    "Calvari material 102": {
+      "pbr": true,
+      "images": []
+    },
+    "Calvari material 11": {
+      "pbr": true,
+      "images": []
+    },
+    "Calvari material 111": {
+      "pbr": true,
+      "images": []
+    },
+    "Calvari material 12": {
+      "pbr": true,
+      "images": []
+    },
+    "Calvari material 120": {
+      "pbr": true,
+      "images": []
+    },
+    "Calvari material 129": {
+      "pbr": true,
+      "images": []
+    },
+    "Calvari material 13": {
+      "pbr": true,
+      "images": [
+        "native-1.png",
+        "native-1.png"
+      ]
+    },
+    "Calvari material 132": {
+      "pbr": true,
+      "images": [
+        "native-1.png",
+        "native-1.png"
+      ]
+    },
+    "Calvari material 138": {
+      "pbr": true,
+      "images": []
+    },
+    "Calvari material 14": {
+      "pbr": true,
+      "images": []
+    },
+    "Calvari material 15": {
+      "pbr": true,
+      "images": []
+    },
+    "Calvari material 151": {
+      "pbr": true,
+      "images": [
+        "native-1.png",
+        "native-1.png"
+      ]
+    },
+    "Calvari material 157": {
+      "pbr": true,
+      "images": []
+    },
+    "Calvari material 16": {
+      "pbr": true,
+      "images": []
+    },
+    "Calvari material 166": {
+      "pbr": true,
+      "images": []
+    },
+    "Calvari material 2": {
+      "pbr": true,
+      "images": []
+    },
+    "Calvari material 23": {
+      "pbr": true,
+      "images": [
+        "native-4.png",
+        "native-4.png"
+      ]
+    },
+    "Calvari material 28": {
+      "pbr": true,
+      "images": [
+        "native-1.png",
+        "native-1.png"
+      ]
+    },
+    "Calvari material 3": {
+      "pbr": true,
+      "images": [
+        "native-1.png",
+        "native-1.png"
+      ]
+    },
+    "Calvari material 30": {
+      "pbr": true,
+      "images": [
+        "native-4.png",
+        "native-4.png"
+      ]
+    },
+    "Calvari material 31": {
+      "pbr": true,
+      "images": []
+    },
+    "Calvari material 32": {
+      "pbr": true,
+      "images": [
+        "native-6.png",
+        "native-6.png"
+      ]
+    },
+    "Calvari material 33": {
+      "pbr": true,
+      "images": []
+    },
+    "Calvari material 4": {
+      "pbr": true,
+      "images": [
+        "native-2.png",
+        "native-1.png"
+      ]
+    },
+    "Calvari material 6": {
+      "pbr": true,
+      "images": []
+    },
+    "Calvari material 65": {
+      "pbr": true,
+      "images": [
+        "native-1.png",
+        "native-1.png"
+      ]
+    },
+    "Calvari material 68": {
+      "pbr": true,
+      "images": []
+    },
+    "Calvari material 69": {
+      "pbr": true,
+      "images": []
+    },
+    "Calvari material 7": {
+      "pbr": true,
+      "images": [
+        "native-4.png",
+        "native-4.png"
+      ]
+    },
+    "Calvari material 84": {
+      "pbr": true,
+      "images": []
+    },
+    "Calvari material 87": {
+      "pbr": true,
+      "images": [
+        "native-1.png",
+        "native-1.png"
+      ]
+    },
+    "Calvari material 9": {
+      "pbr": true,
+      "images": [
+        "native-1.png",
+        "native-1.png"
+      ]
+    },
+    "Calvari material 93": {
+      "pbr": true,
+      "images": []
+    },
+    "Calvari material 96": {
+      "pbr": true,
+      "images": [
+        "native-1.png",
+        "native-1.png"
+      ]
+    },
+    "Cornisas y capiteles crema": {
+      "pbr": true,
+      "images": []
+    },
+    "Cruz de madera · forma aproximada": {
+      "pbr": true,
+      "images": []
+    },
+    "Huecos de ventana, sin acceso": {
+      "pbr": true,
+      "images": []
+    },
+    "Huecos oscuros sin vista al exterior": {
+      "pbr": true,
+      "images": []
+    },
+    "PNOA IGN · ortofoto 0.25m de contexto (no textura de fachadas)": {
+      "pbr": true,
+      "images": [
+        "terrain-pnoa-context.png"
+      ]
+    },
+    "Revestimiento madera oscura": {
+      "pbr": true,
+      "images": []
+    },
+    "Teja cocida · 0": {
+      "pbr": true,
+      "images": []
+    },
+    "Teja cocida · 1": {
+      "pbr": true,
+      "images": []
+    },
+    "Teja cocida · 2": {
+      "pbr": true,
+      "images": []
+    },
+    "Teja cocida · 3": {
+      "pbr": true,
+      "images": []
+    },
+    "Teja cocida · 4": {
+      "pbr": true,
+      "images": []
+    },
+    "Teja cocida · 5": {
+      "pbr": true,
+      "images": []
+    },
+    "Tierra neutra · material de estudio": {
+      "pbr": true,
+      "images": []
+    }
+  },
+  "rays": {
+    "nave_abside": {
+      "samples": 258,
+      "paired": 258,
+      "lost": 0,
+      "gained": 0,
+      "changed": 258,
+      "before": {
+        "n": 258,
+        "rms": 2.367208950933829,
+        "median": 0.033783935546871646,
+        "p95abs": 6.460529113769535,
+        "maxabs": 7.499673706054693
+      },
+      "after": {
+        "n": 258,
+        "rms": 0.036950613388054554,
+        "median": -0.004708190917973809,
+        "p95abs": 0.07590878295898802,
+        "maxabs": 0.15118554687499852
+      },
+      "holdout": {
+        "samples": 56,
+        "paired": 56,
+        "lost": 0,
+        "gained": 0,
+        "changed": 56,
+        "before": {
+          "n": 56,
+          "rms": 2.575876262938986,
+          "median": 0.027053588867190115,
+          "p95abs": 6.426836791992191,
+          "maxabs": 6.854141479492185
+        },
+        "after": {
+          "n": 56,
+          "rms": 0.03490026356309577,
+          "median": 5.834960937534106e-05,
+          "p95abs": 0.06634179687500108,
+          "maxabs": 0.10528710937499852
+        }
+      }
+    },
+    "cabecera": {
+      "samples": 85,
+      "paired": 85,
+      "lost": 0,
+      "gained": 0,
+      "changed": 85,
+      "before": {
+        "n": 85,
+        "rms": 3.963207422211328,
+        "median": -0.06529260253905989,
+        "p95abs": 6.836189453124999,
+        "maxabs": 7.284248291015629
+      },
+      "after": {
+        "n": 85,
+        "rms": 0.03710975742380428,
+        "median": -0.010025268554684885,
+        "p95abs": 0.07302490234374658,
+        "maxabs": 0.10528710937499852
+      }
+    },
+    "frente_altas": {
+      "samples": 17,
+      "paired": 17,
+      "lost": 0,
+      "gained": 0,
+      "changed": 17,
+      "before": {
+        "n": 17,
+        "rms": 0.28132129657566074,
+        "median": -0.18146752929688148,
+        "p95abs": 0.5164571533203115,
+        "maxabs": 0.6452071533203139
+      },
+      "after": {
+        "n": 17,
+        "rms": 0.06793360595376659,
+        "median": -0.0009291992187456799,
+        "p95abs": 0.14042932128906496,
+        "maxabs": 0.17021887207030773
+      }
+    },
+    "fachada_y_cubiertas": {
+      "samples": 391,
+      "paired": 391,
+      "lost": 0,
+      "gained": 0,
+      "changed": 390,
+      "before": {
+        "n": 391,
+        "rms": 2.423600846395523,
+        "median": 0.014395507812494657,
+        "p95abs": 6.212262207031252,
+        "maxabs": 7.499673706054693
+      },
+      "after": {
+        "n": 391,
+        "rms": 0.03913413306779458,
+        "median": -0.008167968750001364,
+        "p95abs": 0.07680480957031222,
+        "maxabs": 0.17021887207030773
+      }
+    },
+    "conjunto_inclusivo": {
+      "samples": 401,
+      "paired": 401,
+      "lost": 0,
+      "gained": 0,
+      "changed": 390,
+      "before": {
+        "n": 401,
+        "rms": 2.397302435304303,
+        "median": 0.016686157226558862,
+        "p95abs": 6.21152001953125,
+        "maxabs": 7.499673706054693
+      },
+      "after": {
+        "n": 401,
+        "rms": 0.14557135537631793,
+        "median": -0.007579589843757617,
+        "p95abs": 0.08624353027343545,
+        "maxabs": 2.0274960937500026
+      }
+    },
+    "ala_trasera": {
+      "samples": 21,
+      "paired": 21,
+      "lost": 0,
+      "gained": 0,
+      "changed": 21,
+      "before": {
+        "n": 21,
+        "rms": 3.1869307524218207,
+        "median": -3.1335134277343712,
+        "p95abs": 3.8318917236328076,
+        "maxabs": 3.8528237304687565
+      },
+      "after": {
+        "n": 21,
+        "rms": 0.02438562202923403,
+        "median": -0.002835327148446254,
+        "p95abs": 0.04218652343750762,
+        "maxabs": 0.05082482910155761
+      }
+    },
+    "contrafuertes_principales": {
+      "samples": 12,
+      "paired": 12,
+      "lost": 0,
+      "gained": 0,
+      "changed": 12,
+      "before": {
+        "n": 12,
+        "rms": 2.771812600361942,
+        "median": -1.0292745361328173,
+        "p95abs": 6.5207639770507875,
+        "maxabs": 6.595010620117193
+      },
+      "after": {
+        "n": 12,
+        "rms": 0.06804306870834265,
+        "median": -0.011710754394535172,
+        "p95abs": 0.1320498901367223,
+        "maxabs": 0.1529868164062549
+      }
+    },
+    "ala_oeste": {
+      "samples": 66,
+      "paired": 66,
+      "lost": 0,
+      "gained": 0,
+      "changed": 65,
+      "before": {
+        "n": 66,
+        "rms": 3.384173405548253,
+        "median": -3.100511108398436,
+        "p95abs": 5.377409912109375,
+        "maxabs": 5.587003417968745
+      },
+      "after": {
+        "n": 66,
+        "rms": 0.02801798384140654,
+        "median": -0.00904718017578432,
+        "p95abs": 0.05028649902343574,
+        "maxabs": 0.07358300781250193
+      },
+      "holdout": {
+        "samples": 15,
+        "paired": 15,
+        "lost": 0,
+        "gained": 0,
+        "changed": 15,
+        "before": {
+          "n": 15,
+          "rms": 3.168684621379358,
+          "median": -3.1335134277343712,
+          "p95abs": 4.79833819580078,
+          "maxabs": 5.273005615234382
+        },
+        "after": {
+          "n": 15,
+          "rms": 0.023004408045423717,
+          "median": -0.002835327148446254,
+          "p95abs": 0.040799316406257446,
+          "maxabs": 0.04151452636719455
+        }
+      }
+    },
+    "ala_oeste_all": {
+      "samples": 124,
+      "paired": 124,
+      "lost": 0,
+      "gained": 0,
+      "changed": 123,
+      "before": {
+        "n": 124,
+        "rms": 3.4256832744010404,
+        "median": -0.2525585327148434,
+        "p95abs": 6.657058959960943,
+        "maxabs": 7.499673706054693
+      },
+      "after": {
+        "n": 124,
+        "rms": 0.04188829213122936,
+        "median": -0.00904718017578432,
+        "p95abs": 0.07547766113281539,
+        "maxabs": 0.1529868164062549
+      }
+    },
+    "ala_este": {
+      "samples": 35,
+      "paired": 35,
+      "lost": 0,
+      "gained": 0,
+      "changed": 35,
+      "before": {
+        "n": 35,
+        "rms": 0.05438645947956192,
+        "median": 0.05361791992187648,
+        "p95abs": 0.07813439941406698,
+        "maxabs": 0.08181127929687193
+      },
+      "after": {
+        "n": 35,
+        "rms": 0.024143579472341973,
+        "median": -0.018666015625001364,
+        "p95abs": 0.045849731445318294,
+        "maxabs": 0.047340332031254206
+      },
+      "holdout": {
+        "samples": 8,
+        "paired": 8,
+        "lost": 0,
+        "gained": 0,
+        "changed": 8,
+        "before": {
+          "n": 8,
+          "rms": 0.060084188779581243,
+          "median": 0.05880041503905886,
+          "p95abs": 0.07358444213867656,
+          "maxabs": 0.07989721679687989
+        },
+        "after": {
+          "n": 8,
+          "rms": 0.03035703890743229,
+          "median": -0.017589050292968977,
+          "p95abs": 0.04663558959961378,
+          "maxabs": 0.047340332031254206
+        }
+      }
+    },
+    "ala_este_all": {
+      "samples": 42,
+      "paired": 42,
+      "lost": 0,
+      "gained": 0,
+      "changed": 42,
+      "before": {
+        "n": 42,
+        "rms": 0.3425876213178693,
+        "median": 0.04507025146484267,
+        "p95abs": 1.0477068481445384,
+        "maxabs": 1.2521206054687468
+      },
+      "after": {
+        "n": 42,
+        "rms": 0.03170611594625202,
+        "median": -0.01882257080078631,
+        "p95abs": 0.047326812744145026,
+        "maxabs": 0.1149196777343775
+      }
+    },
+    "reservados": {
+      "samples": 79,
+      "paired": 79,
+      "lost": 0,
+      "gained": 0,
+      "changed": 79,
+      "before": {
+        "n": 79,
+        "rms": 2.5710291284183695,
+        "median": 0.015306762695317389,
+        "p95abs": 6.231546264648436,
+        "maxabs": 6.854141479492185
+      },
+      "after": {
+        "n": 79,
+        "rms": 0.03251485163132185,
+        "median": -0.0013570556640587483,
+        "p95abs": 0.06498826904296919,
+        "maxabs": 0.10528710937499852
+      }
+    },
+    "v7_184": {
+      "samples": 184,
+      "paired": 184,
+      "lost": 0,
+      "gained": 0,
+      "changed": 184,
+      "before": {
+        "n": 184,
+        "rms": 0.06409399532476144,
+        "median": 0.046149963378908865,
+        "p95abs": 0.10071361083984555,
+        "maxabs": 0.23322912597656398
+      },
+      "after": {
+        "n": 184,
+        "rms": 0.0355814298011606,
+        "median": -0.007998901367187727,
+        "p95abs": 0.07543231201172414,
+        "maxabs": 0.15118554687499852
+      }
+    },
+    "v7_218": {
+      "samples": 218,
+      "paired": 218,
+      "lost": 0,
+      "gained": 0,
+      "changed": 218,
+      "before": {
+        "n": 218,
+        "rms": 0.10526607696924971,
+        "median": 0.046149963378908865,
+        "p95abs": 0.09893848876953507,
+        "maxabs": 1.2521206054687468
+      },
+      "after": {
+        "n": 218,
+        "rms": 0.03416688486061125,
+        "median": -0.009698425292974377,
+        "p95abs": 0.06913565063476525,
+        "maxabs": 0.15118554687499852
+      }
+    },
+    "altas_fuera_de_la_seleccion_v7": {
+      "samples": 74,
+      "paired": 74,
+      "lost": 0,
+      "gained": 0,
+      "changed": 74,
+      "before": {
+        "n": 74,
+        "rms": 4.418929032354322,
+        "median": -4.832387634277339,
+        "p95abs": 7.040093292236334,
+        "maxabs": 7.499673706054693
+      },
+      "after": {
+        "n": 74,
+        "rms": 0.0401532067792329,
+        "median": 0.0019388427734412517,
+        "p95abs": 0.0748447875976545,
+        "maxabs": 0.10528710937499852
+      }
+    },
+    "altas_fuera_de_planta_v7": {
+      "samples": 35,
+      "paired": 35,
+      "lost": 0,
+      "gained": 0,
+      "changed": 35,
+      "before": {
+        "n": 35,
+        "rms": 6.072619927828964,
+        "median": -6.026823364257808,
+        "p95abs": 7.032165832519538,
+        "maxabs": 7.284248291015629
+      },
+      "after": {
+        "n": 35,
+        "rms": 0.037955444176908666,
+        "median": -0.014549194335941706,
+        "p95abs": 0.07063452148437503,
+        "maxabs": 0.10528710937499852
+      }
+    },
+    "testigos_fuera_ermita": {
+      "samples": 10635,
+      "paired": 10635,
+      "lost": 0,
+      "gained": 0,
+      "changed": 0,
+      "before": {
+        "n": 10635,
+        "rms": 3.4339878356480362,
+        "median": -0.32114550781250273,
+        "p95abs": 7.752111975097656,
+        "maxabs": 12.614496337890628
+      },
+      "after": {
+        "n": 10635,
+        "rms": 3.4339878356480362,
+        "median": -0.32114550781250273,
+        "p95abs": 7.752111975097656,
+        "maxabs": 12.614496337890628
+      }
+    },
+    "multiples_este0": {
+      "samples": 5,
+      "paired": 5,
+      "lost": 0,
+      "gained": 0,
+      "changed": 5,
+      "before": {
+        "n": 5,
+        "rms": 0.741259364384978,
+        "median": -0.015028930664058748,
+        "p95abs": 1.287738037109375,
+        "maxabs": 1.3815926513671855
+      },
+      "after": {
+        "n": 5,
+        "rms": 0.4571269904601195,
+        "median": 0.014756225585941252,
+        "p95abs": 0.830292236328131,
+        "maxabs": 1.0115017089843832
+      }
+    },
+    "multiples_este1": {
+      "samples": 8,
+      "paired": 8,
+      "lost": 0,
+      "gained": 0,
+      "changed": 8,
+      "before": {
+        "n": 8,
+        "rms": 0.9301732957554892,
+        "median": -1.0063094482421917,
+        "p95abs": 1.1444388854980445,
+        "maxabs": 1.1478414306640587
+      },
+      "after": {
+        "n": 8,
+        "rms": 0.03006298110755442,
+        "median": -0.00284997558593858,
+        "p95abs": 0.048316607666010467,
+        "maxabs": 0.05069555664061909
+      }
+    },
+    "multiples_este2": {
+      "samples": 6,
+      "paired": 6,
+      "lost": 0,
+      "gained": 0,
+      "changed": 6,
+      "before": {
+        "n": 6,
+        "rms": 3.162667843778176,
+        "median": -1.175479980468758,
+        "p95abs": 5.2563283691406255,
+        "maxabs": 5.271134277343748
+      },
+      "after": {
+        "n": 6,
+        "rms": 0.039999516615332346,
+        "median": -0.02214501953125847,
+        "p95abs": 0.05655239868163875,
+        "maxabs": 0.058976074218747954
+      }
+    },
+    "multiples_oeste0": {
+      "samples": 3,
+      "paired": 3,
+      "lost": 0,
+      "gained": 0,
+      "changed": 2,
+      "before": {
+        "n": 3,
+        "rms": 3.7575785381521047,
+        "median": -0.14684533691406898,
+        "p95abs": 5.86918775634765,
+        "maxabs": 6.50500268554687
+      },
+      "after": {
+        "n": 3,
+        "rms": 3.7566437987421946,
+        "median": -0.09397363281250648,
+        "p95abs": 5.8660032470703065,
+        "maxabs": 6.50500268554687
+      }
+    },
+    "multiples_oeste1": {
+      "samples": 6,
+      "paired": 6,
+      "lost": 0,
+      "gained": 0,
+      "changed": 6,
+      "before": {
+        "n": 6,
+        "rms": 4.234148998745875,
+        "median": -3.489313598632819,
+        "p95abs": 6.002546173095709,
+        "maxabs": 6.012537475585944
+      },
+      "after": {
+        "n": 6,
+        "rms": 0.03461812674267804,
+        "median": -0.018073059082034604,
+        "p95abs": 0.0593534240722704,
+        "maxabs": 0.0655898437500042
+      }
+    },
+    "multiples_oeste2": {
+      "samples": 7,
+      "paired": 7,
+      "lost": 0,
+      "gained": 0,
+      "changed": 7,
+      "before": {
+        "n": 7,
+        "rms": 5.306396537022137,
+        "median": -5.213122802734375,
+        "p95abs": 5.770165893554684,
+        "maxabs": 5.865095458984371
+      },
+      "after": {
+        "n": 7,
+        "rms": 0.4203357010076768,
+        "median": -0.03129113769531955,
+        "p95abs": 0.7954287109374996,
+        "maxabs": 1.1083101806640627
+      }
+    },
+    "multiples_borde_alto": {
+      "samples": 28,
+      "paired": 28,
+      "lost": 0,
+      "gained": 0,
+      "changed": 23,
+      "before": {
+        "n": 28,
+        "rms": 4.8252325300625065,
+        "median": -4.966344848632815,
+        "p95abs": 6.6837049255371115,
+        "maxabs": 7.169795166015632
+      },
+      "after": {
+        "n": 28,
+        "rms": 2.964630803545676,
+        "median": -1.574179016113284,
+        "p95abs": 5.6465732727050835,
+        "maxabs": 6.956478515625008
+      }
+    }
+  },
+  "largestResiduals": {
+    "cabecera": [
+      {
+        "point": [
+          -7.106406250037253,
+          -7.554328612983227,
+          7.7642836914062485
+        ],
+        "surface": 7.65899658203125,
+        "object": "cadera-trasera · soporte de teja"
+      },
+      {
+        "point": [
+          -3.0764062500093132,
+          -6.544328613206744,
+          8.504283691406258
+        ],
+        "surface": 8.423370361328125,
+        "object": "nave-derecha · soporte de teja"
+      },
+      {
+        "point": [
+          -4.516406249953434,
+          -6.444328613579273,
+          8.844283691406247
+        ],
+        "surface": 8.765625,
+        "object": "Tejas curvas · cinco faldones, sin salientes"
+      }
+    ],
+    "frente_altas": [
+      {
+        "point": [
+          1.3835937499534339,
+          -1.1943286135792732,
+          7.554283691406255
+        ],
+        "surface": 7.7245025634765625,
+        "object": "04 · Trasdós y encuentro del hastial con la cubierta"
+      },
+      {
+        "point": [
+          -4.67640624998603,
+          1.0356713868677616,
+          7.564283691406246
+        ],
+        "surface": 7.697265625,
+        "object": "04 · Trasdós y encuentro del hastial con la cubierta"
+      },
+      {
+        "point": [
+          -4.166406249976717,
+          0.7156713865697384,
+          7.924283691406245
+        ],
+        "surface": 7.8042449951171875,
+        "object": "Tejas curvas · cinco faldones, sin salientes"
+      }
+    ],
+    "fachada_y_cubiertas": [
+      {
+        "point": [
+          1.3835937499534339,
+          -1.1943286135792732,
+          7.554283691406255
+        ],
+        "surface": 7.7245025634765625,
+        "object": "04 · Trasdós y encuentro del hastial con la cubierta"
+      },
+      {
+        "point": [
+          -5.766406249953434,
+          1.87567138671875,
+          5.924283691406245
+        ],
+        "surface": 6.0772705078125,
+        "object": "Teja curva en contrafuerte"
+      },
+      {
+        "point": [
+          -2.356406250037253,
+          -0.13432861305773258,
+          8.764283691406249
+        ],
+        "surface": 8.61309814453125,
+        "object": "nave-izquierda · soporte de teja"
+      }
+    ],
+    "conjunto_inclusivo": [
+      {
+        "point": [
+          -6.996406249934807,
+          -9.464328613132238,
+          1.2342836914062474
+        ],
+        "surface": 3.26177978515625,
+        "object": "Relieve híbrido CNIG 50cm"
+      },
+      {
+        "point": [
+          -10.03640624997206,
+          -8.514328612945974,
+          1.1642836914062542
+        ],
+        "surface": 2.9952850341796875,
+        "object": "Relieve híbrido CNIG 50cm"
+      },
+      {
+        "point": [
+          -11.45640625001397,
+          -6.064328613691032,
+          1.5742836914062508
+        ],
+        "surface": 1.98944091796875,
+        "object": "Relieve híbrido CNIG 50cm"
+      }
+    ],
+    "ala_trasera": [
+      {
+        "point": [
+          -8.056406249990687,
+          -5.644328612834215,
+          5.174283691406245
+        ],
+        "surface": 5.1234588623046875,
+        "object": "ala-izquierda · soporte de teja"
+      },
+      {
+        "point": [
+          -9.686406249995343,
+          -5.134328613057733,
+          4.754283691406258
+        ],
+        "surface": 4.71209716796875,
+        "object": "ala-izquierda · soporte de teja"
+      },
+      {
+        "point": [
+          -10.116406250046566,
+          -6.614328613504767,
+          4.754283691406258
+        ],
+        "surface": 4.7921905517578125,
+        "object": "Tejas curvas · cinco faldones, sin salientes"
+      }
+    ],
+    "contrafuertes_principales": [
+      {
+        "point": [
+          -5.766406249953434,
+          1.87567138671875,
+          5.924283691406245
+        ],
+        "surface": 6.0772705078125,
+        "object": "Teja curva en contrafuerte"
+      },
+      {
+        "point": [
+          3.3035937499953434,
+          -1.914328613318503,
+          5.7442836914062525
+        ],
+        "surface": 5.629364013671875,
+        "object": "Cubierta de contrafuerte.002"
+      },
+      {
+        "point": [
+          2.3635937499348074,
+          -1.6543286135420203,
+          6.004283691406258
+        ],
+        "surface": 6.0814361572265625,
+        "object": "Teja curva en contrafuerte.002"
+      }
+    ],
+    "reservados": [
+      {
+        "point": [
+          -7.106406250037253,
+          -7.554328612983227,
+          7.7642836914062485
+        ],
+        "surface": 7.65899658203125,
+        "object": "cadera-trasera · soporte de teja"
+      },
+      {
+        "point": [
+          -4.03640624997206,
+          -5.354328613728285,
+          8.93428369140625
+        ],
+        "surface": 9.018508911132812,
+        "object": "Caballete y limatesas de teja curva"
+      },
+      {
+        "point": [
+          -6.726406249916181,
+          -8.414328613318503,
+          7.68428369140625
+        ],
+        "surface": 7.616455078125,
+        "object": "Tejas curvas · cinco faldones, sin salientes"
+      }
+    ],
+    "v7_184": [
+      {
+        "point": [
+          -2.356406250037253,
+          -0.13432861305773258,
+          8.764283691406249
+        ],
+        "surface": 8.61309814453125,
+        "object": "nave-izquierda · soporte de teja"
+      },
+      {
+        "point": [
+          -2.3264062500093132,
+          -1.5343286134302616,
+          8.894283691406258
+        ],
+        "surface": 8.989166259765625,
+        "object": "Caballete y limatesas de teja curva"
+      },
+      {
+        "point": [
+          -5.20640625001397,
+          -0.7043286133557558,
+          7.714283691406251
+        ],
+        "surface": 7.623626708984375,
+        "object": "nave-izquierda · soporte de teja"
+      }
+    ],
+    "v7_218": [
+      {
+        "point": [
+          -2.356406250037253,
+          -0.13432861305773258,
+          8.764283691406249
+        ],
+        "surface": 8.61309814453125,
+        "object": "nave-izquierda · soporte de teja"
+      },
+      {
+        "point": [
+          -2.3264062500093132,
+          -1.5343286134302616,
+          8.894283691406258
+        ],
+        "surface": 8.989166259765625,
+        "object": "Caballete y limatesas de teja curva"
+      },
+      {
+        "point": [
+          -5.20640625001397,
+          -0.7043286133557558,
+          7.714283691406251
+        ],
+        "surface": 7.623626708984375,
+        "object": "nave-izquierda · soporte de teja"
+      }
+    ],
+    "altas_fuera_de_la_seleccion_v7": [
+      {
+        "point": [
+          -7.106406250037253,
+          -7.554328612983227,
+          7.7642836914062485
+        ],
+        "surface": 7.65899658203125,
+        "object": "cadera-trasera · soporte de teja"
+      },
+      {
+        "point": [
+          -5.216406249906868,
+          -0.2443286133930087,
+          7.624283691406248
+        ],
+        "surface": 7.5380401611328125,
+        "object": "nave-izquierda · soporte de teja"
+      },
+      {
+        "point": [
+          -6.736406249925494,
+          -7.954328613355756,
+          7.79428369140625
+        ],
+        "surface": 7.71710205078125,
+        "object": "cadera-trasera · soporte de teja"
+      }
+    ],
+    "altas_fuera_de_planta_v7": [
+      {
+        "point": [
+          -7.106406250037253,
+          -7.554328612983227,
+          7.7642836914062485
+        ],
+        "surface": 7.65899658203125,
+        "object": "cadera-trasera · soporte de teja"
+      },
+      {
+        "point": [
+          -6.736406249925494,
+          -7.954328613355756,
+          7.79428369140625
+        ],
+        "surface": 7.71710205078125,
+        "object": "cadera-trasera · soporte de teja"
+      },
+      {
+        "point": [
+          -6.726406249916181,
+          -8.414328613318503,
+          7.68428369140625
+        ],
+        "surface": 7.616455078125,
+        "object": "Tejas curvas · cinco faldones, sin salientes"
+      }
+    ],
+    "testigos_fuera_ermita": [
+      {
+        "point": [
+          51.16359374998137,
+          52.56567138712853,
+          -8.484716308593747
+        ],
+        "surface": -21.099212646484375,
+        "object": "Relieve híbrido CNIG 50cm"
+      },
+      {
+        "point": [
+          -14.026406249962747,
+          90.73567138705403,
+          -11.486716308593742
+        ],
+        "surface": -24.05780029296875,
+        "object": "Relieve híbrido CNIG 50cm"
+      },
+      {
+        "point": [
+          -15.046406249981374,
+          90.665671386756,
+          -11.487716308593747
+        ],
+        "surface": -24.057815551757812,
+        "object": "Relieve híbrido CNIG 50cm"
+      }
+    ],
+    "multiples_este0": [
+      {
+        "point": [
+          3.3135937500046566,
+          -2.37432861328125,
+          5.644283691406258
+        ],
+        "surface": 4.632781982421875,
+        "object": "ala-derecha · soporte de teja"
+      },
+      {
+        "point": [
+          1.9035937499720603,
+          -1.4843286136165261,
+          6.374283691406248
+        ],
+        "surface": 6.268829345703125,
+        "object": "Teja curva en contrafuerte.002"
+      },
+      {
+        "point": [
+          2.8435937500325963,
+          -2.3043286129832268,
+          5.68428369140625
+        ],
+        "surface": 5.7753143310546875,
+        "object": "Teja curva en contrafuerte.002"
+      }
+    ],
+    "multiples_este1": [
+      {
+        "point": [
+          1.4935937500558794,
+          -5.414328613318503,
+          5.834283691406256
+        ],
+        "surface": 5.884979248046875,
+        "object": "Teja curva en contrafuerte.003"
+      },
+      {
+        "point": [
+          1.0135937500745058,
+          -4.234328613616526,
+          6.204283691406246
+        ],
+        "surface": 6.1603851318359375,
+        "object": "Cubierta de contrafuerte.003"
+      },
+      {
+        "point": [
+          1.9935937500558794,
+          -4.764328612945974,
+          5.79428369140625
+        ],
+        "surface": 5.827056884765625,
+        "object": "Teja curva en contrafuerte.003"
+      }
+    ],
+    "multiples_este2": [
+      {
+        "point": [
+          0.7135937500279397,
+          -8.234328613616526,
+          5.874283691406248
+        ],
+        "surface": 5.8153076171875,
+        "object": "04 · Tejaroz posterior este"
+      },
+      {
+        "point": [
+          0.33359375002328306,
+          -7.784328613430262,
+          5.964283691406251
+        ],
+        "surface": 6.0135650634765625,
+        "object": "04 · Cobijas del contrafuerte posterior este"
+      },
+      {
+        "point": [
+          -0.12640625005587935,
+          -8.12432861328125,
+          6.114283691406257
+        ],
+        "surface": 6.071136474609375,
+        "object": "04 · Tejaroz posterior este"
+      }
+    ],
+    "multiples_oeste0": [
+      {
+        "point": [
+          -6.576406250009313,
+          2.4256713865324855,
+          5.674283691406245
+        ],
+        "surface": -0.830718994140625,
+        "object": "Relieve híbrido CNIG 50cm"
+      },
+      {
+        "point": [
+          -5.756406249944121,
+          1.4056713869795203,
+          6.034283691406259
+        ],
+        "surface": 6.1492919921875,
+        "object": "Teja curva en contrafuerte"
+      },
+      {
+        "point": [
+          -5.236406249925494,
+          1.165671386756003,
+          6.4742836914062565
+        ],
+        "surface": 6.38031005859375,
+        "object": "Teja curva en contrafuerte"
+      }
+    ],
+    "multiples_oeste1": [
+      {
+        "point": [
+          -7.70640625001397,
+          -0.8043286129832268,
+          5.914283691406254
+        ],
+        "surface": 5.84869384765625,
+        "object": "Cubierta de contrafuerte.001"
+      },
+      {
+        "point": [
+          -6.856406250037253,
+          -1.8643286135047674,
+          6.2242836914062565
+        ],
+        "surface": 6.1836395263671875,
+        "object": "Cubierta de contrafuerte.001"
+      },
+      {
+        "point": [
+          -6.496406249934807,
+          -1.3243286134675145,
+          6.2442836914062525
+        ],
+        "surface": 6.2190704345703125,
+        "object": "Teja curva en contrafuerte.001"
+      }
+    ],
+    "multiples_oeste2": [
+      {
+        "point": [
+          -8.076406250009313,
+          -5.1743286130949855,
+          6.18428369140625
+        ],
+        "surface": 5.0759735107421875,
+        "object": "ala-izquierda · soporte de teja"
+      },
+      {
+        "point": [
+          -8.09640625002794,
+          -4.244328613393009,
+          6.18428369140625
+        ],
+        "surface": 6.1189117431640625,
+        "object": "04 · Tejaroz posterior oeste"
+      },
+      {
+        "point": [
+          -8.086406250018626,
+          -4.704328613355756,
+          6.234283691406247
+        ],
+        "surface": 6.1837158203125,
+        "object": "04 · Cobijas del contrafuerte posterior oeste"
+      }
+    ],
+    "multiples_borde_alto": [
+      {
+        "point": [
+          -1.1164062500465661,
+          -8.264328612945974,
+          7.644283691406258
+        ],
+        "surface": 0.68780517578125,
+        "object": "Relieve híbrido CNIG 50cm"
+      },
+      {
+        "point": [
+          -1.6464062500745058,
+          -8.894328612834215,
+          7.614283691406257
+        ],
+        "surface": 1.89300537109375,
+        "object": "Relieve híbrido CNIG 50cm"
+      },
+      {
+        "point": [
+          -2.146406250074506,
+          -9.044328613206744,
+          7.664283691406254
+        ],
+        "surface": 2.1564483642578125,
+        "object": "Relieve híbrido CNIG 50cm"
+      }
+    ]
+  },
+  "originalSceneMeshes": {
+    "Calvari · Exterior georreferenciado": 497,
+    "Siete Dolores · Activos sin georreferenciar": 30,
+    "Soledad · Interior documentado 2022": 93
+  },
+  "preservedControls": {
+    "V7 · 378 · Relieve híbrido CNIG 50cm": "a67d7342acb48a17a36f7e429cb8742067870d30fd5097487b81895a9a3a48bd",
+    "V7 · 290 · nave-izquierda · soporte de teja": "387c37b9e2dbc5e6ccb5979fceb3b2fdd582faa06d16aa2f23defcc6b2b8b016",
+    "V7 · 291 · nave-derecha · soporte de teja": "7eb6deab5c05acfde3f539e4d68ec0a35109403b8d7717e00ec9b38c0bb6a77b",
+    "V7 · 292 · cadera-trasera · soporte de teja": "182c394398313157b7fb032e718eb7f88ee67e95580dfdb33946e1f8a3e02825",
+    "V7 · 296 · Caballete y limatesas de teja curva": "922baa1a613f39a99b64b692aa0016fdafcb404c1e2679657a367a40e64dc95a",
+    "V7 · 333 · Jambas y dintel de ventana": "f74cf6382028c87cb3dc64e0a9504a122ad06d34407682be9cea06aecb613153",
+    "V7 · 334 · Interior en sombra · no transitable": "43cd41df1659cf85550ec9e9cf9ff91c2a85aef70b024cce705d647e18b31927",
+    "V7 · 335 · Marco de madera aproximado": "e214fe6c129f20dc710d35cab54587601da226824716aab9e72314599627ca12",
+    "V7 · 336 · Marco de madera aproximado.001": "11d27d0234d057e40c892b4df8c3f4cdda73c58872569f9d1dd27bcce142b339",
+    "V7 · 337 · Marco de madera aproximado.002": "9d68a292888f717d729db3622df0cdefe2c762aef606baaa30007b8106187adf",
+    "V7 · 338 · Marco de madera aproximado.003": "80eecf16b0cedd894f6889ce54c2a2c3c60d7607a24411af035e9b714c65ec47",
+    "V7 · 339 · Marco de madera aproximado.004": "fbc5ad33e6fb91871f152829c113e78ce1cd5b0029f811bafaad4049cf46e25c",
+    "V7 · 340 · Jambas y dintel de ventana.001": "62e1c111742a5f6357f9d517f0f6618f6cf4ecc3d87b86b008a1e9a256c40751",
+    "V7 · 341 · Interior en sombra · no transitable.001": "6e605b4eee05725403ed9a4586d6ad77cda606ab29afcd97cdd4a22a3010a24f",
+    "V7 · 342 · Marco de madera aproximado.005": "7d5cf50d3224ef8b4e15f3593ee1c85f6efdfd50630d9ea8a35ba358afcfec49",
+    "V7 · 343 · Marco de madera aproximado.006": "72f9626ba66003fb1cd1dc36e5a7d1c971edf35440412f187bfff8dd42c44ce4",
+    "V7 · 344 · Marco de madera aproximado.007": "302eec91becc3b63146f36e4b2c737399d4e5faf3c70f87ca8ad405c724f8cf6",
+    "V7 · 345 · Marco de madera aproximado.008": "140e0d96bc2356fd6725b21315489f3ad6af3634326850b678dbaa03e9271e99",
+    "V7 · 346 · Marco de madera aproximado.009": "8be204c0bf88f0d2de2185c00a213da7cd8ab7dc486b6705a5792500e08dbdc5",
+    "V7 · 293 · ala-izquierda · soporte de teja": "fbfa745a4468189890372905ccce9edaae99fa8dcbb341bd45a6bbf6e355ff5d",
+    "V7 · 347 · Jambas y dintel de ventana.002": "596542ebce5c2544df35b46054c86562ae5ec0cfd17e64a381f90c11a91d1821",
+    "V7 · 348 · Interior en sombra · no transitable.002": "b7f7304bb8b4e9d18051669a4259cf45cf3b48d049f9aa7b0661ade3a809e802",
+    "V7 · 349 · Marco de madera aproximado.010": "9dd22dda06dcc70147aba1b38f8ca3e6844cbbfc4dc08a4ed68d10597f8a1a1c",
+    "V7 · 350 · Marco de madera aproximado.011": "3be526c009b692f95321d13f3394d729a513b84d403febd6ecf682e267511572",
+    "V7 · 351 · Marco de madera aproximado.012": "607b347304043614c2a331fde7df64fe2e0700ed7d73d9649c3621d086e03a3a",
+    "V7 · 352 · Marco de madera aproximado.013": "4ff4804ca0d2b2a5fbaa460ca1f40a5a762e737a0bfc95dc6f908ebfdfa1254b",
+    "V7 · 353 · Marco de madera aproximado.014": "e48017b62478b44b35cd3f8c413e6d9ab3dde359a912ca040e345f03c6537bc8",
+    "V7 · 354 · Jambas y dintel de ventana.003": "3f753e6b0df5cda4a712bcf960e918ff96180d21075b2e33c0f34f3acf239d81",
+    "V7 · 355 · Interior en sombra · no transitable.003": "aaf231aecce45a067ef40ec249143b45ecae4a3ed89c38c9bbbfad905de8437e",
+    "V7 · 356 · Marco de madera aproximado.015": "35ddc8460efe5b1455f5575bf568960c31bbb2e215626b732736754ce9b9becf",
+    "V7 · 357 · Marco de madera aproximado.016": "d02b3936fb4e0b5a346d9f64ace6866999e8a7f85085532a6d9c891913dca234",
+    "V7 · 358 · Marco de madera aproximado.017": "2f0a8d18df1948de2fea7e965eaaee3614d8fd9eba5c9cc593984cd749c1ac8b",
+    "V7 · 359 · Marco de madera aproximado.018": "def074a1967fc04308aa755633081259357478df8641e7b07fed3ab104527f1b",
+    "V7 · 360 · Marco de madera aproximado.019": "770d19c8b8be61144002acaf95377e3a6b670fac285ed4c0d582791ff84c3c02",
+    "V7 · 294 · ala-derecha · soporte de teja": "1e1080d935453462575df0b9ed27fa58417be77be9200ae8f88430d50b37c018",
+    "V7 · 000 · Calvario · ermita-laterales · soledadFlank": "3de4e1387e295cb1de7a8afe1b5673610834f38edf82355549c1dfe0562b63b5",
+    "V7 · 001 · Calvario · ermita-laterales · flankPocket": "22df2f5bf235bc9dc920fb8d1d4288a8e31e3299317b8e735941831eb57bab58",
+    "V7 · 002 · Calvario · ermita-laterales · limeRecess": "1cc6d0b55be7ae2bebeddec5a575089bbe8c10e06d954ea1aaed418e18ae07d7",
+    "V7 · 295 · Tejas curvas · cinco faldones, sin salientes": "53d2ddf954140dab2087be9e896aa79627d75a1562427e9e9f5d5ed339e90840",
+    "V7 · 297 · Cantos cerrados de cubierta": "c60a9e0eba3ee1fac6d27bb17c1e7890a1aca16bfaf416375062377426a44887",
+    "V7 · 361 · Nave y ábside · cal y encuentros de cubierta": "0f634d2c411352813c1d707c4aa143f887a34a7619973acae89a34a7c8fcbc38",
+    "V7 · 298 · Cubierta de contrafuerte": "24b364bd241fc91be86fa1fc6e645fca1c97ca82fa6bf492efec6da74984c1cc",
+    "V7 · 299 · Teja curva en contrafuerte": "55bdf25c17691da355cffb3e0f91421887bc8e839717433b5e943dbfbc56c327",
+    "V7 · 362 · Contrafuerte bajo teja": "fb555dff275ef84077aef466c2c5290ca20d7aec9e281762a23949c4274cdb2e",
+    "V7 · 300 · Cubierta de contrafuerte.001": "3bc42ee2bd9e885dd483d86dcae7c60ad733f5b7c164646f9cb83427b0452d43",
+    "V7 · 301 · Teja curva en contrafuerte.001": "08cac15e85e1101082a5322695d856a993deb9cda3a6ededbb936047d22b9fbf",
+    "V7 · 363 · Contrafuerte bajo teja.001": "c8ce13396f66948753dae9d285524833b51ae11b3ad8c599e8073b58685b0eaf",
+    "V7 · 302 · Cubierta de contrafuerte.002": "feb8ed798bb44593e821f65d5b52711bfa295abd1ba3bbc507331fd5e947309b",
+    "V7 · 303 · Teja curva en contrafuerte.002": "afc37e87fc0ebe0b774c13de94c00c796fd1cf071a28fe3f49290ccada2099b5",
+    "V7 · 364 · Contrafuerte bajo teja.002": "a353884a6a10a0177221faaa9fe578130a2f1e940c59fbfc8fd0c62e67b349f8",
+    "V7 · 304 · Cubierta de contrafuerte.003": "1c5feed38ff3f5e9485d49f803c224894d552f1e2d4d32414e16b897506d93bc",
+    "V7 · 305 · Teja curva en contrafuerte.003": "3e4fad3ee5c05e34915ea2e60b0ec25bbbf5093574ff0a465dfcb5a19847aefc",
+    "V7 · 365 · Contrafuerte bajo teja.003": "0417782a2590cae292c7a29d5d6ad68c92e87f941cb3588dd9f10651957944d1",
+    "V7 · 014 · Calvario · hornacinas · blue": "68b25fb87b839ae3ea3985a02a79a221117780273dbe2dc4aadc6a9be895c983",
+    "V7 · 015 · Calvario · hornacinas · cream": "16b4d0393b2d5e13cf791083a9a74a60a41a320658a704012c44a2190a104cda",
+    "V7 · 016 · Calvario · hornacinas · sepia": "dac7696aef6abc5a1952c753113b0093539b39f9c63efdc6781ffcdf21149009",
+    "V7 · 003 · Calvario · ermita · plaster": "43dfa4dcbc964f4981cbf98b490b88394ecf2e7c3f579125f715e3a5a97e3b03",
+    "V7 · 004 · Calvario · fachada · ochre": "1e454518fd2efd3a86afdea2a849e0655e69f14517769b7466d757d39f25bbd9",
+    "V7 · 006 · Calvario · fachada · joint": "68b4584f59beb7e9ab7cc6b349546a7ee4c0fd925f44bf396f8a053b4f045b70",
+    "V7 · 007 · Calvario · fachada · whiteStone": "046e0482a519c60a1ac2e73a08285e8a3ac09e72ded7b76264a48fa5f87f9c4d",
+    "V7 · 009 · Calvario · ermita · door": "83aa9cb7db5d35e7020217383dbe5a283600e56a94aecae0431005e1d2258cf5",
+    "V7 · 010 · Calvario · ermita · shadow": "8233a8b50165c86f93c9ace3513e5cf644dfaf640817abe455e02b6e6bff1451",
+    "V7 · 012 · Calvario · hornacinas · joint": "1cc73e22cee786cc4d0c477fe61ca2b2f65b3737e865163547099fa458d00846",
+    "V7 · 013 · Calvario · hornacinas · plaster": "c4b5131bb7ce06865da69d0e42a26d3a7a9075e645d22c09a4d43c286f8868b8",
+    "V7 · 020 · Calvario · ermita · whiteStone": "29a9fe940143d3c5d94c5a7f4a2806c241f774783d6667a6781a42bedb2c59ef",
+    "V7 · 017 · Calvario · ermita · stone": "22215b190d0ae828674b23273ca45598ab4483bd8dc838f747b3439d278c17ef",
+    "V7 · 011 · Calvario · ermita · metal": "a2316b6f6ab8234d9a08732a02c8b45e0229633a91d9de72916bbd373b963ada",
+    "V7 · 021 · Calvario · campana · bronze": "aea7f3e85dc52c4bdf003b599ba0e54acf76ad5d036ad671f35ffdedb3f4a962",
+    "V7 · 022 · Calvario · campana · wood": "a255d675d66347278e72a045053befbc2328d7a252749333379b867439595da0",
+    "V7 · 023 · Calvario · campana · metal": "91f1e28c718a3f143261dd4c5002e8330e9d76083cc36012468cce5db3405556",
+    "V7 · 055 · Calvario · casalicios · plaster": "df167fa1dd93360be0cfee8b1ed99bd5d395bde470497696f55a42a9de819bfc",
+    "V7 · 058 · Calvario · casalicio-iii · limeRecess": "7b3c9f7dcb9add3d33c7c0e0e547a2c77cb81847262ed3f9f17e3d7f11412102",
+    "V7 · 059 · Calvario · casalicio-iii · limeTrim": "dfb9ba85b44609c83409981acdd18c7f2d507744836da968ed77f3c0b28b8d42",
+    "V7 · 074 · Calvario · casalicios · metal.001": "83271264553d36c25bec1ec1c5ace2f7bf1c86265910b9e670655ec676b096a4",
+    "V7 · 077 · Calvario · casalicios · plaster.002": "bd782ba0698b0ff6ee6d0e3fb442c1a9f2a84fd04a352b89ad8ad6ea2e17f888",
+    "V7 · 083 · Calvario · casalicios · metal.002": "c17e20ae6d4c90001ee3aa05b761351e6835278968dc44eaa6dddd94b843a281",
+    "V7 · 086 · Calvario · casalicios · plaster.003": "04d73db17e4d3cf44bfad7781614fb5529e335c70b3869c00c084fbc869c6801",
+    "V7 · 092 · Calvario · casalicios · metal.003": "65e444d54e573029e3b1b13074257aba8c8d5ba481920d655c177c395f780c7a",
+    "V7 · 101 · Calvario · casalicios · metal.004": "9af18a4aed48dcf6393fba44667f33bb0f45852f77f6f8d0446d0a439bcfe014",
+    "V7 · 110 · Calvario · casalicios · metal.005": "595b9d31e9fd301a8540419a915d564f8b51d4ef9c6b89ebef87f053ac37feb9",
+    "V7 · 119 · Calvario · casalicios · metal.006": "e5f341a67c1f05e40fb622ee627054edb1ed88d0f51b664cfdb4c1af98ab1f23",
+    "V7 · 122 · Calvario · casalicios · plaster.007": "8f2a969c47c951c2e2c8ef268d5df1a2ebb3d2a4c7f0c5f5e376b51b0b61066a",
+    "V7 · 128 · Calvario · casalicios · metal.007": "7feaeca989f7bc097b7df552ee5fd33f9708b95937458f72ad86b9a7607902fc",
+    "V7 · 141 · Calvario · casalicios · plaster.008": "04f4253276de9d57b744ccf2bb6631de323bcff7efbe3de4ecc63974e1c3d9f7",
+    "V7 · 147 · Calvario · casalicios · metal.009": "ff34855c41a483ef84b05db82c6b37cf75e6730c6b990f116cf8526628c67819",
+    "V7 · 156 · Calvario · casalicios · metal.010": "b25adb317d5055f287f708dec4ad6efd37b4bf491600588f2bb80a5aad1c0dcd"
+  },
+  "activeAdditions": 32,
+  "originalAuthorTargets": 49,
+  "interiorRig": {
+    "camera": "04 · Cámara de lectura de la Soledad",
+    "light": "04 · Luz de lectura de la Soledad",
+    "collection": "04 · Lectura de la Soledad",
+    "lightType": "AREA",
+    "energyW": 533.0,
+    "diameterM": 2.742,
+    "nearM": 0.026000000536441803,
+    "lensMm": 17.219999313354492,
+    "eye": [
+      -1.8609490394592285,
+      -0.9109299778938293,
+      1.5509999990463257
+    ],
+    "cameraAngles": [
+      1.6066107749938965,
+      7.365397181047229e-10,
+      2.713503122329712
+    ],
+    "lampPosition": [
+      -1.5230669975280762,
+      -0.7923840284347534,
+      2.805000066757202
+    ],
+    "lampAngles": [
+      1.4492281675338745,
+      -1.0699734076524692e-07,
+      2.664806842803955
+    ],
+    "originalCamera": "Vista conjunto",
+    "export": false
+  },
+  "recastInside": {
+    "eye": [
+      -1.860949,
+      -0.91093,
+      1.551
+    ],
+    "target": [
+      -5.012419,
+      -7.817343,
+      1.823
+    ],
+    "originEPSG25830": [
+      733236.06640625,
+      4395556.874328613,
+      86.32171630859375
+    ],
+    "eyeEPSG25830": [
+      733234.20545725,
+      4395555.963398613,
+      87.87271630859375
+    ],
+    "targetEPSG25830": [
+      733231.05398725,
+      4395549.056985613,
+      88.14471630859374
+    ],
+    "floorLocalM": 0.02499997615814209,
+    "floorOrthoM": 86.34671628475189,
+    "eyeAboveFloorM": 1.5260000238418578,
+    "distanceM": 7.59633383201851,
+    "nearM": 0.026,
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "pixels": [
+      930,
+      810
+    ],
+    "lensMm": 17.22,
+    "verticalFovDeg": 84.6306627994897,
+    "centerHit": "04 · Soledad · Altar, retablo y cruz de madera",
+    "centerDistanceM": 8.386993728949768,
+    "verification": [
+      {
+        "aspect": 1.1481481481481481,
+        "rays": 1209,
+        "minimumDepthM": 1.7459378342319785,
+        "outside": 0
+      },
+      {
+        "aspect": 1.7777777777777777,
+        "rays": 1209,
+        "minimumDepthM": 1.7276992002457112,
+        "outside": 0
+      },
+      {
+        "aspect": 0.5625,
+        "rays": 1209,
+        "minimumDepthM": 1.7459378809247827,
+        "outside": 0
+      }
+    ],
+    "fill": [
+      [
+        -1.523067,
+        -0.792384,
+        2.805
+      ],
+      [
+        -4.077442,
+        -5.737622,
+        2.125
+      ],
+      533.0,
+      2.742
+    ],
+    "exposure": 0.18
+  },
+  "portal": {
+    "name": "04 · Arco del Calvari · Molduras de cal y ménsulas",
+    "origin": [
+      43.60479379,
+      33.09895785,
+      -16.571868896484375
+    ],
+    "basis": [
+      [
+        -0.09911633653324156,
+        0.995075852300833,
+        0.0
+      ],
+      [
+        -0.995075852300833,
+        -0.09911633653324156,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "phase": 3,
+    "primaryOpeningWidthM": 2.454,
+    "shaftRetained": true,
+    "paintedPanelsRetained": 3,
+    "clearRays": 1922,
+    "originalHitsUntouched": {
+      "Calvario · acceso · sill": 31
+    }
+  }
+}

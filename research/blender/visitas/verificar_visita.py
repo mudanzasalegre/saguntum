@@ -24,13 +24,13 @@ def provenance():
     fields=('source_geometry_id','source_native_index','source_mesh','source_triangles',
             'source_instance','native_phase','reference_only')
     return {o.name:tuple(o.get(k)for k in fields)for o in bpy.data.objects if o.type=='MESH'}
-def lighting():
+def lighting(skip=None):
     scenes={}
     for sc in bpy.data.scenes:
         lights={o.name:dict(kind=o.data.type,location=list(o.location),
                              rotation=list(o.rotation_euler),energy=float(o.data.energy),
                              color=list(o.data.color),hidden=o.hide_render)
-                for o in sc.objects if o.type=='LIGHT'}
+                for o in sc.objects if o.type=='LIGHT' and o.name!=skip}
         scenes[sc.name]=dict(engine=sc.render.engine,view=sc.view_settings.view_transform,
                              world=sc.world.name if sc.world else None,
                              exposure=sc.view_settings.exposure,lights=lights)
@@ -60,7 +60,21 @@ new={i['name']for i in r['objects']['added']}
 changes={i['name']for i in r['objects']['replaced']}
 bpy.ops.wm.open_mainfile(filepath=str(OUT),load_ui=False,use_scripts=False)
 bpy.context.view_layer.update()
-assert origin==identity() and light==lighting()
+rig=r.get('interiorRig',{})
+assert origin==identity() and light==lighting(rig.get('light'))
+if rig:
+    scene=bpy.context.scene
+    lamp=scene.objects[rig['light']]
+    cam=scene.objects[rig['camera']]
+    for obj in [lamp,cam]:
+        assert obj['study_interior_rig'] and not obj['study_export']
+        assert obj.users_collection[0].name==rig['collection']
+    assert lamp.data.type==rig['lightType'] and abs(lamp.data.energy-rig['energyW'])<.0001
+    assert abs(lamp.data.size-rig['diameterM'])<.0001
+    assert list(lamp.location)==rig['lampPosition'] and list(lamp.rotation_euler)==rig['lampAngles']
+    assert cam.data.clip_start==rig['nearM'] and cam.data.lens==rig['lensMm']
+    assert list(cam.location)==rig['eye'] and list(cam.rotation_euler)==rig['cameraAngles']
+    assert (scene.camera.name if scene.camera else None)==rig['originalCamera']
 now=provenance()
 assert all(now[k]==v for k,v in ids.items())
 assert qa.compare(base,changes,new)==r['objects']
@@ -68,7 +82,10 @@ packed2=texture_inventory()
 assert all(packed2.get(k)==v for k,v in packed.items())
 by_idx={o['source_native_index']:o for o in bpy.context.scene.objects
         if 'source_native_index' in o and 'source_instance' not in o}
-assert {by_idx[int(k)].name for k in r['actions']}==changes
+references=set(r.get('referenceChanges',{}))
+assert all(bpy.data.objects[k].get('reference_only') and not bpy.data.objects[k].get('study_export',True)
+           for k in references)
+assert {by_idx[int(k)].name for k in r['actions']}|references==changes
 assert set(r['targets'])==new
 materials=set()
 groups={}
@@ -89,6 +106,7 @@ result=dict(version=r['version'],source=src.name,sourceSHA256=r['sourceSHA256'],
             origin=origin,preservedProvenance=len(ids),preservedMeshes=r['objects']['preservedMeshes'],
             replaced=len(changes),added=len(new),groups=groups,lighting=light,packedImages=packed2,
             materialNodes={k:mat_info(k)for k in sorted(materials)},rays={},largestResiduals={})
+if rig:result['interiorRig']=rig
 for key,prior in r['rays'].items():
     q=obs[key]
     v=qa.measure(before,after,q)

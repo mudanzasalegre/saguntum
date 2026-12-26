@@ -1,6 +1,8 @@
 import {registerDrawnWays} from './context-road-fragments.js';
 import {layCourse,identifyCourse,readCourse} from './quarter-paving.js';
 import {addFootways} from './footway-edges.js';
+import {completarJuderia,perfilarJuderia} from './entorno-juderia.js';
+import {tapiasJuderia} from './entorno-juderia-tapias.js';
 import {quarterElevations,oldTownMaterials,lightWindowSheet} from './quarter-elevations.js';
 import {penyaFront,emitPenyaFront} from './sagunto-sector21-penya-front.js';
 import {santRamonFront,emitSantRamonFront} from './sagunto-sector21-sant-ramon-fronts.js';
@@ -453,6 +455,7 @@ export function createJuderiaContext({data={},landmarks={},project=projectDefaul
    qa.buildings.push({id:r.id,parentId:r.parentId,method:magdalena?'relative municipal elevation':method,heightM:h,referenceBaseM:reference,roofSourceM:sourceRoof,roofDisplayM:roofTop,roofCorrectionM:roofTop-sourceRoof,courtyardCount:holes.length,areaM2:area});
   }
   quarters.emit();
+  tapiasJuderia(contextData,ground,batches);
   for(const[id,b]of batches)grounded.add(b.finish('Caserío · '+id.replace('juderia-',''),id,'mixed',resources,textures));
  }
  function buildSurfaces(ground){
@@ -476,6 +479,7 @@ export function createJuderiaContext({data={},landmarks={},project=projectDefaul
    }
   }
   addFootways(contextData,ground,(id,a,b,c)=>batchFor(id).triangle('paving',a,b,c,'#bdb7a8'));
+  completarJuderia(contextData,ground,batchFor);
   // Only exposed perimeter edges need a side face. Internal strip borders
   // would create unwanted vertical seams through the walking surface.
   const perimeter=batchFor('juderia-pavimento');
@@ -483,6 +487,7 @@ export function createJuderiaContext({data={},landmarks={},project=projectDefaul
   if(streetBatches.size)registerDrawnWays(group,contextData,project);
   for(const[id,b]of streetBatches){
    layCourse(b,id,contextData,project,resources,textures);
+   perfilarJuderia(contextData,id,b,ground);
    grounded.add(b.finish('Pavimento · '+id.replace('juderia-',''),id,'mixed',resources,textures));
   }
  }
@@ -490,7 +495,7 @@ export function createJuderiaContext({data={},landmarks={},project=projectDefaul
  const focuses={},focusCoordinates=contextData.focusCoordinates||{};
  const focusSpecs=contextData.focusSpecs||{};
  function updateFocuses(){for(const[id,coordinates]of Object.entries(focusCoordinates)){const spec=focusSpecs[id];if(!spec)continue;const p=project(...coordinates),target=new THREE.Vector3(p.x,currentGround(p.x,p.z)+(spec.targetHeight||2),p.z),far=[...spec.far],near=[...spec.near];for(const v of[far,near])v[1]=Math.max(v[1],currentGround(target.x+v[0],target.z+v[2])+(spec.eyeClearanceM??2.5)-target.y);const r=spec.radius,bounds=new THREE.Box3(new THREE.Vector3(p.x-r,target.y-2,p.z-r),new THREE.Vector3(p.x+r,target.y+10,p.z+r));focuses[id]={id,label:spec.label,regionId:'sagunto',coordinate:coordinates,coordinates,target,offset:far,closeOffset:near,bounds,components:[id],kind:'context',minDistance:spec.minDistance||9,...(spec.fov?{fov:spec.fov}:{}),...(spec.fitBounds===false?{fitBounds:false}:{}),sourceConfidence:spec.confidence||'Mapped street/public-space focus. No exact vanished-building footprint is implied.'};}}
- function applyMaterials(){group.traverse(mesh=>{if(!mesh.isMesh)return;const d=mesh.userData,m=mesh.material,periods=readingMode==='periods',vertexColors=!periods;if(m.vertexColors!==vertexColors){m.vertexColors=vertexColors;m.needsUpdate=true;}const map=periods?null:d.baseMap;if(m.map!==map){m.map=map;m.needsUpdate=true;}setContextFinishReading(mesh,periods);readCourse(mesh,periods);m.color.copy(d.baseColor);if(periods)m.color.set(PERIOD_COLORS[d.period]||PERIOD_COLORS.mixed);m.emissive.set(selected===d.component?'#4a3517':'#000000');m.emissiveIntensity=selected===d.component?.16:0;});}
+ function applyMaterials(){group.traverse(mesh=>{if(!mesh.isMesh||mesh.userData.blenderDetail)return;const d=mesh.userData,m=mesh.material,periods=readingMode==='periods',vertexColors=!periods;if(m.vertexColors!==vertexColors){m.vertexColors=vertexColors;m.needsUpdate=true;}const map=periods?null:d.baseMap;if(m.map!==map){m.map=map;m.needsUpdate=true;}setContextFinishReading(mesh,periods);readCourse(mesh,periods);m.color.copy(d.baseColor);if(periods)m.color.set(PERIOD_COLORS[d.period]||PERIOD_COLORS.mixed);m.emissive.set(selected===d.component?'#4a3517':'#000000');m.emissiveIntensity=selected===d.component?.16:0;});}
  function bindGround(ground){if(disposed||typeof ground!=='function')return;currentGround=ground;disposeLayer(grounded);buildBuildings(ground);buildSurfaces(ground);updateFocuses();applyMaterials();group.updateMatrixWorld(true);bounds.setFromObject(group);return api;}
  function setReadingMode(mode){readingMode=mode==='periods'?'periods':'materials';applyMaterials();return readingMode;}
  function selectFocus(id){selected=id&&focuses[id]?id:null;applyMaterials();return selected?focuses[selected]:null;}

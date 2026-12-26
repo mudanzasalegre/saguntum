@@ -603,8 +603,8 @@
         -0.2781053,
         39.6777525
       ],
-      "intro": "Desde esta calle próxima al teatro, la visita se detiene en una trayectoria concreta. Los documentos conservan acuerdos, conflictos y decisiones personales que la arquitectura no cuenta por sí sola.",
-      "narrative": "Desde esta calle próxima al teatro, la visita se detiene en una trayectoria concreta. Los documentos conservan acuerdos, conflictos y decisiones personales que la arquitectura no cuenta por sí sola.",
+      "intro": "Desde esta calle próxima al teatro, la visita se detiene en una trayectoria concreta. Los documentos conservan acuerdos, conflictos y decisiones personales que la arquitectura no cuenta por sí sola. En el cercano carrer del Castell se conserva la pequeña ermita de la Magdalena.",
+      "narrative": "Desde esta calle próxima al teatro, la visita se detiene en una trayectoria concreta. Los documentos conservan acuerdos, conflictos y decisiones personales que la arquitectura no cuenta por sí sola. En el cercano carrer del Castell se conserva la pequeña ermita de la Magdalena.",
       "facts": [
         {
           "text": "Salomó Saporta tuvo una tienda de paños en Sagunto y participó en intercambios de alcance mediterráneo.",
@@ -628,13 +628,15 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "La pendiente y la proximidad del teatro.",
-      "modelNote": "La parada no identifica la casa o la tienda de Saporta. Su caso muestra una experiencia individual, sin atribuirla al conjunto de vecinos.",
+      "lookFor": "La pendiente y la proximidad del teatro. En la capilla, gira hacia la puerta y sigue la cuerda hasta el paso que atraviesa la bóveda.",
+      "modelNote": "La parada no identifica la casa o la tienda de Saporta. Su caso muestra una experiencia individual, sin atribuirla al conjunto de vecinos. La vista de la Magdalena interpreta una capilla del barrio actual con la planta municipal y la descripción de 2016. La altura interior y los detalles del altar son aproximados.",
       "sourceIds": [
         "jd-saporta2017",
         "jd-rutas",
         "jd-osm",
-        "jd-catastro"
+        "jd-catastro",
+        "jd-upv-magdalena",
+        "jd-ficha-magdalena"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -2012,6 +2014,28 @@
       "note": "Posible baño ritual con escudilla, de otro inmueble. No confirma una mikvé ni el sexo de sus usuarios.",
       "type": "documentación patrimonial",
       "accessed": "2026-12-11"
+    },
+    {
+      "id": "jd-upv-magdalena",
+      "title": "Ermita de Santa María Magdalena",
+      "author": "M. Lorena Ramos Albert · Universitat Politècnica de València",
+      "url": "https://riunet.upv.es/server/api/core/bitstreams/131496f8-7ff0-47c8-a8a4-62196dac42fb/content#page=22",
+      "type": "estudio universitario",
+      "year": 2016,
+      "locator": "Sagunto renascitur, apartado 3.11, pp. 21 y 22.",
+      "note": "Describe la bóveda de la capilla y el paso de la cuerda de la campana.",
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "jd-ficha-magdalena",
+      "title": "Ermita de la Magdalena · ficha 35579/14",
+      "author": "Ajuntament de Sagunt",
+      "url": "https://aytosagunto.es/media/vn4fu3et/04-95pl_tomoiv_opt.pdf#page=149",
+      "type": "catálogo municipal",
+      "year": null,
+      "locator": "Tomo IV, página 149.",
+      "note": "Plano y alzado de la ermita del carrer del Castell. El solar se estrecha hacia el fondo.",
+      "accessed": "2026-12-26"
     }
   ],
   "methodology": [
@@ -2022,7 +2046,8 @@
     "La portada con hueco para mezuzá está documentada, pero las fuentes consultadas discrepan en la numeración actual. No se inventa el detalle en una casa elegida por proximidad.",
     "Las listas fiscales describen contribuyentes y hogares con lagunas. No se transforman automáticamente en censos exactos ni se atribuyen a viviendas concretas.",
     "La trama conserva evidencias medievales y transformaciones posteriores. Catastro, OSM, terreno y ortofoto sustentan el registro; acabados y huecos tienen una precisión menor.",
-    "Las fotografías se consultan como referencias; no se incorporan galerías históricas ni se reutilizan imágenes ajenas como texturas."
+    "Las fotografías se consultan como referencias; no se incorporan galerías históricas ni se reutilizan imágenes ajenas como texturas.",
+    "La vista de la Magdalena interpreta una capilla del barrio actual con la planta municipal y la descripción de 2016. La altura interior y los detalles del altar son aproximados."
   ],
   "readingLegend": [
     {

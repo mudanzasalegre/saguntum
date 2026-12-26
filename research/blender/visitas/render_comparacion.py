@@ -34,6 +34,24 @@ device = choose_device()
 for setup in json.loads(cams.read_text(encoding='utf-8-sig')):
     scene = bpy.data.scenes[setup.get('scene', 0)]
     bpy.context.window.scene = scene
+    # A local, opt-in section or an isolated room. An auxiliary room study
+    # can use distinct base coordinates after a measured change in location.
+    if 'before' in setup and tag.startswith('base'):
+        setup=dict(setup,**setup['before'])
+    hidden=[]
+    if 'hideNative' in setup or 'isolateNative' in setup:
+        for obj in scene.objects:
+            if obj.type!='MESH' or obj.hide_render:continue
+            i=obj.get('source_native_index',obj.get('study_target_native_index'))
+            if (i in setup.get('hideNative',[])
+                or ('isolateNative' in setup and i not in setup['isolateNative'])):
+                hidden.append(obj)
+                obj.hide_render=True
+    # Keep before and after identical. The saved inspection light is
+    # temporarily replaced by the fill specified in the paired camera.
+    for obj in scene.objects:
+        if obj.type=='LIGHT' and obj.get('study_interior_rig'):
+            obj.hide_render=True
     cam = bpy.data.objects.new('QA · cámara temporal', bpy.data.cameras.new('QA · cámara temporal'))
     scene.collection.objects.link(cam)
     cam.location = Vector(setup['eye'])
@@ -88,3 +106,4 @@ for setup in json.loads(cams.read_text(encoding='utf-8-sig')):
         bpy.data.objects.remove(bounce,do_unlink=True)
         bpy.data.lights.remove(lamp)
     bpy.data.objects.remove(cam, do_unlink=True)
+    for obj in hidden:obj.hide_render=False

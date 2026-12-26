@@ -7,7 +7,7 @@ import {decodeAtlasPayload} from './atlas-runtime-json.js';
 
 const lonScale=111320*Math.cos(39.679*Math.PI/180);
 const asUtm=(x,z)=>project(x/lonScale-.278,39.679-z/111320);
-let parts=null,pending,review,warehouses;
+let parts=null,pending,review,warehouses,fittings,registeredAerial;
 
 export function prepareCiudad(){
   if(!pending)pending=(async()=>{
@@ -18,6 +18,8 @@ export function prepareCiudad(){
       throw Error('Índice de cubiertas incompatible');
     review=new Set(Array.isArray(d.foot)?d.foot:[]);
     warehouses=d.warehouses;
+    fittings=d.fittings;
+    registeredAerial=d.registeredAerial;
     parts=d.parts;
     return true;
   })().catch(error=>{
@@ -34,9 +36,9 @@ export function prepareCiudad(){
  * optional ridge offset in cm. A five-number row is a horizontal deck.
  * For a single slope "top" stores the plane's ordinate at its local origin.
  */
-export function ciudadRoof(id,rings,x,z,groundHigh,stockTop,classic=false){
+export function ciudadRoof(id,rings,x,z,groundHigh,stockTop,classic=false,heightAt){
   const row=parts?.[id];
-  if(!row&&warehouses?.[id])return warehouseRoof(warehouses[id],rings,x,z,groundHigh,stockTop,classic,asUtm);
+  if(!row&&warehouses?.[id])return warehouseRoof(warehouses[id],rings,x,z,groundHigh,stockTop,classic,asUtm,fittings?.[id],heightAt,registeredAerial?.[id]);
   if(!Array.isArray(row)||(row.length!==5&&row.length!==7&&row.length!==8)||
      !row.every(Number.isFinite)||!Number.isFinite(groundHigh)||!Number.isFinite(stockTop))return null;
   const outer=rings?.[0];

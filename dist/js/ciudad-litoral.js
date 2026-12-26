@@ -2,6 +2,7 @@
 // Sagunt, April 2022. Terrain = LiDAR-PNOA-cob3 2023 / SCNE, CC BY 4.0.
 // Dry-bank limits checked on ICV 2025, CC BY 4.0 Generalitat Valenciana.
 // No permanent water plane, new outlet, drainage simulation or beach access.
+import {decodeDelta,applyDeltaGrids,projectDelta} from './ciudad-delta.js';
 import {BufferAttribute} from '../assets/vendor/three.core.js';
 import {utmToAtlas} from './territory-coordinates.js';
 import {decodeAtlasPayload} from './atlas-runtime-json.js';
@@ -24,7 +25,7 @@ function decode(d){
   }
   if(!d.tufts.every(p=>p.length===3&&p.every(Number.isFinite)&&
      p[0]>0&&p[0]<10339&&p[1]>-1500&&p[1]<1000&&p[2]>0&&p[2]<100))return null;
-  return {...d,h,x,z,a:Math.cos(r),b:Math.sin(r)};
+  return {...d,field:decodeDelta(d.field),h,x,z,a:Math.cos(r),b:Math.sin(r)};
 }
 export function prepareLonja(){
   if(!job)job=(async()=>{
@@ -68,7 +69,10 @@ function crop(project){
 export function lonjaDetail(project){
   return channel?[crop(project)]:[];
 }
+export const deltaGrids=grids=>applyDeltaGrids(grids,channel?.field);
+export const deltaGrade=(original,project,toUtm)=>projectDelta(original,channel?.field,project,toUtm);
 export function lonjaGrade(original,project,toUtm){
+  if(project&&toUtm)original=deltaGrade(original,project,toUtm);
   if(!channel)return original;
   const box=crop(project);
   const {x:X,z:Z,a,b}=channel;

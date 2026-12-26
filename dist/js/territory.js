@@ -1,4 +1,5 @@
 import {createPiSquare} from './sagunto-pi-square.js';
+import {roomSession} from './interior-session.js';
 import {createSantMiquel} from './sagunto-sant-miquel.js';
 import {streetInfill} from './street-infill.js';
 import {createInfantSchool} from './sagunto-blasco.js';
@@ -17,7 +18,7 @@ import {renderStopRelatedPlaces} from './visit-related-places.js';
 import {renderStopPhotoCollection,renderTheatreHistoricalAlbums,changeTheatreHistoricalAlbum,CASTLE_OVERVIEW_ALBUM} from './castle-panel.js';
 import {project} from './territory-coordinates.js';
 import {beachSlope} from './puerto-orilla.js';
-import {prepareLonja,lonjaGrade} from './ciudad-litoral.js';
+import {prepareLonja,lonjaGrade,deltaGrids} from './ciudad-litoral.js';
 import {resource,territoryBase,networkBase,loadElevation,makeSampler,buildGround} from './territory-ground.js';
 import {createHeritage} from './territory-heritage.js';
 import {movementLead} from './territory-stream-policy.js';
@@ -158,6 +159,7 @@ export async function openSimulator({atlasMode=false}={}){
   const zones=[{...sag,name:'Sagunto histórico',short:'Sagunto'},{...port,name:'Puerto de Sagunto',short:'Puerto'},{...grau,name:'Grau Vell',short:'Grau Vell'}].map(p=>({...p,zone:true}));
   const core={x:(sag.x+port.x)/2,z:(sag.z+grau.z)/2,anchors:zones,range:Math.max(6100,Math.hypot(port.x-sag.x,grau.z-sag.z)*.94)};
   let nav,buildings,network,heritage,atmosphere,renderer,canopy,tourPanel,selected=null,historical=false;
+  const rooms=roomSession(()=>{nav?.pauseTour('panel');nav?.input.release();});
   let focus2D={...core},budget=1,hour=15,markerButtons=[];
   let theatreEra='current',theatreEraToken=0,theatreSectionReturn=null,theatreDetailReturn=null,theatreDetailView=null,theatreDrainReturn=null,theatreEraReturnStop=null,theatreEraReturnReading=false;
   const theatreSectionSource='https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_10';
@@ -581,6 +583,9 @@ export async function openSimulator({atlasMode=false}={}){
     if(url.hash!==location.hash)history[replace?'replaceState':'pushState'](null,'',url);updateAtlasLinks();
   }
   function updateSantaSectionControls(){
+    const place=selected?.id,offer=flags.heritage&&!historical&&nav&&heritage?.room(place);
+    const room=rooms.action(place,activeStop?.id,offer);
+    if(room&&!room.isConnected)$('visit-actions').prepend(room);
     const state=santaMariaSectionControls({place:selected?.id,stop:activeStop?.id,cameraMode:nav?.mode,
       graphics:status.graphics?.active,heritageVisible:flags.heritage,visit:heritage?.stats.visit});
     $('santa-section-controls').hidden=!state.available;
@@ -846,7 +851,7 @@ export async function openSimulator({atlasMode=false}={}){
   Object.defineProperty(status,'recover',{value:failRender});
   $('status').textContent='Preparando relieve, costa y edificios…';
   const [grids,stopModule,visitCameras]=await Promise.all([loadElevation(world.terrain),import('./territory-visit-frames.js'),resource(territoryBase+'visit-cameras.json'),prepareLonja()]);
-  const heightAt=makeSampler(grids);stopCamera=stopModule.stopCamera;cameras=visitCameras;
+  const heightAt=makeSampler(deltaGrids(grids));stopCamera=stopModule.stopCamera;cameras=visitCameras;
   const sea=createTerritorySea({polygons:world.water,bounds:world.bounds,shorelines:world.shorelines,project,heightAt,mobile,nativeEnvironment:native?.environment,reduced:matchMedia('(prefers-reduced-motion:reduce)').matches});
   scene.add(sea.group);
   const dockHeight=lonjaGrade(heightAt),sandHeight=beachSlope(dockHeight);
@@ -1214,6 +1219,7 @@ export async function openSimulator({atlasMode=false}={}){
     if(lost)return;requestAnimationFrame(frame);
     if(document.hidden){last=now;return;}
     if(autoResizePending)resize();
+    if(rooms.draw(renderer,now)){last=prevStats=now;return;}
     const ms=now-last,dt=Math.max(0,Math.min(.1,ms/1000));last=now;nav.tick(dt);
     const p=nav.focusPoint(),range=nav.range,detail=detailView(p,range),near=detail.point;
     camera.getWorldDirection(direction);

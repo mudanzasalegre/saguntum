@@ -1,0 +1,4047 @@
+{
+  "version": 1,
+  "source": "03-juderia-base.blend",
+  "sourceSHA256": "3d589606ad3ce5b42a4d1595d8dddce8e1552e912d6bc7cc3af2dabbb89584a8",
+  "file": "03-juderia-v01.blend",
+  "sha256": "2c52a8537c23eaad715adbb5ed5e8fdfa5aed0fffe43c55835021ce5d083a689",
+  "engine": "4.3.2",
+  "nativeVisit": "juderia",
+  "origin": [
+    733452.4586450735,
+    4395581.765278566,
+    61.02347214343027
+  ],
+  "preservedProvenance": 506,
+  "preservedMeshes": 340,
+  "replaced": 166,
+  "added": 10,
+  "groups": {
+    "exterior": {
+      "3": [
+        "0002 · Judería · casa-cat-3557906YJ3935H_part1-0 · metal",
+        "0005 · Judería · casa-cat-3557906YJ3935H_part1-0 · plaster",
+        "0006 · Judería · casa-cat-3557906YJ3935H_part1-0 · trim",
+        "0008 · Judería · sang-vella-house3 · metal",
+        "0015 · Judería · sang-vella-house3 · castellLime",
+        "0016 · Judería · sang-vella-house3 · orange",
+        "0018 · Judería · cubierta-cat-3557906YJ3935H_part1-0 · terr",
+        "0019 · Judería · cubierta-cat-3557906YJ3935H_part1-0 · plas",
+        "0021 · Judería · casa-cat-3557906YJ3935H_part2-0 · plaster",
+        "0022 · Judería · cubierta-cat-3557906YJ3935H_part2-0 · terr",
+        "0023 · Judería · cubierta-cat-3557906YJ3935H_part2-0 · plas",
+        "0036 · Judería · casa-cat-3557907YJ3935H_part1-0 · plaster",
+        "0041 · Judería · casa-cat-3557907YJ3935H_part1-0 · trim",
+        "0042 · Judería · cubierta-cat-3557907YJ3935H_part1-0 · terr",
+        "0043 · Judería · cubierta-cat-3557907YJ3935H_part1-0 · plas",
+        "0045 · Judería · casa-cat-3557907YJ3935H_part2-0 · plaster",
+        "0046 · Judería · sang-vella-return · glass",
+        "0048 · Judería · sang-vella-return · honeyWood",
+        "0049 · Judería · sang-vella-return · trim",
+        "0050 · Judería · sang-vella-return · grey",
+        "0051 · Judería · sang-vella-return · castellLime",
+        "0056 · Judería · sang-vella-portalWall · castellLime",
+        "0058 · Judería · casa-cat-3557907YJ3935H_part2-0 · darkWood",
+        "0059 · Judería · casa-cat-3557907YJ3935H_part2-0 · wood",
+        "0060 · Judería · casa-cat-3557907YJ3935H_part2-0 · metal",
+        "0062 · Judería · casa-cat-3557907YJ3935H_part2-0 · glass",
+        "0063 · Judería · casa-cat-3557907YJ3935H_part2-0 · trim",
+        "0064 · Judería · cubierta-cat-3557907YJ3935H_part2-0 · tile",
+        "0065 · Judería · cubierta-cat-3557907YJ3935H_part2-0 · plas",
+        "0066 · Judería · cubierta-cat-3557907YJ3935H_part2-0 · wood",
+        "0088 · Judería · casa-cat-3557908YJ3935H_part2-0 · plaster",
+        "0089 · Judería · cubierta-cat-3557908YJ3935H_part2-0 · tile",
+        "0090 · Judería · cubierta-cat-3557908YJ3935H_part2-0 · plas",
+        "0091 · Judería · cubierta-cat-3557908YJ3935H_part2-0 · wood",
+        "0095 · Judería · casa-cat-3557908YJ3935H_part3-0 · metal",
+        "0098 · Judería · casa-cat-3557908YJ3935H_part3-0 · plaster",
+        "0099 · Judería · casa-cat-3557908YJ3935H_part3-0 · trim",
+        "0100 · Judería · cubierta-cat-3557908YJ3935H_part3-0 · tile",
+        "0101 · Judería · cubierta-cat-3557908YJ3935H_part3-0 · plas",
+        "0102 · Judería · cubierta-cat-3557908YJ3935H_part3-0 · wood",
+        "0125 · Judería · casa-cat-3558805YJ3935H_part1-0 · plaster",
+        "0126 · Judería · cubierta-cat-3558805YJ3935H_part1-0 · terr",
+        "0127 · Judería · cubierta-cat-3558805YJ3935H_part1-0 · plas",
+        "0129 · Judería · casa-cat-3558805YJ3935H_part2-0 · plaster",
+        "0130 · Judería · cubierta-cat-3558805YJ3935H_part2-0 · tile",
+        "0131 · Judería · cubierta-cat-3558805YJ3935H_part2-0 · plas",
+        "0132 · Judería · cubierta-cat-3558805YJ3935H_part2-0 · wood",
+        "0134 · Judería · casa-cat-3558805YJ3935H_part3-0 · plaster",
+        "0135 · Judería · casa-cat-3558805YJ3935H_part3-0 · darkWood",
+        "0137 · Judería · casa-cat-3558805YJ3935H_part3-0 · metal",
+        "0139 · Judería · casa-cat-3558805YJ3935H_part3-0 · glass",
+        "0140 · Judería · casa-cat-3558805YJ3935H_part3-0 · trim",
+        "0142 · Judería · cubierta-cat-3558805YJ3935H_part3-0 · tile",
+        "0143 · Judería · cubierta-cat-3558805YJ3935H_part3-0 · plas",
+        "0144 · Judería · cubierta-cat-3558805YJ3935H_part3-0 · wood",
+        "0146 · Judería · casa-cat-3558805YJ3935H_part4-0 · darkWood",
+        "0148 · Judería · casa-cat-3558805YJ3935H_part4-0 · metal",
+        "0150 · Judería · casa-cat-3558805YJ3935H_part4-0 · glass",
+        "0151 · Judería · casa-cat-3558805YJ3935H_part4-0 · plaster",
+        "0152 · Judería · casa-cat-3558805YJ3935H_part4-0 · trim",
+        "0154 · Judería · portalet-castell-nord · glass",
+        "0155 · Judería · portalet-castell-nord · honeyWood",
+        "0156 · Judería · portalet-castell-nord · trim",
+        "0157 · Judería · portalet-castell-nord · grey",
+        "0162 · Judería · portalet-castell-nord · castellLime",
+        "0163 · Judería · cubierta-cat-3558805YJ3935H_part4-0 · tile",
+        "0164 · Judería · cubierta-cat-3558805YJ3935H_part4-0 · plas",
+        "0165 · Judería · cubierta-cat-3558805YJ3935H_part4-0 · wood",
+        "0171 · Judería · casa-cat-3558806YJ3935H_part1-0 · plaster",
+        "0172 · Judería · casa-cat-3558806YJ3935H_part1-0 · trim",
+        "0173 · Judería · cubierta-cat-3558806YJ3935H_part1-0 · terr",
+        "0174 · Judería · cubierta-cat-3558806YJ3935H_part1-0 · plas",
+        "0176 · Judería · casa-cat-3558806YJ3935H_part2-0 · darkWood",
+        "0177 · Judería · casa-cat-3558806YJ3935H_part2-0 · wood",
+        "0178 · Judería · casa-cat-3558806YJ3935H_part2-0 · metal",
+        "0180 · Judería · casa-cat-3558806YJ3935H_part2-0 · glass",
+        "0181 · Judería · casa-cat-3558806YJ3935H_part2-0 · plaster",
+        "0182 · Judería · casa-cat-3558806YJ3935H_part2-0 · trim",
+        "0183 · Judería · cubierta-cat-3558806YJ3935H_part2-0 · tile",
+        "0184 · Judería · cubierta-cat-3558806YJ3935H_part2-0 · plas",
+        "0185 · Judería · cubierta-cat-3558806YJ3935H_part2-0 · wood",
+        "0207 · Judería · casa-cat-3558808YJ3935H_part1-0 · darkWood",
+        "0208 · Judería · casa-cat-3558808YJ3935H_part1-0 · wood",
+        "0209 · Judería · casa-cat-3558808YJ3935H_part1-0 · metal",
+        "0210 · Judería · casa-cat-3558808YJ3935H_part1-0 · stone",
+        "0211 · Judería · casa-cat-3558808YJ3935H_part1-0 · glass",
+        "0212 · Judería · casa-cat-3558808YJ3935H_part1-0 · plaster",
+        "0213 · Judería · casa-cat-3558808YJ3935H_part1-0 · trim",
+        "0214 · Judería · cubierta-cat-3558808YJ3935H_part1-0 · terr",
+        "0215 · Judería · cubierta-cat-3558808YJ3935H_part1-0 · plas",
+        "0216 · Judería · casa-cat-3558808YJ3935H_part1-0 · shadow",
+        "0217 · Judería · casa-cat-3558809YJ3935H_part1-0 · darkWood",
+        "0219 · Judería · casa-cat-3558809YJ3935H_part1-0 · metal",
+        "0221 · Judería · casa-cat-3558809YJ3935H_part1-0 · glass",
+        "0222 · Judería · casa-cat-3558809YJ3935H_part1-0 · grey",
+        "0223 · Judería · casa-cat-3558809YJ3935H_part1-0 · trim",
+        "0224 · Judería · cubierta-cat-3558809YJ3935H_part1-0 · tile",
+        "0225 · Judería · cubierta-cat-3558809YJ3935H_part1-0 · plas",
+        "0226 · Judería · cubierta-cat-3558809YJ3935H_part1-0 · wood",
+        "0247 · Judería · casa-cat-3558810YJ3935H_part2-0 · plaster",
+        "0248 · Judería · cubierta-cat-3558810YJ3935H_part2-0 · terr",
+        "0249 · Judería · cubierta-cat-3558810YJ3935H_part2-0 · plas",
+        "0251 · Judería · casa-cat-3558810YJ3935H_part3-0 · plaster",
+        "0254 · Judería · casa-cat-3558810YJ3935H_part3-0 · metal",
+        "0257 · Judería · casa-cat-3558810YJ3935H_part3-0 · trim",
+        "0258 · Judería · cubierta-cat-3558810YJ3935H_part3-0 · tile",
+        "0259 · Judería · cubierta-cat-3558810YJ3935H_part3-0 · plas",
+        "0260 · Judería · cubierta-cat-3558810YJ3935H_part3-0 · wood",
+        "0288 · Judería · casa-cat-3558230YJ3935H_part2-0 · plaster",
+        "0289 · Judería · casa-cat-3558230YJ3935H_part2-0 · darkWood",
+        "0290 · Judería · casa-cat-3558230YJ3935H_part2-0 · wood",
+        "0291 · Judería · casa-cat-3558230YJ3935H_part2-0 · metal",
+        "0293 · Judería · casa-cat-3558230YJ3935H_part2-0 · glass",
+        "0294 · Judería · casa-cat-3558230YJ3935H_part2-0 · trim",
+        "0295 · Judería · cubierta-cat-3558230YJ3935H_part2-0 · tile",
+        "0296 · Judería · cubierta-cat-3558230YJ3935H_part2-0 · plas",
+        "0297 · Judería · cubierta-cat-3558230YJ3935H_part2-0 · wood",
+        "0305 · Judería · casa-cat-3558229YJ3935H_part2-0 · darkWood",
+        "0306 · Judería · casa-cat-3558229YJ3935H_part2-0 · wood",
+        "0309 · Judería · casa-cat-3558229YJ3935H_part2-0 · grey",
+        "0310 · Judería · casa-cat-3558229YJ3935H_part2-0 · glass",
+        "0311 · Judería · casa-cat-3558229YJ3935H_part2-0 · trim",
+        "0312 · Judería · cubierta-cat-3558229YJ3935H_part2-0 · terr",
+        "0313 · Judería · cubierta-cat-3558229YJ3935H_part2-0 · plas",
+        "0351 · Judería · casa-cat-3558228YJ3935H_part3-0 · ochre",
+        "0354 · Judería · casa-cat-3558228YJ3935H_part3-0 · metal",
+        "0357 · Judería · casa-cat-3558228YJ3935H_part3-0 · trim",
+        "0358 · Judería · cubierta-cat-3558228YJ3935H_part3-0 · tile",
+        "0359 · Judería · cubierta-cat-3558228YJ3935H_part3-0 · plas",
+        "0360 · Judería · cubierta-cat-3558228YJ3935H_part3-0 · wood",
+        "0371 · Judería · casa-cat-3558227YJ3935H_part1-0 · darkWood",
+        "0373 · Judería · casa-cat-3558227YJ3935H_part1-0 · metal",
+        "0375 · Judería · casa-cat-3558227YJ3935H_part1-0 · rose",
+        "0376 · Judería · casa-cat-3558227YJ3935H_part1-0 · glass",
+        "0377 · Judería · casa-cat-3558227YJ3935H_part1-0 · trim",
+        "0378 · Judería · cubierta-cat-3558227YJ3935H_part1-0 · terr",
+        "0379 · Judería · cubierta-cat-3558227YJ3935H_part1-0 · plas",
+        "0392 · Judería · casa-cat-3558227YJ3935H_part3-0 · rose",
+        "0393 · Judería · casa-cat-3558227YJ3935H_part3-0 · darkWood",
+        "0395 · Judería · casa-cat-3558227YJ3935H_part3-0 · metal",
+        "0397 · Judería · casa-cat-3558227YJ3935H_part3-0 · glass",
+        "0398 · Judería · casa-cat-3558227YJ3935H_part3-0 · trim",
+        "0399 · Judería · cubierta-cat-3558227YJ3935H_part3-0 · tile",
+        "0400 · Judería · cubierta-cat-3558227YJ3935H_part3-0 · plas",
+        "0401 · Judería · cubierta-cat-3558227YJ3935H_part3-0 · wood",
+        "0404 · Judería · portalet · plaster",
+        "0405 · Judería · portalet · stone",
+        "0406 · Judería · portalet-dovelas · stone",
+        "0407 · Judería · portalet-jambas · stone",
+        "0409 · Judería · portalet-reverso · stone",
+        "0414 · Judería · portalet-font · tileGreen",
+        "0415 · Judería · portalet-font · tileWhite",
+        "0416 · Judería · portalet-font · bronze",
+        "0417 · Judería · portalet-font-base · fountainStone",
+        "0418 · Judería · portalet-font-base · shadow",
+        "0425 · Judería · portalet-placas · metal",
+        "0427 · Judería · arco-museo · stone",
+        "0428 · Judería · arco-museo-frente · placetaLime",
+        "0429 · Judería · arco-museo-frente · placetaAshlar",
+        "0432 · Judería · portillo-sur · stone",
+        "0433 · Judería · portillo-sur · trim",
+        "0434 · Judería · arco-antigons · stone",
+        "0435 · Judería · arco-antigons-frente · placetaLime",
+        "0436 · Judería · arco-antigons-frente · placetaAshlar",
+        "0462 · Caserío · caserio-este · plaster",
+        "0478 · Caserío · magdalena-frente · iron",
+        "JU · Magdalena · campana y yugo restaurado",
+        "JU · Magdalena · teja curva y dorso de cornisa",
+        "JU · Sang Vella 6 · vegetación baja del recinto"
+      ]
+    },
+    "interior": {
+      "3": [
+        "JU · Magdalena · hornacina vacía y dos columnas en relieve",
+        "JU · Magdalena · losa y peldaño tras el umbral",
+        "JU · Magdalena · mesa y frente del altar",
+        "JU · Magdalena · nave, cornisa y bóveda de cañón peraltada",
+        "JU · Magdalena · pasacuerdas y cuerda manual",
+        "JU · Magdalena · soporte lateral de la vitrina",
+        "JU · Magdalena · trasdós cerrado y herrajes"
+      ]
+    }
+  },
+  "lighting": {
+    "03 · Judería y Portalet de la Sang": {
+      "engine": "CYCLES",
+      "view": "AgX",
+      "world": "Cielo de estudio · luz ambiente",
+      "exposure": 0.0,
+      "lights": {
+        "Sol de estudio": {
+          "kind": "SUN",
+          "location": [
+            -36.0,
+            -52.0,
+            61.0
+          ],
+          "rotation": [
+            0.8205579519271851,
+            -3.072532450687504e-08,
+            -0.5846012830734253
+          ],
+          "energy": 3.5999999046325684,
+          "color": [
+            1.0,
+            0.8870000243186951,
+            0.7490000128746033
+          ],
+          "hidden": false
+        }
+      }
+    }
+  },
+  "packedImages": {
+    "6_-1.webp": "8428855454bea88ae3e923e8fd5e5bec10a1e24c23dbc9a10b17f64478b80304",
+    "6_-2.webp": "ee9ba6fb4a570a0e4f5b79e663c2a1b727163213ff1aa4a4fc358514d07b628a",
+    "7_-1.webp": "840969e08619f10d4a79652b201bc53f2fc3e2b836362c9289941a114934f9f6",
+    "7_-2.webp": "ad5e38c998608cd6732a2603438c75020a3d8f199582723b4f58b26a115bd08d",
+    "texture-06fb733df6d038ca60e162f9e34682b2729dad70b261dd08af0b853": "06fb733df6d038ca60e162f9e34682b2729dad70b261dd08af0b853e3cc910f8",
+    "texture-0bc5b168324e811155f8c8988678124f5e44cf4a3010fb31cc40e4b": "0bc5b168324e811155f8c8988678124f5e44cf4a3010fb31cc40e4bc4302060b",
+    "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d": "30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d67a87717f",
+    "texture-3683d0f738c07a8cc1e99780f8d62b84f2e079b742d4a1274640727": "3683d0f738c07a8cc1e99780f8d62b84f2e079b742d4a1274640727653640033",
+    "texture-403a171013d021c358ed475fd41f2d8daccf898ffcabe726b4be5a0": "403a171013d021c358ed475fd41f2d8daccf898ffcabe726b4be5a010ec5c62f",
+    "texture-5be22f93aac5ce6efd745ccca01cc3d78597bc9b13fabd884d0048a": "5be22f93aac5ce6efd745ccca01cc3d78597bc9b13fabd884d0048a8f5b822cc",
+    "texture-5d402ee1f007e62d4b7fdea7bd48df28a23b0f718905fd51c5f9e14": "5d402ee1f007e62d4b7fdea7bd48df28a23b0f718905fd51c5f9e1441daffbf3",
+    "texture-73b6c20de587ee5cddebaff7450c20094a01ca9b22cdaf4aec2a536": "73b6c20de587ee5cddebaff7450c20094a01ca9b22cdaf4aec2a536cd178e5f3",
+    "texture-8cd3023ac472b122483f09e82c40b69540ae8a23a361deae1db8b97": "8cd3023ac472b122483f09e82c40b69540ae8a23a361deae1db8b9756bcba1f9",
+    "texture-95944b12307e6146d02e8366b05cfa9e819575f63e4dd228c455b31": "95944b12307e6146d02e8366b05cfa9e819575f63e4dd228c455b314eefdb83b",
+    "texture-965d3a84721d7faca327dcf154b0ca0f6de8f02e38491c8e8658cf3": "965d3a84721d7faca327dcf154b0ca0f6de8f02e38491c8e8658cf3d1c72b4cf",
+    "texture-9720a5adb75dc26987504f61d523f8e8c77fa33b68c948ffd2e120f": "9720a5adb75dc26987504f61d523f8e8c77fa33b68c948ffd2e120f7bbe9b5d5",
+    "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac": "a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac0bd02070d",
+    "texture-b6bc1dbab5b27d835061a74ae8dd606971fc41f7ffb415da0e12db6": "b6bc1dbab5b27d835061a74ae8dd606971fc41f7ffb415da0e12db6bb851c558",
+    "texture-ca3a1c5dda150f039482368901ce141cbe0514575d8eb63c529c3ef": "ca3a1c5dda150f039482368901ce141cbe0514575d8eb63c529c3ef539fae069",
+    "texture-cb745152e7f6a6652661431bff138c7bddade65614ce451d0f15d8c": "cb745152e7f6a6652661431bff138c7bddade65614ce451d0f15d8cdc83c605b"
+  },
+  "materialNodes": {
+    "JU · arista de vitrina": {
+      "pbr": true,
+      "images": []
+    },
+    "JU · barro cocido de la ermita": {
+      "pbr": true,
+      "images": []
+    },
+    "JU · bronce de la campanilla": {
+      "pbr": true,
+      "images": []
+    },
+    "JU · brotes del solar": {
+      "pbr": true,
+      "images": []
+    },
+    "JU · cal de la espadaña": {
+      "pbr": true,
+      "images": []
+    },
+    "JU · cal en la bóveda": {
+      "pbr": true,
+      "images": []
+    },
+    "JU · cuerda del volteo": {
+      "pbr": true,
+      "images": []
+    },
+    "JU · dorso del portón": {
+      "pbr": true,
+      "images": []
+    },
+    "JU · filetes de altar": {
+      "pbr": true,
+      "images": []
+    },
+    "JU · fondo en sombra": {
+      "pbr": true,
+      "images": []
+    },
+    "JU · forja del interior": {
+      "pbr": true,
+      "images": []
+    },
+    "JU · huella del umbral": {
+      "pbr": true,
+      "images": []
+    },
+    "JU · junta de losa": {
+      "pbr": true,
+      "images": []
+    },
+    "JU · mármol claro del altar": {
+      "pbr": true,
+      "images": []
+    },
+    "JU · ocre de dentículos": {
+      "pbr": true,
+      "images": []
+    },
+    "JU · sombra de la mesa": {
+      "pbr": true,
+      "images": []
+    },
+    "JU · verde de umbría": {
+      "pbr": true,
+      "images": []
+    },
+    "JU · yeso de cornisa": {
+      "pbr": true,
+      "images": []
+    },
+    "JU · yugo restaurado": {
+      "pbr": true,
+      "images": []
+    },
+    "JU · zócalo de piedra gris": {
+      "pbr": true,
+      "images": []
+    },
+    "M0002 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0005 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0006 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0008 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0015 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0016 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0018 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0019 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0021 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0022 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0023 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0036 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0041 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0042 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0043 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0045 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0046 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0048 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0049 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0050 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0051 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0056 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0058 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0059 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0060 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0062 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0063 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0064 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-5be22f93aac5ce6efd745ccca01cc3d78597bc9b13fabd884d0048a"
+      ]
+    },
+    "M0065 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0066 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0088 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0089 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-5be22f93aac5ce6efd745ccca01cc3d78597bc9b13fabd884d0048a"
+      ]
+    },
+    "M0090 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0091 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0095 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0098 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0099 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0100 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-5be22f93aac5ce6efd745ccca01cc3d78597bc9b13fabd884d0048a"
+      ]
+    },
+    "M0101 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0102 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0125 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0126 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0127 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0129 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0130 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-5be22f93aac5ce6efd745ccca01cc3d78597bc9b13fabd884d0048a"
+      ]
+    },
+    "M0131 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0132 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0134 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0135 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0137 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0139 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0140 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0142 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-5be22f93aac5ce6efd745ccca01cc3d78597bc9b13fabd884d0048a"
+      ]
+    },
+    "M0143 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0144 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0146 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0148 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0150 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0151 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0152 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0154 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0155 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0156 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0157 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0162 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0163 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-5be22f93aac5ce6efd745ccca01cc3d78597bc9b13fabd884d0048a"
+      ]
+    },
+    "M0164 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0165 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0171 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0172 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0173 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0174 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0176 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0177 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0178 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0180 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0181 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0182 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0183 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-5be22f93aac5ce6efd745ccca01cc3d78597bc9b13fabd884d0048a"
+      ]
+    },
+    "M0184 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0185 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0207 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0208 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0209 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0210 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-3683d0f738c07a8cc1e99780f8d62b84f2e079b742d4a1274640727"
+      ]
+    },
+    "M0211 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0212 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0213 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0214 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0215 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0216 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0217 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0219 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0221 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0222 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0223 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0224 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-5be22f93aac5ce6efd745ccca01cc3d78597bc9b13fabd884d0048a"
+      ]
+    },
+    "M0225 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0226 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0247 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0248 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0249 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0251 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0254 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0257 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0258 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-5be22f93aac5ce6efd745ccca01cc3d78597bc9b13fabd884d0048a"
+      ]
+    },
+    "M0259 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0260 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0288 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0289 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0290 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0291 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0293 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0294 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0295 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-5be22f93aac5ce6efd745ccca01cc3d78597bc9b13fabd884d0048a"
+      ]
+    },
+    "M0296 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0297 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0305 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0306 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0309 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0310 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0311 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0312 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0313 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0351 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0354 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0357 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0358 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-5be22f93aac5ce6efd745ccca01cc3d78597bc9b13fabd884d0048a"
+      ]
+    },
+    "M0359 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0360 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0371 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0373 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0375 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0376 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0377 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0378 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0379 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0392 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0393 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0395 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0397 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0398 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0399 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-5be22f93aac5ce6efd745ccca01cc3d78597bc9b13fabd884d0048a"
+      ]
+    },
+    "M0400 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0401 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-30711305bf9935dfb94d5788e34581d28ca8cefde884bfd5f22251d"
+      ]
+    },
+    "M0404 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-a5e5497b35da62e60ac9e37563275af6336dd7113c7dd6b52e6c1ac"
+      ]
+    },
+    "M0405 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-3683d0f738c07a8cc1e99780f8d62b84f2e079b742d4a1274640727"
+      ]
+    },
+    "M0406 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-3683d0f738c07a8cc1e99780f8d62b84f2e079b742d4a1274640727"
+      ]
+    },
+    "M0407 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-3683d0f738c07a8cc1e99780f8d62b84f2e079b742d4a1274640727"
+      ]
+    },
+    "M0409 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-3683d0f738c07a8cc1e99780f8d62b84f2e079b742d4a1274640727"
+      ]
+    },
+    "M0414 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0415 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0416 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0417 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-3683d0f738c07a8cc1e99780f8d62b84f2e079b742d4a1274640727"
+      ]
+    },
+    "M0418 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0425 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0427 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-3683d0f738c07a8cc1e99780f8d62b84f2e079b742d4a1274640727"
+      ]
+    },
+    "M0428 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-3683d0f738c07a8cc1e99780f8d62b84f2e079b742d4a1274640727"
+      ]
+    },
+    "M0429 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-3683d0f738c07a8cc1e99780f8d62b84f2e079b742d4a1274640727"
+      ]
+    },
+    "M0432 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-3683d0f738c07a8cc1e99780f8d62b84f2e079b742d4a1274640727"
+      ]
+    },
+    "M0433 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    },
+    "M0434 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-3683d0f738c07a8cc1e99780f8d62b84f2e079b742d4a1274640727"
+      ]
+    },
+    "M0435 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-3683d0f738c07a8cc1e99780f8d62b84f2e079b742d4a1274640727"
+      ]
+    },
+    "M0436 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-3683d0f738c07a8cc1e99780f8d62b84f2e079b742d4a1274640727"
+      ]
+    },
+    "M0462 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": [
+        "texture-95944b12307e6146d02e8366b05cfa9e819575f63e4dd228c455b31",
+        "texture-cb745152e7f6a6652661431bff138c7bddade65614ce451d0f15d8c",
+        "texture-0bc5b168324e811155f8c8988678124f5e44cf4a3010fb31cc40e4b"
+      ]
+    },
+    "M0478 · MeshStandardMaterial": {
+      "pbr": true,
+      "images": []
+    }
+  },
+  "rays": {
+    "caseton": {
+      "samples": 30,
+      "paired": 30,
+      "lost": 0,
+      "gained": 0,
+      "changed": 30,
+      "before": {
+        "n": 30,
+        "rms": 2.9698959365382964,
+        "median": -1.8409225709252013,
+        "p95abs": 4.0047010743431715,
+        "maxabs": 4.029201074343177
+      },
+      "after": {
+        "n": 30,
+        "rms": 0.15895680005780402,
+        "median": -0.004095178347078843,
+        "p95abs": 0.045632653933011365,
+        "maxabs": 0.8625707762427623
+      },
+      "holdout": {
+        "samples": 7,
+        "paired": 7,
+        "lost": 0,
+        "gained": 0,
+        "changed": 7,
+        "before": {
+          "n": 7,
+          "rms": 2.432868364886707,
+          "median": 1.4020373289771442,
+          "p95abs": 3.9611903931908214,
+          "maxabs": 3.9791858155541036
+        },
+        "after": {
+          "n": 7,
+          "rms": 0.024861113826195536,
+          "median": -0.0028979737572285558,
+          "p95abs": 0.03959369878023579,
+          "maxabs": 0.0434588868431689
+        }
+      }
+    },
+    "este": {
+      "samples": 68,
+      "paired": 68,
+      "lost": 0,
+      "gained": 0,
+      "changed": 68,
+      "before": {
+        "n": 68,
+        "rms": 1.992505903156118,
+        "median": -0.33382082531973367,
+        "p95abs": 5.285695733767,
+        "maxabs": 5.369201074343167
+      },
+      "after": {
+        "n": 68,
+        "rms": 0.03869611967790717,
+        "median": -0.007990136843169182,
+        "p95abs": 0.05000756238028287,
+        "maxabs": 0.24164243151619758
+      },
+      "holdout": {
+        "samples": 15,
+        "paired": 15,
+        "lost": 0,
+        "gained": 0,
+        "changed": 15,
+        "before": {
+          "n": 15,
+          "rms": 2.411085703107554,
+          "median": -0.3098224122337996,
+          "p95abs": 5.320185815554109,
+          "maxabs": 5.369185815554104
+        },
+        "after": {
+          "n": 15,
+          "rms": 0.031566964699191104,
+          "median": -0.008525415163489924,
+          "p95abs": 0.0565454199716484,
+          "maxabs": 0.06402646471933338
+        }
+      }
+    },
+    "castell": {
+      "samples": 127,
+      "paired": 127,
+      "lost": 0,
+      "gained": 0,
+      "changed": 127,
+      "before": {
+        "n": 127,
+        "rms": 1.8916457351659888,
+        "median": 1.8591052000708856,
+        "p95abs": 2.57811716296152,
+        "maxabs": 2.8633263914771447
+      },
+      "after": {
+        "n": 127,
+        "rms": 0.027849908181864846,
+        "median": -0.014671045046299014,
+        "p95abs": 0.052049352902920946,
+        "maxabs": 0.06623232434317572
+      },
+      "holdout": {
+        "samples": 28,
+        "paired": 28,
+        "lost": 0,
+        "gained": 0,
+        "changed": 28,
+        "before": {
+          "n": 28,
+          "rms": 1.878109678124549,
+          "median": 1.7886300413794842,
+          "p95abs": 2.619291082639251,
+          "maxabs": 2.7985156004615135
+        },
+        "after": {
+          "n": 28,
+          "rms": 0.028052578239256967,
+          "median": -0.011159387331453274,
+          "p95abs": 0.053537102013455476,
+          "maxabs": 0.06278505871817686
+        }
+      }
+    },
+    "cadera": {
+      "samples": 20,
+      "paired": 20,
+      "lost": 0,
+      "gained": 0,
+      "changed": 20,
+      "before": {
+        "n": 20,
+        "rms": 0.978053557127845,
+        "median": 0.9619354002662064,
+        "p95abs": 1.2389221861548734,
+        "maxabs": 1.2393414061255754
+      },
+      "after": {
+        "n": 20,
+        "rms": 0.02798990465459133,
+        "median": -0.010365014772858672,
+        "p95abs": 0.053887351186194365,
+        "maxabs": 0.05810849596933565
+      },
+      "holdout": {
+        "samples": 4,
+        "paired": 4,
+        "lost": 0,
+        "gained": 0,
+        "changed": 4,
+        "before": {
+          "n": 4,
+          "rms": 0.9379565654118817,
+          "median": 0.9025588743872959,
+          "p95abs": 1.1673470518775266,
+          "maxabs": 1.2088055174536976
+        },
+        "after": {
+          "n": 4,
+          "rms": 0.026786877555558426,
+          "median": -0.00846041272207998,
+          "p95abs": 0.04139390755779146,
+          "maxabs": 0.04426271985097685
+        }
+      }
+    },
+    "sang1": {
+      "samples": 71,
+      "paired": 71,
+      "lost": 0,
+      "gained": 0,
+      "changed": 71,
+      "before": {
+        "n": 71,
+        "rms": 1.0587524345988617,
+        "median": 1.0472112791724584,
+        "p95abs": 1.2052105467505783,
+        "maxabs": 1.560859960813076
+      },
+      "after": {
+        "n": 71,
+        "rms": 0.06037089453530651,
+        "median": -0.0038883302025425337,
+        "p95abs": 0.06102694104239248,
+        "maxabs": 0.4285204832740135
+      },
+      "holdout": {
+        "samples": 16,
+        "paired": 16,
+        "lost": 0,
+        "gained": 0,
+        "changed": 16,
+        "before": {
+          "n": 16,
+          "rms": 1.0234107259635177,
+          "median": 1.0313879149146388,
+          "p95abs": 1.1018198912329993,
+          "maxabs": 1.139788183469335
+        },
+        "after": {
+          "n": 16,
+          "rms": 0.03130605160125212,
+          "median": -0.013441186647852987,
+          "p95abs": 0.05222704480215867,
+          "maxabs": 0.06478212903067515
+        }
+      }
+    },
+    "sang2": {
+      "samples": 20,
+      "paired": 20,
+      "lost": 0,
+      "gained": 0,
+      "changed": 20,
+      "before": {
+        "n": 20,
+        "rms": 1.074499217079667,
+        "median": 1.0693395140357325,
+        "p95abs": 1.1934698240943349,
+        "maxabs": 1.1943117430396484
+      },
+      "after": {
+        "n": 20,
+        "rms": 0.02484931852339946,
+        "median": -0.006761255007234013,
+        "p95abs": 0.047352288942774136,
+        "maxabs": 0.06320900891348913
+      },
+      "holdout": {
+        "samples": 4,
+        "paired": 4,
+        "lost": 0,
+        "gained": 0,
+        "changed": 4,
+        "before": {
+          "n": 4,
+          "rms": 1.034435268214073,
+          "median": 1.0259203245826143,
+          "p95abs": 1.0776572325415927,
+          "maxabs": 1.0844380858130762
+        },
+        "after": {
+          "n": 4,
+          "rms": 0.024313809792579768,
+          "median": 0.02333914782479951,
+          "p95abs": 0.025402373133972846,
+          "maxabs": 0.025470971804111286
+        }
+      }
+    },
+    "patio": {
+      "samples": 111,
+      "paired": 111,
+      "lost": 0,
+      "gained": 0,
+      "changed": 111,
+      "before": {
+        "n": 111,
+        "rms": 2.2367924384513804,
+        "median": 2.2276717283912006,
+        "p95abs": 2.5529780028052684,
+        "maxabs": 2.618181738156835
+      },
+      "after": {
+        "n": 111,
+        "rms": 0.033917243069382166,
+        "median": -0.002942529421289919,
+        "p95abs": 0.06983489990233949,
+        "maxabs": 0.11953432629628935
+      },
+      "holdout": {
+        "samples": 24,
+        "paired": 24,
+        "lost": 0,
+        "gained": 0,
+        "changed": 24,
+        "before": {
+          "n": 24,
+          "rms": 2.203775407261808,
+          "median": 2.1543534300513585,
+          "p95abs": 2.55342667223886,
+          "maxabs": 2.577801122922452
+        },
+        "after": {
+          "n": 24,
+          "rms": 0.036278564797061125,
+          "median": -0.008846948366603158,
+          "p95abs": 0.05964589120038111,
+          "maxabs": 0.11953432629628935
+        }
+      }
+    },
+    "h18": {
+      "samples": 165,
+      "paired": 165,
+      "lost": 0,
+      "gained": 0,
+      "changed": 165,
+      "before": {
+        "n": 165,
+        "rms": 0.2046931535847878,
+        "median": -0.1949212891869223,
+        "p95abs": 0.2639151856712999,
+        "maxabs": 0.3139212891869221
+      },
+      "after": {
+        "n": 165,
+        "rms": 0.02074513889704871,
+        "median": -0.0005255372337984454,
+        "p95abs": 0.042801650465278826,
+        "maxabs": 0.06117470715567208
+      },
+      "holdout": {
+        "samples": 36,
+        "paired": 36,
+        "lost": 0,
+        "gained": 0,
+        "changed": 36,
+        "before": {
+          "n": 36,
+          "rms": 0.20480398815767095,
+          "median": -0.1949060303978598,
+          "p95abs": 0.27888695691152776,
+          "maxabs": 0.3139212891869221
+        },
+        "after": {
+          "n": 36,
+          "rms": 0.022233858498672435,
+          "median": -0.000323083620514808,
+          "p95abs": 0.046291638245808286,
+          "maxabs": 0.06117470715567208
+        }
+      }
+    },
+    "zone18": {
+      "samples": 165,
+      "paired": 165,
+      "lost": 0,
+      "gained": 0,
+      "changed": 165,
+      "before": {
+        "n": 165,
+        "rms": 0.2046931535847878,
+        "median": -0.1949212891869223,
+        "p95abs": 0.2639151856712999,
+        "maxabs": 0.3139212891869221
+      },
+      "after": {
+        "n": 165,
+        "rms": 0.02074513889704871,
+        "median": -0.0005255372337984454,
+        "p95abs": 0.042801650465278826,
+        "maxabs": 0.06117470715567208
+      }
+    },
+    "h22": {
+      "samples": 25,
+      "paired": 25,
+      "lost": 0,
+      "gained": 0,
+      "changed": 25,
+      "before": {
+        "n": 25,
+        "rms": 2.458114324019255,
+        "median": 2.465198339719336,
+        "p95abs": 2.4932013914771374,
+        "maxabs": 2.5051983397193283
+      },
+      "after": {
+        "n": 25,
+        "rms": 0.0148006212833535,
+        "median": 0.0005486815162072389,
+        "p95abs": 0.02733351081683395,
+        "maxabs": 0.02855954577401576
+      },
+      "holdout": {
+        "samples": 6,
+        "paired": 6,
+        "lost": 0,
+        "gained": 0,
+        "changed": 6,
+        "before": {
+          "n": 6,
+          "rms": 2.4653209097031836,
+          "median": 2.4652135985083987,
+          "p95abs": 2.4977021544165936,
+          "maxabs": 2.5051983397193283
+        },
+        "after": {
+          "n": 6,
+          "rms": 0.017107957077713697,
+          "median": -0.0033734376244183295,
+          "p95abs": 0.02636778558231967,
+          "maxabs": 0.02855954577401576
+        }
+      }
+    },
+    "zone22": {
+      "samples": 25,
+      "paired": 25,
+      "lost": 0,
+      "gained": 0,
+      "changed": 25,
+      "before": {
+        "n": 25,
+        "rms": 2.458114324019255,
+        "median": 2.465198339719336,
+        "p95abs": 2.4932013914771374,
+        "maxabs": 2.5051983397193283
+      },
+      "after": {
+        "n": 25,
+        "rms": 0.0148006212833535,
+        "median": 0.0005486815162072389,
+        "p95abs": 0.02733351081683395,
+        "maxabs": 0.02855954577401576
+      }
+    },
+    "h42": {
+      "samples": 19,
+      "paired": 19,
+      "lost": 0,
+      "gained": 0,
+      "changed": 19,
+      "before": {
+        "n": 19,
+        "rms": 1.1459914673236673,
+        "median": -1.1364038331322348,
+        "p95abs": 1.2214038331322328,
+        "maxabs": 1.2664038331322303
+      },
+      "after": {
+        "n": 19,
+        "rms": 0.031025449127554235,
+        "median": 0.011223730344326555,
+        "p95abs": 0.05436861584707911,
+        "maxabs": 0.06214968274160526
+      },
+      "holdout": {
+        "samples": 4,
+        "paired": 4,
+        "lost": 0,
+        "gained": 0,
+        "changed": 4,
+        "before": {
+          "n": 4,
+          "rms": 1.1314956340571116,
+          "median": -1.131396203737708,
+          "p95abs": 1.1464015443138806,
+          "maxabs": 1.14640383313224
+        },
+        "after": {
+          "n": 4,
+          "rms": 0.03287842708286539,
+          "median": 0.026494116086510644,
+          "p95abs": 0.040364202756433085,
+          "maxabs": 0.04102109362557371
+        }
+      }
+    },
+    "zone42": {
+      "samples": 19,
+      "paired": 19,
+      "lost": 0,
+      "gained": 0,
+      "changed": 19,
+      "before": {
+        "n": 19,
+        "rms": 1.1459914673236673,
+        "median": -1.1364038331322348,
+        "p95abs": 1.2214038331322328,
+        "maxabs": 1.2664038331322303
+      },
+      "after": {
+        "n": 19,
+        "rms": 0.031025449127554235,
+        "median": 0.011223730344326555,
+        "p95abs": 0.05436861584707911,
+        "maxabs": 0.06214968274160526
+      }
+    },
+    "h64": {
+      "samples": 69,
+      "paired": 69,
+      "lost": 0,
+      "gained": 0,
+      "changed": 69,
+      "before": {
+        "n": 69,
+        "rms": 0.947745330866447,
+        "median": 0.8582403319068277,
+        "p95abs": 1.416854833859952,
+        "maxabs": 1.6120910399146453
+      },
+      "after": {
+        "n": 69,
+        "rms": 0.02069200873853756,
+        "median": -0.009935937624419466,
+        "p95abs": 0.04059206555410526,
+        "maxabs": 0.0549048096947331
+      },
+      "holdout": {
+        "samples": 15,
+        "paired": 15,
+        "lost": 0,
+        "gained": 0,
+        "changed": 15,
+        "before": {
+          "n": 15,
+          "rms": 0.9864861449358595,
+          "median": 0.9710925047583885,
+          "p95abs": 1.3585650389380788,
+          "maxabs": 1.4183111326880748
+        },
+        "after": {
+          "n": 15,
+          "rms": 0.026501958614143853,
+          "median": -0.014047876100988788,
+          "p95abs": 0.04621718762441702,
+          "maxabs": 0.0504187257103581
+        }
+      }
+    },
+    "zone64": {
+      "samples": 69,
+      "paired": 69,
+      "lost": 0,
+      "gained": 0,
+      "changed": 69,
+      "before": {
+        "n": 69,
+        "rms": 0.947745330866447,
+        "median": 0.8582403319068277,
+        "p95abs": 1.416854833859952,
+        "maxabs": 1.6120910399146453
+      },
+      "after": {
+        "n": 69,
+        "rms": 0.02069200873853756,
+        "median": -0.009935937624419466,
+        "p95abs": 0.04059206555410526,
+        "maxabs": 0.0549048096947331
+      }
+    },
+    "h89": {
+      "samples": 33,
+      "paired": 33,
+      "lost": 0,
+      "gained": 0,
+      "changed": 33,
+      "before": {
+        "n": 33,
+        "rms": 1.6872109990997615,
+        "median": 1.678157934445892,
+        "p95abs": 1.9715069334693311,
+        "maxabs": 1.984434179563081
+      },
+      "after": {
+        "n": 33,
+        "rms": 0.010496855068326165,
+        "median": -0.0006823975853649245,
+        "p95abs": 0.020105707982932586,
+        "maxabs": 0.02059328625723822
+      },
+      "holdout": {
+        "samples": 7,
+        "paired": 7,
+        "lost": 0,
+        "gained": 0,
+        "changed": 7,
+        "before": {
+          "n": 7,
+          "rms": 1.7846484882560072,
+          "median": 1.84825375964121,
+          "p95abs": 1.9824017088599561,
+          "maxabs": 1.984434179563081
+        },
+        "after": {
+          "n": 7,
+          "rms": 0.013085177694894916,
+          "median": -0.001359887819731398,
+          "p95abs": 0.019567163210362535,
+          "maxabs": 0.02059328625723822
+        }
+      }
+    },
+    "zone89": {
+      "samples": 33,
+      "paired": 33,
+      "lost": 0,
+      "gained": 0,
+      "changed": 33,
+      "before": {
+        "n": 33,
+        "rms": 1.6872109990997615,
+        "median": 1.678157934445892,
+        "p95abs": 1.9715069334693311,
+        "maxabs": 1.984434179563081
+      },
+      "after": {
+        "n": 33,
+        "rms": 0.010496855068326165,
+        "median": -0.0006823975853649245,
+        "p95abs": 0.020105707982932586,
+        "maxabs": 0.02059328625723822
+      }
+    },
+    "h100": {
+      "samples": 27,
+      "paired": 27,
+      "lost": 0,
+      "gained": 0,
+      "changed": 27,
+      "before": {
+        "n": 27,
+        "rms": 0.6948656204652226,
+        "median": -0.6798614747337979,
+        "p95abs": 0.8650954835228646,
+        "maxabs": 0.8860028321556683
+      },
+      "after": {
+        "n": 27,
+        "rms": 0.02519277122769195,
+        "median": -0.004652124147852987,
+        "p95abs": 0.04022026606350834,
+        "maxabs": 0.10047604968026747
+      },
+      "holdout": {
+        "samples": 6,
+        "paired": 6,
+        "lost": 0,
+        "gained": 0,
+        "changed": 6,
+        "before": {
+          "n": 6,
+          "rms": 0.6986859163377375,
+          "median": -0.7282446534447331,
+          "p95abs": 0.7772996766380942,
+          "maxabs": 0.780081811647861
+        },
+        "after": {
+          "n": 6,
+          "rms": 0.04290156789616574,
+          "median": -0.0019632203392632164,
+          "p95abs": 0.08179411614872834,
+          "maxabs": 0.10047604968026747
+        }
+      }
+    },
+    "zone100": {
+      "samples": 27,
+      "paired": 27,
+      "lost": 0,
+      "gained": 0,
+      "changed": 27,
+      "before": {
+        "n": 27,
+        "rms": 0.6948656204652226,
+        "median": -0.6798614747337979,
+        "p95abs": 0.8650954835228646,
+        "maxabs": 0.8860028321556683
+      },
+      "after": {
+        "n": 27,
+        "rms": 0.02519277122769195,
+        "median": -0.004652124147852987,
+        "p95abs": 0.04022026606350834,
+        "maxabs": 0.10047604968026747
+      }
+    },
+    "zone126": {
+      "samples": 16,
+      "paired": 16,
+      "lost": 0,
+      "gained": 0,
+      "changed": 16,
+      "before": {
+        "n": 16,
+        "rms": 4.342819499348836,
+        "median": -3.9942010743431737,
+        "p95abs": 5.316685815554109,
+        "maxabs": 5.369185815554104
+      },
+      "after": {
+        "n": 16,
+        "rms": 0.06215932091852704,
+        "median": -0.004095178347078843,
+        "p95abs": 0.08673157965204936,
+        "maxabs": 0.24164243151619758
+      }
+    },
+    "zone130": {
+      "samples": 45,
+      "paired": 45,
+      "lost": 0,
+      "gained": 0,
+      "changed": 45,
+      "before": {
+        "n": 45,
+        "rms": 0.4272578570204411,
+        "median": -0.13899538586660753,
+        "p95abs": 0.8802745606712961,
+        "maxabs": 0.9151989991478615
+      },
+      "after": {
+        "n": 45,
+        "rms": 0.024363178549046006,
+        "median": -0.009229760866602987,
+        "p95abs": 0.04408156750723151,
+        "maxabs": 0.05333925793692629
+      }
+    },
+    "h142": {
+      "samples": 65,
+      "paired": 65,
+      "lost": 0,
+      "gained": 0,
+      "changed": 65,
+      "before": {
+        "n": 65,
+        "rms": 0.9474787782478715,
+        "median": 1.012162451047459,
+        "p95abs": 1.3004039061255752,
+        "maxabs": 1.3114349119849606
+      },
+      "after": {
+        "n": 65,
+        "rms": 0.02710956625461337,
+        "median": -0.004602075319738219,
+        "p95abs": 0.04781398938223446,
+        "maxabs": 0.06834902356192174
+      },
+      "holdout": {
+        "samples": 14,
+        "paired": 14,
+        "lost": 0,
+        "gained": 0,
+        "changed": 14,
+        "before": {
+          "n": 14,
+          "rms": 1.0795990623612293,
+          "median": 1.1917937987037064,
+          "p95abs": 1.3105569517798776,
+          "maxabs": 1.3114349119849606
+        },
+        "after": {
+          "n": 14,
+          "rms": 0.028808241602981236,
+          "median": 0.012706884641204397,
+          "p95abs": 0.04779061291739168,
+          "maxabs": 0.05053042004630015
+        }
+      }
+    },
+    "zone142": {
+      "samples": 65,
+      "paired": 65,
+      "lost": 0,
+      "gained": 0,
+      "changed": 65,
+      "before": {
+        "n": 65,
+        "rms": 0.9474787782478715,
+        "median": 1.012162451047459,
+        "p95abs": 1.3004039061255752,
+        "maxabs": 1.3114349119849606
+      },
+      "after": {
+        "n": 65,
+        "rms": 0.02710956625461337,
+        "median": -0.004602075319738219,
+        "p95abs": 0.04781398938223446,
+        "maxabs": 0.06834902356192174
+      }
+    },
+    "zone163": {
+      "samples": 406,
+      "paired": 406,
+      "lost": 0,
+      "gained": 0,
+      "changed": 406,
+      "before": {
+        "n": 406,
+        "rms": 1.7666225063992222,
+        "median": 1.7641745970435494,
+        "p95abs": 2.5091639464087763,
+        "maxabs": 2.8633263914771447
+      },
+      "after": {
+        "n": 406,
+        "rms": 0.12718595809076202,
+        "median": -0.007950647097075603,
+        "p95abs": 0.07234342028572982,
+        "maxabs": 1.2585687501244252
+      }
+    },
+    "h173": {
+      "samples": 15,
+      "paired": 15,
+      "lost": 0,
+      "gained": 0,
+      "changed": 15,
+      "before": {
+        "n": 15,
+        "rms": 3.2530790004971255,
+        "median": -3.252399072390048,
+        "p95abs": 3.2723883912377003,
+        "maxabs": 3.2723990723900442
+      },
+      "after": {
+        "n": 15,
+        "rms": 0.007159469771112599,
+        "median": 8.811022713928196e-05,
+        "p95abs": 0.012010766725980195,
+        "maxabs": 0.017999047975976623
+      },
+      "holdout": {
+        "samples": 3,
+        "paired": 3,
+        "lost": 0,
+        "gained": 0,
+        "changed": 3,
+        "before": {
+          "n": 3,
+          "rms": 3.2557358185054817,
+          "median": -3.252399072390048,
+          "p95abs": 3.26139907239004,
+          "maxabs": 3.262399072390039
+        },
+        "after": {
+          "n": 3,
+          "rms": 0.011612279059545249,
+          "median": -0.008975610475985718,
+          "p95abs": 0.017096704225977533,
+          "maxabs": 0.017999047975976623
+        }
+      }
+    },
+    "zone173": {
+      "samples": 15,
+      "paired": 15,
+      "lost": 0,
+      "gained": 0,
+      "changed": 15,
+      "before": {
+        "n": 15,
+        "rms": 3.2530790004971255,
+        "median": -3.252399072390048,
+        "p95abs": 3.2723883912377003,
+        "maxabs": 3.2723990723900442
+      },
+      "after": {
+        "n": 15,
+        "rms": 0.007159469771112599,
+        "median": 8.811022713928196e-05,
+        "p95abs": 0.012010766725980195,
+        "maxabs": 0.017999047975976623
+      }
+    },
+    "teja183a": {
+      "samples": 73,
+      "paired": 73,
+      "lost": 0,
+      "gained": 0,
+      "changed": 73,
+      "before": {
+        "n": 73,
+        "rms": 0.6209849848237913,
+        "median": 0.059241552609961445,
+        "p95abs": 0.20389523913339072,
+        "maxabs": 3.1933260252662024
+      },
+      "after": {
+        "n": 73,
+        "rms": 0.5997890776188787,
+        "median": -0.005687036257228328,
+        "p95abs": 0.057978173952545724,
+        "maxabs": 3.14667990710214
+      },
+      "holdout": {
+        "samples": 16,
+        "paired": 16,
+        "lost": 0,
+        "gained": 0,
+        "changed": 16,
+        "before": {
+          "n": 16,
+          "rms": 1.0453943761388396,
+          "median": 0.0621358397193319,
+          "p95abs": 2.872624883908781,
+          "maxabs": 3.0935219481177683
+        },
+        "after": {
+          "n": 16,
+          "rms": 1.0101364042112062,
+          "median": 0.004251318234956614,
+          "p95abs": 2.7449965574927653,
+          "maxabs": 3.0561989500708933
+        }
+      }
+    },
+    "teja183b": {
+      "samples": 120,
+      "paired": 120,
+      "lost": 0,
+      "gained": 0,
+      "changed": 120,
+      "before": {
+        "n": 120,
+        "rms": 0.2575689664259913,
+        "median": 0.24354453112557906,
+        "p95abs": 0.37300757433846954,
+        "maxabs": 0.41321860339120065
+      },
+      "after": {
+        "n": 120,
+        "rms": 0.027765200666740934,
+        "median": -0.0019287965111374206,
+        "p95abs": 0.05341853404752043,
+        "maxabs": 0.07656167004628855
+      },
+      "holdout": {
+        "samples": 26,
+        "paired": 26,
+        "lost": 0,
+        "gained": 0,
+        "changed": 26,
+        "before": {
+          "n": 26,
+          "rms": 0.28467730461968854,
+          "median": 0.2841493895240177,
+          "p95abs": 0.38739645983651627,
+          "maxabs": 0.41321860339120065
+        },
+        "after": {
+          "n": 26,
+          "rms": 0.03326076903794016,
+          "median": 0.000504369992768261,
+          "p95abs": 0.061181378236035755,
+          "maxabs": 0.07656167004628855
+        }
+      }
+    },
+    "zone183": {
+      "samples": 216,
+      "paired": 216,
+      "lost": 0,
+      "gained": 0,
+      "changed": 216,
+      "before": {
+        "n": 216,
+        "rms": 0.40969636829388223,
+        "median": 0.15475272204354695,
+        "p95abs": 0.35965384509042053,
+        "maxabs": 3.1933260252662024
+      },
+      "after": {
+        "n": 216,
+        "rms": 0.3497818076608309,
+        "median": -0.007655725222079468,
+        "p95abs": 0.05870110486074864,
+        "maxabs": 3.14667990710214
+      }
+    },
+    "h224": {
+      "samples": 63,
+      "paired": 63,
+      "lost": 0,
+      "gained": 0,
+      "changed": 63,
+      "before": {
+        "n": 63,
+        "rms": 1.8345419815351178,
+        "median": 1.7916725828833933,
+        "p95abs": 2.176231786984957,
+        "maxabs": 2.251396093625573
+      },
+      "after": {
+        "n": 63,
+        "rms": 0.021516721303983685,
+        "median": 0.001400366086514282,
+        "p95abs": 0.03755356432870229,
+        "maxabs": 0.039494409304111855
+      },
+      "holdout": {
+        "samples": 14,
+        "paired": 14,
+        "lost": 0,
+        "gained": 0,
+        "changed": 14,
+        "before": {
+          "n": 14,
+          "rms": 1.8163971745547438,
+          "median": 1.787397680539648,
+          "p95abs": 2.105236517209562,
+          "maxabs": 2.1192922117896416
+        },
+        "after": {
+          "n": 14,
+          "rms": 0.024219802434137128,
+          "median": 0.006664343137295248,
+          "p95abs": 0.037481654090062475,
+          "maxabs": 0.03921286608651542
+        }
+      }
+    },
+    "zone224": {
+      "samples": 63,
+      "paired": 63,
+      "lost": 0,
+      "gained": 0,
+      "changed": 63,
+      "before": {
+        "n": 63,
+        "rms": 1.8345419815351178,
+        "median": 1.7916725828833933,
+        "p95abs": 2.176231786984957,
+        "maxabs": 2.251396093625573
+      },
+      "after": {
+        "n": 63,
+        "rms": 0.021516721303983685,
+        "median": 0.001400366086514282,
+        "p95abs": 0.03755356432870229,
+        "maxabs": 0.039494409304111855
+      }
+    },
+    "h248": {
+      "samples": 17,
+      "paired": 17,
+      "lost": 0,
+      "gained": 0,
+      "changed": 17,
+      "before": {
+        "n": 17,
+        "rms": 0.2679081984972328,
+        "median": -0.2216910645775414,
+        "p95abs": 0.45369411633535317,
+        "maxabs": 0.501706323366605
+      },
+      "after": {
+        "n": 17,
+        "rms": 0.01688227076651571,
+        "median": 0.008306494016210308,
+        "p95abs": 0.028769907151905715,
+        "maxabs": 0.04201027844473515
+      },
+      "holdout": {
+        "samples": 4,
+        "paired": 4,
+        "lost": 0,
+        "gained": 0,
+        "changed": 4,
+        "before": {
+          "n": 4,
+          "rms": 0.2562331364925834,
+          "median": -0.18669869397208316,
+          "p95abs": 0.38621929333730654,
+          "maxabs": 0.4117215821556641
+        },
+        "after": {
+          "n": 4,
+          "rms": 0.019512190668635528,
+          "median": 0.02035452868417309,
+          "p95abs": 0.025184881467372123,
+          "maxabs": 0.02545981432869837
+        }
+      }
+    },
+    "zone248": {
+      "samples": 17,
+      "paired": 17,
+      "lost": 0,
+      "gained": 0,
+      "changed": 17,
+      "before": {
+        "n": 17,
+        "rms": 0.2679081984972328,
+        "median": -0.2216910645775414,
+        "p95abs": 0.45369411633535317,
+        "maxabs": 0.501706323366605
+      },
+      "after": {
+        "n": 17,
+        "rms": 0.01688227076651571,
+        "median": 0.008306494016210308,
+        "p95abs": 0.028769907151905715,
+        "maxabs": 0.04201027844473515
+      }
+    },
+    "h258": {
+      "samples": 48,
+      "paired": 48,
+      "lost": 0,
+      "gained": 0,
+      "changed": 48,
+      "before": {
+        "n": 48,
+        "rms": 2.2549442005672735,
+        "median": -2.2408234498314457,
+        "p95abs": 2.4549672791771506,
+        "maxabs": 2.515783471804113
+      },
+      "after": {
+        "n": 48,
+        "rms": 0.013922637141427666,
+        "median": 0.0030721190162026346,
+        "p95abs": 0.029352026242762005,
+        "maxabs": 0.03470375989004992
+      },
+      "holdout": {
+        "samples": 11,
+        "paired": 11,
+        "lost": 0,
+        "gained": 0,
+        "changed": 11,
+        "before": {
+          "n": 11,
+          "rms": 2.198610405108715,
+          "median": -2.168666772585354,
+          "p95abs": 2.417526025515045,
+          "maxabs": 2.472570581179113
+        },
+        "after": {
+          "n": 11,
+          "rms": 0.015441023068880873,
+          "median": 0.009759741086512008,
+          "p95abs": 0.025834570188074224,
+          "maxabs": 0.029886083859949508
+        }
+      }
+    },
+    "zone258": {
+      "samples": 48,
+      "paired": 48,
+      "lost": 0,
+      "gained": 0,
+      "changed": 48,
+      "before": {
+        "n": 48,
+        "rms": 2.2549442005672735,
+        "median": -2.2408234498314457,
+        "p95abs": 2.4549672791771506,
+        "maxabs": 2.515783471804113
+      },
+      "after": {
+        "n": 48,
+        "rms": 0.013922637141427666,
+        "median": 0.0030721190162026346,
+        "p95abs": 0.029352026242762005,
+        "maxabs": 0.03470375989004992
+      }
+    },
+    "teja295a": {
+      "samples": 47,
+      "paired": 47,
+      "lost": 0,
+      "gained": 0,
+      "changed": 47,
+      "before": {
+        "n": 47,
+        "rms": 1.433871534803649,
+        "median": 1.450077123899021,
+        "p95abs": 1.8943592283912007,
+        "maxabs": 2.0218166258521393
+      },
+      "after": {
+        "n": 47,
+        "rms": 0.026036661961926083,
+        "median": -0.004905175905676629,
+        "p95abs": 0.0450269410423914,
+        "maxabs": 0.05052102063223174
+      },
+      "holdout": {
+        "samples": 10,
+        "paired": 10,
+        "lost": 0,
+        "gained": 0,
+        "changed": 10,
+        "before": {
+          "n": 10,
+          "rms": 1.4861699793245178,
+          "median": 1.3651940062232413,
+          "p95abs": 1.9411003477759663,
+          "maxabs": 2.0218166258521393
+        },
+        "after": {
+          "n": 10,
+          "rms": 0.03534501455860449,
+          "median": 0.009941625852142977,
+          "p95abs": 0.04545119641348094,
+          "maxabs": 0.04625100110098401
+        }
+      }
+    },
+    "teja295b": {
+      "samples": 63,
+      "paired": 63,
+      "lost": 0,
+      "gained": 0,
+      "changed": 63,
+      "before": {
+        "n": 63,
+        "rms": 1.6075991442793558,
+        "median": 1.5204933836646433,
+        "p95abs": 2.3157715208716723,
+        "maxabs": 2.4135939696021467
+      },
+      "after": {
+        "n": 63,
+        "rms": 0.02533042873504949,
+        "median": -0.0029355714134879918,
+        "p95abs": 0.0488564088158256,
+        "maxabs": 0.06954689953848003
+      },
+      "holdout": {
+        "samples": 14,
+        "paired": 14,
+        "lost": 0,
+        "gained": 0,
+        "changed": 14,
+        "before": {
+          "n": 14,
+          "rms": 1.8743919293884759,
+          "median": 1.8382936766333984,
+          "p95abs": 2.3908800718970675,
+          "maxabs": 2.4135939696021467
+        },
+        "after": {
+          "n": 14,
+          "rms": 0.029112675733575153,
+          "median": -0.002094201784572647,
+          "p95abs": 0.06067565320059458,
+          "maxabs": 0.06954689953848003
+        }
+      }
+    },
+    "zone295": {
+      "samples": 118,
+      "paired": 118,
+      "lost": 0,
+      "gained": 0,
+      "changed": 118,
+      "before": {
+        "n": 118,
+        "rms": 1.497517753159624,
+        "median": 1.4013326170630833,
+        "p95abs": 2.2045794432349517,
+        "maxabs": 2.4135939696021467
+      },
+      "after": {
+        "n": 118,
+        "rms": 0.02543339559485552,
+        "median": -0.002800378542389126,
+        "p95abs": 0.04643392346426508,
+        "maxabs": 0.06954689953848003
+      }
+    },
+    "h312": {
+      "samples": 19,
+      "paired": 19,
+      "lost": 0,
+      "gained": 0,
+      "changed": 19,
+      "before": {
+        "n": 19,
+        "rms": 2.304521284967445,
+        "median": 2.306908178586511,
+        "p95abs": 2.357906652707615,
+        "maxabs": 2.3668929197974506
+      },
+      "after": {
+        "n": 19,
+        "rms": 0.008207924395159619,
+        "median": 0.00034384753182337136,
+        "p95abs": 0.014181188840429104,
+        "maxabs": 0.019251928586513145
+      },
+      "holdout": {
+        "samples": 4,
+        "paired": 4,
+        "lost": 0,
+        "gained": 0,
+        "changed": 4,
+        "before": {
+          "n": 4,
+          "rms": 2.329569421267646,
+          "median": 2.3319081785865166,
+          "p95abs": 2.3569081785865222,
+          "maxabs": 2.3569081785865222
+        },
+        "after": {
+          "n": 4,
+          "rms": 0.008026256769879546,
+          "median": 0.0030583861060478057,
+          "p95abs": 0.01082079964763949,
+          "maxabs": 0.010922631960355034
+        }
+      }
+    },
+    "zone312": {
+      "samples": 19,
+      "paired": 19,
+      "lost": 0,
+      "gained": 0,
+      "changed": 19,
+      "before": {
+        "n": 19,
+        "rms": 2.304521284967445,
+        "median": 2.306908178586511,
+        "p95abs": 2.357906652707615,
+        "maxabs": 2.3668929197974506
+      },
+      "after": {
+        "n": 19,
+        "rms": 0.008207924395159619,
+        "median": 0.00034384753182337136,
+        "p95abs": 0.014181188840429104,
+        "maxabs": 0.019251928586513145
+      }
+    },
+    "h358": {
+      "samples": 93,
+      "paired": 93,
+      "lost": 0,
+      "gained": 0,
+      "changed": 93,
+      "before": {
+        "n": 93,
+        "rms": 2.000469173721057,
+        "median": -2.0127292725853607,
+        "p95abs": 2.2750096680931704,
+        "maxabs": 2.486609277468176
+      },
+      "after": {
+        "n": 93,
+        "rms": 0.13696596148313875,
+        "median": -0.0008133790306743549,
+        "p95abs": 0.3520567628197369,
+        "maxabs": 0.6946152589134869
+      },
+      "holdout": {
+        "samples": 20,
+        "paired": 20,
+        "lost": 0,
+        "gained": 0,
+        "changed": 20,
+        "before": {
+          "n": 20,
+          "rms": 1.998437243747668,
+          "median": -2.010423974733797,
+          "p95abs": 2.2181468140892697,
+          "maxabs": 2.2674454591087994
+        },
+        "after": {
+          "n": 20,
+          "rms": 0.18374546011364828,
+          "median": 0.00129630114511059,
+          "p95abs": 0.3799938599877026,
+          "maxabs": 0.6946152589134869
+        }
+      }
+    },
+    "zone358": {
+      "samples": 93,
+      "paired": 93,
+      "lost": 0,
+      "gained": 0,
+      "changed": 93,
+      "before": {
+        "n": 93,
+        "rms": 2.000469173721057,
+        "median": -2.0127292725853607,
+        "p95abs": 2.2750096680931704,
+        "maxabs": 2.486609277468176
+      },
+      "after": {
+        "n": 93,
+        "rms": 0.13696596148313875,
+        "median": -0.0008133790306743549,
+        "p95abs": 0.3520567628197369,
+        "maxabs": 0.6946152589134869
+      }
+    },
+    "h378": {
+      "samples": 16,
+      "paired": 16,
+      "lost": 0,
+      "gained": 0,
+      "changed": 16,
+      "before": {
+        "n": 16,
+        "rms": 1.6184265889162035,
+        "median": 1.635120703000581,
+        "p95abs": 1.822620703000581,
+        "maxabs": 1.8301207030005742
+      },
+      "after": {
+        "n": 16,
+        "rms": 0.030956520076584695,
+        "median": 0.004881140012301444,
+        "p95abs": 0.05265761731192242,
+        "maxabs": 0.05649917004629401
+      },
+      "holdout": {
+        "samples": 4,
+        "paired": 4,
+        "lost": 0,
+        "gained": 0,
+        "changed": 4,
+        "before": {
+          "n": 4,
+          "rms": 1.5964796490602793,
+          "median": 1.5501054442115176,
+          "p95abs": 1.7470924742408114,
+          "maxabs": 1.780090185422452
+        },
+        "after": {
+          "n": 4,
+          "rms": 0.0318847691855096,
+          "median": -0.004641565065824693,
+          "p95abs": 0.044176472080877,
+          "maxabs": 0.044957739133394625
+        }
+      }
+    },
+    "zone378": {
+      "samples": 16,
+      "paired": 16,
+      "lost": 0,
+      "gained": 0,
+      "changed": 16,
+      "before": {
+        "n": 16,
+        "rms": 1.6184265889162035,
+        "median": 1.635120703000581,
+        "p95abs": 1.822620703000581,
+        "maxabs": 1.8301207030005742
+      },
+      "after": {
+        "n": 16,
+        "rms": 0.030956520076584695,
+        "median": 0.004881140012301444,
+        "p95abs": 0.05265761731192242,
+        "maxabs": 0.05649917004629401
+      }
+    },
+    "teja399a": {
+      "samples": 67,
+      "paired": 67,
+      "lost": 0,
+      "gained": 0,
+      "changed": 67,
+      "before": {
+        "n": 67,
+        "rms": 0.3106917587772492,
+        "median": -0.2978938233666071,
+        "p95abs": 0.4348857056908244,
+        "maxabs": 0.5551374757103531
+      },
+      "after": {
+        "n": 67,
+        "rms": 0.04604951938924419,
+        "median": -0.0033552491478587854,
+        "p95abs": 0.09842458508535813,
+        "maxabs": 0.1696852052025406
+      },
+      "holdout": {
+        "samples": 15,
+        "paired": 15,
+        "lost": 0,
+        "gained": 0,
+        "changed": 15,
+        "before": {
+          "n": 15,
+          "rms": 0.3370499693005272,
+          "median": -0.32874404309316674,
+          "p95abs": 0.4620899903587939,
+          "maxabs": 0.542266992311923
+        },
+        "after": {
+          "n": 15,
+          "rms": 0.05932317165360425,
+          "median": -0.0033552491478587854,
+          "p95abs": 0.14423909924551592,
+          "maxabs": 0.1624299561791105
+        }
+      }
+    },
+    "teja399b": {
+      "samples": 103,
+      "paired": 103,
+      "lost": 0,
+      "gained": 0,
+      "changed": 103,
+      "before": {
+        "n": 103,
+        "rms": 0.21500729676920186,
+        "median": 0.1622544920630844,
+        "p95abs": 0.3589498045630776,
+        "maxabs": 0.4256474363990179
+      },
+      "after": {
+        "n": 103,
+        "rms": 0.029144660118170032,
+        "median": -0.004004663210352533,
+        "p95abs": 0.05740642832219293,
+        "maxabs": 0.0667933594994139
+      },
+      "holdout": {
+        "samples": 23,
+        "paired": 23,
+        "lost": 0,
+        "gained": 0,
+        "changed": 23,
+        "before": {
+          "n": 23,
+          "rms": 0.2354969565692883,
+          "median": 0.22024216296151167,
+          "p95abs": 0.35317203356699023,
+          "maxabs": 0.3689762938208929
+        },
+        "after": {
+          "n": 23,
+          "rms": 0.025401241441756702,
+          "median": 0.00048203112558553585,
+          "p95abs": 0.04003328869863338,
+          "maxabs": 0.05970900891348663
+        }
+      }
+    },
+    "zone399": {
+      "samples": 182,
+      "paired": 182,
+      "lost": 0,
+      "gained": 0,
+      "changed": 182,
+      "before": {
+        "n": 182,
+        "rms": 0.2734299236395127,
+        "median": -0.0663615357689551,
+        "p95abs": 0.4391049134545035,
+        "maxabs": 0.5551374757103531
+      },
+      "after": {
+        "n": 182,
+        "rms": 0.037623206861678644,
+        "median": -0.006331628542390888,
+        "p95abs": 0.06521190808340832,
+        "maxabs": 0.1696852052025406
+      }
+    },
+    "magdalena": {
+      "samples": 21,
+      "paired": 21,
+      "lost": 0,
+      "gained": 0,
+      "changed": 21,
+      "before": {
+        "n": 21,
+        "rms": 0.5262115513333033,
+        "median": 0.4150701658912084,
+        "p95abs": 0.8940701658912076,
+        "maxabs": 0.9440701658912047
+      },
+      "after": {
+        "n": 21,
+        "rms": 0.03305882195356851,
+        "median": -0.0033612305931711717,
+        "p95abs": 0.05797146008535492,
+        "maxabs": 0.08846865246816549
+      },
+      "holdout": {
+        "samples": 5,
+        "paired": 5,
+        "lost": 0,
+        "gained": 0,
+        "changed": 5,
+        "before": {
+          "n": 5,
+          "rms": 0.5489333933821162,
+          "median": 0.48505490710213905,
+          "p95abs": 0.8302701658912071,
+          "maxabs": 0.8940701658912076
+        },
+        "after": {
+          "n": 5,
+          "rms": 0.032850341583341006,
+          "median": -0.027457299929110945,
+          "p95abs": 0.05323203137441794,
+          "maxabs": 0.05797146008535492
+        }
+      }
+    },
+    "magdalena_all": {
+      "samples": 26,
+      "paired": 26,
+      "lost": 0,
+      "gained": 0,
+      "changed": 23,
+      "before": {
+        "n": 26,
+        "rms": 0.608900859551509,
+        "median": 0.4550549071021379,
+        "p95abs": 0.9969433348365193,
+        "maxabs": 1.076943334836514
+      },
+      "after": {
+        "n": 26,
+        "rms": 0.3470826487695834,
+        "median": -0.0020230347923870795,
+        "p95abs": 0.9969433348365193,
+        "maxabs": 1.076943334836514
+      }
+    },
+    "ermita_entera": {
+      "samples": 23,
+      "paired": 23,
+      "lost": 0,
+      "gained": 0,
+      "changed": 23,
+      "before": {
+        "n": 23,
+        "rms": 0.5328775631060136,
+        "median": 0.4150701658912084,
+        "p95abs": 0.8931686400123012,
+        "maxabs": 0.9440701658912047
+      },
+      "after": {
+        "n": 23,
+        "rms": 0.03189947062012268,
+        "median": -0.003604150515045035,
+        "p95abs": 0.057603327736252645,
+        "maxabs": 0.08846865246816549
+      }
+    },
+    "solar_calle": {
+      "samples": 41,
+      "paired": 41,
+      "lost": 0,
+      "gained": 0,
+      "changed": 4,
+      "before": {
+        "n": 41,
+        "rms": 1.9687145996819582,
+        "median": 0.3465047362037055,
+        "p95abs": 6.732931738156829,
+        "maxabs": 6.752946996945894
+      },
+      "after": {
+        "n": 41,
+        "rms": 0.33970841745194086,
+        "median": 0.3280049803443319,
+        "p95abs": 0.45807150866464497,
+        "maxabs": 0.491743383664641
+      }
+    },
+    "solar_edif": {
+      "samples": 21,
+      "paired": 21,
+      "lost": 0,
+      "gained": 0,
+      "changed": 21,
+      "before": {
+        "n": 21,
+        "rms": 6.66065655548405,
+        "median": 6.592926244992768,
+        "p95abs": 7.102926244992766,
+        "maxabs": 7.15292624499277
+      },
+      "after": {
+        "n": 21,
+        "rms": 0.3933481788450631,
+        "median": 0.20800070788339298,
+        "p95abs": 0.6890010740943282,
+        "maxabs": 0.7235011961646407
+      }
+    },
+    "solar_suelo": {
+      "samples": 93,
+      "paired": 93,
+      "lost": 0,
+      "gained": 0,
+      "changed": 93,
+      "before": {
+        "n": 93,
+        "rms": 6.938573059860925,
+        "median": 7.002926244992764,
+        "p95abs": 7.156920141477144,
+        "maxabs": 7.192926244992769
+      },
+      "after": {
+        "n": 93,
+        "rms": 0.722316796786253,
+        "median": 0.7140016844458899,
+        "p95abs": 0.9401974852271394,
+        "maxabs": 0.9725026610083916
+      }
+    },
+    "solar_baja": {
+      "samples": 37,
+      "paired": 37,
+      "lost": 0,
+      "gained": 0,
+      "changed": 37,
+      "before": {
+        "n": 37,
+        "rms": 6.400997153153881,
+        "median": 6.40292624499277,
+        "p95abs": 6.626926244992766,
+        "maxabs": 6.822941503781827
+      },
+      "after": {
+        "n": 37,
+        "rms": 0.3871190867327311,
+        "median": 0.31752890612558105,
+        "p95abs": 0.6090536863990147,
+        "maxabs": 0.7540022947974521
+      }
+    },
+    "solar_perimetro": {
+      "samples": 25,
+      "paired": 25,
+      "lost": 0,
+      "gained": 0,
+      "changed": 25,
+      "before": {
+        "n": 25,
+        "rms": 6.701296735192802,
+        "median": 6.592926244992768,
+        "p95abs": 7.142926244992769,
+        "maxabs": 7.592931738156828
+      },
+      "after": {
+        "n": 25,
+        "rms": 0.4865661844311564,
+        "median": 0.2149904539771441,
+        "p95abs": 0.7166011717505781,
+        "maxabs": 1.4324550535865157
+      }
+    },
+    "fitted": {
+      "samples": 1615,
+      "paired": 1615,
+      "lost": 0,
+      "gained": 0,
+      "changed": 1615,
+      "before": {
+        "n": 1615,
+        "rms": 1.4763500168436952,
+        "median": 0.31602561022714326,
+        "p95abs": 2.4726338843271165,
+        "maxabs": 5.369201074343167
+      },
+      "after": {
+        "n": 1615,
+        "rms": 0.13640649028766572,
+        "median": -0.0030863282494237865,
+        "p95abs": 0.05520733655020391,
+        "maxabs": 3.14667990710214
+      }
+    },
+    "held": {
+      "samples": 355,
+      "paired": 355,
+      "lost": 0,
+      "gained": 0,
+      "changed": 355,
+      "before": {
+        "n": 355,
+        "rms": 1.5070765875329377,
+        "median": 0.3689762938208929,
+        "p95abs": 2.482604467649017,
+        "maxabs": 5.369185815554104
+      },
+      "after": {
+        "n": 355,
+        "rms": 0.22073228451463786,
+        "median": -0.0030863282494237865,
+        "p95abs": 0.061395581179114346,
+        "maxabs": 3.0561989500708933
+      }
+    },
+    "registered": {
+      "samples": 1692,
+      "paired": 1692,
+      "lost": 0,
+      "gained": 0,
+      "changed": 1692,
+      "before": {
+        "n": 1692,
+        "rms": 1.6068932773320774,
+        "median": 0.35871445300058014,
+        "p95abs": 2.4814692747779237,
+        "maxabs": 7.15292624499277
+      },
+      "after": {
+        "n": 1692,
+        "rms": 0.15119990303605002,
+        "median": -0.0034063966087956032,
+        "p95abs": 0.06499861462637772,
+        "maxabs": 3.14667990710214
+      }
+    },
+    "context": {
+      "samples": 2580,
+      "paired": 2580,
+      "lost": 0,
+      "gained": 0,
+      "changed": 1692,
+      "before": {
+        "n": 2580,
+        "rms": 1.6020805267395226,
+        "median": 0.6515204832740196,
+        "p95abs": 2.557857592649016,
+        "maxabs": 7.15292624499277
+      },
+      "after": {
+        "n": 2580,
+        "rms": 0.9424827313992427,
+        "median": 0.004381933469325361,
+        "p95abs": 2.3391289732642573,
+        "maxabs": 4.014064111452541
+      }
+    },
+    "sin_editar": {
+      "samples": 888,
+      "paired": 888,
+      "lost": 0,
+      "gained": 0,
+      "changed": 0,
+      "before": {
+        "n": 888,
+        "rms": 1.5928700358257308,
+        "median": 0.9245962279029243,
+        "p95abs": 2.6812627989478437,
+        "maxabs": 4.014064111452541
+      },
+      "after": {
+        "n": 888,
+        "rms": 1.5928700358257308,
+        "median": 0.9245962279029243,
+        "p95abs": 2.6812627989478437,
+        "maxabs": 4.014064111452541
+      }
+    },
+    "vecindario": {
+      "samples": 6872,
+      "paired": 6872,
+      "lost": 0,
+      "gained": 0,
+      "changed": 0,
+      "before": {
+        "n": 6872,
+        "rms": 2.6246066454915584,
+        "median": -0.4801010377220791,
+        "p95abs": 6.369881201296291,
+        "maxabs": 11.49249843762442
+      },
+      "after": {
+        "n": 6872,
+        "rms": 2.6246066454915584,
+        "median": -0.4801010377220791,
+        "p95abs": 6.369881201296291,
+        "maxabs": 11.49249843762442
+      }
+    }
+  },
+  "largestResiduals": {
+    "zone18": [
+      {
+        "point": [
+          -22.608645073371008,
+          0.30472143460065126,
+          7.057527856569735
+        ],
+        "surface": 6.9963531494140625,
+        "object": "0018 · Judería · cubierta-cat-3557906YJ3935H_part1-0 · terr"
+      },
+      {
+        "point": [
+          -18.248645073501393,
+          -4.165278566069901,
+          6.8785278565697325
+        ],
+        "surface": 6.925750732421875,
+        "object": "0018 · Judería · cubierta-cat-3557906YJ3935H_part1-0 · terr"
+      },
+      {
+        "point": [
+          -17.878645073389634,
+          -3.2752785654738545,
+          6.8785278565697325
+        ],
+        "surface": 6.9256134033203125,
+        "object": "0018 · Judería · cubierta-cat-3557906YJ3935H_part1-0 · terr"
+      }
+    ],
+    "zone22": [
+      {
+        "point": [
+          -15.6786450734362,
+          -5.935278565622866,
+          9.048527856569734
+        ],
+        "surface": 9.07708740234375,
+        "object": "0022 · Judería · cubierta-cat-3557906YJ3935H_part2-0 · terr"
+      },
+      {
+        "point": [
+          -15.698645073454827,
+          -4.935278565622866,
+          9.088527856569726
+        ],
+        "surface": 9.061080932617188,
+        "object": "0022 · Judería · cubierta-cat-3557906YJ3935H_part2-0 · terr"
+      },
+      {
+        "point": [
+          -14.218645073473454,
+          -6.085278565995395,
+          9.078527856569735
+        ],
+        "surface": 9.10540771484375,
+        "object": "0022 · Judería · cubierta-cat-3557906YJ3935H_part2-0 · terr"
+      }
+    ],
+    "zone42": [
+      {
+        "point": [
+          -10.06864507345017,
+          -7.2152785658836365,
+          6.31852785656973
+        ],
+        "surface": 6.256378173828125,
+        "object": "0042 · Judería · cubierta-cat-3557907YJ3935H_part1-0 · terr"
+      },
+      {
+        "point": [
+          -10.108645073371008,
+          -5.225278565660119,
+          6.218527856569736
+        ],
+        "surface": 6.1650238037109375,
+        "object": "0042 · Judería · cubierta-cat-3557907YJ3935H_part1-0 · terr"
+      },
+      {
+        "point": [
+          -10.078645073459484,
+          -6.7152785658836365,
+          6.188527856569735
+        ],
+        "surface": 6.233428955078125,
+        "object": "0042 · Judería · cubierta-cat-3557907YJ3935H_part1-0 · terr"
+      }
+    ],
+    "zone64": [
+      {
+        "point": [
+          1.1513549265218899,
+          -5.875278566032648,
+          8.518527856569733
+        ],
+        "surface": 8.463623046875,
+        "object": "0064 · Judería · cubierta-cat-3557907YJ3935H_part2-0 · tile"
+      },
+      {
+        "point": [
+          -2.048645073431544,
+          -5.805278565734625,
+          8.518527856569733
+        ],
+        "surface": 8.468109130859375,
+        "object": "0064 · Judería · cubierta-cat-3557907YJ3935H_part2-0 · tile"
+      },
+      {
+        "point": [
+          -1.0786450734594837,
+          -5.8152785655111074,
+          8.508527856569728
+        ],
+        "surface": 8.464111328125,
+        "object": "0064 · Judería · cubierta-cat-3557907YJ3935H_part2-0 · tile"
+      }
+    ],
+    "zone89": [
+      {
+        "point": [
+          -3.7086450734641403,
+          -7.85527856554836,
+          9.028527856569738
+        ],
+        "surface": 9.0079345703125,
+        "object": "0089 · Judería · cubierta-cat-3557908YJ3935H_part2-0 · tile"
+      },
+      {
+        "point": [
+          -0.1686450734268874,
+          -7.285278565250337,
+          8.798527856569734
+        ],
+        "surface": 8.778411865234375,
+        "object": "0089 · Judería · cubierta-cat-3557908YJ3935H_part2-0 · tile"
+      },
+      {
+        "point": [
+          -3.23864507349208,
+          -7.155278565362096,
+          8.978527856569727
+        ],
+        "surface": 8.998626708984375,
+        "object": "0089 · Judería · cubierta-cat-3557908YJ3935H_part2-0 · tile"
+      }
+    ],
+    "zone100": [
+      {
+        "point": [
+          -7.058645073440857,
+          -8.965278565883636,
+          8.378527856569733
+        ],
+        "surface": 8.47900390625,
+        "object": "0100 · Judería · cubierta-cat-3557908YJ3935H_part3-0 · tile"
+      },
+      {
+        "point": [
+          -7.0686450734501705,
+          -8.495278566144407,
+          8.418527856569739
+        ],
+        "surface": 8.461349487304688,
+        "object": "0100 · Judería · cubierta-cat-3557908YJ3935H_part3-0 · tile"
+      },
+      {
+        "point": [
+          -7.618645073380321,
+          -8.475278565660119,
+          8.45852785656973
+        ],
+        "surface": 8.42437744140625,
+        "object": "0100 · Judería · cubierta-cat-3557908YJ3935H_part3-0 · tile"
+      }
+    ],
+    "zone126": [
+      {
+        "point": [
+          -12.638645073398948,
+          9.724721434526145,
+          8.69852785656974
+        ],
+        "surface": 8.940170288085938,
+        "object": "0126 · Judería · cubierta-cat-3558805YJ3935H_part1-0 · terr"
+      },
+      {
+        "point": [
+          -11.858645073371008,
+          8.914721434004605,
+          8.78852785656973
+        ],
+        "surface": 8.753433227539062,
+        "object": "0126 · Judería · cubierta-cat-3558805YJ3935H_part1-0 · terr"
+      },
+      {
+        "point": [
+          -12.968645073473454,
+          8.404721434228122,
+          7.338527856569726
+        ],
+        "surface": 7.3632659912109375,
+        "object": "0126 · Judería · cubierta-cat-3558805YJ3935H_part1-0 · terr"
+      }
+    ],
+    "zone130": [
+      {
+        "point": [
+          -9.128645073389634,
+          8.17472143471241,
+          7.918527856569739
+        ],
+        "surface": 7.8651885986328125,
+        "object": "0130 · Judería · cubierta-cat-3558805YJ3935H_part2-0 · tile"
+      },
+      {
+        "point": [
+          -9.188645073445514,
+          10.67472143471241,
+          7.688527856569735
+        ],
+        "surface": 7.6376190185546875,
+        "object": "0130 · Judería · cubierta-cat-3558805YJ3935H_part2-0 · tile"
+      },
+      {
+        "point": [
+          -8.01864507352002,
+          10.004721433855593,
+          7.348527856569731
+        ],
+        "surface": 7.3043365478515625,
+        "object": "0130 · Judería · cubierta-cat-3558805YJ3935H_part2-0 · tile"
+      }
+    ],
+    "zone142": [
+      {
+        "point": [
+          -4.158645073417574,
+          12.964721434749663,
+          5.798527856569734
+        ],
+        "surface": 5.7301788330078125,
+        "object": "0142 · Judería · cubierta-cat-3558805YJ3935H_part3-0 · tile"
+      },
+      {
+        "point": [
+          -6.998645073501393,
+          11.324721434153616,
+          6.888527856569738
+        ],
+        "surface": 6.8379974365234375,
+        "object": "0142 · Judería · cubierta-cat-3558805YJ3935H_part3-0 · tile"
+      },
+      {
+        "point": [
+          -4.088645073468797,
+          9.64472143445164,
+          6.078527856569735
+        ],
+        "surface": 6.029266357421875,
+        "object": "0142 · Judería · cubierta-cat-3558805YJ3935H_part3-0 · tile"
+      }
+    ],
+    "zone163": [
+      {
+        "point": [
+          -6.8786450733896345,
+          5.64472143445164,
+          7.388527856569738
+        ],
+        "surface": 6.1299591064453125,
+        "object": "0163 · Judería · cubierta-cat-3558805YJ3935H_part4-0 · tile"
+      },
+      {
+        "point": [
+          -13.9286450734362,
+          6.854721434414387,
+          7.1485278565697286
+        ],
+        "surface": 6.1213836669921875,
+        "object": "0163 · Judería · cubierta-cat-3558805YJ3935H_part4-0 · tile"
+      },
+      {
+        "point": [
+          -14.998645073501393,
+          7.304721434600651,
+          6.138527856569738
+        ],
+        "surface": 7.0010986328125,
+        "object": "0163 · Judería · cubierta-cat-3558805YJ3935H_part4-0 · tile"
+      }
+    ],
+    "zone173": [
+      {
+        "point": [
+          -21.73864507349208,
+          7.39472143445164,
+          7.847527856569727
+        ],
+        "surface": 7.82952880859375,
+        "object": "0173 · Judería · cubierta-cat-3558806YJ3935H_part1-0 · terr"
+      },
+      {
+        "point": [
+          -20.838645073468797,
+          8.374721433967352,
+          7.857527856569732
+        ],
+        "surface": 7.84808349609375,
+        "object": "0173 · Judería · cubierta-cat-3558806YJ3935H_part1-0 · terr"
+      },
+      {
+        "point": [
+          -22.758645073510706,
+          7.794721433892846,
+          7.837527856569736
+        ],
+        "surface": 7.82855224609375,
+        "object": "0173 · Judería · cubierta-cat-3558806YJ3935H_part1-0 · terr"
+      }
+    ],
+    "zone183": [
+      {
+        "point": [
+          -21.788645073538646,
+          9.764721434563398,
+          7.947527856569735
+        ],
+        "surface": 11.094207763671875,
+        "object": "0183 · Judería · cubierta-cat-3558806YJ3935H_part2-0 · tile"
+      },
+      {
+        "point": [
+          -22.288645073538646,
+          9.534721434116364,
+          7.857527856569732
+        ],
+        "surface": 10.913726806640625,
+        "object": "0183 · Judería · cubierta-cat-3558806YJ3935H_part2-0 · tile"
+      },
+      {
+        "point": [
+          -23.278645073529333,
+          8.67472143471241,
+          7.837527856569736
+        ],
+        "surface": 10.478790283203125,
+        "object": "0183 · Judería · cubierta-cat-3558806YJ3935H_part2-0 · tile"
+      }
+    ],
+    "zone224": [
+      {
+        "point": [
+          -34.5886450734688,
+          27.944721434265375,
+          6.867527856569737
+        ],
+        "surface": 6.828033447265625,
+        "object": "0224 · Judería · cubierta-cat-3558809YJ3935H_part1-0 · tile"
+      },
+      {
+        "point": [
+          -34.48864507349208,
+          22.464721434749663,
+          6.807527856569735
+        ],
+        "surface": 6.84674072265625,
+        "object": "0224 · Judería · cubierta-cat-3558809YJ3935H_part1-0 · tile"
+      },
+      {
+        "point": [
+          -34.91864507342689,
+          22.7647214345634,
+          6.81752785656974
+        ],
+        "surface": 6.8554840087890625,
+        "object": "0224 · Judería · cubierta-cat-3558809YJ3935H_part1-0 · tile"
+      }
+    ],
+    "zone248": [
+      {
+        "point": [
+          -31.158645073417574,
+          29.664721434004605,
+          9.947527856569735
+        ],
+        "surface": 9.905517578125,
+        "object": "0248 · Judería · cubierta-cat-3558810YJ3935H_part2-0 · terr"
+      },
+      {
+        "point": [
+          -29.468645073473454,
+          28.974721434526145,
+          10.17752785656974
+        ],
+        "surface": 10.202987670898438,
+        "object": "0248 · Judería · cubierta-cat-3558810YJ3935H_part2-0 · terr"
+      },
+      {
+        "point": [
+          -28.9286450734362,
+          28.344721434637904,
+          10.347527856569727
+        ],
+        "surface": 10.37115478515625,
+        "object": "0248 · Judería · cubierta-cat-3558810YJ3935H_part2-0 · terr"
+      }
+    ],
+    "zone258": [
+      {
+        "point": [
+          -31.248645073501393,
+          34.14472143445164,
+          10.257527856569737
+        ],
+        "surface": 10.222824096679688,
+        "object": "0258 · Judería · cubierta-cat-3558810YJ3935H_part3-0 · tile"
+      },
+      {
+        "point": [
+          -27.718645073473454,
+          32.88472143467516,
+          10.467527856569731
+        ],
+        "surface": 10.436508178710938,
+        "object": "0258 · Judería · cubierta-cat-3558810YJ3935H_part3-0 · tile"
+      },
+      {
+        "point": [
+          -27.70864507346414,
+          32.42472143471241,
+          10.397527856569738
+        ],
+        "surface": 10.427413940429688,
+        "object": "0258 · Judería · cubierta-cat-3558810YJ3935H_part3-0 · tile"
+      }
+    ],
+    "zone295": [
+      {
+        "point": [
+          -28.858645073371008,
+          -1.7352785654366016,
+          9.93752785656973
+        ],
+        "surface": 9.86798095703125,
+        "object": "0295 · Judería · cubierta-cat-3558230YJ3935H_part2-0 · tile"
+      },
+      {
+        "point": [
+          -27.498645073501393,
+          -0.5052785659208894,
+          9.647527856569738
+        ],
+        "surface": 9.591629028320312,
+        "object": "0295 · Judería · cubierta-cat-3558230YJ3935H_part2-0 · tile"
+      },
+      {
+        "point": [
+          -28.358645073371008,
+          -0.44527856539934874,
+          9.92752785656974
+        ],
+        "surface": 9.873825073242188,
+        "object": "0295 · Judería · cubierta-cat-3558230YJ3935H_part2-0 · tile"
+      }
+    ],
+    "zone312": [
+      {
+        "point": [
+          -40.61864507338032,
+          4.834721433930099,
+          10.617527856569737
+        ],
+        "surface": 10.63677978515625,
+        "object": "0312 · Judería · cubierta-cat-3558229YJ3935H_part2-0 · terr"
+      },
+      {
+        "point": [
+          -41.10864507337101,
+          7.104721434414387,
+          10.707527856569726
+        ],
+        "surface": 10.721145629882812,
+        "object": "0312 · Judería · cubierta-cat-3558229YJ3935H_part2-0 · terr"
+      },
+      {
+        "point": [
+          -41.0886450734688,
+          5.604721434414387,
+          10.667527856569734
+        ],
+        "surface": 10.655181884765625,
+        "object": "0312 · Judería · cubierta-cat-3558229YJ3935H_part2-0 · terr"
+      }
+    ],
+    "zone358": [
+      {
+        "point": [
+          -43.95864507346414,
+          15.094721434637904,
+          8.867527856569737
+        ],
+        "surface": 8.17291259765625,
+        "object": "0358 · Judería · cubierta-cat-3558228YJ3935H_part3-0 · tile"
+      },
+      {
+        "point": [
+          -46.548645073431544,
+          16.324721434153616,
+          8.546527856569739
+        ],
+        "surface": 8.163406372070312,
+        "object": "0358 · Judería · cubierta-cat-3558228YJ3935H_part3-0 · tile"
+      },
+      {
+        "point": [
+          -45.10864507337101,
+          15.764721434563398,
+          8.527527856569733
+        ],
+        "surface": 8.164093017578125,
+        "object": "0358 · Judería · cubierta-cat-3558228YJ3935H_part3-0 · tile"
+      }
+    ],
+    "zone378": [
+      {
+        "point": [
+          -56.84864507347811,
+          12.504721433855593,
+          9.976527856569732
+        ],
+        "surface": 9.920028686523438,
+        "object": "0378 · Judería · cubierta-cat-3558227YJ3935H_part1-0 · terr"
+      },
+      {
+        "point": [
+          -55.31864507345017,
+          11.034721434116364,
+          9.596527856569736
+        ],
+        "surface": 9.545150756835938,
+        "object": "0378 · Judería · cubierta-cat-3558227YJ3935H_part1-0 · terr"
+      },
+      {
+        "point": [
+          -56.8386450734688,
+          12.014721434563398,
+          9.69652785656973
+        ],
+        "surface": 9.741485595703125,
+        "object": "0378 · Judería · cubierta-cat-3558227YJ3935H_part1-0 · terr"
+      }
+    ],
+    "zone399": [
+      {
+        "point": [
+          -52.05864507344086,
+          15.354721434414387,
+          11.886527856569728
+        ],
+        "surface": 11.716842651367188,
+        "object": "0399 · Judería · cubierta-cat-3558227YJ3935H_part3-0 · tile"
+      },
+      {
+        "point": [
+          -52.41864507342689,
+          14.74472143407911,
+          11.706527856569735
+        ],
+        "surface": 11.544097900390625,
+        "object": "0399 · Judería · cubierta-cat-3558227YJ3935H_part3-0 · tile"
+      },
+      {
+        "point": [
+          -53.288645073538646,
+          12.654721434228122,
+          10.926527856569734
+        ],
+        "surface": 10.790084838867188,
+        "object": "0399 · Judería · cubierta-cat-3558227YJ3935H_part3-0 · tile"
+      }
+    ],
+    "ermita_entera": [
+      {
+        "point": [
+          -3.1286450733896345,
+          -32.905278565362096,
+          8.758527856569728
+        ],
+        "surface": 8.670059204101562,
+        "object": "JU · Magdalena · teja curva y dorso de cornisa"
+      },
+      {
+        "point": [
+          -2.648645073408261,
+          -33.12527856603265,
+          8.55952785656973
+        ],
+        "surface": 8.501556396484375,
+        "object": "JU · Magdalena · teja curva y dorso de cornisa"
+      },
+      {
+        "point": [
+          -3.1186450733803213,
+          -33.38527856580913,
+          8.56852785656973
+        ],
+        "surface": 8.622817993164062,
+        "object": "JU · Magdalena · teja curva y dorso de cornisa"
+      }
+    ],
+    "solar_calle": [
+      {
+        "point": [
+          -30.278645073529333,
+          14.054721434600651,
+          1.667527856569734
+        ],
+        "surface": 2.159271240234375,
+        "object": "0494 · Pavimento · sang-vella · setts-sang"
+      },
+      {
+        "point": [
+          -30.76864507352002,
+          13.794721433892846,
+          1.7075278565697332
+        ],
+        "surface": 2.1850433349609375,
+        "object": "0494 · Pavimento · sang-vella · setts-sang"
+      },
+      {
+        "point": [
+          -31.138645073398948,
+          14.484721434302628,
+          1.68752785656973
+        ],
+        "surface": 2.145599365234375,
+        "object": "0494 · Pavimento · sang-vella · setts-sang"
+      }
+    ],
+    "solar_edif": [
+      {
+        "point": [
+          -27.828645073459484,
+          21.074721434153616,
+          0.7375278565697343
+        ],
+        "surface": 1.461029052734375,
+        "object": "Relieve · 6_-2"
+      },
+      {
+        "point": [
+          -27.378645073389634,
+          21.194721434265375,
+          0.7375278565697343
+        ],
+        "surface": 1.4265289306640625,
+        "object": "Relieve · 6_-2"
+      },
+      {
+        "point": [
+          -28.26864507352002,
+          22.224721434526145,
+          0.68752785656973
+        ],
+        "surface": 1.3680267333984375,
+        "object": "Relieve · 6_-2"
+      }
+    ],
+    "solar_suelo": [
+      {
+        "point": [
+          -27.76864507352002,
+          18.074721434153616,
+          0.7775278565697334
+        ],
+        "surface": 1.750030517578125,
+        "object": "Relieve · 6_-2"
+      },
+      {
+        "point": [
+          -27.31864507345017,
+          18.344721434637904,
+          0.7375278565697343
+        ],
+        "surface": 1.708526611328125,
+        "object": "Relieve · 6_-2"
+      },
+      {
+        "point": [
+          -28.198645073454827,
+          18.444721434265375,
+          0.7875278565697315
+        ],
+        "surface": 1.742523193359375,
+        "object": "Relieve · 6_-2"
+      }
+    ],
+    "solar_baja": [
+      {
+        "point": [
+          -26.258645073510706,
+          18.784721434116364,
+          1.0175278565697354
+        ],
+        "surface": 1.7715301513671875,
+        "object": "JU · Sang Vella 6 · vegetación baja del recinto"
+      },
+      {
+        "point": [
+          -28.1786450734362,
+          17.49472143407911,
+          1.1175278565697297
+        ],
+        "surface": 1.82623291015625,
+        "object": "JU · Sang Vella 6 · vegetación baja del recinto"
+      },
+      {
+        "point": [
+          -28.608645073371008,
+          17.134721434675157,
+          1.407527856569736
+        ],
+        "surface": 1.991668701171875,
+        "object": "JU · Sang Vella 6 · vegetación baja del recinto"
+      }
+    ],
+    "solar_perimetro": [
+      {
+        "point": [
+          -26.31864507345017,
+          21.634721434675157,
+          0.7375278565697343
+        ],
+        "surface": 2.16998291015625,
+        "object": "0215 · Judería · cubierta-cat-3558808YJ3935H_part1-0 · plas"
+      },
+      {
+        "point": [
+          -27.828645073459484,
+          21.074721434153616,
+          0.7375278565697343
+        ],
+        "surface": 1.461029052734375,
+        "object": "Relieve · 6_-2"
+      },
+      {
+        "point": [
+          -27.378645073389634,
+          21.194721434265375,
+          0.7375278565697343
+        ],
+        "surface": 1.4265289306640625,
+        "object": "Relieve · 6_-2"
+      }
+    ],
+    "fitted": [
+      {
+        "point": [
+          -21.788645073538646,
+          9.764721434563398,
+          7.947527856569735
+        ],
+        "surface": 11.094207763671875,
+        "object": "0183 · Judería · cubierta-cat-3558806YJ3935H_part2-0 · tile"
+      },
+      {
+        "point": [
+          -22.288645073538646,
+          9.534721434116364,
+          7.857527856569732
+        ],
+        "surface": 10.913726806640625,
+        "object": "0183 · Judería · cubierta-cat-3558806YJ3935H_part2-0 · tile"
+      },
+      {
+        "point": [
+          -23.278645073529333,
+          8.67472143471241,
+          7.837527856569736
+        ],
+        "surface": 10.478790283203125,
+        "object": "0183 · Judería · cubierta-cat-3558806YJ3935H_part2-0 · tile"
+      }
+    ],
+    "held": [
+      {
+        "point": [
+          -22.288645073538646,
+          9.534721434116364,
+          7.857527856569732
+        ],
+        "surface": 10.913726806640625,
+        "object": "0183 · Judería · cubierta-cat-3558806YJ3935H_part2-0 · tile"
+      },
+      {
+        "point": [
+          -23.278645073529333,
+          8.67472143471241,
+          7.837527856569736
+        ],
+        "surface": 10.478790283203125,
+        "object": "0183 · Judería · cubierta-cat-3558806YJ3935H_part2-0 · tile"
+      },
+      {
+        "point": [
+          -43.95864507346414,
+          15.094721434637904,
+          8.867527856569737
+        ],
+        "surface": 8.17291259765625,
+        "object": "0358 · Judería · cubierta-cat-3558228YJ3935H_part3-0 · tile"
+      }
+    ],
+    "registered": [
+      {
+        "point": [
+          -21.788645073538646,
+          9.764721434563398,
+          7.947527856569735
+        ],
+        "surface": 11.094207763671875,
+        "object": "0183 · Judería · cubierta-cat-3558806YJ3935H_part2-0 · tile"
+      },
+      {
+        "point": [
+          -22.288645073538646,
+          9.534721434116364,
+          7.857527856569732
+        ],
+        "surface": 10.913726806640625,
+        "object": "0183 · Judería · cubierta-cat-3558806YJ3935H_part2-0 · tile"
+      },
+      {
+        "point": [
+          -23.278645073529333,
+          8.67472143471241,
+          7.837527856569736
+        ],
+        "surface": 10.478790283203125,
+        "object": "0183 · Judería · cubierta-cat-3558806YJ3935H_part2-0 · tile"
+      }
+    ],
+    "context": [
+      {
+        "point": [
+          -42.16864507342689,
+          7.484721434302628,
+          10.767527856569728
+        ],
+        "surface": 6.7534637451171875,
+        "object": "0302 · Judería · cubierta-cat-3558229YJ3935H_part1-0 · terr"
+      },
+      {
+        "point": [
+          -42.1786450734362,
+          7.984721434302628,
+          10.757527856569737
+        ],
+        "surface": 6.753448486328125,
+        "object": "0302 · Judería · cubierta-cat-3558229YJ3935H_part1-0 · terr"
+      },
+      {
+        "point": [
+          -42.628645073389634,
+          7.14472143445164,
+          10.717527856569731
+        ],
+        "surface": 6.7534332275390625,
+        "object": "0302 · Judería · cubierta-cat-3558229YJ3935H_part1-0 · terr"
+      }
+    ],
+    "sin_editar": [
+      {
+        "point": [
+          -42.16864507342689,
+          7.484721434302628,
+          10.767527856569728
+        ],
+        "surface": 6.7534637451171875,
+        "object": "0302 · Judería · cubierta-cat-3558229YJ3935H_part1-0 · terr"
+      },
+      {
+        "point": [
+          -42.1786450734362,
+          7.984721434302628,
+          10.757527856569737
+        ],
+        "surface": 6.753448486328125,
+        "object": "0302 · Judería · cubierta-cat-3558229YJ3935H_part1-0 · terr"
+      },
+      {
+        "point": [
+          -42.628645073389634,
+          7.14472143445164,
+          10.717527856569731
+        ],
+        "surface": 6.7534332275390625,
+        "object": "0302 · Judería · cubierta-cat-3558229YJ3935H_part1-0 · terr"
+      }
+    ],
+    "vecindario": [
+      {
+        "point": [
+          18.331354926573113,
+          -15.085278565995395,
+          13.619527856569732
+        ],
+        "surface": 2.1270294189453125,
+        "object": "Relieve · 6_-2"
+      },
+      {
+        "point": [
+          18.341354926582426,
+          -15.555278565734625,
+          13.619527856569732
+        ],
+        "surface": 2.175537109375,
+        "object": "Relieve · 6_-2"
+      },
+      {
+        "point": [
+          18.361354926601052,
+          -16.035278565250337,
+          13.599527856569736
+        ],
+        "surface": 2.2130279541015625,
+        "object": "Relieve · 6_-2"
+      }
+    ]
+  },
+  "interiorRig": {
+    "camera": "JU · Cámara de lectura de la Magdalena",
+    "light": "JU · Luz de lectura de la Magdalena",
+    "collection": "JU · Lectura de la Magdalena",
+    "lightType": "AREA",
+    "energyW": 24.0,
+    "diameterM": 0.82,
+    "nearM": 0.02500000037252903,
+    "lensMm": 14.0,
+    "eye": [
+      -3.944387912750244,
+      -32.36547088623047,
+      4.4029998779296875
+    ],
+    "cameraAngles": [
+      1.6379971504211426,
+      7.01791478263658e-08,
+      2.8724679946899414
+    ],
+    "lampPosition": [
+      -4.420975208282471,
+      -32.45317077636719,
+      5.3979997634887695
+    ],
+    "lampAngles": [
+      0.9643885493278503,
+      7.506312726945907e-08,
+      -3.09137225151062
+    ],
+    "originalCamera": "Vista de trabajo",
+    "export": false
+  }
+}

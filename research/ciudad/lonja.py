@@ -200,6 +200,10 @@ def prepare(verbose=False):
     packed={'v':1,'pose':pose.tolist(),'step':step,'t0':t0,'cols':len(s),'rows':len(t),
             'bounds':bounds.tolist(),'h':np.diff(c,axis=1,prepend=0).ravel().tolist(),'tufts':patches}
     dest=ASSET/'lonja.bin';ASSET.mkdir(exist_ok=True,parents=True)
+    # Keep the optional signed delta corrections on a channel-only rebuild.
+    if dest.exists():
+        field=load(dest).get('field')
+        if field:packed['field']=field
     dest.write_bytes(gzip.compress(json.dumps(packed,separators=(',',':'),allow_nan=False).encode(),mtime=0,compresslevel=9))
     summary={'schema':1,'sources':[{ 'url':url,'sha256':sha} for url,_,sha in SOURCES],
              'pnoa':{'tile':TILE,'source':sources()[TILE]['url'],'date':load(files(TILE)[2])['utc']},

@@ -12,9 +12,10 @@ def run():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--guardar',action='store_true')
     flags=['--guardar'] if cli.parse_args().guardar else []
-    for script,opts in (('comprobar',[]),('comprobar',['--naves']),('contacto',[]),
+    for script,opts in (('comprobar',[]),('comprobar',['--naves']),('contacto',[]),('equipos',[]),
                         ('cimientos',['--verify']),('mascaras',[]),
-                        ('canal',[]),('canal-frente',[]),('calles',['puerto','sagunto','almarda']),
+                        ('canal',[]),('canal-frente',[]),('delta',[]),('sendas',[]),
+                        ('calles',['puerto','sagunto','almarda']),
                         ('celdas',[]),('acabado',[]),('copas',[]),('rebajes',[]),
                         ('cierres',[]),('flujo-cierres',[])):
         subprocess.run(['node',str(HERE/(script+'.mjs')),*opts,*flags],check=True,cwd=HERE.parents[1])

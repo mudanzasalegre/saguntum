@@ -73,5 +73,119 @@ export const blenderRecords=Object.freeze({
    "revision": "Plaça Major y Puerta del Almudín V1",
    "textures": {}
   }
+ ],
+ "juderia": [
+  {
+   "place": "juderia",
+   "file": "juderia-v1-bb17eeb50c51e3aab74ed937956c1f426bfc19f22565cf73e1875139d3ceb314.gz",
+   "bytes": 2251146,
+   "decoded": 9308116,
+   "nodes": 176,
+   "triangles": 68468,
+   "pieces": 193,
+   "revision": "Judería y Portalet de la Sang V1",
+   "textures": {
+    "juderia-contactos": {
+     "file": "juderia-contactos-d8bf3d30645bb6ce9824be84932419a997e43c4dcbb1e11c7c3c5784c13a198d.webp",
+     "bytes": 402578,
+     "compact": {
+      "file": "juderia-contactos-movil-c8e58f32aa474a53f7a36754663583976ae9ad5e2cac95aa312994309d199b52.webp",
+      "bytes": 155622
+     }
+    },
+    "juderia-luz": {
+     "file": "juderia-luz-9357f54e429fa087b739408d1318618c0901b2c75e1781024d9078ffbc9d2071.webp",
+     "bytes": 314640,
+     "compact": {
+      "file": "juderia-luz-movil-10950c6919e118bd47b39ec8d5663829b2dbba2414e6a99e63f1a2ee09eb8657.webp",
+      "bytes": 125926
+     }
+    }
+   },
+   "lighting": {
+    "aoMap": "juderia-contactos",
+    "lightMap": "juderia-luz"
+   },
+   "interior": {
+    "stop": "juderia-antigons",
+    "eye": [
+     -3.944388,
+     4.403,
+     32.36547
+    ],
+    "target": [
+     -4.347355,
+     4.505,
+     33.826471
+    ],
+    "fov": 104.2500326978036,
+    "near": 0.025,
+    "floor": 2.8400001525878906,
+    "meshes": 7
+   }
+  }
+ ],
+ "calvario": [
+  {
+   "place": "calvario",
+   "file": "calvario-v8-3e882ceb0027bf251d564c3bb723ab257295fa8d1f0feca062d4b92b17601996.gz",
+   "bytes": 2882089,
+   "decoded": 9186192,
+   "nodes": 144,
+   "triangles": 74110,
+   "pieces": 157,
+   "revision": "Calvari y ermita de la Soledad V8",
+   "textures": {
+    "calvario-contactos": {
+     "file": "calvario-contactos-acbda10283515da30ca5b903e03d24b84814c29cb09e0f0f65f24e3d474711c7.webp",
+     "bytes": 482174,
+     "compact": {
+      "file": "calvario-contactos-movil-52075d66f85b3126cf3b15146870e34270230a3ee878c4f6982499f5f6cc5e8f.webp",
+      "bytes": 185630
+     }
+    },
+    "calvario-luz": {
+     "file": "calvario-luz-61b6a33409019ac1019cb8b71a84afd49b1e60aae8b03f1fd73d2eeffa26ab86.webp",
+     "bytes": 340620,
+     "compact": {
+      "file": "calvario-luz-movil-311503d29d08590bb04bb3c88f620ead7b5534ac3871d0b448fc9e3516f983b6.webp",
+      "bytes": 131726
+     }
+    },
+    "calvari-lime-albedo": {
+     "file": "calvari-lime-albedo-16dca70038852380237e083aa5ef6a7e1902d03871013f81fa6e9156d75a1895.webp",
+     "bytes": 153756
+    },
+    "calvari-lime-normal": {
+     "file": "calvari-lime-normal-77224e877baabefa2674f68aa7ac24c03bb7a04de3538190c9a635e30f22ff5c.webp",
+     "bytes": 278780
+    },
+    "calvari-terrazzo-albedo": {
+     "file": "calvari-terrazzo-albedo-1b13cc8ce3e9493840656fb976f57e753853a500f0a779b75a93fd1142f6d628.webp",
+     "bytes": 913192
+    }
+   },
+   "lighting": {
+    "aoMap": "calvario-contactos",
+    "lightMap": "calvario-luz"
+   },
+   "interior": {
+    "stop": "calvario-portada",
+    "eye": [
+     -1.860949,
+     1.551,
+     0.91093
+    ],
+    "target": [
+     -5.012419,
+     1.823,
+     7.817343
+    ],
+    "fov": 84.6306627994897,
+    "near": 0.026,
+    "floor": 0.02499997615814209,
+    "meshes": 12
+   }
+  }
  ]
 });

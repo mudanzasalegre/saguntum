@@ -3,7 +3,7 @@ from cnig import *
 from collections import Counter,defaultdict
 import csv
 
-def package(naves=True,destination=ASSET):
+def package(naves=True,destination=ASSET,equipos=True):
     parts={}
     table=[]
     index=defaultdict(list)
@@ -25,6 +25,11 @@ def package(naves=True,destination=ASSET):
         assert len(data['warehouses'])==len(extra)
         assert not set(parts).intersection(data['warehouses'])
         for row in extra:row['kind']='industria'
+        if equipos:
+            from registro_naves import aerial_registrations
+            data['registeredAerial']=aerial_registrations(extra)
+            data['fittings']=load(QA/'equipos/equipos.json')
+            assert set(data['fittings']).issubset(data['warehouses'])
     destination.mkdir(exist_ok=True,parents=True)
     name=destination/'cubiertas.bin'
     name.write_bytes(gzip.compress(json.dumps(data,separators=(',',':'),allow_nan=False).encode(),compresslevel=9,mtime=0))
@@ -63,5 +68,6 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sin-naves',action='store_true',help='Reproducir la primera entrega sobre el mismo inventario')
     parser.add_argument('--prueba',action='store_true',help='Escribir el binario en la caché de control')
+    parser.add_argument('--sin-equipos',action='store_true',help='Omitir los elementos menores de las cubiertas')
     opts=parser.parse_args()
-    package(not opts.sin_naves,QA/'reconstruccion' if opts.prueba else ASSET)
+    package(not opts.sin_naves,QA/'reconstruccion' if opts.prueba else ASSET,not opts.sin_equipos)

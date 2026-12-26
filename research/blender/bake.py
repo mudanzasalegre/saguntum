@@ -78,7 +78,7 @@ def main():
         calculate(scene,raw,receivers,uv,out)
     finish(scene,out)
 
-def rasterize(receivers,uv):
+def rasterize(receivers,uv,reverse=(83,)):
     # Centre samples and analytic barycentrics. Consolidate coincident texels
     # only along a common edge. Padding stays outside the support of a chart.
     width,height=map(int,uv['resolution'])
@@ -88,7 +88,7 @@ def rasterize(receivers,uv):
     for i,faceset in receivers.items():
         grid=uv[str(i)]*[width,height]-.5
         normals=unit(face_normals(faceset))
-        if i==83:normals*=-1
+        if i in reverse:normals*=-1
         for tri,n,t in zip(faceset,normals,grid):
             d=t[1:]-t[0]
             det=d[0,0]*d[1,1]-d[0,1]*d[1,0]
@@ -221,7 +221,7 @@ def calculate(scene,raw,receivers,uv,out):
     np.savez(out/'intensities.npz',sha=np.array(scene.sha),owner=owner,ao=ao,light=light)
     print('light',np.quantile(light,[.01,.5,.95,.99,.999,1],axis=0),time.monotonic()-start,flush=True)
 
-def finish(scene,out):
+def finish(scene,out,prefix='santa',scale=None,sizes=(2048,1024)):
     bake=np.load(out/'intensities.npz',allow_pickle=False)
     assert scene.sha==str(bake['sha'])
     mask=bake['owner']>=0
@@ -230,13 +230,18 @@ def finish(scene,out):
     # Contact darkening is bounded. The ordinary Atlas outdoor sky and sun
     # are not baked twice. Supplemental window and lamp contributions use
     # warm and neutral spectra and a compressive curve, in linear space.
-    assert 0<np.max(daylight)<10 and 0<np.max(lamps)<45
-    shadow=np.clip(1.-.91*ao,.12,1.)
-    daylight=-np.expm1(-daylight*1.1)
+    if scale is None:
+        assert 0<np.max(daylight)<10 and 0<np.max(lamps)<45
+    else:
+        assert np.min(daylight)>=0 and np.max(daylight)>0 and np.isfinite(daylight).all()
+    shadow=np.clip(1.-(.91 if scale is None else .86)*ao,.12,1.)
+    daylight=-np.expm1(-daylight*(1.1 if scale is None else scale))
     lamps=-np.expm1(-lamps*.22)
     warmth=np.array([1.,.72,.45],F)
     white=np.array([1.,.947,.83],F)
     irradiance=np.clip((.31*daylight[:,None])*warmth+lamps[:,None]*white,0,1)
+    if scale is not None:
+        irradiance=daylight[:,None]*white*(1.-.22*ao[:,None])
     _,near=ndimage.distance_transform_edt(~mask,return_indices=True)
     records={}
     def write(stem,values,sigma):
@@ -252,7 +257,7 @@ def finish(scene,out):
         if field.shape[-1]==1:field=field[:,:,0]
         # Render the two numerical maps in linear light from the same
         # floating-point measurements. No image inputs or image edits.
-        for size,suffix in [(2048,''),(1024,'-movil')]:
+        for size,suffix in zip(sizes,('','-movil')):
             grid=(np.arange(size)+.5)/size
             y,x=np.meshgrid(grid*field.shape[0]-.5,grid*field.shape[1]-.5,indexing='ij')
             def sample(a):
@@ -264,8 +269,8 @@ def finish(scene,out):
             img.save(path,'WEBP',method=4,lossless=True,exact=True)
             assert np.array_equal(np.asarray(Image.open(path).convert(img.mode)),final)
             records[stem+suffix]=dict(size=size,bytes=path.stat().st_size,sha256=sha(path.read_bytes()))
-    write('santa-contactos',shadow[:,None],.83)
-    write('santa-luz',irradiance,1.15)
+    write(prefix+'-contactos',shadow[:,None],.83)
+    write(prefix+'-luz',irradiance,1.15)
     records['samples']=int(mask.sum())
     records['source']=scene.sha
     records['receivers']=sorted(int(v) for v in np.unique(bake['owner']) if v>=0)

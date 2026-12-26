@@ -1,4 +1,7 @@
 import {HeritageBatch} from './heritage-batch.js';
+import {terrazasDelCalvari} from './entorno-calvari.js';
+import {pisoDelCalvari} from './entorno-calvari-pisadas.js';
+import {copaCalvari} from './entorno-calvari-copas.js';
 import * as THREE from 'three';
 import {buildEntrance,entranceFrame,entranceFinishes,entranceTextures} from './calvario-entrada.js';
 
@@ -350,61 +353,10 @@ export function createCalvario({record,project,heightAt,visitData,contextData={}
  facadeMaterial.userData.bakeColor=facadeMaterial.color.getHex();
  facadeMaterial.color.set('#ffffff');facadeMaterial.map=painted;
  frontMesh.userData.baseMap=painted;frontMesh.userData.baseColor.copy(facadeMaterial.color);
- const front= f.world(0,-2.7),forecourt=[[-5.0,-3.45],[5.0,-3.45],[5.0,-.38],[-5.0,-.38]].map(([x,z])=>f.world(x,z));
- const route=(record.path||[]).map(ll=>project(...ll)),wallLines=(record.retainingWalls||[]).map(w=>({id:w.id,points:w.coordinates.map(ll=>project(...ll))})),pavingBindings=[],grounded=[],wallBindings=[];
- // Close raised paving edges into the hillside. The walkable upper surface
- // keeps its original coordinates; only the buried side faces are added.
- function pavingSkirt(batch,key,a,c,id,depth=.35){const ya=heightAt(a.x,a.z),yc=heightAt(c.x,c.z),v=[];quad(v,[a.x,ya+.13,a.z],[c.x,yc+.13,c.z],[c.x,yc-depth,c.z],[a.x,ya-depth,a.z]);batch.raw(key,v);qa.pavementEdges.push({id,a:{x:a.x,z:a.z},c:{x:c.x,z:c.z},depth});}
- function buildRibbon(points,width,id,stair=false){const meshGroup=new THREE.Group();meshGroup.name='Calvario · '+id;land.add(meshGroup);const rb=new Batch(),R=kind=>rb.key(id,'route',kind),sampled=[];for(let i=1;i<points.length;i++){const a=points[i-1],c=points[i],len=Math.hypot(c.x-a.x,c.z-a.z);
- const nearEntrance=id==='camino'&&Math.min(Math.hypot(a.x-route[0].x,a.z-route[0].z),Math.hypot(c.x-route[0].x,c.z-route[0].z))<17;
- const n=Math.max(1,Math.ceil(len/(nearEntrance?.22:.55)));for(let j=0;j<n;j++)sampled.push({x:a.x+(c.x-a.x)*j/n,z:a.z+(c.z-a.z)*j/n});}sampled.push(points.at(-1));
- const sections=sampled.map((p,i)=>{const a=sampled[Math.max(0,i-1)],c=sampled[Math.min(sampled.length-1,i+1)],l=Math.hypot(c.x-a.x,c.z-a.z)||1;return{...p,nx:-(c.z-a.z)/l,nz:(c.x-a.x)/l};});
- for(let i=1;i<sections.length;i++){const a=sections[i-1],c=sections[i];
- const divisions=id==='camino'&&Math.hypot(a.x-route[0].x,a.z-route[0].z)<18?12:4;
- for(let across=0;across<divisions;across++){const u=-width/2+across*width/divisions,v=u+width/divisions,pts=[[a.x+a.nx*u,a.z+a.nz*u],[c.x+c.nx*u,c.z+c.nz*u],[c.x+c.nx*v,c.z+c.nz*v],[a.x+a.nx*v,a.z+a.nz*v]],p=[];quad(p,...pts.map(([x,z])=>[x,heightAt(x,z)+.13,z]));rb.raw(R('paving'),p,.96+noise(i*3+across)*.06);}for(const side of[-1,1])pavingSkirt(rb,R('pavingEdge'),{x:a.x+a.nx*width/2*side,z:a.z+a.nz*width/2*side},{x:c.x+c.nx*width/2*side,z:c.z+c.nz*width/2*side},id);if(i%3===0)for(const side of[-1,1]){const p={x:a.x+a.nx*width/2*side,z:a.z+a.nz*width/2*side},q={x:c.x+c.nx*width/2*side,z:c.z+c.nz*width/2*side};rb.beam(R('stone'),[p.x,heightAt(p.x,p.z)+.20,p.z],[q.x,heightAt(q.x,q.z)+.20,q.z],.06,.94,6);}}
- for(const end of[sections[0],sections.at(-1)])for(let across=0;across<4;across++){const u=-width/2+across*width/4,v=u+width/4;pavingSkirt(rb,R('pavingEdge'),{x:end.x+end.nx*u,z:end.z+end.nz*u},{x:end.x+end.nx*v,z:end.z+end.nz*v},id);}
- if(stair){for(let i=1;i<sections.length;i++){const a=sections[i-1],c=sections[i],len=Math.hypot(c.x-a.x,c.z-a.z),y0=heightAt(a.x,a.z),y1=heightAt(c.x,c.z),top=Math.max(y0,y1)+.17,h=Math.abs(y1-y0)+.18;rb.box(R('stone'),(a.x+c.x)/2,top-h/2,(a.z+c.z)/2,len+.025,h,width,-Math.atan2(c.z-a.z,c.x-a.x),.95+noise(i)*.06);}}
- rb.finish(meshGroup,resources,textures);meshGroup.traverse(m=>{if(m.isMesh){if(id==='explanada'&&m.userData.materialKind==='paving')m.userData.publicWalkingSurface=true;pavingBindings.push({mesh:m,source:m.geometry.attributes.position.array.slice()});}});qa.paving.push({id,widthM:width,samples:sections.length,sourcePolyline:points.map(geo),groundClearanceM:.13,stair});return{group:meshGroup,sections};}
- const main=buildRibbon(route,2.65,'camino');const branch=buildRibbon([route[44],front],3.0,'explanada');
- // Keep the four observed treads and their existing contour. Only blend
- // the minimal bit of modelled ground in front of the bottom tread, and
- // let the walker use the actual top faces rather than the underlying DEM.
- const paving=new Batch(),courtFaces=[],courtU=40,courtV=24,floor0=qa.entranceSteps[0].top;
- const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
- const edgeU=[-5,5],edgeV=[-3.45,-.38];
- const grade=(u,v)=>{
-  const q=f.world(u,v),outer=heightAt(q.x,q.z)+.13;
-  const along=smooth((v+3.45)/1.49)*(1-smooth((v+1.78)/.58)),across=1-smooth((Math.abs(u)-.82)/1.31);
-  return f.p(u,outer+Math.max(0,floor0-.16-outer)*along*across,v);
- };
- for(let i=0;i<courtU;i++)for(let j=0;j<courtV;j++){
-  const u=edgeU[0]+(edgeU[1]-edgeU[0])*i/courtU,U=edgeU[0]+(edgeU[1]-edgeU[0])*(i+1)/courtU;
-  const v=edgeV[0]+(edgeV[1]-edgeV[0])*j/courtV,V=edgeV[0]+(edgeV[1]-edgeV[0])*(j+1)/courtV;
-  quad(courtFaces,grade(u,v),grade(u,V),grade(U,V),grade(U,v));
- }
- paving.raw(paving.key('explanada','route','paving'),courtFaces);
- for(let i=0;i<forecourt.length;i++)pavingSkirt(paving,paving.key('explanada','route','pavingEdge'),forecourt[i],forecourt[(i+1)%forecourt.length],'explanada',.60);
- paving.finish(land,resources,textures);
- for(const mesh of land.children)if(mesh.isMesh){
-  if(mesh.userData.component==='explanada'&&mesh.userData.materialKind==='paving')mesh.userData.publicWalkingSurface=true;
-  pavingBindings.push({mesh,source:mesh.geometry.attributes.position.array.slice()});
- }
- for(const item of record.stairs||[])buildRibbon(item.coordinates.map(ll=>project(...ll)),1.8,'escalera-'+item.id,true);
- // Georeferenced limewashed rubble walls. The shallow relief preserves each
- // course's irregular masonry while the continuous backing prevents pinholes.
- for(const line of wallLines){const wb=new Batch(),W=kind=>wb.key('muro-'+line.id,'route',kind);for(let i=1;i<line.points.length;i++){const a=line.points[i-1],c=line.points[i],len=Math.hypot(c.x-a.x,c.z-a.z),n=Math.max(1,Math.ceil(len/.72)),nx=-(c.z-a.z)/len,nz=(c.x-a.x)/len;for(let j=0;j<n;j++){const t=j/n,tt=(j+1)/n,p={x:a.x+(c.x-a.x)*t,z:a.z+(c.z-a.z)*t},q={x:a.x+(c.x-a.x)*tt,z:a.z+(c.z-a.z)*tt},y=heightAt(p.x,p.z),yy=heightAt(q.x,q.z),v=[];for(const s of[-1,1])quad(v,[p.x+nx*.24*s,y-1.40,p.z+nz*.24*s],[q.x+nx*.24*s,yy-1.40,q.z+nz*.24*s],[q.x+nx*.24*s,yy+.53,q.z+nz*.24*s],[p.x+nx*.24*s,y+.53,p.z+nz*.24*s]);quad(v,[p.x-nx*.24,y+.53,p.z-nz*.24],[q.x-nx*.24,yy+.53,q.z-nz*.24],[q.x+nx*.24,yy+.53,q.z+nz*.24],[p.x+nx*.24,y+.53,p.z+nz*.24]);wb.raw(W('terraceCap'),v,.98+noise(i*71+j)*.026);// Irregular exposed stones sit in wide, limewashed mortar beds.
- for(const side of [-1,1]){
-  const stones=[];
-  for(let row=0;row<5;row++){
-   const seed=i*127+j*13+row*43, y0=-1.17+row*.33+.065*noise(seed);
-   const edge=(t,dy,out)=>[p.x+(q.x-p.x)*t+nx*out*side,y+(yy-y)*t+y0+dy,p.z+(q.z-p.z)*t+nz*out*side];
-   const lo=.04+.1*noise(seed+6),hi=.86+.1*noise(seed+1),h=.24+.07*noise(seed+2);
-   const face=[edge(lo,.07,.248),edge(lo+.06,0,.265),edge(hi-.08,.025,.275),edge(hi,h*.55,.267),edge(hi-.08,h,.253),edge(lo+.13,h-.015,.260)];
-   for(let k=1;k<face.length-1;k++)stones.push(...face[0],...face[k],...face[k+1]);
-  }
-  wb.raw(W('terraceStone'),stones,.965+noise(i*71+j)*.052);
- }
- }}const wg=new THREE.Group();wg.name='Calvario · muro '+line.id;wb.finish(wg,resources,textures);land.add(wg);wg.traverse(m=>{if(m.isMesh)wallBindings.push({mesh:m,source:m.geometry.attributes.position.array.slice()});});qa.walls.push({osmId:line.id,coordinates:line.points.map(geo),heightAboveGradeM:.53,depthBelowGradeM:1.40,finish:'Limewashed rubble; visual match to public photographs, estimates unchanged',metricStatus:'Mapped line; wall thickness and vertical profile estimated'});planComponents.push({id:'muro-'+line.id,label:'Muro de terraza',kind:'wall',closed:false,period:'route',coordinates:line.points.map(geo),sourceId:'cv-osm',interpretive:false});}
+ const front=f.world(0,-2.7),terraceGroup=new THREE.Group();
+ terraceGroup.name='Calvario · pavimentos y contenciones';land.add(terraceGroup);
+ const route=(record.path||[]).map(ll=>project(...ll)),wallLines=(record.retainingWalls||[]).map(w=>({id:w.id,points:w.coordinates.map(ll=>project(...ll))})),grounded=[],wallBindings=[];
+ for(const line of wallLines)planComponents.push({id:'muro-'+line.id,label:'Muro de terraza',kind:'wall',closed:false,period:'route',coordinates:line.points.map(geo),sourceId:'cv-osm',interpretive:false});
  // Positions follow the turns in Lepervanche's annotated 2022 aerial view.
  // Fractions refer to the OSM centreline. These are observation points, not
  // surveyed coordinates of buildings. I is at the gate and XIV at the chapel.
@@ -515,7 +467,10 @@ export function createCalvario({record,project,heightAt,visitData,contextData={}
  for(let i=2;i<stationStops.length;i++){
   const p=stationStops[i];p.shrine=wayside(p,i+1,[3,6,9,13].includes(i+1)?-1:1);
  }
- const gf=entranceFrame(route,frame),gyaw=gf.yaw,gb=new Batch(),gateway=new THREE.Group();
+ const gf=entranceFrame(route,frame);
+ const terrazas=terrazasDelCalvari({land:terraceGroup,Batch,resources,textures,f,base,route,front,wallLines,
+  gf,stationData,record,project,geo,qa,heightAt});
+ const gyaw=gf.yaw,gb=new Batch(),gateway=new THREE.Group();
  const entrance=buildEntrance({batch:gb,frame,f:gf,route,heightAt,shape,arch,archRing,flat,quad,geo});
  const gateP=entrance.portal,gy=entrance.landing;
  gb.finish(gateway,resources,textures);
@@ -568,8 +523,8 @@ export function createCalvario({record,project,heightAt,visitData,contextData={}
   if(p25){
    const q=project(...p25.coordinate);
    trees.push({...q,height:p25.illustrativeHeightM,seed:i,orthoId:p25.id,canopyForm:p25.canopyForm});
-  }else trees.push({x,z,height:7.4+noise(i+83)*5.2,seed:i});}
- for(const t of trees){const tg=new THREE.Group(),tb=new Batch(),T=kind=>tb.key('cipreses','landscape',kind),y=heightAt(t.x,t.z);tg.position.y=y;tb.cylinder(T('bark'),t.x,t.height*.35,t.z,.065,.17,t.height*.70,10,.9);const broad=t.canopyForm==='broader',r=(broad?1.31:.65)+noise(t.seed)*.25;for(let j=0;j<11;j++){const yy=t.height*(.22+j*.065),rad=r*(broad?(.58+.42*Math.sin(Math.PI*(j+1)/12)):(j<4?.65+j*.10:1-(j-4)*.12)),px=t.x+(noise(j+t.seed)-.5)*r*.46,pz=t.z+(noise(j+t.seed+41)-.5)*r*.46;ellipsoid(tb,T(j%3?'leaf':'leafLight'),[px,yy,pz],[rad,t.height*.12,rad*.84],t.seed*11+j,1,.84+noise(j+t.seed)*.20);for(let n=0;n<3;n++){const a=n*PI*2/3+noise(j)*3;ellipsoid(tb,T('leaf'),[px+Math.cos(a)*rad*.55,yy+.08,pz+Math.sin(a)*rad*.55],[rad*.45,t.height*.07,rad*.43],t.seed+j*8+n,0,.88);}}tb.finish(tg,resources,textures);vegetation.add(tg);grounded.push({group:tg,x:t.x,z:t.z,base:y});qa.trees.push({...t,coordinate:geo(t),placement:t.orthoId?'Canopy centred in ICV 2025 true ortho; form and height interpretative.':'Interpretative planting; cypresses documented in Cofradia photographs and Civera2001'});}
+  }else trees.push({x,z,height:7.4+noise(i+83)*5.2,seed:i,...copaCalvari(i)});}
+ for(const t of trees){const tg=new THREE.Group(),tb=new Batch(),T=kind=>tb.key('cipreses','landscape',kind),y=heightAt(t.x,t.z);tg.position.y=y;tb.cylinder(T('bark'),t.x,t.height*.35,t.z,.065,.17,t.height*.70,10,.9);const broad=t.canopyForm==='broader',r=(broad?1.31:.65)+noise(t.seed)*.25;for(let j=0;j<11;j++){const yy=t.height*(.22+j*.065),rad=r*(broad?(.58+.42*Math.sin(Math.PI*(j+1)/12)):(j<4?.65+j*.10:1-(j-4)*.12)),px=t.x+(noise(j+t.seed)-.5)*r*.46,pz=t.z+(noise(j+t.seed+41)-.5)*r*.46;ellipsoid(tb,T(j%3?'leaf':'leafLight'),[px,yy,pz],[rad,t.height*.12,rad*.84],t.seed*11+j,1,.84+noise(j+t.seed)*.20);for(let n=0;n<3;n++){const a=n*PI*2/3+noise(j)*3;ellipsoid(tb,T('leaf'),[px+Math.cos(a)*rad*.55,yy+.08,pz+Math.sin(a)*rad*.55],[rad*.45,t.height*.07,rad*.43],t.seed+j*8+n,0,.88);}}tb.finish(tg,resources,textures);vegetation.add(tg);grounded.push({group:tg,x:t.x,z:t.z,base:y});qa.trees.push({...t,coordinate:geo(t),placement:t.lidar?'Crown in PNOA LiDAR 2023, PNOA 2024 and ICV 2025. Approximate trunk and height.':t.orthoId?'Canopy centred in ICV 2025 true ortho; form and height interpretative.':'Interpretative planting; cypresses documented in Cofradia photographs and Civera2001'});}
  const vb=new Batch();for(let i=0;i<70;i++){const seg=route[2+i%(route.length-5)],x=seg.x+(noise(i+123)-.5)*18,z=seg.z+(noise(i+333)-.5)*7;if(route.some(p=>Math.hypot(p.x-x,p.z-z)<2.7)||Math.hypot(x-f.x,z-f.z)<13)continue;const p={x,z},y=heightAt(x,z),h=.18+noise(i)*.42;ellipsoid(vb,vb.key('sotobosque','landscape',i%3?'leafLight':'rock'),[x,y+h*.35,z],[.35+noise(i+8)*.40,h,.30+noise(i+19)*.40],i,1,.92);}
  vb.finish(vegetation,resources,textures);vegetation.children.filter(m=>m.isMesh).forEach(m=>wallBindings.push({mesh:m,source:m.geometry.attributes.position.array.slice()}));
  planComponents.push({id:'camino',label:'Camino cartografiado',kind:'path',closed:false,period:'route',coordinates:record.path,sourceId:'cv-osm',interpretive:false},{id:'explanada',label:'Llegada a la ermita',kind:'path',closed:false,period:'route',coordinates:[geo(route[44]),geo(front)],sourceId:'cv-osm',interpretive:true},{id:'acceso',label:'Arco de acceso',kind:'gate',period:'route',coordinates:[geo(gateP)],sourceId:'cv-fotos2022',interpretive:true});
@@ -600,15 +555,16 @@ export function createCalvario({record,project,heightAt,visitData,contextData={}
   const ox=s?s.normal.x:-p.dx,oz=s?s.normal.z:-p.dz;
   addFocus(id,subject,heightAt(subject.x,subject.z)+(s?1.5:1.8),s?1.6:3.4,[ox*8,2.4,oz*8],[ox*4,.65,oz*4],s?(i===2?['casalicios','casalicio-iii']:['casalicios']):['camino'],'estaciones');
  }
+ const piso=pisoDelCalvari(group,terrazas.floor);
  let selected=null,readingMode='materials',ground=heightAt;const meshes=[];group.traverse(o=>{if(o.isMesh)meshes.push(o);});
- function apply(){const pick=focuses[selected];for(const m of meshes){const d=m.userData;if(!d.baseColor)continue;const mat=m.material,next=readingMode==='periods'?null:d.baseMap;mat.map=next;mat.bumpMap=readingMode==='periods'?null:d.baseBumpMap;mat.needsUpdate=true;mat.color.copy(readingMode==='periods'?new THREE.Color(PERIODS[d.period]||'#a7afa2'):d.baseColor);mat.emissive.set(pick?.components.includes(d.component==='acceso-pisada'?'acceso':d.component)?'#60431e':'#000000');mat.emissiveIntensity=.14;}}
+ function apply(){const pick=focuses[selected];for(const m of meshes){const d=m.userData;if(!d.baseColor)continue;const mat=m.material,next=readingMode==='periods'?null:d.baseMap;mat.map=next;mat.bumpMap=readingMode==='periods'?null:d.baseBumpMap;if(d.calvariAggregate)mat.roughnessMap=next?d.calvariAggregate:null;mat.needsUpdate=true;mat.color.copy(readingMode==='periods'?new THREE.Color(PERIODS[d.period]||'#a7afa2'):d.baseColor);mat.emissive.set(pick?.components.includes(d.component==='acceso-pisada'?'acceso':d.component)?'#60431e':'#000000');mat.emissiveIntensity=.14;}}
  function selectFocus(id){selected=id&&focuses[id]?id:null;apply();return selected?focuses[selected]:null;}
  function setReadingMode(mode){readingMode=mode==='periods'?'periods':'materials';apply();return readingMode;}
- function bindGround(finalHeightAt){ground=finalHeightAt||heightAt;entrance.bindJoin(entryJoin,ground);for(const item of[...pavingBindings,...wallBindings]){const p=item.mesh.geometry.attributes.position,s=item.source;for(let i=0;i<p.count;i++){const x=s[i*3],z=s[i*3+2];p.setY(i,s[i*3+1]+ground(x,z)-heightAt(x,z));}p.needsUpdate=true;item.mesh.geometry.computeVertexNormals();item.mesh.geometry.computeBoundingBox();item.mesh.geometry.computeBoundingSphere();}for(const o of grounded)o.group.position.y=ground(o.x,o.z);for(const fo of Object.values(focuses))for(const off of[fo.offset,fo.closeOffset])off[1]=Math.max(off[1],ground(fo.target.x+off[0],fo.target.z+off[2])+2.2-fo.target.y);group.updateMatrixWorld(true);return group;}
+ function bindGround(finalHeightAt){ground=finalHeightAt||heightAt;piso.reset();entrance.bindJoin(entryJoin,ground);terrazas.bind(ground);for(const item of wallBindings){const p=item.mesh.geometry.attributes.position,s=item.source;for(let i=0;i<p.count;i++){const x=s[i*3],z=s[i*3+2];p.setY(i,s[i*3+1]+ground(x,z)-heightAt(x,z));}p.needsUpdate=true;item.mesh.geometry.computeVertexNormals();item.mesh.geometry.computeBoundingBox();item.mesh.geometry.computeBoundingSphere();}for(const o of grounded)o.group.position.y=terrazas.rest(o,ground);for(const fo of Object.values(focuses))for(const off of[fo.offset,fo.closeOffset])off[1]=Math.max(off[1],ground(fo.target.x+off[0],fo.target.z+off[2])+2.2-fo.target.y);group.updateMatrixWorld(true);return group;}
  const stats={stops:Object.keys(focuses).length,meshes:meshes.length,triangles:meshes.reduce((s,m)=>s+(m.geometry.index?.count||m.geometry.attributes.position.count)/3,0),stationTotalDocumented:14,waysideRepresentations:stationData.length,facadeNiches:3,retainingWalls:wallLines.length,cypresses:trees.filter(t=>t.canopyForm!=='broader').length,registeredCanopies:trees.filter(t=>t.orthoId).length,treeInstances:trees.length,trueApertures:qa.openings.length,sourceKeys:['cv-plaza2016','cv-prensa2023','cv-pnoa','cv-fotos2022','cv-hielscher','cv-turismo','cv-osm','cv-cofradia','cv-restauracion','cv-campana','cv-civera2001'],periods:calvarioPeriods.map(p=>p.id)};
  qa.ermita={osmId:'733104780',frontWidthM:width,yaw:f.yaw,baseM:base,front:[f.x,f.z],eavesM:eaves,ridgeM:ridge,bell:{diameterM:.25,heightM:.20,date:1860,source:'cv-campana'},facade:'Restored ochre and white ashlar-pattern render; not bare stone',niches:3,dimensions:'Footprint cartographic; elevations and architectural dimensions visually estimated'};qa.roof.push({id:'nave',footprint:[[ -naveHalf,roofFront],[naveHalf,roofFront],[naveHalf,roofBack],[-naveHalf,roofBack]].map(([x,z])=>f.world(x,z)),baseM:base+eaves,topM:base+ridge});
  const plan={id:'calvario',label:'Calvario y ermita de la Soledad',coordinate:record.coordinate,outline:record.districtBoundary,components:planComponents,stops:Object.values(focuses).map(o=>({id:o.id,label:o.label,coordinates:o.coordinates,regionId:o.regionId})),note:'Recinto, camino y huella cartográficos; alzados, colocación de casalicios y vegetación interpretativos. Los retablos se leen de forma abstracta y no copian ni identifican pinturas concretas.'};
- const visit={focuses,bounds,stats,periods:calvarioPeriods,plan,selectFocus,setReadingMode,setSection:()=>false,bindGround,getState:()=>({selected,readingMode,sectionOpen:false}),qa,metadata:{state:'Conserved Calvario and restored exterior of the hermitage, contemporary reading',metricStatus:'OSM geometry and IGN relief; detailed vertical dimensions and planting interpreted',interior:'Exterior visit; no undocumented interior or historic ceremonial staging reconstructed'}};
+ const visit={piso,focuses,bounds,stats,periods:calvarioPeriods,plan,selectFocus,setReadingMode,setSection:()=>false,bindGround,getState:()=>({selected,readingMode,sectionOpen:false}),qa,metadata:{state:'Conserved Calvario and restored exterior of the hermitage, contemporary reading',metricStatus:'OSM geometry and IGN relief; detailed vertical dimensions and planting interpreted',interior:'Exterior visit; no undocumented interior or historic ceremonial staging reconstructed'}};
  group.userData={id:'calvario',label:'Calvario y ermita',interpretation:true,visit,vegetation,ownedResources:resources,bounds:{min:bounds.min.toArray(),max:bounds.max.toArray()}};
- return{group,point:focuses['calvario-conjunto'].target.clone(),exclusion:polygon,exclusions:[polygon,entrance.outline],extraExclusion:(record.districtBoundary||[]).map(ll=>project(...ll)),patches:[{polygon,height:base-.04,margin:0},entrance.patch],ctx:{yaw:f.yaw},frame:f,views:{offset:[73,76,-86],closeOffset:[41,40,-48]},excludedBuildingIds:['733104780'],excludedRoadIds:['733321149','733321150','1419281599']};
+ return{group,point:focuses['calvario-conjunto'].target.clone(),exclusion:polygon,exclusions:[polygon,entrance.outline],extraExclusion:(record.districtBoundary||[]).map(ll=>project(...ll)),patches:[{polygon,height:base-.04,margin:0},entrance.patch,terrazas.patch,terrazas.rim],ctx:{yaw:f.yaw},frame:f,views:{offset:[73,76,-86],closeOffset:[41,40,-48]},excludedBuildingIds:['733104780'],excludedRoadIds:['733321149','733321150','1419281599']};
 }

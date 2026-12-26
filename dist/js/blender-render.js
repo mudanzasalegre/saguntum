@@ -80,7 +80,7 @@ function findOwner(root){
 // The classic renderer omits some openings on hidden party walls. Its batch
 // can have a different count and order. Match original triangles by all three
 // plan vertices and closest elevations, keeping native grade, maps and tints.
-function conform(geo,{adjustments,retire},audit){
+function conform(geo,{adjustments,retire,exact},audit){
  requireValid(!geo.groups.length,'lote de fachada');
  const g=geo.index?geo.toNonIndexed():geo.clone();
  const {position:p,normal:n}=g.attributes;
@@ -109,6 +109,7 @@ function conform(geo,{adjustments,retire},audit){
   const i=match(row);if(i>=0)deleted.add(i);
  }
  requireValid(!adjustments.length||count>0,'cotas de fachada sin correspondencia');
+ if(exact)requireValid(count===adjustments.length&&deleted.size===retire.length,'cierre de cubierta sin correspondencia');
  if(deleted.size){
   const indices=[];
   for(let k=0;k<p.count;k+=3)if(!deleted.has(k))indices.push(k,k+1,k+2);
@@ -157,7 +158,7 @@ export function assemble(root,decoded,entry){
  blank.setAttribute('position',new T.BufferAttribute(new Float32Array(0),3));
  blank.setDrawRange(0,0);
  geometries.add(blank);
- let triangles=0,pieces=0,mode='original',disposed=false,updateMaps;
+ let triangles=0,pieces=0,mode='original',disposed=false,updateMaps,readingRoom=false;
  const scopes=new Map();
  const illuminated=new Map();
  function illuminate(target,scope){
@@ -172,15 +173,17 @@ export function assemble(root,decoded,entry){
   illuminated.set(mat,{mat:clone,scope});
   return clone;
  }
- function material(index,target,scope,lit){
+ function material(index,target,scope,lit,tinted){
   const def=doc.materials[index];
   if(def.extras?.native)return lit?illuminate(target,scope):target.material;
-  const code=index+(lit?':light':'');
+  // A lime wall can share the same Blender slot as a tinted door reveal.
+  // Drawing the wall with a missing color attribute makes it black on WebGL.
+  const code=index+(lit?':light':'')+(tinted?':color':'');
   if(!scopes.has(code))scopes.set(code,new Set());
   scopes.get(code).add(scope);
   if(materials.has(code))return materials.get(code);
   const p=def.pbrMetallicRoughness,rgba=p.baseColorFactor;
-  const mat=new T.MeshStandardMaterial({name:def.name,side:T.DoubleSide,
+  const mat=new T.MeshStandardMaterial({name:def.name,side:T.DoubleSide,vertexColors:tinted,
    color:new T.Color().fromArray(rgba),opacity:rgba[3],transparent:rgba[3]<1,depthWrite:rgba[3]===1,
    metalness:p.metallicFactor,roughness:p.roughnessFactor});
   materials.set(code,mat);
@@ -218,8 +221,7 @@ export function assemble(root,decoded,entry){
     for(const p of prim){
      const geo=geometry(p,matrix);geometries.add(geo);
      triangles+=geo.index.count/3;pieces++;
-     const mat=material(p.material,o,scope,!!geo.attributes.uv1);
-     if(geo.attributes.color&&mat!==o.material)mat.vertexColors=true;
+     const mat=material(p.material,o,scope,!!geo.attributes.uv1,!!geo.attributes.color);
      if(op==='replace'&&prim.length===1&&mat===o.material)next=geo;
      else{
       const mesh=new T.Mesh(geo,mat);
@@ -231,7 +233,7 @@ export function assemble(root,decoded,entry){
      }
     }
    }
-   motions.push({scope,o,old,next,add,enabled:false});
+   motions.push({scope,o,old,next,add,enabled:false,matrix});
   }
   requireValid(triangles===entry.triangles&&pieces===entry.pieces,'recuento');
  }catch(e){dispose();throw e;}
@@ -246,13 +248,17 @@ export function assemble(root,decoded,entry){
    move.enabled=false;
   }
   mode=value;
-  if(mode==='original')return;
+  if(mode==='original'){
+   root.dispatchEvent({type:'blenderchange',mode,place:entry.place});
+   return;
+  }
   void updateMaps?.();
   for(const move of motions)if(move.scope==='context'||move.scope===mode){
    if(move.old!==move.next)move.o.geometry=move.next;
    for(const child of move.add){move.o.add(child);child.updateWorldMatrix(true,false);}
    move.enabled=true;
   }
+  root.dispatchEvent({type:'blenderchange',mode,place:entry.place});
  }
  function dispose(){
   setMode('original');disposed=true;
@@ -268,7 +274,7 @@ export function assemble(root,decoded,entry){
   updateMaps=async()=>{
    const jobs=[];
    for(const [key,slots] of paint)for(const {mat,scope} of slots){
-    if(!scope.has(mode)&&!scope.has('context'))continue;
+    if(!scope.has(mode)&&!scope.has('context')&&!(readingRoom&&scope.has('inside')))continue;
     for(const channel of ['albedo','normal']){
      const name=entry.finishes?.[key]?.[channel]||key+'-'+channel;
      const asset=entry.textures?.[name];
@@ -280,7 +286,7 @@ export function assemble(root,decoded,entry){
     const record=entry.textures[name];
     if(!['aoMap','lightMap'].includes(channel)||!record)continue;
     for(const {mat,scope} of illuminated.values()){
-     if((mode!==scope&&scope!=='context')||mat[channel])continue;
+     if((mode!==scope&&scope!=='context'&&!(readingRoom&&scope==='inside'))||mat[channel])continue;
      const asset=(compact&&record.compact)||record;
      jobs.push({name,channel,asset,mat});requested.add(name);
     }
@@ -316,7 +322,31 @@ export function assemble(root,decoded,entry){
   };
   return updateMaps();
  }
- return {dispose,setMode,finish,audit};
+ // The wall and door remain closed outside. Inside the registered chapel
+ // there is no exterior DEM, visitor marker or obsolete roof to draw. Reuse
+ // buffers and materials in the original metric frame of the Blender survey.
+ function room(){
+  if(disposed||!entry.interior)return null;
+  const group=new T.Group();
+  let count=0;
+  for(const move of motions){
+   if(move.scope!=='inside'||!move.add.length)continue;
+   count++;
+   for(const part of move.add){
+    const mesh=new T.Mesh(part.geometry,part.material);
+    mesh.name=part.name;
+    mesh.matrixAutoUpdate=false;
+    mesh.matrix.copy(move.matrix).invert();
+    group.add(mesh);
+   }
+  }
+  requireValid(count===entry.interior.meshes&&count>0,'interior incompleto');
+  group.updateMatrixWorld(true);
+  readingRoom=true;
+  void updateMaps?.();
+  return group;
+ }
+ return {dispose,setMode,finish,audit,room};
 }
 
 export function entriesFor(id){

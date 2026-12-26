@@ -68,7 +68,14 @@ export function blenderVisit(root,id,onChange=()=>{}){
   state.phase='native';state.reason=String(error?.message||error);
   onChange();
  });
- return {state,ready,show,dispose(){
+ function room(place){
+  if(signal.aborted||state.mode==='original')return null;
+  for(const item of jobs.values())if(item.entry.place===place&&item.entry.interior&&item.detail){
+   return {settings:item.entry.interior,instantiate:item.detail.room,signal,state};
+  }
+  return null;
+ }
+ return {state,ready,show,room,dispose(){
   controller.abort();
   for(const row of jobs.values())row.detail?.dispose();
   jobs.clear();state.phase='released';

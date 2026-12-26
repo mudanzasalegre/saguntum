@@ -1006,8 +1006,8 @@
         -0.28052851,
         39.6780215
       ],
-      "intro": "Sitúa la cámara frente a la puerta y observa cómo cambia la escala respecto a la fachada. La aproximación por los escalones concentra la atención en este acceso central.",
-      "narrative": "Sitúa la cámara frente a la puerta y observa cómo cambia la escala respecto a la fachada. La aproximación por los escalones concentra la atención en este acceso central.",
+      "intro": "Sitúa la cámara frente a la puerta y observa cómo cambia la escala respecto a la fachada. La aproximación por los escalones concentra la atención en este acceso central. Dentro, la nave se ensancha en dos capillas a cada lado.",
+      "narrative": "Sitúa la cámara frente a la puerta y observa cómo cambia la escala respecto a la fachada. La aproximación por los escalones concentra la atención en este acceso central. Dentro, la nave se ensancha en dos capillas a cada lado.",
       "facts": [
         {
           "text": "La puerta principal tiene arco de medio punto y está precedida por una escalinata amplia.",
@@ -1032,13 +1032,15 @@
           "confidence": "interpretive"
         }
       ],
-      "lookFor": "Compara el arco de la puerta con los remates curvos de la parte superior.",
-      "modelNote": "El contorno del edificio se apoya en su huella cartográfica. Carpintería, molduras y peldaños se aproximan a las referencias visuales, sin medición directa.",
+      "lookFor": "Compara el arco de la puerta con los remates curvos de la parte superior. Desde la nave, busca las cuatro capillas y sigue la cornisa curva sobre el presbiterio.",
+      "modelNote": "El contorno del edificio se apoya en su huella cartográfica. Carpintería, molduras y peldaños se aproximan a las referencias visuales, sin medición directa. El interior de la Soledad interpreta la fotografía de marzo de 2022. La escala de las capillas y el mobiliario es aproximada. Se omiten las imágenes religiosas.",
       "sourceIds": [
         "cv-turismo",
         "cv-llueca2001",
         "cv-osm",
-        "cv-catastro"
+        "cv-catastro",
+        "cv-upv",
+        "cv-soledad2022"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1179,7 +1181,7 @@
         }
       ],
       "lookFor": "Distingue nave, cuerpos laterales y cabecera por sus cambios de volumen.",
-      "modelNote": "La huella y la lectura exterior guían la volumetría. No se genera un interior arqueológico ni una sección del retablo sin documentación de su configuración y medidas.",
+      "modelNote": "La planta exterior y las imágenes de la nave orientan la posición de las ventanas y las capillas. Sus medidas interiores son aproximadas.",
       "sourceIds": [
         "cv-turismo",
         "cv-pnoa",
@@ -2829,6 +2831,17 @@
       "locator": "Ortofoto del entorno de la entrada, capa OI.OrthoimageCoverage.",
       "note": "Contraste de la planta con los contornos catastrales y los caminos de OpenStreetMap.",
       "accessed": "2026-11-29"
+    },
+    {
+      "id": "cv-soledad2022",
+      "title": "Ruta de los Siete Dolores de la Virgen María en Sagunto",
+      "author": "José G. Lepervanche Valencia · GeoSanctus",
+      "url": "https://geosanctus.wordpress.com/2026/06/22/ruta-de-los-siete-dolores-de-la-virgen-maria-en-sagunto/",
+      "type": "reportaje fotográfico",
+      "year": 2026,
+      "locator": "Fotografía del interior de la Soledad del 27 de marzo de 2022.",
+      "note": "La vista desde la nave permite reconocer el presbiterio, las molduras y el pavimento. El itinerario de los Dolores se distingue de las estaciones del vía crucis.",
+      "accessed": "2026-12-26"
     }
   ],
   "methodology": [
@@ -2841,7 +2854,8 @@
     "OSM, Catastro, MDT05, MDSnE y PNOA sustentan el registro geográfico. Peldaños, cornisas, herrajes, acabados y arbolado tienen una precisión menor y se identifican como interpretación.",
     "Las dieciocho paradas patrimoniales y las catorce estaciones ofrecen dos lecturas del lugar. La visita arquitectónica es exterior.",
     "El vía crucis y la Passió en Viu se explican como prácticas diferentes. Las creencias y escenas religiosas se atribuyen a sus participantes y fuentes.",
-    "Las fotografías se consultan como referencias y archivo. No se incorporan galerías históricas, poemas íntegros ni imágenes ajenas como texturas del modelo."
+    "Las fotografías se consultan como referencias y archivo. No se incorporan galerías históricas, poemas íntegros ni imágenes ajenas como texturas del modelo.",
+    "El interior de la Soledad interpreta la fotografía de marzo de 2022. La escala de las capillas y el mobiliario es aproximada. Se omiten las imágenes religiosas."
   ],
   "readingLegend": [
     {

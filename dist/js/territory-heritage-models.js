@@ -211,7 +211,10 @@ export async function buildHeritageModel(id,{places,records,area,heightAt,projec
  if(id==='plaza-mayor')requests.push(get('santa-maria-visit','santaMariaVisit'),get('santa-maria-context','santaMariaContext'),get('santa-maria-plan','santaMariaPlan'));
  if(id==='pantalan')requests.push(get('pantalan-paseo-visit','pantalanPaseoVisit'),get('pantalan-maritimo-visit','pantalanMaritimoVisit'),get('pantalan-context','contextData'));
  if(record.landscape){
-  if(id==='rio-palancia')options.networkBridges=true;
+  if(id==='rio-palancia'){
+   options.networkBridges=true;options.deltaFrame=frame;
+   requests.push(import('./ciudad-palancia.js').then(m=>m.preparePalancia()));
+  }
   requests.push(get(record.region+'-cartography','data'));
  }
  if(id==='glorieta')requests.push(get('glorieta-layout','layout'),get('glorieta-buildings','buildings'),get('glorieta-visit','guide'));

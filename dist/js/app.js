@@ -1,5 +1,6 @@
 import {readAtlasDocument} from './atlas-runtime-json.js';
 import {blenderKey,blenderVisit} from './blender-visit.js';
+import {roomSession} from './interior-session.js';
 import {northAtlasTerrain,composeSaguntoPhoto,primeNorthTerrain} from './sagunto-north-terrain.js';
 import {CASTELL_PAVING,setCastellPavingEra} from './theatre-castell-paving.js';
 import {fitTheatreGraniteTerrain} from './theatre-road-rigola.js';
@@ -394,19 +395,26 @@ function observationLink(id){
  updateSimulatorEntry();
 }
 let blenderDetail=null;
+const rooms=roomSession(()=>{stopTour();resetAtlasKeys?.();});
+function syncRoomAction(){
+ const v=guidedVisit(),offer=blenderDetail?.room(selected);
+ const button=rooms.action(selected,v?.stopId,offer);
+ v?.guide?.setRoomAction?.(button);
+}
 function syncBlenderDetail(){
  const key=blenderKey(selected),visit=key&&guidedVisit();
  if(blenderDetail&&blenderDetail.state.id!==key){
   blenderDetail.dispose();blenderDetail=null;
  }
- if(!key||!renderer||atlasSafeMode()||!visit?.model||!hasVisit(activeRegion,selected))return;
+ if(!key||!renderer||atlasSafeMode()||!visit?.model||!hasVisit(activeRegion,selected)){syncRoomAction();return;}
  blenderDetail??=blenderVisit(scene,key,()=>{
   if(renderer?.shadowMap)renderer.shadowMap.needsUpdate=true;
-  updateStatus();
+  syncRoomAction();updateStatus();
  });
  const stop=visit.data?.stops.find(s=>s.id===visit.stopId),focus=visit.model.focuses?.[visit.stopId];
  blenderDetail?.show({readingMode:visit.readingMode,section:visit.sectionOpen,
   interior:stop?.interiorView||focus?.interiorView,mode:stop?.mode});
+ syncRoomAction();
 }
 function castlePanel(){
  document.body.classList.toggle('north-visit-mode',northVisits.has(selected));
@@ -728,6 +736,7 @@ function cameraFloor(x,z){
   y=Math.max(y,saguntoBridges?.heightAt(x,z)??-Infinity);
   y=excavation?.groundAt(x,z,y)??y;
   y=archaeology?.forumGround?.surfaceHeight(x,z,y)??y;
+  if(sacred?.group.visible&&sacred.sites.calvario?.visible)y=calvarioVisit()?.piso?.at(x,z)??y;
  }
  if(activeRegion==='puerto'||activeRegion==='coast'){
    if(x>4700&&x<6370&&z>2480&&z<3630){
@@ -1720,7 +1729,13 @@ async function drawRegion(region,ids,place,context,job,shared=job?districtResour
  }else if(isLandscape(region)){
  const land=await ensureLandscapeData(region),cfg=landscapeConfig[region],record=Object.values(landscapeRecords).find(r=>r.region===region);
  await step('Dibujando el relieve de '+cfg.title+'…');
- land.mask=createLandscapeWaterMask(land.water,project);const excludedRoads=landscapeRoadExclusions(record),ground=land.mask.groundHeight(land.height,region==='almarda');
+ let regionHeight=land.height;
+ if(region==='palancia'){
+  const [relief,plants]=await Promise.all([import('./ciudad-litoral.js'),import('./ciudad-palancia.js')]);
+  await Promise.all([relief.prepareLonja(),plants.preparePalancia()]);
+  regionHeight=relief.deltaGrade(regionHeight,project,atlasToUtm);
+ }
+ land.mask=createLandscapeWaterMask(land.water,project);const excludedRoads=landscapeRoadExclusions(record),ground=land.mask.groundHeight(regionHeight,region==='almarda');
  if(region==='palancia'&&!ids){
   land.context=createMonuments({heightAt:ground,project,data:historicContext,castleVisit:castleData,theatreVisit:theatreData,deferCastle:true});addToRegion(land.context.group);
   for(const id of [...theatreRoadIds,...land.context.castleRoadIds])excludedRoads.add(String(id));
@@ -2021,6 +2036,9 @@ async function init(){
  $('atlas-resolution-field').hidden=false;
  renderer.shadowMap.enabled=renderer.atlasProfile.shadows;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.10;renderer.domElement.setAttribute('aria-label','Atlas tridimensional de Sagunto y Puerto de Sagunto');$('world').appendChild(renderer.domElement);
  scene=new THREE.Scene();scene.background=new THREE.Color('#7e9086');scene.fog=new THREE.FogExp2('#7e9086',regionalFog());horizon=atlasHorizon(scene);
+ scene.addEventListener('blenderchange',e=>{
+  if(e.place==='calvario')calvarioVisit()?.piso?.changed(e);
+ });
  nocturne=nightLighting({scene,renderer,project,
    unavailable(){toast('No se pudo cargar el alumbrado. Vuelve a activar Noche para reintentar.');},
    changed(){
@@ -2055,7 +2073,9 @@ async function init(){
  if(!regionsBuilt.has(activeRegion))throw Error('No se pudo construir la escena inicial del Atlas');
  await resumeTour(pendingTour);
  let previous=performance.now(),first=true;
- function frame(now){if(document.hidden){resolution?.reset();requestAnimationFrame(frame);return;}if(stagedVisits&&!first&&(compactScene||preparation.busy)){
+ function frame(now){if(document.hidden){resolution?.reset();requestAnimationFrame(frame);return;}
+  if(rooms.draw(renderer,now)){previous=now;requestAnimationFrame(frame);return;}
+  if(stagedVisits&&!first&&(compactScene||preparation.busy)){
    // During preparation a resting camera needs fewer identical GPU submissions.
    // Pointer, keyboard and camera activity restore the normal cadence immediately.
    const interval=preparation.busy&&cameraAtRest()?1000/15:1000/30-1;

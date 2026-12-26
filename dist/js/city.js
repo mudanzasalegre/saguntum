@@ -62,6 +62,7 @@ import {applyContextFinish} from './heritage-context-finish.js';
 import * as THREE from 'three';
 import {fraresReserveHeight} from './territory-marjal-ceacv-claim.js';
 import {panoramaClearing} from './marjal-edges.js';
+import {deltaPaths} from './ciudad-sendas.js';
 import {marshPaths} from './marjal-paths.js';
 import {pavingTexture} from './street-materials.js';
 import {shelterFor,shelterFrame} from './marjal-shelters.js';
@@ -926,8 +927,11 @@ function* buildCity({data,project,heightAt,urban,saguntoFabric=null,saguntoRelie
   }
   const segments=urban?.segments||[],castellMountTriangles=[],palmeraTriangles=[],santJordiMasks=!data.title?santJordiRimPathMasks(project):[];
   const trails=data.title==='Marjal dels Moros'?marshPaths({T:THREE,roads:data.roads,project,
+    heightAt:terrainHeightAt||heightAt,inside:inBounds,pavingTexture}):
+   region==='palancia'||region==='puerto'?deltaPaths({T:THREE,roads:data.roads,project,
     heightAt:terrainHeightAt||heightAt,inside:inBounds,pavingTexture}):null;
   if(trails){
+    if(region==='palancia'||region==='puerto')avenues?.maskRoad(trails.mesh.material);
     roads.add(trails.mesh);
     const apron=data.roads.find(r=>r.id==='164648414'&&r.tags?.area==='yes'&&r.kind==='pedestrian'&&r.coordinates?.length===11);
     if(apron){
